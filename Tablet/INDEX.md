@@ -3,7 +3,7 @@
 | Name | Env | Kind | Status | Labels | Title | Imports |
 |------|-----|------|--------|--------|-------|---------|
 | ArcCrossingEliminationInCollar | lemma | proof | open | - | Collar elimination of finitely many pendant-arc crossings | FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PolygonalArcCollar, PolygonalPathInGeneralPosition, PositiveSeparation |
-| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | EndpointFixedPolygonalDiskFilling, FinitePolygonalPerturbation, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArcCollar, PositiveSeparation, PuncturedArcSideCopy |
+| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | EndpointFixedPolygonalDiskFilling, FinitePolygonalPerturbation, FinitePolygonalSet, OrdinaryPolygonalDrawing, PendantArcComplementConnected, PolygonalArcCollar, PositiveSeparation, PuncturedArcSideCopy |
 | ClosedPolygonalPathEvenIntersections | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity, SimpleClosedPolygonalCurve |
 | ComplementComponent | definition | definition | closed | - | - | Preamble |
 | ConnectedEulerFormula | lemma | proof | open | - | - | DeleteNonbridgeMergesFaces, PlaneTreeOneFace |

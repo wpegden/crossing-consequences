@@ -168,10 +168,51 @@ are nonparallel.  If moreover \(p\in R_\beta\), then the same argument applied
 to the simple \(\beta\)-edge and the presentation \(K_\beta\) gives the unique
 local \(K_\beta\)-segment through \(p\).
 
+It remains to supply the \(R_\beta\)-bypass connectors required by
+\(\noderef{PuncturedArcSideCopy}\).  The small transverse disk at a point
+\(p\in X_A\cap R_\beta\) is not enough by itself: the two same-side ports for
+the copy of \(A\) may lie in different components of that disk after the
+local \(R_\beta\)-branch is removed.  We therefore use the graph-level fact
+that \(R_\beta\) is the unreplaced tail of the same simple polygonal
+\(\beta\)-edge, not an arbitrary finite polygonal obstacle.
+
+Fix \(p\in X_A\cap R_\beta\).  In the simple polygonal arc
+\(\gamma_D(\beta)\), the set \(R_\beta\) is the closed tail beginning at
+\(y\), obtained by deleting the initial subarc \(B\cup B^+\) but retaining
+the endpoint \(y\).  Let \(\tau_p\) be the subarc of this tail from the local
+branch through \(p\) back to the free endpoint \(y\), subdivided at \(p\) and
+at all old crossings and bends on that subarc.  The arc \(\tau_p\) is simple,
+meets the already chosen side corridor for \(A\) only at the local branch
+through \(p\) and at the terminal \(y\)-disk after the corridor has been
+shrunk, and its other contacts with the remaining old drawing are among the
+finite old crossings already placed in the bad set \(Z\).
+
+Remove tiny disks around those finitely many bad points on \(\tau_p\), and
+take a sufficiently thin collar of the remaining subarcs of \(\tau_p\), using
+\(\noderef{PolygonalArcCollar}\) and \(\noderef{PositiveSeparation}\) from
+the rest of the finite drawing.  At the endpoint \(y\), this collar joins the
+terminal \(x,y\)-tube.  The subarc of \(R_\beta\) that must be avoided is
+therefore a pendant simple arc attached at \(y\) to the terminal piece of the
+available corridor.  By the pendant-arc complement lemma
+\(\noderef{PendantArcComplementConnected}\), equivalently by its collar
+elimination proof, deleting this subarc from the available open corridor does
+not separate the two side-copy ports adjacent to \(p\).  Hence those two ports
+can be joined by a polygonal arc \(C_p\) whose carrier stays in the available
+corridor and avoids \(H\), \(A\), \(B\), \(B^+\), and \(Z\).
+
+There are only finitely many points \(p\in X_A\cap R_\beta\).  Choose the
+collars and connector arcs successively, each time shrinking by
+\(\noderef{PositiveSeparation}\), so that distinct carriers \(C_p\) are
+pairwise disjoint and remain disjoint from all charged crossing disks and
+endpoint tubes except at their prescribed ports.  These arcs are exactly the
+bypass data in the strengthened statement of
+\(\noderef{PuncturedArcSideCopy}\).
+
 All hypotheses of \(\noderef{PuncturedArcSideCopy}\) now hold for
 \(A_0,B_0,B^+_0\), the sets \(R_\beta,H,Z\), the presentations \(K,K_\beta\),
-and the finite set \(X_A\).  Applying it gives a polygonal arc \(B'\) from
-\(u_0\) to \(y\) and a finite set \(X_{\mathrm{new}}\) such that
+the bypass connectors \(C_p\), and the finite set \(X_A\).  Applying it gives
+a polygonal arc \(B'\) from \(u_0\) to \(y\) and a finite set
+\(X_{\mathrm{new}}\) such that
 \[
   |B'|\cap A=\{u_0\},\qquad
   |B'|\cap(B\cup B^+)=\{u_0,y\},\qquad

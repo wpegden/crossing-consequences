@@ -12,6 +12,7 @@ lemma PuncturedArcSideCopy
     (Aarc Barc BplusArc : PolygonalArc)
     (Rbeta H Bad : Set (EuclideanSpace ℝ (Fin 2)))
     (K Kbeta : FinitePolygonalSet)
+    (BypassArc : EuclideanSpace ℝ (Fin 2) → PolygonalArc)
     (XA : Finset (EuclideanSpace ℝ (Fin 2))) :
     K.carrier = H →
       Kbeta.carrier = Rbeta →
@@ -72,11 +73,30 @@ lemma PuncturedArcSideCopy
                                             (∀ p : EuclideanSpace ℝ (Fin 2),
                                               p ∈ XA →
                                                 p ∈ Rbeta →
-                                                  ∃! s :
-                                                    EuclideanSpace ℝ (Fin 2) ×
+                                              ∃! s :
+                                                EuclideanSpace ℝ (Fin 2) ×
+                                                  EuclideanSpace ℝ (Fin 2),
+                                                s ∈ Kbeta.segments ∧
+                                                  p ∈ openSegment ℝ s.1 s.2) →
+                                            (∀ p : EuclideanSpace ℝ (Fin 2),
+                                              p ∈ XA →
+                                                p ∈ Rbeta →
+                                                  (BypassArc p).carrier ∩
+                                                      (Aarc.carrier ∪
+                                                        Barc.carrier ∪
+                                                          BplusArc.carrier ∪
+                                                            H ∪ Bad) =
+                                                    (∅ :
+                                                      Set (EuclideanSpace ℝ
+                                                        (Fin 2))) ∧
+                                                    (∀ q :
                                                       EuclideanSpace ℝ (Fin 2),
-                                                    s ∈ Kbeta.segments ∧
-                                                      p ∈ openSegment ℝ s.1 s.2) →
+                                                      q ∈ XA →
+                                                        q ∈ Rbeta →
+                                                          q ≠ p →
+                                                            Disjoint
+                                                              (BypassArc p).carrier
+                                                              (BypassArc q).carrier)) →
                                             ∃ B' : PolygonalArc,
                                             ∃ Xnew : Finset (EuclideanSpace ℝ (Fin 2)),
                                               B'.source = Aarc.source ∧
