@@ -1,6 +1,12 @@
 import Tablet.PlaneFaceData
 import Tablet.PendantArcComplementConnected
 import Tablet.OrdinaryDrawingImageCompact
+import Tablet.OrdinaryDrawingImage
+import Tablet.OrdinaryPolygonalDrawing
+import Tablet.PolygonalArc
+import Tablet.PolygonallyPathConnected
+import Tablet.DrawingFaceComponent
+import Tablet.ComplementComponent
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 open Classical

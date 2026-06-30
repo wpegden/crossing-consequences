@@ -41,7 +41,7 @@
 | PendantArcComplementConnected | lemma | proof | open | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonallyPathConnected |
 | PlanarEdgeBound | lemma | proof | open | - | - | ConnectedPlanarEdgeBound, OrdinaryPolygonalDrawing |
 | PlaneFaceData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
-| PlaneTreeOneFace | lemma | proof | open | - | - | OrdinaryDrawingImageCompact, PendantArcComplementConnected, PlaneFaceData |
+| PlaneTreeOneFace | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PendantArcComplementConnected, PlaneFaceData, PolygonalArc, PolygonallyPathConnected |
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
 | PolygonalArcCollar | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalSideStrips, PositiveSeparation |
 | PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |

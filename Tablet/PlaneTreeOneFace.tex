@@ -4,55 +4,138 @@ Let \(T\) be a finite graph, let \(D\) be an ordinary polygonal drawing of
 tree, then the finite face type \(A.\mathrm{Face}\) has cardinality \(1\).
 \end{lemma}
 \begin{proof}
-It is enough to show that \(\mathbb R^2\setminus |T|\) is polygonally path
-connected, because \(\noderef{PlaneFaceData}\) says that the elements of
-\(A.\mathrm{Face}\) are exactly the connected components of this complement.
-We prove that connectedness by induction on the number of edges of \(T\).  If
-there are no edges, then the
-drawing consists of one vertex point, since a finite tree with no edge has one
-vertex.  Any two points in the complement of that point can be joined by the
-straight segment unless the segment passes through the vertex.  In the
-exceptional case, choose an intermediate point not lying on either line through
-the vertex and one endpoint; the two-segment polygonal path through that
-intermediate point avoids the vertex.
+We first prove the stronger topological assertion used in the paper: for every
+finite tree \(T\) with a crossing-free ordinary polygonal drawing \(D\), the
+set \(\mathbb R^2\setminus |D|\) is polygonally path connected.  We argue by
+induction on the number of edges of \(T\).
 
-Assume now that \(T\) has at least one edge.  A finite tree has a leaf vertex
-\(v\); let \(e\) be its unique incident edge.  Delete \(v\) and \(e\) to obtain
-the smaller tree \(T'\).  The inherited drawing of \(T'\) is plane, and by the
-induction hypothesis \(\mathbb R^2\setminus |T'|\) is polygonally path
-connected.  Applying \(\noderef{OrdinaryDrawingImageCompact}\) to this
-inherited finite ordinary polygonal drawing also gives that \(|T'|\) is
-compact.
+For the base case, suppose that \(T\) has no edges.  Since \(T\) is a tree, it
+is nonempty and connected; if it had two distinct vertices, the absence of
+edges would put those vertices in different graph components.  Thus \(T\) has
+exactly one vertex, say \(x\).  By \(\noderef{OrdinaryDrawingImage}\), the
+drawing image is the union of the placed vertex set and the carriers of all
+drawn edge arcs.  There are no edge arcs and the placed vertex set is the
+singleton \(\{D(x)\}\), so \(|D|=\{D(x)\}\).
 
-Let \(\sigma\) be the drawn polygonal arc for the deleted edge \(e\).  One
-endpoint of \(\sigma\) is the placement of the leaf \(v\), which is not a
-vertex of \(T'\); the other endpoint is the placement of the unique neighbor of
-\(v\), which remains in \(T'\) and hence belongs to \(|T'|\).  The arc
-\(\sigma\) meets \(|T'|\) exactly at this non-leaf endpoint.  Indeed,
-\(\noderef{OrdinaryPolygonalDrawing}\) gives the endpoint description of every
-drawn edge, injectivity of the vertex placement, and the rule that no vertex
-placement lies in the relative interior of an edge arc.  Thus no vertex of
-\(T'\) lies in the interior of \(\sigma\), and the leaf endpoint is not a
-vertex point of \(T'\).  Since the drawing is plane, its crossing set has
-cardinality zero; using the crossing-set specification in
-\(\noderef{OrdinaryPolygonalDrawing}\),
-there is no point lying in the relative interiors of \(\sigma\) and of any
-other edge arc of \(T'\).  Finally, the no-shared-nondegenerate-subarc axiom in
-\(\noderef{OrdinaryPolygonalDrawing}\) excludes an overlapping positive-length
-subarc between \(\sigma\) and any edge arc of \(T'\).  Therefore the whole
-intersection \(\sigma\cap |T'|\) is precisely the single non-leaf endpoint, and
-the leaf endpoint is outside \(|T'|\).
+Now take two points \(p,q\in\mathbb R^2\setminus\{D(x)\}\).  If the straight
+segment \([p,q]\) does not contain \(D(x)\), that segment is a polygonal path
+from \(p\) to \(q\) in the complement.  If \(D(x)\in[p,q]\), choose a point
+\(z\) lying on neither of the two lines through \(D(x)\) and \(p\), and through
+\(D(x)\) and \(q\).  Such a point exists because the union of two lines is a
+proper subset of the plane.  Then neither segment \([p,z]\) nor \([z,q]\)
+contains \(D(x)\); otherwise \(z\) would lie on one of those two forbidden
+lines.  The two-segment polygonal path \(p\to z\to q\) therefore stays in
+\(\mathbb R^2\setminus\{D(x)\}\).  This proves polygonal path connectedness in
+the base case, in the sense of \(\noderef{PolygonallyPathConnected}\).
 
-The hypotheses of \(\noderef{PendantArcComplementConnected}\) are now exactly
-available with \(K=|T'|\) and \(\gamma=\sigma\): compactness of \(K\) comes
-from \(\noderef{OrdinaryDrawingImageCompact}\), polygonal path connectedness of
-\(\mathbb R^2\setminus K\) comes from the induction hypothesis, and the
-one-endpoint intersection condition was verified in the previous paragraph.
-Applying the pendant-arc lemma shows that adding \(\sigma\) to \(|T'|\) does
-not disconnect the complement.  Since \(|T|=|T'|\cup\sigma\), we obtain
-\(\mathbb R^2\setminus |T|\) is polygonally path connected.
+For the induction step, assume that \(T\) has at least one edge.  A finite
+tree with an edge has a leaf vertex; choose a leaf \(v\), let \(w\) be its
+unique neighbor, and let \(e=vw\) be the unique edge incident with \(v\).
+Let \(T'\) be the graph obtained by deleting \(v\) and the edge \(e\).  The
+graph \(T'\) is again a finite tree with one fewer edge: acyclicity is
+inherited by subgraphs, and a path in \(T\) between two remaining vertices
+cannot use the leaf \(v\) as an internal vertex, so the unique path in \(T\)
+between them remains entirely in \(T'\).
 
-The faces of a plane drawing are precisely the connected components of this
-complement, as recorded in \(\noderef{PlaneFaceData}\).  Since the complement
-is connected, \(A.\mathrm{Face}\) has exactly one element.
+Construct the inherited drawing \(D'\) of \(T'\) by keeping the same placement
+for every remaining vertex and the same polygonal arc for every remaining
+edge.  This is an ordinary polygonal drawing.  Indeed, the injectivity of the
+remaining vertex placement is the restriction of the injectivity in
+\(\noderef{OrdinaryPolygonalDrawing}\); the endpoint condition for every
+remaining edge is the same endpoint condition it had in \(D\); and the
+no-vertex-in-edge-interior, no-three-interior-meet, transversality, and
+no-shared-nondegenerate-subarc conditions are all inherited because the
+vertices and edges of \(T'\) are subsets of the vertices and edges of \(T\).
+The inherited drawing is crossing-free: if two remaining edge interiors met at
+a crossing point, then the crossing-set specification in
+\(\noderef{OrdinaryPolygonalDrawing}\) would put the same point in
+\(D.\mathrm{crossingSet}\), contradicting \(D.\mathrm{crossingSet}\) having
+cardinality \(0\).  Thus the induction hypothesis applies to \(D'\), giving
+that \(\mathbb R^2\setminus |D'|\) is polygonally path connected.  Applying
+\(\noderef{OrdinaryDrawingImageCompact}\) to \(D'\) also gives that
+\(|D'|\) is compact.
+
+Let \(\sigma\) be the polygonal arc \(D(e)\) drawn for the deleted edge.  By
+\(\noderef{OrdinaryPolygonalDrawing}\), the two endpoints of \(\sigma\) are
+the placed points \(D(v)\) and \(D(w)\), in some order; by
+\(\noderef{PolygonalArc}\), both endpoints belong to the carrier of
+\(\sigma\).  By \(\noderef{OrdinaryDrawingImage}\), the image \(|D'|\) is the
+union of the placed remaining vertices and the carriers of the remaining edge
+arcs, while \(|D|\) is obtained by adding the deleted vertex \(D(v)\) and the
+deleted edge carrier \(\sigma\).  Since \(D(v)\in\sigma\), this gives the exact
+set identity
+\[
+  |D|=|D'|\cup \sigma .
+\]
+
+We next verify the pendant-arc attachment condition.  The point \(D(w)\) lies
+in \(|D'|\) because \(w\) is a remaining vertex, and it lies in \(\sigma\)
+because it is an endpoint of the edge \(e\).  Hence \(D(w)\in |D'|\cap\sigma\).
+There are no other points in this intersection.  First, the other endpoint
+\(D(v)\) is not in \(|D'|\): it is not the placement of a remaining vertex by
+injectivity of the vertex placement in \(\noderef{OrdinaryPolygonalDrawing}\),
+and it is not on any remaining edge arc, because a vertex placement cannot lie
+in the relative interior of any edge arc and, if it were an endpoint of a
+remaining edge, that remaining edge would be incident with the leaf \(v\).
+Second, no remaining vertex placement lies in the relative interior of
+\(\sigma\), again by the no-vertex-in-edge-interior condition applied to the
+edge \(e\).  Third, no point can lie in the relative interior of \(\sigma\) and
+also in the relative interior of a remaining edge arc: the crossing-set
+specification in \(\noderef{OrdinaryPolygonalDrawing}\) would make such a
+point a crossing of \(D\), but \(D\) is crossing-free.  Finally, if a point of
+\(\sigma\) lies on a remaining edge arc but not in that edge's relative
+interior, then it is one of that edge's endpoints, hence a remaining vertex
+placement, already handled.  Thus
+\[
+  \sigma\cap |D'|=\{D(w)\},
+\]
+and the other endpoint \(D(v)\) is outside \(|D'|\).  Combining this with
+\(|D|=|D'|\cup\sigma\), the inherited image is exactly the old drawing image
+with the deleted pendant arc removed except for its attachment point:
+\[
+  |D'|=|D|\setminus\bigl(\sigma\setminus\{D(w)\}\bigr).
+\]
+
+The hypotheses of \(\noderef{PendantArcComplementConnected}\) are therefore
+available with \(K=|D'|\) and \(\gamma=\sigma\).  The compactness of \(K\) is
+the conclusion of \(\noderef{OrdinaryDrawingImageCompact}\) for the inherited
+drawing; the set \(K^c=\mathbb R^2\setminus |D'|\) is polygonally path
+connected by the induction hypothesis; and the preceding paragraph proves
+that \(\gamma\) meets \(K\) exactly in one endpoint, with the other endpoint
+outside \(K\).  The statement of \(\noderef{PendantArcComplementConnected}\)
+allows either orientation of the arc, so it does not matter whether
+\(\sigma.\mathrm{source}\) is \(D(v)\) or \(D(w)\).  We conclude that
+\[
+  \mathbb R^2\setminus(|D'|\cup\sigma)
+\]
+is polygonally path connected.  Using the already proved identity
+\(|D|=|D'|\cup\sigma\), this is exactly the desired polygonal path
+connectedness of \(\mathbb R^2\setminus |D|\).  The induction is complete.
+
+It remains to translate this topological conclusion into the stated
+face-count conclusion for the given face data \(A\).  By
+\(\noderef{PlaneFaceData}\), the sets \(A.\mathrm{faceSet}(F)\) are precisely
+the connected components of \(\mathbb R^2\setminus |D|\), in the formal sense
+of \(\noderef{DrawingFaceComponent}\) and \(\noderef{ComplementComponent}\).
+The complement is nonempty: \(\noderef{OrdinaryDrawingImageCompact}\) makes
+\(|D|\) compact, hence bounded, so a point sufficiently far from the origin is
+outside \(|D|\).  Choose such a point \(p\).  The completeness field of
+\(\noderef{PlaneFaceData}\) for complement points gives a unique face \(F_0\)
+with \(p\in A.\mathrm{faceSet}(F_0)\).
+
+For any face \(F\), the component certificate in \(\noderef{PlaneFaceData}\)
+and \(\noderef{ComplementComponent}\) gives a point
+\(q\in A.\mathrm{faceSet}(F)\) and says that \(A.\mathrm{faceSet}(F)\) is a
+maximal connected subset of the complement.  Since the whole complement is
+polygonally path connected, it is connected; therefore the maximal connected
+subset of the complement containing \(q\) is the whole complement.  The same
+argument applies to \(F_0\).  Hence
+\[
+  A.\mathrm{faceSet}(F)=\mathbb R^2\setminus |D|
+  =A.\mathrm{faceSet}(F_0).
+\]
+The uniqueness of listed faces for a given complement component in
+\(\noderef{PlaneFaceData}\) gives \(F=F_0\).  Thus every element of the finite
+type \(A.\mathrm{Face}\) is equal to \(F_0\), and \(A.\mathrm{Face}\) has
+cardinality \(1\).
 \end{proof}
