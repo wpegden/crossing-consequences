@@ -64,24 +64,29 @@ specified.  Assume:
     corresponding to the after-\(p\) base point \(t^0_p\).  Thus the local
     package is attached in the traversal order \(e_p,E_p,s_p,C_p,t_p,F_p,f_p\)
     along the copied arc \(A\).
-    The adjacent side-pieces \(E_p\) and \(F_p\) lie in \(U_p\), and the
-    bypass tube meets this local corridor exactly at the two ports:
+    The adjacent side-pieces \(E_p\) and \(F_p\) lie in \(U_p\).  The local
+    corridor \(U_p\) is compact, and the whole package
+    \[
+      P_p:=|E_p|\cup |C_p|\cup |F_p|\cup U_p
+    \]
+    is compact.  The bypass tube meets this local corridor exactly at the two
+    ports, consecutive pieces meet exactly at their declared port, and the two
+    nonconsecutive adjacent pieces do not meet:
     \[
       |C_p|\cap U_p=\{s_p,t_p\},\qquad
       |E_p|\cap |C_p|=\{s_p\},\qquad
-      |F_p|\cap |C_p|=\{t_p\}.
+      |F_p|\cap |C_p|=\{t_p\},\qquad
+      |E_p|\cap |F_p|=\varnothing .
     \]
     The local corridor \(U_p\) and the bypass carrier \(|C_p|\) are each
     disjoint from
     \[
       |A|\cup |B|\cup |B^+|\cup H\cup Z,
     \]
-    and the whole local packages are pairwise separated: whenever
+    and the whole compact local packages are pairwise separated: whenever
     \(p\ne q\) are two points of \(X_A\cap R_\beta\),
     \[
-      \bigl(|E_p|\cup |C_p|\cup |F_p|\cup U_p\bigr)
-      \cap
-      \bigl(|E_q|\cup |C_q|\cup |F_q|\cup U_q\bigr)
+      P_p\cap P_q
       =\varnothing .
     \]
 \end{enumerate}
@@ -178,22 +183,28 @@ Write
   P_p=|E_p|\cup |C_p|\cup |F_p|\cup U_p
 \]
 for the whole \(R_\beta\)-bypass package.  Hypothesis (C8) says that the
-finitely many packages \(P_p\), \(p\in X_A\cap R_\beta\), are pairwise
-disjoint, and that \(U_p\) and \(|C_p|\) are disjoint from
+finitely many packages \(P_p\), \(p\in X_A\cap R_\beta\), are compact and
+pairwise disjoint.  It also says that \(U_p\) and \(|C_p|\) are disjoint from
 \(|A|\cup |B|\cup |B^+|\cup H\cup Z\).  Since \(|E_p|\cup |F_p|\subseteq U_p\),
-the adjacent side-pieces also avoid this forbidden old set.  For a fixed
-\(p\), (C8) supplies the local corridor \(U_p\) containing the adjacent
-side-pieces and satisfying
+the adjacent side-pieces also avoid this forbidden old set, so the whole
+package \(P_p\) avoids it.  For a fixed \(p\), (C8) supplies the local corridor
+\(U_p\) containing the adjacent side-pieces and satisfying
 \[
   |C_p|\cap U_p=\{s_p,t_p\},\qquad
   |E_p|\cap |C_p|=\{s_p\},\qquad
-  |F_p|\cap |C_p|=\{t_p\}.
+  |F_p|\cap |C_p|=\{t_p\},\qquad
+  |E_p|\cap |F_p|=\varnothing .
 \]
-Thus the bypass tube has exactly the two allowed contacts with its adjacent
-local corridor.  The only contacts by which this package will meet the
-non-bypass side-copy chain are its two outer endpoints \(e_p\) and \(f_p\);
-all nonincident ordinary pieces will be chosen outside \(P_p\), and the two
-incident ordinary pieces will end at \(e_p\) and start at \(f_p\), respectively.
+Thus the three internal pieces form a simple ordered chain from \(e_p\) to
+\(f_p\): the consecutive pairs share exactly \(s_p\) and \(t_p\), and the
+nonconsecutive pair \(E_p,F_p\) is disjoint.  The equality
+\(|C_p|\cap U_p=\{s_p,t_p\}\) is used only to exclude further meetings of the
+bypass tube with the side corridor; simplicity of the package also uses the
+explicit disjointness of \(E_p\) and \(F_p\).  The only contacts by which this
+package will meet the non-bypass side-copy chain are its two outer endpoints
+\(e_p\) and \(f_p\); all nonincident ordinary pieces will be chosen outside the
+compact obstacle \(P_p\), and the two incident ordinary pieces will end at
+\(e_p\) and start at \(f_p\), respectively.
 
 Choose small endpoint disks around \(u\) and around the terminal
 \(x,y\)-configuration.  At \(u\), the finitely many old polygonal germs have
@@ -234,11 +245,13 @@ endpoints listed in (C2), contacts with \(H\) on the relative interior of
 \(A\) are exactly the points of \(X_A\) by (C4), the remaining points of
 \(Z\cap |A|\) have just been isolated in their own disks, and (C8) makes every
 bypass package disjoint from \(|A|\): \(E_p\) and \(F_p\) lie in \(U_p\), and
-\(U_p\) is disjoint from \(|A|\).  Applying
-\(\noderef{PositiveSeparation}\) to this finite family of compact disjoint
-sets gives a positive distance.  Then \(\noderef{PolygonalArcCollar}\) gives
-a side strip along the corresponding subarc of \(A\), and we shrink that strip
-below the separation distance.
+\(U_p\) is disjoint from \(|A|\).  The compactness of each package is part of
+(C8), so these are genuine compact obstacles rather than arbitrary corridor
+sets.  Applying \(\noderef{PositiveSeparation}\) to the relevant compact subarc
+and to each compact obstacle gives positive distances; because only finitely
+many obstacles occur, take the minimum of those positive distances.  Then
+\(\noderef{PolygonalArcCollar}\) gives a side strip along the corresponding
+subarc of \(A\), and we shrink that strip below the separation distance.
 
 Inside each ordinary side-strip rectangle or bend sector, choose a straight or
 two-segment connector between the adjacent interface points.  At a point
@@ -248,14 +261,21 @@ has terminal endpoint \(e_p\), then \(E_p:e_p\to s_p\), then
 \(C_p:s_p\to t_p\), then \(F_p:t_p\to f_p\), and the following ordinary
 side-strip connector has initial endpoint \(f_p\).  The base-point
 inequalities in (C8) put these five consecutive interfaces in the order of the
-copied traversal of \(A\).  The carriers of \(E_p\) and \(F_p\) are contained
-in \(U_p\), and \(|C_p|\cap U_p=\{s_p,t_p\}\), so inserting \(C_p\) between
-those two pieces creates exactly the intended two internal concatenation
-endpoints and no other contact with the local side corridor.  Because every
-ordinary rectangle, bend sector, endpoint sector, and charged-crossing
-connector was chosen with the packages \(P_p\) included among the forbidden
-obstacles, it meets a bypass package only at its prescribed consecutive
-endpoint \(e_p\) or \(f_p\).  All these pieces meet none of
+copied traversal of \(A\).  The same hypothesis gives
+\[
+  |E_p|\cap|C_p|=\{s_p\},\qquad
+  |F_p|\cap|C_p|=\{t_p\},\qquad
+  |E_p|\cap|F_p|=\varnothing .
+\]
+Hence the prescribed package itself contributes a simple subarc of the final
+concatenation; no simplicity conclusion is being inferred merely from
+\(|C_p|\cap U_p=\{s_p,t_p\}\).  That latter equality, together with
+\(|E_p|\cup |F_p|\subseteq U_p\), says that the bypass tube has no additional
+contact with the adjacent corridor.  Because every ordinary rectangle, bend
+sector, endpoint sector, and charged-crossing connector was chosen with the
+compact packages \(P_p\) included among the forbidden obstacles, it meets a
+bypass package only at its prescribed consecutive endpoint \(e_p\) or \(f_p\).
+All these pieces meet none of
 \(|A|,|B|,|B^+|,R_\beta,H,Z\).  If a minor adjustment is needed to avoid
 accidental alignment with the finite polygonal set \(K\), apply
 \(\noderef{FinitePolygonalPerturbation}\) inside the same open region with
@@ -288,10 +308,12 @@ before-\(p\) and after-\(p\) base points along the copied traversal of \(A\).
 The equalities
 \[
   |E_p|\cap |C_p|=\{s_p\},\qquad |F_p|\cap |C_p|=\{t_p\},\qquad
-  |C_p|\cap U_p=\{s_p,t_p\}
+  |E_p|\cap |F_p|=\varnothing,\qquad |C_p|\cap U_p=\{s_p,t_p\}
 \]
-show that no additional endpoint or tube intersection is introduced at this
-bypass.  By (C8), the carrier of \(C_p\) is disjoint from \(H\), hence from
+show that the package has exactly the two internal consecutive contacts and no
+nonconsecutive \(E_p\)-\(F_p\) contact, and that no additional tube-corridor
+intersection is introduced at this bypass.  By (C8), the carrier of \(C_p\) is
+disjoint from \(H\), hence from
 \(R_\beta\), and is also disjoint from \(|A|,|B|,|B^+|\) and \(Z\).  Distinct
 \(R_\beta\)-bypass packages \(P_p\) are pairwise disjoint by (C8), and the
 charged-disk connectors for \(p\notin R_\beta\) were chosen inside pairwise
@@ -315,14 +337,20 @@ at \(e_p\), \(E_p:e_p\to s_p\), \(C_p:s_p\to t_p\),
 \(F_p:t_p\to f_p\), and ordinary connector beginning at \(f_p\), with the
 base parameters lying before, at, and after \(p\) on the same segment of
 \(A\).  Consecutive ordinary pieces share exactly their chosen interface
-endpoint.  At a bypass, the only intersections with the bypass carrier are the
-two singleton intersections
-\(|E_p|\cap |C_p|=\{s_p\}\) and \(|F_p|\cap |C_p|=\{t_p\}\), while
-\(|C_p|\cap U_p=\{s_p,t_p\}\) excludes any additional meeting with the local
-corridor.  Pairwise disjointness of the whole packages \(P_p\), together with
-the construction of all ordinary and charged pieces outside nonincident
-packages, excludes nonconsecutive contacts.  Therefore the concatenation is a
-simple polygonal arc \(B'\), by
+endpoint.  At a bypass, the only intersections among the three prescribed
+package pieces are the two consecutive singleton intersections
+\[
+  |E_p|\cap |C_p|=\{s_p\},\qquad
+  |F_p|\cap |C_p|=\{t_p\},
+\]
+and the nonconsecutive intersection \(|E_p|\cap |F_p|\) is empty.  The further
+condition \(|C_p|\cap U_p=\{s_p,t_p\}\) excludes any additional meeting between
+the bypass tube and the side-corridor part containing \(E_p\) and \(F_p\).
+Thus each bypass package is internally a simple ordered portion of the final
+arc.  Pairwise disjointness of the compact packages \(P_p\), together with the
+construction of all ordinary and charged pieces outside nonincident packages,
+excludes all nonconsecutive contacts between different portions.  Therefore the
+concatenation is a simple polygonal arc \(B'\), by
 \(\noderef{PolygonalArc}\), with source \(u\) and target \(y\).
 
 The intersection identities follow from the placement of the pieces.  The

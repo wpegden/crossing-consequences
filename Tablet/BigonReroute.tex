@@ -242,32 +242,45 @@ and whose carrier stays in the available corridor while avoiding \(H\), \(A\),
 \(B\), \(B^+\), and \(Z\).
 
 Shrink the small pieces \(E_p\) and \(F_p\) and the tube about \(C_p\) once
-more.  Let \(U_p\) be the union of these two adjacent side-piece neighborhoods
-with tiny endpoint neighborhoods at \(e_p,s_p,t_p,f_p\), excluding the
-interior of the bypass tube except at the two port points.  By the previous
-positive-separation choices, \(|E_p|\cup|F_p|\subseteq U_p\), the local
-corridor \(U_p\) is disjoint from \(A\cup B\cup B^+\cup H\cup Z\), and the
-bypass carrier meets \(U_p\) exactly in \(\{s_p,t_p\}\).  The endpoint
-neighborhoods are chosen so small that
-\(|E_p|\cap |C_p|=\{s_p\}\) and \(|F_p|\cap |C_p|=\{t_p\}\).  Thus \(C_p\) is
-not merely an obstacle-avoiding arc: the whole local package is glued to the
-ordinary side-copy chain at the outer endpoints \(e_p\) and \(f_p\), and it
-passes through the prescribed bypass ports \(s_p,t_p\).
+more.  Choose the before-\(p\) and after-\(p\) side-piece neighborhoods
+disjoint from one another, and arrange their only contacts with the bypass tube
+to be the separately controlled ports \(s_p\) and \(t_p\).  Let \(U_p\) be
+a compact polygonal control set made from these two closed side-piece
+neighborhoods and tiny closed endpoint neighborhoods at \(e_p,s_p,t_p,f_p\),
+with the interior of the bypass tube removed except at the two port points.
+By the previous positive-separation choices, \(|E_p|\cup|F_p|\subseteq U_p\),
+the compact set \(U_p\) is disjoint from \(A\cup B\cup B^+\cup H\cup Z\), and
+the bypass carrier meets \(U_p\) exactly in \(\{s_p,t_p\}\).  The endpoint
+neighborhoods and the two side-pieces are chosen so small that
+\[
+  |E_p|\cap |C_p|=\{s_p\},\qquad
+  |F_p|\cap |C_p|=\{t_p\},\qquad
+  |E_p|\cap |F_p|=\varnothing .
+\]
+The carrier of a polygonal arc is compact by \(\noderef{PolygonalArc}\), and
+\(U_p\) is compact by construction; hence
+\[
+  P_p:=|E_p|\cup |C_p|\cup |F_p|\cup U_p
+\]
+is compact.  Thus \(C_p\) is not merely an obstacle-avoiding arc: the whole
+compact local package is glued to the ordinary side-copy chain at the outer
+endpoints \(e_p\) and \(f_p\), passes through the prescribed bypass ports
+\(s_p,t_p\), and is already internally simple in the order
+\(E_p,C_p,F_p\).
 
 There are only finitely many points \(p\in X_A\cap R_\beta\).  Choose the
 base points, outer interfaces, ports, adjacent pieces, local corridors,
 collars, and connector arcs successively, each time shrinking by
 \(\noderef{PositiveSeparation}\).  At the \(p\)-th choice, include all
-previously chosen package carriers
-\(|E_q|\cup |C_q|\cup |F_q|\cup U_q\), all charged crossing disks, all endpoint
+previously chosen compact package carriers
+\(P_q=|E_q|\cup |C_q|\cup |F_q|\cup U_q\), all charged crossing disks, all endpoint
 tubes, and all ordinary side-strip or bend control pieces not incident to
 \(e_p\) or \(f_p\) among the forbidden compact pieces.  Reserve only the two
 declared outer endpoints for the neighboring ordinary side-strip pieces.  This
-gives pairwise disjoint local packages
-\(|E_p|\cup |C_p|\cup |F_p|\cup U_p\), and each such package avoids the
-ordinary side-copy control pieces except at the prescribed consecutive
-endpoints \(e_p\) and \(f_p\).  These ordered port packages are exactly the
-strengthened bypass data in \(\noderef{PuncturedArcSideCopy}\).
+gives pairwise disjoint compact local packages \(P_p\), and each such package
+avoids the ordinary side-copy control pieces except at the prescribed
+consecutive endpoints \(e_p\) and \(f_p\).  These ordered, compact port packages
+are exactly the strengthened bypass data in \(\noderef{PuncturedArcSideCopy}\).
 
 All hypotheses of \(\noderef{PuncturedArcSideCopy}\) now hold for
 \(A_0,B_0,B^+_0\), the sets \(R_\beta,H,Z\), the presentations \(K,K_\beta\),

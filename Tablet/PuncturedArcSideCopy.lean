@@ -142,6 +142,12 @@ lemma PuncturedArcSideCopy
                                                     ((BypassEntryArc p).carrier ∪
                                                         (BypassExitArc p).carrier) ⊆
                                                       BypassLocalCorridor p ∧
+                                                    IsCompact (BypassLocalCorridor p) ∧
+                                                    IsCompact
+                                                      ((BypassEntryArc p).carrier ∪
+                                                        (BypassArc p).carrier ∪
+                                                          (BypassExitArc p).carrier ∪
+                                                            BypassLocalCorridor p) ∧
                                                     (BypassArc p).carrier ∩
                                                         BypassLocalCorridor p =
                                                       ({BypassSource p,
@@ -156,6 +162,11 @@ lemma PuncturedArcSideCopy
                                                     (BypassExitArc p).carrier ∩
                                                         (BypassArc p).carrier =
                                                       ({BypassTarget p} :
+                                                        Set (EuclideanSpace ℝ
+                                                          (Fin 2))) ∧
+                                                    (BypassEntryArc p).carrier ∩
+                                                        (BypassExitArc p).carrier =
+                                                      (∅ :
                                                         Set (EuclideanSpace ℝ
                                                           (Fin 2))) ∧
                                                     BypassLocalCorridor p ∩
