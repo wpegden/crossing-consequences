@@ -1,3 +1,4 @@
+import Tablet.DeletedEdgeComplementComponents
 import Tablet.PlaneFaceData
 import Tablet.DrawingFaceComponent
 import Tablet.ComplementComponent

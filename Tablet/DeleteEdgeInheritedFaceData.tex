@@ -34,209 +34,105 @@ edges, viewed as edges of \(G\), witness membership in
 \(D.\operatorname{crossingSet}\).  Since \(D\) is crossing-free, the latter
 set is empty, and therefore \(D_{\rm del}\) is crossing-free.
 
-It remains to construct the full face-data package for the deleted drawing,
-not merely to assert that some old faces have merged.  Let
-\(\gamma=D(e)\) and let \(\gamma^\circ\) denote the relative interior of this
-polygonal arc.  By \(\noderef{OrdinaryDrawingImage}\),
-\(|D|\) is the union of the vertex placements and the carriers of all edge
-arcs, while \(|D_{\rm del}|\) is the union of the same vertex placements and
-the carriers of all edge arcs except \(e\).  The ordinary-drawing conditions
-and \(D.\operatorname{crossingSet}.\operatorname{card}=0\) imply that no
-vertex placement and no remaining edge carrier meets \(\gamma^\circ\): a
-vertex in \(\gamma^\circ\) is forbidden by the vertex--edge incidence field of
-\(\noderef{OrdinaryPolygonalDrawing}\), a transverse meeting with a remaining
-edge would be a crossing, and a nondegenerate overlap with a remaining edge is
-forbidden by the no-shared-subarc field.  Therefore the only points removed
-from the old drawing image are precisely the points of the deleted relative
-interior:
+It remains to assemble face data for \(D_{\rm del}\).  Choose one orientation
+\(d\) of the deleted edge \(e\).  Apply
+\(\noderef{DeletedEdgeComplementComponents}\) to \(D\), \(A\), \(e\), the
+restricted drawing \(D_{\rm del}\), and this orientation.  The restriction
+hypotheses required there are exactly the same vertex-placement equality and
+edge-arc comparison just built into \(D_{\rm del}\).  The lemma supplies a
+finite new face type \(\operatorname{Face}_{\rm del}\), a map
 \[
-  |D_{\rm del}|=|D|\setminus \gamma^\circ,
-  \qquad
-  \mathbb R^2\setminus |D_{\rm del}|
-  =
-  \bigl(\mathbb R^2\setminus |D|\bigr)\cup \gamma^\circ .
+  \operatorname{faceSet}_{\rm del}:
+  \operatorname{Face}_{\rm del}\to\mathcal P(\mathbb R^2),
 \]
-The union on the right is disjoint, because \(\gamma^\circ\subset |D|\).
+and a quotient map from the old faces together with the deleted open arc to
+\(\operatorname{Face}_{\rm del}\).  Its conclusion says that these sets are
+exactly the connected components of
+\(\mathbb R^2\setminus |D_{\rm del}|\), that every component occurs uniquely,
+and that every point of the deleted complement belongs to a unique one of
+them.  We use these supplied objects as the
+\(\operatorname{Face}\), \(\operatorname{faceSet}\),
+\(\operatorname{face\_component}\), \(\operatorname{faces\_complete}\), and
+\(\operatorname{complement\_point\_face}\) fields of \(A_{\rm del}\).
 
-We now explicitly classify the connected components of this new complement.
-Choose one orientation \(d\) of the edge \(e\); the reverse orientation is
-\(\bar d\).  The side-strip fields of \(A\) give two old faces
-\[
-  F_L=A.\operatorname{leftFace}(d),
-  \qquad
-  F_R=A.\operatorname{leftFace}(\bar d),
-\]
-and \(\noderef{PlaneFaceData}\) gives
-\[
-  A.\operatorname{leftSideStrip}(d)\subseteq A.\operatorname{faceSet}(F_L),
-  \qquad
-  A.\operatorname{leftSideStrip}(\bar d)\subseteq
-  A.\operatorname{faceSet}(F_R).
-\]
-These two faces may coincide; the construction does not require the edge to
-be a non-bridge.
-
-Form a finite auxiliary graph \(\Lambda\).  Its vertices are the old faces
-\(A.\operatorname{Face}\) together with one additional vertex \(*\)
-representing the deleted open arc \(\gamma^\circ\).  The only auxiliary edges
-join \(*\) to \(F_L\) and to \(F_R\), with duplicate edges ignored if
-\(F_L=F_R\).  Since \(A.\operatorname{Face}\) is finite by
-\(\noderef{PlaneFaceData}\), the set of connected components of \(\Lambda\) is
-finite.  This finite set will be the new face type.
-
-For a component \(Q\) of \(\Lambda\), define its candidate face set \(U_Q\) by
-\[
-  U_Q=
-  \bigcup_{\substack{F\in A.\operatorname{Face}\\ F\in Q}}
-       A.\operatorname{faceSet}(F)
-  \ \cup\
-  \begin{cases}
-    \gamma^\circ,& *\in Q,\\
-    \varnothing,& *\notin Q,
-  \end{cases}
-\]
-where the first case means that the auxiliary vertex \(*\) belongs to the
-component \(Q\).  More explicitly, \(U_Q\) is the union of all old face sets
-whose old-face vertices lie in \(Q\), and it also includes the deleted arc
-interior exactly when \(Q\) is the auxiliary component containing \(*\).
-
-Each \(U_Q\) is nonempty.  If \(Q\) contains an old-face vertex, then the
-corresponding old face set is nonempty by
-\(\noderef{PlaneFaceData}\), \(\noderef{DrawingFaceComponent}\), and
-\(\noderef{ComplementComponent}\).  The component containing \(*\) also
-contains old-face vertices, because \(*\) is joined by definition to
-\(F_L\) and to \(F_R\).  Thus the \(*\)-component is not represented by the
-arc alone.
-
-Each \(U_Q\) is contained in
-\(\mathbb R^2\setminus |D_{\rm del}|\).  Old face sets are contained in
-\(\mathbb R^2\setminus |D|\), hence in the larger deleted complement by the
-image formula above.  The set \(\gamma^\circ\) is also in the deleted
-complement, again by that formula.
-
-Each \(U_Q\) is connected.  Old face sets are connected by the component
-certificate in \(\noderef{PlaneFaceData}\).  The relative interior
-\(\gamma^\circ\) is connected because \(\gamma\) is a polygonal arc in
-\(\noderef{OrdinaryPolygonalDrawing}\) and \(\noderef{PolygonalArc}\).  If
-\(*\) is adjacent to \(F_L\), the collar from
-\(\noderef{PolygonalArcCollar}\) supplies a connected local strip crossing the
-deleted arc whose left side lies in
-\(A.\operatorname{faceSet}(F_L)\) and whose middle contains points of
-\(\gamma^\circ\); hence
-\(A.\operatorname{faceSet}(F_L)\cup\gamma^\circ\) is connected.  The same
-argument applies to \(F_R\).  Since every auxiliary path in \(Q\) is made from
-these adjacencies, the finite union \(U_Q\) is connected.
-
-The key point is maximality.  We prove that a polygonal path in the deleted
-complement cannot move from one \(U_Q\) to another.  Let \(\pi\) be such a
-path.  Intersect the finite polygonal carrier of \(\pi\) with the finite
-polygonal carrier \(\gamma\).  After subdividing \(\pi\) at all endpoints of
-common subsegments and at all isolated intersection points, the resulting
-ordered subpaths have the following form.  A subpath disjoint from
-\(\gamma^\circ\) lies in
-\(\mathbb R^2\setminus |D|\), because it is already outside
-\(|D_{\rm del}|\) and avoids the only part of \(|D|\) absent from
-\(|D_{\rm del}|\).  Its carrier is connected, so the
-\(\operatorname{complement\_point\_face}\) uniqueness and component maximality
-fields of \(\noderef{PlaneFaceData}\) put it in a single old face set.  A
-subpath contained in \(\gamma^\circ\), and an isolated subdividing point lying
-on \(\gamma^\circ\), is recorded as the auxiliary atom \(*\).  At an endpoint
-where a subpath in the old complement meets such a deleted-arc piece, the
-local collar description of \(\noderef{PolygonalArcCollar}\) says that a
-sufficiently small punctured neighborhood in the old complement lies on one of
-the two side strips of the oriented edge; by the containment fields above, the
-old face involved is therefore \(F_L\) or \(F_R\).  Thus every transition in
-the ordered list of atoms is either no change inside one old face, motion
-inside the \(*\)-atom, or one of the auxiliary adjacencies \(*\)--\(F_L\) and
-\(*\)--\(F_R\).
-Consequently the entire path remains inside the single \(U_Q\) determined by
-the atom containing its starting point.
-
-Now let \(C\) be a connected component of
-\(\mathbb R^2\setminus |D_{\rm del}|\) which meets \(U_Q\).  The complement is
-open by \(\noderef{OrdinaryDrawingImageComplementOpen}\), and
-\(\noderef{OpenConnectedComponentPolygonallyConnected}\) turns the component
-definition of \(\noderef{ComplementComponent}\) into polygonal path
-connectedness of \(C\).  For any \(z\in C\), choose a point
-\(z_0\in C\cap U_Q\) and a polygonal path in \(C\) from \(z_0\) to \(z\).  The
-path-classification paragraph shows \(z\in U_Q\).  Hence \(C\subseteq U_Q\).
-Since \(U_Q\) is itself nonempty, connected, and contained in the deleted
-complement, maximality of \(C\) also gives \(U_Q\subseteq C\).  Therefore
-\(C=U_Q\).  This proves that every \(U_Q\) is exactly one connected component
-of the deleted complement and that every connected component meeting it is the
-same set.
-
-It remains only to check that the listed sets cover the deleted complement
-uniquely.  Let \(y\in\mathbb R^2\setminus |D_{\rm del}|\).  By the image
-formula, either \(y\in\mathbb R^2\setminus |D|\), or
-\(y\in\gamma^\circ\).  In the first case,
-\(\noderef{PlaneFaceData}\) gives a unique old face \(F\) with
-\(y\in A.\operatorname{faceSet}(F)\), and then \(y\) lies in the unique
-\(U_Q\) whose auxiliary component contains \(F\).  In the second case, \(y\)
-lies in the unique \(U_Q\) whose auxiliary component contains \(*\).  The two
-cases are disjoint, old face membership is unique by
-\(\operatorname{complement\_point\_face}\), and auxiliary components are
-disjoint.  Therefore every deleted-complement point lies in a unique listed
-candidate.  Combining this uniqueness with the component equality just proved
-gives precisely the \(\operatorname{faces\_complete}\) and
-\(\operatorname{complement\_point\_face}\) fields required by
-\(\noderef{PlaneFaceData}\).
-
-The dart, arc, side-strip, and local vertex fields are inherited from the old
-face data after deleting the two darts of \(e\).  For a remaining dart \(d\),
-use the same underlying edge, the same oriented polygonal arc, and the same
-left and right side strips as in \(A\).  These strips are still contained in
-the deleted-drawing complement because deleting an edge only enlarges the
-complement.  The old containment of the left strip in an old face, together
-with the component construction above, gives the new left face containing that
-strip.  The side-strip data itself is the same
-\(\noderef{PolygonalSideStrips}\) data used in \(A\).
+The dart, arc, side-strip, and left-face fields are inherited for all
+remaining darts.  A dart of \(G_{\rm del}\) is a dart of \(G\) whose underlying
+edge is not \(e\).  For such a dart, use the same underlying edge in \(G\), the
+same oriented polygonal arc, and the same side-strip data as in
+\(\noderef{PlaneFaceData}\).  The source, target, and carrier equalities are
+the old equalities, transported through the edge-arc comparison for
+\(D_{\rm del}\).  The side-strip data remains valid because
+\(\noderef{PolygonalSideStrips}\) is attached to the same oriented arc.  The
+old left strip is contained in an old face set; the quotient and membership
+formula supplied by \(\noderef{DeletedEdgeComplementComponents}\) place that
+old face set inside the corresponding new face set.  This gives the new
+\(\operatorname{leftFace}\) and the containment of the left side strip in its
+new face.
 
 At a vertex not incident with \(e\), all incident darts are unchanged.  Use the
 same local disk radius, radial germs, nonzero germ directions, clockwise order,
-turn measurements, successor, and successor sectors as in \(A\).  The local
-identity saying that the drawing inside the disk is exactly the vertex point
-and the incident radial germs remains literally the same.
+clockwise turn function, successor, and successor sectors as in
+\(\noderef{PlaneFaceData}\).  The local identity saying that the drawing in
+the disk is exactly the vertex point together with the incident radial germs is
+literally the old identity, because neither the vertex nor any incident edge
+has been removed.
 
 At an endpoint of \(e\), shrink the old local disk if necessary and remove
 from the finite list of incident germs the single germ belonging to the
 deleted dart with that tail.  No new germ is introduced.  The remaining germs
 are pairwise disjoint away from the vertex and are still exactly the drawing
 inside the smaller disk, because the only removed part of the drawing in that
-disk is the deleted germ.  The clockwise order and turn measurements are the
-old cyclic order with that deleted germ omitted; the next-germ map sends each
-remaining germ to the first remaining germ encountered in the old clockwise
-order.  Positivity of turns, the full-turn characterization, and the
-first-after property are inherited from the corresponding finite cyclic order
-in \(A\).
+disk is the deleted germ.  The new germ-direction and radial-germ fields are
+the old ones restricted to the remaining incident darts.  The equality with an
+open segment, the containment in the dart arc, and nonzero direction all follow
+from the corresponding old fields in \(\noderef{PlaneFaceData}\).
+
+The clockwise order at such an endpoint is the old finite cyclic order with
+the deleted germ omitted.  The new next-germ map sends a remaining germ to the
+first remaining germ encountered after it in the old clockwise order.  If it is
+the only remaining germ, it is fixed.  Otherwise the first-after property,
+positivity of turns, the upper bound by one full turn, and the characterization
+of a full turn are inherited from the old finite cyclic order by deleting one
+element: every remaining competitor is also an old competitor, and any old
+germs skipped by the new next-germ map are precisely the deleted germ.  Thus
+the \(\operatorname{clockwiseNext}\), \(\operatorname{clockwiseTurn}\), and
+single-incident clauses in \(A_{\rm del}\) are obtained from the corresponding
+clauses of \(A\).
 
 The global successor of a remaining dart is then defined from this new local
 clockwise-next map at its head, exactly as in \(\noderef{PlaneFaceData}\).  If
 the reverse germ is now the only remaining incident germ, the single-incident
-successor clause is immediate.  Otherwise, the successor sector is the open
-sector in the shrunken local disk between the reverse germ and the next
-remaining germ.  This sector is open, connected, contained in the deleted
-drawing complement, disjoint from every remaining radial germ, and meets the
-left side strips of the dart and of its successor.  If the deleted germ lies
-between these two remaining germs in the old cyclic order, the new sector is
-the union of finitely many old sectors together with the deleted radial-germ
-region; deleting the edge places that radial region in the complement, so the
-union is still an open connected subset of the deleted complement.
+successor clause gives the reverse dart.  Otherwise, the successor sector is
+the open sector in the shrunken local disk between the reverse germ and the
+next remaining germ.  If the deleted germ is not between these two remaining
+germs in the old order, this is one of the old successor sectors.  If the
+deleted germ is between them, the new sector is the finite union of the old
+sectors swept across while passing over the deleted germ, together with the
+deleted radial-germ region itself.  Deleting \(e\) puts that radial-germ region
+in \(\mathbb R^2\setminus |D_{\rm del}|\), and the image identity from
+\(\noderef{DeletedEdgeComplementComponents}\) keeps every old sector in the
+new complement.  Hence the new sector is open, connected, contained in the
+local disk and in the deleted complement, disjoint from every remaining radial
+germ, and it meets the two left side strips required by the successor-sector
+field.
 
-The strengthened vertex-sector coverage field is checked in the same local
-case distinction.  Let \(y\) be a point of the punctured local complement of
-the deleted drawing near a non-isolated vertex.  If \(y\) was already outside
-the old drawing, the coverage field of \(A\) places \(y\) in an old sector.
-If that sector does not use the deleted germ, use it unchanged.  If it abuts
-the deleted germ, enlarge it across the deleted germ until the next remaining
-germ, as in the previous paragraph.  If \(y\) lies on the deleted germ itself,
-then \(y\) lies in exactly that enlarged sector.  Thus every point in the
-punctured local complement is covered by a successor sector meeting the two
-appropriate side strips and disjoint from all remaining radial germs.
+The vertex-sector coverage field is checked in the same local cases.  Let
+\(y\) be a point of the punctured local complement of the deleted drawing near
+a non-isolated vertex.  If the vertex is not incident with \(e\), the old
+coverage field applies unchanged.  If the vertex is an endpoint of \(e\) and
+\(y\) was already outside the old drawing, the old coverage field places
+\(y\) in an old sector.  If that sector does not use the deleted germ, keep it.
+If it abuts the deleted germ, enlarge it across the deleted germ until the next
+remaining germ, as in the previous paragraph.  If \(y\) lies on the deleted
+germ itself, then \(y\) lies in exactly that enlarged sector.  In all cases the
+sector is contained in the deleted complement, meets the two appropriate side
+strips, and is disjoint from all remaining radial germs.
 
 Finally define the face degree of a new face to be the number of remaining
 darts whose new left face is that face.  The equality between this number and
 the cardinality of the corresponding subtype of darts is then true by
-definition.  All fields required by \(\noderef{PlaneFaceData}\) have now been
-constructed for \(D_{\rm del}\), so the desired \(A_{\rm del}\) exists.
+definition.  Combining the face-component fields supplied by
+\(\noderef{DeletedEdgeComplementComponents}\) with the inherited and rebuilt
+dart, local-order, successor-sector, coverage, and degree fields gives the
+desired \(A_{\rm del}:\operatorname{PlaneFaceData}(G_{\rm del},D_{\rm del})\).
 \end{proof}

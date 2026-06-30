@@ -1,0 +1,218 @@
+\begin{lemma}
+Let \(G\) be a finite graph with a crossing-free ordinary polygonal drawing
+\(D\), let \(A\) be face data for \(D\), and let \(e\) be an edge of \(G\).
+Put \(G_{\rm del}=G-e\).  Suppose \(D_{\rm del}\) is the restricted drawing
+of \(G_{\rm del}\): it has the same vertex placements as \(D\), and every
+edge of \(G_{\rm del}\) is drawn by the same polygonal arc as the
+corresponding non-\(e\) edge of \(G\).  Choose an orientation \(d\) of \(e\),
+write
+\[
+  \gamma=D(e), \qquad \gamma^\circ=\gamma.\operatorname{relativeInterior},
+\]
+and set
+\[
+  F_L=A.\operatorname{leftFace}(d),\qquad
+  F_R=A.\operatorname{leftFace}(d^{\rm symm}).
+\]
+
+Then the components of
+\(\mathbb R^2\setminus |D_{\rm del}|\) are exactly the following candidate
+sets.  Form the finite auxiliary graph \(\Lambda\) whose vertices are the old
+faces \(A.\operatorname{Face}\) together with one extra vertex \(*\)
+representing \(\gamma^\circ\), and whose only edges join \(*\) to \(F_L\) and
+to \(F_R\), with duplicate adjacency ignored when \(F_L=F_R\).  Let
+\(\operatorname{Face}_{\rm del}\) be the set of connected components of
+\(\Lambda\), and let
+\[
+  q:\{\ast\}\sqcup A.\operatorname{Face}\to
+    \operatorname{Face}_{\rm del}
+\]
+send an auxiliary vertex to its component.  Thus
+\[
+  q(x)=q(y)
+  \quad\Longleftrightarrow\quad
+  x=y\ \text{or both }x,y\text{ lie in }\{\ast,F_L,F_R\}.
+\]
+For \(Q\in\operatorname{Face}_{\rm del}\), define
+\[
+  U_Q=
+  \bigcup_{\substack{F\in A.\operatorname{Face}\\ q(F)=Q}}
+    A.\operatorname{faceSet}(F)
+  \ \cup\
+  \begin{cases}
+    \gamma^\circ,&q(\ast)=Q,\\
+    \varnothing,&q(\ast)\ne Q.
+  \end{cases}
+\]
+The set \(\operatorname{Face}_{\rm del}\) is finite, each \(U_Q\) is a
+component of \(\mathbb R^2\setminus |D_{\rm del}|\), every component occurs
+as a unique \(U_Q\), and every point of
+\(\mathbb R^2\setminus |D_{\rm del}|\) belongs to a unique \(U_Q\).  Moreover
+\[
+  \mathbb R^2\setminus |D_{\rm del}|
+  =
+  \bigl(\mathbb R^2\setminus |D|\bigr)\cup\gamma^\circ .
+\]
+\end{lemma}
+\begin{proof}
+First identify the new drawing image.  By
+\(\noderef{OrdinaryDrawingImage}\), \(|D|\) is the union of all old vertex
+placements and all old edge carriers.  The restriction hypotheses on
+\(D_{\rm del}\) say that \(|D_{\rm del}|\) is the union of the same vertex
+placements and the same edge carriers for all edges except \(e\).  The
+endpoints of \(\gamma\) remain in the image, because they are vertex
+placements.  Thus deleting the edge can remove at most the relative interior
+\(\gamma^\circ\).
+
+Conversely, no point of \(\gamma^\circ\) remains in
+\(|D_{\rm del}|\).  A vertex point on \(\gamma^\circ\) is excluded by the
+vertex--edge interior condition in \(\noderef{OrdinaryPolygonalDrawing}\).
+If a remaining edge carrier meets \(\gamma^\circ\) at a non-endpoint point of
+that remaining edge, then \(\operatorname{crossingSet\_spec}\) puts the point
+in \(D.\operatorname{crossingSet}\); the hypothesis
+\(D.\operatorname{crossingSet}.\operatorname{card}=0\) makes this impossible.
+If a remaining edge shares a nondegenerate subarc with \(\gamma\), the
+\(\operatorname{no\_shared\_nondegenerate\_subarc}\) field of
+\(\noderef{OrdinaryPolygonalDrawing}\) is violated.  If the meeting point is
+an endpoint of the remaining edge, it is again a vertex point lying in the
+interior of \(e\), already excluded.  Hence
+\[
+  |D_{\rm del}|=|D|\setminus\gamma^\circ
+\]
+and therefore
+\[
+  \mathbb R^2\setminus |D_{\rm del}|
+  =
+  \bigl(\mathbb R^2\setminus |D|\bigr)\cup\gamma^\circ .
+\]
+The two pieces in this union are disjoint, since
+\(\gamma^\circ\subseteq |D|\).
+
+The auxiliary graph \(\Lambda\) is finite because
+\(\noderef{PlaneFaceData}\) makes \(A.\operatorname{Face}\) finite.  Its
+connected components therefore form a finite type, and the quotient map
+\(q\) is surjective.  Since the only nontrivial adjacencies are
+\(\ast\)--\(F_L\) and \(\ast\)--\(F_R\), two auxiliary vertices have the same
+image under \(q\) exactly when they are equal or both belong to
+\(\{\ast,F_L,F_R\}\).  This is still correct when \(F_L=F_R\); then the
+component containing \(\ast\) has only the one old face vertex \(F_L\).
+
+For each auxiliary component \(Q\), define \(U_Q\) by the displayed formula.
+It is nonempty.  If \(Q\) contains an old face \(F\), then
+\(A.\operatorname{faceSet}(F)\) is nonempty because the
+\(\operatorname{face\_component}\) field of \(\noderef{PlaneFaceData}\),
+together with \(\noderef{DrawingFaceComponent}\) and
+\(\noderef{ComplementComponent}\), says that it is a complement component.  If
+\(Q\) is the component containing \(\ast\), then \(Q\) also contains \(F_L\)
+and \(F_R\) by construction, so it again contains a nonempty old face set.
+
+Each \(U_Q\) is contained in
+\(\mathbb R^2\setminus |D_{\rm del}|\).  Old face sets are contained in
+\(\mathbb R^2\setminus |D|\) by the same component certificate from
+\(\noderef{PlaneFaceData}\), and the image identity above puts them in the
+deleted complement.  The set \(\gamma^\circ\) is in the deleted complement by
+the image identity.
+
+We next prove connectedness.  Every old face set is connected by
+\(\noderef{PlaneFaceData}\), \(\noderef{DrawingFaceComponent}\), and
+\(\noderef{ComplementComponent}\).  The relative interior of the polygonal arc
+\(\gamma\) is connected by \(\noderef{PolygonalArc}\): it is the finite chain
+of the open subsegments between consecutive vertices, with adjacent subsegments
+meeting at the intermediate bend points, and the simplicity conditions prevent
+unintended breaks.
+
+It remains to check that the star piece attaches to exactly the two old side
+faces.  The side-strip data in \(\noderef{PlaneFaceData}\), together with
+\(\noderef{PolygonalSideStrips}\), gives a collar of the oriented arc \(d\)
+whose left strip is contained in \(A.\operatorname{faceSet}(F_L)\).  Applying
+the same data to \(d^{\rm symm}\) gives the opposite side, contained in
+\(A.\operatorname{faceSet}(F_R)\).  At an interior point of a straight segment
+of \(\gamma\), a sufficiently small rectangle from the collar is split by the
+arc into two open half-rectangles, one lying in the \(F_L\) side and one in
+the \(F_R\) side.  At an interior bend point, the bend sector in the collar
+joins the incoming and outgoing half-rectangles on the same side, so the left
+side remains attached to \(F_L\) and the right side remains attached to
+\(F_R\) through the bend.  Near the endpoints, the tapering endpoint wedges of
+the collar approach the endpoint but do not pass around it, so no third face is
+introduced at the endpoint.  Thus
+\[
+  A.\operatorname{faceSet}(F_L)\cup\gamma^\circ
+  \quad\text{and}\quad
+  A.\operatorname{faceSet}(F_R)\cup\gamma^\circ
+\]
+are connected subsets of the deleted complement, and no old face other than
+\(F_L\) or \(F_R\) locally meets \(\gamma^\circ\).
+
+Now follow an auxiliary path inside \(Q\).  Consecutive old-face vertices in
+\(\Lambda\) can only be connected through \(\ast\), and the preceding paragraph
+shows that the corresponding old face set is connected to
+\(\gamma^\circ\) inside the deleted complement exactly for \(F_L\) and
+\(F_R\).  A finite union of connected sets whose intersection graph is
+connected is connected.  Therefore \(U_Q\) is connected.
+
+The maximality and uniqueness argument is the finite path-classification step
+from the paper.  Let \(\pi\) be a polygonal path whose carrier lies in
+\(\mathbb R^2\setminus |D_{\rm del}|\).  We claim that the auxiliary vertices
+encountered by \(\pi\) all lie in one component of \(\Lambda\).  If an
+endpoint of \(\pi\) lies on \(\gamma^\circ\), first attach an arbitrarily
+short collar path inside \(F_L\cup\gamma^\circ\) or inside
+\(F_R\cup\gamma^\circ\) from that endpoint to a nearby point of the
+corresponding old side face; this changes only by an allowed
+\(\ast\)--side-face adjacency.  After doing this at the two ends if necessary,
+the endpoints are in old face sets and not on the deleted arc.
+
+Apply \(\noderef{FinitePolygonalPerturbation}\) in the open set
+\(\mathbb R^2\setminus |D_{\rm del}|\), with the finite polygonal set
+\(\gamma\), and with endpoints fixed.  We may replace the middle part of
+\(\pi\) by a polygonal path in the same deleted complement whose meetings with
+\(\gamma^\circ\) are finite, transverse, and avoid the endpoints and bend
+vertices of \(\gamma\).  List these meetings in order along the path.  Between
+two consecutive meetings the path is disjoint from \(\gamma^\circ\); since it
+is outside \(|D_{\rm del}|\), the image identity says it is outside
+\(|D|\).  Its carrier is connected, and the
+\(\operatorname{complement\_point\_face}\) field of \(\noderef{PlaneFaceData}\)
+therefore places that whole subpath in a single old face set.  At a transverse
+meeting with \(\gamma^\circ\), the local collar rectangle just described says
+that the path passes from one of the two side faces \(F_L,F_R\) to the other
+side face, or enters or leaves the \(\ast\)-piece.  There is no local route
+from \(\gamma^\circ\) to any third old face.  Hence the ordered list of atoms
+along the path changes only by equality inside one old face, by motion along
+\(\ast\), or by one of the two auxiliary adjacencies
+\(\ast\)--\(F_L\) and \(\ast\)--\(F_R\).  All atoms encountered by \(\pi\) are
+therefore in one connected component of \(\Lambda\).
+
+We use this path classification to prove that the sets \(U_Q\) are exactly the
+connected components of the deleted complement.  Let \(C\) be a connected
+component, in the sense of \(\noderef{ComplementComponent}\), of
+\(\mathbb R^2\setminus |D_{\rm del}|\), and suppose \(C\cap U_Q\ne\varnothing\).
+The deleted complement is open by
+\(\noderef{OrdinaryDrawingImageComplementOpen}\), and
+\(\noderef{OpenConnectedComponentPolygonallyConnected}\) says that \(C\) is
+polygonally path connected.  Choose \(z_0\in C\cap U_Q\).  For any
+\(z\in C\), take a polygonal path in \(C\) from \(z_0\) to \(z\).  The previous
+paragraph says that \(z\) lies in the same candidate set \(U_Q\) as \(z_0\).
+Thus \(C\subseteq U_Q\).  Since \(U_Q\) is nonempty, connected, and contained
+in the deleted complement, the maximality clause in
+\(\noderef{ComplementComponent}\) applied to \(C\) gives \(U_Q\subseteq C\).
+Therefore \(C=U_Q\).  Conversely, this equality shows that each \(U_Q\) is a
+connected component.
+
+Finally prove point coverage and uniqueness.  Let
+\(y\in\mathbb R^2\setminus |D_{\rm del}|\).  By the image identity, either
+\(y\in\mathbb R^2\setminus |D|\) or \(y\in\gamma^\circ\).  In the first case,
+\(\noderef{PlaneFaceData}\) gives a unique old face \(F\) with
+\(y\in A.\operatorname{faceSet}(F)\), and then \(y\in U_{q(F)}\).  In the
+second case, \(y\in U_{q(\ast)}\).  The two cases are disjoint.  Old face
+membership is unique by the
+\(\operatorname{complement\_point\_face}\) field of
+\(\noderef{PlaneFaceData}\), and auxiliary components are disjoint by
+definition of \(q\).  Hence \(y\) lies in exactly one \(U_Q\).
+
+The membership formula defining \(U_Q\), the finiteness of the auxiliary
+component set, the component equality just proved, the unique occurrence of
+each component, and the unique point membership are precisely the
+\(\operatorname{faceSet}\), \(\operatorname{face\_component}\),
+\(\operatorname{faces\_complete}\), and
+\(\operatorname{complement\_point\_face}\) data asserted in the Lean
+statement.
+\end{proof}
