@@ -6,15 +6,32 @@ Let \(G\) be a finite simple graph with \(n\ge1\) vertices and \(e\) edges.  If
 \]
 \end{theorem}
 \begin{proof}
-By \(\noderef{RandomizedCrossingBound}\), the same hypotheses give the
-stronger estimate
+Put \(p=4n/e\).  By \(\noderef{RandomizedCrossingBound}\), the randomized
+sampling argument gives
+\[
+  p^2e-3pn\le p^4\operatorname{cr}(G).
+\]
+Since \(n\ge1\) and \(e\ge4n\), both \(n\) and \(e\) are positive, and therefore
+\(p=4n/e\) is positive.  Direct substitution gives
+\[
+  p^2e-3pn
+    =\frac{16n^2}{e}-\frac{12n^2}{e}
+    =\frac{4n^2}{e},
+  \qquad
+  p^4=\frac{256n^4}{e^4}.
+\]
+Thus
+\[
+  \frac{4n^2}{e}\le
+  \frac{256n^4}{e^4}\operatorname{cr}(G).
+\]
+Multiplying by the positive quantity \(e^4/(256n^4)\) yields
 \[
   \operatorname{cr}(G)\ge \frac{e^3}{64n^2}.
 \]
-Since \(n\ge1\) and \(e\ge4n\), both \(n\) and \(e\) are positive.  Therefore
-\(e^3/n^2\ge0\), and \(64<100\) implies
+Finally, \(e^3/n^2\ge0\) and \(64<100\), so
 \[
   \frac{e^3}{100n^2}\le \frac{e^3}{64n^2}.
 \]
-Combining the two inequalities proves the stated crossing lemma.
+The last two displayed inequalities prove the stated crossing lemma.
 \end{proof}
