@@ -1,4 +1,5 @@
 import Tablet.UnitCircleIncidenceCount
+import Tablet.UnitCircle
 import Tablet.unitDist
 
 open Classical

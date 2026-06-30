@@ -5,6 +5,54 @@ For every finite set \(P\subset\mathbb{R}^2\), the number of incidences between 
 \]
 \end{lemma}
 \begin{proof}
-SKETCH:
-Unfold \(\noderef{UnitCircleIncidenceCount}\) and \(\noderef{unitDist}\). Each unordered unit-distance pair \(\{p,q\}\) contributes exactly the two ordered circle incidences \((p,q)\) and \((q,p)\), and no other ordered pair contributes. Thus the ordered incidence count is exactly twice the unordered unit-distance count.
+Let \(S\) be the set of ordered pairs \((p,q)\in P\times P\) such
+that \(q\in\operatorname{UnitCircle}(p)\).  By
+\(\noderef{UnitCircleIncidenceCount}\),
+\(\operatorname{UnitCircleIncidenceCount}(P)=|S|\).  By
+\(\noderef{UnitCircle}\), the condition
+\(q\in\operatorname{UnitCircle}(p)\) is exactly
+\(\operatorname{dist}(q,p)=1\), and by symmetry of the Euclidean
+distance this is equivalent to \(\operatorname{dist}(p,q)=1\).
+Thus \(S\) is exactly the set of ordered pairs \((p,q)\in P\times P\)
+with \(\operatorname{dist}(p,q)=1\).
+
+No diagonal pair belongs to \(S\).  Indeed, if \(p=q\), then
+\(\operatorname{dist}(p,q)=\operatorname{dist}(p,p)=0\), whereas a
+member of \(S\) has distance \(1\).  Hence \(S\) is the same set as the
+ordered off-diagonal unit pairs
+\[
+  S^\circ=\{(p,q)\in P\times P:\ p\ne q,\ \operatorname{dist}(p,q)=1\}.
+\]
+The definition \(\noderef{unitDist}\) says that
+\(\operatorname{unitDist}(P)=|S^\circ|/2\).
+
+It remains only to justify that this halving counts unordered pairs
+without loss.  The map
+\[
+  \tau:S^\circ\to S^\circ,\qquad \tau(p,q)=(q,p),
+\]
+is well defined: both coordinates still lie in \(P\), the inequality
+\(p\ne q\) becomes \(q\ne p\), and
+\(\operatorname{dist}(q,p)=\operatorname{dist}(p,q)=1\).  It is an
+involution, since applying it twice returns \((p,q)\).  It has no fixed
+point, because \(\tau(p,q)=(p,q)\) would imply \(p=q\), contradicting
+the off-diagonal condition.  Therefore \(S^\circ\) is partitioned into
+disjoint two-element orbits \(\{(p,q),(q,p)\}\).
+
+Each orbit is precisely one unordered unit-distance pair
+\(\{p,q\}\subset P\): the two ordered representatives have the same two
+endpoints and distance \(1\), and any unordered unit-distance pair
+\(\{p,q\}\) with \(p\ne q\) gives exactly the two representatives
+\((p,q)\) and \((q,p)\).  Consequently \(|S^\circ|\) is twice the
+number of unordered unit-distance pairs.  Since
+\(\operatorname{unitDist}(P)=|S^\circ|/2\) by \(\noderef{unitDist}\),
+we have \(|S^\circ|=2\,\operatorname{unitDist}(P)\).  Finally
+\(|S|=|S^\circ|\), so
+\[
+  \operatorname{UnitCircleIncidenceCount}(P)
+  =|S|
+  =|S^\circ|
+  =2\,\operatorname{unitDist}(P),
+\]
+as claimed.
 \end{proof}

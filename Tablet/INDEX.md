@@ -18,7 +18,7 @@
 | SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences |
 | UnitCircle | definition | definition | closed | - | - | Preamble |
 | UnitCircleIncidenceCount | definition | definition | closed | - | - | UnitCircle |
-| UnitCircleIncidenceDoubleCount | lemma | proof | open | - | - | UnitCircleIncidenceCount, unitDist |
+| UnitCircleIncidenceDoubleCount | lemma | proof | open | - | - | UnitCircle, UnitCircleIncidenceCount, unitDist |
 | UnitCirclesIntersectionsAtMostTwo | lemma | proof | open | - | - | UnitCircle |
 | UnitDistanceArcGraph | lemma | proof | open | - | - | CrossingNumber, PolygonalReplacementForGeometricArcs, UnitCircle, UnitCircleIncidenceCount, UnitCircleIncidenceDoubleCount, UnitCirclesIntersectionsAtMostTwo, unitDist |
 | unitDist | definition | definition | closed | - | - | Preamble |
