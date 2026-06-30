@@ -10,11 +10,18 @@ structure PolygonalArc where
   source_eq_head : vertices.head? = some source
   target_eq_last : vertices.getLast? = some target
   simple_vertices : vertices.Nodup
-  no_self_intersections :
+  segment_intersections :
     ∀ ⦃i j : ℕ⦄,
       (hi : i + 1 < vertices.length) →
       (hj : j + 1 < vertices.length) →
       i < j →
-      Disjoint
-        (openSegment ℝ vertices[i] vertices[i + 1])
-        (openSegment ℝ vertices[j] vertices[j + 1])
+      (segment ℝ vertices[i] vertices[i + 1] ∩
+          segment ℝ vertices[j] vertices[j + 1]) =
+        if j = i + 1 then {vertices[j]} else ∅
+  vertices_avoid_nonincident_interiors :
+    ∀ ⦃i k : ℕ⦄,
+      (hi : i + 1 < vertices.length) →
+      (hk : k < vertices.length) →
+      k ≠ i →
+      k ≠ i + 1 →
+      vertices[k] ∉ openSegment ℝ vertices[i] vertices[i + 1]

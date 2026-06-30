@@ -3,8 +3,10 @@ A polygonal arc in \(\mathbb{R}^2\) is represented by a finite ordered list of
 vertices, of length at least two, with specified first and last points.  The
 arc is the broken line obtained by joining consecutive vertices by straight
 segments.  The first and last listed vertices are the specified endpoints, the
-listed vertices have no repetitions, and the arc is required to be simple:
-whenever two distinct segments of the broken line are compared, their relative
-interiors are disjoint.  Thus the data models the paper's injective polygonal
-paths used as edge arcs in ordinary drawings.
+listed vertices have no repetitions, and the broken line is required to model
+an injective parametrized polygonal path.  Equivalently, for any two segments
+of the broken line, adjacent segments meet exactly in their shared endpoint and
+nonadjacent segments are disjoint, and no listed vertex lies in the relative
+interior of a nonincident segment.  Thus the data models precisely the paper's
+injective polygonal paths used as edge arcs in ordinary drawings.
 \end{definition}

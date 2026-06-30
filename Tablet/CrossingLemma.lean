@@ -1,4 +1,5 @@
-import Tablet.RandomizedCrossingBound
+import Tablet.LinearCrossingInequality
+import Tablet.NoAdjacentMinimalDrawing
 
 open Classical
 open scoped Real

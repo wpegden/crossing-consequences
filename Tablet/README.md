@@ -13,7 +13,6 @@
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | PlanarEdgeBound | proof | - | open |
 | PolygonalArc | definition | - | closed |
-| RandomizedCrossingBound | proof | - | open |
 | RichLinesBound | proof | - | open |
 | SzemerediTrotter | proof | - | open |
 | UnitCircle | definition | - | closed |
@@ -25,4 +24,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 9/20 closed
+**Summary:** 9/19 closed
