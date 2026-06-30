@@ -1,0 +1,40 @@
+\begin{lemma}
+Let \(U\subseteq\mathbb R^2\) be open, and let \(C\) be a connected component
+of \(U\).  Then \(C\) is polygonally path connected.
+\end{lemma}
+\begin{proof}
+We use the component convention from \(\noderef{ComplementComponent}\): saying
+that \(C\) is a connected component of \(U\) means that \(C\) is nonempty,
+connected, contained in \(U\), and maximal among connected subsets of \(U\).
+Choose \(x\in C\).  Let \(R\subseteq C\) be the set of all points \(y\in C\)
+for which there is a polygonal path, in the sense of \(\noderef{PolygonalPath}\),
+from \(x\) to \(y\) whose carrier is contained in \(C\).  The point \(x\) lies
+in \(R\), using the degenerate one-vertex polygonal path, so \(R\) is nonempty.
+
+First \(R\) is open relative to \(C\).  Take \(y\in R\).  Because \(U\) is
+open and \(y\in C\subseteq U\), choose \(r>0\) with \(B(y,r)\subseteq U\).
+For any \(z\in B(y,r)\), the straight segment from \(y\) to \(z\) lies in the
+convex ball \(B(y,r)\), hence in \(U\).  This segment is connected and meets
+\(C\) at \(y\); therefore its union with \(C\) is a connected subset of \(U\)
+which contains \(C\).  By maximality of the component \(C\), the segment, and
+in particular \(z\), lies in \(C\).  Concatenating the already chosen
+polygonal path from \(x\) to \(y\) with the straight segment from \(y\) to
+\(z\) gives a polygonal path contained in \(C\) from \(x\) to \(z\).  Thus
+\(B(y,r)\subseteq R\).
+
+The complement \(C\setminus R\) is also open relative to \(C\).  Let
+\(y\in C\setminus R\), and again choose \(r>0\) with \(B(y,r)\subseteq U\).
+The same maximality argument shows that \(B(y,r)\subseteq C\).  If some
+\(z\in B(y,r)\) lay in \(R\), then a polygonal path in \(C\) from \(x\) to
+\(z\), followed by the straight segment from \(z\) to \(y\) inside
+\(B(y,r)\subseteq C\), would put \(y\) in \(R\), a contradiction.  Hence
+\(B(y,r)\subseteq C\setminus R\).
+
+Thus \(R\) and \(C\setminus R\) are disjoint relatively open subsets of the
+connected set \(C\), and \(R\) is nonempty.  Connectedness forces
+\(C\setminus R=\varnothing\), so every point of \(C\) is polygonally reachable
+from \(x\) inside \(C\).  If \(p,q\in C\), take polygonal paths in \(C\) from
+\(x\) to \(p\) and from \(x\) to \(q\); reverse the first and concatenate it
+with the second.  This gives a polygonal path in \(C\) from \(p\) to \(q\).
+By \(\noderef{PolygonallyPathConnected}\), \(C\) is polygonally path connected.
+\end{proof}

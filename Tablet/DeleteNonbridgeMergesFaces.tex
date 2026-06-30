@@ -34,13 +34,26 @@ interior point, obtained from \(\noderef{PolygonalArcCollar}\), connects a
 point of \(F_1\) to a point of \(F_2\) through the deleted arc.  Hence \(F_1\)
 and \(F_2\) lie in one face of the drawing of \(G-e\).
 
-It remains to see that no other old faces merge.  Take points \(p,q\) in old
-faces of \(G\) and suppose a polygonal path \(\pi\) joins them in the
-complement of \(G-e\).  Apply \(\noderef{FinitePolygonalPerturbation}\) in the
-open set \(\mathbb R^2\setminus |G-e|\), with the deleted edge arc as the
-finite polygonal set and endpoints fixed.  We may assume that \(\pi\) meets
-the relative interior of the deleted edge only finitely many times,
-transversely, and avoids the endpoints of \(e\).
+It remains to see that no other old faces merge.  Let \(F\) and \(F'\) be old
+faces of \(G\), and take points \(p\in F\) and \(q\in F'\).  Suppose these two
+points lie in the same face \(C'\) of the drawing of \(G-e\).  By
+\(\noderef{PlaneFaceData}\) and \(\noderef{DrawingFaceComponent}\), the face
+\(C'\) is a connected component of
+\(\mathbb R^2\setminus |G-e|\).  The complement
+\(\mathbb R^2\setminus |G-e|\) is open by
+\(\noderef{OrdinaryDrawingImageComplementOpen}\).  Therefore
+\(\noderef{OpenConnectedComponentPolygonallyConnected}\) gives a polygonal
+path \(\pi\) from \(p\) to \(q\) whose carrier is contained in \(C'\), hence in
+\(\mathbb R^2\setminus |G-e|\).  The endpoints lie in old faces of \(G\), so
+they are not on the deleted edge.
+
+Now apply \(\noderef{FinitePolygonalPerturbation}\) in the open set
+\(\mathbb R^2\setminus |G-e|\), with the deleted edge arc as the finite
+polygonal set and with the endpoints fixed.  We may replace \(\pi\) by a
+polygonal path with the same endpoints, still lying in
+\(\mathbb R^2\setminus |G-e|\), which meets the relative interior of the
+deleted edge only finitely many times, transversely, and avoids the endpoints
+of \(e\).
 
 Between two consecutive meetings with the deleted edge, the path lies in one
 face of the original drawing of \(G\).  At a meeting with the deleted edge, the

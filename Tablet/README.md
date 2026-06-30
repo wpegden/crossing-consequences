@@ -22,7 +22,9 @@
 | LineIncidences | definition | - | closed |
 | LinearCrossingInequality | proof | - | open |
 | NoAdjacentMinimalDrawing | proof | - | open |
+| OpenConnectedComponentPolygonallyConnected | proof | - | open |
 | OrdinaryDrawingImage | definition | - | closed |
+| OrdinaryDrawingImageComplementOpen | proof | - | open |
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | PendantArcComplementConnected | proof | - | open |
 | PlanarEdgeBound | proof | - | open |
@@ -48,4 +50,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 20/43 closed
+**Summary:** 20/45 closed

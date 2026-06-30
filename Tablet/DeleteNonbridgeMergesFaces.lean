@@ -1,7 +1,10 @@
 import Tablet.PlaneFaceData
+import Tablet.DrawingFaceComponent
 import Tablet.PolygonalArcCollar
 import Tablet.PolygonalJordanSeparation
 import Tablet.FinitePolygonalPerturbation
+import Tablet.OpenConnectedComponentPolygonallyConnected
+import Tablet.OrdinaryDrawingImageComplementOpen
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 open Classical
