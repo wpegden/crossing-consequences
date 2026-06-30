@@ -30,7 +30,7 @@ are positive.  Let \(t_0\) be the least such parameter and put
 \(q=\rho(t_0)\).  By the preceding paragraph, \(q\) lies in the relative
 interior of a unique listed segment, hence in the relative interior of one
 oriented edge arc of \(J\).  The local-side data
-\(\noderef{JordanLocalSideData}\) supplies side-strip data
+\(\noderef{JordanLocalSideData}\) supplies chosen side-strip data
 \(\noderef{PolygonalSideStrips}\) for that edge, with the left strip contained
 in \(S.leftRegion\) and the right strip contained in \(S.rightRegion\).
 Because the ray crosses the edge transversely at \(q\), points
@@ -46,17 +46,18 @@ desired set \(C\) in the intersecting case.
 
 Now suppose that the ray does not meet \(J\).  Then the whole ray
 \(R=\rho([0,\infty))\) is a connected subset of \(\mathbb R^2\setminus J\),
-contains \(p\), and is unbounded.  By
-\(\noderef{JordanExteriorLocalSideUnbounded}\), there is a connected unbounded
-set \(T\subseteq \mathbb R^2\setminus J\) meeting one of the local-side
-regions.  Since \(K\) has finitely many points and closed segments, its
-carrier \(J\) is bounded; choose a closed disk \(D\) containing \(J\).  The
-exterior \(\mathbb R^2\setminus D\) is connected and is contained in
-\(\mathbb R^2\setminus J\).  Because both \(R\) and \(T\) are unbounded, each
-meets this exterior after enlarging \(D\) if necessary.  The union of \(R\),
-the exterior of \(D\), and \(T\) is connected: \(R\) meets the exterior, \(T\)
-meets the exterior, and the exterior is connected.  This union is still
-contained in the complement of \(J\), contains \(p\), and meets whichever
+contains \(p\), and is unbounded.  The repaired exterior-access lemma
+\(\noderef{JordanExteriorLocalSideUnbounded}\), which uses the ray-to-infinity
+witness stored in \(\noderef{JordanLocalSideData}\), gives a connected
+unbounded set \(T\subseteq \mathbb R^2\setminus J\) meeting one of the
+local-side regions.  Since \(K\) has finitely many points and closed segments,
+its carrier \(J\) is bounded.  Choose a closed disk \(D\) containing \(J\).
+The exterior \(\mathbb R^2\setminus D\) is connected and is contained in
+\(\mathbb R^2\setminus J\).  Because \(R\) is unbounded, it contains a point
+outside \(D\); because \(T\) is unbounded, it also contains a point outside
+\(D\).  Therefore \(R\), \(T\), and the exterior of \(D\) form a connected
+union: each of the first two sets meets the connected exterior.  This union is
+still contained in the complement of \(J\), contains \(p\), and meets whichever
 local-side region \(T\) meets.  It is the desired connected set \(C\) in the
 nonintersecting case.
 

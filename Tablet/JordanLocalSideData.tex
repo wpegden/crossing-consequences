@@ -1,11 +1,20 @@
 \begin{definition}
 For a simple closed polygonal curve \(J\), Jordan local-side data consists of
 two nonempty open connected subsets \(L(J)\) and \(R(J)\) of
-\(\mathbb R^2\setminus J\).  Every point of \(J\) lies in the closure of each
-of \(L(J)\) and \(R(J)\).  For every oriented edge arc of \(J\), there is a
-left/right collar of that edge whose left side strip is contained in \(L(J)\)
-and whose right side strip is contained in \(R(J)\).  Thus the data records the
-two globally connected local sides obtained by following the oriented edges of
-the curve through their vertices, including the fact that both sides approach
-every edge point and every vertex.
+\(\mathbb R^2\setminus J\), together with the local construction data that
+produces them.  Every point of \(J\) lies in the closure of each of
+\(L(J)\) and \(R(J)\).  For every oriented edge arc \(\gamma\) of \(J\), the
+data includes a chosen left/right collar of \(\gamma\) whose left side strip
+is contained in \(L(J)\) and whose right side strip is contained in \(R(J)\).
+For every cyclic successor pair \(\gamma,\sigma(\gamma)\), the data includes
+an open connected left vertex sector contained in \(L(J)\) and in the
+complement of \(J\), meeting both the chosen left strip of \(\gamma\) and the
+chosen left strip of \(\sigma(\gamma)\), with the common vertex in its closure;
+and it includes the analogous right vertex sector contained in \(R(J)\).
+Finally, the data includes an exterior-access ray: a point of one of the two
+local-side regions and a nonzero vector such that the forward ray from that
+point stays in \(\mathbb R^2\setminus J\).  Thus the definition records not
+only the two globally connected local sides, but also the vertex-sector
+gluings and the ray-to-infinity access used later in the Jordan separation
+argument.
 \end{definition}

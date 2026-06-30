@@ -4,50 +4,23 @@ There is a connected unbounded set \(T\subseteq \mathbb R^2\setminus J\)
 which meets one of the two local-side regions.
 \end{lemma}
 \begin{proof}
-Choose a finite polygonal-set presentation \(K\) of \(J\) by
-\(\noderef{SimpleClosedCurveAsFinitePolygonalSet}\).  In the presentation of
-\(\noderef{FinitePolygonalSet}\), \(K\) has finitely many listed points and
-listed closed nondegenerate segments, and its carrier is exactly \(J\).
-
-Choose a linear coordinate \(\ell\) in general position with this finite list:
-no two listed points have the same \(\ell\)-value, and no listed segment is
-contained in a level line of \(\ell\).  This excludes only finitely many
-directions for \(\ell\).  Let \(v\) be the listed point of \(K\) with maximal
-\(\ell\)-value.  By the choice of \(\ell\), this maximum is unique.  Every
-listed segment incident with \(v\) points, in a sufficiently small ball
-\(B(v,r)\), strictly into the half-space \(\{\ell<\ell(v)\}\), and every
-nonincident listed segment is disjoint from \(B(v,r)\) after shrinking \(r\),
-because the finite polygonal presentation has no unlisted intersections at
-\(v\).
-
-Therefore the outer cone
+The exterior-access field in \(\noderef{JordanLocalSideData}\) supplies a
+point \(w\), a nonzero vector \(u\), and the forward-ray condition
 \[
-  W=B(v,r)\cap\{x:\ell(x)>\ell(v)\}
+  w+tu\in \mathbb R^2\setminus J\qquad\text{for every }t\ge0,
 \]
-is nonempty, open, convex, and disjoint from \(J\).  It is one of the local
-sectors adjacent to the polygonal curve at \(v\).  If \(v\) is an endpoint of
-an edge arc, the two incident edge germs of the cyclic curve cut a sufficiently
-small disk into two sectors.  If \(v\) is an internal bend point of one
-polygonal edge arc, the two incident subsegment germs of that same arc cut the
-small disk into the corresponding two local side sectors of the arc.  In both
-cases \(W\) lies in the sector on the side of increasing \(\ell\).  The
-definition of the local-side data \(\noderef{JordanLocalSideData}\) says that
-the two globally connected regions are obtained by following the left and
-right edge-side strips through these vertex and bend sectors.  Hence this
-outer sector is contained in exactly one of the two local-side regions near
-\(v\), and in particular it contains a point \(w\) belonging to
-\(S.leftRegion\) or to \(S.rightRegion\).
-
-Let \(u\) be a vector with \(\ell(u)>0\) and so close to the outward normal of
-the supporting line \(\{\ell=\ell(v)\}\) that the ray
+with \(w\in S.leftRegion\) or \(w\in S.rightRegion\).  Define
 \[
-  R=\{w+tu:t\ge 0\}
+  T=\{w+tu:t\ge0\}.
 \]
-starts inside the outer sector and immediately moves to larger
-\(\ell\)-values.  Since all of \(J\) is contained in
-\(\{\ell\le \ell(v)\}\), the whole ray \(R\) is disjoint from \(J\).  The ray
-is connected and unbounded.  It also meets the relevant local-side region at
-its initial point \(w\).  Taking \(T=R\) gives a nonempty connected unbounded
-subset of the complement meeting \(S.leftRegion\) or \(S.rightRegion\), as
-claimed.
+The set \(T\) is nonempty because it contains \(w=w+0u\).  The same
+forward-ray condition gives \(T\subseteq\mathbb R^2\setminus J\).  It is
+connected because it is the image of the connected half-line
+\([0,\infty)\subseteq\mathbb R\) under the continuous affine map
+\(t\mapsto w+tu\).  It is unbounded because \(u\ne0\): along the sequence
+\(t=n\), the distance from \(w\) to \(w+nu\) is \(n\|u\|\), which tends to
+infinity.  Finally, at \(t=0\) the ray contains the initial point \(w\), so
+\(T\cap S.leftRegion\) is nonempty if \(w\in S.leftRegion\), and
+\(T\cap S.rightRegion\) is nonempty if \(w\in S.rightRegion\).  This \(T\) has
+all the required properties.
 \end{proof}

@@ -22,9 +22,9 @@
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
 | JordanComponentFrontiers | lemma | proof | open | - | - | ComplementComponent, JordanLocalSideData, SimpleClosedPolygonalCurveComplementOpen |
-| JordanExteriorLocalSideUnbounded | lemma | proof | open | - | - | FinitePolygonalSet, JordanLocalSideData, SimpleClosedCurveAsFinitePolygonalSet |
+| JordanExteriorLocalSideUnbounded | lemma | proof | open | - | - | JordanLocalSideData |
 | JordanGenericRayReachesLocalSide | lemma | proof | open | - | - | FinitePolygonalSet, JordanExteriorLocalSideUnbounded, JordanLocalSideData, PolygonalSideStrips, SimpleClosedCurveAsFinitePolygonalSet |
-| JordanLocalSideConstruction | lemma | proof | open | - | - | JordanLocalSideData, PolygonalArcCollar, PolygonalSideStrips, SimpleClosedPolygonalCurve |
+| JordanLocalSideConstruction | lemma | proof | open | - | - | JordanLocalSideData, PolygonalArc, PolygonalSideStrips, PositiveSeparation, SimpleClosedPolygonalCurve |
 | JordanLocalSideData | definition | definition | closed | - | - | PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | JordanLocalSideDistinctComponents | lemma | proof | open | - | - | ClosedPolygonalPathEvenIntersections, ComplementComponent, FinitePolygonalPerturbation, FinitePolygonalSet, JordanLocalSideData, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity, PolygonalSideStrips, PolygonallyPathConnected, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
 | JordanRayComponentClassification | lemma | proof | open | - | - | ComplementComponent, JordanExteriorLocalSideUnbounded, JordanGenericRayReachesLocalSide, JordanLocalSideData, JordanLocalSideDistinctComponents, JordanUnboundedComplementComponentUnique |

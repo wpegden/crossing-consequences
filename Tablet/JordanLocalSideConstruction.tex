@@ -2,46 +2,113 @@
 Every simple closed polygonal curve admits Jordan local-side data: the local
 left side strips of all oriented edges form one connected open subset of the
 complement, and the local right side strips form a second connected open
-subset of the complement.
+subset of the complement, with chosen edge-strip witnesses, vertex-sector
+gluing witnesses, and exterior ray access as specified in the definition of
+Jordan local-side data.
 \end{lemma}
 \begin{proof}
 Use the cyclic edge presentation in \(\noderef{SimpleClosedPolygonalCurve}\).
-Subdivide the oriented edge arcs at their bends and suppress redundant
-collinear subdivision points.  Since the edge set is finite, and since
-nonconsecutive edge arcs are disjoint while consecutive arcs meet only at
-their common endpoint, every compact subsegment away from its adjacent
-vertices has positive distance from all nonincident pieces of the curve.
+For each edge arc, use the finite vertex list in \(\noderef{PolygonalArc}\) and
+subdivide at all listed bends, deleting only redundant collinear subdivision
+points.  This gives a finite cyclic family of nondegenerate straight
+subsegments.  Consecutive subsegments meet exactly at their common endpoint:
+inside one edge arc this is the adjacent-segment condition in
+\(\noderef{PolygonalArc}\), and at the passage from an edge arc to its
+successor this is the adjacent-endpoint and adjacent-intersection data in
+\(\noderef{SimpleClosedPolygonalCurve}\).  Nonconsecutive subsegments are
+disjoint, by the nonadjacent segment condition inside each polygonal arc and
+the nonadjacent-disjoint condition between different edge arcs.
 
-Apply the collar construction of \(\noderef{PolygonalArcCollar}\) to each
-oriented edge, taking as the forbidden compact set the union of all
-nonincident edge pieces together with small endpoint disks already reserved
-for the two adjacent vertices.  After shrinking all collars finitely many
-times, the rectangular pieces around edge interiors are mutually compatible
-and lie in \(\mathbb R^2\setminus J\) except for the edge itself.  Removing the
-open edge from such a collar gives the left and right connected side strips
-described by \(\noderef{PolygonalSideStrips}\).
+First choose the vertex and bend disks.  For each subdivision vertex \(v\),
+let \(I_v\) be the union of the one or two incident radial germs of the cyclic
+subsegment list, truncated to a very small preliminary length.  Every
+nonincident closed subsegment is compact and disjoint from \(\{v\}\).  Applying
+\(\noderef{PositiveSeparation}\) to \(\{v\}\) and to each such nonincident
+subsegment, and then taking the minimum over the finite list of resulting
+positive distances, gives a radius for which the disk about \(v\) misses all
+nonincident subsegments.  Shrink the finitely many disks once more so that
+they are pairwise disjoint and so that an incident subsegment meets its
+endpoint disk only in the prescribed radial germ.  Thus each chosen disk meets
+\(J\) exactly in its incident radial germ or germs.  When the disk has two
+incident germs, these two closed radial subarcs cut the punctured disk into
+two open connected sectors.  The orientation of the cyclic curve labels one
+sector as the left sector, connecting the left side of the incoming subsegment
+to the left side of the outgoing subsegment, and the other as the right
+sector.
 
-It remains to connect these side strips through the vertices.  At a vertex
-\(v_i\), choose a disk so small that it meets \(J\) only in the two incident
-radial subarcs of the adjacent oriented edges.  Those two radial subarcs cut
-the disk into two open sectors.  With the cyclic orientation fixed, the left
-side strip of the incoming edge and the left side strip of the outgoing edge
-meet the same sector; the two right side strips meet the other sector.  Add
-these sectors to the corresponding unions of side strips.  Because the
-successor on edges is a single cycle, repeating this at every vertex connects
-all left local strips into one open connected set \(L(J)\), and all right
-local strips into one open connected set \(R(J)\).
+Now construct the edge-interior rectangles.  Remove the two adjacent chosen
+vertex disks from every straight subsegment.  The remaining middle piece is
+compact, possibly after shrinking the endpoint disks so that it is
+nondegenerate; if a middle piece is empty, shrink the two adjacent disks before
+continuing.  Each middle piece is disjoint from every nonincident subsegment,
+from every nonadjacent middle piece, and from every vertex disk except the two
+adjacent ones.  Another finite application of \(\noderef{PositiveSeparation}\)
+to all these compact disjoint pairs gives a single positive lower bound for
+unwanted distances.  Around each middle piece choose a thin open rectangle,
+parallel to the subsegment and of width smaller than this lower bound.  Its
+left and right half-rectangles are disjoint from \(J\), from all nonincident
+rectangles, and from all nonadjacent vertex disks.  This is the only collar
+step: the forbidden compact sets are nonincident pieces and truncated
+middle pieces, all disjoint from the middle segment being thickened.  No
+endpoint disk is ever put into a forbidden set for a collar of an arc that
+meets that endpoint.
 
-The construction uses only collar rectangles and vertex sectors disjoint from
-the curve, so both \(L(J)\) and \(R(J)\) are contained in
-\(\mathbb R^2\setminus J\).  Each set is nonempty because the curve has at
-least one edge.  If \(x\) is in the relative interior of an edge, arbitrarily
-small points in the two half-rectangles beside that edge lie respectively in
-\(L(J)\) and \(R(J)\).  If \(x\) is a vertex, arbitrarily small points in the
-two sectors determined by the incident edge germs lie respectively in
-\(L(J)\) and \(R(J)\).  Hence every point of \(J\) lies in the closure of both
-local-side regions.  The chosen collars for the individual oriented edges
-provide the edge-strip containment required in the definition
-\(\noderef{JordanLocalSideData}\).  Hence these two sets form Jordan
-local-side data for \(J\).
+For an original oriented edge arc \(\gamma\), define its collar by taking the
+union of the thin rectangles on the subsegments of \(\gamma\), the left and
+right bend sectors at internal bends of \(\gamma\), and small endpoint wedges
+inside the already chosen vertex sectors at the source and target of
+\(\gamma\).  The left strip of \(\gamma\) is the union of the left
+half-rectangles, left bend sectors, and left endpoint wedges; the right strip
+is defined analogously.  By construction these strips are open, connected,
+disjoint from the carrier of \(\gamma\), and disjoint from one another, and
+the collar with the relative interior of \(\gamma\) removed is exactly their
+union.  Hence they form side-strip data in the sense of
+\(\noderef{PolygonalSideStrips}\).
+
+Let \(L(J)\) be the union of all left half-rectangles, all left bend sectors,
+and all left sectors at the cyclic vertices.  Let \(R(J)\) be the analogous
+right union.  These sets are open and are contained in
+\(\mathbb R^2\setminus J\), because every piece was chosen in a disk sector or
+rectangle disjoint from \(J\).  They are nonempty because
+\(\noderef{SimpleClosedPolygonalCurve}\) supplies at least one edge arc, hence
+at least one nondegenerate subsegment.  The successor on edge arcs is a single
+cycle, and the bend sectors connect consecutive subsegments inside each edge
+arc; therefore the left pieces form one connected set, and the same argument
+applies to the right pieces.
+
+Every point of \(J\) lies in the closure of both \(L(J)\) and \(R(J)\).  If the
+point lies in the relative interior of a straight subsegment, arbitrarily
+nearby points in the two half-rectangles lie on the left and right sides.  If
+the point is a subdivision vertex, arbitrarily nearby points in the two
+sectors of its chosen disk lie respectively in the left and right unions.  The
+side-strip data just constructed for each oriented edge arc has its left strip
+contained in \(L(J)\) and its right strip contained in \(R(J)\).  At the common
+vertex between an edge arc \(\gamma\) and its successor, the chosen left sector
+is an open connected subset of the complement contained in \(L(J)\), meets the
+chosen left strips of both \(\gamma\) and its successor, and has that common
+vertex in its closure; the right sector has the analogous properties for
+\(R(J)\).  These are exactly the edge-strip and vertex-sector witnesses
+required by \(\noderef{JordanLocalSideData}\).
+
+It remains to provide the exterior-access witness in
+\(\noderef{JordanLocalSideData}\).  Choose a linear coordinate \(\ell\) in
+general position for the finite set of subdivision vertices and subsegments:
+no two subdivision vertices have the same \(\ell\)-value and no subsegment is
+contained in a level line of \(\ell\).  Only finitely many directions are
+forbidden, so such an \(\ell\) exists.  Let \(v\) be the unique subdivision
+vertex where \(\ell\) is maximal.  The incident radial germs at \(v\) point
+strictly into the half-space \(\ell<\ell(v)\), and after shrinking the chosen
+disk at \(v\) all nonincident pieces of \(J\) are absent from the disk.  Hence
+the small sector of that disk lying on the side \(\ell>\ell(v)\) is disjoint
+from \(J\).  It is one of the two local sectors, so it is contained in
+\(L(J)\) or in \(R(J)\).  Pick a point \(w\) in this sector and a nonzero
+vector \(u\) with \(\ell(u)>0\).  The whole ray \(w+tu\), \(t\ge0\), has
+\(\ell\)-coordinate greater than \(\ell(v)\), while all of \(J\) has
+\(\ell\)-coordinate at most \(\ell(v)\).  Therefore this ray is contained in
+\(\mathbb R^2\setminus J\) and starts in one of the two local-side regions.
+
+The sets \(L(J)\) and \(R(J)\), the chosen side strips on every edge arc, the
+vertex-sector witnesses, and the exterior ray satisfy all fields in the
+definition of \(\noderef{JordanLocalSideData}\).  Hence \(J\) admits Jordan
+local-side data.
 \end{proof}

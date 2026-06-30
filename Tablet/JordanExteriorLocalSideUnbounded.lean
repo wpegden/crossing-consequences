@@ -1,6 +1,4 @@
 import Tablet.JordanLocalSideData
-import Tablet.SimpleClosedCurveAsFinitePolygonalSet
-import Tablet.FinitePolygonalSet
 
 open Classical
 noncomputable section
