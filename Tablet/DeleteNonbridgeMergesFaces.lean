@@ -1,3 +1,5 @@
+import Tablet.DeleteEdgeInheritedFaceData
+import Tablet.DeleteEdgeOldFaceMap
 import Tablet.PlaneFaceData
 import Tablet.DrawingFaceComponent
 import Tablet.PolygonalArcCollar

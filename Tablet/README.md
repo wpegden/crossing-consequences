@@ -15,6 +15,8 @@
 | CrossingNumberAttained | proof | Attainment of the ordinary crossing number | open |
 | CurveLocalSideSeparation | definition | - | closed |
 | DartSuccessorPreservesFace | proof | - | open |
+| DeleteEdgeInheritedFaceData | proof | - | open |
+| DeleteEdgeOldFaceMap | proof | - | open |
 | DeleteNonbridgeMergesFaces | proof | - | open |
 | DrawingFaceComponent | definition | - | closed |
 | EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | open |
@@ -69,4 +71,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 23/64 closed
+**Summary:** 23/66 closed

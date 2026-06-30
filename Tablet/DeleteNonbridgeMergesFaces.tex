@@ -15,69 +15,189 @@ or, read in the reverse direction, adding a non-bridge edge to a connected
 plane drawing splits one face into two.
 \end{lemma}
 \begin{proof}
-Because \(e\) is not a bridge, its endpoints are connected by a path in
-\(G-e\).  Delete closed subwalks between consecutive repeated vertices to make
-this path simple.  Together with the drawn edge \(e\), the drawn simple path
-forms a simple closed polygonal curve \(C\); if the path has one edge, the
-curve consists of two internally disjoint arcs with the same endpoints.  By
+Apply \(\noderef{DeleteEdgeInheritedFaceData}\) to the drawing \(D\), its face
+data \(A\), and the edge \(e\).  This gives an inherited drawing
+\(D_{\rm del}\) of \(G-e\) and face data \(A_{\rm del}\) for it.  The drawing
+\(D_{\rm del}\) has the same vertex placements as \(D\), every remaining edge
+is drawn by the same old arc, and \(D_{\rm del}\) is crossing-free.  In
+particular
+\[
+  |D_{\rm del}|\subseteq |D|,
+  \qquad
+  \mathbb R^2\setminus |D|
+  \subseteq
+  \mathbb R^2\setminus |D_{\rm del}|.
+\]
+Apply \(\noderef{DeleteEdgeOldFaceMap}\) to this inherited drawing and
+\(A_{\rm del}\).  We obtain a map
+\[
+  \operatorname{oldToNew}: A.\operatorname{Face}\to
+  A_{\rm del}.\operatorname{Face}
+\]
+such that every old face set is contained in its image new face set.
+
+Choose an orientation \(d\) of the edge \(e\).  Because \(e\) is not a bridge,
+the endpoints of \(e\) are connected by a path in \(G-e\).  Delete closed
+subwalks between consecutive repeated vertices to make this path simple.
+Together with the drawn edge \(e\), the drawn simple path forms a simple closed
+polygonal curve \(C\); if the path has one edge, the curve is the union of two
+internally disjoint arcs with the same endpoints.  By
 \(\noderef{PolygonalJordanSeparation}\), the two local sides of an interior
 point of the drawn edge \(e\) lie in different components of
-\(\mathbb R^2\setminus C\).  Since \(|C|\subseteq |G|\), any path in
-\(\mathbb R^2\setminus |G|\) is also a path in
-\(\mathbb R^2\setminus C\).  Therefore the two local sides of \(e\) cannot lie
-in the same face of \(G\).
+\(\mathbb R^2\setminus C\).  Since \(|C|\subseteq |D|\), every path in
+\(\mathbb R^2\setminus |D|\) is also a path in
+\(\mathbb R^2\setminus C\).  Hence the two side strips of \(e\), namely the
+left strip of \(d\) and the left strip of \(d^{\rm symm}\), cannot lie in the
+same old face.  Using the containment fields
+\[
+  A.\operatorname{leftSideStrip}(d)\subseteq
+  A.\operatorname{faceSet}(A.\operatorname{leftFace}(d))
+\]
+and the analogous containment for \(d^{\rm symm}\) from
+\(\noderef{PlaneFaceData}\), and then the uniqueness of the face containing a
+complement point, we get
+\[
+  F_1:=A.\operatorname{leftFace}(d)
+  \ne
+  F_2:=A.\operatorname{leftFace}(d^{\rm symm}).
+\]
 
-Let \(F_1\) and \(F_2\) be the two faces incident with these sides.  We have
-shown \(F_1\ne F_2\).  When \(e\) is deleted, the relative interior of its
-drawn arc is added to the complement.  A small rectangle crossing \(e\) at an
-interior point, obtained from \(\noderef{PolygonalArcCollar}\), connects a
-point of \(F_1\) to a point of \(F_2\) through the deleted arc.  Hence \(F_1\)
-and \(F_2\) lie in one face of the drawing of \(G-e\).
+We next prove the merger of the two side faces in the deleted drawing and the
+uniform containment of the whole deleted relative interior.  Let
+\(x\in (D(e))^\circ\), the relative interior of the deleted edge arc.  Since
+\(D\) is an ordinary crossing-free drawing, no vertex image lies at \(x\), no
+remaining edge interior passes through \(x\), and \(x\) is not an endpoint of
+the edge \(e\).  Therefore \(x\notin |D_{\rm del}|\).  A sufficiently small
+collar rectangle crossing the arc at \(x\), supplied by
+\(\noderef{PolygonalArcCollar}\), has one side in the old left side strip of
+\(d\), the other side in the old left side strip of \(d^{\rm symm}\), and its
+middle crosses the deleted open arc only at points now belonging to the
+deleted-drawing complement.  Thus this rectangle is a connected subset of
+\(\mathbb R^2\setminus |D_{\rm del}|\) meeting
+\(A.\operatorname{faceSet}(F_1)\), meeting
+\(A.\operatorname{faceSet}(F_2)\), and containing \(x\).
 
-The face data \(A_{\mathrm{del}}\) for \(G-e\) is constructed with the same
-local information required in \(\noderef{PlaneFaceData}\), not merely with the
-merged list of complement components.  At a vertex not incident with \(e\), use
-the old local disk, radial germs, cyclic order, successor turns, and sector
-coverage.  At an endpoint of \(e\), shrink the old disk if necessary and delete
-from its finite cyclic list the radial germ belonging to the removed dart.  No
-new drawing arc is created, and the remaining germs are exactly the old germs
-for the remaining darts.  The punctured disk minus these remaining radial germs
-is the union of the open sectors between consecutive remaining germs in the
-new cyclic order, so every point of the local complement lies in one such
-sector.  Each such sector is contained in the complement of the deleted
-drawing, is disjoint from the remaining radial germs, and meets the left strips
-of the corresponding arriving dart and its new clockwise successor.  Thus the
-strengthened vertex-sector coverage field of
-\(\noderef{PlaneFaceData}\) is part of \(A_{\mathrm{del}}\).
+The old-to-new containment already puts
+\(A.\operatorname{faceSet}(F_i)\) inside
+\(A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F_i))\), for
+\(i=1,2\).  The union of the rectangle with these two new face sets is a
+connected subset of the deleted complement.  By the maximality clause in
+\(\noderef{ComplementComponent}\) for the component
+\(A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F_1))\), this
+connected union is contained in that component.  In particular the new face
+set \(A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F_2))\) is
+contained in
+\(A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F_1))\).  Both
+sets are maximal connected components of the deleted complement and are
+nonempty, so the reverse containment follows from the same maximality clause;
+the two face sets are equal.  The uniqueness of the listed face representing a
+given component in \(\noderef{PlaneFaceData}\) then gives
+\[
+  \operatorname{oldToNew}(F_1)=\operatorname{oldToNew}(F_2)
+\]
+and, because \(x\) was arbitrary,
+\[
+  (D(e))^\circ\subseteq
+  A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F_1)).
+\]
 
-It remains to see that no other old faces merge.  Let \(F\) and \(F'\) be old
-faces of \(G\), and take points \(p\in F\) and \(q\in F'\).  Suppose these two
-points lie in the same face \(C'\) of the drawing of \(G-e\).  By
-\(\noderef{PlaneFaceData}\) and \(\noderef{DrawingFaceComponent}\), the face
-\(C'\) is a connected component of
-\(\mathbb R^2\setminus |G-e|\).  The complement
-\(\mathbb R^2\setminus |G-e|\) is open by
-\(\noderef{OrdinaryDrawingImageComplementOpen}\).  Therefore
+It remains to prove that no third old face is identified.  Let \(F,F'\) be old
+faces with
+\[
+  \operatorname{oldToNew}(F)=\operatorname{oldToNew}(F').
+\]
+Choose points \(p\in A.\operatorname{faceSet}(F)\) and
+\(q\in A.\operatorname{faceSet}(F')\), possible because old face sets are
+nonempty by \(\noderef{PlaneFaceData}\) and
+\(\noderef{ComplementComponent}\).  The old-to-new containment places both
+points in the same new face
+\[
+  C'=A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F)).
+\]
+By \(\noderef{PlaneFaceData}\) and \(\noderef{DrawingFaceComponent}\), this is
+a component of \(\mathbb R^2\setminus |D_{\rm del}|\).  That complement is open
+by \(\noderef{OrdinaryDrawingImageComplementOpen}\), so
 \(\noderef{OpenConnectedComponentPolygonallyConnected}\) gives a polygonal
-path \(\pi\) from \(p\) to \(q\) whose carrier is contained in \(C'\), hence in
-\(\mathbb R^2\setminus |G-e|\).  The endpoints lie in old faces of \(G\), so
-they are not on the deleted edge.
+path \(\pi\) from \(p\) to \(q\) with carrier contained in \(C'\).
 
-Now apply \(\noderef{FinitePolygonalPerturbation}\) in the open set
-\(\mathbb R^2\setminus |G-e|\), with the deleted edge arc as the finite
-polygonal set and with the endpoints fixed.  We may replace \(\pi\) by a
-polygonal path with the same endpoints, still lying in
-\(\mathbb R^2\setminus |G-e|\), which meets the relative interior of the
-deleted edge only finitely many times, transversely, and avoids the endpoints
-of \(e\).
+The endpoints \(p,q\) lie in the old drawing complement, so they are not on
+the deleted edge arc.  Apply \(\noderef{FinitePolygonalPerturbation}\) inside
+the open set \(\mathbb R^2\setminus |D_{\rm del}|\), using the deleted edge
+arc as the finite polygonal set and fixing the endpoints.  We replace \(\pi\)
+by a polygonal path with the same endpoints, still contained in the deleted
+complement, which meets the deleted edge only finitely many times, meets it
+transversely at relative-interior points, and avoids the endpoints of \(e\).
 
-Between two consecutive meetings with the deleted edge, the path lies in one
-face of the original drawing of \(G\).  At a meeting with the deleted edge, the
-path passes locally from one of \(F_1,F_2\) to the other, because only those two
-faces are incident with an interior point of \(e\).  Thus any identification of
-old faces caused by deleting \(e\) is obtained by alternating between
-\(F_1\) and \(F_2\).  No third face can merge with them, and two old faces
-different from \(F_1,F_2\) cannot merge with each other.  Therefore exactly
-\(F_1\) and \(F_2\) merge, so the face count decreases by one when \(e\) is
-deleted, equivalently increases by one when \(e\) is added back.
+List these finitely many meetings in their order along the path.  On each open
+subpath between consecutive meetings, the path avoids the deleted edge.  Since
+it is also outside \(|D_{\rm del}|\), it is outside \(|D|\), so the subpath
+lies in the old complement.  Its image is connected; by the
+\(\operatorname{complement\_point\_face}\) uniqueness and component maximality
+fields of \(\noderef{PlaneFaceData}\), it lies in a single old face.  At a
+meeting with the deleted edge, the transversality condition gives a local
+crossing from one side of the arc to the other.  The collar analysis above
+says that the only old faces incident with such an interior point are
+\(F_1\) and \(F_2\).  Therefore the sequence of old faces encountered along
+the perturbed path is constant except that, at deleted-edge meetings, it may
+switch between \(F_1\) and \(F_2\).  Starting in \(F\) and ending in \(F'\),
+we conclude that either \(F=F'\), or \((F,F')=(F_1,F_2)\), or
+\((F,F')=(F_2,F_1)\).  The converse implications are immediate from equality
+and from the already proved equality
+\(\operatorname{oldToNew}(F_1)=\operatorname{oldToNew}(F_2)\).  Thus
+\[
+  \operatorname{oldToNew}(F)=\operatorname{oldToNew}(F')
+  \quad\Longleftrightarrow\quad
+  F=F'\ \text{or}\ (F,F')=(F_1,F_2)\ \text{or}\ (F,F')=(F_2,F_1).
+\]
+
+Now let \(F\) be an old face different from \(F_1\) and \(F_2\).  We show that
+its image new face has exactly the same set of points.  The inclusion
+\(A.\operatorname{faceSet}(F)\subseteq
+A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F))\) is the
+old-to-new containment.  Conversely, take
+\(y\in A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F))\).  A
+new-face point is outside \(|D_{\rm del}|\).  If \(y\) is also outside
+\(|D|\), then \(A.\operatorname{complement\_point\_face}\) gives an old face
+\(H\) containing \(y\).  The old-to-new containment and component maximality in
+the deleted drawing give
+\(\operatorname{oldToNew}(H)=\operatorname{oldToNew}(F)\).  By the equivalence
+just proved, and because \(F\) is neither \(F_1\) nor \(F_2\), we have
+\(H=F\), so \(y\in A.\operatorname{faceSet}(F)\).  If \(y\) is not outside
+\(|D|\), then, since the only part of \(|D|\) removed from
+\(|D_{\rm del}|\) is the relative interior of \(D(e)\), the point \(y\) lies
+on that deleted relative interior.  The uniform containment above places
+\(y\) in the merged face
+\(A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F_1))\).  Hence
+\(\operatorname{oldToNew}(F)=\operatorname{oldToNew}(F_1)\), contradicting the
+equivalence because \(F\ne F_1,F_2\).  This second case is impossible, and the
+unchanged-face equality follows.
+
+The same dichotomy proves surjectivity of \(\operatorname{oldToNew}\).  Let
+\(F_{\rm del}\) be a new face and choose
+\(y\in A_{\rm del}.\operatorname{faceSet}(F_{\rm del})\).  If \(y\) lies in
+the old complement, let \(F\) be the unique old face containing \(y\).  The
+old-to-new containment and new-component uniqueness give
+\(\operatorname{oldToNew}(F)=F_{\rm del}\).  If \(y\) lies on the deleted
+relative interior, then the uniform containment gives
+\(F_{\rm del}=\operatorname{oldToNew}(F_1)\).  These are the only cases because
+\(|D_{\rm del}|\) is obtained from \(|D|\) by removing exactly that relative
+interior.
+
+Finally compute the cardinality.  The map \(\operatorname{oldToNew}\) is
+surjective, and its fibers are exactly the singleton fibers
+\(\{F\}\) for \(F\ne F_1,F_2\), together with the one two-element fiber
+\(\{F_1,F_2\}\).  The faces \(F_1\) and \(F_2\) are distinct.  Therefore the
+finite quotient of \(A.\operatorname{Face}\) by the fibers of
+\(\operatorname{oldToNew}\) has one fewer element than
+\(A.\operatorname{Face}\).  Since \(\operatorname{oldToNew}\) is surjective,
+that quotient is in bijection with \(A_{\rm del}.\operatorname{Face}\).  Hence
+\[
+  |A_{\rm del}.\operatorname{Face}|+1=|A.\operatorname{Face}|,
+\]
+which is the stated face-count relation.  All clauses in the Lean statement
+have now been proved: the inherited deleted drawing and its face data, the
+oriented dart \(d\) with edge \(e\), the distinct side faces, the old-to-new
+map, the containment of old faces, the merger and whole-relative-interior
+containment, the exact no-third-face equivalence, unchanged non-side faces,
+surjectivity, and the cardinal equation.
 \end{proof}

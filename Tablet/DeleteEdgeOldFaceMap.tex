@@ -1,0 +1,61 @@
+\begin{lemma}
+Let \(G\) be a finite graph with an ordinary polygonal drawing \(D\), let
+\(A\) be face data for \(D\), and let \(e\) be an edge of \(G\).  Put
+\(G_{\rm del}=G-e\).  Suppose \(D_{\rm del}\) is an ordinary polygonal drawing
+of \(G_{\rm del}\), \(A_{\rm del}\) is face data for \(D_{\rm del}\),
+\(D_{\rm del}\) has the same vertex placement as \(D\), and every edge of
+\(G_{\rm del}\) is drawn by the same polygonal arc as the corresponding
+non-\(e\) edge of \(G\).  There is a canonical map
+\[
+  \operatorname{oldToNew}:A.\operatorname{Face}\to
+  A_{\rm del}.\operatorname{Face}
+\]
+such that every old face set is contained in the corresponding new face set:
+\[
+  A.\operatorname{faceSet}(F)\subseteq
+  A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F)).
+\]
+\end{lemma}
+\begin{proof}
+Fix an old face \(F\).  By \(\noderef{PlaneFaceData}\), the set
+\(A.\operatorname{faceSet}(F)\) is a complement component of \(|D|\) in the
+sense of \(\noderef{DrawingFaceComponent}\) and
+\(\noderef{ComplementComponent}\).  In particular it is nonempty and
+connected and is contained in \(\mathbb R^2\setminus |D|\).  Choose a point
+\(p_F\in A.\operatorname{faceSet}(F)\).
+
+The inherited drawing \(D_{\rm del}\) has the same vertex placements as \(D\)
+and uses exactly the old edge arcs for all edges except the deleted edge.  Thus
+\(|D_{\rm del}|\subseteq |D|\).  Since \(p_F\notin |D|\), also
+\(p_F\notin |D_{\rm del}|\).  The
+\(\operatorname{complement\_point\_face}\) field of
+\(\noderef{PlaneFaceData}\), applied to \(A_{\rm del}\), gives a unique new
+face containing \(p_F\).  Define \(\operatorname{oldToNew}(F)\) to be this
+new face.
+
+We now prove the containment.  The old face set
+\(A.\operatorname{faceSet}(F)\) is contained in the new complement because the
+new drawing image is a subset of the old drawing image.  It is connected by
+the component certificate in \(\noderef{PlaneFaceData}\).  The new face set
+\[
+  A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F))
+\]
+is also connected and is contained in the new complement, again by
+\(\noderef{PlaneFaceData}\).  These two connected subsets meet at \(p_F\).
+Their union is therefore a connected subset of
+\(\mathbb R^2\setminus |D_{\rm del}|\).
+
+The maximality clause in \(\noderef{ComplementComponent}\), applied to the
+new face component
+\(A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F))\), says that
+any connected subset of the new complement containing that new face component
+is contained in it.  Apply this to the union of the new face component with
+the old face \(A.\operatorname{faceSet}(F)\).  The union contains the new
+component and is connected in the new complement, so the whole union is
+contained in the new component.  Hence
+\[
+  A.\operatorname{faceSet}(F)\subseteq
+  A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F)).
+\]
+Doing this for every old face gives the desired map.
+\end{proof}
