@@ -28,12 +28,13 @@
 | NoAdjacentMinimalDrawing | lemma | proof | open | - | - | CrossingNumber |
 | OpenConnectedComponentPolygonallyConnected | lemma | proof | open | - | - | ComplementComponent, PolygonalPath, PolygonallyPathConnected |
 | OrdinaryDrawingImage | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
+| OrdinaryDrawingImageCompact | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryDrawingImageComplementOpen | lemma | proof | open | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
 | PendantArcComplementConnected | lemma | proof | open | - | - | FinitePolygonalPerturbation, PolygonalArc, PolygonalArcCollar, PolygonallyPathConnected |
 | PlanarEdgeBound | lemma | proof | open | - | - | ConnectedPlanarEdgeBound, OrdinaryPolygonalDrawing |
 | PlaneFaceData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
-| PlaneTreeOneFace | lemma | proof | open | - | - | PendantArcComplementConnected, PlaneFaceData |
+| PlaneTreeOneFace | lemma | proof | open | - | - | OrdinaryDrawingImageCompact, PendantArcComplementConnected, PlaneFaceData |
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
 | PolygonalArcCollar | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalSideStrips, PositiveSeparation |
 | PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
@@ -59,4 +60,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 55 nodes | **Closed:** 22 | **Open:** 33
+**Total:** 56 nodes | **Closed:** 23 | **Open:** 33

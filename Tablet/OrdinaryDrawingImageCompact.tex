@@ -1,0 +1,26 @@
+\begin{lemma}
+For every ordinary polygonal drawing \(D\) of a finite graph \(G\), the
+drawing image \(|D|\) is a compact subset of \(\mathbb R^2\).
+\end{lemma}
+\begin{proof}
+By \(\noderef{OrdinaryDrawingImage}\), the drawing image \(|D|\) is the union
+of the placed vertex set and the carriers of all drawn edge arcs.  The vertex
+set of \(G\) is finite, so its image under the vertex-placement map is a
+finite set of points in \(\mathbb R^2\).  Each singleton point is compact, and
+a finite union of compact sets is compact; hence the vertex part of \(|D|\) is
+compact.
+
+Now fix an edge \(e\).  By \(\noderef{OrdinaryPolygonalDrawing}\), the drawing
+assigns to \(e\) a polygonal arc \(D(e)\).  By \(\noderef{PolygonalArc}\), the
+carrier of this arc is exactly the union of the straight closed segments
+joining consecutive vertices in its finite vertex list.  For consecutive
+vertices \(a,b\), the segment \([a,b]\) is the image of the compact interval
+\([0,1]\) under the continuous map \(t\mapsto (1-t)a+tb\), and is therefore
+compact.  Since the list has only finitely many consecutive pairs, the carrier
+of \(D(e)\) is a finite union of compact segments, so it is compact.
+
+The edge set is finite, so the union of all edge-arc carriers is again a
+finite union of compact sets.  Taking the union of this compact edge part with
+the compact vertex part gives the whole drawing image \(|D|\), and therefore
+\(|D|\) is compact.
+\end{proof}

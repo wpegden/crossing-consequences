@@ -30,6 +30,7 @@
 | NoAdjacentMinimalDrawing | proof | - | open |
 | OpenConnectedComponentPolygonallyConnected | proof | - | open |
 | OrdinaryDrawingImage | definition | - | closed |
+| OrdinaryDrawingImageCompact | proof | - | closed |
 | OrdinaryDrawingImageComplementOpen | proof | - | open |
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | PendantArcComplementConnected | proof | - | open |
@@ -60,4 +61,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 22/55 closed
+**Summary:** 23/56 closed

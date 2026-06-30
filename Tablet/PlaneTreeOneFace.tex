@@ -16,15 +16,36 @@ Assume now that \(T\) has at least one edge.  A finite tree has a leaf vertex
 \(v\); let \(e\) be its unique incident edge.  Delete \(v\) and \(e\) to obtain
 the smaller tree \(T'\).  The inherited drawing of \(T'\) is plane, and by the
 induction hypothesis \(\mathbb R^2\setminus |T'|\) is polygonally path
-connected.
+connected.  Applying \(\noderef{OrdinaryDrawingImageCompact}\) to this
+inherited finite ordinary polygonal drawing also gives that \(|T'|\) is
+compact.
 
-The drawn edge \(e\) is a polygonal arc attached to \(|T'|\) at exactly one
-endpoint and otherwise disjoint from \(|T'|\).  This follows from
-\(\noderef{OrdinaryPolygonalDrawing}\): the endpoint at the non-leaf vertex is
-the only shared vertex placement, no vertex lies in an edge interior, and
-crossing-freeness excludes an interior meeting with another edge arc.  Applying
-\(\noderef{PendantArcComplementConnected}\) shows that adding this pendant arc
-does not disconnect the complement.  Hence
+Let \(\sigma\) be the drawn polygonal arc for the deleted edge \(e\).  One
+endpoint of \(\sigma\) is the placement of the leaf \(v\), which is not a
+vertex of \(T'\); the other endpoint is the placement of the unique neighbor of
+\(v\), which remains in \(T'\) and hence belongs to \(|T'|\).  The arc
+\(\sigma\) meets \(|T'|\) exactly at this non-leaf endpoint.  Indeed,
+\(\noderef{OrdinaryPolygonalDrawing}\) gives the endpoint description of every
+drawn edge, injectivity of the vertex placement, and the rule that no vertex
+placement lies in the relative interior of an edge arc.  Thus no vertex of
+\(T'\) lies in the interior of \(\sigma\), and the leaf endpoint is not a
+vertex point of \(T'\).  Since the drawing is plane, its crossing set has
+cardinality zero; using the crossing-set specification in
+\(\noderef{OrdinaryPolygonalDrawing}\),
+there is no point lying in the relative interiors of \(\sigma\) and of any
+other edge arc of \(T'\).  Finally, the no-shared-nondegenerate-subarc axiom in
+\(\noderef{OrdinaryPolygonalDrawing}\) excludes an overlapping positive-length
+subarc between \(\sigma\) and any edge arc of \(T'\).  Therefore the whole
+intersection \(\sigma\cap |T'|\) is precisely the single non-leaf endpoint, and
+the leaf endpoint is outside \(|T'|\).
+
+The hypotheses of \(\noderef{PendantArcComplementConnected}\) are now exactly
+available with \(K=|T'|\) and \(\gamma=\sigma\): compactness of \(K\) comes
+from \(\noderef{OrdinaryDrawingImageCompact}\), polygonal path connectedness of
+\(\mathbb R^2\setminus K\) comes from the induction hypothesis, and the
+one-endpoint intersection condition was verified in the previous paragraph.
+Applying the pendant-arc lemma shows that adding \(\sigma\) to \(|T'|\) does
+not disconnect the complement.  Since \(|T|=|T'|\cup\sigma\), we obtain
 \(\mathbb R^2\setminus |T|\) is polygonally path connected.
 
 The faces of a plane drawing are precisely the connected components of this
