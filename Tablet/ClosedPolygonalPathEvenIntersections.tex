@@ -1,0 +1,45 @@
+\begin{lemma}
+Let \(J\) be a simple closed polygonal curve, and let \(K\) be a finite
+polygonal presentation of the same carrier.  If a closed polygonal path
+\(\Gamma\) is in general position with \(K\), then the number of intersection
+points \(\Gamma\cap J\) is even.
+\end{lemma}
+\begin{proof}
+The finite polygonal presentation \(K\) subdivides \(J\) into finitely many
+nondegenerate segments whose intersections occur only at listed endpoints, as
+specified in \(\noderef{FinitePolygonalSet}\).  General position in
+\(\noderef{PolygonalPathInGeneralPosition}\) says that no vertex of
+\(\Gamma\) lies on \(K\), no listed point of \(K\) lies on \(\Gamma\), no
+segment of \(\Gamma\) overlaps a segment of \(K\), and every intersection
+between segment interiors is transverse.  Since \(J\) is simple, each
+intersection point of \(\Gamma\) with \(J\) occurs on a unique segment of the
+chosen presentation of \(J\).  Thus the ordinary cardinality of
+\(\Gamma\cap J\) agrees with the intersection multiplicity used for closed
+polygonal paths.
+
+It remains to prove that this multiplicity is even.  Write the closed
+polygonal path \(\Gamma\) as a cyclic list of directed segments
+\([a_i,a_{i+1}]\).  Choose a point \(z\) which lies on none of the finitely
+many lines determined by a segment of \(\Gamma\) and a segment of \(K\), and
+also on none of the finitely many lines through two vertices of the polygonal
+curve.  Then each triangle \(T_i\) with vertices \(z,a_i,a_{i+1}\) is
+nondegenerate after omitting zero-length path segments, and its boundary is in
+general position with \(J\).
+
+For a nondegenerate triangle \(T\), a line segment of \(J\) can enter the
+interior of \(T\) only by crossing \(\partial T\), and it must leave by
+crossing \(\partial T\) again unless it ends on \(\partial T\).  The generic
+choice of \(z\) and the general-position hypotheses exclude endpoint
+intersections and tangencies, so each segment of \(J\) contributes an even
+number of crossings with \(\partial T\).  Summing over the finitely many
+segments of \(J\), the total \(N(\partial T,J)\) is even.
+
+Now sum these even numbers over the fan of triangles \(T_i\).  Every radial
+side \([z,a_i]\) appears in the boundaries of exactly two adjacent triangles,
+so its intersections with \(J\) are counted twice and cancel modulo \(2\).
+The only sides appearing an odd number of times are the original segments of
+\(\Gamma\).  Therefore the intersection multiplicity
+\(N(\Gamma,J)\) is congruent modulo \(2\) to a sum of even numbers, hence is
+even.  By the first paragraph this multiplicity is exactly
+\(|\Gamma\cap J|\), proving the asserted evenness.
+\end{proof}

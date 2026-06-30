@@ -1,0 +1,39 @@
+\begin{lemma}
+Let \(J\) be a simple closed polygonal curve with Jordan local-side data, and
+let \(U_{\rm in}\) and \(U_{\rm out}\) be the two complement components
+containing the two local-side regions, in either order.  Assume the two
+components are distinct and that every point of \(\mathbb R^2\setminus J\)
+lies in one of them.  Then
+\[
+  \operatorname{bd} U_{\rm in}
+  =\operatorname{bd} U_{\rm out}=J .
+\]
+\end{lemma}
+\begin{proof}
+First let \(x\in J\).  By \(\noderef{JordanLocalSideData}\), the point \(x\)
+lies in the closure of both local-side regions.  These two local-side regions
+are contained in \(U_{\rm in}\) and \(U_{\rm out}\), in one order or the other.
+Thus every neighborhood of \(x\) meets both \(U_{\rm in}\) and
+\(U_{\rm out}\).  Since complement components are contained in
+\(\mathbb R^2\setminus J\) by \(\noderef{ComplementComponent}\), the point
+\(x\) itself is in neither component.  Therefore \(x\) belongs to the frontier
+of each component.
+
+Conversely let \(p\notin J\).  The complement \(\mathbb R^2\setminus J\) is
+open in a neighborhood of \(p\), by
+\(\noderef{SimpleClosedPolygonalCurveComplementOpen}\).
+Choose a small open ball \(B\) about \(p\) disjoint from \(J\).  The ball is
+connected and lies in the complement.  By the assumed two-component
+classification, every point of \(B\) lies in \(U_{\rm in}\) or in
+\(U_{\rm out}\).  Since \(B\) is connected and the two components are distinct
+maximal connected subsets of the complement, they are disjoint; hence \(B\)
+must lie entirely in the component that contains \(p\).  Thus \(p\) is an
+interior point of exactly one of the two components and is not a frontier point
+of either component except possibly the one it belongs to; for that one, the
+ball contained in the component shows it is not a frontier point either.  Thus
+no point outside \(J\) lies in either frontier.
+
+The first paragraph proves \(J\subseteq \operatorname{bd} U_{\rm in}\) and
+\(J\subseteq \operatorname{bd} U_{\rm out}\), while the second proves the
+reverse inclusions.  Hence both frontiers are exactly \(J\).
+\end{proof}

@@ -4,6 +4,7 @@
 
 | Name | Kind | Title | Status |
 |------|------|-------|--------|
+| ClosedPolygonalPathEvenIntersections | proof | - | open |
 | ComplementComponent | definition | - | closed |
 | ConnectedEulerFormula | proof | - | open |
 | ConnectedPlanarEdgeBound | proof | - | open |
@@ -19,6 +20,11 @@
 | FinitePolygonalSet | definition | - | closed |
 | GeometricArcDrawing | definition | - | closed |
 | IsAffineLine | definition | - | closed |
+| JordanComponentFrontiers | proof | - | open |
+| JordanLocalSideConstruction | proof | - | open |
+| JordanLocalSideData | definition | - | closed |
+| JordanLocalSideDistinctComponents | proof | - | open |
+| JordanRayComponentClassification | proof | - | open |
 | LineIncidences | definition | - | closed |
 | LinearCrossingInequality | proof | - | open |
 | NoAdjacentMinimalDrawing | proof | - | open |
@@ -39,7 +45,9 @@
 | PolygonalSideStrips | definition | - | closed |
 | PolygonallyPathConnected | definition | - | closed |
 | RichLinesBound | proof | - | open |
+| SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
+| SimpleClosedPolygonalCurveComplementOpen | proof | - | open |
 | SumFaceDegrees | proof | - | open |
 | SzemerediTrotter | proof | - | open |
 | UnitCircle | definition | - | closed |
@@ -50,4 +58,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 20/45 closed
+**Summary:** 21/53 closed

@@ -2,6 +2,12 @@ import Tablet.SimpleClosedPolygonalCurve
 import Tablet.PolygonallyPathConnected
 import Tablet.ComplementComponent
 import Tablet.CurveLocalSideSeparation
+import Tablet.JordanLocalSideData
+import Tablet.JordanLocalSideConstruction
+import Tablet.JordanRayComponentClassification
+import Tablet.JordanComponentFrontiers
+import Tablet.SimpleClosedPolygonalCurveComplementOpen
+import Tablet.OpenConnectedComponentPolygonallyConnected
 
 open Classical
 noncomputable section

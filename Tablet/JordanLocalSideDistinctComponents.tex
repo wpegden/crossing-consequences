@@ -1,0 +1,49 @@
+\begin{lemma}
+For any Jordan local-side data of a simple closed polygonal curve \(J\), the
+left local-side region and the right local-side region are contained in two
+distinct connected components of \(\mathbb R^2\setminus J\).
+\end{lemma}
+\begin{proof}
+Let \(L(J)\) and \(R(J)\) be the two open connected subsets supplied by
+\(\noderef{JordanLocalSideData}\).  The component containing \(L(J)\) is
+constructed as the union of all connected subsets of
+\(\mathbb R^2\setminus J\) that meet \(L(J)\).  This union is nonempty,
+contains \(L(J)\), is contained in the complement, and is connected because
+every set in the union meets the connected set \(L(J)\).  It is maximal by
+construction, so it is a complement component in the sense of
+\(\noderef{ComplementComponent}\).  Construct the component containing
+\(R(J)\) in the same way.
+
+Suppose for contradiction that these two components are equal.  Choose an
+oriented edge of \(J\), which exists because a simple closed polygonal curve
+has a nonempty cyclic edge set.  From the local-side data choose a collar of
+this edge with left strip contained in \(L(J)\) and right strip contained in
+\(R(J)\).  Pick an interior point \(x\) of the edge and a sufficiently short
+transverse segment \(\tau\) through \(x\), with one endpoint
+\(a\in L(J)\), the other endpoint \(b\in R(J)\), and
+\(\tau\cap J=\{x\}\).  Such a segment lies inside the collar and crosses the
+edge exactly once.
+
+The common component is an open connected component of the open set
+\(\mathbb R^2\setminus J\), using
+\(\noderef{SimpleClosedPolygonalCurveComplementOpen}\).  Therefore
+\(\noderef{OpenConnectedComponentPolygonallyConnected}\) gives a polygonal
+path \(\beta\) in that component from \(b\) to \(a\).  Apply
+\(\noderef{FinitePolygonalPerturbation}\) in the open complement of \(J\),
+with endpoints fixed and with the finite polygonal presentation of \(J\)
+provided by \(\noderef{SimpleClosedCurveAsFinitePolygonalSet}\) as the finite
+polygonal set.  We may assume that the perturbed path still runs from \(b\) to
+\(a\), stays in \(\mathbb R^2\setminus J\), and is in general position with
+\(J\).
+
+Concatenate this perturbed path with the transverse segment \(\tau\).  The
+result is a closed polygonal path.  It is in general position with the finite
+polygonal presentation of \(J\): the perturbed portion is in general position
+and avoids \(J\), while \(\tau\) has exactly one transverse intersection with
+the chosen edge and no other contact with the curve.  Hence the closed path
+meets \(J\) in exactly one point, namely \(x\).  This contradicts
+\(\noderef{ClosedPolygonalPathEvenIntersections}\), which says that a closed
+polygonal path in general position with a simple closed polygonal curve has an
+even number of intersections with it.  Thus the components containing
+\(L(J)\) and \(R(J)\) are distinct.
+\end{proof}

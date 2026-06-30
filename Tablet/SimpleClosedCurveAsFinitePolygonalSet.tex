@@ -1,0 +1,25 @@
+\begin{lemma}
+The carrier of a simple closed polygonal curve is the carrier of a finite
+polygonal set.
+\end{lemma}
+\begin{proof}
+By \(\noderef{SimpleClosedPolygonalCurve}\), the curve is the union of
+finitely many polygonal edge arcs.  Each edge arc is described by
+\(\noderef{PolygonalArc}\) as a finite chain of nondegenerate closed straight
+segments, with adjacent segments meeting only at their common endpoint and
+nonadjacent segments disjoint after the arc's subdivision.
+
+List every vertex of every edge arc as a point, and list every straight
+subsegment occurring in every edge arc as a segment.  Because there are
+finitely many edge arcs and each has finitely many subsegments, these are
+finite lists.  Consecutive edge arcs meet only at their prescribed common
+endpoint, and nonconsecutive edge arcs are disjoint by the simple-closed-curve
+conditions.  If two listed segments meet at an endpoint, that endpoint is in
+the point list; after subdividing at any common endpoint that appears in two
+edge presentations, distinct listed segments meet only at listed points.
+
+Thus the listed points and segments satisfy the incidence requirements in
+\(\noderef{FinitePolygonalSet}\).  Their union is exactly the union of the edge
+arc carriers, which is \(J\).  Hence \(J\) has a finite polygonal-set
+presentation.
+\end{proof}

@@ -2,6 +2,7 @@
 
 | Name | Env | Kind | Status | Labels | Title | Imports |
 |------|-----|------|--------|--------|-------|---------|
+| ClosedPolygonalPathEvenIntersections | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPathInGeneralPosition, SimpleClosedPolygonalCurve |
 | ComplementComponent | definition | definition | closed | - | - | Preamble |
 | ConnectedEulerFormula | lemma | proof | open | - | - | DeleteNonbridgeMergesFaces, PlaneTreeOneFace |
 | ConnectedPlanarEdgeBound | lemma | proof | open | - | - | ConnectedEulerFormula, FaceDegreeLowerBound, PlaneFaceData, SumFaceDegrees |
@@ -17,6 +18,11 @@
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
+| JordanComponentFrontiers | lemma | proof | open | - | - | ComplementComponent, JordanLocalSideData, SimpleClosedPolygonalCurveComplementOpen |
+| JordanLocalSideConstruction | lemma | proof | open | - | - | JordanLocalSideData, PolygonalArcCollar, PolygonalSideStrips, SimpleClosedPolygonalCurve |
+| JordanLocalSideData | definition | definition | closed | - | - | PolygonalSideStrips, SimpleClosedPolygonalCurve |
+| JordanLocalSideDistinctComponents | lemma | proof | open | - | - | ClosedPolygonalPathEvenIntersections, ComplementComponent, FinitePolygonalPerturbation, JordanLocalSideData, OpenConnectedComponentPolygonallyConnected, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurveComplementOpen |
+| JordanRayComponentClassification | lemma | proof | open | - | - | ComplementComponent, JordanLocalSideData, JordanLocalSideDistinctComponents |
 | LineIncidences | definition | definition | closed | - | - | IsAffineLine |
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
 | NoAdjacentMinimalDrawing | lemma | proof | open | - | - | CrossingNumber |
@@ -30,7 +36,7 @@
 | PlaneTreeOneFace | lemma | proof | open | - | - | PendantArcComplementConnected, PlaneFaceData |
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
 | PolygonalArcCollar | lemma | proof | open | - | - | DrawingFaceComponent, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalSideStrips |
-| PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, PolygonallyPathConnected, SimpleClosedPolygonalCurve |
+| PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
 | PolygonalPath | definition | definition | closed | - | - | Preamble |
 | PolygonalPathInGeneralPosition | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
 | PolygonalReplacementForGeometricArcs | lemma | proof | open | - | Polygonal replacement for finite geometric-arc drawings | CrossingNumber, EndpointFixedPolygonalDiskFilling, GeometricArcDrawing |
@@ -38,7 +44,9 @@
 | PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
 | Preamble | preamble | preamble | closed | - | - | - |
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
+| SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
+| SimpleClosedPolygonalCurveComplementOpen | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
 | SumFaceDegrees | lemma | proof | open | - | - | PlaneFaceData |
 | SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences, PolygonalReplacementForGeometricArcs |
 | UnitCircle | definition | definition | closed | - | - | Preamble |
@@ -49,4 +57,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 45 nodes | **Closed:** 20 | **Open:** 25
+**Total:** 53 nodes | **Closed:** 21 | **Open:** 32

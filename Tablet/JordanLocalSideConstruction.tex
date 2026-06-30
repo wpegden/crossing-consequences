@@ -1,0 +1,47 @@
+\begin{lemma}
+Every simple closed polygonal curve admits Jordan local-side data: the local
+left side strips of all oriented edges form one connected open subset of the
+complement, and the local right side strips form a second connected open
+subset of the complement.
+\end{lemma}
+\begin{proof}
+Use the cyclic edge presentation in \(\noderef{SimpleClosedPolygonalCurve}\).
+Subdivide the oriented edge arcs at their bends and suppress redundant
+collinear subdivision points.  Since the edge set is finite, and since
+nonconsecutive edge arcs are disjoint while consecutive arcs meet only at
+their common endpoint, every compact subsegment away from its adjacent
+vertices has positive distance from all nonincident pieces of the curve.
+
+Apply the collar construction of \(\noderef{PolygonalArcCollar}\) to each
+oriented edge, taking as the forbidden compact set the union of all
+nonincident edge pieces together with small endpoint disks already reserved
+for the two adjacent vertices.  After shrinking all collars finitely many
+times, the rectangular pieces around edge interiors are mutually compatible
+and lie in \(\mathbb R^2\setminus J\) except for the edge itself.  Removing the
+open edge from such a collar gives the left and right connected side strips
+described by \(\noderef{PolygonalSideStrips}\).
+
+It remains to connect these side strips through the vertices.  At a vertex
+\(v_i\), choose a disk so small that it meets \(J\) only in the two incident
+radial subarcs of the adjacent oriented edges.  Those two radial subarcs cut
+the disk into two open sectors.  With the cyclic orientation fixed, the left
+side strip of the incoming edge and the left side strip of the outgoing edge
+meet the same sector; the two right side strips meet the other sector.  Add
+these sectors to the corresponding unions of side strips.  Because the
+successor on edges is a single cycle, repeating this at every vertex connects
+all left local strips into one open connected set \(L(J)\), and all right
+local strips into one open connected set \(R(J)\).
+
+The construction uses only collar rectangles and vertex sectors disjoint from
+the curve, so both \(L(J)\) and \(R(J)\) are contained in
+\(\mathbb R^2\setminus J\).  Each set is nonempty because the curve has at
+least one edge.  If \(x\) is in the relative interior of an edge, arbitrarily
+small points in the two half-rectangles beside that edge lie respectively in
+\(L(J)\) and \(R(J)\).  If \(x\) is a vertex, arbitrarily small points in the
+two sectors determined by the incident edge germs lie respectively in
+\(L(J)\) and \(R(J)\).  Hence every point of \(J\) lies in the closure of both
+local-side regions.  The chosen collars for the individual oriented edges
+provide the edge-strip containment required in the definition
+\(\noderef{JordanLocalSideData}\).  Hence these two sets form Jordan
+local-side data for \(J\).
+\end{proof}

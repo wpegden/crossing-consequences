@@ -7,26 +7,48 @@ sides of any edge segment of \(J\) lie in different components of
 \(\mathbb R^2\setminus J\).
 \end{lemma}
 \begin{proof}
-Triangulate the polygonal curve by adding finitely many noncrossing diagonals
-inside the polygon.  This is possible by induction on the number of vertices:
-an ear exists at a convex vertex, the diagonal cutting off the ear lies inside
-the polygon, and the remaining polygon has fewer vertices.  The union of the
-triangles gives a compact polygonal region \(R\) whose boundary is \(C\).
+Apply \(\noderef{JordanLocalSideConstruction}\) to obtain the two connected
+local-side regions \(L(J)\) and \(R(J)\) recorded by
+\(\noderef{JordanLocalSideData}\).  By
+\(\noderef{JordanRayComponentClassification}\), the complement
+\(\mathbb R^2\setminus J\) has exactly two complement components.  Name the
+bounded one \(U_{\rm in}\) and the unbounded one \(U_{\rm out}\).  The same
+classification theorem gives
+\[
+  \operatorname{Comp}(J,U_{\rm in}),\qquad
+  \operatorname{Comp}(J,U_{\rm out}),\qquad
+  U_{\rm in}\ne U_{\rm out},
+\]
+states that every complement component is one of these two, and states that
+every point of \(\mathbb R^2\setminus J\) lies in one of them.  It also records
+that \(L(J)\) and \(R(J)\) are contained in \(U_{\rm in}\) and
+\(U_{\rm out}\), in one of the two possible orders.
 
-The complement of \(C\) is the disjoint union of the relative interior of
-\(R\) and the exterior of \(R\).  The triangle decomposition shows the interior
-is polygonally path connected: adjacent triangles share an edge, and a path
-can be moved from one triangle to the next through the shared edge after a
-small perturbation avoiding the triangulation vertices.  The exterior is also
-polygonally path connected: enclose \(C\) in a large disk and connect exterior
-points to the circle of that disk by polygonal radial paths avoiding finitely
-many boundary segments, then travel around the circle and return.
+The two components are polygonally path connected.  Indeed
+\(\noderef{SimpleClosedPolygonalCurveComplementOpen}\) says that
+\(\mathbb R^2\setminus J\) is open, and each of \(U_{\rm in}\) and
+\(U_{\rm out}\) is a connected component of this open set in the sense of
+\(\noderef{ComplementComponent}\).  Applying
+\(\noderef{OpenConnectedComponentPolygonallyConnected}\) to the open set
+\(\mathbb R^2\setminus J\) therefore gives polygonal path connectivity of
+both components.
 
-No path in \(\mathbb R^2\setminus C\) can join an interior point to an exterior
-point.  A polygonal path from one to the other would have a first time at which
-it leaves the compact region \(R\); that point lies on the boundary \(C\),
-contradicting avoidance of \(C\).  Therefore the two sets are exactly the two
-complementary components.  Near an interior point of a boundary segment, a
-small transverse segment has one side in the triangulated region and the other
-side outside it, so the two local sides lie in different components.
+Next, \(\noderef{JordanComponentFrontiers}\), applied to the same local-side
+data and to the two-component classification just described, gives
+\[
+  \operatorname{bd} U_{\rm in}=J
+  \quad\text{and}\quad
+  \operatorname{bd} U_{\rm out}=J .
+\]
+
+It remains only to spell out the local-side separation clause in the statement.
+For every oriented edge of \(J\), the local-side data supplies a collar whose
+left side strip lies in \(L(J)\) and whose right side strip lies in \(R(J)\).
+If the classification places \(L(J)\subseteq U_{\rm in}\) and
+\(R(J)\subseteq U_{\rm out}\), then that collar witnesses the required
+left/right separation for the edge.  If the classification places
+\(L(J)\subseteq U_{\rm out}\) and \(R(J)\subseteq U_{\rm in}\), the same collar
+witnesses the alternative orientation allowed in
+\(\noderef{CurveLocalSideSeparation}\).  Thus the two named components satisfy
+all clauses in the asserted statement.
 \end{proof}

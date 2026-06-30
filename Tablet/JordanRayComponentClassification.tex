@@ -1,0 +1,56 @@
+\begin{lemma}
+Let \(J\) be a simple closed polygonal curve with Jordan local-side data.
+Then \(\mathbb R^2\setminus J\) has exactly the two components containing the
+two local-side regions.  One of these components is bounded and the other is
+unbounded, and every point of the complement lies in one of them.
+\end{lemma}
+\begin{proof}
+By \(\noderef{JordanLocalSideDistinctComponents}\), the two local-side regions
+lie in distinct complement components; call them \(C_L\) and \(C_R\).
+
+We first show that every point \(p\notin J\) lies in \(C_L\) or in \(C_R\).
+There are only finitely many vertices and edge directions in the polygonal
+presentation of \(J\).  Choose a direction \(u\) so that the ray
+\(\rho(t)=p+tu\), \(t\ge 0\), contains no vertex of \(J\), is not parallel to
+any edge segment of \(J\), and is not collinear with any edge endpoint and
+\(p\).  The excluded directions form a finite subset of the unit circle, so
+such a direction exists.  With this choice, every intersection of the ray with
+\(J\), if any, is a transverse intersection with the relative interior of one
+edge segment.
+
+If the ray does not meet \(J\), then it connects \(p\) to points arbitrarily
+far from the curve while staying in the complement.  Since \(J\) is compact as
+a finite union of polygonal arcs, choose a large closed disk containing \(J\).
+The complement of that disk is connected and lies in a single unbounded
+component of \(\mathbb R^2\setminus J\).  This unbounded component contains a
+local side region: after rotating coordinates slightly, take a vertex with
+unique maximal first coordinate; a sufficiently small sector on the side of
+increasing first coordinate is disjoint from \(J\), belongs to one of the two
+local-side regions from \(\noderef{JordanLocalSideData}\), and contains a ray
+to infinity.  Hence \(p\) is in whichever of \(C_L\) or \(C_R\) is unbounded.
+
+If the ray does meet \(J\), let \(q\) be its first intersection point.  The
+generic choice of direction puts \(q\) in the relative interior of a unique
+edge.  The initial segment from \(p\) to a point \(q^{-}\) just before \(q\) is
+disjoint from \(J\).  The point \(q^{-}\), for \(q^{-}\) sufficiently close to
+\(q\), lies in exactly one of the two local side strips of that edge.  Thus
+\(q^{-}\) lies in \(C_L\) or in \(C_R\), and the initial segment connects
+\(p\) to \(q^{-}\) inside the complement.  By maximality of complement
+components in \(\noderef{ComplementComponent}\), \(p\) lies in the same
+component.  Therefore every point outside \(J\) lies in \(C_L\) or \(C_R\).
+
+It follows that there are no other complement components: any component
+contains one of its points, and that point lies in \(C_L\) or \(C_R\), so
+maximal connectedness forces the component to equal \(C_L\) or \(C_R\).
+Exactly one of \(C_L\) and \(C_R\) is unbounded.  At least one is unbounded
+because the complement of a large disk containing \(J\) is nonempty, connected,
+and lies in a complement component; by the previous paragraph that component
+is \(C_L\) or \(C_R\).  They cannot both be unbounded, since outside a large
+disk the complement is connected and any two unbounded components meet that
+connected exterior tail after enlarging the disk if necessary, contradicting
+that distinct components are disjoint.  Name the bounded component
+\(U_{\rm in}\) and the unbounded component \(U_{\rm out}\).  The containment
+of \(L(J)\) and \(R(J)\) in \(U_{\rm in}\) and \(U_{\rm out}\) is one of the
+two possible orientations, according to which local side is the unbounded
+one.  This proves the classification, boundedness, and unboundedness claims.
+\end{proof}
