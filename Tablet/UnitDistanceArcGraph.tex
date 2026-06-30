@@ -85,9 +85,18 @@ passing through it.  Therefore the local pairs counted by \(N\) inject into
 the set of pairs consisting of an unordered pair of centers and one of their
 at most two intersection points.  Hence
 \[
-  N\le 2\binom n2 < n^2 \le 2n^2 .
+  N\le 2\binom n2 .
 \]
-Thus \(N\le2n^2\).  Applying
+This estimate is useful with the following non-strict arithmetic, which is
+valid also when \(n=0\).  For every natural number \(n\),
+\[
+  2\binom n2 = n(n-1).
+\]
+After coercing \(n\) to a real number we have \(n\ge0\) and \(n-1\le n\), so
+\[
+  2\binom n2=n(n-1)\le n^2\le 2n^2 .
+\]
+Combining this with the displayed bound on \(N\) gives \(N\le2n^2\).  Applying
 \(\noderef{PolygonalReplacementForGeometricArcs}\) to the verified
 geometric-arc drawing gives an ordinary polygonal drawing of \(G\) with at most
 \(N\) crossings and, consequently,
