@@ -50,6 +50,7 @@
 | PolygonalSideStrips | definition | - | closed |
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | open |
+| PuncturedArcSideCopy | proof | Punctured side copy of a polygonal arc | open |
 | RichLinesBound | proof | - | open |
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
@@ -64,4 +65,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 23/59 closed
+**Summary:** 23/60 closed

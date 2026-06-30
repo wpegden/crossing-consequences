@@ -3,7 +3,7 @@
 | Name | Env | Kind | Status | Labels | Title | Imports |
 |------|-----|------|--------|--------|-------|---------|
 | ArcCrossingEliminationInCollar | lemma | proof | open | - | Collar elimination of finitely many pendant-arc crossings | FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PolygonalArcCollar, PolygonalPathInGeneralPosition, PositiveSeparation |
-| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | EndpointFixedPolygonalDiskFilling, FinitePolygonalPerturbation, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArcCollar, PositiveSeparation |
+| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | EndpointFixedPolygonalDiskFilling, FinitePolygonalPerturbation, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArcCollar, PositiveSeparation, PuncturedArcSideCopy |
 | ClosedPolygonalPathEvenIntersections | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity, SimpleClosedPolygonalCurve |
 | ComplementComponent | definition | definition | closed | - | - | Preamble |
 | ConnectedEulerFormula | lemma | proof | open | - | - | DeleteNonbridgeMergesFaces, PlaneTreeOneFace |
@@ -49,6 +49,7 @@
 | PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
 | PositiveSeparation | lemma | proof | open | - | - | Preamble |
 | Preamble | preamble | preamble | closed | - | - | - |
+| PuncturedArcSideCopy | lemma | proof | open | - | Punctured side copy of a polygonal arc | EndpointFixedPolygonalDiskFilling, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArcCollar, PositiveSeparation |
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
@@ -63,4 +64,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 59 nodes | **Closed:** 23 | **Open:** 36
+**Total:** 60 nodes | **Closed:** 23 | **Open:** 37

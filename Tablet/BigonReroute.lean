@@ -3,6 +3,7 @@ import Tablet.FinitePolygonalPerturbation
 import Tablet.FinitePolygonalSet
 import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArcCollar
+import Tablet.PuncturedArcSideCopy
 import Tablet.PositiveSeparation
 
 open Classical
