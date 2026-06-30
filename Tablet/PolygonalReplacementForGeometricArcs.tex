@@ -9,87 +9,182 @@ has cardinality at most \(N\).  Consequently
 \]
 \end{lemma}
 \begin{proof}
-Let \(X\) be the union of the placed vertices of \(D\) and the recorded interior
-intersection points of \(D\).  This set is finite: the graph has finitely many
-vertices, and the intersection points are a finite set by the data of
-\(\noderef{GeometricArcDrawing}\).  We first choose pairwise disjoint closed
-disks around the points of \(X\), small enough to have the local behavior used
-below.
-
-For a placed vertex \(v\), no edge not incident with \(v\) has \(v\) in its
-relative interior, and the vertex placements are distinct.  For each incident
-edge arc, the arc is either a straight segment or a simple circular arc with
-endpoint \(v\).  Hence a sufficiently small circle about \(v\) meets that arc
-in exactly one nearby boundary point and meets no other portion of that arc.
-Because only finitely many arcs are present, the radius can be chosen small
-enough that the vertex disk meets only arcs incident with \(v\), and each
-incident arc enters the disk through exactly one boundary point.
-
-Now let \(x\) be an interior intersection point.  By the definition of the
-recorded intersection set, \(x\) lies in the relative interiors of exactly
-some finite set of edge arcs; write its cardinality as \(r_x\).  Each of those
-arcs is locally a simple segment or a simple circular arc through an interior
-point, so after shrinking the disk about \(x\) it meets each corresponding arc
-branch in one simple cross-cut with two boundary endpoints, and it meets no
-edge arc whose relative interior does not contain \(x\).  The exclusion of
-shared non-degenerate subarcs, together with the fact that two compact line or
-circular arcs have only finitely many isolated common points unless they share
-such a subarc, lets us choose all these disks so that outside the disks there
-are no remaining intersections between distinct arc pieces.  Since \(X\) is
-finite, take the radii successively smaller to make all disks pairwise
-disjoint.
-
-Delete the interiors of these disks from all geometric edge arcs.  The
-remaining pieces are finitely many compact subarcs, and by the previous
-paragraph distinct remaining pieces are disjoint.  Compactness and finiteness
-give positive separation between any two pieces that do not share a prescribed
-boundary endpoint on one of the disks.  Therefore we may choose pairwise
-disjoint thin polygonal tubes around the remaining pieces, with a tube meeting
-a disk only in the small boundary neighborhoods assigned to its two endpoints.
-Inside each tube replace the corresponding geometric subarc by a polygonal
-chain with the same two boundary endpoints.  The tubes are disjoint, so these
-replacements introduce no crossings outside the disks and preserve the order in
-which every edge arc passes from one disk boundary point to the next.
-
-Inside a vertex disk, join the boundary points belonging to the incident edge
-arcs to the placed vertex by short polygonal spokes, chosen in the cyclic order
-inherited from the original arcs around the disk.  These spokes meet only at
-the vertex.  Thus vertex disks create the required common endpoints of adjacent
-edge arcs and create no crossing point in the relative interiors of two edges.
-
-It remains to fill an interior-intersection disk centered at \(x\).  Suppose
-\(r_x\) arc branches pass through this disk.  There are \(2r_x\) boundary
-points, paired according to the branch on which they lie.  Identify the disk
-affinely with a round disk.  Begin with the straight chords joining each
-prescribed pair of boundary points.  If two chords overlap in a nondegenerate
-segment or three chords meet at one interior point, perturb the finitely many
-chords by arbitrarily small polygonal changes, fixing all boundary endpoints,
-so that no two resulting chains share a nondegenerate subarc, no three
-relative interiors meet, and every intersection between two chains is
-transverse.  This is possible because only finitely many chains and finitely
-many forbidden incidences are involved.  After the perturbation, each unordered
-pair of branches contributes at most one crossing in the disk.  Hence this
-disk contributes at most \(\binom{r_x}{2}\) crossings.
-
-Concatenating the polygonal chains in the tubes, vertex disks, and
-intersection disks gives one polygonal arc for every edge of \(G\), with the
-same placed endpoints as in \(D\).  The construction above gives an ordinary
-polygonal drawing in the sense of \(\noderef{OrdinaryPolygonalDrawing}\):
-vertices are placed injectively, edge endpoints are the placed endpoints, no
-vertex lies in an edge relative interior, no three edge interiors meet, all
-two-edge intersections are transverse, no two edge arcs share a nondegenerate
-subarc, and the crossing set is exactly the finite set of points where two
-distinct relative interiors meet.  Tubes and vertex disks contribute no
-crossings, while the disk at \(x\) contributes at most \(\binom{r_x}{2}\).
-Summing over all recorded interior intersection points gives at most
+Let \(A_e\) and \(A_e^\circ\) denote respectively the carrier and the relative
+interior of the edge arc of \(D\) corresponding to an edge \(e\).  By
+\(\noderef{GeometricArcDrawing}\), each \(A_e\) is either a nondegenerate
+straight segment or a simple circular arc, its endpoints are the two placed
+endpoints of \(e\), no placed vertex lies in any \(A_e^\circ\), no two
+distinct edge arcs share a nondegenerate subarc, and the finite set of recorded
+intersection points is exactly
 \[
-  \sum_x \binom{r_x}{2}=N
+  \{x:\exists e\ne f,\ x\in A_e^\circ\cap A_f^\circ\}.
 \]
-crossings.  This proves the existence of the asserted ordinary polygonal
-drawing \(D'\).
+Let \(X\) be the union of the placed vertices and these recorded intersection
+points.  This set is finite because the vertex set, the edge set, and the
+recorded intersection set are finite.
 
-Finally, by the definition of \(\noderef{CrossingNumber}\), the crossing number
-of \(G\) is the minimum of the crossing counts of ordinary polygonal drawings
-of \(G\).  Since \(D'\) is one such drawing and has at most \(N\) crossings,
-\(\operatorname{cr}(G)\le N\).
+We first choose closed disks around the points of \(X\).  The choices are made
+one point at a time and then all radii are decreased if necessary.  Since
+\(X\) is finite, decreasing a radius preserves every local property already
+listed and can also make the final disks pairwise disjoint.
+
+Consider first a placed vertex \(p=D(v)\).  If an edge arc contains \(p\) and
+is not incident with \(v\), then \(p\) cannot be one of its endpoints, because
+the vertex placement is injective and the endpoints of an edge arc are the
+placed endpoints of that edge.  It also cannot lie in the relative interior of
+that edge, by the no-vertex-in-edge-interior condition in
+\(\noderef{GeometricArcDrawing}\).  Thus the only arcs meeting \(p\) are the
+arcs of edges incident with \(v\).  For each such incident arc, the local
+piece at \(p\) is a one-sided simple branch: for a line segment this is the
+obvious radial subsegment, and for a circular arc it follows by restricting the
+injective parametrization to a sufficiently small initial or terminal interval.
+For that branch there is therefore a radius \(\rho>0\) such that the closed
+disk \(\overline B(p,\rho)\) meets the branch in exactly the subarc from \(p\)
+to one point of the boundary circle.  Because only finitely many incident
+branches are present, choose one radius that works for all of them and is also
+smaller than the positive distances from \(p\) to every arc not incident with
+\(v\).  For each pair of incident arcs, shrink once more below the distance
+from \(p\) to any other common point of that pair; there are only finitely many
+such points, unless the two arcs share a nondegenerate subarc, which is
+excluded by \(\noderef{GeometricArcDrawing}\).  The resulting vertex disk
+meets exactly the incident edge arcs, each such arc meets the disk boundary in
+exactly one point, and these boundary points are pairwise distinct.
+
+Now let \(x\) be a recorded interior intersection point.  Let
+\[
+  E_x=\{e:x\in A_e^\circ\}, \qquad r_x=|E_x|.
+\]
+The definition of the recorded intersection set in
+\(\noderef{GeometricArcDrawing}\) says that \(r_x\ge 2\), and these are exactly
+the edge arcs whose interiors contain \(x\).  For a line segment or a circular
+arc, an interior point has a two-sided local branch.  Hence for each
+\(e\in E_x\) there is a radius for which the disk about \(x\) meets \(A_e\) in
+one simple cross-cut with two boundary endpoints.  If \(e\notin E_x\), then
+\(x\notin A_e^\circ\).  It is not an endpoint of \(e\), because endpoints are
+placed vertices and no placed vertex lies in an edge interior.  Thus
+\(x\notin A_e\), and compactness of \(A_e\) gives a positive distance from
+\(x\) to \(A_e\); a smaller disk avoids \(A_e\).  For pairs of branches in
+\(E_x\), shrink below the distance from \(x\) to every other common point of
+the two carriers, again using finiteness of pairwise intersections unless a
+nondegenerate subarc is shared.  Taking the minimum over the finite set of
+edges and branch pairs, we obtain an intersection disk centered at \(x\) that
+meets exactly the branches indexed by \(E_x\), each such branch enters and
+leaves the disk once, and all \(2r_x\) boundary points are distinct.
+
+After all vertex and intersection disks are chosen disjointly, remove their
+open interiors from every original edge arc.  The remaining parts of the edge
+arcs split into finitely many closed subarcs whose endpoints lie on the
+boundaries of the chosen disks.  These pieces are compact.  Two pieces
+belonging to different edge arcs are disjoint unless they have a common
+prescribed boundary endpoint on one of the disks: indeed, a common point
+outside the disks would either be a common endpoint of two original edges,
+hence a placed vertex and so inside a vertex disk, or would lie in the relative
+interiors of two distinct edge arcs, hence would be a recorded intersection
+point and so inside an intersection disk.  The finitely many compact pieces
+that do not share a prescribed boundary endpoint therefore have positive
+mutual distances.
+
+Choose, around each boundary endpoint of each remaining piece, a tiny boundary
+neighborhood on the relevant disk, all these boundary neighborhoods being
+pairwise disjoint except for the two sides assigned to the same incident
+piece.  By the positive separation just proved, we can choose for every
+remaining compact piece a thin open tube \(T\) such that:
+\[
+\begin{array}{ll}
+  \text{(i)} & T \text{ contains that piece and no other remaining piece},\\
+  \text{(ii)} & \text{distinct tubes are disjoint},\\
+  \text{(iii)} & T \text{ meets the chosen disks only in the two boundary
+                 neighborhoods assigned to its endpoints.}
+\end{array}
+\]
+For a straight piece we take the straight segment between its two boundary
+endpoints.  For a circular piece, subdivide the circular subarc into finitely
+many smaller subarcs so short that every chord between consecutive subdivision
+points lies in \(T\).  Compactness of the subarc and openness of \(T\) give a
+Lebesgue number for such a subdivision, and the vertices may be chosen in the
+cyclic order along the simple circular arc; the resulting inscribed broken
+line is a simple polygonal chain with the same two boundary endpoints.  Thus
+every remaining geometric piece is replaced inside its own tube by a simple
+polygonal chain, and no two of these tube chains meet.
+
+Next fill the vertex disks.  In the disk centered at the placed vertex
+\(D(v)\), the preceding choice of radius made all boundary points distinct.
+Join \(D(v)\) to each boundary point by the straight radial segment.  Distinct
+radial segments in a disk meet only at their common center.  Hence these
+spokes create exactly the common endpoint of the incident edge arcs at
+\(D(v)\), and they create no intersection point in the relative interiors of
+two edge arcs.
+
+It remains to fill an intersection disk centered at a recorded point \(x\).
+The disk has \(2r_x\) distinct boundary points, paired by the \(r_x\) original
+branches passing through the disk.  We need polygonal chains connecting the
+points in each prescribed pair.  Choose a piecewise-linear homeomorphism from
+the closed disk to a convex polygon carrying the \(2r_x\) boundary points, in
+their cyclic order, to \(2r_x\) vertices of the polygon.  The polygon vertices
+are chosen in general position: among the finitely many prescribed chords, no
+three chords have a common interior point and no two prescribed chords overlap
+in a nondegenerate segment.  Such a choice exists because each forbidden
+coincidence is a proper algebraic condition on finitely many vertex positions,
+and the vertices can be moved arbitrarily slightly while remaining in convex
+position and in the same cyclic order.
+
+In the convex polygon, connect each prescribed pair of vertices by the straight
+chord.  Two such chords have at most one common point.  If their endpoints are
+not alternating in the cyclic order, their relative interiors are disjoint; if
+the endpoints are alternating, their relative interiors meet in one point.
+The general-position choice above makes every such meeting transverse and
+makes the meeting point belong to exactly two chords.  Pull these chords back
+by the chosen piecewise-linear homeomorphism.  Refining the triangulation of
+the homeomorphism if necessary, we may assume every chord intersection lies in
+the interior of a cell on which the inverse map is affine.  Therefore the
+pullbacks are endpoint-fixed polygonal chains in the original disk, no two
+share a nondegenerate subarc, no three relative interiors meet at one point,
+and every pairwise meeting is transverse.  Since the homeomorphism is
+injective, each unordered pair of branches in the disk still meets in at most
+one point.  Consequently the disk centered at \(x\) contributes at most
+\(\binom{r_x}{2}\) crossings.
+
+For each edge \(e\), concatenate the pieces just constructed in the order in
+which the original simple arc \(A_e\) passes through the disks and tubes.  The
+successive pieces share exactly their prescribed boundary endpoints, and
+non-successive pieces lie in disjoint disks or tubes.  Hence the concatenation
+is a simple polygonal arc.  Its first and last points are the original
+edge-source and edge-target of \(D\), so the endpoint condition for
+\(\noderef{OrdinaryPolygonalDrawing}\) follows from the endpoint condition in
+\(\noderef{GeometricArcDrawing}\).  Use the same vertex placement as \(D\);
+it remains injective.
+
+The constructed polygonal arcs satisfy all the ordinary-drawing conditions.
+No vertex lies in an edge relative interior: a vertex disk contains only the
+spokes incident with its center, all other vertex disks are disjoint from it,
+the tubes avoid all vertex disks except at their assigned boundary endpoints,
+and intersection disks are centered at non-vertex interior intersection
+points.  No two edge arcs share a nondegenerate subarc: tube chains lie in
+disjoint tubes, vertex spokes share only a vertex endpoint, and the
+intersection-disk chains were chosen without common nondegenerate subarcs.  No
+three edge interiors meet, and every two-edge meeting is transverse, because
+the only interior meetings occur inside the intersection disks and the disk
+fillings were chosen with those two properties.  Finally, the crossing set is
+finite and consists exactly of the points where two distinct constructed edge
+interiors meet, as required in \(\noderef{OrdinaryPolygonalDrawing}\).
+
+Tubes and vertex disks contribute no crossings.  The intersection disk
+centered at \(x\) contributes at most \(\binom{r_x}{2}\) crossings, where
+\(r_x\) is exactly the number of original edge interiors through \(x\).  The
+intersection disks are pairwise disjoint, so the total number of crossings in
+the constructed ordinary polygonal drawing \(D'\) is at most
+\[
+  \sum_{x\in D.\mathrm{intersectionPoints}} \binom{r_x}{2}.
+\]
+By the local-pair-count field of \(\noderef{GeometricArcDrawing}\), this sum is
+precisely \(D.\mathrm{localPairCount}=N\).  Thus
+\[
+  |D'.\mathrm{crossingSet}| \le N .
+\]
+
+Finally, \(\noderef{CrossingNumber}\) defines \(\operatorname{cr}(G)\) as the
+minimum of the crossing counts of ordinary polygonal drawings of \(G\).  The
+drawing \(D'\) constructed above is one ordinary polygonal drawing of \(G\),
+and its crossing count is at most \(N\).  Therefore
+\(\operatorname{cr}(G)\le N\), as claimed.
 \end{proof}
