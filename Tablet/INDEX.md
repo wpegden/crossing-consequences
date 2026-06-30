@@ -18,9 +18,8 @@
 | UnitCircleIncidenceCount | definition | definition | closed | - | - | UnitCircle |
 | UnitCircleIncidenceDoubleCount | lemma | proof | open | - | - | UnitCircleIncidenceCount, unitDist |
 | UnitCirclesIntersectionsAtMostTwo | lemma | proof | open | - | - | UnitCircle |
-| UnitDistanceGraph | definition | definition | closed | - | - | Preamble |
-| UnitDistanceGraphEdgesCount | lemma | proof | open | - | - | UnitDistanceGraph, unitDist |
+| UnitDistanceArcGraph | lemma | proof | open | - | - | CrossingNumber, OrdinaryPolygonalDrawing, UnitCircle, UnitCircleIncidenceCount, UnitCircleIncidenceDoubleCount, UnitCirclesIntersectionsAtMostTwo, unitDist |
 | unitDist | definition | definition | closed | - | - | Preamble |
-| unit_distance_upper_bound | theorem | proof | open | - | - | UnitCircleIncidenceDoubleCount, UnitCirclesIntersectionsAtMostTwo, UnitDistanceGraphEdgesCount |
+| unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 19 nodes | **Closed:** 9 | **Open:** 10
+**Total:** 18 nodes | **Closed:** 8 | **Open:** 10

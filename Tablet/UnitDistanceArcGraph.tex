@@ -1,0 +1,89 @@
+\begin{lemma}
+For every finite set \(P\subset\mathbb{R}^2\), there is a finite simple graph
+\(G\) with vertex set \(P\) such that, writing \(u=\operatorname{unitDist}(P)\),
+\(n=|P|\), and \(e=|E(G)|\),
+\[
+  e\ge u-n
+  \qquad\text{and}\qquad
+  \operatorname{cr}(G)\le 2n^2 .
+\]
+\end{lemma}
+\begin{proof}
+For \(p\in P\), write \(C_p=\operatorname{UnitCircle}(p)\), as in
+\(\noderef{UnitCircle}\), and
+\(r_p=|P\cap C_p|\).  By the definition of
+\(\noderef{UnitCircleIncidenceCount}\), the sum \(\sum_{p\in P} r_p\) is the
+number of ordered incidences between points of \(P\) and the unit circles
+centered at points of \(P\).  Hence \(\noderef{UnitCircleIncidenceDoubleCount}\)
+gives
+\[
+  \sum_{p\in P} r_p=2u .
+\]
+
+For every center \(p\) with \(r_p\ge3\), list the finite set
+\(P\cap C_p\) in cyclic order on the circle \(C_p\).  Join each point to its
+cyclic successor by the closed circular arc on \(C_p\) whose relative interior
+contains no point of \(P\cap C_p\).  Centers with \(r_p\le2\) are discarded.
+If \(A\) is the total number of selected arcs, then a retained circle
+contributes exactly \(r_p\) arcs, while each discarded circle contributes at
+most \(2\) to the incidence sum.  Therefore
+\[
+  A=\sum_{p:r_p\ge3} r_p
+    \ge \sum_{p\in P} r_p-2n
+    =2u-2n .
+\]
+
+The selected arcs form a multigraph on vertex set \(P\).  Its vertices are the
+points of \(P\), and each selected circular arc contributes one edge between
+its two endpoints.  There are no loops, because the endpoints are consecutive
+distinct points in the cyclic listing of \(P\cap C_p\).  Fix two distinct
+vertices \(a,b\in P\).  Any selected arc with endpoints \(a\) and \(b\) lies on
+some unit circle \(C_p\), so \(a,b\in C_p\); equivalently,
+\(p\in C_a\cap C_b\).  Since \(a\ne b\),
+\(\noderef{UnitCirclesIntersectionsAtMostTwo}\) says that \(C_a\cap C_b\) has
+at most two points.  Thus at most two selected arcs can have the same
+unordered pair of endpoints.  Keep one representative arc for each endpoint
+pair that occurs and discard the other representatives.  The resulting graph
+\(G\) is a finite simple graph on vertex set \(P\), and because every edge of
+\(G\) accounts for at most two of the original selected arcs,
+\[
+  e=|E(G)|\ge A/2\ge u-n .
+\]
+
+It remains to bound the crossing number of this same graph \(G\).  The
+representative arcs are a subfamily of the selected arcs, so it is enough to
+bound pairwise interior intersections among all selected arcs.  Arcs lying on
+the same circle \(C_p\) have disjoint relative interiors, because they join
+cyclically consecutive points of \(P\cap C_p\).  If \(p\ne q\), then
+\(\noderef{UnitCirclesIntersectionsAtMostTwo}\) gives at most two common points
+of \(C_p\) and \(C_q\).  At any geometric point contained in the relative
+interiors of exactly \(r\) selected arcs, those arcs lie on \(r\) distinct
+unit circles, and the local contribution \(\binom r2\) to the pairwise
+interior-intersection count is exactly the number of unordered pairs of those
+circles.  Summing over unordered pairs of centers gives total pairwise
+interior-intersection count at most
+\[
+  2\binom n2 < n^2 \le 2n^2 .
+\]
+
+Finally replace the finite circular-arc drawing of \(G\) by an ordinary
+polygonal drawing without increasing that count.  Around each vertex and each
+interior intersection point choose a small disk meeting only the incident arc
+branches, and choose the disks pairwise disjoint.  Outside the disks, the
+remaining compact arc pieces are disjoint, so they have pairwise disjoint thin
+polygonal tubes.  In the tubes replace each circular subarc by a polygonal
+chain with the same endpoints.  Inside a vertex disk connect incident boundary
+points to the vertex by noncrossing polygonal spokes in the inherited cyclic
+order.  Inside an interior-intersection disk through which \(r\) branches pass,
+connect the prescribed boundary pairs by polygonal chains perturbed slightly so
+that each pair meets at most once and no triple crossing is created.  Thus the
+disk contributes at most \(\binom r2\) crossings, and the tubes and vertex
+disks contribute none.  The resulting drawing is an ordinary polygonal drawing
+in the sense of \(\noderef{OrdinaryPolygonalDrawing}\) with at most \(2n^2\)
+crossings.  By the definition \(\noderef{CrossingNumber}\), the crossing
+number of \(G\) is no larger than the crossing count of this drawing, so
+\[
+  \operatorname{cr}(G)\le2n^2 .
+\]
+Together with the edge estimate above, this proves the lemma.
+\end{proof}

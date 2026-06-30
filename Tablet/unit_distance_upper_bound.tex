@@ -6,6 +6,67 @@ There is an absolute constant \(C>0\) such that every finite set \(P\subset\math
 unit distances, where the number of unit distances is \(\operatorname{unitDist}(P)\).
 \end{theorem}
 \begin{proof}
-SKETCH:
-This is the Spencer--Szemerédi--Trotter unit-distance bound in the paper. The double-counting identity \(\noderef{UnitCircleIncidenceDoubleCount}\) rewrites point-circle incidences as twice the unit-distance count. The geometric input \(\noderef{UnitCirclesIntersectionsAtMostTwo}\) says that two distinct unit circles meet in at most two points, which is the crossing-count control used in the circular-arc graph. After discarding low-incidence circles and parallel duplicate arcs as in the paper, one obtains a simple graph with \(e\ge \operatorname{unitDist}(P)-|P|\) and crossing number at most \(2|P|^2\). The crossing lemma then gives \(e=O(|P|^{4/3})\), and hence \(\operatorname{unitDist}(P)=O(|P|^{4/3})\).
+We prove the stated estimate with the absolute constant
+\[
+  C=5+200^{1/3}.
+\]
+This constant is positive.  Let \(P\subset\mathbb{R}^2\) be finite, put
+\(n=|P|\), and write \(u=\operatorname{unitDist}(P)\).
+
+If \(n=0\), then \(P\) contains no unordered pair of distinct points, so
+\(u=0\).  Hence
+\[
+  u=0\le C\cdot 0^{4/3},
+\]
+and the desired inequality holds.
+
+Assume now that \(n\ge1\).  Apply \(\noderef{UnitDistanceArcGraph}\) to \(P\).
+It gives a finite simple graph \(G\) on vertex set \(P\).  Write
+\(e=|E(G)|\).  The two conclusions supplied by that node are
+\[
+  e\ge u-n
+  \qquad\text{and}\qquad
+  \operatorname{cr}(G)\le2n^2 .
+\]
+The first inequality is equivalent to
+\[
+  u\le e+n .
+\]
+
+There are two cases.  First suppose \(e<4n\).  Then
+\[
+  u\le e+n<5n .
+\]
+Since \(n\ge1\), we have \(n\le n^{4/3}\), and therefore
+\[
+  u<5n\le5n^{4/3}\le Cn^{4/3}.
+\]
+
+Second suppose \(e\ge4n\).  The graph \(G\) has \(n\ge1\) vertices, so the
+hypotheses of \(\noderef{CrossingLemma}\) are satisfied.  Hence
+\[
+  \frac{e^3}{100n^2}\le \operatorname{cr}(G).
+\]
+Combining this with \(\operatorname{cr}(G)\le2n^2\) gives
+\[
+  \frac{e^3}{100n^2}\le2n^2 .
+\]
+Multiplying by the positive number \(100n^2\) yields
+\[
+  e^3\le200n^4 .
+\]
+Taking cube roots, and using \(n^4=(n^{4/3})^3\), gives
+\[
+  e\le200^{1/3}n^{4/3}.
+\]
+Together with \(u\le e+n\) and \(n\le n^{4/3}\), this implies
+\[
+  u\le e+n
+    \le 200^{1/3}n^{4/3}+n^{4/3}
+    \le Cn^{4/3}.
+\]
+
+Both cases give \(u\le Cn^{4/3}\), and the empty case was already handled.
+Thus every finite \(P\subset\mathbb{R}^2\) determines at most
+\(C|P|^{4/3}\) unit distances.
 \end{proof}

@@ -19,9 +19,8 @@
 | UnitCircleIncidenceCount | definition | - | closed |
 | UnitCircleIncidenceDoubleCount | proof | - | open |
 | UnitCirclesIntersectionsAtMostTwo | proof | - | open |
-| UnitDistanceGraph | definition | - | closed |
-| UnitDistanceGraphEdgesCount | proof | - | open |
+| UnitDistanceArcGraph | proof | - | open |
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 9/19 closed
+**Summary:** 8/18 closed

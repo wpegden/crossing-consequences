@@ -1,6 +1,5 @@
-import Tablet.UnitCircleIncidenceDoubleCount
-import Tablet.UnitCirclesIntersectionsAtMostTwo
-import Tablet.UnitDistanceGraphEdgesCount
+import Tablet.CrossingLemma
+import Tablet.UnitDistanceArcGraph
 
 open scoped Real
 
