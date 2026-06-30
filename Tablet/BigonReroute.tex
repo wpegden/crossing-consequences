@@ -208,12 +208,14 @@ The local side corridor along \(A\) is oriented from \(u_0\) toward \(x\).
 Since \(p\) lies in the relative interior of a single segment of \(A_0\),
 choose two nearby base points \(s^0_p\) and \(t^0_p\) on that same segment
 with \(s^0_p\), then \(p\), then \(t^0_p\) in this order along \(A_0\).  The
-thin chosen side strip has corresponding interface points \(s_p\) and
-\(t_p\) on the same side of \(A\).  Let \(E_p\) be the side-strip piece ending
-at \(s_p\), and let \(F_p\) be the side-strip piece starting at \(t_p\).
-These two pieces are the before-\(p\) and after-\(p\) pieces of the copied
-arc, so their source/target orientations supply the ordered port data required
-by \(\noderef{PuncturedArcSideCopy}\).
+thin chosen side strip has corresponding outer interface points \(e_p\) and
+\(f_p\) on the same side of \(A\).  Choose two nearby inner ports \(s_p\) and
+\(t_p\), still inside the same local side corridor, so that the small side
+piece \(E_p\) runs from \(e_p\) to \(s_p\) and the small side piece \(F_p\)
+runs from \(t_p\) to \(f_p\).  These are respectively the before-\(p\) and
+after-\(p\) pieces of the copied arc, so their source and target equations
+supply the ordered outer-interface and port data required by
+\(\noderef{PuncturedArcSideCopy}\).
 
 Remove tiny disks around those finitely many bad points on \(\tau_p\), and
 take a sufficiently thin collar of the remaining subarcs of \(\tau_p\), using
@@ -241,28 +243,38 @@ and whose carrier stays in the available corridor while avoiding \(H\), \(A\),
 
 Shrink the small pieces \(E_p\) and \(F_p\) and the tube about \(C_p\) once
 more.  Let \(U_p\) be the union of these two adjacent side-piece neighborhoods
-with tiny endpoint neighborhoods at \(s_p\) and \(t_p\), excluding the
-interior of the bypass tube.  By the previous positive-separation choices,
-\(|E_p|\cup|F_p|\subseteq U_p\), the local corridor \(U_p\) is disjoint from
-\(A\cup B\cup B^+\cup H\cup Z\), and the bypass carrier meets \(U_p\) exactly
-in \(\{s_p,t_p\}\).  The endpoint neighborhoods are chosen so small that
+with tiny endpoint neighborhoods at \(e_p,s_p,t_p,f_p\), excluding the
+interior of the bypass tube except at the two port points.  By the previous
+positive-separation choices, \(|E_p|\cup|F_p|\subseteq U_p\), the local
+corridor \(U_p\) is disjoint from \(A\cup B\cup B^+\cup H\cup Z\), and the
+bypass carrier meets \(U_p\) exactly in \(\{s_p,t_p\}\).  The endpoint
+neighborhoods are chosen so small that
 \(|E_p|\cap |C_p|=\{s_p\}\) and \(|F_p|\cap |C_p|=\{t_p\}\).  Thus \(C_p\) is
-not merely an obstacle-avoiding arc: it is attached to the prescribed incoming
-and outgoing side-copy pieces at the two ordered ports.
+not merely an obstacle-avoiding arc: the whole local package is glued to the
+ordinary side-copy chain at the outer endpoints \(e_p\) and \(f_p\), and it
+passes through the prescribed bypass ports \(s_p,t_p\).
 
 There are only finitely many points \(p\in X_A\cap R_\beta\).  Choose the
-base points, ports, adjacent pieces, local corridors, collars, and connector
-arcs successively, each time shrinking by \(\noderef{PositiveSeparation}\), so
-that distinct carriers \(C_p\) are pairwise disjoint and remain disjoint from
-all charged crossing disks and endpoint tubes except at their prescribed
-ports.  These ordered port packages are exactly the strengthened bypass data
-in \(\noderef{PuncturedArcSideCopy}\).
+base points, outer interfaces, ports, adjacent pieces, local corridors,
+collars, and connector arcs successively, each time shrinking by
+\(\noderef{PositiveSeparation}\).  At the \(p\)-th choice, include all
+previously chosen package carriers
+\(|E_q|\cup |C_q|\cup |F_q|\cup U_q\), all charged crossing disks, all endpoint
+tubes, and all ordinary side-strip or bend control pieces not incident to
+\(e_p\) or \(f_p\) among the forbidden compact pieces.  Reserve only the two
+declared outer endpoints for the neighboring ordinary side-strip pieces.  This
+gives pairwise disjoint local packages
+\(|E_p|\cup |C_p|\cup |F_p|\cup U_p\), and each such package avoids the
+ordinary side-copy control pieces except at the prescribed consecutive
+endpoints \(e_p\) and \(f_p\).  These ordered port packages are exactly the
+strengthened bypass data in \(\noderef{PuncturedArcSideCopy}\).
 
 All hypotheses of \(\noderef{PuncturedArcSideCopy}\) now hold for
 \(A_0,B_0,B^+_0\), the sets \(R_\beta,H,Z\), the presentations \(K,K_\beta\),
-the bypass connectors \(C_p\), their ordered ports \(s_p,t_p\), adjacent
-pieces \(E_p,F_p\), base points \(s^0_p,t^0_p\), local corridors \(U_p\), and
-the finite set \(X_A\).  Applying it gives a polygonal arc \(B'\) from
+the bypass connectors \(C_p\), the outer interface points \(e_p,f_p\), the
+ordered ports \(s_p,t_p\), adjacent pieces \(E_p,F_p\), base points
+\(s^0_p,t^0_p\), local corridors \(U_p\), and the finite set \(X_A\).  Applying
+it gives a polygonal arc \(B'\) from
 \(u_0\) to \(y\) and a finite set
 \(X_{\mathrm{new}}\) such that
 \[

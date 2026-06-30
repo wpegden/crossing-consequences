@@ -14,7 +14,8 @@ lemma PuncturedArcSideCopy
     (K Kbeta : FinitePolygonalSet)
     (BypassArc BypassEntryArc BypassExitArc :
       EuclideanSpace ℝ (Fin 2) → PolygonalArc)
-    (BypassSource BypassTarget BypassSourceBase BypassTargetBase :
+    (BypassEntryPoint BypassExitPoint BypassSource BypassTarget
+      BypassSourceBase BypassTargetBase :
       EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
     (BypassLocalCorridor :
       EuclideanSpace ℝ (Fin 2) → Set (EuclideanSpace ℝ (Fin 2)))
@@ -94,16 +95,26 @@ lemma PuncturedArcSideCopy
                                             (∀ p : EuclideanSpace ℝ (Fin 2),
                                               p ∈ XA →
                                                 p ∈ Rbeta →
-                                                  (BypassArc p).source =
+                                                  (BypassEntryArc p).source =
+                                                      BypassEntryPoint p ∧
+                                                    (BypassEntryArc p).target =
+                                                      BypassSource p ∧
+                                                    (BypassArc p).source =
                                                       BypassSource p ∧
                                                     (BypassArc p).target =
                                                       BypassTarget p ∧
-                                                    (BypassEntryArc p).target =
-                                                      BypassSource p ∧
                                                     (BypassExitArc p).source =
                                                       BypassTarget p ∧
+                                                    (BypassExitArc p).target =
+                                                      BypassExitPoint p ∧
+                                                    BypassEntryPoint p ≠
+                                                      BypassSource p ∧
                                                     BypassSource p ≠
                                                       BypassTarget p ∧
+                                                    BypassTarget p ≠
+                                                      BypassExitPoint p ∧
+                                                    BypassEntryPoint p ≠
+                                                      BypassExitPoint p ∧
                                                     (∃ i : ℕ,
                                                       ∃ hi :
                                                         i + 1 <
@@ -169,8 +180,14 @@ lemma PuncturedArcSideCopy
                                                         q ∈ Rbeta →
                                                           q ≠ p →
                                                             Disjoint
-                                                              (BypassArc p).carrier
-                                                              (BypassArc q).carrier)) →
+                                                              ((BypassEntryArc p).carrier ∪
+                                                                (BypassArc p).carrier ∪
+                                                                  (BypassExitArc p).carrier ∪
+                                                                    BypassLocalCorridor p)
+                                                              ((BypassEntryArc q).carrier ∪
+                                                                (BypassArc q).carrier ∪
+                                                                  (BypassExitArc q).carrier ∪
+                                                                    BypassLocalCorridor q))) →
                                             ∃ B' : PolygonalArc,
                                             ∃ Xnew : Finset (EuclideanSpace ℝ (Fin 2)),
                                               B'.source = Aarc.source ∧
