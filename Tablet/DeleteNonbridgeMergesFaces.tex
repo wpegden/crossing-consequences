@@ -34,6 +34,22 @@ interior point, obtained from \(\noderef{PolygonalArcCollar}\), connects a
 point of \(F_1\) to a point of \(F_2\) through the deleted arc.  Hence \(F_1\)
 and \(F_2\) lie in one face of the drawing of \(G-e\).
 
+The face data \(A_{\mathrm{del}}\) for \(G-e\) is constructed with the same
+local information required in \(\noderef{PlaneFaceData}\), not merely with the
+merged list of complement components.  At a vertex not incident with \(e\), use
+the old local disk, radial germs, cyclic order, successor turns, and sector
+coverage.  At an endpoint of \(e\), shrink the old disk if necessary and delete
+from its finite cyclic list the radial germ belonging to the removed dart.  No
+new drawing arc is created, and the remaining germs are exactly the old germs
+for the remaining darts.  The punctured disk minus these remaining radial germs
+is the union of the open sectors between consecutive remaining germs in the
+new cyclic order, so every point of the local complement lies in one such
+sector.  Each such sector is contained in the complement of the deleted
+drawing, is disjoint from the remaining radial germs, and meets the left strips
+of the corresponding arriving dart and its new clockwise successor.  Thus the
+strengthened vertex-sector coverage field of
+\(\noderef{PlaneFaceData}\) is part of \(A_{\mathrm{del}}\).
+
 It remains to see that no other old faces merge.  Let \(F\) and \(F'\) be old
 faces of \(G\), and take points \(p\in F\) and \(q\in F'\).  Suppose these two
 points lie in the same face \(C'\) of the drawing of \(G-e\).  By

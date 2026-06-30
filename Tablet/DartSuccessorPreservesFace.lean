@@ -1,5 +1,4 @@
 import Tablet.PlaneFaceData
-import Tablet.PolygonalArcCollar
 
 open Classical
 noncomputable section

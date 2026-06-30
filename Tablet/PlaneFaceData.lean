@@ -110,6 +110,27 @@ structure PlaneFaceData {V : Type*} [Fintype V] (G : SimpleGraph V)
               (localDiskRadius d.toProd.2)).Nonempty ∧
           (∀ e : {e : G.Dart // e.toProd.1 = d.toProd.2},
             Disjoint sector (radialGerm d.toProd.2 e))
+  vertex_sector_coverage :
+    ∀ (v : V) (y : EuclideanSpace ℝ (Fin 2)),
+      (∃ d : G.Dart, d.toProd.2 = v) →
+        y ∈ Metric.ball (D.vertexPlacement v) (localDiskRadius v) →
+          y ≠ D.vertexPlacement v →
+            y ∈ (OrdinaryDrawingImage G D)ᶜ →
+              ∃ d : G.Dart,
+                d.toProd.2 = v ∧
+                  ∃ sector : Set (EuclideanSpace ℝ (Fin 2)),
+                    y ∈ sector ∧ IsOpen sector ∧ IsConnected sector ∧
+                      sector ⊆ Metric.ball (D.vertexPlacement v)
+                        (localDiskRadius v) ∧
+                      sector ⊆ (OrdinaryDrawingImage G D)ᶜ ∧
+                      (sector ∩ leftSideStrip d ∩
+                        Metric.ball (D.vertexPlacement v)
+                          (localDiskRadius v)).Nonempty ∧
+                      (sector ∩ leftSideStrip (successor d) ∩
+                        Metric.ball (D.vertexPlacement v)
+                          (localDiskRadius v)).Nonempty ∧
+                      (∀ e : {e : G.Dart // e.toProd.1 = v},
+                        Disjoint sector (radialGerm v e))
   faceDegree : Face → ℕ
   faceDegree_eq :
     ∀ F : Face, faceDegree F = Fintype.card {d : G.Dart // leftFace d = F}

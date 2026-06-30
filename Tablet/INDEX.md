@@ -12,7 +12,7 @@
 | CrossingNumber | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | CrossingNumberAttained | lemma | proof | open | - | Attainment of the ordinary crossing number | CrossingNumber, OrdinaryPolygonalDrawing |
 | CurveLocalSideSeparation | definition | definition | closed | - | - | PolygonalSideStrips, SimpleClosedPolygonalCurve |
-| DartSuccessorPreservesFace | lemma | proof | open | - | - | PlaneFaceData, PolygonalArcCollar |
+| DartSuccessorPreservesFace | lemma | proof | open | - | - | PlaneFaceData |
 | DeleteNonbridgeMergesFaces | lemma | proof | open | - | - | DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArcCollar, PolygonalJordanSeparation |
 | DrawingFaceComponent | definition | definition | closed | - | - | ComplementComponent, OrdinaryDrawingImage |
 | EndpointFixedPolygonalDiskFilling | lemma | proof | open | - | Endpoint-fixed polygonal filling of a disk | PolygonalArc |

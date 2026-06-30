@@ -72,29 +72,25 @@ edge, contradicting connectedness.  The local disk data in
 \(\noderef{PlaneFaceData}\) gives a radius \(\rho>0\) such that the disk
 \(B_\rho(x)\) meets the drawing only in \(x\) and in the radial germs of darts
 with tail \(v\).  Choose \(t<1\) so close to \(1\) that
-\(y=y_t\) lies in this punctured disk.  The point \(y\) is not in the drawing,
-so it is not on any of the radial germs.
+\(y=y_t\) lies in this punctured disk.  Since \(t<1\), \(y\ne x\), and by the
+half-open segment argument \(y\in[p,x)\subseteq C\subseteq K^c\).
 
-The finitely many incident radial germs at \(v\) have the cyclic clockwise
-order recorded in \(\noderef{PlaneFaceData}\).  In the punctured disk, deleting
-these radial germs leaves exactly the open sectors between consecutive germs
-in that cyclic order.  Hence \(y\) lies in one such sector.  Let \(d\) be the
-dart arriving at \(v\) whose reverse germ is the first boundary germ of this
-sector; then the other boundary germ is the germ of \(\phi(d)\), where
-\(\phi\) is the successor permutation.  The
-\(\operatorname{successor\_clockwise\_sector}\) part of
-\(\noderef{PlaneFaceData}\) supplies an open connected sector \(S\subseteq
-K^c\) for precisely this clockwise turn, and this sector meets both the left
-side strip of \(d\) and the left side strip of \(\phi(d)\).  Shrinking within
-the same angular sector if necessary, we may take the chosen point \(y\) to lie
-in \(S\).
+Now apply the vertex-sector coverage part of \(\noderef{PlaneFaceData}\) to
+the vertex \(v\), the point \(y\), and the incident-dart certificate just
+obtained.  It gives a dart \(d\) with head \(v\) and an open connected sector
+\(S\) such that \(y\in S\), \(S\subseteq B_\rho(x)\cap K^c\), \(S\) is
+disjoint from all radial germs at \(v\), and \(S\) meets both the left side
+strip of \(d\) and the left side strip of \(\phi(d)\), where \(\phi(d)\) is
+the clockwise successor determined by the turn from the reverse germ of \(d\).
 
 Since \(y\in C\cap S\), and \(S\) is connected and contained in \(K^c\), the
 union \(C\cup S\) is a connected subset of \(K^c\) containing \(C\).  Maximality
 of \(C\) as a complement component therefore gives \(S\subseteq C\).  Choose a
 point \(z\in S\) lying in the left side strip of \(d\), which exists by the
-sector data.  Then \(z\in C\) and, by the definition of \(F_L(d)\) in
-\(\noderef{PlaneFaceData}\), also
+sector data.  The containment \(S\subseteq K^c\) gives \(z\in K^c\), and the
+containment \(S\subseteq C\) gives \(z\in C=\operatorname{faceSet}(F)\).  By
+the definition of \(F_L(d)\) in \(\noderef{PlaneFaceData}\), the same point
+also satisfies
 \[
   z\in A.\operatorname{faceSet}(F_L(d)).
 \]

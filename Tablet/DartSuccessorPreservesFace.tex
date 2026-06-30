@@ -8,27 +8,39 @@ Consequently, for each face \(F\), the set of darts \(d\) with \(F_L(d)=F\)
 is a union of orbits of the successor permutation \(\phi\).
 \end{lemma}
 \begin{proof}
-Write \(d=(u,v)\).  Choose a disk \(B\) around the vertex point of \(v\) so
-small that it meets the drawing only in the radial germs of edge arcs incident
-with \(v\).  Such a disk exists because the graph and drawing are finite, no
-vertex lies in the interior of an edge arc, and the drawing is crossing-free in
-the sense of \(\noderef{OrdinaryPolygonalDrawing}\).
-
-Inside the punctured disk \(B\setminus\{v\}\), start from a point on the left
-side of \(d\) near \(v\).  By the definition of the successor in
-\(\noderef{PlaneFaceData}\), turning clockwise from the reverse germ of \(d\)
-to the germ of \(\phi(d)\) sweeps a sector containing no edge germ of the
-drawing.  The collar supplied by \(\noderef{PolygonalArcCollar}\) identifies
-the starting point as lying in \(F_L(d)\) and the ending point as lying in
-\(F_L(\phi(d))\).  The swept sector gives a path in
-\(\mathbb R^2\setminus |D|\) between these two side points.  Hence the two side
-points are in the same connected component of the complement, proving
-\(F_L(\phi(d))=F_L(d)\).
+Write \(K=|D|\), and fix a dart \(d=(u,v)\).  The
+successor-sector data in \(\noderef{PlaneFaceData}\) gives an open connected
+sector \(S\subseteq K^c\) in the local disk at \(v\).  This sector is the sector
+swept by the clockwise turn from the reverse germ of \(d\) to the germ of
+\(\phi(d)\), and it contains a point
+\[
+  z\in S\cap\text{leftSideStrip}(d)
+\]
+and a point
+\[
+  w\in S\cap\text{leftSideStrip}(\phi(d)).
+\]
+By the definition of \(F_L\) in \(\noderef{PlaneFaceData}\), \(z\) lies in
+\(\operatorname{faceSet}(F_L(d))\) and \(w\) lies in
+\(\operatorname{faceSet}(F_L(\phi(d)))\).  Because \(S\) is connected and
+contained in \(K^c\), and because \(S\) meets
+\(\operatorname{faceSet}(F_L(d))\) at \(z\), the maximality of complement
+components recorded in \(\noderef{PlaneFaceData}\) forces
+\[
+  S\subseteq \operatorname{faceSet}(F_L(d)).
+\]
+Thus \(w\in \operatorname{faceSet}(F_L(d))\) as well as
+\(w\in \operatorname{faceSet}(F_L(\phi(d)))\).  The unique-face property for
+points of \(K^c\) in \(\noderef{PlaneFaceData}\) then gives
+\[
+  F_L(\phi(d))=F_L(d).
+\]
 
 If \(d\) satisfies \(F_L(d)=F\), the equality just proved gives
 \(F_L(\phi(d))=F\).  Applying the same argument repeatedly and also to
-\(\phi^{-1}\), which exists because the cyclic successor is a permutation of
-the finite set of darts, shows that the entire \(\phi\)-orbit of \(d\) lies in
-the set of darts incident with \(F\).  Therefore that set is a union of
-\(\phi\)-orbits.
+\(\phi^{-1}\) shows that the whole two-sided successor orbit of \(d\) lies in
+the set of darts incident with \(F\): for the inverse direction, apply
+\(F_L(\phi(e))=F_L(e)\) to \(e=\phi^{-1}(d)\), so
+\(F_L(\phi^{-1}(d))=F_L(d)=F\), and then iterate.  Therefore the set of darts
+incident with \(F\) is a union of \(\phi\)-orbits.
 \end{proof}

@@ -1,17 +1,48 @@
 \begin{definition}
 Let \(D\) be a crossing-free ordinary polygonal drawing of a finite simple
-graph \(G\).  The face data of \(D\) consists of the finite set of faces, i.e.
-the connected components of \(\mathbb R^2\setminus |D|\), together with the
-following dart bookkeeping.  For each dart \(d\) of \(G\), the map
-\(F_L(d)\) records the unique face lying on the left side of the oriented
-drawn edge of \(d\); concretely the oriented dart has a drawn polygonal arc
-with the dart tail and head as its source and target, a left side strip, and
-that strip is contained in the face \(F_L(d)\).  The successor map \(\phi\) is
-a permutation of the dart set.  It sends a dart \(d=(u,v)\) to the dart whose
-tail is \(v\), obtained by arriving at \(v\) along the reverse germ and leaving
-along the first incident germ after a positive clockwise turn; the small swept
-sector at \(v\) is contained in \(\mathbb R^2\setminus |D|\) and meets the left
-side strips of \(d\) and \(\phi(d)\).  The face degree is
+graph \(G\), and write \(K=|D|\).  The face data of \(D\) consists of the
+following objects and certificates.
+
+First, there is a finite type of faces.  Each face \(F\) has an associated set
+\(\operatorname{faceSet}(F)\subseteq\mathbb R^2\), and these sets are exactly
+the connected components of \(\mathbb R^2\setminus K\): every listed face set
+is such a component, every component occurs for a unique listed face, and every
+point of \(K^c\) belongs to a unique listed face.
+
+Second, for each dart \(d\) of \(G\), the data records the underlying edge, an
+oriented polygonal arc whose source is the placement of the tail of \(d\) and
+whose target is the placement of the head of \(d\), and left and right side
+strips for that oriented arc.  The map \(F_L(d)\) records the face lying on the
+left side of \(d\); concretely, the whole left side strip of \(d\) is contained
+in \(\operatorname{faceSet}(F_L(d))\).
+
+Third, at every vertex \(v\) there is a positive local radius \(\rho_v\).  In
+the disk \(B(D(v),\rho_v)\), the drawing consists exactly of the vertex point
+\(D(v)\) together with the radial germs of the darts whose tail is \(v\).  The
+incident germs have nonzero direction vectors, are ordered by a clockwise
+successor permutation, and the measured clockwise turn from one incident germ
+to another is positive, at most one full turn, is a full turn exactly when the
+two germs are the same, and is minimized by the recorded next germ among all
+different incident germs.  For a dart \(d=(u,v)\), the global successor
+\(\phi(d)\) is the dart with tail \(v\) obtained by applying this local
+clockwise-next map to the reverse germ \(\bar d=(v,u)\); if that reverse germ
+is the only incident germ at \(v\), then \(\phi(d)=\bar d\).
+
+For each dart \(d=(u,v)\), the face data also contains an open connected sector
+in \(B(D(v),\rho_v)\cap K^c\), disjoint from all radial germs at \(v\), which
+meets both the left side strip of \(d\) and the left side strip of
+\(\phi(d)\).  In addition, these sectors cover the punctured local complement
+near every non-isolated vertex: if \(v\) is the head of some dart and
+\[
+  y\in B(D(v),\rho_v)\setminus\{D(v)\},\qquad y\notin K,
+\]
+then there are a dart \(d\) with head \(v\) and an open connected sector \(S\)
+such that \(y\in S\), \(S\subseteq B(D(v),\rho_v)\cap K^c\), \(S\) is disjoint
+from every radial germ with tail \(v\), and \(S\) meets both the left side
+strip of \(d\) and the left side strip of \(\phi(d)\).  Here \(\phi(d)\) is the
+clockwise successor determined by the turn from the reverse germ of \(d\).
+
+Finally, the face degree is the cardinality
 \[
   \deg(F)=|\{d:\text{\(d\) is a dart and }F_L(d)=F\}|.
 \]
