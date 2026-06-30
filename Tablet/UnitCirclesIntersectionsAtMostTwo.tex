@@ -2,6 +2,59 @@
 If \(a,b\in\mathbb{R}^2\) are distinct, then the two unit circles centered at \(a\) and \(b\) have a finite intersection and meet in at most two points.
 \end{lemma}
 \begin{proof}
-SKETCH:
-The common points are solutions of the two equations \(\operatorname{dist}(x,a)=1\) and \(\operatorname{dist}(x,b)=1\), as in \(\noderef{UnitCircle}\). Subtracting the squared equations gives one affine line, the perpendicular bisector condition for \(a\) and \(b\). Intersecting that line with one of the two unit circles gives a quadratic equation in one real parameter, so there are at most two common points.
+Let
+\[
+   S=\operatorname{UnitCircle}(a)\cap\operatorname{UnitCircle}(b).
+\]
+By the definition of \(\operatorname{UnitCircle}\) in \(\noderef{UnitCircle}\),
+a point \(x\in\mathbb R^2\) belongs to \(S\) exactly when
+\[
+   \operatorname{dist}(x,a)=1
+   \quad\text{and}\quad
+   \operatorname{dist}(x,b)=1.
+\]
+Put \(d=\operatorname{dist}(a,b)\).  Since \(a\ne b\), we have \(d>0\).
+
+Choose orthonormal coordinates obtained by translating \(a\) to the origin and
+rotating so that \(b-a\) points along the first coordinate axis.  Equivalently,
+there is a distance-preserving bijection \(T:\mathbb R^2\to\mathbb R^2\) with
+\[
+   T(a)=(0,0),\qquad T(b)=(d,0).
+\]
+Because \(T\) is a bijective isometry, the map \(x\mapsto T(x)\) is a bijection
+from \(S\) onto the set \(S'\) of points \(y=(u,v)\in\mathbb R^2\) satisfying
+\[
+   u^2+v^2=1,\qquad (u-d)^2+v^2=1.
+\]
+Thus \(S\) is finite and has at most two points once the same is proved for
+\(S'\).
+
+Let \(y=(u,v)\in S'\).  Subtracting the first displayed equation from the
+second gives
+\[
+   (u-d)^2-u^2=0,
+\]
+so
+\[
+   -2du+d^2=0.
+\]
+Since \(d>0\), this affine-linear equation is nontrivial and forces
+\[
+   u=\frac d2.
+\]
+Substituting this value of \(u\) into \(u^2+v^2=1\) gives the one-variable
+quadratic equation
+\[
+   v^2=1-\frac{d^2}{4}.
+\]
+For a fixed real number \(c\), the equation \(v^2=c\) has at most two real
+solutions: no solutions if \(c<0\), the single solution \(v=0\) if \(c=0\), and
+the two solutions \(v=\pm\sqrt c\) if \(c>0\).  Hence there are at most two
+possible values of \(v\), and \(u\) is already forced to be \(d/2\).  Therefore
+\(S'\) is finite with cardinality at most \(2\).
+
+The bijection \(S\cong S'\) induced by \(T\) preserves finiteness and
+cardinality.  Consequently
+\(S=\operatorname{UnitCircle}(a)\cap\operatorname{UnitCircle}(b)\) is finite
+and has at most two points, as required.
 \end{proof}
