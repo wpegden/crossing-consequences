@@ -9,6 +9,13 @@ structure PolygonalArc where
   target : EuclideanSpace ℝ (Fin 2)
   source_eq_head : vertices.head? = some source
   target_eq_last : vertices.getLast? = some target
+  carrier : Set (EuclideanSpace ℝ (Fin 2))
+  relativeInterior : Set (EuclideanSpace ℝ (Fin 2))
+  carrier_eq :
+    carrier =
+      {p | ∃ i : ℕ, ∃ hi : i + 1 < vertices.length,
+        p ∈ segment ℝ vertices[i] vertices[i + 1]}
+  relativeInterior_eq : relativeInterior = carrier \ ({source, target} : Set (EuclideanSpace ℝ (Fin 2)))
   simple_vertices : vertices.Nodup
   segment_intersections :
     ∀ ⦃i j : ℕ⦄,

@@ -5,7 +5,7 @@
 | CrossingLemma | theorem | proof | open | - | - | LinearCrossingInequality, NoAdjacentMinimalDrawing |
 | CrossingNumber | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
-| LineIncidences | definition | definition | closed | - | - | Preamble |
+| LineIncidences | definition | definition | closed | - | - | IsAffineLine |
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
 | NoAdjacentMinimalDrawing | lemma | proof | open | - | - | CrossingNumber |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |

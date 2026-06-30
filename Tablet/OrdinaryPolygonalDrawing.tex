@@ -2,14 +2,17 @@
 Let \(G\) be a finite loopless graph.  An ordinary polygonal drawing of \(G\)
 in \(\mathbb{R}^2\) consists of an injective placement of the vertices in
 \(\mathbb{R}^2\), together with, for every edge, a polygonal arc in the sense of
-\(\noderef{PolygonalArc}\) joining the placed endpoints.  No vertex image lies
-in the relative interior of an edge arc, no three edge interiors meet at one
-point, every intersection of two edge interiors is transverse, and no two edge
-arcs share a non-degenerate subarc.
+\(\noderef{PolygonalArc}\) whose two endpoints are exactly the placed endpoints
+of that edge, in either order.  No vertex image lies in the relative interior
+of an edge arc, no three edge interiors meet at one point, every intersection
+of two edge interiors is transverse in the concrete sense that local
+supporting line segments have non-parallel directions, and no two edge arcs
+share a non-degenerate subarc.
 
 The drawing also carries the finite set of crossing points, counted as
-intersections of relative interiors of pairs of edge arcs; intersections
-between adjacent edges away from their common endpoint are included.  The
-auxiliary adjacent-edge crossing count records how many of those crossings
-involve adjacent edges.
+exactly the points lying in the relative interiors of two distinct edge arcs;
+intersections between adjacent edges away from their common endpoint are
+included.  The auxiliary adjacent-edge crossing count is the cardinality of
+the subset of this crossing set consisting of points produced by adjacent edge
+pairs.
 \end{definition}
