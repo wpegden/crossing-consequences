@@ -14,7 +14,7 @@
 | CurveLocalSideSeparation | definition | definition | closed | - | - | PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | DartSuccessorPreservesFace | lemma | proof | open | - | - | PlaneFaceData |
 | DeleteEdgeInheritedFaceData | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArcCollar, PolygonalSideStrips |
-| DeleteEdgeOldFaceMap | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, PlaneFaceData |
+| DeleteEdgeOldFaceMap | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData |
 | DeleteNonbridgeMergesFaces | lemma | proof | open | - | - | DeleteEdgeInheritedFaceData, DeleteEdgeOldFaceMap, DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArcCollar, PolygonalJordanSeparation |
 | DrawingFaceComponent | definition | definition | closed | - | - | ComplementComponent, OrdinaryDrawingImage |
 | EndpointFixedPolygonalDiskFilling | lemma | proof | open | - | Endpoint-fixed polygonal filling of a disk | PolygonalArc |

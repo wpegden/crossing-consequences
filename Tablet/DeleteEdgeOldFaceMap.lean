@@ -1,6 +1,7 @@
 import Tablet.PlaneFaceData
 import Tablet.DrawingFaceComponent
 import Tablet.ComplementComponent
+import Tablet.OrdinaryDrawingImage
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 open Classical

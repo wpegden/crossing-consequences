@@ -25,7 +25,16 @@ connected and is contained in \(\mathbb R^2\setminus |D|\).  Choose a point
 \(p_F\in A.\operatorname{faceSet}(F)\).
 
 The inherited drawing \(D_{\rm del}\) has the same vertex placements as \(D\)
-and uses exactly the old edge arcs for all edges except the deleted edge.  Thus
+and uses exactly the old edge arcs for all edges except the deleted edge.  We
+spell out why this gives \(|D_{\rm del}|\subseteq |D|\).  By
+\(\noderef{OrdinaryDrawingImage}\), the image of an ordinary drawing is the
+union of its vertex-placement points and the carriers of all its edge arcs.  If
+\(x\in |D_{\rm del}|\) comes from a vertex placement, then the hypothesis
+\(D_{\rm del}\) has the same vertex placement as \(D\) puts \(x\) in the vertex
+part of \(|D|\).  If \(x\in |D_{\rm del}|\) comes from the carrier of an edge
+of \(G_{\rm del}\), then the edge-arc compatibility hypothesis supplies the
+corresponding non-\(e\) edge of \(G\), drawn by the same arc in \(D\), so
+\(x\) lies in the edge-carrier part of \(|D|\).  Hence
 \(|D_{\rm del}|\subseteq |D|\).  Since \(p_F\notin |D|\), also
 \(p_F\notin |D_{\rm del}|\).  The
 \(\operatorname{complement\_point\_face}\) field of
@@ -35,8 +44,10 @@ new face.
 
 We now prove the containment.  The old face set
 \(A.\operatorname{faceSet}(F)\) is contained in the new complement because the
-new drawing image is a subset of the old drawing image.  It is connected by
-the component certificate in \(\noderef{PlaneFaceData}\).  The new face set
+new drawing image is a subset of the old drawing image, as just proved from
+\(\noderef{OrdinaryDrawingImage}\) and the two inheritance hypotheses.  It is
+connected by the component certificate in \(\noderef{PlaneFaceData}\).  The new
+face set
 \[
   A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F))
 \]
