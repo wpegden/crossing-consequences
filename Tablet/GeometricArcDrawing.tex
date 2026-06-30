@@ -1,0 +1,22 @@
+\begin{definition}
+Let \(G\) be a finite simple graph.  A finite geometric-arc drawing of \(G\)
+consists of an injective placement of the vertices in \(\mathbb{R}^2\) and, for
+each edge, an oriented geometric arc whose two endpoints are exactly the placed
+endpoints of that edge, in either order.  Each edge arc is either a nondegenerate
+straight line segment, whose relative interior is the open segment between its
+endpoints, or a simple circular arc: the image of an injective continuous
+parametrization of the interval \([0,1]\), contained in one Euclidean circle,
+with the relative interior given by the image of the open interval \((0,1)\).
+
+No placed vertex lies in the relative interior of any edge arc.  No two
+distinct edge arcs share a non-degenerate subarc, meaning the image of a
+nonconstant injective continuous interval parametrization contained in both
+arc carriers.  The drawing also records the finite set of interior intersection
+points, exactly the points lying in the relative interiors of two distinct edge
+arcs.  Its local pair-count is
+\[
+  N=\sum_x \binom{r_x}{2},
+\]
+where \(x\) ranges over these recorded interior intersection points and \(r_x\)
+is the number of edge arcs whose relative interiors contain \(x\).
+\end{definition}

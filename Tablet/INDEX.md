@@ -4,6 +4,7 @@
 |------|-----|------|--------|--------|-------|---------|
 | CrossingLemma | theorem | proof | open | - | - | LinearCrossingInequality, NoAdjacentMinimalDrawing |
 | CrossingNumber | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
+| GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
 | LineIncidences | definition | definition | closed | - | - | IsAffineLine |
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
@@ -11,6 +12,7 @@
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
 | PlanarEdgeBound | lemma | proof | open | - | - | OrdinaryPolygonalDrawing |
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
+| PolygonalReplacementForGeometricArcs | lemma | proof | open | - | Polygonal replacement for finite geometric-arc drawings | CrossingNumber, GeometricArcDrawing |
 | Preamble | preamble | preamble | closed | - | - | - |
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, SzemerediTrotter |
 | SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences |
@@ -18,8 +20,8 @@
 | UnitCircleIncidenceCount | definition | definition | closed | - | - | UnitCircle |
 | UnitCircleIncidenceDoubleCount | lemma | proof | open | - | - | UnitCircleIncidenceCount, unitDist |
 | UnitCirclesIntersectionsAtMostTwo | lemma | proof | open | - | - | UnitCircle |
-| UnitDistanceArcGraph | lemma | proof | open | - | - | CrossingNumber, OrdinaryPolygonalDrawing, UnitCircle, UnitCircleIncidenceCount, UnitCircleIncidenceDoubleCount, UnitCirclesIntersectionsAtMostTwo, unitDist |
+| UnitDistanceArcGraph | lemma | proof | open | - | - | CrossingNumber, PolygonalReplacementForGeometricArcs, UnitCircle, UnitCircleIncidenceCount, UnitCircleIncidenceDoubleCount, UnitCirclesIntersectionsAtMostTwo, unitDist |
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 18 nodes | **Closed:** 8 | **Open:** 10
+**Total:** 20 nodes | **Closed:** 9 | **Open:** 11

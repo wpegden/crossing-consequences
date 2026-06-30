@@ -50,38 +50,47 @@ pair that occurs and discard the other representatives.  The resulting graph
   e=|E(G)|\ge A/2\ge u-n .
 \]
 
-It remains to bound the crossing number of this same graph \(G\).  The
-representative arcs are a subfamily of the selected arcs, so it is enough to
-bound pairwise interior intersections among all selected arcs.  Arcs lying on
-the same circle \(C_p\) have disjoint relative interiors, because they join
-cyclically consecutive points of \(P\cap C_p\).  If \(p\ne q\), then
-\(\noderef{UnitCirclesIntersectionsAtMostTwo}\) gives at most two common points
-of \(C_p\) and \(C_q\).  At any geometric point contained in the relative
-interiors of exactly \(r\) selected arcs, those arcs lie on \(r\) distinct
-unit circles, and the local contribution \(\binom r2\) to the pairwise
-interior-intersection count is exactly the number of unordered pairs of those
-circles.  Summing over unordered pairs of centers gives total pairwise
-interior-intersection count at most
-\[
-  2\binom n2 < n^2 \le 2n^2 .
-\]
+It remains to bound the crossing number of this same graph \(G\).  Use the
+representative arcs kept above as a geometric-arc drawing of \(G\).  The vertex
+placement is the inclusion of the subtype \(P\) into \(\mathbb{R}^2\), hence is
+injective.  Each edge is represented by the chosen circular arc whose endpoints
+are the two vertices of the edge, so the endpoint condition in
+\(\noderef{GeometricArcDrawing}\) holds.  The arc is simple because it is one
+of the two closed arcs between cyclically consecutive points of \(P\cap C_p\)
+on a circle, and its relative interior contains no point of \(P\cap C_p\).
+Consequently no vertex of \(G\), all of which are points of \(P\), lies in the
+relative interior of that edge arc.
 
-Finally replace the finite circular-arc drawing of \(G\) by an ordinary
-polygonal drawing without increasing that count.  Around each vertex and each
-interior intersection point choose a small disk meeting only the incident arc
-branches, and choose the disks pairwise disjoint.  Outside the disks, the
-remaining compact arc pieces are disjoint, so they have pairwise disjoint thin
-polygonal tubes.  In the tubes replace each circular subarc by a polygonal
-chain with the same endpoints.  Inside a vertex disk connect incident boundary
-points to the vertex by noncrossing polygonal spokes in the inherited cyclic
-order.  Inside an interior-intersection disk through which \(r\) branches pass,
-connect the prescribed boundary pairs by polygonal chains perturbed slightly so
-that each pair meets at most once and no triple crossing is created.  Thus the
-disk contributes at most \(\binom r2\) crossings, and the tubes and vertex
-disks contribute none.  The resulting drawing is an ordinary polygonal drawing
-in the sense of \(\noderef{OrdinaryPolygonalDrawing}\) with at most \(2n^2\)
-crossings.  By the definition \(\noderef{CrossingNumber}\), the crossing
-number of \(G\) is no larger than the crossing count of this drawing, so
+The remaining hypotheses of \(\noderef{GeometricArcDrawing}\) also hold.  Arcs
+lying on the same circle \(C_p\) have disjoint relative interiors, because they
+join cyclically consecutive points of \(P\cap C_p\).  Thus two such arcs cannot
+share a nondegenerate subarc.  If two representative arcs lie on distinct unit
+circles \(C_p\) and \(C_q\), then \(\noderef{UnitCirclesIntersectionsAtMostTwo}\)
+gives at most two common points of those circles; sharing a nondegenerate
+subarc would give infinitely many common points, so it is impossible.  The set
+of interior intersection points is finite because it is contained in the union,
+over the finitely many unordered pairs of distinct centers, of the finite sets
+\(C_p\cap C_q\).
+
+Let \(N\) be the local pair-count of this geometric-arc drawing, namely the sum
+over each interior intersection point \(x\) of \(\binom{r_x}{2}\), where
+\(r_x\) is the number of representative arc interiors through \(x\).  At a
+point where \(r_x\) representative arcs have \(x\) in their relative interiors,
+those arcs lie on \(r_x\) distinct unit circles.  Indeed, arcs on one circle
+have disjoint relative interiors.  For a fixed unordered pair of centers
+\(\{p,q\}\), \(\noderef{UnitCirclesIntersectionsAtMostTwo}\) gives at most two
+points of \(C_p\cap C_q\), and at any one such point there is at most one
+representative arc from \(C_p\) and at most one representative arc from \(C_q\)
+passing through it.  Therefore the local pairs counted by \(N\) inject into
+the set of pairs consisting of an unordered pair of centers and one of their
+at most two intersection points.  Hence
+\[
+  N\le 2\binom n2 < n^2 \le 2n^2 .
+\]
+Thus \(N\le2n^2\).  Applying
+\(\noderef{PolygonalReplacementForGeometricArcs}\) to the verified
+geometric-arc drawing gives an ordinary polygonal drawing of \(G\) with at most
+\(N\) crossings and, consequently,
 \[
   \operatorname{cr}(G)\le2n^2 .
 \]

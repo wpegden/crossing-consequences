@@ -6,6 +6,7 @@
 |------|------|-------|--------|
 | CrossingLemma | proof | - | open |
 | CrossingNumber | definition | - | closed |
+| GeometricArcDrawing | definition | - | closed |
 | IsAffineLine | definition | - | closed |
 | LineIncidences | definition | - | closed |
 | LinearCrossingInequality | proof | - | open |
@@ -13,6 +14,7 @@
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | PlanarEdgeBound | proof | - | open |
 | PolygonalArc | definition | - | closed |
+| PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | open |
 | RichLinesBound | proof | - | open |
 | SzemerediTrotter | proof | - | open |
 | UnitCircle | definition | - | closed |
@@ -23,4 +25,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 8/18 closed
+**Summary:** 9/20 closed

@@ -1,5 +1,5 @@
 import Tablet.CrossingNumber
-import Tablet.OrdinaryPolygonalDrawing
+import Tablet.PolygonalReplacementForGeometricArcs
 import Tablet.UnitCircle
 import Tablet.UnitCircleIncidenceCount
 import Tablet.UnitCircleIncidenceDoubleCount
