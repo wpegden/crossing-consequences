@@ -73,11 +73,11 @@ lemma PuncturedArcSideCopy
                                                           EuclideanSpace ℝ (Fin 2),
                                                       s ∈ K.segments ∧
                                                         p ∈ openSegment ℝ s.1 s.2 ∧
-                                                          ¬ ∃ c : ℝ,
+                                                          (¬ ∃ c : ℝ,
                                                             s.2 - s.1 =
                                                               c •
                                                                 (Aarc.vertices[i + 1] -
-                                                                  Aarc.vertices[i]) ∧
+                                                                  Aarc.vertices[i])) ∧
                                                             ∃ ε : ℝ,
                                                               0 < ε ∧
                                                                 Metric.ball p ε ∩ H =
