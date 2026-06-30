@@ -117,32 +117,23 @@ two edge arcs.
 
 It remains to fill an intersection disk centered at a recorded point \(x\).
 The disk has \(2r_x\) distinct boundary points, paired by the \(r_x\) original
-branches passing through the disk.  We need polygonal chains connecting the
-points in each prescribed pair.  Choose a piecewise-linear homeomorphism from
-the closed disk to a convex polygon carrying the \(2r_x\) boundary points, in
-their cyclic order, to \(2r_x\) vertices of the polygon.  The polygon vertices
-are chosen in general position: among the finitely many prescribed chords, no
-three chords have a common interior point and no two prescribed chords overlap
-in a nondegenerate segment.  Such a choice exists because each forbidden
-coincidence is a proper algebraic condition on finitely many vertex positions,
-and the vertices can be moved arbitrarily slightly while remaining in convex
-position and in the same cyclic order.
+branches passing through the disk.  Apply
+\(\noderef{EndpointFixedPolygonalDiskFilling}\) to this disk and to these
+prescribed pairs.  Its hypotheses hold by the construction of the intersection
+disk: its radius is positive, all boundary hit points are distinct, and each
+branch supplies one ordered pair of boundary points.  We obtain endpoint-fixed
+polygonal chains inside the disk whose relative interiors lie in the disk
+interior, with no shared nondegenerate subarc, no triple interior meeting,
+transverse pairwise crossings, and at most one relative-interior intersection
+for each unordered pair of branches.
 
-In the convex polygon, connect each prescribed pair of vertices by the straight
-chord.  Two such chords have at most one common point.  If their endpoints are
-not alternating in the cyclic order, their relative interiors are disjoint; if
-the endpoints are alternating, their relative interiors meet in one point.
-The general-position choice above makes every such meeting transverse and
-makes the meeting point belong to exactly two chords.  Pull these chords back
-by the chosen piecewise-linear homeomorphism.  Refining the triangulation of
-the homeomorphism if necessary, we may assume every chord intersection lies in
-the interior of a cell on which the inverse map is affine.  Therefore the
-pullbacks are endpoint-fixed polygonal chains in the original disk, no two
-share a nondegenerate subarc, no three relative interiors meet at one point,
-and every pairwise meeting is transverse.  Since the homeomorphism is
-injective, each unordered pair of branches in the disk still meets in at most
-one point.  Consequently the disk centered at \(x\) contributes at most
-\(\binom{r_x}{2}\) crossings.
+The crossing points inside this disk therefore inject into the unordered pairs
+of the \(r_x\) branches: send a crossing to the unique unordered pair of
+branches whose relative interiors contain it.  The uniqueness follows from the
+no-triple property, and for a fixed unordered branch pair there is at most one
+crossing by the last conclusion of
+\(\noderef{EndpointFixedPolygonalDiskFilling}\).  Hence the disk centered at
+\(x\) contributes at most \(\binom{r_x}{2}\) crossings.
 
 For each edge \(e\), concatenate the pieces just constructed in the order in
 which the original simple arc \(A_e\) passes through the disks and tubes.  The

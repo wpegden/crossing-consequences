@@ -1,5 +1,6 @@
 import Tablet.GeometricArcDrawing
 import Tablet.CrossingNumber
+import Tablet.EndpointFixedPolygonalDiskFilling
 
 open Classical
 noncomputable section

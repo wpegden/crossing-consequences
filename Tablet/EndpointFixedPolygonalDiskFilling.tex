@@ -1,0 +1,149 @@
+\begin{lemma}[Endpoint-fixed polygonal filling of a disk]
+Let \(I\) be a finite set of branches, let \(\overline B(c,\rho)\subset
+\mathbb R^2\) be a closed Euclidean disk with \(\rho>0\), and for each
+\(i\in I\) let \(a_i\) and \(b_i\) be two prescribed boundary points.  Suppose
+that all \(2|I|\) points \(a_i,b_i\) are distinct.  Then there are polygonal
+arcs \(\Gamma_i\), in the sense of \(\noderef{PolygonalArc}\), such that:
+\[
+  \operatorname{source}(\Gamma_i)=a_i,\qquad
+  \operatorname{target}(\Gamma_i)=b_i,
+\]
+the carrier of \(\Gamma_i\) is contained in \(\overline B(c,\rho)\), and the
+relative interior of \(\Gamma_i\) is contained in the open disk \(B(c,\rho)\).
+For distinct \(i,j,k\), no point lies in the relative interiors of all three
+\(\Gamma_i,\Gamma_j,\Gamma_k\).  For distinct \(i,j\), the arcs
+\(\Gamma_i\) and \(\Gamma_j\) share no non-degenerate polygonal subarc, every
+common point of their relative interiors is a transverse intersection of two
+supporting line segments, and their relative interiors have at most one common
+point.
+\end{lemma}
+\begin{proof}
+Translate the disk by \(-c\) and then scale by \(1/\rho\).  This affine
+similarity carries \(\overline B(c,\rho)\) onto the unit closed disk
+\(\overline B(0,1)\), carries boundary points to boundary points, carries
+segments to segments and polygonal arcs to polygonal arcs, and preserves
+incidence, non-overlap of non-degenerate subarcs, triple intersections,
+transversality of two supporting line segments, and the assertion that a pair
+of relative interiors has at most one common point.  It is therefore enough to
+construct the arcs in the unit disk; applying the inverse similarity gives the
+arcs in the original disk.
+
+For each branch \(i\), start with the straight chord
+\[
+  C_i=[a_i,b_i]
+\]
+of the unit disk.  Because the unit disk is strictly convex and \(a_i\ne b_i\),
+the relative interior of \(C_i\) lies in the open unit disk.  A line meets the
+unit circle in at most two points.  Since all boundary endpoints \(a_i,b_i\)
+are distinct, two different chords cannot lie on the same line; in particular
+two distinct chords share no non-degenerate segment.  Hence two distinct
+chords have at most one common point, and whenever their relative interiors
+meet, the two supporting lines are distinct and therefore meet transversely.
+
+The only possible defect of the chord family is that three or more chords may
+pass through one interior point.  Let \(T\) be the finite set of such multiple
+points:
+\[
+  T=\{z\in B(0,1): z\in C_i^\circ\cap C_j^\circ\cap C_k^\circ
+      \text{ for three distinct } i,j,k\}.
+\]
+This set is finite because there are only finitely many triples of branches
+and three fixed chords have at most one common point unless two of them share a
+line, which was excluded above.
+
+For every \(z\in T\), choose a small closed disk \(U_z\) centered at \(z\).
+The disks are chosen pairwise disjoint, contained in the open unit disk, and
+disjoint from every chord intersection point not equal to their center.  They
+are also chosen so that a chord through \(z\) meets \(U_z\) in one diameter and
+a chord not through \(z\) avoids \(U_z\).  This is possible because only
+finitely many chords and chord-intersection points are involved, and every
+unwanted compact set has positive distance from \(z\) after the center \(z\)
+itself has been excluded.
+
+Outside the interiors of the disks \(U_z\), keep the original chords.  It
+remains to replace, inside each \(U_z\), the concurrent diameters by polygonal
+wires with the same boundary endpoints on \(\partial U_z\).  Fix one such
+point \(z\), and suppose the chords through it are indexed by
+\(i_1,\ldots,i_m\).  Choose orthonormal coordinates in which \(z\) is the
+origin and no one of these \(m\) chord lines is vertical.  Then the \(m\) lines
+have equations \(y=s_r x\) with distinct slopes \(s_r\).
+
+Choose a rectangle
+\[
+  Q=[-\epsilon,\epsilon]\times[-H,H]\subset U_z
+\]
+with \(H>|s_r|\epsilon\) for every \(r\).  Thus each line \(y=s_r x\) enters
+\(Q\) through the left side and leaves through the right side.  The order of
+the entry points on the left side is the reverse of the order of the exit
+points on the right side, because at \(x=-\epsilon\) the heights are
+\(-s_r\epsilon\) and at \(x=\epsilon\) they are \(s_r\epsilon\).
+
+For each \(r\), let \(L_r\) and \(R_r\) be the left and right side-points of
+the chord line \(i_r\).  Choose distinct numbers \(\eta_r\in(-H,H)\) with the
+same vertical order as the points \(L_r\).  Since there are only finitely many
+triples of indices, we may choose the \(\eta_r\) while avoiding the following
+finite list of forbidden equalities: for any three distinct indices
+\(r,s,t\), the three segments
+\[
+  [(0,\eta_r),R_r],\quad [(0,\eta_s),R_s],\quad [(0,\eta_t),R_t]
+\]
+are not concurrent.  Each forbidden concurrence is a nontrivial algebraic
+condition on the three real numbers \(\eta_r,\eta_s,\eta_t\), so after choosing
+the \(\eta_r\) successively inside small open intervals preserving their order,
+we can avoid all of them.
+
+Now replace the part of chord \(i_r\) inside \(Q\) by the two-segment polygonal
+wire
+\[
+  L_r\longrightarrow (0,\eta_r)\longrightarrow R_r .
+\]
+The first halves of these wires do not meet each other, because their endpoints
+on the left side and on the middle line have the same vertical order.  The
+second halves have opposite endpoint orders on the middle line and right side,
+so every pair of them meets exactly once, in the interiors of the two segments.
+The finite avoidance imposed on the \(\eta_r\) makes these pairwise meetings
+all distinct, so no three wires meet at one point inside \(Q\).  Each meeting
+is transverse because it is the intersection of two nonparallel straight
+segments.  No two wire segments overlap in a non-degenerate segment: an overlap
+would force two of the involved straight segments to lie on the same line,
+which would either identify two distinct points \(L_r\), two distinct middle
+points \((0,\eta_r)\), or two distinct points \(R_r\), contrary to the choices.
+
+Between \(\partial U_z\) and the rectangle \(Q\), keep the original chord
+pieces.  These pieces are pairwise disjoint, because the original chord lines
+through \(z\) meet only at \(z\), and \(z\) lies inside \(Q\).  Thus, within
+the whole disk \(U_z\), the replacement for each branch is a simple polygonal
+arc with the same two boundary endpoints on \(\partial U_z\); different
+branches through \(z\) meet only in the transverse pairwise crossings just
+constructed in the right half of \(Q\), with no triple meeting and with one
+crossing for each pair.
+
+Perform this replacement independently for every \(z\in T\).  The disks
+\(U_z\) are disjoint, and a chord not passing through \(z\) avoids \(U_z\), so
+no replacement in one disk can create a new intersection with a branch that
+was not already present at that multiple point.  For a fixed pair of branches
+\(i\ne j\), the original chords \(C_i\) and \(C_j\) had at most one common
+point.  If that point was not in \(T\), it is left unchanged and no disk
+contains both branches.  If that point was a member of \(T\), it is replaced
+inside the corresponding disk by exactly one transverse crossing of the two
+local wires.  Therefore the final relative interiors of \(\Gamma_i\) and
+\(\Gamma_j\) have at most one common point.
+
+For each \(i\), list the vertices encountered while traveling from \(a_i\) to
+\(b_i\): the endpoint \(a_i\), the finitely many boundary, side, and middle
+points introduced in the disks \(U_z\) that the chord \(C_i\) meets, in their
+linear order along the chord, and finally \(b_i\).  Consecutive listed points
+are joined by the straight segments described above.  The preceding
+construction shows that nonconsecutive segments of this broken line are
+disjoint and adjacent segments meet only at their common listed endpoint.
+Thus this list defines a simple polygonal arc in the sense of
+\(\noderef{PolygonalArc}\), with source \(a_i\), target \(b_i\), carrier in
+the unit closed disk, and relative interior in the unit open disk.
+
+The same preceding checks also prove the asserted relations between different
+arcs: no shared non-degenerate polygonal subarc, no triple relative-interior
+meeting, transverse pairwise intersections, and at most one
+relative-interior intersection for each unordered pair of branches.  Applying
+the inverse affine similarity completes the construction in
+\(\overline B(c,\rho)\).
+\end{proof}
