@@ -22,11 +22,27 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
             x ∈ (D.edgeArc alpha).relativeInterior →
               x ∈ (D.edgeArc beta).relativeInterior →
                 y ∈ (D.edgeArc beta).relativeInterior →
+                  y ≠ x →
                   A ⊆ (D.edgeArc alpha).carrier →
                     B ⊆ (D.edgeArc beta).carrier →
                       Bplus ⊆ (D.edgeArc beta).carrier →
-                        Rbeta ⊆ (D.edgeArc beta).carrier →
-                          Rbeta ⊆ H →
+                        Rbeta =
+                            (D.edgeArc beta).carrier \
+                              ((B ∪ Bplus) \
+                                ({y} : Set (EuclideanSpace ℝ (Fin 2)))) →
+                          H =
+                              ((⋃ edge : G.edgeFinset, (D.edgeArc edge).carrier) \
+                                  ((A \
+                                      ({D.vertexPlacement u, x} :
+                                        Set (EuclideanSpace ℝ (Fin 2)))) ∪
+                                    (B \
+                                      ({D.vertexPlacement u, x} :
+                                        Set (EuclideanSpace ℝ (Fin 2)))) ∪
+                                      (Bplus \
+                                        ({x, y} :
+                                          Set (EuclideanSpace ℝ (Fin 2)))))) ∪
+                                {p : EuclideanSpace ℝ (Fin 2) |
+                                  ∃ v : V, v ≠ u ∧ p = D.vertexPlacement v} →
                             (∃ Aarc : PolygonalArc,
                               Aarc.carrier = A ∧
                                 Aarc.source = D.vertexPlacement u ∧ Aarc.target = x) →
@@ -45,28 +61,31 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                               A ∩ B =
                                                 ({D.vertexPlacement u, x} :
                                                   Set (EuclideanSpace ℝ (Fin 2))) →
-                                                Bplus \ ({x} :
-                                                  Set (EuclideanSpace ℝ (Fin 2))) ⊆
-                                                    (D.edgeArc beta).relativeInterior →
-                                                  (∀ p, p ∈ Bplus → p ∈ D.crossingSet → p = x) →
-                                                    (∀ v : V,
-                                                      D.vertexPlacement v ∈ Bplus → False) →
-                                                      (∃ K : FinitePolygonalSet, K.carrier = H) →
-                                                        (∀ v : V,
-                                                          v ≠ u → D.vertexPlacement v ∈ H) →
-                                                          (∀ p : EuclideanSpace ℝ (Fin 2),
-                                                            p ∈ XA ↔
-                                                              p ∈ A \
-                                                                ({D.vertexPlacement u, x} :
-                                                                  Set (EuclideanSpace ℝ (Fin 2))) ∧
-                                                                p ∈ H) →
+                                                B ∩ Bplus =
+                                                  ({x} :
+                                                    Set (EuclideanSpace ℝ (Fin 2))) →
+                                                  Bplus \ ({x} :
+                                                    Set (EuclideanSpace ℝ (Fin 2))) ⊆
+                                                      (D.edgeArc beta).relativeInterior →
+                                                    (∀ p, p ∈ Bplus → p ∈ D.crossingSet → p = x) →
+                                                      (∀ v : V,
+                                                        D.vertexPlacement v ∈ Bplus → False) →
+                                                        (∃ K : FinitePolygonalSet, K.carrier = H) →
+                                                          (∀ v : V,
+                                                            v ≠ u → D.vertexPlacement v ∈ H) →
                                                             (∀ p : EuclideanSpace ℝ (Fin 2),
-                                                              p ∈ XB ↔
-                                                                p ∈ B \
+                                                              p ∈ XA ↔
+                                                                p ∈ A \
                                                                   ({D.vertexPlacement u, x} :
                                                                     Set (EuclideanSpace ℝ (Fin 2))) ∧
                                                                   p ∈ H) →
-                                                              ∃ B' : PolygonalArc,
+                                                              (∀ p : EuclideanSpace ℝ (Fin 2),
+                                                                p ∈ XB ↔
+                                                                  p ∈ B \
+                                                                    ({D.vertexPlacement u, x} :
+                                                                      Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                                                    p ∈ H) →
+                                                                ∃ B' : PolygonalArc,
                                                                 ∃ D' : OrdinaryPolygonalDrawing G,
                                                                   D'.vertexPlacement =
                                                                       D.vertexPlacement ∧

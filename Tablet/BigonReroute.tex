@@ -13,22 +13,43 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
 \begin{enumerate}[label=\textup{(H\arabic*)}]
   \item \(x\) is a crossing point of \(D\), with
     \(x\in \gamma_D(\alpha)^\circ\cap\gamma_D(\beta)^\circ\), and
-    \(y\in\gamma_D(\beta)^\circ\).
+    \(y\in\gamma_D(\beta)^\circ\) with \(y\neq x\).
   \item \(A\subseteq |\gamma_D(\alpha)|\), and
-    \(B\subseteq |\gamma_D(\beta)|\),
-    \(B^+\subseteq |\gamma_D(\beta)|\), and
-    \(R_\beta\subseteq |\gamma_D(\beta)|\).
+    \(B\subseteq |\gamma_D(\beta)|\), and
+    \(B^+\subseteq |\gamma_D(\beta)|\).
+    The set \(R_\beta\) is exactly the remaining old part of the
+    \(\beta\)-edge after the subarc \(B\cup B^+\) has been removed but the
+    gluing endpoint \(y\) has been retained:
+    \[
+      R_\beta
+        =|\gamma_D(\beta)|
+          \setminus\bigl((B\cup B^+)\setminus\{y\}\bigr).
+    \]
+    The set \(H\) is exactly the old drawing with the relative interiors of
+    the three listed subarcs removed, together with the non-\(u\) vertex
+    images:
+    \[
+      H=
+      \left(\bigcup_{e\in E(G)}|\gamma_D(e)|\right)
+        \setminus
+        \Bigl((A\setminus\{D(u),x\})
+          \cup (B\setminus\{D(u),x\})
+          \cup (B^+\setminus\{x,y\})\Bigr)
+        \;\cup\; \{D(v):v\neq u\}.
+    \]
   \item The sets \(A\), \(B\), and \(B^+\) are carriers of polygonal arcs, in
     the sense of \(\noderef{PolygonalArc}\), respectively from \(D(u)\) to
     \(x\), from \(D(u)\) to \(x\), and from \(x\) to \(y\).  Moreover
     \(D(u),x\in A\), \(D(u),x\in B\), and \(x,y\in B^+\).
   \item \(A\cap B=\{D(u),x\}\);
+    \(B\cap B^+=\{x\}\);
     \(B^+\setminus\{x\}\subseteq\gamma_D(\beta)^\circ\);
     every crossing point of \(D\) that lies on \(B^+\) is equal to \(x\); and
     no vertex image \(D(v)\) lies on \(B^+\).
   \item The set \(H\) is represented by some finite polygonal set
-    \(\noderef{FinitePolygonalSet}\), contains \(R_\beta\), and contains every
-    vertex image \(D(v)\) with \(v\neq u\).
+    \(\noderef{FinitePolygonalSet}\); in particular, as also recorded in the
+    displayed formula for \(H\), it contains every vertex image \(D(v)\) with
+    \(v\neq u\).
   \item The finite sets \(X_A\) and \(X_B\) are defined by the exact
     membership conditions
     \[
@@ -75,17 +96,27 @@ so small that it contains no vertex, contains no crossing point of \(D\) other
 than \(x\), and meets only the two local branches of \(\alpha\) and \(\beta\)
 through \(x\), each as a straight diameter.  The hypotheses on \(B^+\) are the
 abstracted form of the paper's choice of the short \(\beta\)-subarc from \(x\)
-to the prescribed point \(y\): \(B^+\) is a polygonal arc from \(x\) to \(y\),
-lies on the \(\beta\)-edge, contains no vertex image, and contains no crossing
-point of \(D\) except \(x\).
+to the prescribed point \(y\): \(B^+\) is a polygonal arc from \(x\) to the
+distinct point \(y\), lies on the \(\beta\)-edge, meets the old initial
+\(\beta\)-subarc \(B\) only at \(x\), contains no vertex image, and contains no
+crossing point of \(D\) except \(x\).  The equality
+\[
+  R_\beta=|\gamma_D(\beta)|\setminus((B\cup B^+)\setminus\{y\})
+\]
+therefore says precisely that \(R_\beta\) is the unreplaced remainder of the
+old \(\beta\)-edge, with \(y\) retained as the endpoint at which the new arc
+must attach.
 
 Apply the collar construction \(\noderef{PolygonalArcCollar}\) to the open
 arc \(A\), after deleting tiny endpoint neighborhoods at \(D(u)\) and \(x\).
 Choose one of its two side strips.  We now shrink this side strip.  The
 forbidden pieces that must be avoided outside the controlled crossing disks
 are compact polygonal pieces: the old subarc \(B\) away from \(D(u)\) and
-\(x\), all vertex points other than \(D(u)\), and the portions of \(H\)
-disjoint from the listed crossing points \(X_A\).  These compact pieces are
+\(x\), all vertex points other than \(D(u)\), and the portions of the displayed
+set \(H\) disjoint from the listed crossing points \(X_A\).  Since \(H\) is the
+old drawing with the relative interiors of \(A\), \(B\), and \(B^+\) deleted,
+these are exactly the drawing pieces that are not supposed to be followed by
+the replacement, except at the controlled disks.  These compact pieces are
 disjoint from the chosen side of the truncated copy of \(A\).  By the
 positive-separation lemma \(\noderef{PositiveSeparation}\), finitely many such
 disjoint compact pairs have positive mutual distance.  Hence the side strip can
@@ -96,15 +127,17 @@ from all vertex images other than \(D(u)\), and from \(H\).
 For each point \(p\in X_A\), choose a small disk \(\Delta_p\), with all these
 disks pairwise disjoint and disjoint from the endpoint disks and from
 \(\Delta_x\).  If the portion of \(H\) through \(p\) is not part of the
-remaining old edge containing \(\beta\), choose \(\Delta_p\) so that it
+remaining old edge \(R_\beta\), choose \(\Delta_p\) so that it
 contains exactly the branch of \(A\) and that branch of \(H\), meeting as two
 straight transverse diameters.  A close parallel copy of \(A\) through this
 disk crosses that branch once.  If the portion of \(H\) through \(p\) is part
-of the remaining old edge containing \(\beta\), route the copy around that
-branch inside \(\Delta_p\); this produces no self-intersection of the redrawn
-edge and no crossing with that branch.  Thus the disks over \(X_A\) create at
-most one new crossing for each point of \(X_A\), and create none for the
-special points where crossing would be with the old edge being redrawn.
+of \(R_\beta\), route the copy around that branch inside \(\Delta_p\); this
+produces no self-intersection of the redrawn edge and no crossing with that
+branch.  This is the place where the exact definition of \(R_\beta\) is used:
+the exceptional branch is precisely the old part of the same \(\beta\)-edge
+that remains after \(B\cup B^+\) is replaced.  Thus the disks over \(X_A\)
+create at most one new crossing for each point of \(X_A\), and create none for
+the special points where crossing would be with the old edge being redrawn.
 
 Near the placed vertex \(D(u)\), the ordinary drawing has finitely many
 incident edge germs and no two of them share an initial segment.  In a
@@ -126,10 +159,13 @@ strip rectangles along \(A\), and the crossing disks \(\Delta_p\).  On the
 interfaces between adjacent pieces choose matching endpoints.  Inside each
 piece, choose the connecting polygonal subarc by the endpoint-fixed finite
 avoidance method of \(\noderef{FinitePolygonalPerturbation}\), using the finite
-polygonal set consisting of \(H\), \(A\), and the old part of \(\beta\) that is
-not being replaced.  The initial piece is constrained to meet the forbidden
-set only at \(D(u)\), and the terminal piece only at \(y\).  Where several
-local branches must be joined inside a disk, the endpoint-fixed disk filling
+polygonal set consisting of \(H\), \(A\), and \(R_\beta\).  The initial piece
+is constrained to meet the forbidden set only at \(D(u)\), and the terminal
+piece only at \(y\).  Because \(R_\beta\) is
+\(|\gamma_D(\beta)|\setminus((B\cup B^+)\setminus\{y\})\), this terminal
+constraint is exactly the requirement that the new part of the \(\beta\)-edge
+attach to the unreplaced old part only at \(y\).  Where several local branches
+must be joined inside a disk, the endpoint-fixed disk filling
 \(\noderef{EndpointFixedPolygonalDiskFilling}\) supplies polygonal arcs with no
 triple intersection, no shared nondegenerate subarc, and only transverse
 pairwise crossings.
