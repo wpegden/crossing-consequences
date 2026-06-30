@@ -116,12 +116,18 @@ where \(x_0=q_0\) and \(x_m=q_m\).  By the definition of polygonal path in
 \(\noderef{PolygonalPath}\), its source is \(\gamma.source\), its target is
 \(\gamma.target\), and its carrier is the union of the new consecutive
 segments.  For \(1\le i\le m\), the segment \([x_{i-1},x_i]\) lies in the
-convex disk \(B_i\), hence in \(U\), so \(\gamma'.carrier\subseteq U\).  Also
-\([q_{i-1},q_i]\subset B_i\subset\gamma.carrier\) and
-\(\operatorname{diam}(B_i)<\delta/3<\delta\); therefore every point of
-\([x_{i-1},x_i]\) is within distance \(<\delta\) of some point of the old
-subsegment \([q_{i-1},q_i]\).  This proves the required containment of
-\(\gamma'.carrier\) in the \(\delta\)-neighborhood of \(\gamma.carrier\).
+convex disk \(B_i\), hence in \(U\), so \(\gamma'.carrier\subseteq U\).  To
+check the \(\delta\)-neighborhood conclusion, fix \(1\le i\le m\) and a point
+\(p\in[x_{i-1},x_i]\).  By the same convexity, \(p\in B_i\).  Take
+\(q=q_{i-1}\), viewed as a point of the old subsegment
+\([q_{i-1},q_i]\).  The old-subsegment construction from
+\(\noderef{PolygonalPath}\) gives \(q\in\gamma.carrier\), and the choice of
+\(B_i\) gives \(q\in B_i\).  Since both \(p\) and \(q\) lie in \(B_i\) and
+\(\operatorname{diam}(B_i)<\delta/3<\delta\), we have
+\(\operatorname{dist}(p,q)<\delta\).  This argument applies equally to the
+final new segment \([x_{m-1},x_m]=[x_{m-1},q_m]\), where the witness is
+\(q_{m-1}\).  Hence every point of \(\gamma'.carrier\) lies in the
+\(\delta\)-neighborhood of \(\gamma.carrier\).
 
 It remains to check the concrete conjuncts of
 \(\noderef{PolygonalPathInGeneralPosition}\).  No vertex of \(\gamma'\) lies
