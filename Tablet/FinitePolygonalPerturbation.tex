@@ -1,29 +1,39 @@
 \begin{lemma}
-Let \(U\subseteq\mathbb R^2\) be open, and let \(S\) be a finite union of
-polygonal arcs and points.  Any polygonal path in \(U\) with endpoints in
-\(U\setminus S\) may be perturbed, with endpoints fixed and still inside
-\(U\), so that it meets \(S\) only finitely many times, all meetings with arc
-interiors are transverse, and it avoids every listed point and arc vertex.
+Let \(K\) be a finite polygonal set, let \(U\subseteq\mathbb R^2\) be open,
+and let \(\gamma\) be a polygonal path whose carrier lies in \(U\).  Suppose
+the endpoints of \(\gamma\) lie in \(U\setminus K\).  For every \(\delta>0\)
+and every compact set \(A\subseteq U^c\), there is a polygonal path
+\(\gamma'\) in \(U\), with the same endpoints as \(\gamma\), whose image lies
+in the \(\delta\)-neighborhood of \(\gamma\), which is in general position
+with \(K\), and which avoids \(A\).  In particular \(\gamma'\) meets \(K\)
+only finitely many times, all meetings with segment interiors of \(K\) are
+transverse, and it avoids every listed point and segment endpoint of \(K\).
 \end{lemma}
 \begin{proof}
-Write the given path as a finite concatenation of straight segments and
-subdivide the finite set \(S\) into its constituent points and straight
-segments.  Around the finitely many endpoints of the path choose small disks
-contained in \(U\setminus S\), so the endpoints remain fixed and protected.
+Write the given path as a finite concatenation of straight segments and use
+the subdivided presentation of \(K\) from \(\noderef{FinitePolygonalSet}\).
+Around the two fixed endpoints choose small disks contained in
+\(U\setminus K\), so the endpoints remain fixed and protected.  Refine the
+path subdivision so that each old subsegment lies in a convex disk with
+closure contained in \(U\) and with diameter less than \(\delta/3\).
 
-For each segment of the path, choose a very small vector \(w\).  Avoid the
-finite set of forbidden choices for \(w\): those making the translated segment
-pass through one of the listed points or vertices, those making it parallel
-and collinear with a segment of \(S\), and those making an endpoint hit
-\(S\).  The forbidden choices lie in a finite union of points and lines in the
-space of translation vectors, so there is an arbitrarily small allowed vector.
-Using these allowed translations on the subsegments and connecting adjacent
-translated pieces inside tiny disks around the old break points gives a new
-polygonal path with the same endpoints and still contained in \(U\).
+Move each interior subdivision vertex inside a tiny open neighborhood contained
+in the overlap of the two adjacent convex disks.  At each step there are only
+finitely many forbidden choices: points lying on \(K\), points lying on a
+supporting line of a segment of \(K\), points that would make the new segment
+parallel to a segment of \(K\), and points that would make the new segment pass
+through a listed point or segment endpoint of \(K\).  These forbidden choices
+lie in a finite union of lines and segments, hence have empty interior in the
+small open neighborhood.  Choose an allowed point.  The endpoint neighborhoods
+are single fixed choices, so the new path has the same endpoints as \(\gamma\).
 
-A translated segment that is not collinear with any segment of \(S\) meets each
-such segment in at most one point, and the meeting is transverse.  Since there
-are only finitely many translated path segments and finitely many segments in
-\(S\), the total number of meetings is finite.  The construction avoided all
-listed points and vertices, so the required perturbation is obtained.
+Each new segment lies in one of the chosen convex disks, so the whole path
+remains in \(U\).  The diameter bounds and the small movement of vertices keep
+the carrier in the \(\delta\)-neighborhood of the original carrier.  The finite
+avoidance conditions say exactly that the new path is in general position with
+\(K\) in the sense of \(\noderef{PolygonalPathInGeneralPosition}\): no path
+vertex lies on \(K\), no listed point of \(K\) lies on the path, no segment
+overlap occurs, and every segment intersection is transverse and interior to
+both segments.  Since the new carrier is contained in \(U\) and
+\(A\subseteq U^c\), it is disjoint from \(A\).
 \end{proof}

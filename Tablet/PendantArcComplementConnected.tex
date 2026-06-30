@@ -1,7 +1,8 @@
 \begin{lemma}
-Let \(K\) be the image of a finite plane polygonal drawing whose complement is
-polygonally path connected.  Let \(\gamma\) be a simple polygonal arc meeting
-\(K\) exactly in one endpoint and otherwise disjoint from \(K\).  Then
+Let \(K\subseteq\mathbb R^2\) be compact, and suppose
+\(\mathbb R^2\setminus K\) is polygonally path connected.  Let \(\gamma\) be a
+simple polygonal arc meeting \(K\) exactly in one endpoint and otherwise
+disjoint from \(K\).  Then
 \(\mathbb R^2\setminus (K\cup\gamma)\) is polygonally path connected.
 \end{lemma}
 \begin{proof}
@@ -11,12 +12,14 @@ the arc has no self-intersection except at adjacent segment endpoints, and it
 meets \(K\) only at \(a\).
 
 Take two points \(p,q\) outside \(K\cup\gamma\).  Since
-\(\mathbb R^2\setminus K\) is polygonally path connected, there is a polygonal
-path \(\pi\) from \(p\) to \(q\) avoiding \(K\).  Perturb \(\pi\), with
-endpoints fixed and still avoiding \(K\), so that it meets each segment of
-\(\gamma\) finitely many times and never at a vertex of \(\gamma\).  This is
-possible because there are only finitely many forbidden segment directions and
-vertices.
+\(\mathbb R^2\setminus K\) is polygonally path connected in the sense of
+\(\noderef{PolygonallyPathConnected}\), there is a polygonal path \(\pi\) from
+\(p\) to \(q\) avoiding \(K\).  Apply
+\(\noderef{FinitePolygonalPerturbation}\) in the open set
+\(\mathbb R^2\setminus K\), with the finite polygonal set given by the arc
+\(\gamma\) together with its attachment point.  With endpoints fixed, perturb
+\(\pi\) so that it still avoids \(K\), avoids the attachment point, and meets
+the interior segments of \(\gamma\) only finitely many times and transversely.
 
 Whenever \(\pi\) crosses \(\gamma\), pair consecutive intersection points along
 \(\pi\).  The subpath between such a pair lies on one side of the pendant arc

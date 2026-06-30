@@ -1,5 +1,7 @@
 import Tablet.PolygonalArc
+import Tablet.PolygonallyPathConnected
 import Tablet.PolygonalArcCollar
+import Tablet.FinitePolygonalPerturbation
 
 open Classical
 noncomputable section
@@ -7,7 +9,12 @@ noncomputable section
 -- [TABLET NODE: PendantArcComplementConnected]
 lemma PendantArcComplementConnected (K : Set (EuclideanSpace ℝ (Fin 2)))
     (γ : PolygonalArc) :
-    (∃ p : EuclideanSpace ℝ (Fin 2), p ∈ K ∧ γ.source = p) →
-      ∃ U : Set (EuclideanSpace ℝ (Fin 2)), U.Nonempty := by
+    IsCompact K →
+      PolygonallyPathConnected Kᶜ →
+        ((γ.carrier ∩ K = ({γ.source} : Set (EuclideanSpace ℝ (Fin 2))) ∧
+            γ.target ∉ K) ∨
+          (γ.carrier ∩ K = ({γ.target} : Set (EuclideanSpace ℝ (Fin 2))) ∧
+            γ.source ∉ K)) →
+          PolygonallyPathConnected (K ∪ γ.carrier)ᶜ := by
 -- BODY
   sorry

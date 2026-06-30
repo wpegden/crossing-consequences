@@ -4,20 +4,25 @@
 
 | Name | Kind | Title | Status |
 |------|------|-------|--------|
+| ComplementComponent | definition | - | closed |
 | ConnectedEulerFormula | proof | - | open |
 | ConnectedPlanarEdgeBound | proof | - | open |
 | CrossingLemma | proof | - | open |
 | CrossingNumber | definition | - | closed |
+| CurveLocalSideSeparation | definition | - | closed |
 | DartSuccessorPreservesFace | proof | - | open |
 | DeleteNonbridgeMergesFaces | proof | - | open |
+| DrawingFaceComponent | definition | - | closed |
 | EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | open |
 | FaceDegreeLowerBound | proof | - | open |
 | FinitePolygonalPerturbation | proof | - | open |
+| FinitePolygonalSet | definition | - | closed |
 | GeometricArcDrawing | definition | - | closed |
 | IsAffineLine | definition | - | closed |
 | LineIncidences | definition | - | closed |
 | LinearCrossingInequality | proof | - | open |
 | NoAdjacentMinimalDrawing | proof | - | open |
+| OrdinaryDrawingImage | definition | - | closed |
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | PendantArcComplementConnected | proof | - | open |
 | PlanarEdgeBound | proof | - | open |
@@ -26,8 +31,13 @@
 | PolygonalArc | definition | - | closed |
 | PolygonalArcCollar | proof | - | open |
 | PolygonalJordanSeparation | proof | - | open |
+| PolygonalPath | definition | - | closed |
+| PolygonalPathInGeneralPosition | definition | - | closed |
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | open |
+| PolygonalSideStrips | definition | - | closed |
+| PolygonallyPathConnected | definition | - | closed |
 | RichLinesBound | proof | - | open |
+| SimpleClosedPolygonalCurve | definition | - | closed |
 | SumFaceDegrees | proof | - | open |
 | SzemerediTrotter | proof | - | open |
 | UnitCircle | definition | - | closed |
@@ -38,4 +48,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 10/33 closed
+**Summary:** 20/43 closed

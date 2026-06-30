@@ -2,31 +2,41 @@
 
 | Name | Env | Kind | Status | Labels | Title | Imports |
 |------|-----|------|--------|--------|-------|---------|
+| ComplementComponent | definition | definition | closed | - | - | Preamble |
 | ConnectedEulerFormula | lemma | proof | open | - | - | DeleteNonbridgeMergesFaces, PlaneTreeOneFace |
 | ConnectedPlanarEdgeBound | lemma | proof | open | - | - | ConnectedEulerFormula, FaceDegreeLowerBound, PlaneFaceData, SumFaceDegrees |
 | CrossingLemma | theorem | proof | open | - | - | LinearCrossingInequality, NoAdjacentMinimalDrawing |
 | CrossingNumber | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
+| CurveLocalSideSeparation | definition | definition | closed | - | - | PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | DartSuccessorPreservesFace | lemma | proof | open | - | - | PlaneFaceData, PolygonalArcCollar |
 | DeleteNonbridgeMergesFaces | lemma | proof | open | - | - | FinitePolygonalPerturbation, PlaneFaceData, PolygonalArcCollar, PolygonalJordanSeparation |
+| DrawingFaceComponent | definition | definition | closed | - | - | ComplementComponent, OrdinaryDrawingImage |
 | EndpointFixedPolygonalDiskFilling | lemma | proof | open | - | Endpoint-fixed polygonal filling of a disk | PolygonalArc |
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, PlaneFaceData, PolygonalArcCollar |
-| FinitePolygonalPerturbation | lemma | proof | open | - | - | PolygonalArc |
+| FinitePolygonalPerturbation | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
+| FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
 | LineIncidences | definition | definition | closed | - | - | IsAffineLine |
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
 | NoAdjacentMinimalDrawing | lemma | proof | open | - | - | CrossingNumber |
+| OrdinaryDrawingImage | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
-| PendantArcComplementConnected | lemma | proof | open | - | - | PolygonalArc, PolygonalArcCollar |
+| PendantArcComplementConnected | lemma | proof | open | - | - | FinitePolygonalPerturbation, PolygonalArc, PolygonalArcCollar, PolygonallyPathConnected |
 | PlanarEdgeBound | lemma | proof | open | - | - | ConnectedPlanarEdgeBound, OrdinaryPolygonalDrawing |
-| PlaneFaceData | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
+| PlaneFaceData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
 | PlaneTreeOneFace | lemma | proof | open | - | - | PendantArcComplementConnected, PlaneFaceData |
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
-| PolygonalArcCollar | lemma | proof | open | - | - | OrdinaryPolygonalDrawing, PolygonalArc |
-| PolygonalJordanSeparation | lemma | proof | open | - | - | PolygonalArc |
+| PolygonalArcCollar | lemma | proof | open | - | - | DrawingFaceComponent, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalSideStrips |
+| PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, PolygonallyPathConnected, SimpleClosedPolygonalCurve |
+| PolygonalPath | definition | definition | closed | - | - | Preamble |
+| PolygonalPathInGeneralPosition | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
 | PolygonalReplacementForGeometricArcs | lemma | proof | open | - | Polygonal replacement for finite geometric-arc drawings | CrossingNumber, EndpointFixedPolygonalDiskFilling, GeometricArcDrawing |
+| PolygonalSideStrips | definition | definition | closed | - | - | PolygonalArc |
+| PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
 | Preamble | preamble | preamble | closed | - | - | - |
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
+| SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
 | SumFaceDegrees | lemma | proof | open | - | - | PlaneFaceData |
 | SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences, PolygonalReplacementForGeometricArcs |
 | UnitCircle | definition | definition | closed | - | - | Preamble |
@@ -37,4 +47,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 33 nodes | **Closed:** 10 | **Open:** 23
+**Total:** 43 nodes | **Closed:** 20 | **Open:** 23
