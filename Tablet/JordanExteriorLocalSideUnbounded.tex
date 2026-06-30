@@ -1,0 +1,53 @@
+\begin{lemma}
+Let \(J\) be a simple closed polygonal curve with Jordan local-side data.
+There is a connected unbounded set \(T\subseteq \mathbb R^2\setminus J\)
+which meets one of the two local-side regions.
+\end{lemma}
+\begin{proof}
+Choose a finite polygonal-set presentation \(K\) of \(J\) by
+\(\noderef{SimpleClosedCurveAsFinitePolygonalSet}\).  In the presentation of
+\(\noderef{FinitePolygonalSet}\), \(K\) has finitely many listed points and
+listed closed nondegenerate segments, and its carrier is exactly \(J\).
+
+Choose a linear coordinate \(\ell\) in general position with this finite list:
+no two listed points have the same \(\ell\)-value, and no listed segment is
+contained in a level line of \(\ell\).  This excludes only finitely many
+directions for \(\ell\).  Let \(v\) be the listed point of \(K\) with maximal
+\(\ell\)-value.  By the choice of \(\ell\), this maximum is unique.  Every
+listed segment incident with \(v\) points, in a sufficiently small ball
+\(B(v,r)\), strictly into the half-space \(\{\ell<\ell(v)\}\), and every
+nonincident listed segment is disjoint from \(B(v,r)\) after shrinking \(r\),
+because the finite polygonal presentation has no unlisted intersections at
+\(v\).
+
+Therefore the outer cone
+\[
+  W=B(v,r)\cap\{x:\ell(x)>\ell(v)\}
+\]
+is nonempty, open, convex, and disjoint from \(J\).  It is one of the local
+sectors adjacent to the polygonal curve at \(v\).  If \(v\) is an endpoint of
+an edge arc, the two incident edge germs of the cyclic curve cut a sufficiently
+small disk into two sectors.  If \(v\) is an internal bend point of one
+polygonal edge arc, the two incident subsegment germs of that same arc cut the
+small disk into the corresponding two local side sectors of the arc.  In both
+cases \(W\) lies in the sector on the side of increasing \(\ell\).  The
+definition of the local-side data \(\noderef{JordanLocalSideData}\) says that
+the two globally connected regions are obtained by following the left and
+right edge-side strips through these vertex and bend sectors.  Hence this
+outer sector is contained in exactly one of the two local-side regions near
+\(v\), and in particular it contains a point \(w\) belonging to
+\(S.leftRegion\) or to \(S.rightRegion\).
+
+Let \(u\) be a vector with \(\ell(u)>0\) and so close to the outward normal of
+the supporting line \(\{\ell=\ell(v)\}\) that the ray
+\[
+  R=\{w+tu:t\ge 0\}
+\]
+starts inside the outer sector and immediately moves to larger
+\(\ell\)-values.  Since all of \(J\) is contained in
+\(\{\ell\le \ell(v)\}\), the whole ray \(R\) is disjoint from \(J\).  The ray
+is connected and unbounded.  It also meets the relevant local-side region at
+its initial point \(w\).  Taking \(T=R\) gives a nonempty connected unbounded
+subset of the complement meeting \(S.leftRegion\) or \(S.rightRegion\), as
+claimed.
+\end{proof}

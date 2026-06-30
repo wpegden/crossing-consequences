@@ -24,10 +24,13 @@
 | GeometricArcDrawing | definition | - | closed |
 | IsAffineLine | definition | - | closed |
 | JordanComponentFrontiers | proof | - | open |
+| JordanExteriorLocalSideUnbounded | proof | - | open |
+| JordanGenericRayReachesLocalSide | proof | - | open |
 | JordanLocalSideConstruction | proof | - | open |
 | JordanLocalSideData | definition | - | closed |
 | JordanLocalSideDistinctComponents | proof | - | open |
 | JordanRayComponentClassification | proof | - | open |
+| JordanUnboundedComplementComponentUnique | proof | - | open |
 | LineIncidences | definition | - | closed |
 | LinearCrossingInequality | proof | - | open |
 | NoAdjacentMinimalDrawing | proof | - | open |
@@ -65,4 +68,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 23/60 closed
+**Summary:** 23/63 closed

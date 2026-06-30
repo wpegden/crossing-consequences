@@ -1,0 +1,27 @@
+\begin{lemma}
+For a simple closed polygonal curve \(J\), two unbounded complement components
+of \(\mathbb R^2\setminus J\) are equal.
+\end{lemma}
+\begin{proof}
+Let \(F\) and \(G\) be complement components of \(J\), and suppose that both
+are unbounded.  By \(\noderef{SimpleClosedCurveAsFinitePolygonalSet}\), the
+carrier of \(J\) is the carrier of a finite polygonal set \(K\).  The
+definition \(\noderef{FinitePolygonalSet}\) expresses \(K\) as a finite union
+of listed points and closed segments; hence \(J\) is bounded.  Choose a closed
+disk \(D\) containing \(J\).
+
+The exterior \(E=\mathbb R^2\setminus D\) is connected, nonempty, and
+contained in \(\mathbb R^2\setminus J\).  Since \(F\) is unbounded, \(F\)
+contains a point \(x\in E\); otherwise \(F\) would be contained in the bounded
+disk \(D\).  The union \(F\cup E\) is connected because \(F\) and \(E\) are
+connected and meet at \(x\), and it is contained in the complement of \(J\).
+It also contains \(F\).  The maximality clause in
+\(\noderef{ComplementComponent}\), applied to the component \(F\), therefore
+implies \(E\subseteq F\).
+
+The same argument applied to \(G\) gives \(E\subseteq G\).  Hence \(F\cap G\)
+is nonempty, since both contain \(E\).  The union \(F\cup G\) is connected and
+contained in \(\mathbb R^2\setminus J\).  It contains \(F\), so maximality of
+the component \(F\) gives \(G\subseteq F\).  It contains \(G\), so maximality
+of the component \(G\) gives \(F\subseteq G\).  Therefore \(F=G\).
+\end{proof}

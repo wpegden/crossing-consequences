@@ -1,6 +1,9 @@
 import Tablet.JordanLocalSideData
 import Tablet.ComplementComponent
 import Tablet.JordanLocalSideDistinctComponents
+import Tablet.JordanGenericRayReachesLocalSide
+import Tablet.JordanExteriorLocalSideUnbounded
+import Tablet.JordanUnboundedComplementComponentUnique
 
 open Classical
 noncomputable section

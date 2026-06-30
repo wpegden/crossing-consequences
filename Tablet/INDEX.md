@@ -22,10 +22,13 @@
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
 | JordanComponentFrontiers | lemma | proof | open | - | - | ComplementComponent, JordanLocalSideData, SimpleClosedPolygonalCurveComplementOpen |
+| JordanExteriorLocalSideUnbounded | lemma | proof | open | - | - | FinitePolygonalSet, JordanLocalSideData, SimpleClosedCurveAsFinitePolygonalSet |
+| JordanGenericRayReachesLocalSide | lemma | proof | open | - | - | FinitePolygonalSet, JordanExteriorLocalSideUnbounded, JordanLocalSideData, PolygonalSideStrips, SimpleClosedCurveAsFinitePolygonalSet |
 | JordanLocalSideConstruction | lemma | proof | open | - | - | JordanLocalSideData, PolygonalArcCollar, PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | JordanLocalSideData | definition | definition | closed | - | - | PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | JordanLocalSideDistinctComponents | lemma | proof | open | - | - | ClosedPolygonalPathEvenIntersections, ComplementComponent, FinitePolygonalPerturbation, JordanLocalSideData, OpenConnectedComponentPolygonallyConnected, PolygonalPathIntersectionMultiplicity, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurveComplementOpen |
-| JordanRayComponentClassification | lemma | proof | open | - | - | ComplementComponent, JordanLocalSideData, JordanLocalSideDistinctComponents |
+| JordanRayComponentClassification | lemma | proof | open | - | - | ComplementComponent, JordanExteriorLocalSideUnbounded, JordanGenericRayReachesLocalSide, JordanLocalSideData, JordanLocalSideDistinctComponents, JordanUnboundedComplementComponentUnique |
+| JordanUnboundedComplementComponentUnique | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, SimpleClosedCurveAsFinitePolygonalSet |
 | LineIncidences | definition | definition | closed | - | - | IsAffineLine |
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
 | NoAdjacentMinimalDrawing | lemma | proof | open | - | - | BigonReroute, CrossingNumber, CrossingNumberAttained, OrdinaryPolygonalDrawing |
@@ -64,4 +67,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 60 nodes | **Closed:** 23 | **Open:** 37
+**Total:** 63 nodes | **Closed:** 23 | **Open:** 40
