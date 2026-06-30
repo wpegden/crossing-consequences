@@ -25,6 +25,7 @@
 | FaceDegreeLowerBound | proof | - | open |
 | FinitePolygonalPerturbation | proof | - | open |
 | FinitePolygonalSet | definition | - | closed |
+| FinitePolygonalSetComplementComponents | proof | - | open |
 | GeometricArcDrawing | definition | - | closed |
 | IsAffineLine | definition | - | closed |
 | JordanComponentFrontiers | proof | - | open |
@@ -42,10 +43,12 @@
 | OrdinaryDrawingImage | definition | - | closed |
 | OrdinaryDrawingImageCompact | proof | - | closed |
 | OrdinaryDrawingImageComplementOpen | proof | - | open |
+| OrdinaryDrawingImageFinitePolygonalSet | proof | - | open |
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | PendantArcComplementConnected | proof | - | open |
 | PlanarEdgeBound | proof | - | open |
 | PlaneFaceData | definition | - | closed |
+| PlaneFaceDataExists | proof | - | open |
 | PlaneTreeOneFace | proof | - | open |
 | PolygonalArc | definition | - | closed |
 | PolygonalArcCollar | proof | - | open |
@@ -72,4 +75,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 23/67 closed
+**Summary:** 23/70 closed

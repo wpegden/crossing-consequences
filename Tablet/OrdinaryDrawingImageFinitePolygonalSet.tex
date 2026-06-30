@@ -1,0 +1,56 @@
+\begin{lemma}
+For every ordinary polygonal drawing \(D\) of a finite graph \(G\), the drawing
+image \(|D|\) admits a finite polygonal-set presentation in the sense of
+\(\noderef{FinitePolygonalSet}\).
+\end{lemma}
+\begin{proof}
+By \(\noderef{OrdinaryDrawingImage}\), the image \(|D|\) is the union of the
+finite vertex-placement set and the carriers of the finitely many edge arcs.
+For each edge \(e\), the arc \(D(e)\) is a polygonal arc by
+\(\noderef{OrdinaryPolygonalDrawing}\).  Hence \(\noderef{PolygonalArc}\)
+writes its carrier as the union of the finitely many closed segments joining
+consecutive vertices in the finite vertex list of \(D(e)\).
+
+Begin with the finite list consisting of every placed vertex of \(G\), every
+listed vertex of every edge arc, and every intersection point between two
+straight subsegments appearing in any of the edge-arc lists.  There are only
+finitely many such points, because there are finitely many edges, each edge arc
+has finitely many subsegments, and any two straight closed segments meet in
+either the empty set, one point, or a closed segment.  In the last case, the
+ordinary-drawing axiom in \(\noderef{OrdinaryPolygonalDrawing}\) forbids a
+nondegenerate common subarc for two distinct edge arcs; for two subsegments of
+the same edge arc, \(\noderef{PolygonalArc}\) says that adjacent subsegments
+meet only at their common endpoint and nonadjacent subsegments are disjoint.
+Thus the only intersections that must be added between distinct listed
+subsegments are finitely many points.  If a point of one listed subsegment lies
+on another listed subsegment, include it in this same finite list.
+
+Now subdivide every original straight subsegment at all listed points lying on
+it.  The subdivision of one segment is finite, since only finitely many listed
+points lie on it.  Each resulting subsegment is nondegenerate unless two
+consecutive subdivision points coincide; discard those degenerate pieces.  Let
+the point set of \(K\) be the finite list of all listed points, and let the
+segment set of \(K\) be the finite set of all nondegenerate subdivided
+subsegments.  The endpoints of every retained subsegment are listed by
+construction.
+
+The carrier of the resulting finite polygonal set is exactly \(|D|\).  Every
+retained subsegment is contained in an original edge-arc segment, so its union,
+together with the placed vertices, is contained in \(|D|\).  Conversely, every
+point of an edge-arc carrier lies on one original straight subsegment.  That
+original subsegment is the union of its finitely many subdivided pieces, so the
+point lies in the union of the retained subsegments and their listed endpoints.
+The placed vertices were explicitly included among the listed points.
+
+It remains to check the intersection condition in
+\(\noderef{FinitePolygonalSet}\).  Take two distinct retained subsegments.  If
+they came from the same original polygonal arc, then
+\(\noderef{PolygonalArc}\) permits only the shared endpoint of adjacent
+segments and no intersection for nonadjacent ones; all such endpoints are in
+the point set.  If they came from different edge arcs, every intersection of
+their original supporting segments was inserted into the point list before
+subdivision.  After subdivision, two retained pieces can therefore meet only at
+one of those listed subdivision points.  Hence distinct retained segments meet
+only at listed points.  These data satisfy all fields of
+\(\noderef{FinitePolygonalSet}\), and their carrier is \(|D|\).
+\end{proof}

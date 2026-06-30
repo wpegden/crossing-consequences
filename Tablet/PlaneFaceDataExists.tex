@@ -1,0 +1,139 @@
+\begin{lemma}
+Let \(G\) be a finite simple graph and let \(D\) be a crossing-free ordinary
+polygonal drawing of \(G\).  Then \(D\) admits face data in the sense of
+\(\noderef{PlaneFaceData}\).
+\end{lemma}
+\begin{proof}
+Put \(K=|D|\).  By \(\noderef{OrdinaryDrawingImageFinitePolygonalSet}\), the
+set \(K\) has a finite polygonal-set presentation.  Applying
+\(\noderef{FinitePolygonalSetComplementComponents}\) to that presentation
+gives a finite type \(\mathcal F\), sets
+\(\operatorname{faceSet}(F)\) for \(F\in\mathcal F\), and the following three
+facts: each \(\operatorname{faceSet}(F)\) is a connected component of
+\(K^c\), every connected component of \(K^c\) is equal to exactly one of these
+sets, and every point of \(K^c\) belongs to exactly one of these sets.  Since
+\(\noderef{DrawingFaceComponent}\) defines a drawing face component to be a
+\(\noderef{ComplementComponent}\) of the complement of
+\(\noderef{OrdinaryDrawingImage}\), these data give the
+\(\operatorname{Face}\), \(\operatorname{faceSet}\),
+\(\operatorname{face\_component}\), \(\operatorname{faces\_complete}\), and
+\(\operatorname{complement\_point\_face}\) fields of the desired face data.
+The field \(\operatorname{isPlane}\) is exactly the crossing-free hypothesis on
+\(D\).
+
+We next define the dart and side-strip fields.  A dart \(d=(u,v)\) determines
+its underlying edge \(uv\), so the \(\operatorname{dartEdge}\) field is that
+edge of \(G\), and the equality between the underlying edge and the edge of
+\(d\) is tautological.  The ordinary drawing records a polygonal arc for this
+edge; by
+the endpoint condition in \(\noderef{OrdinaryPolygonalDrawing}\), its endpoints
+are the placed points \(D(u)\) and \(D(v)\), in one of the two orders.  If the
+recorded order is \(D(u)\) to \(D(v)\), use that arc as the oriented dart arc.
+If the recorded order is the reverse one, use the same finite vertex list in
+reverse order.  Reversal preserves the carrier and relative interior of a
+polygonal arc and swaps source and target, so the carrier, source, and target
+fields required by \(\noderef{PlaneFaceData}\) hold.
+
+For each oriented dart arc, apply the collar construction of
+\(\noderef{PolygonalArcCollar}\), using the empty compact forbidden set.  If
+the oriented dart arc is the reverse of the stored edge arc, use the same
+collar construction with the orientation reversed; the carrier is unchanged
+and the two side strips are simply interchanged.  The crossing-free clause of
+\(\noderef{PolygonalArcCollar}\) says that the left and right side strips of
+an edge arc in a crossing-free ordinary drawing are each contained in a unique
+complement face component of \(K^c\).  Through the finite component indexing
+already chosen, name the unique component containing the left side strip by
+\(F_L(d)\).  The stated containment of the whole left side strip in
+\(\operatorname{faceSet}(F_L(d))\) is exactly the containment supplied by the
+collar lemma.  The right side strip is recorded as part of the side-strip data
+but is not used to define \(F_L(d)\).
+
+Now fix a vertex \(v\).  We construct the local disk fields.  There are only
+finitely many vertex placements and edge-arc subsegments.  Since the vertex
+placement is injective and no vertex image lies in the relative interior of an
+edge arc by \(\noderef{OrdinaryPolygonalDrawing}\), choose a positive radius
+\(\rho_v\) so small that the ball \(B(D(v),\rho_v)\) contains no other vertex
+placement and meets no edge arc except those incident with \(v\).  For each
+incident edge arc, shrink \(\rho_v\) further so that inside this ball the arc
+is exactly its first straight germ from \(D(v)\).  This is possible because
+each incident arc has a finite polygonal vertex list
+\(\noderef{PolygonalArc}\), and its first subsegment is nondegenerate.  If two
+incident germs met away from \(D(v)\), then either two edge interiors would
+cross, putting a point in \(D.\operatorname{crossingSet}\) by
+\(\noderef{OrdinaryPolygonalDrawing}\), or two edge arcs would share a
+nondegenerate subarc, also forbidden there.  Thus, after shrinking once more,
+the ball meets the drawing exactly in the vertex point together with the
+radial germs of the incident darts with tail \(v\).
+
+For a dart with tail \(v\), define its germ direction to be the nonzero vector
+from \(D(v)\) to the next point on the oriented dart arc, and define its radial
+germ to be a sufficiently short open segment from \(D(v)\) in that direction,
+contained in the first straight subsegment of the dart arc and inside
+\(B(D(v),\rho_v)\).  The direction is nonzero because consecutive vertices of
+a polygonal arc are distinct.  The description as an open segment and the
+containment of the germ in the corresponding edge-arc carrier are therefore
+immediate.  The preceding paragraph gives the required identity
+\[
+  B(D(v),\rho_v)\cap |D|
+  =
+  \{D(v)\}\cup\bigcup_{\operatorname{tail}(d)=v}
+       \operatorname{radialGerm}(v,d).
+\]
+
+The finite set of nonzero germ directions at \(v\) has no repetitions.  If two
+different incident darts had the same initial direction, their first straight
+germs would overlap in a nondegenerate subsegment, contradicting the
+no-shared-subarc condition in \(\noderef{OrdinaryPolygonalDrawing}\).  Order
+these directions cyclically by their polar angle.  Let one full clockwise turn
+be \(2\pi\).  For two incident germs, define the clockwise turn from the first
+to the second to be the positive angular distance in \((0,2\pi]\), with value
+\(2\pi\) exactly when the two germs are the same.  This gives positivity, the
+upper bound by one full turn, and the equivalence between a full turn and
+equality.  The local permutation \(\operatorname{clockwiseNext}\) sends a germ
+to the first germ encountered after it in this cyclic order; if it is the only
+incident germ, it sends it to itself.  The first-after and isolated-germ
+clauses are then exactly the defining properties of this finite cyclic order.
+
+For a dart \(d=(u,v)\), define the global successor \(\phi(d)\) by going to
+the head \(v\), taking the reverse germ \(\bar d\) with tail \(v\), and then
+applying the local clockwise-next permutation at \(v\).  This proves the
+tail identity for \(\phi(d)\), the equality with the local clockwise-next map,
+and the single-incident clause in \(\noderef{PlaneFaceData}\).
+
+It remains to construct the successor sectors and prove local coverage.  In
+the disk \(B(D(v),\rho_v)\), the radial germs from \(v\) cut the punctured
+disk into the finitely many open angular sectors between consecutive germs in
+the cyclic order.  If there is only one incident germ, use the punctured disk
+with that radial germ removed; it is connected because the removed germ does
+not reach the boundary of the chosen disk.  Otherwise, for a dart \(d\), take
+the open angular sector between the reverse germ \(\bar d\) and the next germ
+\(\phi(d)\).  By the local drawing identity above, this sector is contained in
+the complement \(K^c\), is open and connected, is contained in the local ball,
+and is disjoint from every radial germ with tail \(v\).  The side-strip
+collars for \(d\) and for \(\phi(d)\) were chosen inside arbitrarily small
+neighborhoods of the corresponding germs, so after the common shrinking of
+\(\rho_v\), this angular sector meets the left side strip of \(d\) and the
+left side strip of \(\phi(d)\).  This is the
+\(\operatorname{successor\_clockwise\_sector}\) field.
+
+For vertex-sector coverage, let \(y\in B(D(v),\rho_v)\setminus\{D(v)\}\) be a
+point of \(K^c\), and suppose \(v\) is the head of some dart.  The local
+drawing identity says that the only drawing points in the ball are the vertex
+and the radial germs.  Since \(y\) is neither the vertex nor a drawing point,
+it lies in the punctured disk with all radial germs removed.  The finite
+cyclic decomposition just described covers that punctured local complement by
+the successor sectors.  Therefore \(y\) belongs to one of the sectors, and
+that sector has all the openness, connectedness, complement-containment,
+left-strip intersection, and radial-germ disjointness properties required by
+\(\noderef{PlaneFaceData}\).
+
+Finally define the degree of a face \(F\) to be the number of darts whose left
+face is \(F\):
+\[
+  \deg(F)=|\{d:F_L(d)=F\}|.
+\]
+The required equality between the recorded degree and this cardinality is true
+by definition.  All fields of \(\noderef{PlaneFaceData}\) have now been
+constructed from the crossing-free ordinary drawing \(D\), so a face-data
+object for \(D\) exists.
+\end{proof}

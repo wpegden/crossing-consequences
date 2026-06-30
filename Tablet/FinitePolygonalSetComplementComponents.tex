@@ -1,0 +1,75 @@
+\begin{lemma}
+Let \(K\) be a finite polygonal set in the plane.  The connected components of
+\(\mathbb R^2\setminus K\) are indexed by a finite type of faces.  More
+precisely, there are a finite type \(\mathcal F\) and sets
+\(\operatorname{faceSet}(F)\subseteq\mathbb R^2\), \(F\in\mathcal F\), such
+that each listed set is a complement component of \(K\), every complement
+component is listed exactly once, and every point of \(K^c\) lies in exactly
+one listed set.
+\end{lemma}
+\begin{proof}
+Write the finite polygonal-set presentation as in
+\(\noderef{FinitePolygonalSet}\): a finite set of listed points and a finite
+set of nondegenerate closed segments whose endpoints are listed and whose
+pairwise intersections occur only at listed points.  Subdivide each listed
+segment at all listed points lying on it.  This does not change the carrier
+of \(K\), and it produces a finite planar straight-line complex whose vertices
+are listed points and whose open edges are pairwise disjoint.  Thus the carrier
+is the union of finitely many vertices and finitely many closed straight
+edges, with distinct edges meeting only at common endpoints.
+
+We first prove that the complement has only finitely many connected
+components.  Start with the plane after removing the finite vertex set.  The
+plane minus finitely many points is connected: given two points avoiding the
+finite set, choose a polygonal path between them and perturb its finitely many
+straight pieces slightly, one forbidden point at a time, so that no piece
+passes through a removed point.  This uses only that a point has codimension
+two in the plane and that there are finitely many forbidden points.
+
+Now add the finitely many closed edges one at a time.  Suppose after removing
+a finite subcomplex \(L\) the complement has finitely many components, and
+remove one more closed straight edge \(\sigma\).  Only the component or
+components whose closures meet \(\sigma\) can change.  Inside a small
+rectangular collar of the relative interior of \(\sigma\), the new obstacle is
+a single straight interval.  Away from the finitely many endpoints, the collar
+has exactly two sides; near an endpoint, the incident already-removed edges
+and the new edge form finitely many radial germs and hence finitely many
+angular sectors.  Consequently subtracting \(\sigma\) can split any old
+component only by replacing finitely many local neighborhoods by finitely many
+side or angular-sector pieces.  It cannot create infinitely many new
+components.  Since before the step there were finitely many components, after
+the step there are still finitely many.  Induction over the finite edge list
+shows that \(\mathbb R^2\setminus K\) has finitely many connected components.
+
+For existence of the component containing a point, fix \(p\in K^c\).  Let
+\(C_p\) be the union of all connected subsets of \(K^c\) that contain \(p\).
+The singleton \(\{p\}\) is one such set, so \(C_p\) is nonempty.  Every member
+of the union is contained in \(K^c\), so \(C_p\subseteq K^c\).  The union is
+connected because all its members contain the common point \(p\).  If
+\(C\subseteq K^c\) is connected, nonempty, and contains \(C_p\), then in
+particular \(p\in C\), so \(C\) was one of the sets used in the union defining
+\(C_p\).  Hence \(C\subseteq C_p\).  Therefore \(C_p\) is a complement
+component in the sense of \(\noderef{ComplementComponent}\).
+
+Two complement components are either disjoint or equal.  Indeed, if
+\(C_1\cap C_2\neq\varnothing\), then \(C_1\cup C_2\) is connected and is still
+contained in \(K^c\).  The maximality clause in
+\(\noderef{ComplementComponent}\), applied first to \(C_1\) and then to
+\(C_2\), gives \(C_1=C_2\).
+
+Choose one element of a finite index type for each of the finitely many
+components just proved to exist, and define \(\operatorname{faceSet}\) to be
+the corresponding component.  Each listed set is a complement component by
+construction.  Every complement component \(C\) contains some point \(p\), and
+the preceding construction gives the component \(C_p\) containing \(p\).  Since
+\(C\cap C_p\) contains \(p\), the disjoint-or-equal property gives
+\(C=C_p\), so \(C\) occurs in the list.  Uniqueness of the listed component is
+again the disjoint-or-equal property, together with the choice of only one
+index for each component.
+
+Finally, if \(p\in K^c\), the component \(C_p\) is listed, so \(p\) belongs to
+at least one listed face set.  If \(p\) belonged to two listed face sets, those
+two complement components would intersect at \(p\) and hence would be equal;
+the indexing chose equal components only once.  Thus every complement point
+belongs to a unique listed component.
+\end{proof}

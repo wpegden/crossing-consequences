@@ -6,22 +6,36 @@ Let \(G\) be a finite simple connected graph with \(n\ge3\) vertices and
 \]
 \end{lemma}
 \begin{proof}
-Fix a crossing-free ordinary polygonal drawing \(D\) of \(G\), and let \(f\) be
-the number of faces in its face data \(\noderef{PlaneFaceData}\).  If
-\(e=0\), then \(0\le 3n-6\) because \(n\ge3\), so the result is immediate.
-Assume \(e>0\).
+Fix a crossing-free ordinary polygonal drawing \(D\) of \(G\).  By
+\(\noderef{PlaneFaceDataExists}\), applied to this drawing and its
+crossing-free hypothesis, choose face data \(A:\operatorname{PlaneFaceData}(G,D)\).
+Let
+\[
+  f=|A.\operatorname{Face}|
+\]
+be the number of indexed faces.  If \(e=0\), then \(0\le 3n-6\) because
+\(n\ge3\), so the result is immediate.  Assume \(e>0\).
 
-By \(\noderef{FaceDegreeLowerBound}\), every face has degree at least \(3\).
-Therefore
+By \(\noderef{FaceDegreeLowerBound}\), applied with the connectedness of
+\(G\), the hypothesis \(n\ge3\), the inequality \(e>0\), the drawing \(D\),
+and the face data \(A\), every face has degree at least \(3\).
+Since the face type \(A.\operatorname{Face}\) is finite by
+\(\noderef{PlaneFaceData}\), summing the pointwise inequalities
+\[
+  3\le A.\operatorname{faceDegree}(F)
+\]
+over all \(F:A.\operatorname{Face}\) gives
 \[
   3f\le \sum_F \deg(F).
 \]
-By \(\noderef{SumFaceDegrees}\), the sum on the right is \(2e\).  Hence
+By \(\noderef{SumFaceDegrees}\), applied to the same crossing-free drawing
+and face data, the sum on the right is \(2e\).  Hence
 \[
   3f\le 2e. \tag{1}
 \]
 
-Euler's formula from \(\noderef{ConnectedEulerFormula}\) gives
+Euler's formula from \(\noderef{ConnectedEulerFormula}\), applied to the
+connected graph \(G\), the drawing \(D\), and the face data \(A\), gives
 \[
   n-e+f=2,
 \]

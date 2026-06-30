@@ -2,6 +2,7 @@ import Tablet.SumFaceDegrees
 import Tablet.FaceDegreeLowerBound
 import Tablet.ConnectedEulerFormula
 import Tablet.PlaneFaceData
+import Tablet.PlaneFaceDataExists
 
 open Classical
 noncomputable section
