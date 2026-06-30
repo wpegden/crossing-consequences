@@ -1,9 +1,13 @@
 \begin{lemma}
 Let \(G\) be a connected graph with a plane ordinary polygonal drawing, and let
-\(e\) be an edge that is not a bridge.  The two local sides of \(e\) lie in two
-distinct faces of \(G\).  After deleting \(e\), exactly those two faces merge
-and every other old face is unchanged.  Equivalently, when the face counts are
-finite,
+\(e\) be an edge that is not a bridge.  Delete \(e\) from the drawing by
+keeping the same vertex placements and the same drawn arcs for every remaining
+edge, and equip the resulting drawing of \(G-e\) with its finite face data.
+The two local sides of \(e\) lie in two distinct faces of \(G\).  Under the
+natural map from old faces to faces of \(G-e\), exactly those two faces are
+identified, the relative interior of the deleted arc lies in their merged
+face, every other old face is unchanged as a subset of the plane, and every
+new face arises in this way.  Equivalently, when the face counts are finite,
 \[
   f(G-e)=f(G)-1,
 \]
