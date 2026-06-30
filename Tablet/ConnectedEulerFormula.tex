@@ -1,0 +1,37 @@
+\begin{lemma}
+Let \(G\) be a connected finite graph with \(n\) vertices and \(e\) edges in a
+plane ordinary polygonal drawing.  The drawing has finitely many faces, and if
+\(f\) denotes their number, then
+\[
+  n-e+f=2.
+\]
+\end{lemma}
+\begin{proof}
+We prove finiteness of the face set and the displayed formula by induction on
+the number of edges.  The face set is finite in the tree case by
+\(\noderef{PlaneTreeOneFace}\), and in the induction step by the one-face split
+described below.
+
+If \(G\) is a tree, then a finite tree has \(e=n-1\).  By
+\(\noderef{PlaneTreeOneFace}\), its plane drawing has exactly one face, so
+\[
+  n-e+f=n-(n-1)+1=2.
+\]
+
+Suppose \(G\) is not a tree.  Since \(G\) is connected and not acyclic, it
+contains a cycle.  Choose an edge \(a\) on that cycle.  Then \(a\) is not a
+bridge, and \(G-a\) is still connected with the same \(n\) vertices and
+\(e-1\) edges.  The inherited drawing of \(G-a\) is plane.  By the induction
+hypothesis its number of faces, say \(f'\), is finite and satisfies
+\[
+  n-(e-1)+f'=2.
+\]
+
+By \(\noderef{DeleteNonbridgeMergesFaces}\), applied to the drawing of \(G\)
+and read in the reverse direction from \(G-a\) to \(G\), adding \(a\) back
+splits exactly one face into two and leaves all other faces unchanged.  Hence
+the drawing of \(G\) has finitely many faces and \(f=f'+1\).  Substitution gives
+\[
+  n-e+f=n-e+(f'+1)=n-(e-1)+f'=2.
+\]
+\end{proof}

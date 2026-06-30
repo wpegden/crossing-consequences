@@ -1,0 +1,50 @@
+\begin{lemma}
+Let \(G\) be a connected graph with a plane ordinary polygonal drawing, and let
+\(e\) be an edge that is not a bridge.  The two local sides of \(e\) lie in two
+distinct faces of \(G\).  After deleting \(e\), exactly those two faces merge
+and every other old face is unchanged.  Equivalently, when the face counts are
+finite,
+\[
+  f(G-e)=f(G)-1,
+\]
+or, read in the reverse direction, adding a non-bridge edge to a connected
+plane drawing splits one face into two.
+\end{lemma}
+\begin{proof}
+Because \(e\) is not a bridge, its endpoints are connected by a path in
+\(G-e\).  Delete closed subwalks between consecutive repeated vertices to make
+this path simple.  Together with the drawn edge \(e\), the drawn simple path
+forms a simple closed polygonal curve \(C\); if the path has one edge, the
+curve consists of two internally disjoint arcs with the same endpoints.  By
+\(\noderef{PolygonalJordanSeparation}\), the two local sides of an interior
+point of the drawn edge \(e\) lie in different components of
+\(\mathbb R^2\setminus C\).  Since \(|C|\subseteq |G|\), any path in
+\(\mathbb R^2\setminus |G|\) is also a path in
+\(\mathbb R^2\setminus C\).  Therefore the two local sides of \(e\) cannot lie
+in the same face of \(G\).
+
+Let \(F_1\) and \(F_2\) be the two faces incident with these sides.  We have
+shown \(F_1\ne F_2\).  When \(e\) is deleted, the relative interior of its
+drawn arc is added to the complement.  A small rectangle crossing \(e\) at an
+interior point, obtained from \(\noderef{PolygonalArcCollar}\), connects a
+point of \(F_1\) to a point of \(F_2\) through the deleted arc.  Hence \(F_1\)
+and \(F_2\) lie in one face of the drawing of \(G-e\).
+
+It remains to see that no other old faces merge.  Take points \(p,q\) in old
+faces of \(G\) and suppose a polygonal path \(\pi\) joins them in the
+complement of \(G-e\).  Apply \(\noderef{FinitePolygonalPerturbation}\) in the
+open set \(\mathbb R^2\setminus |G-e|\), with the deleted edge arc as the
+finite polygonal set and endpoints fixed.  We may assume that \(\pi\) meets
+the relative interior of the deleted edge only finitely many times,
+transversely, and avoids the endpoints of \(e\).
+
+Between two consecutive meetings with the deleted edge, the path lies in one
+face of the original drawing of \(G\).  At a meeting with the deleted edge, the
+path passes locally from one of \(F_1,F_2\) to the other, because only those two
+faces are incident with an interior point of \(e\).  Thus any identification of
+old faces caused by deleting \(e\) is obtained by alternating between
+\(F_1\) and \(F_2\).  No third face can merge with them, and two old faces
+different from \(F_1,F_2\) cannot merge with each other.  Therefore exactly
+\(F_1\) and \(F_2\) merge, so the face count decreases by one when \(e\) is
+deleted, equivalently increases by one when \(e\) is added back.
+\end{proof}

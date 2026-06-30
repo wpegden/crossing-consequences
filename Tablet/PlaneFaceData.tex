@@ -1,0 +1,15 @@
+\begin{definition}
+Let \(D\) be a crossing-free ordinary polygonal drawing of a finite simple
+graph \(G\).  The face data of \(D\) consists of the finite set of faces, i.e.
+the connected components of \(\mathbb R^2\setminus |D|\), together with the
+following dart bookkeeping.  For each dart \(d\) of \(G\), the map
+\(F_L(d)\) records the unique face lying on the left side of the oriented
+drawn edge of \(d\).  The successor map \(\phi\) sends a dart \(d=(u,v)\) to
+the dart obtained by arriving at \(v\) along the reverse germ and leaving along
+the first incident germ after a positive clockwise turn.  The face degree is
+\[
+  \deg(F)=|\{d:\text{\(d\) is a dart and }F_L(d)=F\}|.
+\]
+Thus bridges are counted twice when both local sides of the bridge lie in the
+same face.
+\end{definition}

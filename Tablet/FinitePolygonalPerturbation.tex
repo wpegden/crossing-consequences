@@ -1,0 +1,29 @@
+\begin{lemma}
+Let \(U\subseteq\mathbb R^2\) be open, and let \(S\) be a finite union of
+polygonal arcs and points.  Any polygonal path in \(U\) with endpoints in
+\(U\setminus S\) may be perturbed, with endpoints fixed and still inside
+\(U\), so that it meets \(S\) only finitely many times, all meetings with arc
+interiors are transverse, and it avoids every listed point and arc vertex.
+\end{lemma}
+\begin{proof}
+Write the given path as a finite concatenation of straight segments and
+subdivide the finite set \(S\) into its constituent points and straight
+segments.  Around the finitely many endpoints of the path choose small disks
+contained in \(U\setminus S\), so the endpoints remain fixed and protected.
+
+For each segment of the path, choose a very small vector \(w\).  Avoid the
+finite set of forbidden choices for \(w\): those making the translated segment
+pass through one of the listed points or vertices, those making it parallel
+and collinear with a segment of \(S\), and those making an endpoint hit
+\(S\).  The forbidden choices lie in a finite union of points and lines in the
+space of translation vectors, so there is an arbitrarily small allowed vector.
+Using these allowed translations on the subsegments and connecting adjacent
+translated pieces inside tiny disks around the old break points gives a new
+polygonal path with the same endpoints and still contained in \(U\).
+
+A translated segment that is not collinear with any segment of \(S\) meets each
+such segment in at most one point, and the meeting is transverse.  Since there
+are only finitely many translated path segments and finitely many segments in
+\(S\), the total number of meetings is finite.  The construction avoided all
+listed points and vertices, so the required perturbation is obtained.
+\end{proof}

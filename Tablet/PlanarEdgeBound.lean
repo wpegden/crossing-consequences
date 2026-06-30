@@ -1,3 +1,4 @@
+import Tablet.ConnectedPlanarEdgeBound
 import Tablet.OrdinaryPolygonalDrawing
 
 open Classical

@@ -1,0 +1,32 @@
+\begin{lemma}
+Let \(K\) be the image of a finite plane polygonal drawing whose complement is
+polygonally path connected.  Let \(\gamma\) be a simple polygonal arc meeting
+\(K\) exactly in one endpoint and otherwise disjoint from \(K\).  Then
+\(\mathbb R^2\setminus (K\cup\gamma)\) is polygonally path connected.
+\end{lemma}
+\begin{proof}
+Let \(a\) be the endpoint where \(\gamma\) attaches to \(K\).  Subdivide
+\(\gamma\) into finitely many straight segments.  By \(\noderef{PolygonalArc}\)
+the arc has no self-intersection except at adjacent segment endpoints, and it
+meets \(K\) only at \(a\).
+
+Take two points \(p,q\) outside \(K\cup\gamma\).  Since
+\(\mathbb R^2\setminus K\) is polygonally path connected, there is a polygonal
+path \(\pi\) from \(p\) to \(q\) avoiding \(K\).  Perturb \(\pi\), with
+endpoints fixed and still avoiding \(K\), so that it meets each segment of
+\(\gamma\) finitely many times and never at a vertex of \(\gamma\).  This is
+possible because there are only finitely many forbidden segment directions and
+vertices.
+
+Whenever \(\pi\) crosses \(\gamma\), pair consecutive intersection points along
+\(\pi\).  The subpath between such a pair lies on one side of the pendant arc
+and can be replaced by a path running in a thin collar along the corresponding
+subarc of \(\gamma\), on the other side, without touching \(K\) or \(\gamma\).
+The collar exists by \(\noderef{PolygonalArcCollar}\), and near the attached
+endpoint \(a\) we use a sufficiently small punctured disk avoiding \(K\) except
+for the incident germs already accounted for.  Each replacement removes two
+intersections with \(\gamma\) and creates none.  Because there are finitely many
+intersections, iteration gives a polygonal path from \(p\) to \(q\) in
+\(\mathbb R^2\setminus (K\cup\gamma)\).  Thus the new complement remains
+polygonally path connected.
+\end{proof}

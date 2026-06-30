@@ -1,0 +1,43 @@
+\begin{lemma}
+Let \(G\) be a finite simple connected graph with \(n\ge3\) vertices and let
+\(D\) be a plane ordinary polygonal drawing of \(G\).  If \(G\) has at least
+one edge, then every face of \(D\) has degree at least \(3\).
+\end{lemma}
+\begin{proof}
+Fix a face \(F\).  By \(\noderef{DartSuccessorPreservesFace}\), the darts
+incident with \(F\) are a union of orbits of the successor permutation
+\(\phi\).  It is enough to prove that every such orbit has length at least
+\(3\), because \(\deg(F)\) is the number of darts incident with \(F\) by
+\(\noderef{PlaneFaceData}\).
+
+An orbit of length \(1\) would contain a dart \(d=(u,v)\) with
+\(\phi(d)=d\).  But by construction \(\phi(d)\) has tail \(v\), while \(d\)
+has tail \(u\).  Equality would force \(u=v\), giving a loop, impossible in a
+simple graph.
+
+Now suppose an orbit has length \(2\).  Write it as \(d=(u,v)\) and
+\(d'\), with \(\phi(d)=d'\) and \(\phi(d')=d\).  Since \(\phi(d)\) leaves the
+head of \(d\), the dart \(d'\) has tail \(v\).  Since \(\phi(d')=d\), the head
+of \(d'\) is \(u\).  Thus \(d'\) is a dart from \(v\) to \(u\).  If \(d'\) came
+from a different edge than \(d\), the graph would have two parallel edges
+between \(u\) and \(v\), again impossible for a simple graph.  Hence
+\(d'=\bar d\), the reverse dart of the same edge.
+
+The equality \(\phi(d)=\bar d\) says that, when one arrives at \(v\) and turns
+clockwise, the first available incident germ is the same edge germ back toward
+ \(u\).  Therefore there is no other incident edge at \(v\), so
+\(\deg_G(v)=1\).  Similarly \(\phi(\bar d)=d\) implies \(\deg_G(u)=1\).
+Because \(G\) is connected, if both endpoints of the edge \(uv\) have degree
+\(1\), the connected component containing them is just that single edge.  Thus
+the whole graph would have exactly two vertices, contradicting \(n\ge3\).
+
+Therefore every successor orbit incident with \(F\) has length at least \(3\).
+When the graph has an edge, every face of a plane drawing is incident with at
+least one edge side: otherwise that face would be a connected component of the
+complement separated from all edge collars, which is impossible by moving
+inside the component toward the finite drawing until first contact; the local
+collar at that first contacted edge side is supplied by
+\(\noderef{PolygonalArcCollar}\).  Hence the set of darts incident with \(F\)
+is a nonempty union of orbits, each of length at least \(3\), and so
+\(\deg(F)\ge3\).
+\end{proof}

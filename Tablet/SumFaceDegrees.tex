@@ -1,0 +1,24 @@
+\begin{lemma}
+Let \(D\) be a finite plane ordinary polygonal drawing with \(e\) edges and
+face data as in \(\noderef{PlaneFaceData}\).  Then
+\[
+  \sum_F \deg(F)=2e,
+\]
+where the sum is over all faces of \(D\).
+\end{lemma}
+\begin{proof}
+Every edge of \(G\) has exactly two darts, one for each orientation.  Conversely
+every dart is one of these two orientations of a unique edge.  Thus the total
+number of darts is \(2e\).
+
+By the definition of the left-face map in \(\noderef{PlaneFaceData}\), every
+dart has exactly one incident left-side face.  The subsets
+\[
+  \{d:F_L(d)=F\}
+\]
+as \(F\) ranges over the faces are disjoint and their union is the entire dart
+set.  The definition of face degree in \(\noderef{PlaneFaceData}\) gives
+\(\deg(F)=|\{d:F_L(d)=F\}|\).  Summing these cardinalities over all faces
+therefore counts each dart exactly once, so the sum is the number of darts,
+namely \(2e\).
+\end{proof}

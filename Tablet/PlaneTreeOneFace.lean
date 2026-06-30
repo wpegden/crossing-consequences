@@ -1,0 +1,14 @@
+import Tablet.PlaneFaceData
+import Tablet.PendantArcComplementConnected
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+
+open Classical
+noncomputable section
+
+-- [TABLET NODE: PlaneTreeOneFace]
+lemma PlaneTreeOneFace {V : Type*} [Fintype V] (G : SimpleGraph V)
+    [Fintype G.edgeSet] [DecidableRel G.Adj] (D : OrdinaryPolygonalDrawing G)
+    (hD : D.crossingSet.card = 0) (A : PlaneFaceData G D) :
+    G.IsTree → @Fintype.card A.Face A.faceFintype = 1 := by
+-- BODY
+  sorry

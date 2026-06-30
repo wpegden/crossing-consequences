@@ -1,0 +1,30 @@
+\begin{lemma}
+A simple closed polygonal curve \(C\) in the plane separates the plane into
+exactly two complementary components, an inside and an outside.  Points on the
+two local sides of any edge segment of \(C\) lie in different components of
+\(\mathbb R^2\setminus C\).
+\end{lemma}
+\begin{proof}
+Triangulate the polygonal curve by adding finitely many noncrossing diagonals
+inside the polygon.  This is possible by induction on the number of vertices:
+an ear exists at a convex vertex, the diagonal cutting off the ear lies inside
+the polygon, and the remaining polygon has fewer vertices.  The union of the
+triangles gives a compact polygonal region \(R\) whose boundary is \(C\).
+
+The complement of \(C\) is the disjoint union of the relative interior of
+\(R\) and the exterior of \(R\).  The triangle decomposition shows the interior
+is polygonally path connected: adjacent triangles share an edge, and a path
+can be moved from one triangle to the next through the shared edge after a
+small perturbation avoiding the triangulation vertices.  The exterior is also
+polygonally path connected: enclose \(C\) in a large disk and connect exterior
+points to the circle of that disk by polygonal radial paths avoiding finitely
+many boundary segments, then travel around the circle and return.
+
+No path in \(\mathbb R^2\setminus C\) can join an interior point to an exterior
+point.  A polygonal path from one to the other would have a first time at which
+it leaves the compact region \(R\); that point lies on the boundary \(C\),
+contradicting avoidance of \(C\).  Therefore the two sets are exactly the two
+complementary components.  Near an interior point of a boundary segment, a
+small transverse segment has one side in the triangulated region and the other
+side outside it, so the two local sides lie in different components.
+\end{proof}

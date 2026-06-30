@@ -3,32 +3,36 @@ Let \(G\) be a finite simple graph with \(n\) vertices.  If \(G\) has a
 crossing-free ordinary polygonal drawing, then \(G\) has at most \(3n\) edges.
 \end{lemma}
 \begin{proof}
-It is enough to prove the sharper connected estimate \(e\le 3n-6\) for each
-connected component with at least three vertices, and then sum over components.
-For a connected component with \(n_i\ge3\) vertices and \(e_i\) edges in a
-crossing-free plane drawing, let \(f_i\) be the number of faces.  Euler's
-formula for connected plane polygonal drawings gives
+Let \(D\) be a crossing-free ordinary polygonal drawing of \(G\).  For each
+connected component \(C\) of \(G\), restrict \(D\) to the vertices and edges of
+\(C\).  The result is an ordinary polygonal drawing of \(C\): the vertex
+placement remains injective, every retained edge arc still has the prescribed
+endpoints, and all no-vertex, no-triple-intersection, transversality, and
+no-shared-subarc conditions are inherited from \(\noderef{OrdinaryPolygonalDrawing}\).
+The restricted drawing is crossing-free because any crossing among retained
+edge arcs would already be a crossing of \(D\).
+
+Write \(n_C\) and \(e_C\) for the numbers of vertices and edges in a component
+\(C\).  If \(n_C\ge3\), then \(C\) is a finite simple connected graph with a
+crossing-free ordinary polygonal drawing, so \(\noderef{ConnectedPlanarEdgeBound}\)
+gives
 \[
-  n_i-e_i+f_i=2.
+  e_C\le 3n_C-6.
+\]
+In particular \(e_C\le 3n_C\).
+
+If \(n_C=1\), simplicity gives \(e_C=0\), so \(e_C\le3n_C\).  If \(n_C=2\),
+there is at most one edge between the two vertices in a simple graph, so
+\(e_C\le1\le6=3n_C\).  Thus every connected component satisfies
+\[
+  e_C\le3n_C.
 \]
 
-Because the graph is simple and \(n_i\ge3\), no face boundary can have degree
-\(1\) or \(2\): degree \(1\) would force a loop, while degree \(2\) would force
-either parallel edges or a connected component consisting of a single edge.
-Thus every face has degree at least \(3\).  Counting directed edge sides gives
+The connected components partition the vertex set and the edge set of \(G\).
+Indeed, an edge has both endpoints in the same component because its endpoints
+are adjacent, and no edge can join two distinct components.  Therefore
 \[
-  3f_i\le \sum_F \deg(F)=2e_i .
+  e=\sum_C e_C\le \sum_C 3n_C=3\sum_C n_C=3n.
 \]
-Substituting \(f_i=2-n_i+e_i\) from Euler's formula yields
-\[
-  3(2-n_i+e_i)\le2e_i,
-\]
-and hence \(e_i\le3n_i-6\le3n_i\).
-
-A component with one vertex has no edge, and a simple component with two
-vertices has at most one edge, so in those cases also \(e_i\le3n_i\).  Summing
-the inequality \(e_i\le3n_i\) over all connected components gives
-\[
-  e\le3n.
-\]
+This proves the claimed bound for the possibly disconnected graph \(G\).
 \end{proof}

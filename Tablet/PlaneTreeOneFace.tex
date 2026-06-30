@@ -1,0 +1,33 @@
+\begin{lemma}
+If \(T\) is a finite tree with a plane ordinary polygonal drawing, then
+\(\mathbb R^2\setminus |T|\) is polygonally path connected.  Equivalently, the
+drawing has exactly one face.
+\end{lemma}
+\begin{proof}
+We induct on the number of edges of \(T\).  If there are no edges, then the
+drawing consists of one vertex point, since a finite tree with no edge has one
+vertex.  Any two points in the complement of that point can be joined by the
+straight segment unless the segment passes through the vertex.  In the
+exceptional case, choose an intermediate point not lying on either line through
+the vertex and one endpoint; the two-segment polygonal path through that
+intermediate point avoids the vertex.
+
+Assume now that \(T\) has at least one edge.  A finite tree has a leaf vertex
+\(v\); let \(e\) be its unique incident edge.  Delete \(v\) and \(e\) to obtain
+the smaller tree \(T'\).  The inherited drawing of \(T'\) is plane, and by the
+induction hypothesis \(\mathbb R^2\setminus |T'|\) is polygonally path
+connected.
+
+The drawn edge \(e\) is a polygonal arc attached to \(|T'|\) at exactly one
+endpoint and otherwise disjoint from \(|T'|\).  This follows from
+\(\noderef{OrdinaryPolygonalDrawing}\): the endpoint at the non-leaf vertex is
+the only shared vertex placement, no vertex lies in an edge interior, and
+crossing-freeness excludes an interior meeting with another edge arc.  Applying
+\(\noderef{PendantArcComplementConnected}\) shows that adding this pendant arc
+does not disconnect the complement.  Hence
+\(\mathbb R^2\setminus |T|\) is polygonally path connected.
+
+The faces of a plane drawing are precisely the connected components of this
+complement, as recorded in \(\noderef{PlaneFaceData}\).  Since the complement
+is connected, there is exactly one face.
+\end{proof}
