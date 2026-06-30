@@ -32,16 +32,22 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                               ((B ∪ Bplus) \
                                 ({y} : Set (EuclideanSpace ℝ (Fin 2)))) →
                           H =
-                              ((⋃ edge : G.edgeFinset, (D.edgeArc edge).carrier) \
-                                  ((A \
-                                      ({D.vertexPlacement u, x} :
-                                        Set (EuclideanSpace ℝ (Fin 2)))) ∪
-                                    (B \
-                                      ({D.vertexPlacement u, x} :
-                                        Set (EuclideanSpace ℝ (Fin 2)))) ∪
-                                      (Bplus \
-                                        ({x, y} :
-                                          Set (EuclideanSpace ℝ (Fin 2)))))) ∪
+                              (⋃ edge : G.edgeFinset,
+                                  if edge = alpha then
+                                    (D.edgeArc edge).carrier \
+                                      (A \
+                                        ({D.vertexPlacement u, x} :
+                                          Set (EuclideanSpace ℝ (Fin 2))))
+                                  else if edge = beta then
+                                    (D.edgeArc edge).carrier \
+                                      ((B \
+                                          ({D.vertexPlacement u, x} :
+                                            Set (EuclideanSpace ℝ (Fin 2)))) ∪
+                                        (Bplus \
+                                          ({x, y} :
+                                            Set (EuclideanSpace ℝ (Fin 2)))))
+                                  else
+                                    (D.edgeArc edge).carrier) ∪
                                 {p : EuclideanSpace ℝ (Fin 2) |
                                   ∃ v : V, v ≠ u ∧ p = D.vertexPlacement v} →
                             (∃ Aarc : PolygonalArc,

@@ -14,29 +14,35 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
   \item \(x\) is a crossing point of \(D\), with
     \(x\in \gamma_D(\alpha)^\circ\cap\gamma_D(\beta)^\circ\), and
     \(y\in\gamma_D(\beta)^\circ\) with \(y\neq x\).
-  \item \(A\subseteq |\gamma_D(\alpha)|\), and
-    \(B\subseteq |\gamma_D(\beta)|\), and
-    \(B^+\subseteq |\gamma_D(\beta)|\).
-    The set \(R_\beta\) is exactly the remaining old part of the
-    \(\beta\)-edge after the subarc \(B\cup B^+\) has been removed but the
-    gluing endpoint \(y\) has been retained:
+  \item \(A\subseteq |\gamma_D(\alpha)|\), \(B\subseteq|\gamma_D(\beta)|\),
+    and \(B^+\subseteq|\gamma_D(\beta)|\).  The set \(R_\beta\) is exactly
+    the remaining old part of the \(\beta\)-edge after the subarc
+    \(B\cup B^+\) has been removed but the gluing endpoint \(y\) has been
+    retained:
     \[
       R_\beta
         =|\gamma_D(\beta)|
           \setminus\bigl((B\cup B^+)\setminus\{y\}\bigr).
     \]
-    The set \(H\) is exactly the old drawing with the relative interiors of
-    the three listed subarcs removed, together with the non-\(u\) vertex
-    images:
+    The remaining drawing set \(H\) is defined edge by edge:
     \[
-      H=
-      \left(\bigcup_{e\in E(G)}|\gamma_D(e)|\right)
-        \setminus
-        \Bigl((A\setminus\{D(u),x\})
-          \cup (B\setminus\{D(u),x\})
-          \cup (B^+\setminus\{x,y\})\Bigr)
-        \;\cup\; \{D(v):v\neq u\}.
+      \begin{aligned}
+      H={}&
+      \Bigl(|\gamma_D(\alpha)|
+          \setminus (A\setminus\{D(u),x\})\Bigr) \\
+      &{}\cup
+      \Bigl(|\gamma_D(\beta)|
+          \setminus\bigl((B\setminus\{D(u),x\})
+                    \cup (B^+\setminus\{x,y\})\bigr)\Bigr) \\
+      &{}\cup
+      \bigcup_{\substack{e\in E(G)\\ e\ne\alpha,\ e\ne\beta}}
+          |\gamma_D(e)|
+      \;\cup\; \{D(v):v\neq u\}.
+      \end{aligned}
     \]
+    Thus only the indicated portions of their own edge arcs are removed; a
+    point lying on another edge portion is not deleted merely because it also
+    lies on \(A\), \(B\), or \(B^+\).
   \item The sets \(A\), \(B\), and \(B^+\) are carriers of polygonal arcs, in
     the sense of \(\noderef{PolygonalArc}\), respectively from \(D(u)\) to
     \(x\), from \(D(u)\) to \(x\), and from \(x\) to \(y\).  Moreover
@@ -46,10 +52,8 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
     \(B^+\setminus\{x\}\subseteq\gamma_D(\beta)^\circ\);
     every crossing point of \(D\) that lies on \(B^+\) is equal to \(x\); and
     no vertex image \(D(v)\) lies on \(B^+\).
-  \item The set \(H\) is represented by some finite polygonal set
-    \(\noderef{FinitePolygonalSet}\); in particular, as also recorded in the
-    displayed formula for \(H\), it contains every vertex image \(D(v)\) with
-    \(v\neq u\).
+  \item The set \(H\) is represented by a finite polygonal set in the sense of
+    \(\noderef{FinitePolygonalSet}\).
   \item The finite sets \(X_A\) and \(X_B\) are defined by the exact
     membership conditions
     \[
@@ -71,11 +75,11 @@ of \(G\) such that:
     \(e\neq\beta\) has the same edge arc in \(D'\) as in \(D\).
   \item The carrier of \(B'\) is contained in the carrier of the \(\beta\)-edge
     arc of \(D'\), and \(B'\) has source \(D(u)\) and target \(y\).
-  \item The carrier of \(B'\) satisfies the three intersection identities
+  \item The carrier of \(B'\) satisfies
     \[
-      \operatorname{carrier}(B')\cap A=\{D(u)\},\qquad
-      \operatorname{carrier}(B')\cap (B\cup B^+)=\{D(u),y\},\qquad
-      \operatorname{carrier}(B')\cap R_\beta=\{y\}.
+      |B'|\cap A=\{D(u)\},\qquad
+      |B'|\cap (B\cup B^+)=\{D(u),y\},\qquad
+      |B'|\cap R_\beta=\{y\}.
     \]
   \item For every vertex \(v\neq u\), the point \(D(v)\) is not in the carrier
     of \(B'\).
@@ -87,132 +91,154 @@ of \(G\) such that:
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Let
+Let \(u_0=D(u)\).  The statement gives polygonal arc witnesses for
+\(A\), \(B\), and \(B^+\); call them \(A_0\), \(B_0\), and \(B^+_0\), with
+sources and targets
 \[
-  Z=\{D(v):v\neq u\}.
+  A_0:u_0\to x,\qquad B_0:u_0\to x,\qquad B^+_0:x\to y.
 \]
-The statement gives polygonal arc witnesses for \(A\), \(B\), and \(B^+\);
-call them \(A_0\), \(B_0\), and \(B^+_0\), with carriers \(A\), \(B\), and
-\(B^+\).  The hypotheses give their sources and targets:
-\[
-  A_0:u\to x,\qquad B_0:u\to x,\qquad B^+_0:x\to y,
-\]
-where \(u\) is written here for the point \(D(u)\).  Since \(x\) lies in the
-relative interiors of both \(\alpha\) and \(\beta\), and ordinary drawings
-have no vertex in an edge relative interior by
-\(\noderef{OrdinaryPolygonalDrawing}\), the points \(D(u)\), \(x\), and \(y\)
-are distinct.  The displayed hypotheses also give
-\[
-  A\cap B=\{D(u),x\},\qquad B\cap B^+=\{x\}.
-\]
-Because \(B^+\setminus\{x\}\) lies in the relative interior of the
-\(\beta\)-edge and contains no crossing of \(D\) except \(x\), it has no
-additional intersection with the \(\alpha\)-arc.  Hence
-\[
-  A\cap B^+=\{x\}.
-\]
-The same no-crossing and no-vertex assumptions on \(B^+\), together with the
-definition of \(H\), give
-\[
-  B^+\cap H=\{x,y\}.
-\]
+Since \(x\) and \(y\) lie in the relative interior of the \(\beta\)-edge and
+\(\noderef{OrdinaryPolygonalDrawing}\) forbids vertex images in edge
+interiors, the points \(u_0,x,y\) are distinct.  The hypotheses give
+\(A\cap B=\{u_0,x\}\) and \(B\cap B^+=\{x\}\).  Because
+\(B^+\setminus\{x\}\) lies in the relative interior of the \(\beta\)-edge and
+contains no crossing of \(D\) except \(x\), it has no additional intersection
+with the \(\alpha\)-arc; hence \(A\cap B^+=\{x\}\).  The same no-crossing and
+no-vertex assumptions on \(B^+\), together with the edge-indexed definition of
+\(H\), give \(B^+\cap H=\{x,y\}\).
 
-Next we record the same-edge remainder conditions.  The equality
-\[
-  R_\beta=|\gamma_D(\beta)|\setminus((B\cup B^+)\setminus\{y\})
-\]
-is used literally.  It implies \(y\in R_\beta\), since \(y\in B^+\subseteq
-|\gamma_D(\beta)|\) and \(y\notin (B\cup B^+)\setminus\{y\}\).  It also gives
+The equality defining \(R_\beta\) immediately gives \(y\in R_\beta\) and
 \[
   R_\beta\cap(B\cup B^+)=\{y\}.
 \]
-Moreover \(R_\beta\subseteq H\): the points of the old \(\beta\)-edge that
-remain after deleting \((B\cup B^+)\setminus\{y\}\) are exactly remaining
-edge portions in the displayed definition of \(H\), with the retained endpoint
-\(y\) included.  Finally \(y\notin A\), because any point of
+It also gives \(R_\beta\subseteq H\).  Indeed, every point of \(R_\beta\) lies
+on the old \(\beta\)-edge outside \((B\cup B^+)\setminus\{y\}\).  In the
+\(\beta\)-summand of the displayed formula for \(H\), only
+\(B\setminus\{u_0,x\}\) and \(B^+\setminus\{x,y\}\) are removed from the
+\(\beta\)-edge.  Thus a later point of the \(\beta\)-edge remains in \(H\)
+through the \(\beta\)-summand, even if it also lies geometrically on \(A\);
+the subtraction is not global.  Finally \(y\notin A\), because any point of
 \(A\cap B^+\) other than \(x\) would be another crossing of \(D\) on \(B^+\).
 
-Choose a finite polygonal set \(K\) with carrier \(H\), as supplied by the
-hypothesis, and refine its finite segment presentation by subdividing at all
-vertices, bend points, and points of \(X_A\).  This refinement leaves the
-carrier \(H\) unchanged and is still a finite polygonal set in the sense of
-\(\noderef{FinitePolygonalSet}\).  Since \(D\) is ordinary, no two edge arcs
-share a nondegenerate subarc and no three edge interiors meet at a crossing.
-Consequently \(A\) has no nondegenerate segment in common with \(H\), and each
-point of \(X_A=A\setminus\{D(u),x\}\cap H\) is a regular finite-polygonal
-contact: it lies on one segment of the refined presentation of \(A\), on one
-segment of \(K\), and the two segments are transverse.  The set \(Z\) is
-contained in \(H\) by hypothesis.  It is disjoint from \(X_A\) because
-ordinary drawings have no vertex in an edge relative interior, and it is
-disjoint from \(\{D(u),y\}\) because \(Z\) omits \(D(u)\) and the hypotheses
-say that no vertex image lies on \(B^+\), in particular not at \(y\).
+We now choose the finite polygonal data used for the local side-copy lemma.
+Although (H5) records that \(H\) has some finite polygonal presentation, we do
+not rely on an arbitrary presentation.  Instead construct a presentation
+\(K\) directly from the old edge portions appearing in the displayed formula
+for \(H\): take the part of the \(\alpha\)-arc outside
+\(A\setminus\{u_0,x\}\), the part of the \(\beta\)-arc outside
+\((B\setminus\{u_0,x\})\cup(B^+\setminus\{x,y\})\), all full edge arcs
+\(\gamma_D(e)\) with \(e\ne\alpha,\beta\), and the isolated vertex points
+\(D(v)\) with \(v\ne u\).  Subdivide these finitely many polygonal pieces at
+all their endpoints, bends, old crossing points, and mutual segment
+intersections.  By \(\noderef{FinitePolygonalSet}\), this gives a finite
+polygonal set whose carrier is exactly \(H\), and whose listed segments are
+the actual old edge portions of the remaining drawing.  Similarly construct
+\(K_\beta\) from the polygonal pieces of \(R_\beta\); its listed segments are
+a subfamily of the listed segments of \(K\).
 
-Thus all hypotheses of \(\noderef{PuncturedArcSideCopy}\) hold for the three
-arcs \(A_0,B_0,B^+_0\), the finite polygonal set \(K\), the same-edge
-remainder \(R_\beta\), the forbidden point set \(Z\), and the marked set
-\(X_A\).  Applying that lemma gives a polygonal arc \(B'\) from \(D(u)\) to
-\(y\) and a finite set \(X_{\mathrm{new}}\) such that
+Let \(Z\) be the finite set consisting of all non-\(u\) vertex images, all
+points of \(D.\mathrm{crossingSet}\), and all listed points of the
+presentations of \(K\), \(K_\beta\), \(A_0\), \(B_0\), and \(B^+_0\).  This is
+finite, and it contains every listed point of \(K\) and \(K_\beta\).  Notice
+that \(Z\) is allowed to contain points of \(X_A\).  These are old crossings
+on \(A\); the new side copy will pass through small disks near them but will
+avoid the old crossing points themselves.
+
+We verify the remaining local hypotheses of
+\(\noderef{PuncturedArcSideCopy}\).  The intersection and endpoint hypotheses
+are the equalities already proved above.  The defining equivalence for
+\(X_A\) is exactly (H6).  The carrier \(A\) has no nondegenerate segment in
+common with \(H\): a common segment with the \(\alpha\)-summand has been
+removed from the relative interior of \(A\), a common segment with any other
+edge arc would contradict the no-shared-nondegenerate-subarc field of
+\(\noderef{OrdinaryPolygonalDrawing}\), and a finite set of vertex points
+contains no nondegenerate segment.
+
+If \(p\in X_A\), then \(p\) lies in the relative interior of \(A\) and in
+\(H\).  It cannot be a vertex image, by the no-vertex-in-edge-interior field
+of \(\noderef{OrdinaryPolygonalDrawing}\).  It is therefore a meeting of the
+\(\alpha\)-edge with one remaining edge portion.  The edge-indexed definition
+of \(H\) is essential here: if a third edge crosses \(A\) at \(p\), then
+\(p\) is present in \(H\) through that third edge's summand even though the
+\(\alpha\)-summand removed the relative interior of \(A\).  Since \(D\) is
+ordinary, no three edge interiors meet at \(p\), no nondegenerate overlap
+occurs, and the two local edge segments are transverse.  Hence \(p\) lies on
+one segment of \(A_0\) and on a unique segment of \(K\), and those two segments
+are nonparallel.  If moreover \(p\in R_\beta\), then the same argument applied
+to the simple \(\beta\)-edge and the presentation \(K_\beta\) gives the unique
+local \(K_\beta\)-segment through \(p\).
+
+All hypotheses of \(\noderef{PuncturedArcSideCopy}\) now hold for
+\(A_0,B_0,B^+_0\), the sets \(R_\beta,H,Z\), the presentations \(K,K_\beta\),
+and the finite set \(X_A\).  Applying it gives a polygonal arc \(B'\) from
+\(u_0\) to \(y\) and a finite set \(X_{\mathrm{new}}\) such that
 \[
-  |B'|\cap A=\{D(u)\},\qquad
-  |B'|\cap(B\cup B^+)=\{D(u),y\},\qquad
+  |B'|\cap A=\{u_0\},\qquad
+  |B'|\cap(B\cup B^+)=\{u_0,y\},\qquad
   |B'|\cap R_\beta=\{y\},
 \]
-\(B'\) avoids every point \(D(v)\) with \(v\neq u\), and
+the relative interior of \(B'\) avoids \(Z\),
 \[
   p\in X_{\mathrm{new}}
     \quad\Longleftrightarrow\quad
   p\in (B')^\circ\ \text{and}\ p\in H,
-  \qquad |X_{\mathrm{new}}|\le |X_A|.
+  \qquad |X_{\mathrm{new}}|\le |X_A|,
 \]
-The same support lemma also says that each point of \(X_{\mathrm{new}}\) is a
-transverse isolated contact between one segment of \(B'\) and one segment of
-the old finite polygonal set \(H\).
+and every point of \(X_{\mathrm{new}}\) is away from \(Z\) and from the listed
+points of \(K\), and is a transverse contact with a unique listed segment of
+\(K\).
 
 Define the new drawing \(D'\) as follows.  Keep the vertex placement of \(D\).
 For every edge \(e\neq\beta\), keep the old edge arc \(\gamma_D(e)\).  For the
 \(\beta\)-edge, replace the old subarc \(B\cup B^+\) by \(B'\) and concatenate
 it at \(y\) with the unreplaced old part \(R_\beta\).  The equality defining
-\(R_\beta\) is exactly what makes this concatenation use the old
-\(\beta\)-edge outside the removed subarc and meet it only at the common
-endpoint \(y\).  By \(\noderef{PolygonalArc}\), concatenating finitely many
-polygonal subarcs that meet only in consecutive endpoints gives a polygonal
-arc; the intersection identity \(|B'|\cap R_\beta=\{y\}\) prevents a
-self-overlap at the splice.  Therefore the new \(\beta\)-edge is a polygonal
-arc with the same graph endpoints as before, and \(B'\) is contained in its
-carrier.  This proves the structural parts (R1)--(R4) of the conclusion.
+\(R_\beta\) makes this concatenation use exactly the old \(\beta\)-edge
+outside the removed subarc, and the identity \(|B'|\cap R_\beta=\{y\}\)
+prevents a self-overlap at the splice.  Therefore the new \(\beta\)-edge is a
+polygonal arc with the same graph endpoints as before, and \(B'\) is contained
+in its carrier, by \(\noderef{PolygonalArc}\).  This proves (R1)--(R3) except
+for ordinariness of the whole drawing.
 
-It remains to check that \(D'\) is ordinary.  Away from the changed
-\(\beta\)-subarc, the drawing is literally the old ordinary drawing.  The
-replacement arc \(B'\) avoids \(A\), \(B\), \(B^+\), and \(R_\beta\) except at
-the allowed endpoints listed above; it also avoids every non-\(u\) vertex.
-Every remaining meeting of the relative interior of \(B'\) with the old
-drawing is a point of \(X_{\mathrm{new}}\), because \(H\) is exactly the old
-drawing with the relative interiors of \(A\), \(B\), and \(B^+\) removed and
-with the non-\(u\) vertices added.  At each point of \(X_{\mathrm{new}}\),
-\(\noderef{PuncturedArcSideCopy}\) gives a transverse isolated intersection
-with one old segment.  Hence no vertex lies in an edge interior, no two edges
-share a nondegenerate subarc, no three edge interiors meet at one point, and
-all edge-interior intersections are transverse.  Thus \(D'\) is an ordinary
-polygonal drawing in the sense of \(\noderef{OrdinaryPolygonalDrawing}\).
+For (R4), every non-\(u\) vertex image belongs to \(Z\).  Such a vertex cannot
+be the endpoint \(u_0\), and it cannot be \(y\), because no vertex image lies
+on \(B^+\).  Since the relative interior of \(B'\) is disjoint from \(Z\), no
+non-\(u\) vertex lies on \(B'\).
 
-Finally we count crossings.  The old crossing \(x\) disappears, because the
-new terminal piece bypasses \(x\) and the old subarc \(B\cup B^+\) has been
-removed.  Every point of \(X_B\) is an old crossing on the relative interior
-of \(B\) with the remaining drawing: by the defining equivalence for \(X_B\),
-it lies in \(B\setminus\{D(u),x\}\) and in \(H\), and ordinary drawings do not
-place vertices in edge relative interiors.  Since the subarc \(B\) is removed,
-all crossings indexed by \(X_B\) disappear.  Crossings between pairs of old
-edges outside the removed \(\beta\)-subarc are unchanged.
+We check that \(D'\) is ordinary.  Away from the replaced \(\beta\)-subarc the
+drawing is literally the old ordinary drawing.  The new arc \(B'\) avoids
+\(A\), \(B\), \(B^+\), and \(R_\beta\) except at the endpoints listed above,
+so it introduces no self-intersection of the \(\beta\)-edge and no forbidden
+contact with the adjacent old pieces.  Every remaining meeting of the relative
+interior of \(B'\) with the old drawing is a point of \(X_{\mathrm{new}}\),
+because \(H\) is exactly the edge-indexed union of the old portions that remain
+available to meet the new arc.  At such a point, the side-copy lemma gives a
+transverse intersection with a unique listed segment of \(K\), and the point
+is not in \(Z\).  Since \(Z\) contains all old crossing points, all non-\(u\)
+vertex images, and all listed segment endpoints and intersection points of
+\(K\), this contact is not at a vertex, not at an old crossing, not at a bend
+or endpoint of an old segment, and not on two old segments at once.  Therefore
+no triple edge-interior meeting is created, no edge overlaps another along a
+nondegenerate subarc, and every new edge-interior intersection is transverse.
+All ordinary-drawing conditions of \(\noderef{OrdinaryPolygonalDrawing}\) hold
+for \(D'\).
 
-Conversely, every new crossing involving the replacement arc lies in
-\(X_{\mathrm{new}}\), by the defining property
-\((B')^\circ\cap H=X_{\mathrm{new}}\).  The support lemma gives
-\(|X_{\mathrm{new}}|\le |X_A|\).  Thus the new drawing has at most
-\(|X_A|\) new crossings, while the crossing \(x\) and all \(|X_B|\) crossings
-on the removed relative interior of \(B\) have been deleted.  Therefore
+Finally we count crossings.  The old crossing \(x\) disappears because
+\(B'\) bypasses \(x\) and the old subarc \(B\cup B^+\) has been removed.  By
+(H6), every point of \(X_B\) lies in \(B\setminus\{u_0,x\}\) and in \(H\).  As
+above, ordinaryness of \(D\) rules out vertices and overlapping subarcs at
+such a point, so each point of \(X_B\) is an old crossing on the relative
+interior of \(B\) with a remaining edge portion.  All these crossings
+disappear when \(B\) is removed.  Crossings between pairs of old edge portions
+not involving the removed \(\beta\)-subarc are unchanged.
+
+Conversely, every new crossing involving the replacement arc is in
+\(X_{\mathrm{new}}\), and \(|X_{\mathrm{new}}|\le |X_A|\).  Thus the new
+drawing has at most \(|X_A|\) new crossings, while the crossing \(x\) and all
+\(|X_B|\) crossings on the removed relative interior of \(B\) have been
+deleted.  Hence
 \[
   |D'.\mathrm{crossingSet}|+|X_B|+1
-    \le |D.\mathrm{crossingSet}|+|X_A|.
+    \le |D.\mathrm{crossingSet}|+|X_A|,
 \]
-This is (R5), and the construction of \(B'\) and \(D'\) is complete.
+which is (R5).  The construction of \(B'\) and \(D'\) is complete.
 \end{proof}

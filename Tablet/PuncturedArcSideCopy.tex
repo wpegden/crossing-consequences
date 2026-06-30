@@ -3,9 +3,13 @@ Let \(A\), \(B\), and \(B^+\) be simple polygonal arcs in \(\mathbb R^2\),
 with respective carriers \(|A|\), \(|B|\), and \(|B^+|\).  Suppose that
 \(A\) and \(B\) have the same source \(u\) and the same target \(x\), that
 \(B^+\) has source \(x\) and target \(y\), and that \(u,x,y\) are distinct.
-Let \(R_\beta,H,Z\subseteq\mathbb R^2\), let \(K\) be a finite polygonal set
-with carrier \(H\), and let \(X_A\) be a finite set of points.  Assume:
+Let \(R_\beta,H,Z\subseteq\mathbb R^2\), let \(K\) and \(K_\beta\) be finite
+polygonal sets, and let \(X_A\) be a finite set of points.  Assume:
 \begin{enumerate}[label=\textup{(C\arabic*)}]
+  \item \(K\) has carrier \(H\), \(K_\beta\) has carrier \(R_\beta\), every
+    listed segment of \(K_\beta\) is also a listed segment of \(K\), and
+    \(Z\) is a finite set containing every listed point of both
+    presentations.
   \item \(|A|\cap|B|=\{u,x\}\), \(|A|\cap|B^+|=\{x\}\), and
     \(|B|\cap|B^+|=\{x\}\).
   \item \(|B^+|\cap H=\{x,y\}\), \(R_\beta\subseteq H\), \(y\in R_\beta\),
@@ -17,14 +21,15 @@ with carrier \(H\), and let \(X_A\) be a finite set of points.  Assume:
       p\in |A|\setminus\{u,x\}\ \text{and}\ p\in H
     \]
     for every \(p\in\mathbb R^2\).
-  \item \(Z\subseteq H\) and \(Z\cap(X_A\cup\{u,y\})=\varnothing\).
   \item The carrier \(|A|\) has no nondegenerate line segment in common with
     \(H\).  Equivalently, no segment \([p,q]\) with \(p\neq q\) is contained
     in \(|A|\cap H\).
   \item Every point \(p\in X_A\) is a regular finite-polygonal contact:
-    \(p\) lies in the relative interior of a unique segment of \(K\), lies in
-    the relative interior of one segment of \(A\), and those two segments are
+    \(p\) lies in the relative interior of one segment of \(A\), lies in the
+    relative interior of a unique segment of \(K\), and those two segments are
     not parallel.
+  \item If \(p\in X_A\cap R_\beta\), then \(p\) lies in the relative interior
+    of a unique listed segment of \(K_\beta\).
 \end{enumerate}
 Then there are a polygonal arc \(B'\) from \(u\) to \(y\) and a finite set
 \(X_{\mathrm{new}}\) such that:
@@ -35,7 +40,7 @@ Then there are a polygonal arc \(B'\) from \(u\) to \(y\) and a finite set
       |B'|\cap(|B|\cup|B^+|)=\{u,y\},\qquad
       |B'|\cap R_\beta=\{y\}.
     \]
-  \item \(B'\) is disjoint from \(Z\).
+  \item The relative interior of \(B'\) is disjoint from \(Z\).
   \item
     \[
       p\in X_{\mathrm{new}}
@@ -43,133 +48,153 @@ Then there are a polygonal arc \(B'\) from \(u\) to \(y\) and a finite set
       p\in (B')^\circ\ \text{and}\ p\in H.
     \]
   \item \(|X_{\mathrm{new}}|\le |X_A|\).
-  \item Every point of \(X_{\mathrm{new}}\) is a transverse intersection
-    between one segment of \(B'\) and one segment of the finite polygonal set
-    \(K\).
+  \item Every point of \(X_{\mathrm{new}}\) lies outside \(Z\) and outside the
+    listed point set of \(K\), and is a transverse intersection between a
+    segment of \(B'\) and a unique segment of \(K\).
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-We give the construction with all choices finite and ordered along \(A\).
 Choose polygonal presentations for \(A\), \(B\), and \(B^+\), and use the
-given presentation \(K\) of \(H\).  Subdivide these presentations at the
-points \(u,x,y\), at all vertices of the finite polygonal set \(K\), and at
-all points of \(X_A\).  This does not change any carrier.  After subdivision,
-each point of \(X_A\) lies in the relative interior of exactly one segment of
-the subdivided arc \(A\) and, by (C6), in the relative interior of exactly one
-segment of \(K\), with nonparallel supporting directions.
+given presentations \(K\) and \(K_\beta\) of \(H\) and \(R_\beta\).  The sets
+of arc vertices, listed points, listed segments, and marked points \(X_A\) are
+all finite, by \(\noderef{PolygonalArc}\) and \(\noderef{FinitePolygonalSet}\).
+We keep the presentation of \(K\) fixed; in particular, we do not subdivide
+the segment of \(K\) at a point of \(X_A\).  This is important because the new
+copy will cross near such a point, while the old point itself may belong to
+the bad set \(Z\).
 
-The set \(X_A\) is finite.  For each \(p\in X_A\), choose a closed disk
-\(\Delta_p\) centered at \(p\), so small that the disks \(\Delta_p\) are
-pairwise disjoint, avoid \(u,x,y\), avoid all vertices of the subdivided
-presentations, and meet \(|A|\cup H\) only in the two straight local segments
-through \(p\).  This is possible because there are only finitely many
-subdivided segments and (C5) excludes a nondegenerate overlap between
-\(|A|\) and \(H\).  If the \(K\)-segment through \(p\) is contained in the
-same-edge remainder \(R_\beta\), mark \(\Delta_p\) as a bypass disk; otherwise
-mark it as a charged disk.
+For each \(p\in X_A\), (C6) gives one local segment of \(A\) and one unique
+local segment \(S_p\) of \(K\), meeting transversely at \(p\).  If
+\(p\in R_\beta\), (C7) also identifies the unique local
+\(K_\beta\)-segment through \(p\); since the listed segments of \(K_\beta\)
+are listed segments of \(K\), this is the same old branch of \(H\) when the
+contact is with the remaining part of the \(\beta\)-edge.  Because the
+families of listed segments and listed points are finite, and because (C5)
+excludes a nondegenerate overlap between \(|A|\) and \(H\), we may choose
+pairwise disjoint closed disks \(\Delta_p\), one for each \(p\in X_A\), with
+the following properties:
+\begin{itemize}
+  \item \(\Delta_p\) avoids \(u,x,y\) and avoids every point of \(Z\) except
+    possibly its center \(p\);
+  \item \(\Delta_p\) meets \(|A|\) in just the straight diameter coming from
+    the local segment of \(A\);
+  \item \(\Delta_p\) meets \(H\) only in the unique local segment \(S_p\)
+    through \(p\);
+  \item if \(p\notin R_\beta\), then \(\Delta_p\cap R_\beta=\varnothing\);
+    if \(p\in R_\beta\), then \(\Delta_p\cap R_\beta\) is exactly the local
+    \(K_\beta\)-branch through \(p\).
+\end{itemize}
+The last clause follows from the finite polygonal presentation of
+\(R_\beta\): a point not in the closed finite union \(R_\beta\) has positive
+separation from it, while at a point of \(R_\beta\) the unique listed
+\(K_\beta\)-segment and the absence of other listed segments through \(p\)
+allow the disk to be shrunk until no other branch of \(R_\beta\) enters.
 
-Choose disjoint endpoint disks around \(u\) and around the terminal \(x,y\)
-configuration.  At \(u\), the only old arc of the bigon that the new path is
-allowed to touch is the common endpoint \(u\).  Since the incident polygonal
-germs are finite and have no common initial segment, there is a sector
-adjacent to the first germ of \(A\) that is disjoint from the other finitely
-many germs.  Shrink the disk at \(u\) so this sector is also disjoint from
-\(H\), from \(R_\beta\), and from \(Z\) except at the allowed point \(u\);
-this uses \(\noderef{PositiveSeparation}\) for the finitely many compact
-pieces that do not contain \(u\).
+Choose small endpoint disks around \(u\) and around the terminal
+\(x,y\)-configuration.  At \(u\), the finitely many old polygonal germs have
+no common initial segment with the germ of \(A\), by the non-overlap condition
+implicit in the simple polygonal arc structure \(\noderef{PolygonalArc}\) and
+the hypotheses (C2).  Hence there is a sector adjacent to the first germ of
+\(A\) on the chosen side that contains no other old germ.  Shrinking the disk
+and applying \(\noderef{PositiveSeparation}\) to the finitely many compact
+forbidden pieces, this sector is disjoint from
+\(|B|\cup |B^+|\cup R_\beta\cup H\cup Z\) except possibly at its endpoint
+\(u\).
 
-At the terminal end, (C1) and (C2) say that \(B^+\) meets \(A\) and \(B\) only
+At the terminal end, (C2) and (C3) say that \(B^+\) meets \(A\) and \(B\) only
 at \(x\), meets \(H\) only at \(x\) and \(y\), and meets \(R_\beta\) only at
-\(y\).  Hence every compact subsegment of \(B^+\setminus\{x,y\}\) is
-positively separated from the finite family of forbidden compact pieces
-\(|A|\cup|B|\cup R_\beta\cup H\cup Z\).  Using
-\(\noderef{PositiveSeparation}\) again, choose a narrow one-sided polygonal
-tube along \(B^+\), beginning in a quadrant at \(x\) that avoids the crossing
-point \(x\), and ending at a small wedge with endpoint \(y\).  The tube is
-disjoint from \(|B^+|\) except at \(y\), from \(R_\beta\) except at \(y\),
-and from \(H\cup Z\) except for the permitted terminal point.
+\(y\).  After shrinking, there is a polygonal tube leaving a quadrant at
+\(x\) which avoids the crossing point \(x\), follows one side of \(B^+\), and
+ends at \(y\).  Its relative interior is disjoint from
+\(|A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z\); if \(y\in Z\), this is
+harmless because the conclusion requires only the relative interior of \(B'\)
+to avoid \(Z\).
 
-Now remove from the relative interior of \(A\) the endpoint disks, the disks
-\(\Delta_p\), and small bend disks around the subdivided vertices of \(A\).
-On each remaining closed subarc \(C\) of \(A\), the forbidden compact set
+Now remove from the relative interior of \(A\) the two endpoint disks, the
+crossing disks \(\Delta_p\), small bend disks around the finitely many
+interior vertices of \(A\), and small disks around any remaining points of
+\(Z\cap |A|\).  The last family is finite because \(Z\) is finite.  On each
+closed subarc \(C\) of \(A\) left over after these removals, the compact set
 \[
-  F_C=(|B|\cup|B^+|\cup R_\beta\cup H\cup Z)
-      \setminus\bigcup \text{(adjacent control disks)}
+  (|B|\cup |B^+|\cup R_\beta\cup H\cup Z)
+      \setminus \bigcup\text{(adjacent control disks)}
 \]
 is disjoint from \(C\).  Indeed, contacts with \(B\) and \(B^+\) are only the
-endpoints listed in (C1), contacts with \(H\) on the relative interior of
-\(A\) are exactly the points of \(X_A\) by (C3), and \(R_\beta\subseteq H\).
-Both \(C\) and \(F_C\) are finite unions of compact polygonal pieces.  If
-\(F_C\) is nonempty, \(\noderef{PositiveSeparation}\) gives a positive
-distance between them; if \(F_C\) is empty, choose any positive width.  Apply
-\(\noderef{PolygonalArcCollar}\) to the corresponding subarc of \(A\) and
-shrink the chosen side strip to have width less than half this separation.
-The chosen side is the one matching the empty sector at \(u\) and the terminal
-quadrant leading to \(B^+\).
+endpoints listed in (C2), contacts with \(H\) on the relative interior of
+\(A\) are exactly the points of \(X_A\) by (C4), and the remaining points of
+\(Z\cap |A|\) have just been isolated in their own disks.  Applying
+\(\noderef{PositiveSeparation}\) to this finite family of compact disjoint
+sets gives a positive distance.  Then \(\noderef{PolygonalArcCollar}\) gives
+a side strip along the corresponding subarc of \(A\), and we shrink that strip
+below the separation distance.
 
-Inside each ordinary collar rectangle or bend sector, choose a straight or
-two-segment connector between the two adjacent interface points.  The closure
-of the region lies in the complement of the forbidden set just described, so
-the connector is disjoint from \(|B|\), \(|B^+|\), \(R_\beta\), \(H\), and
-\(Z\).  When a generic adjustment is required to keep the connector in
-general position with the finitely many nearby polygonal pieces, apply
-\(\noderef{FinitePolygonalPerturbation}\) inside that same open corridor
-region, with endpoints fixed on the adjacent interfaces and with the finite
-polygonal set \(K\) together with the finitely many segments of \(A,B,B^+\)
-and \(R_\beta\).  The region was already chosen disjoint from the forbidden
-carrier, so the perturbation remains inside the corridor and introduces no
-new contact there.
+Inside each ordinary side-strip rectangle or bend sector, choose a straight or
+two-segment connector between the adjacent interface points.  Since the whole
+region lies in the separated complement of the forbidden compact set, these
+connectors meet none of \(|A|,|B|,|B^+|,R_\beta,H,Z\).  If a minor adjustment
+is needed to avoid accidental alignment with the finite polygonal set \(K\),
+apply \(\noderef{FinitePolygonalPerturbation}\) inside the same open region
+with endpoints fixed.  The region is already disjoint from the carrier of
+\(K\), so this perturbation stays disjoint from \(H\); its role is only to
+keep the eventual finite polygonal concatenation in general position with the
+listed old segments.
 
-It remains to fill the control disks.  In the disk at \(u\), draw the initial
-segment of the new arc inside the empty sector; it meets the old picture only
-at \(u\).  In a charged disk \(\Delta_p\), join the two side-strip interface
-points by a short polygonal connector that crosses the unique local
-\(K\)-segment once.  Since the two local segments are straight and
-nonparallel and no third old segment meets the disk, this creates exactly one
-transverse contact with \(H\).  In a bypass disk, join the same two interface
-points by a connector in the component of
-\(\Delta_p\setminus R_\beta\) that goes around the local \(R_\beta\)-branch
-near the boundary of the disk.  This creates no contact with \(R_\beta\) and
-no contact with \(H\).  The endpoint-fixed disk filling supplied by
-\(\noderef{EndpointFixedPolygonalDiskFilling}\) is used here only to choose
-these finitely many small connectors pairwise disjoint and with the prescribed
-endpoints on the adjacent corridor pieces.
+It remains to fill the control disks.  In the initial disk at \(u\), draw the
+first piece inside the empty sector; its relative interior meets no forbidden
+set.  In a disk \(\Delta_p\) with \(p\notin R_\beta\), choose a point
+\(q_p\) on the local \(K\)-segment \(S_p\), arbitrarily close to \(p\), but
+not equal to \(p\) and not in the finite set \(Z\cup K.\mathrm{points}\).
+This is possible because \(S_p\) is a nondegenerate segment and only finitely
+many points are forbidden.  Join the two side-strip interface points by a
+short polygonal connector crossing \(S_p\) exactly once at \(q_p\).  The local
+segments of \(A\) and \(K\) are transverse, so after taking the interface
+points sufficiently close to the two sides of \(A\), the connector can be
+chosen transverse to \(S_p\).  The disk contains no other branch of \(H\), so
+this creates exactly one clean contact with \(H\), away from \(Z\) and away
+from all listed points of \(K\).
 
-Finally, in the terminal disk and tube, connect the last side-strip interface
-to \(y\) through the chosen quadrant at \(x\) and along the one-sided tube of
-\(B^+\).  This path avoids \(x\), avoids \(|B^+|\) except at \(y\), and meets
-\(R_\beta\) only at the endpoint \(y\).
+In a disk \(\Delta_p\) with \(p\in R_\beta\), use instead the component of
+\(\Delta_p\setminus R_\beta\) adjacent to the chosen side of \(A\), and join
+the two interface points around the local \(R_\beta\)-branch.  This connector
+has no intersection with \(R_\beta\) and, because the disk contains no other
+branch of \(H\), creates no contact with \(H\).  The finite endpoint-fixed
+disk construction \(\noderef{EndpointFixedPolygonalDiskFilling}\) justifies
+choosing all these finitely many local connectors with their prescribed
+boundary endpoints and with pairwise disjoint interiors.
 
-Concatenate the finitely many pieces in their order along \(A\), followed by
-the terminal tube to \(y\).  Consecutive pieces share exactly one endpoint,
-and nonconsecutive pieces have disjoint closures by construction.  Hence the
-concatenation is a simple polygonal arc \(B'\), using the definition
+Finally connect the last side-strip interface to \(y\) through the terminal
+quadrant and tube.  This piece bypasses \(x\), touches \(B^+\) only at \(y\),
+and has relative interior disjoint from \(R_\beta,H,Z\).
+
+Concatenate the initial sector piece, the side-strip and bend connectors, the
+charged or bypass connectors in the disks \(\Delta_p\), and the terminal tube,
+in their order along \(A\).  Consecutive pieces share exactly one endpoint and
+nonconsecutive pieces have disjoint closures by construction.  Therefore the
+concatenation is a simple polygonal arc \(B'\), by
 \(\noderef{PolygonalArc}\), with source \(u\) and target \(y\).
 
-The intersection identities now follow directly from the regions in which the
-pieces were placed.  The side-strip pieces and the charged or bypass disk
-pieces avoid \(|A|\), and the initial endpoint is the only contact with
-\(|A|\), so \(|B'|\cap|A|=\{u\}\).  The initial sector gives the only contact
+The intersection identities follow from the placement of the pieces.  The
+copy runs on one side of \(A\), crosses no point of \(A\), and begins at
+\(u\), so \(|B'|\cap |A|=\{u\}\).  The initial sector gives the only contact
 with \(|B|\), namely \(u\), and the terminal tube gives the only contact with
-\(|B^+|\), namely \(y\); therefore
-\(|B'|\cap(|B|\cup|B^+|)=\{u,y\}\).  The bypass disks and the terminal wedge
-give \(|B'|\cap R_\beta=\{y\}\).  Since \(Z\subseteq H\) and
-\(Z\cap(X_A\cup\{u,y\})=\varnothing\), the ordinary corridor pieces avoid
-\(Z\), the charged disks meet \(H\) only at points corresponding to
-\(X_A\) but away from \(Z\), and the endpoints are not in \(Z\).  Thus \(B'\)
-is disjoint from \(Z\).
+\(|B^+|\), namely \(y\); hence
+\(|B'|\cap(|B|\cup|B^+|)=\{u,y\}\).  The only possible contacts with
+\(R_\beta\) would occur in the bypass disks or at the terminal endpoint; the
+bypass construction avoids the local \(R_\beta\)-branch, and the terminal
+piece meets it only at \(y\).  Thus \(|B'|\cap R_\beta=\{y\}\).  Every piece
+was chosen with relative interior disjoint from \(Z\), so \((B')^\circ\cap
+Z=\varnothing\).
 
-Let \(X_{\mathrm{new}}\) be the finite set of points at which the relative
-interior of \(B'\) meets \(H\).  The preceding construction shows that such
-points occur only in charged disks.  Each charged disk contributes at most
-one point, and the charged disks are indexed by a subset of \(X_A\); bypass
-disks contribute none.  Thus
-\[
-  |X_{\mathrm{new}}|\le |X_A|.
-\]
-By definition of \(X_{\mathrm{new}}\), a point belongs to it exactly when it
-lies in \((B')^\circ\cap H\).  In every charged disk the contact is between
-one segment of \(B'\) and the unique local segment of \(K\), and the two
-segments are nonparallel; hence each point of \(X_{\mathrm{new}}\) is
-transverse.  This proves all asserted properties of the punctured side copy.
+Let \(X_{\mathrm{new}}\) be the finite set consisting of the points \(q_p\)
+created in the charged disks.  The preceding construction shows that these
+are exactly the points of \((B')^\circ\cap H\): side-strip, endpoint, bypass,
+and terminal pieces avoid \(H\), while each charged disk contains no branch of
+\(H\) except \(S_p\) and contributes the single point \(q_p\).  Hence the
+membership equivalence in (S3) holds.  The charged disks are indexed by a
+subset of \(X_A\), so \(|X_{\mathrm{new}}|\le |X_A|\).  By the choice of each
+\(q_p\), no point of \(X_{\mathrm{new}}\) lies in \(Z\) or in the listed point
+set of \(K\).  In its charged disk it lies on one segment of \(B'\) and on
+the unique local segment \(S_p\) of \(K\), and these two segments are
+nonparallel.  Since no other segment of \(K\) enters the disk, this old
+segment is unique.  This proves all asserted properties.
 \end{proof}

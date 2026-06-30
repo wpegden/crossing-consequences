@@ -52,19 +52,29 @@ Define
 \]
 and
 \[
+  \begin{aligned}
   H_f=
-  \left(\bigcup_{g\in E(G)}|\gamma_D(g)|\right)
-    \setminus
-      \Bigl((A\setminus\{D(u),x\})
-        \cup (B\setminus\{D(u),x\})
-        \cup (B^+\setminus\{x,y\})\Bigr)
-    \;\cup\; \{D(v):v\neq u\}.
+  {}&
+  \Bigl(|\gamma_D(e)|\setminus(A\setminus\{D(u),x\})\Bigr) \\
+  &{}\cup
+  \Bigl(|\gamma_D(f)|
+      \setminus\bigl((B\setminus\{D(u),x\})
+                \cup(B^+\setminus\{x,y\})\bigr)\Bigr) \\
+  &{}\cup
+  \bigcup_{\substack{g\in E(G)\\ g\ne e,\ g\ne f}}|\gamma_D(g)|
+  \;\cup\; \{D(v):v\neq u\}.
+  \end{aligned}
 \]
 Thus \(R_f\) is the unreplaced old part of the \(f\)-edge and \(H_f\) is
-exactly the remaining drawing set required by \(\noderef{BigonReroute}\).
-Because an ordinary drawing has finitely many polygonal edge arcs, deleting
-subarcs from finitely many of them and adding finitely many vertex points gives
-a finite polygonal set representing \(H_f\).
+exactly the edge-indexed remaining drawing set required by
+\(\noderef{BigonReroute}\).  The relative interiors of \(A\), \(B\), and
+\(B^+\) are removed only from their own edge arcs.  Therefore a crossing point
+on \(A\) with a third edge remains in \(H_f\) through that third edge's
+summand, and a later point of the \(f\)-edge is not deleted merely because it
+also lies geometrically on \(A\).  Because an ordinary drawing has finitely
+many polygonal edge arcs, deleting these finitely many subarcs edge by edge
+and adding finitely many vertex points gives a finite polygonal set
+representing \(H_f\).
 
 Let \(X_A\) and \(X_B\) be the finite sets of points satisfying
 \[
@@ -78,12 +88,19 @@ and
 \]
 The choice of \(B^+\) removes no crossing of \(A\) or \(B\) other than the
 already excluded point \(x\): \(B^+\) contains no crossing point except \(x\)
-and meets \(B\) only at \(x\).  Hence \(|X_A|=a\) and \(|X_B|=b\).  The
-subarcs \(A\), \(B\), and \(B^+\), the displayed formulas for \(R_f\) and
-\(H_f\), and the preceding finiteness and endpoint checks are exactly the
-strengthened hypotheses of \(\noderef{BigonReroute}\).  Applying that lemma to
-reroute the old subarc \(B\cup B^+\) along the side of \(A\) gives an ordinary
-drawing \(D'\) of the same graph satisfying
+and meets \(B\) only at \(x\).  The edge-indexed definition of \(H_f\) then
+identifies \(X_A\) exactly with the old crossings counted by \(a\).  Indeed,
+the \(e\)-summand removes the relative interior of \(A\) itself, so points are
+not counted merely because they lie on \(A\); but every old edge portion not
+contained in \(B\) is still present in one of the other summands, including
+the unreplaced later part of the \(f\)-edge.  The same argument with \(A\) and
+\(B\) interchanged identifies \(X_B\) with the old crossings counted by \(b\).
+Thus \(|X_A|=a\) and \(|X_B|=b\).  The subarcs \(A\), \(B\), and \(B^+\), the
+displayed formulas for \(R_f\) and \(H_f\), and the preceding finiteness and
+endpoint checks are exactly the strengthened hypotheses of
+\(\noderef{BigonReroute}\).  Applying that lemma to reroute the old subarc
+\(B\cup B^+\) along the side of \(A\) gives an ordinary drawing \(D'\) of the
+same graph satisfying
 \[
   |D'.\mathrm{crossingSet}|+b+1
     \le |D.\mathrm{crossingSet}|+a .

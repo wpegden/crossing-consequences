@@ -10,10 +10,16 @@ noncomputable section
 -- [TABLET NODE: PuncturedArcSideCopy]
 lemma PuncturedArcSideCopy
     (Aarc Barc BplusArc : PolygonalArc)
-    (Rbeta H Z : Set (EuclideanSpace ℝ (Fin 2)))
-    (K : FinitePolygonalSet)
+    (Rbeta H Bad : Set (EuclideanSpace ℝ (Fin 2)))
+    (K Kbeta : FinitePolygonalSet)
     (XA : Finset (EuclideanSpace ℝ (Fin 2))) :
     K.carrier = H →
+      Kbeta.carrier = Rbeta →
+        (∀ s : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
+          s ∈ Kbeta.segments → s ∈ K.segments) →
+        Set.Finite Bad →
+          (K.points : Set (EuclideanSpace ℝ (Fin 2))) ⊆ Bad →
+            (Kbeta.points : Set (EuclideanSpace ℝ (Fin 2))) ⊆ Bad →
       Aarc.source = Barc.source →
         Aarc.target = Barc.target →
           BplusArc.source = Aarc.target →
@@ -40,15 +46,8 @@ lemma PuncturedArcSideCopy
                                     p ∈ XA ↔
                                       p ∈ Aarc.carrier \
                                           ({Aarc.source, Aarc.target} :
-                                            Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                          Set (EuclideanSpace ℝ (Fin 2))) ∧
                                         p ∈ H) →
-                                    Z ⊆ H →
-                                      Z ∩
-                                          ((XA :
-                                              Set (EuclideanSpace ℝ (Fin 2))) ∪
-                                            ({Aarc.source, BplusArc.target} :
-                                              Set (EuclideanSpace ℝ (Fin 2)))) =
-                                        ∅ →
                                         (∀ p q : EuclideanSpace ℝ (Fin 2),
                                           p ≠ q →
                                             segment ℝ p q ⊆ Aarc.carrier ∩ H →
@@ -60,7 +59,7 @@ lemma PuncturedArcSideCopy
                                                   p ∈
                                                       openSegment ℝ Aarc.vertices[i]
                                                         Aarc.vertices[i + 1] ∧
-                                                    ∃! s :
+                                              ∃! s :
                                                         EuclideanSpace ℝ (Fin 2) ×
                                                           EuclideanSpace ℝ (Fin 2),
                                                       s ∈ K.segments ∧
@@ -70,6 +69,14 @@ lemma PuncturedArcSideCopy
                                                               c •
                                                                 (Aarc.vertices[i + 1] -
                                                                   Aarc.vertices[i])) →
+                                            (∀ p : EuclideanSpace ℝ (Fin 2),
+                                              p ∈ XA →
+                                                p ∈ Rbeta →
+                                                  ∃! s :
+                                                    EuclideanSpace ℝ (Fin 2) ×
+                                                      EuclideanSpace ℝ (Fin 2),
+                                                    s ∈ Kbeta.segments ∧
+                                                      p ∈ openSegment ℝ s.1 s.2) →
                                             ∃ B' : PolygonalArc,
                                             ∃ Xnew : Finset (EuclideanSpace ℝ (Fin 2)),
                                               B'.source = Aarc.source ∧
@@ -84,7 +91,7 @@ lemma PuncturedArcSideCopy
                                                       B'.carrier ∩ Rbeta =
                                                         ({BplusArc.target} :
                                                           Set (EuclideanSpace ℝ (Fin 2))) ∧
-                                                        Disjoint B'.carrier Z ∧
+                                                        Disjoint B'.relativeInterior Bad ∧
                                                           (∀ p :
                                                             EuclideanSpace ℝ (Fin 2),
                                                             p ∈ Xnew ↔
@@ -94,20 +101,25 @@ lemma PuncturedArcSideCopy
                                                               (∀ p :
                                                                 EuclideanSpace ℝ (Fin 2),
                                                                 p ∈ Xnew →
+                                                                  p ∉ Bad ∧
+                                                                    p ∉
+                                                                      (K.points :
+                                                                        Set (EuclideanSpace ℝ
+                                                                          (Fin 2))) ∧
                                                                   ∃ i : ℕ,
                                                                     ∃ hi :
                                                                       i + 1 <
                                                                         B'.vertices.length,
-                                                                      ∃ s :
-                                                                        EuclideanSpace ℝ
-                                                                            (Fin 2) ×
+                                                                      p ∈
+                                                                          openSegment ℝ
+                                                                            B'.vertices[i]
+                                                                            B'.vertices[i + 1] ∧
+                                                                        ∃! s :
                                                                           EuclideanSpace ℝ
-                                                                            (Fin 2),
-                                                                        s ∈ K.segments ∧
-                                                                          p ∈
-                                                                            openSegment ℝ
-                                                                              B'.vertices[i]
-                                                                              B'.vertices[i + 1] ∧
+                                                                              (Fin 2) ×
+                                                                            EuclideanSpace ℝ
+                                                                              (Fin 2),
+                                                                          s ∈ K.segments ∧
                                                                             p ∈
                                                                               openSegment ℝ
                                                                                 s.1 s.2 ∧
