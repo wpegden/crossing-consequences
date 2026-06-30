@@ -13,7 +13,7 @@
 | CrossingNumberAttained | lemma | proof | open | - | Attainment of the ordinary crossing number | CrossingNumber, OrdinaryPolygonalDrawing |
 | CurveLocalSideSeparation | definition | definition | closed | - | - | PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | DartSuccessorPreservesFace | lemma | proof | open | - | - | PlaneFaceData |
-| DeleteEdgeInheritedFaceData | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArcCollar, PolygonalSideStrips |
+| DeleteEdgeInheritedFaceData | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArc, PolygonalArcCollar, PolygonalSideStrips |
 | DeleteEdgeOldFaceMap | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData |
 | DeleteNonbridgeMergesFaces | lemma | proof | open | - | - | DeleteEdgeInheritedFaceData, DeleteEdgeOldFaceMap, DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArcCollar, PolygonalJordanSeparation |
 | DrawingFaceComponent | definition | definition | closed | - | - | ComplementComponent, OrdinaryDrawingImage |

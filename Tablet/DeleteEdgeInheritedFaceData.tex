@@ -35,46 +35,151 @@ edges, viewed as edges of \(G\), witness membership in
 set is empty, and therefore \(D_{\rm del}\) is crossing-free.
 
 It remains to construct the full face-data package for the deleted drawing,
-not just a list of merged components.  The drawing image
-\(|D_{\rm del}|\) is obtained from \(|D|\) by deleting the relative interior of
-the arc \(D(e)\), while keeping the two endpoint vertex images and all other
-edge arcs.  Hence
+not merely to assert that some old faces have merged.  Let
+\(\gamma=D(e)\) and let \(\gamma^\circ\) denote the relative interior of this
+polygonal arc.  By \(\noderef{OrdinaryDrawingImage}\),
+\(|D|\) is the union of the vertex placements and the carriers of all edge
+arcs, while \(|D_{\rm del}|\) is the union of the same vertex placements and
+the carriers of all edge arcs except \(e\).  The ordinary-drawing conditions
+and \(D.\operatorname{crossingSet}.\operatorname{card}=0\) imply that no
+vertex placement and no remaining edge carrier meets \(\gamma^\circ\): a
+vertex in \(\gamma^\circ\) is forbidden by the vertex--edge incidence field of
+\(\noderef{OrdinaryPolygonalDrawing}\), a transverse meeting with a remaining
+edge would be a crossing, and a nondegenerate overlap with a remaining edge is
+forbidden by the no-shared-subarc field.  Therefore the only points removed
+from the old drawing image are precisely the points of the deleted relative
+interior:
 \[
+  |D_{\rm del}|=|D|\setminus \gamma^\circ,
+  \qquad
   \mathbb R^2\setminus |D_{\rm del}|
   =
-  \bigl(\mathbb R^2\setminus |D|\bigr)\cup \operatorname{relint} D(e).
+  \bigl(\mathbb R^2\setminus |D|\bigr)\cup \gamma^\circ .
 \]
-The old complement has finitely many components, indexed by
-\(A.\operatorname{Face}\) in \(\noderef{PlaneFaceData}\).  The relative
-interior of the single deleted polygonal arc is a finite union of open
-segments.  The new complement components are obtained from the finite family
-of old components and these finitely many open arc pieces by taking connected
-unions along their nonempty incidences.  Equivalently, form a finite auxiliary
-graph whose vertices are the old faces and the deleted open arc pieces, and
-put an edge between two such vertices when the corresponding subsets have
-closures meeting through a small deleted-edge collar contained in the new
-complement.  The connected components of this finite auxiliary graph index
-the connected components of the new complement.  Thus the new face type is
-finite.
+The union on the right is disjoint, because \(\gamma^\circ\subset |D|\).
 
-For each indexed new face, its face set is the union of the old face sets and
-deleted open arc pieces in the corresponding auxiliary component.  Every such
-union is nonempty, lies in the complement of \(|D_{\rm del}|\), and is
-connected: old faces are connected by \(\noderef{PlaneFaceData}\) and
-\(\noderef{DrawingFaceComponent}\); each deleted open arc piece is connected;
-and every auxiliary adjacency is witnessed by a small collar or rectangle in
-the new complement, supplied by \(\noderef{PolygonalArcCollar}\).  Maximality
-follows because any connected subset of the new complement meeting this union
-can be decomposed into portions in old faces and portions on deleted arc
-pieces.  Crossing from one portion to another can happen only through the
-deleted arc, and therefore follows an adjacency of the finite auxiliary graph.
-It cannot leave the chosen auxiliary component.  This proves that the listed
-sets are exactly the complement components in the sense of
-\(\noderef{ComplementComponent}\) and \(\noderef{DrawingFaceComponent}\).
-Consequently every new complement point belongs to a unique listed face, and
-every complement component is represented uniquely, giving the
-\(\operatorname{faces\_complete}\) and
-\(\operatorname{complement\_point\_face}\) fields of
+We now explicitly classify the connected components of this new complement.
+Choose one orientation \(d\) of the edge \(e\); the reverse orientation is
+\(\bar d\).  The side-strip fields of \(A\) give two old faces
+\[
+  F_L=A.\operatorname{leftFace}(d),
+  \qquad
+  F_R=A.\operatorname{leftFace}(\bar d),
+\]
+and \(\noderef{PlaneFaceData}\) gives
+\[
+  A.\operatorname{leftSideStrip}(d)\subseteq A.\operatorname{faceSet}(F_L),
+  \qquad
+  A.\operatorname{leftSideStrip}(\bar d)\subseteq
+  A.\operatorname{faceSet}(F_R).
+\]
+These two faces may coincide; the construction does not require the edge to
+be a non-bridge.
+
+Form a finite auxiliary graph \(\Lambda\).  Its vertices are the old faces
+\(A.\operatorname{Face}\) together with one additional vertex \(*\)
+representing the deleted open arc \(\gamma^\circ\).  The only auxiliary edges
+join \(*\) to \(F_L\) and to \(F_R\), with duplicate edges ignored if
+\(F_L=F_R\).  Since \(A.\operatorname{Face}\) is finite by
+\(\noderef{PlaneFaceData}\), the set of connected components of \(\Lambda\) is
+finite.  This finite set will be the new face type.
+
+For a component \(Q\) of \(\Lambda\), define its candidate face set \(U_Q\) by
+\[
+  U_Q=
+  \bigcup_{\substack{F\in A.\operatorname{Face}\\ F\in Q}}
+       A.\operatorname{faceSet}(F)
+  \ \cup\
+  \begin{cases}
+    \gamma^\circ,& *\in Q,\\
+    \varnothing,& *\notin Q,
+  \end{cases}
+\]
+where the first case means that the auxiliary vertex \(*\) belongs to the
+component \(Q\).  More explicitly, \(U_Q\) is the union of all old face sets
+whose old-face vertices lie in \(Q\), and it also includes the deleted arc
+interior exactly when \(Q\) is the auxiliary component containing \(*\).
+
+Each \(U_Q\) is nonempty.  If \(Q\) contains an old-face vertex, then the
+corresponding old face set is nonempty by
+\(\noderef{PlaneFaceData}\), \(\noderef{DrawingFaceComponent}\), and
+\(\noderef{ComplementComponent}\).  The component containing \(*\) also
+contains old-face vertices, because \(*\) is joined by definition to
+\(F_L\) and to \(F_R\).  Thus the \(*\)-component is not represented by the
+arc alone.
+
+Each \(U_Q\) is contained in
+\(\mathbb R^2\setminus |D_{\rm del}|\).  Old face sets are contained in
+\(\mathbb R^2\setminus |D|\), hence in the larger deleted complement by the
+image formula above.  The set \(\gamma^\circ\) is also in the deleted
+complement, again by that formula.
+
+Each \(U_Q\) is connected.  Old face sets are connected by the component
+certificate in \(\noderef{PlaneFaceData}\).  The relative interior
+\(\gamma^\circ\) is connected because \(\gamma\) is a polygonal arc in
+\(\noderef{OrdinaryPolygonalDrawing}\) and \(\noderef{PolygonalArc}\).  If
+\(*\) is adjacent to \(F_L\), the collar from
+\(\noderef{PolygonalArcCollar}\) supplies a connected local strip crossing the
+deleted arc whose left side lies in
+\(A.\operatorname{faceSet}(F_L)\) and whose middle contains points of
+\(\gamma^\circ\); hence
+\(A.\operatorname{faceSet}(F_L)\cup\gamma^\circ\) is connected.  The same
+argument applies to \(F_R\).  Since every auxiliary path in \(Q\) is made from
+these adjacencies, the finite union \(U_Q\) is connected.
+
+The key point is maximality.  We prove that a polygonal path in the deleted
+complement cannot move from one \(U_Q\) to another.  Let \(\pi\) be such a
+path.  Intersect the finite polygonal carrier of \(\pi\) with the finite
+polygonal carrier \(\gamma\).  After subdividing \(\pi\) at all endpoints of
+common subsegments and at all isolated intersection points, the resulting
+ordered subpaths have the following form.  A subpath disjoint from
+\(\gamma^\circ\) lies in
+\(\mathbb R^2\setminus |D|\), because it is already outside
+\(|D_{\rm del}|\) and avoids the only part of \(|D|\) absent from
+\(|D_{\rm del}|\).  Its carrier is connected, so the
+\(\operatorname{complement\_point\_face}\) uniqueness and component maximality
+fields of \(\noderef{PlaneFaceData}\) put it in a single old face set.  A
+subpath contained in \(\gamma^\circ\), and an isolated subdividing point lying
+on \(\gamma^\circ\), is recorded as the auxiliary atom \(*\).  At an endpoint
+where a subpath in the old complement meets such a deleted-arc piece, the
+local collar description of \(\noderef{PolygonalArcCollar}\) says that a
+sufficiently small punctured neighborhood in the old complement lies on one of
+the two side strips of the oriented edge; by the containment fields above, the
+old face involved is therefore \(F_L\) or \(F_R\).  Thus every transition in
+the ordered list of atoms is either no change inside one old face, motion
+inside the \(*\)-atom, or one of the auxiliary adjacencies \(*\)--\(F_L\) and
+\(*\)--\(F_R\).
+Consequently the entire path remains inside the single \(U_Q\) determined by
+the atom containing its starting point.
+
+Now let \(C\) be a connected component of
+\(\mathbb R^2\setminus |D_{\rm del}|\) which meets \(U_Q\).  The complement is
+open by \(\noderef{OrdinaryDrawingImageComplementOpen}\), and
+\(\noderef{OpenConnectedComponentPolygonallyConnected}\) turns the component
+definition of \(\noderef{ComplementComponent}\) into polygonal path
+connectedness of \(C\).  For any \(z\in C\), choose a point
+\(z_0\in C\cap U_Q\) and a polygonal path in \(C\) from \(z_0\) to \(z\).  The
+path-classification paragraph shows \(z\in U_Q\).  Hence \(C\subseteq U_Q\).
+Since \(U_Q\) is itself nonempty, connected, and contained in the deleted
+complement, maximality of \(C\) also gives \(U_Q\subseteq C\).  Therefore
+\(C=U_Q\).  This proves that every \(U_Q\) is exactly one connected component
+of the deleted complement and that every connected component meeting it is the
+same set.
+
+It remains only to check that the listed sets cover the deleted complement
+uniquely.  Let \(y\in\mathbb R^2\setminus |D_{\rm del}|\).  By the image
+formula, either \(y\in\mathbb R^2\setminus |D|\), or
+\(y\in\gamma^\circ\).  In the first case,
+\(\noderef{PlaneFaceData}\) gives a unique old face \(F\) with
+\(y\in A.\operatorname{faceSet}(F)\), and then \(y\) lies in the unique
+\(U_Q\) whose auxiliary component contains \(F\).  In the second case, \(y\)
+lies in the unique \(U_Q\) whose auxiliary component contains \(*\).  The two
+cases are disjoint, old face membership is unique by
+\(\operatorname{complement\_point\_face}\), and auxiliary components are
+disjoint.  Therefore every deleted-complement point lies in a unique listed
+candidate.  Combining this uniqueness with the component equality just proved
+gives precisely the \(\operatorname{faces\_complete}\) and
+\(\operatorname{complement\_point\_face}\) fields required by
 \(\noderef{PlaneFaceData}\).
 
 The dart, arc, side-strip, and local vertex fields are inherited from the old
