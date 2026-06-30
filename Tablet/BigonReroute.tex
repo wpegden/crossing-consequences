@@ -87,123 +87,204 @@ of \(G\) such that:
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-The hypothesis \(A\cap B=\{D(u),x\}\) says that \(A\cup B\) is a simple closed
-polygonal curve: both \(A\) and \(B\) are simple polygonal arcs, they have the
-same two endpoints, and they are otherwise disjoint.  Since the drawing is
-ordinary, only finitely many vertices, bend points, edge portions, and
-crossing points are involved.  Choose a closed disk \(\Delta_x\) around \(x\)
-so small that it contains no vertex, contains no crossing point of \(D\) other
-than \(x\), and meets only the two local branches of \(\alpha\) and \(\beta\)
-through \(x\), each as a straight diameter.  The hypotheses on \(B^+\) are the
-abstracted form of the paper's choice of the short \(\beta\)-subarc from \(x\)
-to the prescribed point \(y\): \(B^+\) is a polygonal arc from \(x\) to the
-distinct point \(y\), lies on the \(\beta\)-edge, meets the old initial
-\(\beta\)-subarc \(B\) only at \(x\), contains no vertex image, and contains no
-crossing point of \(D\) except \(x\).  The equality
+The hypotheses that \(A\), \(B\), and \(B^+\) are carriers of polygonal arcs
+give finite ordered lists of straight subsegments for the three sets, by
+\(\noderef{PolygonalArc}\).  The equality
+\[
+  A\cap B=\{D(u),x\}
+\]
+therefore makes \(A\cup B\) a simple polygonal bigon: the two arcs have the
+same endpoints and are otherwise disjoint.  The displayed formula
 \[
   R_\beta=|\gamma_D(\beta)|\setminus((B\cup B^+)\setminus\{y\})
 \]
-therefore says precisely that \(R_\beta\) is the unreplaced remainder of the
-old \(\beta\)-edge, with \(y\) retained as the endpoint at which the new arc
-must attach.
+will be used in exactly this form.  It says that every point of the old
+\(\beta\)-edge outside the replaced subarc \(B\cup B^+\) remains forbidden,
+while \(y\) is retained as the sole gluing point.  In particular \(y\in
+R_\beta\), because \(y\in B^+\subseteq |\gamma_D(\beta)|\) and \(y\notin
+(B\cup B^+)\setminus\{y\}\).
 
-Apply the collar construction \(\noderef{PolygonalArcCollar}\) to the open
-arc \(A\), after deleting tiny endpoint neighborhoods at \(D(u)\) and \(x\).
-Choose one of its two side strips.  We now shrink this side strip.  The
-forbidden pieces that must be avoided outside the controlled crossing disks
-are compact polygonal pieces: the old subarc \(B\) away from \(D(u)\) and
-\(x\), all vertex points other than \(D(u)\), and the portions of the displayed
-set \(H\) disjoint from the listed crossing points \(X_A\).  Since \(H\) is the
-old drawing with the relative interiors of \(A\), \(B\), and \(B^+\) deleted,
-these are exactly the drawing pieces that are not supposed to be followed by
-the replacement, except at the controlled disks.  These compact pieces are
-disjoint from the chosen side of the truncated copy of \(A\).  By the
-positive-separation lemma \(\noderef{PositiveSeparation}\), finitely many such
-disjoint compact pairs have positive mutual distance.  Hence the side strip can
-be made thin enough that, outside endpoint disks around \(D(u)\) and \(x\) and
-outside small disks around the points of \(X_A\), it is disjoint from \(B\),
-from all vertex images other than \(D(u)\), and from \(H\).
+We first choose all control neighborhoods.  The drawing is ordinary in the
+sense of \(\noderef{OrdinaryPolygonalDrawing}\), so it has finitely many edge
+arcs, finitely many bend points, finitely many vertex images, and finitely many
+crossing points; every edge arc is a polygonal arc and the crossing set is
+exactly the set of relative-interior intersections of pairs of edge arcs.
+The hypothesis that \(H\) is represented by a finite polygonal set, together
+with \(\noderef{FinitePolygonalSet}\), lets us subdivide \(H\) into finitely
+many compact point and segment pieces.  Subdivide the polygonal presentations
+of \(A\), \(B\), \(B^+\), and of this presentation of \(H\) at every endpoint,
+bend point, and point of \(X_A\).  All pieces mentioned below are then compact
+polygonal pieces, and there are only finitely many of them.
 
-For each point \(p\in X_A\), choose a small disk \(\Delta_p\), with all these
-disks pairwise disjoint and disjoint from the endpoint disks and from
-\(\Delta_x\).  If the portion of \(H\) through \(p\) is not part of the
-remaining old edge \(R_\beta\), choose \(\Delta_p\) so that it
-contains exactly the branch of \(A\) and that branch of \(H\), meeting as two
-straight transverse diameters.  A close parallel copy of \(A\) through this
-disk crosses that branch once.  If the portion of \(H\) through \(p\) is part
-of \(R_\beta\), route the copy around that branch inside \(\Delta_p\); this
-produces no self-intersection of the redrawn edge and no crossing with that
-branch.  This is the place where the exact definition of \(R_\beta\) is used:
-the exceptional branch is precisely the old part of the same \(\beta\)-edge
-that remains after \(B\cup B^+\) is replaced.  Thus the disks over \(X_A\)
-create at most one new crossing for each point of \(X_A\), and create none for
-the special points where crossing would be with the old edge being redrawn.
+For each \(p\in X_A\), choose an open disk \(\Delta_p\).  The disks are chosen
+pairwise disjoint, disjoint from the endpoint neighborhoods to be chosen at
+\(D(u)\) and at the terminal \(x,y\)-end, and small enough that only the local
+branch of \(A\) through \(p\) and the local branch of \(H\) through \(p\) occur
+inside \(\Delta_p\).  This is possible because \(p\in
+A\setminus\{D(u),x\}\) and \(p\in H\), because \(H\) is finite polygonal, and
+because the ordinary drawing has no triple edge-interior intersection and no
+shared nondegenerate edge subarc.  If the \(H\)-branch through \(p\) is part of
+the remaining old \(\beta\)-edge \(R_\beta\), we mark \(p\) as an
+\(R_\beta\)-contact; otherwise we mark it as a charged crossing contact.
+After shrinking, each charged disk has the two relevant branches as transverse
+straight diameters, while each \(R_\beta\)-contact disk has the \(A\)-branch
+and the \(R_\beta\)-branch as its only old branches.
 
-Near the placed vertex \(D(u)\), the ordinary drawing has finitely many
-incident edge germs and no two of them share an initial segment.  In a
-sufficiently small disk centered at \(D(u)\), these germs appear as finitely
-many radial polygonal branches.
-There is therefore a sector adjacent to the germ of \(A\) on the chosen side
-which contains no other incident germ.  Start \(B'\) in this sector, so it
-meets no vertex image other than \(D(u)\) and no old edge immediately after
-leaving \(D(u)\).  In the disk \(\Delta_x\), the four local half-branches of
-\(A\) and \(\beta\) form four quadrants.  Use the quadrant lying between the
-branch of \(A\) being followed and the outgoing branch of \(\beta\) toward the
-given \(B^+\)-arc, and connect the close copy of \(A\) to the prescribed point
-\(y\) by the terminal detour along this controlled side.  The disk
-\(\Delta_x\) contains no other edge portion, so this detour bypasses the old
-crossing point \(x\) and creates no new crossing there.
+Near \(D(u)\), the finitely many incident edge germs are straight radial germs
+after taking a sufficiently small disk.  No two such germs share an initial
+subarc, by \(\noderef{OrdinaryPolygonalDrawing}\).  Hence one of the two
+sectors adjacent to the germ of \(A\) on the side we shall use contains no
+other incident germ.  Choose the disk around \(D(u)\) so small that this sector
+contains no vertex image except \(D(u)\) and no edge portion except the germ of
+\(A\) on its boundary.  This is again a finite compact-separation choice using
+\(\noderef{PositiveSeparation}\).
 
-The corridor just described is a finite union of endpoint disks, the side
-strip rectangles along \(A\), and the crossing disks \(\Delta_p\).  On the
-interfaces between adjacent pieces choose matching endpoints.  Inside each
-piece, choose the connecting polygonal subarc by the endpoint-fixed finite
-avoidance method of \(\noderef{FinitePolygonalPerturbation}\), using the finite
-polygonal set consisting of \(H\), \(A\), and \(R_\beta\).  The initial piece
-is constrained to meet the forbidden set only at \(D(u)\), and the terminal
-piece only at \(y\).  Because \(R_\beta\) is
-\(|\gamma_D(\beta)|\setminus((B\cup B^+)\setminus\{y\})\), this terminal
-constraint is exactly the requirement that the new part of the \(\beta\)-edge
-attach to the unreplaced old part only at \(y\).  Where several local branches
-must be joined inside a disk, the endpoint-fixed disk filling
-\(\noderef{EndpointFixedPolygonalDiskFilling}\) supplies polygonal arcs with no
-triple intersection, no shared nondegenerate subarc, and only transverse
-pairwise crossings.
+At the terminal end, use the hypotheses on \(B^+\) rather than an unstated
+closeness assumption.  The set \(B^+\setminus\{x\}\) lies in the relative
+interior of the \(\beta\)-edge, \(B\cap B^+=\{x\}\), no vertex image lies on
+\(B^+\), and no crossing point of \(D\) lies on \(B^+\) except \(x\).  Thus,
+after subdividing \(B^+\) at bends, every compact middle subsegment of
+\(B^+\) is disjoint from all non-\(\beta\) edge pieces, from \(B\), from
+vertices, and from \(R_\beta\) except at the endpoint \(y\).  Applying
+\(\noderef{PositiveSeparation}\) to this finite list of disjoint compact pairs
+gives a one-sided polygonal tube along \(B^+\), with a small terminal wedge at
+\(y\), which is disjoint from \(B^+\) itself except at \(y\), disjoint from
+\(B\) except at \(x\), disjoint from \(R_\beta\) except at \(y\), and disjoint
+from all vertex images.  In a small disk about the crossing \(x\), the
+ordinary crossing has the local \(A\)-branch and the local \(\beta\)-branch as
+two transverse straight branches and no other edge branch.  We take the tube
+to enter that disk through the quadrant between the followed side of \(A\) and
+the outgoing branch of \(B^+\), and to avoid \(x\).
 
-Concatenating the finitely many local subarcs gives a polygonal arc \(B'\) from
-\(D(u)\) to \(y\).  The construction inside the sector at \(D(u)\) gives no
-extra vertex intersection, the thin side strip is disjoint from \(A\) and from
-the old \(B\cup B^+\) except at the prescribed endpoints, and the terminal
-detour avoids \(x\).  The finite-avoidance construction used the old part
-\(R_\beta\) of the \(\beta\)-edge as forbidden data except for the prescribed
-endpoint \(y\), so
-\(\operatorname{carrier}(B')\cap R_\beta=\{y\}\).  Thus (R2)--(R4) hold.
+Now apply the collar construction \(\noderef{PolygonalArcCollar}\) to the
+relative interior of \(A\), with the endpoint disk at \(D(u)\), the terminal
+disk at \(x\), the disks \(\Delta_p\), and the bend disks removed.  Choose one
+of the two side strips, namely the side compatible with the empty sector at
+\(D(u)\) and the terminal quadrant leading to \(B^+\).  For every remaining
+closed subarc \(C\) of \(A\) between two consecutive control disks, form the
+finite forbidden set
+\[
+  F_C=(B\cup B^+\cup R_\beta\cup H
+       \cup\{D(v):v\neq u\})\setminus
+       \text{(the adjacent control disks)} .
+\]
+The set \(C\) is compact, \(F_C\) is a finite union of compact polygonal
+pieces, and they are disjoint: all possible contacts with \(H\) on the
+relative interior of \(A\) have been isolated in the disks over \(X_A\), the
+contacts with \(B\) are only \(D(u)\) and \(x\), and the terminal contact with
+\(B^+\) is handled in the \(x,y\)-tube.  By
+\(\noderef{PositiveSeparation}\), \(C\) has positive distance from \(F_C\).
+Shrink the collar rectangles and bend sectors over \(C\) to lie inside less
+than half of that distance.  Consequently each ordinary corridor piece is an
+open polygonal region whose closure is disjoint from
+\[
+  B\cup B^+\cup R_\beta\cup H\cup A
+      \cup\{D(v):v\neq u\},
+\]
+except for the intended boundary contacts with adjacent control disks.  Inside
+such a region we choose a straight or broken-line connector between the two
+boundary interface points.  If a small generic adjustment is needed to avoid
+parallelism with some old segment, we apply \(\noderef{FinitePolygonalPerturbation}\)
+with \(U\) equal to this already-forbidden-set-free region and with \(K\) a
+finite polygonal presentation of the old drawing pieces that could otherwise
+be relevant to this corridor.  The preceding separation gives \(K\cap
+U=\varnothing\).  Therefore the perturbation stays in \(U\), is in general
+position there, and cannot create any intersection with \(H\), \(A\), \(B\),
+\(B^+\), or \(R_\beta\).
 
-Replace the portion \(B\cup B^+\) of the edge containing \(\beta\) by \(B'\)
-and leave every other edge arc unchanged.  The endpoint and concatenation
-checks above make the redrawn edge a polygonal arc with the same graph
-endpoints as before.  The local disk-filling and perturbation choices ensure
-that all new intersections are transverse, that no three edge interiors meet,
-and that no two edge arcs share a nondegenerate subarc.  Since the perturbation
-is confined to the chosen corridor, no crossing outside the listed local disks
-is changed.  Hence the result is an ordinary polygonal drawing \(D'\) with the
-same vertex placement as \(D\) and with every non-\(\beta\) edge arc unchanged.
-By construction, the carrier of \(B'\) is contained in the carrier of the
-new \(\beta\)-edge arc.  This proves (R1) and completes (R2).
+It remains to prescribe the pieces inside the control disks.  In the initial
+disk at \(D(u)\), draw the first segment of the new arc inside the empty
+sector adjacent to \(A\).  It starts at \(D(u)\), immediately leaves the old
+drawing, and has no other contact with a vertex or old edge.  In a charged
+disk \(\Delta_p\), where the \(H\)-branch is not part of \(R_\beta\), take the
+two interface points on the chosen side strip and join them by a short
+polygonal arc running parallel to the \(A\)-branch except for crossing the
+single \(H\)-branch once.  Because the two old branches in the disk are
+straight transverse diameters and no third branch is present, this creates
+exactly one transverse crossing and no other contact in \(\Delta_p\).  In an
+\(R_\beta\)-contact disk, do not use that crossing model.  Instead, route the
+connector in the component of the disk, with the \(R_\beta\)-branch removed,
+which passes around one end of the local \(R_\beta\)-branch near the boundary
+of the disk.  The branch itself is avoided, the connector still joins the two
+adjacent corridor interfaces, and no crossing is created.  This is the
+precise use of the fact that \(R_\beta\) is the old part of the same
+\(\beta\)-edge that must not be crossed by the replacement.  In the terminal
+region, use the quadrant at \(x\) just described to bypass \(x\), then follow
+the one-sided tube along \(B^+\), and finally enter the terminal wedge at
+\(y\).  This terminal piece has endpoint \(y\), meets \(B^+\) only at \(y\),
+and meets \(R_\beta\) only at \(y\).
 
-It remains to count crossings.  The old crossing \(x\) disappears because the
-new arc bypasses \(x\) in \(\Delta_x\).  Every old crossing represented by
-\(X_B\), namely every crossing on the relative interior of \(B\) with the
-remaining drawing, disappears because the subarc \(B\) has been removed.  All
-crossings outside the redrawn corridor remain unchanged.  The only new
-crossings occur in the disks around points of \(X_A\), and the construction
-creates at most one such crossing for each point of \(X_A\).  Therefore the
-new crossing count plus the removed \(|X_B|\) crossings and the removed
-crossing \(x\) is at most the old crossing count plus the \(|X_A|\) possible
-new crossings:
+All these pieces are ordered along the oriented copy of \(A\), followed by the
+terminal tube to \(y\).  Adjacent pieces share exactly their chosen interface
+point, while nonadjacent pieces have disjoint closures by the preceding
+pairwise disk and separation choices.  Therefore their concatenation is an
+injective polygonal arc in the sense of \(\noderef{PolygonalArc}\); call it
+\(B'\).  Its source is \(D(u)\) and its target is \(y\).  The construction in
+the side strip and crossing disks avoids \(A\) except at \(D(u)\), and the
+terminal quadrant avoids the old crossing point \(x\); hence
+\[
+  \operatorname{carrier}(B')\cap A=\{D(u)\}.
+\]
+The initial sector gives the only contact with \(B\), namely \(D(u)\), and the
+terminal tube gives the only contact with \(B^+\), namely \(y\); hence
+\[
+  \operatorname{carrier}(B')\cap(B\cup B^+)=\{D(u),y\}.
+\]
+The same forbidden-set choices, plus the terminal wedge at the retained point,
+give
+\[
+  \operatorname{carrier}(B')\cap R_\beta=\{y\}.
+\]
+Because every non-\(u\) vertex image belongs to \(H\) by hypothesis and the
+only contacts with \(H\) occur in charged crossing disks away from vertices,
+every vertex \(D(v)\) with \(v\neq u\) is avoided by \(B'\).
+
+Define the new drawing \(D'\) as follows.  Keep the vertex placement of \(D\).
+For every edge \(e\neq\beta\), keep the old edge arc \(\gamma_D(e)\).  For the
+\(\beta\)-edge, replace the old subarc \(B\cup B^+\) by \(B'\) and concatenate
+it at \(y\) with the unreplaced old part \(R_\beta\).  The equality defining
+\(R_\beta\) is exactly what makes this concatenation use the old
+\(\beta\)-edge outside the removed subarc and meet it only at the common
+endpoint \(y\).  The preceding paragraph shows that the new \(\beta\)-edge is
+a polygonal arc with the same graph endpoints as before, that \(B'\) is
+contained in its carrier, and that every non-\(\beta\) edge arc is unchanged.
+Thus (R1)--(R4) hold, except only for checking ordinariness of the whole
+drawing.
+
+Ordinariness follows from the local construction.  Away from the corridor,
+the drawing is literally the old ordinary drawing.  Inside each ordinary
+corridor piece the new arc is disjoint from the old drawing.  Inside a charged
+disk there is exactly one new transverse meeting with one old branch, and the
+disk was chosen to contain no third branch; inside an \(R_\beta\)-contact disk
+and inside the terminal tube there is no new old-edge meeting.  The new arc
+has no self-intersection because the corridor pieces meet only consecutively.
+Thus no two edge arcs share a nondegenerate subarc, no three edge interiors
+meet at one point, and every new intersection of edge interiors is transverse.
+Hence \(D'\) is an ordinary polygonal drawing in the sense of
+\(\noderef{OrdinaryPolygonalDrawing}\).
+
+Finally we count crossings.  The old crossing \(x\) disappears, because the
+terminal piece bypasses \(x\) and the subarc \(B\cup B^+\) has been removed.
+Every point of \(X_B\) is an old crossing on the relative interior of \(B\)
+with the remaining drawing: by the defining equivalence for \(X_B\), it lies
+on \(B\setminus\{D(u),x\}\) and on \(H\), while \(H\) is precisely the old
+drawing with the relative interiors of \(A\), \(B\), and \(B^+\) deleted and
+with the non-\(u\) vertices added; ordinary drawings have no vertex in an edge
+relative interior.  Since \(B\) is removed, all crossings indexed by \(X_B\)
+also disappear.  Crossings of pairs of old edges outside the removed
+\(\beta\)-subarc remain unchanged.
+
+Every new crossing involving \(B'\) lies in one of the charged disks
+\(\Delta_p\) with \(p\in X_A\), because all other pieces of \(B'\) are
+contained in regions disjoint from the old drawing.  In such a disk the
+construction creates at most one new crossing, and in the \(R_\beta\)-contact
+case it creates none.  Therefore the set of new crossings injects into
+\(X_A\).  Combining the unchanged old crossings, the deleted crossing \(x\),
+the deleted crossings indexed by \(X_B\), and this injection of new crossings
+into \(X_A\), gives
 \[
   |D'.\mathrm{crossingSet}|+|X_B|+1
     \le |D.\mathrm{crossingSet}|+|X_A|.
 \]
-This is (R5).
+This is (R5), and the construction of \(B'\) and \(D'\) is complete.
 \end{proof}
