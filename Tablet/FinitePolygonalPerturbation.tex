@@ -10,30 +10,140 @@ only finitely many times, all meetings with segment interiors of \(K\) are
 transverse, and it avoids every listed point and segment endpoint of \(K\).
 \end{lemma}
 \begin{proof}
-Write the given path as a finite concatenation of straight segments and use
-the subdivided presentation of \(K\) from \(\noderef{FinitePolygonalSet}\).
-Around the two fixed endpoints choose small disks contained in
-\(U\setminus K\), so the endpoints remain fixed and protected.  Refine the
-path subdivision so that each old subsegment lies in a convex disk with
-closure contained in \(U\) and with diameter less than \(\delta/3\).
+By \(\noderef{PolygonalPath}\), the path \(\gamma\) has a nonempty finite
+ordered vertex list, with first vertex \(\gamma.source\), last vertex
+\(\gamma.target\), and carrier equal to the union of the consecutive closed
+segments in that list, together with the two endpoints.  We may subdivide those
+listed segments further, because replacing one listed segment by finitely many
+collinear subsegments does not change this carrier equality.  By
+\(\noderef{FinitePolygonalSet}\), the set \(K\) has a finite listed point set
+\(\mathcal P\) and a finite listed segment set \(\mathcal S\), every
+\(S=[r,s]\in\mathcal S\) is nondegenerate, the endpoints \(r,s\) belong to
+\(\mathcal P\), distinct listed segments meet only in listed points, and
+\[
+  K=(\mathcal P)\cup\bigcup_{S\in\mathcal S}S .
+\]
 
-Move each interior subdivision vertex inside a tiny open neighborhood contained
-in the overlap of the two adjacent convex disks.  At each step there are only
-finitely many forbidden choices: points lying on \(K\), points lying on a
-supporting line of a segment of \(K\), points that would make the new segment
-parallel to a segment of \(K\), and points that would make the new segment pass
-through a listed point or segment endpoint of \(K\).  These forbidden choices
-lie in a finite union of lines and segments, hence have empty interior in the
-small open neighborhood.  Choose an allowed point.  The endpoint neighborhoods
-are single fixed choices, so the new path has the same endpoints as \(\gamma\).
+First suppose that \(\gamma\) is constant, so its carrier is the single point
+\(q=\gamma.source=\gamma.target\).  The endpoint hypothesis gives
+\(q\in U\setminus K\).  Taking \(\gamma'=\gamma\), the endpoint equalities and
+\(\gamma'.carrier\subseteq U\) are immediate, and every point of
+\(\gamma'.carrier\) is distance \(0<\delta\) from the old carrier.  The
+definition in \(\noderef{PolygonalPathInGeneralPosition}\) is also satisfied:
+the only path vertices are equal to \(q\), hence no path vertex lies on \(K\);
+no listed point of \(K\) lies on the carrier, since \(q\notin K\); there is no
+nondegenerate path segment that can overlap a listed segment of \(K\); there is
+no interior--interior segment meeting; and
+\(\gamma'.carrier\cap K=\emptyset\), so the required intersection set is
+finite.  Finally \(\gamma'.carrier\subseteq U\) and \(A\subseteq U^c\), so
+\(\gamma'\) avoids \(A\).
 
-Each new segment lies in one of the chosen convex disks, so the whole path
-remains in \(U\).  The diameter bounds and the small movement of vertices keep
-the carrier in the \(\delta\)-neighborhood of the original carrier.  The finite
-avoidance conditions say exactly that the new path is in general position with
-\(K\) in the sense of \(\noderef{PolygonalPathInGeneralPosition}\): no path
-vertex lies on \(K\), no listed point of \(K\) lies on the path, no segment
-overlap occurs, and every segment intersection is transverse and interior to
-both segments.  Since the new carrier is contained in \(U\) and
-\(A\subseteq U^c\), it is disjoint from \(A\).
+We now assume that \(\gamma\) is not constant.  Using the finite vertex list
+and carrier equality from \(\noderef{PolygonalPath}\), refine the list, adding
+dummy subdivision points if necessary, to obtain vertices
+\[
+  q_0,q_1,\ldots,q_m
+\]
+with \(m\ge 2\), \(q_0=\gamma.source\), \(q_m=\gamma.target\), and each old
+subsegment \([q_{i-1},q_i]\) contained in \(\gamma.carrier\).  Since
+\(\gamma.carrier\) is a finite union of compact segments contained in the open
+set \(U\), we refine further so that for every \(1\le i\le m\) there is a
+convex open disk \(B_i\) with
+\[
+  [q_{i-1},q_i]\subset B_i,\qquad \overline{B_i}\subset U,\qquad
+  \operatorname{diam}(B_i)<\delta/3 .
+\]
+For each interior index \(1\le i<m\), choose a nonempty open neighborhood
+\(W_i\) of \(q_i\) with \(W_i\subset B_i\cap B_{i+1}\).  The endpoints are not
+allowed to move: set \(x_0=q_0\) and later \(x_m=q_m\).  Because
+\(q_0\in B_1\), \(q_m\in B_m\), and \(W_i\subset B_i\cap B_{i+1}\), whenever
+interior points \(x_i\in W_i\) are chosen, the segment
+\([x_{i-1},x_i]\) has both endpoints in \(B_i\), and hence lies in \(B_i\) by
+convexity.
+
+Choose the interior vertices \(x_i\in W_i\), \(1\le i<m\), by induction.
+Assume \(x_0,\ldots,x_{i-1}\) have been chosen and that all previously created
+segments already satisfy the required avoidance and transversality conditions
+with the listed data of \(K\).  Write \(a=x_{i-1}\), and consider a candidate
+\(x\in W_i\) for \(x_i\).  We exclude the following finite family of bad
+candidates for the new segment \([a,x]\).
+
+\begin{itemize}
+\item We exclude \(x\in K\).  This prevents the new path vertex from lying on
+  \(K\), and it also prevents an endpoint intersection of \([a,x]\) with a
+  listed segment of \(K\).
+\item For each listed point \(p\in\mathcal P\), we exclude the affine line
+  through \(a\) and \(p\).  Since \(a\notin K\), this line is well-defined when
+  it is relevant, and it is exactly the condition that the segment \([a,x]\)
+  pass through the listed point \(p\).  In particular it covers listed isolated
+  points and the endpoints of every listed segment of \(K\).
+\item For each listed nondegenerate segment \(S=[r,s]\in\mathcal S\), we
+  exclude the supporting line of \(S\).  If \([a,x]\) overlapped \(S\) in a
+  nondegenerate segment, then the supporting line of \([a,x]\) would equal the
+  supporting line of \(S\), so this exclusion rules out segment overlap.
+\item For the same segment \(S=[r,s]\), we exclude the line through \(a\)
+  parallel to \(S\).  Thus, whenever the supporting lines of \([a,x]\) and
+  \(S\) meet, they are not parallel; any such meeting is transverse.
+\item The endpoint failures for \(S\) are already covered by the preceding
+  point-line exclusions: if \([a,x]\) met \(S\) at \(r\) or \(s\), then the
+  segment \([a,x]\) would pass through a listed point of \(\mathcal P\); if it
+  met \(S\) at the path endpoint \(a\) or \(x\), then that endpoint would lie
+  on \(K\).
+\end{itemize}
+
+If \(i=m-1\), we impose the same finite list for the future final segment from
+the candidate \(x\) to the fixed endpoint \(q_m\): for each
+\(p\in\mathcal P\) exclude the line through \(q_m\) and \(p\); for each
+\(S\in\mathcal S\) exclude the supporting line of \(S\) and the line through
+\(q_m\) parallel to \(S\); and again exclude \(x\in K\).  The endpoint
+hypothesis gives \(q_m\notin K\), so these conditions cover the same vertex,
+listed-point, overlap, parallel, and endpoint-intersection failures for
+\([x,q_m]\).
+
+At stage \(i\) the forbidden candidates are therefore contained in a finite
+union of affine lines and the finitely many listed segments and points of
+\(K\).  Such a set has empty interior in the plane, while \(W_i\) is a nonempty
+open neighborhood.  Hence \(W_i\) contains a point outside the forbidden set;
+choose that point as \(x_i\).  The induction then preserves the stated
+avoidance and transversality properties for all completed segments, and at the
+last interior step it also secures the final segment \([x_{m-1},q_m]\).
+
+Let \(\gamma'\) be the polygonal path with vertex list
+\[
+  x_0,x_1,\ldots,x_{m-1},x_m
+\]
+where \(x_0=q_0\) and \(x_m=q_m\).  By the definition of polygonal path in
+\(\noderef{PolygonalPath}\), its source is \(\gamma.source\), its target is
+\(\gamma.target\), and its carrier is the union of the new consecutive
+segments.  For \(1\le i\le m\), the segment \([x_{i-1},x_i]\) lies in the
+convex disk \(B_i\), hence in \(U\), so \(\gamma'.carrier\subseteq U\).  Also
+\([q_{i-1},q_i]\subset B_i\subset\gamma.carrier\) and
+\(\operatorname{diam}(B_i)<\delta/3<\delta\); therefore every point of
+\([x_{i-1},x_i]\) is within distance \(<\delta\) of some point of the old
+subsegment \([q_{i-1},q_i]\).  This proves the required containment of
+\(\gamma'.carrier\) in the \(\delta\)-neighborhood of \(\gamma.carrier\).
+
+It remains to check the concrete conjuncts of
+\(\noderef{PolygonalPathInGeneralPosition}\).  No vertex of \(\gamma'\) lies
+on \(K\): the endpoints \(x_0,x_m\) are outside \(K\) by hypothesis, and each
+interior \(x_i\) was chosen outside \(K\).  No listed point of \(K\) lies on
+\(\gamma'.carrier\): if such a point lay on a new segment, the corresponding
+choice step would have put the moving endpoint on one of the forbidden lines
+through that listed point; if it were a path vertex, the previous sentence
+would be contradicted.  No nondegenerate segment of \(\gamma'\) overlaps a
+listed segment of \(K\), because any overlap would force the moving endpoint
+chosen for that path segment, or for the final segment at the last step, to lie
+on the supporting line of the listed segment.  Finally, if a new segment meets
+a listed segment of \(K\), the endpoint exclusions show that the meeting point
+is in the relative interior of both segments, and the parallel-line exclusion
+shows that the two supporting lines are distinct and nonparallel, so the
+intersection is transverse.  Since there are only finitely many new path
+segments and finitely many listed segments of \(K\), and each allowed pair of
+supporting lines contributes at most one intersection point, the intersection
+\(\gamma'.carrier\cap K\) is finite.  Thus \(\gamma'\) is in general position
+with \(K\).
+
+Because \(\gamma'.carrier\subseteq U\) and \(A\subseteq U^c\), no point can
+belong to both \(\gamma'.carrier\) and \(A\).  Hence \(\gamma'\) is disjoint
+from \(A\), completing the proof.
 \end{proof}
