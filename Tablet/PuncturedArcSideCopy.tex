@@ -25,10 +25,16 @@ each point \(p\) a polygonal arc \(C_p\) has been specified.  Assume:
   \item The carrier \(|A|\) has no nondegenerate line segment in common with
     \(H\).  Equivalently, no segment \([p,q]\) with \(p\neq q\) is contained
     in \(|A|\cap H\).
-  \item Every point \(p\in X_A\) is a regular finite-polygonal contact:
-    \(p\) lies in the relative interior of one segment of \(A\), lies in the
-    relative interior of a unique segment of \(K\), and those two segments are
-    not parallel.
+  \item Every point \(p\in X_A\) is a locally isolated regular
+    finite-polygonal contact: \(p\) lies in the relative interior of one
+    segment of \(A\), \(p\) is not a listed point of \(K\), and \(p\) lies in
+    the relative interior of a unique listed segment \(S_p\) of \(K\); the
+    segment of \(A\) and \(S_p\) are not parallel; and for some
+    \(\epsilon_p>0\),
+    \[
+      B(p,\epsilon_p)\cap H
+        = B(p,\epsilon_p)\cap S_p .
+    \]
   \item If \(p\in X_A\cap R_\beta\), then \(p\) lies in the relative interior
     of a unique listed segment of \(K_\beta\).
   \item If \(p\in X_A\cap R_\beta\), then \(C_p\) is the prescribed bypass
@@ -67,13 +73,16 @@ Choose polygonal presentations for \(A\), \(B\), and \(B^+\), and use the
 given presentations \(K\) and \(K_\beta\) of \(H\) and \(R_\beta\).  The sets
 of arc vertices, listed points, listed segments, and marked points \(X_A\) are
 all finite, by \(\noderef{PolygonalArc}\) and \(\noderef{FinitePolygonalSet}\).
-We keep the presentation of \(K\) fixed; in particular, we do not subdivide
-the segment of \(K\) at a point of \(X_A\).  This is important because the new
-copy will cross near such a point, while the old point itself may belong to
-the bad set \(Z\).
+We keep the presentation of \(K\) fixed.  Hypothesis (C6) says in particular
+that a point of \(X_A\) is not a listed point of \(K\), although it may belong
+to the bad set \(Z\).  Thus an old crossing point on \(A\) may be avoided by
+the new copy without becoming an endpoint of one of the listed old segments
+that the copy is meant to cross near.
 
-For each \(p\in X_A\), (C6) gives one local segment of \(A\) and one unique
-local segment \(S_p\) of \(K\), meeting transversely at \(p\).  If
+For each \(p\in X_A\), (C6) gives one local segment of \(A\), one unique
+local segment \(S_p\) of \(K\), and a radius \(\epsilon_p>0\) such that
+\(B(p,\epsilon_p)\cap H=B(p,\epsilon_p)\cap S_p\).  The two segments meet
+transversely at \(p\), and \(p\) is not a listed point of \(K\).  If
 \(p\in R_\beta\), (C7) also identifies the unique local
 \(K_\beta\)-segment through \(p\); since the listed segments of \(K_\beta\)
 are listed segments of \(K\), this is the same old branch of \(H\) when the
@@ -88,21 +97,23 @@ because (C5) excludes a nondegenerate overlap between \(|A|\) and \(H\), we may
 choose pairwise disjoint closed disks \(\Delta_p\), one for each \(p\in X_A\),
 with the following properties:
 \begin{itemize}
-  \item \(\Delta_p\) avoids \(u,x,y\) and avoids every point of \(Z\) except
-    possibly its center \(p\);
+  \item \(\Delta_p\) is contained in \(B(p,\epsilon_p)\), avoids \(u,x,y\),
+    and avoids every point of \(Z\) except possibly its center \(p\);
   \item \(\Delta_p\) meets \(|A|\) in just the straight diameter coming from
     the local segment of \(A\);
   \item \(\Delta_p\) meets \(H\) only in the unique local segment \(S_p\)
-    through \(p\);
+    through \(p\), because \(\Delta_p\subset B(p,\epsilon_p)\);
   \item if \(p\notin R_\beta\), then \(\Delta_p\cap R_\beta=\varnothing\);
     if \(p\in R_\beta\), then \(\Delta_p\cap R_\beta\) is exactly the local
     \(K_\beta\)-branch through \(p\).
 \end{itemize}
 The last clause follows from the finite polygonal presentation of
-\(R_\beta\): a point not in the closed finite union \(R_\beta\) has positive
-separation from it, while at a point of \(R_\beta\) the unique listed
-\(K_\beta\)-segment and the absence of other listed segments through \(p\)
-allow the disk to be shrunk until no other branch of \(R_\beta\) enters.
+\(R_\beta\) together with the isolation already supplied by (C6): a point not
+in the closed finite union \(R_\beta\) has positive separation from it, while
+at a point of \(R_\beta\) every \(R_\beta\)-branch is an \(H\)-branch and
+therefore, inside \(B(p,\epsilon_p)\), must lie on the single segment \(S_p\).
+The uniqueness of the listed \(K_\beta\)-segment through \(p\) then identifies
+that branch.
 For \(p\in X_A\cap R_\beta\), the disk is used only to locate the two
 side-copy ports specified in (C8); the connector between those ports is the
 given arc \(C_p\), not a path inside \(\Delta_p\setminus R_\beta\).

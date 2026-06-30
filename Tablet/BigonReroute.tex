@@ -129,12 +129,19 @@ for \(H\): take the part of the \(\alpha\)-arc outside
 \((B\setminus\{u_0,x\})\cup(B^+\setminus\{x,y\})\), all full edge arcs
 \(\gamma_D(e)\) with \(e\ne\alpha,\beta\), and the isolated vertex points
 \(D(v)\) with \(v\ne u\).  Subdivide these finitely many polygonal pieces at
-all their endpoints, bends, old crossing points, and mutual segment
-intersections.  By \(\noderef{FinitePolygonalSet}\), this gives a finite
-polygonal set whose carrier is exactly \(H\), and whose listed segments are
-the actual old edge portions of the remaining drawing.  Similarly construct
-\(K_\beta\) from the polygonal pieces of \(R_\beta\); its listed segments are
-a subfamily of the listed segments of \(K\).
+their endpoints, bends, and mutual intersections, but do not subdivide a
+remaining old edge segment at a point of \(X_A\) merely because the deleted
+\(A\)-arc crossed it there.  This is legitimate because the \(A\)-segment
+itself is not part of \(H\) at such a point, and ordinaryness forbids a third
+remaining edge-interior branch through the same point.  We do subdivide at all
+intersections between two remaining pieces of \(H\), and at all endpoints and
+bends of those pieces, as required for a finite polygonal set.  By
+\(\noderef{FinitePolygonalSet}\), this gives a finite polygonal set whose
+carrier is exactly \(H\), and whose listed segments are the actual old edge
+portions of the remaining drawing.  Similarly construct \(K_\beta\) from the
+polygonal pieces of \(R_\beta\), using the same subdivision on the
+\(\beta\)-tail; its listed segments are a subfamily of the listed segments of
+\(K\).
 
 Let \(Z\) be the finite set consisting of all non-\(u\) vertex images, all
 points of \(D.\mathrm{crossingSet}\), and all listed points of the
@@ -163,10 +170,20 @@ of \(H\) is essential here: if a third edge crosses \(A\) at \(p\), then
 \(\alpha\)-summand removed the relative interior of \(A\).  Since \(D\) is
 ordinary, no three edge interiors meet at \(p\), no nondegenerate overlap
 occurs, and the two local edge segments are transverse.  Hence \(p\) lies on
-one segment of \(A_0\) and on a unique segment of \(K\), and those two segments
-are nonparallel.  If moreover \(p\in R_\beta\), then the same argument applied
-to the simple \(\beta\)-edge and the presentation \(K_\beta\) gives the unique
-local \(K_\beta\)-segment through \(p\).
+one segment of \(A_0\) and on a unique segment \(S_p\) of \(K\), and those two
+segments are nonparallel.  By the way \(K\) was chosen, \(p\) was not inserted
+as a listed point: it is not an endpoint or bend of the remaining old edge
+portion, it is not an intersection of two remaining \(H\)-segments, and it is
+not listed merely because the deleted \(A\)-arc crossed the remaining segment
+there.  Since the drawing has finitely many old vertices, bends, crossings,
+and remaining segment intersections, and since no other remaining branch of
+\(H\) passes through \(p\), there is a radius \(\epsilon_p>0\) so small that
+the disk \(B(p,\epsilon_p)\) meets \(H\) exactly in
+\(B(p,\epsilon_p)\cap S_p\).  This proves the locally isolated
+regular-contact hypothesis required by \(\noderef{PuncturedArcSideCopy}\).
+If moreover \(p\in R_\beta\), then the same argument applied to the simple
+\(\beta\)-edge and the presentation \(K_\beta\) gives the unique local
+\(K_\beta\)-segment through \(p\).
 
 It remains to supply the \(R_\beta\)-bypass connectors required by
 \(\noderef{PuncturedArcSideCopy}\).  The small transverse disk at a point

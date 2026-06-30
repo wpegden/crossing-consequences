@@ -60,6 +60,9 @@ lemma PuncturedArcSideCopy
                                                   p ∈
                                                       openSegment ℝ Aarc.vertices[i]
                                                         Aarc.vertices[i + 1] ∧
+                                                  p ∉
+                                                      (K.points :
+                                                        Set (EuclideanSpace ℝ (Fin 2))) ∧
                                               ∃! s :
                                                         EuclideanSpace ℝ (Fin 2) ×
                                                           EuclideanSpace ℝ (Fin 2),
@@ -69,7 +72,12 @@ lemma PuncturedArcSideCopy
                                                             s.2 - s.1 =
                                                               c •
                                                                 (Aarc.vertices[i + 1] -
-                                                                  Aarc.vertices[i])) →
+                                                                  Aarc.vertices[i]) ∧
+                                                            ∃ ε : ℝ,
+                                                              0 < ε ∧
+                                                                Metric.ball p ε ∩ H =
+                                                                  Metric.ball p ε ∩
+                                                                    segment ℝ s.1 s.2) →
                                             (∀ p : EuclideanSpace ℝ (Fin 2),
                                               p ∈ XA →
                                                 p ∈ Rbeta →
