@@ -204,31 +204,66 @@ through \(p\) and at the terminal \(y\)-disk after the corridor has been
 shrunk, and its other contacts with the remaining old drawing are among the
 finite old crossings already placed in the bad set \(Z\).
 
+The local side corridor along \(A\) is oriented from \(u_0\) toward \(x\).
+Since \(p\) lies in the relative interior of a single segment of \(A_0\),
+choose two nearby base points \(s^0_p\) and \(t^0_p\) on that same segment
+with \(s^0_p\), then \(p\), then \(t^0_p\) in this order along \(A_0\).  The
+thin chosen side strip has corresponding interface points \(s_p\) and
+\(t_p\) on the same side of \(A\).  Let \(E_p\) be the side-strip piece ending
+at \(s_p\), and let \(F_p\) be the side-strip piece starting at \(t_p\).
+These two pieces are the before-\(p\) and after-\(p\) pieces of the copied
+arc, so their source/target orientations supply the ordered port data required
+by \(\noderef{PuncturedArcSideCopy}\).
+
 Remove tiny disks around those finitely many bad points on \(\tau_p\), and
 take a sufficiently thin collar of the remaining subarcs of \(\tau_p\), using
 \(\noderef{PolygonalArcCollar}\) and \(\noderef{PositiveSeparation}\) from
 the rest of the finite drawing.  At the endpoint \(y\), this collar joins the
 terminal \(x,y\)-tube.  The subarc of \(R_\beta\) that must be avoided is
 therefore a pendant simple arc attached at \(y\) to the terminal piece of the
-available corridor.  By the pendant-arc complement lemma
-\(\noderef{PendantArcComplementConnected}\), equivalently by its collar
-elimination proof, deleting this subarc from the available open corridor does
-not separate the two side-copy ports adjacent to \(p\).  Hence those two ports
-can be joined by a polygonal arc \(C_p\) whose carrier stays in the available
-corridor and avoids \(H\), \(A\), \(B\), \(B^+\), and \(Z\).
+available corridor.  To apply
+\(\noderef{PendantArcComplementConnected}\), let \(K_p\) be the compact
+forbidden set consisting of the finite old drawing pieces, the closed bad
+point disks already removed from the corridor, and the boundary of a large
+closed control disk containing the local construction.  The available corridor
+is a polygonally connected open subset of \(K_p^c\) containing
+\(s_p,t_p\) and \(y\).  Let \(\gamma_p\) be the pendant subarc of
+\(R_\beta\) from \(y\) toward the local branch at \(p\), after the bad disks
+on that subarc have been deleted.  It meets \(K_p\) exactly at the attachment
+point \(y\), and its other endpoint is in the available corridor.  Applying
+\(\noderef{PendantArcComplementConnected}\) to \(K_p\) and \(\gamma_p\), or
+equivalently applying its collar-elimination proof inside the chosen control
+disk, shows that deleting this pendant subarc does not separate \(s_p\) from
+\(t_p\) in the available corridor.  Hence \(s_p\) and \(t_p\) can be joined
+by a polygonal arc \(C_p\) whose source is \(s_p\), whose target is \(t_p\),
+and whose carrier stays in the available corridor while avoiding \(H\), \(A\),
+\(B\), \(B^+\), and \(Z\).
+
+Shrink the small pieces \(E_p\) and \(F_p\) and the tube about \(C_p\) once
+more.  Let \(U_p\) be the union of these two adjacent side-piece neighborhoods
+with tiny endpoint neighborhoods at \(s_p\) and \(t_p\), excluding the
+interior of the bypass tube.  By the previous positive-separation choices,
+\(|E_p|\cup|F_p|\subseteq U_p\), the local corridor \(U_p\) is disjoint from
+\(A\cup B\cup B^+\cup H\cup Z\), and the bypass carrier meets \(U_p\) exactly
+in \(\{s_p,t_p\}\).  The endpoint neighborhoods are chosen so small that
+\(|E_p|\cap |C_p|=\{s_p\}\) and \(|F_p|\cap |C_p|=\{t_p\}\).  Thus \(C_p\) is
+not merely an obstacle-avoiding arc: it is attached to the prescribed incoming
+and outgoing side-copy pieces at the two ordered ports.
 
 There are only finitely many points \(p\in X_A\cap R_\beta\).  Choose the
-collars and connector arcs successively, each time shrinking by
-\(\noderef{PositiveSeparation}\), so that distinct carriers \(C_p\) are
-pairwise disjoint and remain disjoint from all charged crossing disks and
-endpoint tubes except at their prescribed ports.  These arcs are exactly the
-bypass data in the strengthened statement of
-\(\noderef{PuncturedArcSideCopy}\).
+base points, ports, adjacent pieces, local corridors, collars, and connector
+arcs successively, each time shrinking by \(\noderef{PositiveSeparation}\), so
+that distinct carriers \(C_p\) are pairwise disjoint and remain disjoint from
+all charged crossing disks and endpoint tubes except at their prescribed
+ports.  These ordered port packages are exactly the strengthened bypass data
+in \(\noderef{PuncturedArcSideCopy}\).
 
 All hypotheses of \(\noderef{PuncturedArcSideCopy}\) now hold for
 \(A_0,B_0,B^+_0\), the sets \(R_\beta,H,Z\), the presentations \(K,K_\beta\),
-the bypass connectors \(C_p\), and the finite set \(X_A\).  Applying it gives
-a polygonal arc \(B'\) from \(u_0\) to \(y\) and a finite set
+the bypass connectors \(C_p\), their ordered ports \(s_p,t_p\), adjacent
+pieces \(E_p,F_p\), base points \(s^0_p,t^0_p\), local corridors \(U_p\), and
+the finite set \(X_A\).  Applying it gives a polygonal arc \(B'\) from
+\(u_0\) to \(y\) and a finite set
 \(X_{\mathrm{new}}\) such that
 \[
   |B'|\cap A=\{u_0\},\qquad

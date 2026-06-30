@@ -12,7 +12,12 @@ lemma PuncturedArcSideCopy
     (Aarc Barc BplusArc : PolygonalArc)
     (Rbeta H Bad : Set (EuclideanSpace ℝ (Fin 2)))
     (K Kbeta : FinitePolygonalSet)
-    (BypassArc : EuclideanSpace ℝ (Fin 2) → PolygonalArc)
+    (BypassArc BypassEntryArc BypassExitArc :
+      EuclideanSpace ℝ (Fin 2) → PolygonalArc)
+    (BypassSource BypassTarget BypassSourceBase BypassTargetBase :
+      EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
+    (BypassLocalCorridor :
+      EuclideanSpace ℝ (Fin 2) → Set (EuclideanSpace ℝ (Fin 2)))
     (XA : Finset (EuclideanSpace ℝ (Fin 2))) :
     K.carrier = H →
       Kbeta.carrier = Rbeta →
@@ -89,14 +94,75 @@ lemma PuncturedArcSideCopy
                                             (∀ p : EuclideanSpace ℝ (Fin 2),
                                               p ∈ XA →
                                                 p ∈ Rbeta →
-                                                  (BypassArc p).carrier ∩
-                                                      (Aarc.carrier ∪
-                                                        Barc.carrier ∪
-                                                          BplusArc.carrier ∪
-                                                            H ∪ Bad) =
-                                                    (∅ :
-                                                      Set (EuclideanSpace ℝ
-                                                        (Fin 2))) ∧
+                                                  (BypassArc p).source =
+                                                      BypassSource p ∧
+                                                    (BypassArc p).target =
+                                                      BypassTarget p ∧
+                                                    (BypassEntryArc p).target =
+                                                      BypassSource p ∧
+                                                    (BypassExitArc p).source =
+                                                      BypassTarget p ∧
+                                                    BypassSource p ≠
+                                                      BypassTarget p ∧
+                                                    (∃ i : ℕ,
+                                                      ∃ hi :
+                                                        i + 1 <
+                                                          Aarc.vertices.length,
+                                                        ∃ tin tp tout : ℝ,
+                                                          0 < tin ∧
+                                                            tin < tp ∧
+                                                              tp < tout ∧
+                                                                tout < 1 ∧
+                                                                  p =
+                                                                    (1 - tp) •
+                                                                        Aarc.vertices[i] +
+                                                                      tp •
+                                                                        Aarc.vertices[i + 1] ∧
+                                                                  BypassSourceBase p =
+                                                                    (1 - tin) •
+                                                                        Aarc.vertices[i] +
+                                                                      tin •
+                                                                        Aarc.vertices[i + 1] ∧
+                                                                  BypassTargetBase p =
+                                                                    (1 - tout) •
+                                                                        Aarc.vertices[i] +
+                                                                      tout •
+                                                                        Aarc.vertices[i + 1]) ∧
+                                                    ((BypassEntryArc p).carrier ∪
+                                                        (BypassExitArc p).carrier) ⊆
+                                                      BypassLocalCorridor p ∧
+                                                    (BypassArc p).carrier ∩
+                                                        BypassLocalCorridor p =
+                                                      ({BypassSource p,
+                                                          BypassTarget p} :
+                                                        Set (EuclideanSpace ℝ
+                                                          (Fin 2))) ∧
+                                                    (BypassEntryArc p).carrier ∩
+                                                        (BypassArc p).carrier =
+                                                      ({BypassSource p} :
+                                                        Set (EuclideanSpace ℝ
+                                                          (Fin 2))) ∧
+                                                    (BypassExitArc p).carrier ∩
+                                                        (BypassArc p).carrier =
+                                                      ({BypassTarget p} :
+                                                        Set (EuclideanSpace ℝ
+                                                          (Fin 2))) ∧
+                                                    BypassLocalCorridor p ∩
+                                                        (Aarc.carrier ∪
+                                                          Barc.carrier ∪
+                                                            BplusArc.carrier ∪
+                                                              H ∪ Bad) =
+                                                      (∅ :
+                                                        Set (EuclideanSpace ℝ
+                                                          (Fin 2))) ∧
+                                                    (BypassArc p).carrier ∩
+                                                        (Aarc.carrier ∪
+                                                          Barc.carrier ∪
+                                                            BplusArc.carrier ∪
+                                                              H ∪ Bad) =
+                                                      (∅ :
+                                                        Set (EuclideanSpace ℝ
+                                                          (Fin 2))) ∧
                                                     (∀ q :
                                                       EuclideanSpace ℝ (Fin 2),
                                                       q ∈ XA →
