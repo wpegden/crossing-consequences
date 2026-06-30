@@ -1,10 +1,14 @@
 \begin{lemma}
-If \(T\) is a finite tree with a plane ordinary polygonal drawing, then
-\(\mathbb R^2\setminus |T|\) is polygonally path connected.  Equivalently, the
-drawing has exactly one face.
+Let \(T\) be a finite graph, let \(D\) be an ordinary polygonal drawing of
+\(T\) with no crossings, and let \(A\) be face data for \(D\).  If \(T\) is a
+tree, then the finite face type \(A.\mathrm{Face}\) has cardinality \(1\).
 \end{lemma}
 \begin{proof}
-We induct on the number of edges of \(T\).  If there are no edges, then the
+It is enough to show that \(\mathbb R^2\setminus |T|\) is polygonally path
+connected, because \(\noderef{PlaneFaceData}\) says that the elements of
+\(A.\mathrm{Face}\) are exactly the connected components of this complement.
+We prove that connectedness by induction on the number of edges of \(T\).  If
+there are no edges, then the
 drawing consists of one vertex point, since a finite tree with no edge has one
 vertex.  Any two points in the complement of that point can be joined by the
 straight segment unless the segment passes through the vertex.  In the
@@ -50,5 +54,5 @@ not disconnect the complement.  Since \(|T|=|T'|\cup\sigma\), we obtain
 
 The faces of a plane drawing are precisely the connected components of this
 complement, as recorded in \(\noderef{PlaneFaceData}\).  Since the complement
-is connected, there is exactly one face.
+is connected, \(A.\mathrm{Face}\) has exactly one element.
 \end{proof}

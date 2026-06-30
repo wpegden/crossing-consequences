@@ -1,7 +1,11 @@
 \begin{lemma}
-Let \(G\) be a finite simple connected graph with \(n\ge3\) vertices and let
-\(D\) be a plane ordinary polygonal drawing of \(G\).  If \(G\) has at least
-one edge, then every face of \(D\) has degree at least \(3\).
+Let \(G\) be a finite simple graph with \(n\ge3\) vertices, let \(D\) be an
+ordinary polygonal drawing of \(G\) with no crossings, and let \(A\) be face
+data for \(D\).  If \(G\) is connected and has at least one edge, then every
+face \(F:A.\mathrm{Face}\) satisfies
+\[
+  3\le A.\mathrm{faceDegree}(F).
+\]
 \end{lemma}
 \begin{proof}
 Fix a face \(F\).  By \(\noderef{EveryFaceIncidentDart}\), using the
@@ -40,5 +44,6 @@ the whole graph would have exactly two vertices, contradicting \(n\ge3\).
 Therefore the successor orbit of \(d_0\) has at least \(3\) distinct darts.
 This orbit is contained in \(I_F\), so \(|I_F|\ge3\).  Finally
 \(\noderef{PlaneFaceData}\) identifies the face degree with this cardinality,
-\(\deg(F)=|I_F|\).  Hence \(\deg(F)\ge3\), as required.
+\(A.\mathrm{faceDegree}(F)=|I_F|\).  Hence
+\(A.\mathrm{faceDegree}(F)\ge3\), as required.
 \end{proof}

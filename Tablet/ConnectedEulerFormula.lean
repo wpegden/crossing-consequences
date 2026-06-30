@@ -1,5 +1,6 @@
 import Tablet.PlaneTreeOneFace
 import Tablet.DeleteNonbridgeMergesFaces
+import Tablet.PlaneFaceData
 
 open Classical
 noncomputable section
