@@ -1,8 +1,15 @@
 import Tablet.JordanLocalSideData
+import Tablet.SimpleClosedPolygonalCurve
+import Tablet.PolygonalArc
+import Tablet.PolygonalSideStrips
+import Tablet.FinitePolygonalSet
+import Tablet.PolygonalPath
+import Tablet.PolygonallyPathConnected
 import Tablet.ComplementComponent
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.FinitePolygonalPerturbation
 import Tablet.ClosedPolygonalPathEvenIntersections
+import Tablet.PolygonalPathInGeneralPosition
 import Tablet.PolygonalPathIntersectionMultiplicity
 import Tablet.SimpleClosedPolygonalCurveComplementOpen
 import Tablet.SimpleClosedCurveAsFinitePolygonalSet

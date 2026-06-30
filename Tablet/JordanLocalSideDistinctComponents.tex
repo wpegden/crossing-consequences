@@ -15,38 +15,104 @@ construction, so it is a complement component in the sense of
 \(R(J)\) in the same way.
 
 Suppose for contradiction that these two components are equal.  Choose an
-oriented edge of \(J\), which exists because a simple closed polygonal curve
-has a nonempty cyclic edge set.  From the local-side data choose a collar of
-this edge with left strip contained in \(L(J)\) and right strip contained in
-\(R(J)\).  Pick an interior point \(x\) of the edge and a sufficiently short
-transverse segment \(\tau\) through \(x\), with one endpoint
-\(a\in L(J)\), the other endpoint \(b\in R(J)\), and
-\(\tau\cap J=\{x\}\).  Such a segment lies inside the collar and crosses the
-edge exactly once.
+edge arc \(\gamma\) of \(J\), which exists because
+\(\noderef{SimpleClosedPolygonalCurve}\) gives a nonempty finite set of edge
+arcs.  Before choosing the crossing segment, fix a finite polygonal
+presentation \(K\) of the same carrier as \(J\).  We take \(K\) to be the
+presentation obtained from the actual edge-arc data of \(J\): by
+\(\noderef{PolygonalArc}\), each edge arc is a finite list of nondegenerate
+straight subsegments, and we list all of these subsegments and all their
+endpoints, subdividing at the finitely many common endpoint contacts.  This is
+the presentation whose existence is recorded by
+\(\noderef{SimpleClosedCurveAsFinitePolygonalSet}\), and
+\(\noderef{FinitePolygonalSet}\) gives its finite listed point set, finite
+listed nondegenerate segment set, endpoint-listing condition, and the rule
+that two distinct listed segments meet only at listed points.  In particular
+\(|K|=J\).
+
+Choose one listed segment \(s_0=[u,v]\) lying on the chosen edge arc
+\(\gamma\).  The segment is nondegenerate, so its relative interior is
+infinite, while \(K\) has only finitely many listed points.  Choose
+\[
+  x\in \operatorname{relint}(s_0)
+\]
+which is not a listed point of \(K\).  Since all listed segment endpoints are
+listed points, \(x\) is not an endpoint of any listed segment.  Moreover, if a
+distinct listed segment of \(K\) contained \(x\), then the
+segment-intersection condition in \(\noderef{FinitePolygonalSet}\) would force
+\(x\) to be a listed point, contrary to the choice of \(x\).  Hence \(s_0\) is
+the unique listed segment of \(K\) containing \(x\).  The point \(x\) is not an
+endpoint of the edge arc, so \(x\in\gamma.relativeInterior\).
+
+Apply the local-side data to the edge arc \(\gamma\).  We obtain side-strip
+data \(\Sigma\) as in \(\noderef{PolygonalSideStrips}\), with
+\(\Sigma.leftStrip\subseteq L(J)\) and
+\(\Sigma.rightStrip\subseteq R(J)\).  Because
+\(\gamma.relativeInterior\subseteq\Sigma.collar\) and the collar is open,
+choose a small disk \(B\) centered at \(x\), contained in the collar, whose
+closure avoids every listed point of \(K\) and every listed segment of \(K\)
+except \(s_0\).  This is possible because the excluded list is finite and none
+of those closed sets contains \(x\).  Shrink \(B\) also so that
+\(B\cap J=B\cap s_0\), using \(|K|=J\).
+
+Choose a line through \(x\) that is not parallel to \(s_0\), and take a short
+closed segment \(\tau=[a,b]\) on this line, centered at \(x\), contained in
+\(B\).  The two endpoints lie in the collar and not on \(J\).  The two
+half-segments of \(\tau\setminus\{x\}\) lie on the two sides of the oriented
+edge; by the collar decomposition in \(\noderef{PolygonalSideStrips}\), one
+endpoint lies in \(\Sigma.leftStrip\) and the other lies in
+\(\Sigma.rightStrip\).  Name them so that
+\(a\in\Sigma.leftStrip\subseteq L(J)\) and
+\(b\in\Sigma.rightStrip\subseteq R(J)\).  The segment \(\tau\) meets \(K\),
+and hence \(J\), exactly in the single point \(x\); this meeting is in the
+relative interiors of both \(\tau\) and \(s_0\), is transverse, avoids all
+listed points, and involves no listed segment other than \(s_0\).
 
 The common component is an open connected component of the open set
 \(\mathbb R^2\setminus J\), using
 \(\noderef{SimpleClosedPolygonalCurveComplementOpen}\).  Therefore
 \(\noderef{OpenConnectedComponentPolygonallyConnected}\) gives a polygonal
-path \(\beta\) in that component from \(b\) to \(a\).  Apply
+path connected common component, and unfolding
+\(\noderef{PolygonallyPathConnected}\) gives a polygonal path \(\beta\) in
+that component from \(b\) to \(a\).  Apply
 \(\noderef{FinitePolygonalPerturbation}\) in the open complement of \(J\),
-with endpoints fixed and with the finite polygonal presentation of \(J\)
-provided by \(\noderef{SimpleClosedCurveAsFinitePolygonalSet}\) as the finite
-polygonal set.  We may assume that the perturbed path still runs from \(b\) to
-\(a\), stays in \(\mathbb R^2\setminus J\), and is in general position with
-that finite presentation of \(J\).
+with endpoints fixed and with the already chosen finite polygonal set \(K\).
+Use the empty compact avoidance set and any positive perturbation radius; no
+self-avoidance from \(\tau\) is required, because the parity lemma counts only
+intersections with \(K\).  We obtain a polygonal path \(\beta'\) from \(b\) to
+\(a\) whose carrier is contained in \(\mathbb R^2\setminus J\) and which is in
+general position with \(K\) in the sense of
+\(\noderef{PolygonalPathInGeneralPosition}\).
 
-Concatenate this perturbed path with the transverse segment \(\tau\).  The
-result is a closed polygonal path.  It is in general position with the finite
-polygonal presentation of \(J\): the perturbed portion is in general position
-and avoids \(J\), while \(\tau\) has exactly one transverse intersection with
-the chosen edge and no other contact with the curve.  Hence the intersection
-multiplicity from \(\noderef{PolygonalPathIntersectionMultiplicity}\) is
-exactly \(1\): the perturbed portion contributes no summand, and the segment
-\(\tau\) contributes one relative-interior crossing with one listed segment of
-the presentation of \(J\).  This contradicts
-\(\noderef{ClosedPolygonalPathEvenIntersections}\), which says that the same
-multiplicity must be even for a closed polygonal path in general position with
-a finite polygonal presentation of a simple closed polygonal curve.  Thus the
+Using the polygonal-path representation of \(\noderef{PolygonalPath}\),
+concatenate \(\beta'\) with the one-segment path \(\tau\) oriented from \(a\)
+back to \(b\), and call the resulting closed polygonal path \(\Gamma\).  It is
+closed because \(\beta'\) starts at \(b\) and ends at \(a\), while \(\tau\)
+starts at \(a\) and ends at \(b\).  It is in general
+position with \(K\): the \(\beta'\)-segments are in general position by
+\(\noderef{FinitePolygonalPerturbation}\) and have no contact with \(K\),
+because \(|\beta'|\subseteq \mathbb R^2\setminus J
+=\mathbb R^2\setminus |K|\); the new segment
+\(\tau\) has no endpoint on \(K\), contains no listed point of \(K\), has no
+overlap with any listed segment, and has exactly one transverse
+relative-interior meeting with the single listed segment \(s_0\).
+
+Now compute the multiplicity of \(\Gamma\) with \(K\), using
+\(\noderef{PolygonalPathIntersectionMultiplicity}\).  Every segment occurrence
+coming from \(\beta'\) contributes zero to every summand, since its carrier is
+disjoint from \(|K|\).  For the final segment occurrence \(\tau\), every
+listed segment other than \(s_0\) contributes zero because \(\tau\) was chosen
+inside \(B\), which misses those listed segments.  The \(s_0\)-summand is
+\[
+  \operatorname{ncard}
+  \bigl(\operatorname{relint}(\tau)\cap\operatorname{relint}(s_0)\bigr)
+  =
+  \operatorname{ncard}\{x\}
+  =1 .
+\]
+Thus \(N(\Gamma,K)=1\).  On the other hand, \(|K|=J\), \(\Gamma\) is
+closed, and \(\Gamma\) is in general position with \(K\), so
+\(\noderef{ClosedPolygonalPathEvenIntersections}\) says that the same
+multiplicity is even.  This is impossible for the number \(1\).  Therefore the
 components containing \(L(J)\) and \(R(J)\) are distinct.
 \end{proof}
