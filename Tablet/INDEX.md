@@ -3,12 +3,14 @@
 | Name | Env | Kind | Status | Labels | Title | Imports |
 |------|-----|------|--------|--------|-------|---------|
 | ArcCrossingEliminationInCollar | lemma | proof | open | - | Collar elimination of finitely many pendant-arc crossings | FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PolygonalArcCollar, PolygonalPathInGeneralPosition, PositiveSeparation |
+| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | EndpointFixedPolygonalDiskFilling, FinitePolygonalPerturbation, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArcCollar, PositiveSeparation |
 | ClosedPolygonalPathEvenIntersections | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity, SimpleClosedPolygonalCurve |
 | ComplementComponent | definition | definition | closed | - | - | Preamble |
 | ConnectedEulerFormula | lemma | proof | open | - | - | DeleteNonbridgeMergesFaces, PlaneTreeOneFace |
 | ConnectedPlanarEdgeBound | lemma | proof | open | - | - | ConnectedEulerFormula, FaceDegreeLowerBound, PlaneFaceData, SumFaceDegrees |
 | CrossingLemma | theorem | proof | open | - | - | LinearCrossingInequality, NoAdjacentMinimalDrawing |
 | CrossingNumber | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
+| CrossingNumberAttained | lemma | proof | open | - | Attainment of the ordinary crossing number | CrossingNumber, OrdinaryPolygonalDrawing |
 | CurveLocalSideSeparation | definition | definition | closed | - | - | PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | DartSuccessorPreservesFace | lemma | proof | open | - | - | PlaneFaceData, PolygonalArcCollar |
 | DeleteNonbridgeMergesFaces | lemma | proof | open | - | - | DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArcCollar, PolygonalJordanSeparation |
@@ -26,7 +28,7 @@
 | JordanRayComponentClassification | lemma | proof | open | - | - | ComplementComponent, JordanLocalSideData, JordanLocalSideDistinctComponents |
 | LineIncidences | definition | definition | closed | - | - | IsAffineLine |
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
-| NoAdjacentMinimalDrawing | lemma | proof | open | - | - | CrossingNumber |
+| NoAdjacentMinimalDrawing | lemma | proof | open | - | - | BigonReroute, CrossingNumber, CrossingNumberAttained, OrdinaryPolygonalDrawing |
 | OpenConnectedComponentPolygonallyConnected | lemma | proof | open | - | - | ComplementComponent, PolygonalPath, PolygonallyPathConnected |
 | OrdinaryDrawingImage | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingImageCompact | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
@@ -61,4 +63,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 57 nodes | **Closed:** 23 | **Open:** 34
+**Total:** 59 nodes | **Closed:** 23 | **Open:** 36

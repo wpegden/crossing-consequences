@@ -1,0 +1,73 @@
+\begin{lemma}[Attainment of the ordinary crossing number]
+For every finite simple graph \(G\), there is an ordinary polygonal drawing
+\(D\) of \(G\) such that
+\[
+  |D.\mathrm{crossingSet}|=\operatorname{cr}(G),
+\]
+where \(\operatorname{cr}(G)\) is the crossing number defined in
+\(\noderef{CrossingNumber}\).  Moreover, every ordinary polygonal drawing
+\(D'\) of \(G\) has
+\[
+  \operatorname{cr}(G)\le |D'.\mathrm{crossingSet}|.
+\]
+\end{lemma}
+\begin{proof}
+We first prove that the family of ordinary polygonal drawings of \(G\), in the
+sense of \(\noderef{OrdinaryPolygonalDrawing}\), is nonempty.  Enumerate the
+finite vertex set and place its vertices at distinct points of
+\(\mathbb R^2\).  Now enumerate the finite edge set and draw the edges one at a
+time.  Suppose the earlier edges have already been drawn by polygonal arcs and
+that the next edge has endpoints \(u\) and \(v\), already placed at distinct
+points \(p_u\) and \(p_v\).
+
+Let \(F\) be the following finite union of forbidden sets: all placed vertex
+points; all bend points of earlier edge arcs; all segments already used by
+earlier edge arcs; the line through \(p_u\) and \(p_v\); for each placed vertex,
+bend point, or existing crossing point \(q\) different from \(p_u\), the line
+through \(p_u\) and \(q\); the analogous finitely many lines through \(p_v\);
+and, for each earlier segment \(S\), the lines through \(p_u\) and \(p_v\)
+parallel to the supporting line of \(S\).  Each listed object is a point,
+segment, or affine line, and the list is finite.  Such a finite union has empty
+interior in the plane: every point has arbitrarily close points off one fixed
+line or segment, and induction over the finite list keeps an arbitrarily small
+open disk from being covered by the union.  Hence choose a point
+\(z\notin F\).
+
+Draw the new edge as the two-segment polygonal arc
+\([p_u,z]\cup[z,p_v]\).  Since \(z\) is not on the line through \(p_u\) and
+\(p_v\), the two segments meet only at \(z\), so the new edge arc is injective.
+The forbidden lines through \(p_u\) and \(p_v\) and the previously placed
+vertices and bend points ensure that the new arc contains no nonincident
+vertex in its relative interior and passes through no old bend point or old
+crossing point.  The lines parallel to earlier segments ensure that any
+intersection with an earlier edge segment is transverse.  The same avoidance
+of parallel supporting lines and old segments also prevents a nondegenerate
+overlap with any earlier edge segment.  Finally, if an interior point of the
+new arc lay on two earlier edge interiors, that point would be an old crossing
+point; the construction excluded the lines from \(p_u\) and \(p_v\) through
+every old crossing point, so no triple crossing is created.
+
+After finitely many steps every edge has been drawn.  The preceding paragraph
+checks exactly the ordinary-drawing conditions in
+\(\noderef{OrdinaryPolygonalDrawing}\): injective vertex placement, correct
+edge endpoints, no vertex in a nonincident edge interior, no triple interior
+meeting, only transverse pairwise interior meetings, and no shared
+nondegenerate subarc.  The set of crossing points is finite because it is a
+finite union over pairs of polygonal edge arcs, and each pair of polygonal arcs
+has only finitely many segment-segment intersections after excluding shared
+segments.  Thus at least one ordinary polygonal drawing exists.
+
+Let
+\[
+  S=\{|E.\mathrm{crossingSet}|: E \text{ is an ordinary polygonal drawing of }
+  G\}\subseteq\mathbb N .
+\]
+The preceding construction shows that \(S\) is nonempty.  By the
+well-ordering principle for the natural numbers, \(S\) has a least element
+\(m\).  Choose an ordinary drawing \(D\) whose crossing count is \(m\).  The
+definition \(\noderef{CrossingNumber}\) defines \(\operatorname{cr}(G)\) as
+the minimum, equivalently the infimum in \(\mathbb N\), of this same nonempty
+set \(S\).  Therefore \(\operatorname{cr}(G)=m=|D.\mathrm{crossingSet}|\).
+Since \(m\) is the least element of \(S\), every ordinary drawing \(D'\) has
+\(\operatorname{cr}(G)=m\le |D'.\mathrm{crossingSet}|\), as required.
+\end{proof}

@@ -1,4 +1,7 @@
+import Tablet.BigonReroute
 import Tablet.CrossingNumber
+import Tablet.CrossingNumberAttained
+import Tablet.OrdinaryPolygonalDrawing
 
 open Classical
 noncomputable section

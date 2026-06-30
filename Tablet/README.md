@@ -5,12 +5,14 @@
 | Name | Kind | Title | Status |
 |------|------|-------|--------|
 | ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | open |
+| BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
 | ClosedPolygonalPathEvenIntersections | proof | - | open |
 | ComplementComponent | definition | - | closed |
 | ConnectedEulerFormula | proof | - | open |
 | ConnectedPlanarEdgeBound | proof | - | open |
 | CrossingLemma | proof | - | open |
 | CrossingNumber | definition | - | closed |
+| CrossingNumberAttained | proof | Attainment of the ordinary crossing number | open |
 | CurveLocalSideSeparation | definition | - | closed |
 | DartSuccessorPreservesFace | proof | - | open |
 | DeleteNonbridgeMergesFaces | proof | - | open |
@@ -62,4 +64,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 23/57 closed
+**Summary:** 23/59 closed

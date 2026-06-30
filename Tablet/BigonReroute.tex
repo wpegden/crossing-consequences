@@ -1,0 +1,142 @@
+\begin{lemma}[Rerouting one side of a polygonal bigon]
+Let \(D\) be an ordinary polygonal drawing, in the sense of
+\(\noderef{OrdinaryPolygonalDrawing}\), of a finite simple graph \(G\).
+Let \(\alpha\) and \(\beta\) be adjacent edge arcs with common endpoint \(u\).
+Let \(x\) be an interior crossing point of \(\alpha\) and \(\beta\).  Suppose
+that \(A\) and \(B\) are the initial subarcs of \(\alpha\) and \(\beta\) from
+the placed point \(u\) to \(x\), and that
+\[
+  A\cap B=\{u,x\}.
+\]
+Let \(y\) be a point of \(\beta\) immediately after \(x\), and let \(B^+\) be
+the subarc of \(\beta\) from \(x\) to \(y\), chosen so that \(B^+\) contains no
+vertex and no crossing point of \(D\) except \(x\).  Let \(R_\beta\) be the
+remaining part of the old \(\beta\)-edge after the point \(y\).  Let \(H\) be
+the finite polygonal union of all edge portions other than the relative
+interiors of \(A\), \(B\), and \(B^+\), together with all vertex points not
+equal to \(u\), represented as a finite polygonal set in the sense of
+\(\noderef{FinitePolygonalSet}\); in particular \(R_\beta\subseteq H\).  Let
+\(X_A\) be exactly the finite set of points where the relative interior of
+\(A\) meets \(H\), and let \(X_B\) be exactly the analogous set for the
+relative interior of \(B\).
+
+Then the old subarc \(B\cup B^+\) may be replaced by a polygonal arc \(B'\)
+from \(u\) to \(y\) such that:
+\begin{enumerate}[label=\textup{(R\arabic*)}]
+  \item \(B'\) is disjoint from \(A\) except at \(u\), and is disjoint from the
+    old subarc \(B\cup B^+\) except at \(u\) and \(y\);
+  \item \(B'\) avoids all graph vertices other than \(u\), and the rest of the
+    drawing is unchanged outside the edge containing \(\beta\); moreover
+    \(B'\) is disjoint from \(R_\beta\) except at \(y\);
+  \item replacing \(B\cup B^+\) by \(B'\), followed by an arbitrarily small
+    perturbation near the finitely many new crossings, gives an ordinary
+    polygonal drawing \(D'\) of the same graph;
+  \item the crossing counts satisfy
+    \[
+      |D'.\mathrm{crossingSet}|+|X_B|+1
+        \le |D.\mathrm{crossingSet}|+|X_A|.
+    \]
+\end{enumerate}
+The same assertion holds with \(\alpha\) and \(\beta\) interchanged.
+\end{lemma}
+\begin{proof}
+The hypothesis \(A\cap B=\{u,x\}\) says that \(A\cup B\) is a simple closed
+polygonal curve: both \(A\) and \(B\) are simple polygonal arcs, they have the
+same two endpoints, and they are otherwise disjoint.  Since the drawing is
+ordinary, only finitely many vertices, bend points, edge portions, and
+crossing points are involved.  Choose a closed disk \(\Delta_x\) around \(x\)
+so small that it contains no vertex, contains no crossing point of \(D\) other
+than \(x\), and meets only the two local branches of \(\alpha\) and \(\beta\)
+through \(x\), each as a straight diameter.  Choose \(y\) on the branch of
+\(\beta\) leaving \(x\) away from \(u\), inside this disk; then \(B^+\) has no
+vertex and no crossing except \(x\).
+
+Apply the collar construction \(\noderef{PolygonalArcCollar}\) to the open
+arc \(A\), after deleting tiny endpoint neighborhoods at \(u\) and \(x\).
+Choose one of its two side strips.  We now shrink this side strip.  The
+forbidden pieces that must be avoided outside the controlled crossing disks
+are compact polygonal pieces: the old subarc \(B\) away from \(u\) and \(x\),
+all vertex points other than \(u\), and the portions of \(H\) disjoint from the
+listed crossing points \(X_A\).  These compact pieces are disjoint from the
+chosen side of the truncated copy of \(A\).  By the positive-separation lemma
+\(\noderef{PositiveSeparation}\), finitely many such disjoint compact pairs
+have positive mutual distance.  Hence the side strip can be made thin enough
+that, outside endpoint disks around \(u\) and \(x\) and outside small disks
+around the points of \(X_A\), it is disjoint from \(B\), from all vertices, and
+from \(H\).
+
+For each point \(p\in X_A\), choose a small disk \(\Delta_p\), with all these
+disks pairwise disjoint and disjoint from the endpoint disks and from
+\(\Delta_x\).  If the portion of \(H\) through \(p\) is not part of the
+remaining old edge containing \(\beta\), choose \(\Delta_p\) so that it
+contains exactly the branch of \(A\) and that branch of \(H\), meeting as two
+straight transverse diameters.  A close parallel copy of \(A\) through this
+disk crosses that branch once.  If the portion of \(H\) through \(p\) is part
+of the remaining old edge containing \(\beta\), route the copy around that
+branch inside \(\Delta_p\); this produces no self-intersection of the redrawn
+edge and no crossing with that branch.  Thus the disks over \(X_A\) create at
+most one new crossing for each point of \(X_A\), and create none for the
+special points where crossing would be with the old edge being redrawn.
+
+Near \(u\), the ordinary drawing has finitely many incident edge germs and no
+two of them share an initial segment.  In a sufficiently small disk centered
+at \(u\), these germs appear as finitely many radial polygonal branches.
+There is therefore a sector adjacent to the germ of \(A\) on the chosen side
+which contains no other incident germ.  Start \(B'\) in this sector, so it
+meets no vertex other than \(u\) and no old edge immediately after leaving
+\(u\).  In the disk \(\Delta_x\), the four local half-branches of \(A\) and
+\(\beta\) form four quadrants.  Use the quadrant lying between the branch of
+\(A\) being followed and the outgoing branch of \(\beta\) toward \(y\), and
+connect the close copy of \(A\) to \(y\) by a short polygonal detour in that
+quadrant.  The disk \(\Delta_x\) contains no other edge portion, so this detour
+bypasses the old crossing point \(x\) and creates no new crossing there.
+
+The corridor just described is a finite union of endpoint disks, the side
+strip rectangles along \(A\), and the crossing disks \(\Delta_p\).  On the
+interfaces between adjacent pieces choose matching endpoints.  Inside each
+piece, choose the connecting polygonal subarc by the endpoint-fixed finite
+avoidance method of \(\noderef{FinitePolygonalPerturbation}\), using the finite
+polygonal set consisting of \(H\), \(A\), and the old part of \(\beta\) that is
+not being replaced.  The initial piece is constrained to meet the forbidden
+set only at \(u\), and the terminal piece only at \(y\).  Where several local
+branches must be joined inside a disk, the endpoint-fixed disk filling
+\(\noderef{EndpointFixedPolygonalDiskFilling}\) supplies polygonal arcs with no
+triple intersection, no shared nondegenerate subarc, and only transverse
+pairwise crossings.
+
+Concatenating the finitely many local subarcs gives a polygonal arc \(B'\) from
+\(u\) to \(y\).  The construction inside the \(u\)-sector gives no extra
+vertex intersection, the thin side strip is disjoint from \(A\) and from the
+old \(B\cup B^+\) except at the prescribed endpoints, and the terminal detour
+inside \(\Delta_x\) avoids \(x\).  The finite-avoidance construction used the
+old part \(R_\beta\) of the \(\beta\)-edge as forbidden data except for the
+prescribed endpoint \(y\), so \(B'\cap R_\beta=\{y\}\).  Thus (R1) and (R2)
+hold.
+
+Replace the portion \(B\cup B^+\) of the edge containing \(\beta\) by \(B'\)
+and leave every other edge arc unchanged.  The endpoint and concatenation
+checks above make the redrawn edge a polygonal arc with the same graph
+endpoints as before.  The local disk-filling and perturbation choices ensure
+that all new intersections are transverse, that no three edge interiors meet,
+and that no two edge arcs share a nondegenerate subarc.  Since the perturbation
+is confined to the chosen corridor, no crossing outside the listed local disks
+is changed.  Hence the result is an ordinary polygonal drawing \(D'\), proving
+(R3).
+
+It remains to count crossings.  The old crossing \(x\) disappears because the
+new arc bypasses \(x\) in \(\Delta_x\).  Every old crossing represented by
+\(X_B\), namely every crossing on the relative interior of \(B\) with the
+remaining drawing, disappears because the subarc \(B\) has been removed.  All
+crossings outside the redrawn corridor remain unchanged.  The only new
+crossings occur in the disks around points of \(X_A\), and the construction
+creates at most one such crossing for each point of \(X_A\).  Therefore the
+new crossing count plus the removed \(|X_B|\) crossings and the removed
+crossing \(x\) is at most the old crossing count plus the \(|X_A|\) possible
+new crossings:
+\[
+  |D'.\mathrm{crossingSet}|+|X_B|+1
+    \le |D.\mathrm{crossingSet}|+|X_A|.
+\]
+This is (R4).  The argument is symmetric in the two adjacent edge arcs, so the
+same construction applies with \(\alpha\) and \(\beta\) interchanged.
+\end{proof}

@@ -4,31 +4,79 @@ crossing count is \(\operatorname{cr}(G)\), as defined in
 \(\noderef{CrossingNumber}\), and in which no two adjacent edges cross.
 \end{lemma}
 \begin{proof}
-By the definition of crossing number in \(\noderef{CrossingNumber}\), choose an
-ordinary polygonal drawing \(D\) of \(G\) whose crossing count is
-\(\operatorname{cr}(G)\).  Among all such crossing-minimal drawings, choose one
-with the fewest adjacent-edge crossings.
+By \(\noderef{CrossingNumberAttained}\), the set of ordinary polygonal drawings
+of \(G\) has a crossing-count minimizer, and every ordinary drawing has
+crossing count at least \(\operatorname{cr}(G)\).  Among all ordinary drawings
+whose crossing count is \(\operatorname{cr}(G)\), choose one, call it \(D\),
+with the fewest adjacent-edge crossings.  Such a choice is possible because
+the preceding sentence gives at least one crossing-minimal drawing and the
+adjacent-edge crossing count is a natural number.
 
 Suppose, for a contradiction, that adjacent edges \(e=uv\) and \(f=uw\) cross
-at an interior point.  Parametrize their two polygonal arcs from the common
-endpoint \(u\).  Choose a crossing point \(x\) between these two arcs for which
-the sum of the two parameters is minimal.  Let \(A\) and \(B\) be the initial
-subarcs from \(u\) to \(x\).  Minimality of the parameter sum implies that
-\(A\cap B=\{u,x\}\), so \(A\cup B\) is a simple polygonal bigon.
+at an interior point.  Parametrize their two polygonal arcs
+\(\alpha\) and \(\beta\) from the common endpoint \(u\).  The set of crossing
+points between these two polygonal arcs is finite, because it is contained in
+the finite crossing set of \(D\).  Choose a crossing point
+\(x=\alpha(s)=\beta(t)\) for which \(s+t\) is minimal.  Let \(A\) and \(B\) be
+the initial subarcs from \(u\) to \(x\).  We claim that
+\[
+  A\cap B=\{u,x\}.
+\]
+The points \(u\) and \(x\) are certainly in the intersection.  Conversely, if
+there were another point \(z\in A\cap B\), then \(z\) could not be a
+nonincident vertex, because ordinary drawings have no vertex in an edge
+relative interior; it could not belong to a shared nondegenerate subarc,
+because ordinary drawings exclude such subarcs.  Hence \(z\) would be an
+interior intersection point of \(\alpha\) and \(\beta\).  Its two parameters
+would be at most \(s\) and \(t\), and at least one would be strictly smaller
+unless \(z=x\).  This contradicts the minimality of \(s+t\).  Thus
+\(A\cup B\) is a simple polygonal bigon.
 
-Let \(a\) be the number of crossings, other than \(x\), on the relative
+Let \(a\) be the number of crossings, other than \(x\), involving the relative
 interior of \(A\) with edge portions not contained in \(B\), and define \(b\)
-symmetrically for the relative interior of \(B\).  If \(a\le b\), take a point
-\(y\) on \(f\) just after \(x\) and replace the part of \(f\) from \(u\) to
-\(y\) by a polygonal arc running very close to \(A\) and bypassing \(x\).  The
-replacement avoids all vertices except \(u\), avoids the old arc except at the
-prescribed endpoints, and after an arbitrarily small perturbation is again an
-ordinary drawing.  It creates at most the \(a\) crossings corresponding to the
-old crossings on \(A\), while the crossing \(x\) and the \(b\) crossings on the
-old subarc of \(B\) disappear.  Thus the total crossing count changes by at
-most \(a-b-1\le -1\), contradicting the crossing-minimality of \(D\).
+symmetrically for the relative interior of \(B\).  More explicitly, after a
+short outgoing subarc \(B^+\) is chosen below, let \(H\) be the finite union of
+all edge portions other than the relative interiors of \(A\), \(B\), and
+\(B^+\), together with all vertex points not equal to \(u\).  Let \(X_A\) and
+\(X_B\) be the finite crossing sets of the relative interiors of \(A\) and
+\(B\) with \(H\); then \(a=|X_A|\) and \(b=|X_B|\).
 
-If \(b<a\), the same rerouting argument with the roles of \(A\) and \(B\)
-interchanged again lowers the crossing count.  Both cases are impossible, so
-the chosen crossing-minimal drawing has no adjacent-edge crossings.
+If \(a\le b\), choose a point \(y\) on \(f\) immediately after \(x\), so close
+to \(x\) that the subarc \(B^+\) of \(\beta\) from \(x\) to \(y\) contains no
+vertex and no crossing point of \(D\) except \(x\).  This is possible because
+only finitely many vertices and crossing points lie on \(\beta\).  The
+hypotheses just verified are exactly the bigon hypotheses of
+\(\noderef{BigonReroute}\).  Applying that lemma to reroute the old subarc
+\(B\cup B^+\) along the side of \(A\) gives an ordinary drawing \(D'\) of the
+same graph satisfying
+\[
+  |D'.\mathrm{crossingSet}|+b+1
+    \le |D.\mathrm{crossingSet}|+a .
+\]
+Since \(a\le b\), this implies
+\[
+  |D'.\mathrm{crossingSet}|+1\le |D.\mathrm{crossingSet}|,
+\]
+so \(D'\) has strictly fewer crossings than \(D\).  But
+\(|D.\mathrm{crossingSet}|=\operatorname{cr}(G)\), while
+\(\noderef{CrossingNumberAttained}\) says that every ordinary drawing of \(G\)
+has at least \(\operatorname{cr}(G)\) crossings.  This contradiction rules out
+the case \(a\le b\).
+
+If \(b<a\), apply the symmetric assertion of \(\noderef{BigonReroute}\), now
+rerouting the corresponding initial part of \(e\) along the side of \(B\).
+The same count gives
+\[
+  |D'.\mathrm{crossingSet}|+a+1
+    \le |D.\mathrm{crossingSet}|+b,
+\]
+and \(b<a\) again implies
+\(|D'.\mathrm{crossingSet}|<|D.\mathrm{crossingSet}|\), contradicting the
+minimality property supplied by \(\noderef{CrossingNumberAttained}\).
+
+Both alternatives \(a\le b\) and \(b<a\) are impossible.  Hence no adjacent
+edge pair crosses in \(D\).  By the definition of the adjacent-edge crossing
+count in \(\noderef{OrdinaryPolygonalDrawing}\), the adjacent-edge crossing
+count of \(D\) is therefore \(0\).  This \(D\) is crossing-minimal and has no
+adjacent crossings, as required.
 \end{proof}
