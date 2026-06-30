@@ -3,6 +3,7 @@ import Tablet.ComplementComponent
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.FinitePolygonalPerturbation
 import Tablet.ClosedPolygonalPathEvenIntersections
+import Tablet.PolygonalPathIntersectionMultiplicity
 import Tablet.SimpleClosedPolygonalCurveComplementOpen
 import Tablet.SimpleClosedCurveAsFinitePolygonalSet
 

@@ -34,16 +34,19 @@ with endpoints fixed and with the finite polygonal presentation of \(J\)
 provided by \(\noderef{SimpleClosedCurveAsFinitePolygonalSet}\) as the finite
 polygonal set.  We may assume that the perturbed path still runs from \(b\) to
 \(a\), stays in \(\mathbb R^2\setminus J\), and is in general position with
-\(J\).
+that finite presentation of \(J\).
 
 Concatenate this perturbed path with the transverse segment \(\tau\).  The
 result is a closed polygonal path.  It is in general position with the finite
 polygonal presentation of \(J\): the perturbed portion is in general position
 and avoids \(J\), while \(\tau\) has exactly one transverse intersection with
-the chosen edge and no other contact with the curve.  Hence the closed path
-meets \(J\) in exactly one point, namely \(x\).  This contradicts
-\(\noderef{ClosedPolygonalPathEvenIntersections}\), which says that a closed
-polygonal path in general position with a simple closed polygonal curve has an
-even number of intersections with it.  Thus the components containing
-\(L(J)\) and \(R(J)\) are distinct.
+the chosen edge and no other contact with the curve.  Hence the intersection
+multiplicity from \(\noderef{PolygonalPathIntersectionMultiplicity}\) is
+exactly \(1\): the perturbed portion contributes no summand, and the segment
+\(\tau\) contributes one relative-interior crossing with one listed segment of
+the presentation of \(J\).  This contradicts
+\(\noderef{ClosedPolygonalPathEvenIntersections}\), which says that the same
+multiplicity must be even for a closed polygonal path in general position with
+a finite polygonal presentation of a simple closed polygonal curve.  Thus the
+components containing \(L(J)\) and \(R(J)\) are distinct.
 \end{proof}

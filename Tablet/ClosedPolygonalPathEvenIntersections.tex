@@ -1,45 +1,64 @@
 \begin{lemma}
 Let \(J\) be a simple closed polygonal curve, and let \(K\) be a finite
 polygonal presentation of the same carrier.  If a closed polygonal path
-\(\Gamma\) is in general position with \(K\), then the number of intersection
-points \(\Gamma\cap J\) is even.
+\(\Gamma\) is in general position with \(K\), then the intersection
+multiplicity \(N(\Gamma,K)\) from
+\(\noderef{PolygonalPathIntersectionMultiplicity}\) is even.
 \end{lemma}
 \begin{proof}
-The finite polygonal presentation \(K\) subdivides \(J\) into finitely many
-nondegenerate segments whose intersections occur only at listed endpoints, as
-specified in \(\noderef{FinitePolygonalSet}\).  General position in
+The finite polygonal presentation \(K\) supplies finitely many listed
+nondegenerate segments whose pairwise intersections occur only at listed
+points, by \(\noderef{FinitePolygonalSet}\).  Since \(K\) has the same carrier
+as the simple closed polygonal curve \(J\), these listed segments are a
+subdivision of the chosen polygonal curve.  General position in
 \(\noderef{PolygonalPathInGeneralPosition}\) says that no vertex of
 \(\Gamma\) lies on \(K\), no listed point of \(K\) lies on \(\Gamma\), no
-segment of \(\Gamma\) overlaps a segment of \(K\), and every intersection
-between segment interiors is transverse.  Since \(J\) is simple, each
-intersection point of \(\Gamma\) with \(J\) occurs on a unique segment of the
-chosen presentation of \(J\).  Thus the ordinary cardinality of
-\(\Gamma\cap J\) agrees with the intersection multiplicity used for closed
-polygonal paths.
+segment of \(\Gamma\) overlaps a listed segment of \(K\), and every
+relative-interior intersection is transverse and finite.  Thus
+\(N(\Gamma,K)\) is exactly the paper's intersection count over the chosen
+segment occurrences: repeated traversals by \(\Gamma\) remain separate
+summands, while endpoint contacts are excluded.
 
-It remains to prove that this multiplicity is even.  Write the closed
-polygonal path \(\Gamma\) as a cyclic list of directed segments
-\([a_i,a_{i+1}]\).  Choose a point \(z\) which lies on none of the finitely
-many lines determined by a segment of \(\Gamma\) and a segment of \(K\), and
-also on none of the finitely many lines through two vertices of the polygonal
-curve.  Then each triangle \(T_i\) with vertices \(z,a_i,a_{i+1}\) is
-nondegenerate after omitting zero-length path segments, and its boundary is in
-general position with \(J\).
+Remove zero-length pieces from the polygonal decomposition of \(\Gamma\).  If
+no nondegenerate piece remains, every summand in \(N(\Gamma,K)\) is zero and
+the result is immediate.  Otherwise write the remaining closed cyclic list of
+vertices as
+\[
+  a_0,a_1,\ldots,a_m=a_0 ,
+\]
+with each segment \([a_i,a_{i+1}]\) nondegenerate and with repeated visits to
+the same geometric point kept as repeated entries in the list.
 
-For a nondegenerate triangle \(T\), a line segment of \(J\) can enter the
-interior of \(T\) only by crossing \(\partial T\), and it must leave by
-crossing \(\partial T\) again unless it ends on \(\partial T\).  The generic
-choice of \(z\) and the general-position hypotheses exclude endpoint
-intersections and tangencies, so each segment of \(J\) contributes an even
-number of crossings with \(\partial T\).  Summing over the finitely many
-segments of \(J\), the total \(N(\partial T,J)\) is even.
+Choose a point \(z\) outside the finite union of forbidden points and lines
+used in the paper: \(z\) is not on \(K\); no radial segment \([z,a_i]\)
+contains a listed point of \(K\); no radial segment overlaps a listed segment
+of \(K\); every triangle \(T_i=\triangle(z,a_i,a_{i+1})\) is nondegenerate;
+and every intersection of a radial segment with a listed segment of \(K\) is
+transverse and occurs in the relative interiors of both segments.  Only
+finitely many lines and points are excluded, so such a \(z\) exists.
 
-Now sum these even numbers over the fan of triangles \(T_i\).  Every radial
-side \([z,a_i]\) appears in the boundaries of exactly two adjacent triangles,
-so its intersections with \(J\) are counted twice and cancel modulo \(2\).
-The only sides appearing an odd number of times are the original segments of
-\(\Gamma\).  Therefore the intersection multiplicity
-\(N(\Gamma,J)\) is congruent modulo \(2\) to a sum of even numbers, hence is
-even.  By the first paragraph this multiplicity is exactly
-\(|\Gamma\cap J|\), proving the asserted evenness.
+For each \(i\), the boundary \(\partial T_i\) meets the closed curve \(J\)
+evenly in the same multiplicity sense.  Indeed, parametrize \(J\) once around
+the curve, using the segment subdivision supplied by \(K\).  The inverse image
+of the interior of \(T_i\) is an open subset of the parameter circle.  The
+generic choices above and the general-position hypotheses imply that the
+boundary-intersection preimage is finite, with no intersection at a vertex of
+\(J\) or of \(T_i\).  Hence that open subset is either the whole circle or a
+finite disjoint union of open intervals.  In the first case the boundary count
+is zero.  In the second case its endpoints are exactly the parameter values at
+which \(J\) crosses \(\partial T_i\), and the multiplicity count records those
+parameter values, not just their geometric images.  Therefore
+\(N(\partial T_i,K)\) is twice the number of such intervals and is even.
+
+Now sum the even integers \(N(\partial T_i,K)\) over all \(i\), modulo \(2\).
+Each radial side \([z,a_i]\) appears in exactly the two adjacent triangle
+boundaries \(\partial T_{i-1}\) and \(\partial T_i\).  Thus every
+relative-interior intersection contributed by a radial side is counted twice
+and cancels modulo \(2\), even when the same vertex \(a_i\) occurs more than
+once in the closed path.  The only sides left with odd total occurrence are
+the original nondegenerate segment occurrences \([a_i,a_{i+1}]\) of
+\(\Gamma\).  By the definition of
+\(\noderef{PolygonalPathIntersectionMultiplicity}\), their remaining
+contribution is exactly \(N(\Gamma,K)\).  Hence \(N(\Gamma,K)\equiv 0
+\pmod 2\), so \(N(\Gamma,K)\) is even.
 \end{proof}

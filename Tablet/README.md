@@ -41,6 +41,7 @@
 | PolygonalJordanSeparation | proof | - | open |
 | PolygonalPath | definition | - | closed |
 | PolygonalPathInGeneralPosition | definition | - | closed |
+| PolygonalPathIntersectionMultiplicity | definition | - | closed |
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | open |
 | PolygonalSideStrips | definition | - | closed |
 | PolygonallyPathConnected | definition | - | closed |
@@ -58,4 +59,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 21/53 closed
+**Summary:** 22/54 closed
