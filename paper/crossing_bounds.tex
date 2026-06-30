@@ -1,0 +1,613 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{array}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Self-contained proofs of crossing-lemma applications},
+  pdfauthor={}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+
+\DeclareMathOperator{\crn}{cr}
+\DeclareMathOperator{\intt}{int}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\partial}
+\newcommand{\cl}{\overline}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\relint}{\operatorname{relint}}
+
+\title{Self-contained Proofs of the Crossing Lemma and Three Discrete-geometric Applications}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove, in one place, the crossing lemma, the Szemer\'edi--Trotter incidence bound for points and lines, its rich-line corollary, and the Spencer--Szemer\'edi--Trotter unit-distance bound.  The paper is intentionally explicit about the planar topology behind the graph-theoretic argument.  The low-level material includes polygonal paths, perturbation into general position, the polygonal Jordan curve theorem, edge sides and face degrees for plane drawings, Euler's formula, and the planar edge bound.  Circular-arc drawings are reduced to ordinary polygonal drawings before the crossing lemma is applied.
+\end{abstract}
+
+\tableofcontents
+
+\section{Main statements}
+
+All graphs are finite.  Unless a graph is explicitly called a multigraph, it is simple: it has no loops and no parallel edges.  The geometric statements are trivial when the point set is empty; in the proofs we say explicitly when this case is being set aside.  A drawing and its crossing number are defined in Section~\ref{sec:drawings}.
+
+\begin{theorem}[Crossing lemma]\label{thm:crossing-lemma}
+Let $G$ be a simple graph with $n\ge1$ vertices and $e$ edges.  If $e\ge 4n$, then
+\[
+   \crn(G)\ge \frac{e^3}{100n^2}.
+\]
+\end{theorem}
+
+\begin{theorem}[Point-line incidences]\label{thm:ST}
+There is an absolute constant $C$ such that, for every set $P$ of $n$ points and every set $L$ of $\ell$ lines in the Euclidean plane, the number
+\[
+   I(P,L)=\abs{\{(p,\lambda)\in P\times L:p\in \lambda\}}
+\]
+of incidences satisfies
+\[
+   I(P,L)\le C\bigl((n\ell)^{2/3}+n+\ell\bigr).
+\]
+\end{theorem}
+
+\begin{theorem}[Rich lines]\label{thm:rich-lines}
+There is an absolute constant $C$ such that, whenever $2\le k\le \sqrt n$, the number of lines containing at least $k$ points from a set of $n$ points in the Euclidean plane is at most
+\[
+   C\frac{n^2}{k^3}.
+\]
+\end{theorem}
+
+\begin{theorem}[Unit distances]\label{thm:unit-distances}
+There is an absolute constant $C$ such that every set of $n$ points in the Euclidean plane determines at most
+\[
+   C n^{4/3}
+\]
+unit distances.
+\end{theorem}
+
+The proof order is this.  Section~\ref{sec:topology} proves the polygonal plane-topology facts needed later.  Section~\ref{sec:drawings} defines ordinary drawings and proves the planar edge bound.  Section~\ref{sec:linear-crossing} obtains the linear crossing inequality.  Section~\ref{sec:crossing-proof} proves Theorem~\ref{thm:crossing-lemma}.  Sections~\ref{sec:incidences} and~\ref{sec:unit-proof} prove the three geometric consequences.
+
+\section{Polygonal topology in the plane}\label{sec:topology}
+
+The topological arguments below are confined to finite polygonal sets.  This is enough for straight-line drawings.  The circular arcs in the unit-distance proof are converted to polygonal drawings by Lemma~\ref{lem:circular-polygonal}.
+
+\subsection{Polygonal paths and finite polygonal sets}
+
+A \emph{polygonal path} is a continuous map $\gamma:[0,1]\to\R^2$ for which there are numbers
+\[
+0=t_0<t_1<\cdots<t_m=1
+\]
+such that $\gamma$ is affine on every interval $[t_{i-1},t_i]$.  Its image is a finite union of compact line segments.  It is a \emph{polygonal arc} if $\gamma$ is injective.  It is a \emph{closed polygonal path} if $\gamma(0)=\gamma(1)$.  It is a \emph{simple closed polygonal curve} if it is closed and injective on $[0,1)$.
+
+A \emph{finite polygonal set} is a finite union of points and compact line segments.  After subdividing its segments at all intersection points and endpoints, it may be regarded as a finite one-dimensional cell complex.
+
+\begin{lemma}[Positive separation]\label{lem:positive-separation}
+If $A,B\subset\R^2$ are nonempty compact disjoint sets, then $\dist(A,B)>0$.
+\end{lemma}
+
+\begin{proof}
+The continuous function $(a,b)\mapsto \norm{a-b}$ attains its minimum on the compact set $A\times B$.  Since $A\cap B=\varnothing$, the minimum is positive.
+\end{proof}
+
+
+\begin{lemma}[Polygonal collars of polygonal arcs]\label{lem:arc-collar}
+Let $\alpha$ be a polygonal arc.  For every compact set $F\subset\R^2$ disjoint from $\alpha([0,1])$, there is a neighborhood of the relative interior $\alpha((0,1))$, disjoint from $F$ and from sufficiently small endpoint disks, with the following structure.  After suppressing redundant collinear subdivision points and subdividing $\alpha$ at its bends, the neighborhood is obtained from small disks around the interior bends and thin rectangles around the straight subsegments between them.  Removing the open arc $\alpha((0,1))$ from this neighborhood leaves exactly two connected side strips.  If the arc is oriented, these side strips are called the left and right sides of the arc.
+\end{lemma}
+
+\begin{proof}
+If $F\ne\varnothing$, let $\eta<\dist(\alpha([0,1]),F)/3$; if $F=\varnothing$, choose any $\eta>0$.  All collar pieces will be chosen inside the $\eta$-neighborhood of the arc.  Distinct non-adjacent subsegments of the subdivided arc are compact and disjoint, hence have positive pairwise distances.  Around each interior bend choose a disk meeting only the two incident subsegments, and choose the disks pairwise disjoint; choose disjoint endpoint disks as well.  On the parts of the subsegments outside those disks, choose sufficiently thin perpendicular rectangles.  The resulting union has the asserted local product form over the open arc.  The two side strips are connected through the bend disks because, inside such a disk, the two incident radial subarcs divide the disk into exactly two sectors, and the left sides of the two oriented incident subsegments lie in one sector while the right sides lie in the other.
+\end{proof}
+
+\begin{lemma}[Open connected sets are polygonally connected]\label{lem:open-polygonally-connected}
+Let $U\subset\R^2$ be open.  Every connected component of $U$ is polygonally path connected.
+\end{lemma}
+
+\begin{proof}
+Fix $x\in U$, and let $R_x$ be the set of points of $U$ that can be joined to $x$ by a polygonal path in $U$.  If $y\in R_x$, choose $r>0$ with $B(y,r)\subset U$; every point of $B(y,r)$ is joined to $y$ by a straight segment, so $B(y,r)\subset R_x$.  Thus $R_x$ is open in $U$.  The same argument applied to every point of $U\setminus R_x$ shows that $U\setminus R_x$ is open in $U$.  Hence $R_x$ is a union of connected components of $U$, and the claim follows.
+\end{proof}
+
+\begin{definition}[General position]\label{def:general-position}
+Two polygonal paths are in \emph{general position} if no vertex of either path lies on the other path, no two non-degenerate constituent segments overlap in a non-degenerate segment, and every intersection point lies in the relative interiors of one segment from each path, where the supporting lines are distinct.  In particular, their intersection set is finite.
+
+A polygonal path is in \emph{general position with a finite polygonal set} $K$ if, after $K$ is written as a finite union of isolated points and non-degenerate segments and all intersections among those segments have been made vertices by subdivision, the path has no vertex on $K$, contains no isolated point of $K$ in the relative interior of one of its segments, has no non-degenerate segment overlap with a segment of $K$, and every intersection with a segment of $K$ is a transverse interior--interior intersection.  Further subdividing $K$, or subdividing the path away from its intersections with $K$, does not change the condition.
+\end{definition}
+
+\begin{lemma}[Polygonal perturbation inside an open set]\label{lem:general-position-perturb}
+Let $K$ be a finite polygonal set, let $U\subset\R^2$ be open, and let $\gamma$ be a polygonal path in $U$.  Suppose the endpoints of $\gamma$ lie in $U\setminus K$.  For every $\delta>0$ there is a polygonal path $\gamma'$ in $U$, with the same endpoints as $\gamma$, whose image lies in the $\delta$-neighborhood of $\gamma([0,1])$ and which is in general position with $K$.  If a compact set $A\subset U^c$ is specified, then $\gamma'$ avoids $A$.
+\end{lemma}
+
+\begin{proof}
+Subdivide the segments occurring in a finite representation of $K$ at all mutual intersection points and at all endpoints.  Thus $K$ is represented by a finite list of isolated points and a finite list of non-degenerate closed segments whose intersections, if any, occur only at common endpoints; include all these endpoints among the listed points.  If $\gamma$ is constant, then its single point lies in $U\setminus K$, and the constant path has no non-degenerate segment intersections with $K$; take $\gamma'=\gamma$.  Hence assume $\gamma$ is nonconstant.  Choose a subdivision, inserting dummy subdivision points if necessary so that $m\ge2$,
+\[
+0=t_0<t_1<\cdots<t_m=1
+\]
+and open disks $B_i$, $1\le i\le m$, such that $\gamma([t_{i-1},t_i])\subset B_i$, each $B_i$ is convex, $\cl B_i\subset U$, and each $B_i$ has diameter less than $\delta/3$.  Refining the subdivision if necessary, choose open neighborhoods $W_i$ of $q_i=\gamma(t_i)$, with $W_0=\{q_0\}$ and $W_m=\{q_m\}$ understood as fixed choices, such that $W_i\subset B_i\cap B_{i+1}$ for $1\le i<m$ and such that replacing each interior vertex $q_i$ by any point of $W_i$ keeps the new $i$th segment inside $B_i$ and within distance $\delta$ of the old segment.
+
+We choose the new vertices inductively.  Suppose the previous new vertex is $a$, and suppose $x\in W_i$ is a candidate for the next one.  For a fixed segment $S=[r,s]$ of $K$, the segment $[a,x]$ fails to be in general position with $S$ only if one of the following finite list of conditions holds: $x$ lies on the supporting line of $S$; $x$ lies on the line through $a$ parallel to $S$; $x$ lies on the line through $a$ and a listed endpoint of $S$; or $x$ lies on $K$.  These conditions respectively cover segment overlap, non-transverse intersection, intersection at an endpoint of a subdivided segment of $K$, and a new path vertex on $K$.  For a fixed listed isolated point $r$ of $K$, the condition that $[a,x]$ pass through $r$ is again the condition that $x$ lie on the line through $a$ and $r$.  At the last step we impose the same conditions on the final segment from the last chosen interior vertex to the fixed endpoint $q_m$.
+
+Thus, at each choice, the forbidden candidates form a finite union of lines and segments.  Such a set has empty interior in the open neighborhood $W_i$, so an allowed candidate exists.  The polygonal path obtained by joining consecutive chosen vertices lies in $U$, because every segment lies in one of the convex disks $B_i$.  Its endpoints are the original endpoints, and its image lies in the prescribed $\delta$-neighborhood.  The finite avoidance conditions ensure that no vertex of either complex lies on the other, no non-degenerate segment overlaps a segment of $K$, and every intersection with a segment of $K$ is a transverse interior--interior intersection.  Hence the new path is in general position with $K$.  Since the path is contained in $U$, it avoids every compact set $A\subset U^c$.
+\end{proof}
+
+
+\subsection{Parity for closed polygonal paths}
+
+For the parity lemmas it is important to count intersections with the multiplicity coming from a chosen polygonal decomposition, not merely as points of the two images.  If two closed polygonal paths $\Gamma_1,\Gamma_2$ are in general position and have non-degenerate segment decompositions $s_1,\ldots,s_m$ and $t_1,\ldots,t_q$, define
+\[
+   N(\Gamma_1,\Gamma_2)=
+   \sum_{i=1}^m\sum_{j=1}^q
+   \abs{\relint(s_i)\cap\relint(t_j)}.
+\]
+General position implies that this is finite.  Repeated traversals are counted repeatedly.  When a polygonal path $\Gamma$ is in general position with the boundary of a triangle $T$, $N(\Gamma,\bd T)$ is defined in the same way, using the three sides of $T$.
+
+\begin{lemma}[A closed path meets a triangle boundary evenly]\label{lem:triangle-even}
+Let $\Gamma$ be a closed polygonal path in general position with the boundary $\bd T$ of a non-degenerate triangle $T$.  Then $N(\Gamma,\bd T)$ is even.
+\end{lemma}
+
+\begin{proof}
+Parametrize $\Gamma$ by a circle, with the chosen segment decomposition.  The inverse image of $\intt(T)$ is an open subset of that circle.  Since $\Gamma$ has finitely many segment pieces and is in general position with the three sides of $T$, the boundary-intersection preimage is finite and no intersection occurs at a vertex of $\Gamma$ or of $T$.  Hence the inverse image of $\intt(T)$ is either the whole circle or a finite disjoint union of open intervals.  In the first case $N(\Gamma,\bd T)=0$.  In the second case, the interval endpoints are exactly the parameter values at which $\Gamma$ crosses $\bd T$.  Counting those parameter values is the same as counting $N(\Gamma,\bd T)$, because a repeated visit to the same geometric point has a distinct parameter value and must be counted again.  Thus the count is twice the number of intervals.
+\end{proof}
+
+\begin{lemma}[Even intersection of closed polygonal paths]\label{lem:closed-even}
+Let $\Gamma_1$ and $\Gamma_2$ be closed polygonal paths in general position.  Then $N(\Gamma_1,\Gamma_2)$ is even.
+\end{lemma}
+
+\begin{proof}
+Remove zero-length pieces from a polygonal parametrization of $\Gamma_1$.  If no non-degenerate piece remains, then $N(\Gamma_1,\Gamma_2)=0$ and there is nothing to prove.  Otherwise write the consecutive vertices as $a_0,a_1,\ldots,a_m=a_0$.  Choose a point $z$ outside a finite union of forbidden lines and points so that $z\notin\Gamma_2$, no radial segment $[z,a_i]$ contains a vertex of $\Gamma_2$, no radial segment overlaps a segment of $\Gamma_2$, every triangle with vertices $z,a_i,a_{i+1}$ is non-degenerate, and all intersections of the radial segments with $\Gamma_2$ are transverse.  These requirements exclude only finitely many lines and points.  Let $T_i$ be the triangle with vertices $z,a_i,a_{i+1}$.
+
+We count intersections with $\Gamma_2$ modulo $2$, with multiplicity over the displayed list of triangles and over the segment decomposition of $\Gamma_2$.  By Lemma~\ref{lem:triangle-even}, $N(\Gamma_2,\bd T_i)$ is even for each $i$.  Summing over $i$, each radial side $[z,a_i]$ appears in exactly the two triangle boundaries $\bd T_{i-1}$ and $\bd T_i$; hence all radial contributions cancel modulo $2$, including repeated vertices.  The remaining sides are precisely the constituent segments of $\Gamma_1$, counted with their occurrences in the closed path.  Since the two closed paths are in general position, no intersection occurs at a vertex of either path, so these remaining contributions are exactly $N(\Gamma_1,\Gamma_2)$ modulo $2$.  Therefore $N(\Gamma_1,\Gamma_2)\equiv0\pmod2$.
+\end{proof}
+
+\subsection{The polygonal Jordan curve theorem}
+
+\begin{lemma}[Polygonal Jordan curve theorem]\label{thm:polygonal-jordan}
+Let $J\subset\R^2$ be the image of a simple closed polygonal curve.  Then $\R^2\setminus J$ has exactly two connected components.  One is bounded and one is unbounded.  Both are polygonally path connected.  Moreover, if $U_{\rm in}$ and $U_{\rm out}$ are the bounded and unbounded components, then
+\[
+   \bd U_{\rm in}=\bd U_{\rm out}=J.
+\]
+\end{lemma}
+
+\begin{proof}
+Orient $J$ and write its oriented edges cyclically as $e_i=[v_i,v_{i+1}]$, $i\in\mathbb Z/m\mathbb Z$, after subdividing so that two non-consecutive edges are disjoint and consecutive edges meet only at their common endpoint.
+
+First define the two local sides.  At an interior point of an oriented edge, a small disk is cut by the edge into a left and a right half-disk.  Along an edge, the left half-disks are connected through a thin rectangle on the left side, and similarly on the right.  At a vertex $v_i$, a sufficiently small disk meets $J$ in exactly the two incident radial subarcs.  The complement of those two subarcs in the disk has two sectors; the left side of $e_{i-1}$ and the left side of $e_i$ lie in one sector, and the two right sides lie in the other.  Thus all left local sides lie in one connected open subset of $\R^2\setminus J$, denoted $L(J)$, and all right local sides lie in one connected open subset, denoted $R(J)$.
+
+The sets $L(J)$ and $R(J)$ lie in distinct components.  Choose an interior point $x$ of one edge and a short segment $\tau$ crossing that edge transversely at $x$, with endpoints $a\in L(J)$ and $b\in R(J)$ and with $\tau\cap J=\{x\}$.  If $a$ and $b$ were in the same component of $\R^2\setminus J$, Lemma~\ref{lem:open-polygonally-connected} would give a polygonal path $\beta$ from $b$ to $a$ in $\R^2\setminus J$.  By Lemma~\ref{lem:general-position-perturb}, perturb $\beta$ with endpoints fixed, still avoiding $J$, so that the closed path $\beta\cup\tau$ is in general position with $J$.  Its intersection multiplicity with $J$ is $N(\beta\cup\tau,J)=1$, coming from the single transverse crossing of $\tau$ at $x$, contradicting Lemma~\ref{lem:closed-even}.  Hence the two side sets are in different components.
+
+Now let $p\notin J$.  Choose a direction vector $u$ such that the ray $\rho(t)=p+tu$, $t\ge0$, contains no vertex of $J$, is not parallel to any edge of $J$, and has only transverse intersections with edge interiors.  All but finitely many directions have these properties.  If $\rho$ does not meet $J$, then $p$ is connected by the ray to points arbitrarily far from $J$.  Since $J$ is compact, the complement of a sufficiently large closed disk is connected and contained in a single unbounded component of $\R^2\setminus J$.  That unbounded component contains one of the local side sets: after a rotation, take a vertex with unique maximal first coordinate; a small sector on the side of increasing first coordinate is disjoint from $J$ and contains a ray to infinity.
+
+If $\rho$ does meet $J$, let $q$ be its first intersection point.  The choice of $u$ puts $q$ in the relative interior of an edge.  The initial segment from $p$ to a point just before $q$ is disjoint from $J$, and that point just before $q$ lies on either the left or the right local side of the edge.  Therefore $p$ belongs to a component containing $L(J)$ or to a component containing $R(J)$.
+
+Thus there are at most two components, and the first part showed that there are at least two.  Outside a large disk the complement is connected, so exactly one component is unbounded and the other is bounded.  Lemma~\ref{lem:open-polygonally-connected} gives polygonal path connectivity of both components.
+
+Finally, every point of $J$ is in the boundary of both components by the local half-disk or two-sector description.  Conversely, any point outside $J$ lies in the open set $\R^2\setminus J$ and has a small disk contained in one component, so it is not a boundary point of the other.  Hence both boundaries are exactly $J$.
+\end{proof}
+
+\begin{lemma}[Attaching a pendant polygonal arc]\label{lem:pendant-arc}
+Let $A\subset\R^2$ be compact, and suppose $\R^2\setminus A$ is polygonally path connected.  Let $\sigma$ be a polygonal arc such that $\sigma\cap A$ is exactly one endpoint of $\sigma$.  Then $\R^2\setminus(A\cup\sigma)$ is polygonally path connected.
+\end{lemma}
+
+\begin{proof}
+Let $p,q\in\R^2\setminus(A\cup\sigma)$.  Choose a polygonal path $\alpha$ from $p$ to $q$ in $\R^2\setminus A$.  By Lemma~\ref{lem:general-position-perturb}, perturb $\alpha$ with endpoints fixed, still in $\R^2\setminus A$, so that it avoids the attachment point $\sigma\cap A$ and meets $\sigma$ only in finitely many transverse intersections.  Around each geometric intersection point choose a closed disk disjoint from $A$, disjoint from all other chosen disks, and meeting $\sigma$ as a straight diameter.  If one branch of $\alpha$ crosses $\sigma$ in the disk, replace that crossing piece by a two-segment polygonal detour in one of the two half-disks.  If several branches of $\alpha$ pass through the same intersection point, make the same replacement for each branch, using very small nested detours in the two half-disks; since only finitely many branches are involved, these detours may be chosen to preserve the order in which the path enters and leaves the disk and to avoid $\sigma$.  These finitely many replacements remove all intersections with $\sigma$ and keep the path disjoint from $A$.  The resulting polygonal path lies in $\R^2\setminus(A\cup\sigma)$.
+\end{proof}
+
+\section{Plane graph drawings}\label{sec:drawings}
+
+\subsection{Ordinary drawings and crossing number}
+
+\begin{definition}[Ordinary polygonal drawing]\label{def:ordinary-drawing}
+Let $G=(V,E)$ be a finite loopless graph.  An \emph{ordinary polygonal drawing} $D$ of $G$ in $\R^2$ consists of:
+\begin{enumerate}[label=\textup{(D\arabic*)}]
+  \item an injective placement of the vertices in $\R^2$;
+  \item for every edge $uv\in E$, a polygonal arc with endpoints at the placed vertices $u$ and $v$;
+  \item no vertex image lies in the relative interior of an edge arc;
+  \item no three edge interiors meet at one point;
+  \item every intersection of two edge interiors is transverse, and no two edge arcs share a non-degenerate subarc.
+\end{enumerate}
+The number of crossings of $D$, denoted $\crn(D)$, is the number of intersection points of relative interiors of pairs of edge arcs.  Intersections between adjacent edges away from their common endpoint are counted.  The \emph{crossing number} $\crn(G)$ is the minimum of $\crn(D)$ over all ordinary polygonal drawings $D$ of $G$.
+\end{definition}
+
+Every finite loopless graph has an ordinary polygonal drawing.  Place all graph vertices as distinct points.  Draw the edges one at a time.  When the earlier edges have already been drawn polygonally and the next edge has endpoints $u$ and $v$, choose an auxiliary point $z$ outside the following finite union of forbidden sets: all graph vertices and all existing bend points; all existing edge segments; the line through $u$ and $v$; every line through $u$ or through $v$ and a graph vertex different from that endpoint, an existing bend point, or an existing crossing point; and, for every existing edge segment $S$, the lines through $u$ and through $v$ parallel to the supporting line of $S$.  Then the two-segment arc $[u,z]\cup[z,v]$ is injective, avoids all non-incident vertices, has no overlapping segment with an earlier edge, has only transverse intersections with earlier edge interiors, and passes through no earlier crossing point.  Thus no triple crossing is introduced.  Since a finite union of lines and segments has empty interior in $\R^2$, a permissible $z$ exists at each step.  Consequently the set of possible crossing counts is a nonempty subset of the nonnegative integers, so the minimum in Definition~\ref{def:ordinary-drawing} exists.
+
+
+\begin{lemma}[Rerouting one side of a polygonal bigon]\label{lem:bigon-reroute}
+Let an ordinary drawing contain two adjacent edge arcs $\alpha$ and $\beta$ with common endpoint $u$.  Suppose $x$ is an interior crossing point such that, if $A$ and $B$ are the subarcs of $\alpha$ and $\beta$ from $u$ to $x$, then $A\cap B=\{u,x\}$.  Let $y$ be a point of $\beta$ immediately after $x$, chosen so close to $x$ that the subarc $B^+$ of $\beta$ from $x$ to $y$ contains no vertex and no crossing except $x$.  Let $H$ be the finite union of all edge portions other than the relative interiors of $A$, $B$, and $B^+$, together with all vertex points not equal to $u$.  If the relative interior of $A$ has $a$ crossings with $H$, then the subarc $B\cup B^+$ of $\beta$ may be replaced by a polygonal arc $B'$ from $u$ to $y$ such that:
+\begin{enumerate}[label=\textup{(R\arabic*)}]
+  \item $B'$ is disjoint from $A$ except at $u$ and is disjoint from the old subarc $B\cup B^+$ except at $u$ and $y$;
+  \item $B'$ avoids all graph vertices other than $u$ and is disjoint from the remaining part of the edge containing $\beta$ except at the endpoint $y$;
+  \item the number of crossings involving the relative interior of $B'$ is at most $a$;
+  \item after an arbitrarily small perturbation near the finitely many new crossings, the resulting drawing is ordinary.
+\end{enumerate}
+The same assertion holds with $\alpha$ and $\beta$ interchanged.
+\end{lemma}
+
+\begin{proof}
+The set $A\cup B$ is a simple closed polygonal curve.  Choose a closed disk $\Delta_x$ centered at $x$ so small that it contains no vertex, contains no crossing other than $x$, and meets only the two crossing branches of $\alpha$ and $\beta$, each as a straight diameter.  Choose $y$ on the branch of $\beta$ leaving $x$ away from $u$, inside $\Delta_x$.
+
+Choose one of the two side strips of the open arc $A$ from Lemma~\ref{lem:arc-collar}; take it so thin that, outside small endpoint disks around $u$ and $x$ and outside small disks around the finitely many crossings of $A$ with $H$, it is disjoint from $B$, from all vertices, and from $H$.  This is possible by positive separation of finitely many compact disjoint pieces.
+
+At each crossing of $A$ with an edge portion of $H$ other than the remaining part of the edge containing $\beta$, choose a small disk in which the two participating arcs are straight diameters and no other edge portion appears.  A close copy of $A$ through this disk crosses that edge portion once.  If the crossing of $A$ is with the remaining part of the edge containing $\beta$, route the copy around that branch inside the disk; this creates no self-intersection of the redrawn edge and creates no crossing.  Thus the number of crossings created in all such disks is at most the number $a$ of crossings originally on $A$.
+
+In a small disk around the vertex $u$, the incident edge germs are finitely many radial arcs.  Since no two incident edges share an initial segment, there is a sector adjacent to the germ of $A$ on the chosen side containing no other germ.  Start $B'$ inside that sector.  In the disk $\Delta_x$, do not pass through $x$; instead connect the close copy of $A$ to the point $y$ by a short polygonal detour inside one of the two quadrants between the branch of $A$ and the outgoing branch of $\beta$ that is free of other edge portions.  This bypasses the old crossing point $x$.
+
+The corridor just described is a finite union of rectangles, bend disks, and crossing disks.  Away from the prescribed endpoints $u$ and $y$, choose the new arc in each piece by the same finite-avoidance construction as in Lemma~\ref{lem:general-position-perturb}, with endpoints fixed on the adjacent pieces and with the finite polygonal set consisting of $H$, $A$, and the old part of $\beta$ that is not being replaced.  The initial and terminal pieces are constrained to meet this forbidden set only at $u$ and $y$, respectively.  At disks corresponding to crossings of $A$ with $H$, the prescribed local model is either one transverse crossing, or no crossing when the portion of $H$ is the remaining part of the edge containing $\beta$.  The perturbation is made inside the same disks and tubes, so it cannot create crossings outside the listed local models.  The concatenation is therefore a polygonal arc from $u$ to $y$ satisfying the stated disjointness requirements and creating at most $a$ crossings.
+\end{proof}
+
+\begin{lemma}[Removing adjacent crossings]\label{lem:no-adjacent-minimal}
+Let $G$ be a finite loopless graph.  There is a crossing-minimal ordinary drawing of $G$ in which no two adjacent edges cross.
+\end{lemma}
+
+\begin{proof}
+Among all ordinary drawings with $\crn(G)$ crossings, choose one $D$ with the fewest adjacent-edge crossings.  Suppose adjacent edges $e=uv$ and $f=uw$ cross at an interior point.  Parametrize their arcs $\alpha$ and $\beta$ from the common endpoint $u$.  Choose a crossing point $x=\alpha(s)=\beta(t)$ for which $s+t$ is minimal.  Then the subarcs $A=\alpha([0,s])$ and $B=\beta([0,t])$ meet exactly in $u$ and $x$; otherwise an earlier intersection would have smaller parameter sum.  Thus $A\cup B$ is a simple closed polygonal curve.
+
+Let $a$ be the number of crossings, other than $x$, involving the relative interior of $A$ and any edge portion not contained in $B$.  Let $b$ be the analogous number for the relative interior of $B$.  If $a\le b$, apply Lemma~\ref{lem:bigon-reroute}: choose a point $y$ on $f$ immediately after $x$ and redraw the portion of $f$ from $u$ to $y$ close to $A$, bypassing $x$.  The old crossings on $A$ remain, at most $a$ new crossings are created by the replacement, while the crossing $x$ and the $b$ crossings formerly on the relative interior of $B$ disappear.  The total crossing number therefore changes by at most $a-b-1\le -1$, contradicting the minimality of $D$.
+
+If $b<a$, the symmetric rerouting redraws the corresponding portion of $e$ close to $B$ and again lowers the total crossing number.  Hence the chosen crossing-minimal drawing has no adjacent-edge crossings.
+\end{proof}
+
+\subsection{From geometric arcs to ordinary polygonal drawings}
+
+The incidence proof uses straight segments, and the unit-distance proof uses circular arcs.  The next lemma permits us to count pairwise intersections in such a geometric drawing and then replace it by an ordinary polygonal drawing without increasing the count.
+
+\begin{lemma}[Polygonal replacement for finite geometric-arc drawings]\label{lem:circular-polygonal}
+Let a finite graph be drawn with vertices as distinct points and edges as simple line segments or circular arcs.  Suppose no vertex lies in the relative interior of an edge, no two edge arcs share a non-degenerate subarc, and the following number $N$ is finite: for every point common to the interiors of exactly $r$ edge arcs, count $\binom r2$, and sum over all such points.  Then the graph has an ordinary polygonal drawing with at most $N$ crossings.  Consequently its crossing number is at most $N$.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be the finite set consisting of all graph vertices and all interior intersection points of the given arcs.  Choose pairwise disjoint closed disks around the points of $X$.  The disks are chosen so small that a vertex disk meets only arcs incident with that vertex, and each such arc meets the boundary of the disk once; an intersection disk centered at a point common to $r$ edge interiors meets exactly those $r$ arc branches, and each branch enters and leaves the disk once.  This is possible because the relevant arcs are finitely many compact line segments or circular arcs: two such arcs have only finitely many common points unless they share a non-degenerate subarc, and such sharing has been excluded.  Thus, outside the listed set $X$, the remaining arc pieces are pairwise disjoint.
+
+After deleting the interiors of these disks from the geometric arcs, the remaining subarcs are compact and pairwise disjoint.  By positive separation, choose pairwise disjoint thin polygonal tubes around them.  Inside each tube replace the corresponding subarc by a polygonal chain with the same two boundary endpoints.  No crossings are introduced in the tubes.
+
+Inside a vertex disk, join the incident boundary points to the vertex by short polygonal spokes in the cyclic order inherited from the original arcs; choose the spokes so that they meet only at the vertex.  Inside an interior-intersection disk through which $r$ branches pass, join the $2r$ boundary points in the prescribed $r$ pairs by polygonal chains.  For example, after an affine identification of the disk with a round disk, start with the straight chords for the prescribed pairs and then perturb them arbitrarily slightly, with boundary endpoints fixed, to remove overlaps and triple interior intersections.  Two such chains meet in at most one point.  Hence the disk contributes at most $\binom r2$ crossings.  Since the disks and tubes are disjoint, the total number of crossings in the polygonal drawing is at most the stated sum $N$.
+\end{proof}
+
+\subsection{Faces, darts, and face degrees}
+
+A drawing with no crossings is called a \emph{plane drawing}.  Its image is denoted $|D|$.  A \emph{face} is a connected component of $\R^2\setminus |D|$.
+
+Let $D$ be a plane drawing of a graph $G$.  A \emph{dart} is an oriented edge.  If $d=(u,v)$ is a dart, its reverse dart is denoted $\bar d=(v,u)$.  By Lemma~\ref{lem:arc-collar}, the oriented edge arc of $d$ has a left side strip and a right side strip.  The left side strip is connected and lies in a unique face; denote this face by $F_L(d)$.
+
+At a vertex $v$, the incident edge germs have a cyclic order by their polar angles in a sufficiently small disk around $v$.  For a dart $d=(u,v)$, define $\phi(d)$ as follows.  Arrive at $v$ along the reverse germ $\bar d=(v,u)$ and leave $v$ along the first incident germ encountered after a positive clockwise turn; if the reverse germ is the only incident germ at $v$, this means returning to that same germ after a full turn.  This defines a permutation $\phi$ of the set of darts.
+
+\begin{lemma}[The dart successor preserves the incident face]\label{lem:successor-face}
+For every dart $d$ in a plane drawing,
+\[
+   F_L(\phi(d))=F_L(d).
+\]
+Consequently, for each face $F$, the set $\{d:F_L(d)=F\}$ is a union of orbits of $\phi$.
+\end{lemma}
+
+\begin{proof}
+Let $d=(u,v)$.  Choose a disk around $v$ so small that it meets the drawing only in the radial germs of edges incident with $v$.  In that punctured disk, the sector swept when turning clockwise from the reverse germ $\bar d$ to the germ $\phi(d)$ is disjoint from the drawing and connects a point on the left side of $d$ near $v$ to a point on the left side of $\phi(d)$ near $v$.  Thus these two side points are in the same component of $\R^2\setminus |D|$.
+\end{proof}
+
+\begin{definition}[Face degree]\label{def:face-degree}
+For a face $F$ of a plane drawing, define
+\[
+   \deg(F)=\abs{\{d:\text{$d$ is a dart and } F_L(d)=F\}}.
+\]
+Equivalently, $\deg(F)$ counts edge sides incident with $F$, with a bridge counted twice if both of its sides lie in the same face.
+\end{definition}
+
+\begin{lemma}[Sum of face degrees]\label{lem:sum-face-degrees}
+If a finite plane drawing has $e$ edges, then
+\[
+   \sum_F \deg(F)=2e,
+\]
+where the sum is over all faces.
+\end{lemma}
+
+\begin{proof}
+Every edge gives exactly two darts, and every dart has exactly one incident left-side face.  Thus the faces partition the set of darts according to $F_L(d)$.
+\end{proof}
+
+\begin{lemma}[No face of degree less than three in a simple connected graph]\label{lem:face-degree-lower}
+Let $G$ be a simple connected graph with $n\ge3$ vertices and a plane drawing.  Then every face has degree at least $3$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:successor-face}, the darts incident with a fixed face are a union of orbits of $\phi$.
+
+An orbit of length $1$ would consist of a dart $d=(u,v)$ with $\phi(d)=d$.  But $\phi(d)$ has tail $v$, while $d$ has tail $u$; hence $u=v$, a loop, impossible in a simple graph.
+
+An orbit of length $2$ consists of darts $d=(u,v)$ and $d'$, with $\phi(d)=d'$ and $\phi(d')=d$.  Since $d'$ has tail $v$ and $\phi(d')=d$ has tail equal to the head of $d'$, the dart $d'$ must go from $v$ to $u$.  If $d'$ belongs to a different edge from $d$, then there are two parallel edges joining $u$ and $v$, impossible.  Therefore $d'=\bar d$ is the reverse dart of the same edge.  The equality $\phi(d)=\bar d$ implies that $v$ has no incident germ other than this edge germ, so $\deg_G(v)=1$; similarly $\phi(\bar d)=d$ implies $\deg_G(u)=1$.  Since $G$ is connected, the graph would consist of the single edge $uv$ and would have $n=2$, contrary to $n\ge3$.
+
+Thus every orbit has length at least $3$.  Since the dart set of a face is a union of such orbits, every nonempty face has degree at least $3$.  Each face is incident with some edge side unless the graph has no edges; the latter is impossible for connected $n\ge3$ if one applies this lemma in the planar edge-bound proof after first observing that the edgeless case is trivial.  Hence all faces under consideration have degree at least $3$.
+\end{proof}
+
+\subsection{Euler's formula and the planar edge bound}
+
+\begin{lemma}[A plane tree has one face]\label{lem:tree-one-face}
+If $T$ is a finite tree with a plane polygonal drawing, then $\R^2\setminus |T|$ is polygonally path connected.  Equivalently, the drawing has exactly one face.
+\end{lemma}
+
+\begin{proof}
+Induct on the number of edges.  For a single vertex $x$, any two points of $\R^2\setminus\{x\}$ can be joined polygonally in the complement: use the straight segment unless it contains $x$, and in that exceptional case use two segments through a point not lying on either of the two lines determined by $x$ and the endpoints.  If $T$ has at least one edge, choose a leaf $v$ and let $e$ be its incident edge.  Let $T'=T-v-e$.  By induction $\R^2\setminus |T'|$ is polygonally path connected.  The drawn edge $e$ is a polygonal arc attached to $|T'|$ at exactly one endpoint.  Lemma~\ref{lem:pendant-arc} implies that adding this pendant arc does not disconnect the complement.
+\end{proof}
+
+\begin{lemma}[Deleting a non-bridge merges exactly two faces]\label{lem:delete-nonbridge}
+Let $G$ be a connected graph with a plane drawing, and let $e$ be an edge that is not a bridge.  Then the two local sides of $e$ lie in two distinct faces of $G$.  After deleting $e$, those two faces merge into one face and every other old face is unchanged.  Equivalently, if $G-e$ has finitely many faces, then adding $e$ back splits one face into two and increases the face count by one.  In particular, when the face counts are finite,
+\[
+   f(G-e)=f(G)-1.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $e$ is not a bridge, the endpoints of $e$ are connected by a path in $G-e$.  Remove loops from that path in the usual way: whenever a vertex repeats, delete the closed subwalk between two consecutive occurrences.  The result is a simple path between the endpoints of $e$.  Together with the drawn edge $e$ it gives a polygonal simple closed curve $C$; in the case where the path has one edge, this curve is just the union of two internally disjoint arcs with the same endpoints.  By Lemma~\ref{thm:polygonal-jordan}, the two sides of any interior point of the drawn edge $e$ lie in different components of $\R^2\setminus |C|$.  Since $|C|\subset |G|$, every path in $\R^2\setminus |G|$ is also a path in $\R^2\setminus |C|$, so the two sides of $e$ lie in distinct faces of $G$.
+
+Let $F_1$ and $F_2$ be the two faces incident with the two local sides of $e$; we have just shown that $F_1\ne F_2$.  Deleting $e$ adds the relative interior of its arc to the complement.  A small rectangle crossing $e$ at an interior point connects $F_1$ to $F_2$ through the deleted arc, so these two faces lie in one face of $G-e$.
+
+No other old face can merge with them or with another old face.  To prove this, take points $p,q$ lying in old faces of $G$, and suppose that a polygonal path $\pi$ joins $p$ to $q$ in $\R^2\setminus |G-e|$.  The endpoints are not on the deleted edge.  Apply Lemma~\ref{lem:general-position-perturb} in the open set $\R^2\setminus |G-e|$, with the deleted edge arc as the finite polygonal set, and with endpoints fixed.  We may therefore assume that $\pi$ meets the relative interior of the deleted edge only finitely many times and transversely, and avoids the endpoints of $e$.
+
+Between two consecutive meetings with the deleted edge, the path lies in a single face of the original drawing of $G$.  At each meeting it passes locally from one of $F_1,F_2$ to the other, because only those two faces are incident with an interior point of $e$.  Thus any path in the new complement can identify old faces only by alternating between $F_1$ and $F_2$.  All other old faces remain separate.  Hence exactly $F_1$ and $F_2$ merge when $e$ is deleted, and the equivalent face-count statements follow.
+\end{proof}
+
+\begin{proposition}[Euler formula for connected plane graphs]\label{prop:euler}
+Let $G$ be a connected graph with $n$ vertices and $e$ edges in a plane polygonal drawing.  Then the drawing has finitely many faces.  If $f$ denotes this number, then
+\[
+   n-e+f=2.
+\]
+\end{proposition}
+
+\begin{proof}
+We prove finiteness of the face set and the formula simultaneously by induction on $e$.  If $G$ is a tree, then $e=n-1$ and Lemma~\ref{lem:tree-one-face} gives exactly one face.  Hence $n-e+f=n-(n-1)+1=2$.
+
+If $G$ is not a tree, then it contains a cycle; any edge on that cycle is not a bridge.  Choose such an edge $a$.  Then $G-a$ is connected and has $n$ vertices and $e-1$ edges.  By the induction hypothesis, its drawing has finitely many faces, say $f'$, and
+\[
+   n-(e-1)+f'=2.
+\]
+Lemma~\ref{lem:delete-nonbridge}, applied to the drawing of $G$ and then read in the equivalent direction of adding $a$ back to $G-a$, says that adding $a$ splits one face into two and leaves all other faces unchanged.  Thus $G$ has finitely many faces and $f=f'+1$.  Substituting gives
+\[
+   n-e+f=n-e+(f'+1)=n-(e-1)+f'=2.
+\]
+\end{proof}
+
+\begin{proposition}[Planar edge bound]\label{prop:planar-edge-bound}
+Let $G$ be a simple graph with $n\ge3$ vertices and a crossing-free plane drawing.  If $G$ is connected and has $e$ edges, then
+\[
+   e\le 3n-6.
+\]
+Consequently every possibly disconnected simple plane graph with $n$ vertices has at most $3n$ edges.
+\end{proposition}
+
+\begin{proof}
+Assume first that $G$ is connected.  If $e=0$, the bound is trivial for $n\ge3$.  Otherwise every face is incident with at least one dart, so Lemmas~\ref{lem:sum-face-degrees} and~\ref{lem:face-degree-lower} give
+\[
+   3f\le \sum_F \deg(F)=2e.
+\]
+Euler's formula gives $f=2-n+e$.  Hence
+\[
+   3(2-n+e)\le2e,
+\]
+and therefore $e\le3n-6$.
+
+For a disconnected simple plane graph, apply the connected bound to every component with at least three vertices.  A component with one vertex has no edge, and a component with two vertices has at most one edge.  In every case the number of edges in a component is at most three times its number of vertices.  Summing over components gives $e\le3n$.
+\end{proof}
+
+\section{The linear crossing inequality}\label{sec:linear-crossing}
+
+\begin{proposition}[Linear crossing inequality]\label{prop:linear-crossing}
+For every simple graph $G$ with $n$ vertices and $e$ edges,
+\[
+   \crn(G)\ge e-3n.
+\]
+\end{proposition}
+
+\begin{proof}
+Take a crossing-minimal ordinary drawing $D$ of $G$ with no adjacent-edge crossings, as supplied by Lemma~\ref{lem:no-adjacent-minimal}.  Choose a set $S\subseteq E(G)$ that meets every crossing point: for each crossing point, choose one of the two edges crossing there, and then discard repetitions.  Then $\abs S\le\crn(D)$.  Delete the edges in $S$.  The remaining graph $G'$ has at least $e-\crn(D)$ edges and inherits a crossing-free drawing.  By Proposition~\ref{prop:planar-edge-bound}, $G'$ has at most $3n$ edges.  Thus
+\[
+   e-\crn(D)\le3n.
+\]
+Since $\crn(D)=\crn(G)$, the result follows.
+\end{proof}
+
+\section{Proof of the crossing lemma}\label{sec:crossing-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crossing-lemma}]
+Let $G$ have $n$ vertices and $e\ge4n$ edges.  Let $D$ be a crossing-minimal drawing with no adjacent-edge crossings, as in Lemma~\ref{lem:no-adjacent-minimal}, and write $C=\crn(G)=\crn(D)$.  Every crossing in $D$ is therefore between two edges with four distinct endpoints.
+
+Set
+\[
+   p=\frac{4n}{e}.
+\]
+Then $0<p\le1$.  Choose a random vertex subset $X\subseteq V(G)$ by including each vertex independently with probability $p$.  Let $G_X$ be the induced subgraph on $X$, and let $D_X$ be the drawing inherited from $D$.
+
+Let $v_X$, $e_X$, and $c_X$ be the number of vertices, edges, and crossings in $D_X$.  Then
+\[
+   \mathbb E[v_X]=pn,\qquad \mathbb E[e_X]=p^2e.
+\]
+Each crossing of $D$ survives exactly when its four endpoints are selected, so
+\[
+   \mathbb E[c_X]=p^4C.
+\]
+For every outcome $X$, Proposition~\ref{prop:linear-crossing} applied to $G_X$ gives
+\[
+   e_X-3v_X\le \crn(G_X)\le c_X.
+\]
+Taking expectations,
+\[
+   p^2e-3pn\le p^4C.
+\]
+Substituting $p=4n/e$ gives
+\[
+   p^2e-3pn=\frac{16n^2}{e}-\frac{12n^2}{e}=\frac{4n^2}{e},
+   \qquad
+   p^4=\frac{256n^4}{e^4}.
+\]
+Therefore
+\[
+   C\ge\frac{4n^2/e}{256n^4/e^4}=\frac{e^3}{64n^2}\ge\frac{e^3}{100n^2}.
+\]
+\end{proof}
+
+\section{Incidences and rich lines}\label{sec:incidences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ST}]
+Let $P$ be a set of $n$ points and let $L_0$ be a set of $\ell_0$ lines.  If $n=0$ or $\ell_0=0$, the assertion is immediate.  Discard the lines incident to no point of $P$, and call the remaining set $L$; write $\ell=\abs L$.  The incidence count is unchanged and $\ell\le\ell_0$.
+
+For each line $\lambda\in L$, list the points of $P\cap\lambda$ in their linear order along $\lambda$.  Whenever two points are consecutive in this order, join them by the straight segment between them.  Let $G$ be the graph with vertex set $P$ and with all these consecutive-pair edges.
+
+The graph is simple, since two distinct points determine at most one line.  If $\lambda$ contains $r_\lambda\ge1$ points of $P$, it contributes $r_\lambda-1$ edges.  Thus, writing $I=I(P,L_0)=I(P,L)$ and $e=\abs{E(G)}$,
+\[
+   I=\sum_{\lambda\in L}r_\lambda
+    =\sum_{\lambda\in L}(r_\lambda-1)+\ell
+    =e+\ell.
+\]
+The straight-line drawing just constructed has at most one pairwise interior intersection for each unordered pair of lines.  If many lines are concurrent at one point, that point contributes one crossing for each pair of edge interiors through it, still no more than the number of unordered pairs of lines.  By Lemma~\ref{lem:circular-polygonal},
+\[
+   \crn(G)\le \binom{\ell}{2}\le\ell^2.
+\]
+If $e<4n$, then $I=e+\ell<4n+\ell_0$.  If $e\ge4n$, Theorem~\ref{thm:crossing-lemma} gives
+\[
+   \frac{e^3}{100n^2}\le\crn(G)\le\ell^2\le\ell_0^2,
+\]
+so
+\[
+   e\le100^{1/3}n^{2/3}\ell_0^{2/3}.
+\]
+In both cases,
+\[
+   I\le C\bigl((n\ell_0)^{2/3}+n+\ell_0\bigr)
+\]
+for an absolute constant $C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rich-lines}]
+Let $P$ be an $n$-point set, and let $L$ be the set of lines containing at least $k$ points of $P$, where $2\le k\le\sqrt n$.  Write $\ell=\abs L$.  Construct the same consecutive-pair graph as in the proof of Theorem~\ref{thm:ST}, using only the lines in $L$.  Each line contributes at least $k-1$ edges, so
+\[
+   e\ge\ell(k-1).
+\]
+As before, $\crn(G)\le\ell^2$.
+
+If $e<4n$, then
+\[
+   \ell(k-1)<4n.
+\]
+Since $k\ge2$, we have $k-1\ge k/2$, and since $k\le\sqrt n$, we have $n/k\le n^2/k^3$.  Therefore
+\[
+   \ell<\frac{4n}{k-1}\le\frac{8n}{k}\le\frac{8n^2}{k^3}.
+\]
+If $e\ge4n$, Theorem~\ref{thm:crossing-lemma} gives
+\[
+   \frac{\ell^3(k-1)^3}{100n^2}
+   \le \frac{e^3}{100n^2}
+   \le \crn(G)
+   \le \ell^2.
+\]
+For $\ell>0$, cancellation of $\ell^2$ yields
+\[
+   \ell\le\frac{100n^2}{(k-1)^3}\le\frac{800n^2}{k^3}.
+\]
+The case $\ell=0$ is trivial.  This proves the asserted bound.
+\end{proof}
+
+\section{Unit distances}\label{sec:unit-proof}
+
+Let $P\subset\R^2$ be a set of $n$ points.  If $n=0$, there is nothing to prove, so assume $n\ge1$.  A \emph{unit distance} is an unordered pair $\{p,q\}\subset P$ with $\norm{p-q}=1$.  Let $u$ be the number of unit distances.
+
+For each $p\in P$, let
+\[
+   C_p=\{x\in\R^2:\norm{x-p}=1\}
+\]
+be the unit circle centered at $p$, and put
+\[
+   r_p=\abs{P\cap C_p}.
+\]
+Then
+\[
+   \sum_{p\in P} r_p=2u,
+\]
+because each unit pair $\{p,q\}$ is counted once by $q\in C_p$ and once by $p\in C_q$.
+
+For every $p$ with $r_p\ge3$, list the points of $P\cap C_p$ in cyclic order around $C_p$ and join cyclically consecutive points by the corresponding closed circular arc whose relative interior contains no point of $P\cap C_p$.  Discard all circles with $r_p\le2$.  Let $A$ be the total number of remaining circular arcs.  Then
+\[
+   A=\sum_{p:r_p\ge3} r_p
+     \ge \sum_{p\in P}r_p-2n
+     =2u-2n.
+\]
+These arcs define a multigraph on vertex set $P$.  Between any fixed two distinct vertices $a,b\in P$, at most two such arcs can occur: a center $p$ producing an arc from $a$ to $b$ must satisfy
+\[
+   \norm{p-a}=\norm{p-b}=1,
+\]
+and the two unit circles centered at $a$ and $b$ meet in at most two points.  Hence, after keeping just one arc between any pair of vertices, we obtain a simple graph $G$ with
+\[
+   e=\abs{E(G)}\ge \frac A2\ge u-n.
+\]
+
+The selected arcs lie on the $n$ unit circles $C_p$.  Two distinct unit circles intersect in at most two points.  Arcs on the same circle have disjoint relative interiors because they join cyclically consecutive points.  At a point where $r$ selected arcs have that point in their relative interiors, those arcs lie on $r$ distinct circles, and the contribution $\binom r2$ is exactly the number of unordered pairs of those circles.  Summing over unordered pairs of circles therefore bounds the total pairwise interior-intersection count by
+\[
+   2\binom n2<n^2,
+\]
+and we shall use the weaker bound $2n^2$.  Lemma~\ref{lem:circular-polygonal} gives
+\[
+   \crn(G)\le2n^2.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:unit-distances}]
+With $G$ as above, $e\ge u-n$ and $\crn(G)\le2n^2$.  If $e<4n$, then
+\[
+   u\le e+n<5n\le5n^{4/3}
+\]
+for $n\ge1$.  If $e\ge4n$, Theorem~\ref{thm:crossing-lemma} gives
+\[
+   \frac{e^3}{100n^2}\le\crn(G)\le2n^2,
+\]
+so
+\[
+   e\le200^{1/3}n^{4/3}.
+\]
+Since $u\le e+n$, we get
+\[
+   u\le(200^{1/3}+1)n^{4/3}
+\]
+for $n\ge1$.  Enlarging the constant handles the empty set.  Thus the number of unit distances is at most $Cn^{4/3}$ for an absolute constant $C$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{ACNS}
+M.~Ajtai, V.~Chv\'atal, M.~M. Newborn, and E.~Szemer\'edi,
+\emph{Crossing-free subgraphs},
+Annals of Discrete Mathematics \textbf{12} (1982), 9--12.
+
+\bibitem{Leighton}
+F.~T. Leighton,
+\emph{Complexity Issues in VLSI},
+MIT Press, Cambridge, MA, 1983.
+
+\bibitem{Szekely}
+L.~A. Sz\'ekely,
+\emph{Crossing numbers and hard Erd\H{o}s problems in discrete geometry},
+Combinatorics, Probability and Computing (1993), 1--10.
+
+\bibitem{ST}
+E.~Szemer\'edi and W.~T. Trotter,
+\emph{Extremal problems in discrete geometry},
+Combinatorica \textbf{3} (1983), 381--392.
+
+\bibitem{SST}
+J.~Spencer, E.~Szemer\'edi, and W.~T. Trotter,
+\emph{Unit distances in the Euclidean plane},
+in \emph{Graph Theory and Combinatorics}, Academic Press, London, 1984, 293--308.
+
+\end{thebibliography}
+
+\end{document}
