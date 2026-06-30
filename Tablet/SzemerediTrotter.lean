@@ -1,6 +1,7 @@
 import Tablet.IsAffineLine
 import Tablet.LineIncidences
 import Tablet.CrossingLemma
+import Tablet.PolygonalReplacementForGeometricArcs
 
 open scoped Real
 

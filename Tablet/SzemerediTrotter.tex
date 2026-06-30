@@ -8,7 +8,154 @@ points in \(\mathbb{R}^2\) and every finite set \(L\) of affine lines in
 where \(I(P,L)\) is the incidence count of \(\noderef{LineIncidences}\).
 \end{theorem}
 \begin{proof}
-SKETCH:
-This is Theorem~\(\mathrm{ST}\) from the paper. Discard lines with no incident point, build the consecutive-pair graph along each remaining line, observe that \(I=e+|L|\), bound the drawing crossings by \(|L|^2\), and apply the crossing lemma when \(e\ge 4|P|\); the complementary case \(e<4|P|\) is immediate.
-The crossing lemma used in the large-edge case is \(\noderef{CrossingLemma}\).
+We prove the estimate with the absolute constant \(C=5\).  Let
+\(P\) be a finite point set, let \(L_0\) be the given finite set of affine
+lines, put \(n=|P|\) and \(\ell_0=|L_0|\), and write
+\[
+  I=I(P,L_0)=\operatorname{LineIncidences}(P,L_0),
+\]
+where the incidence count is the one defined in \(\noderef{LineIncidences}\)
+and affine line means \(\noderef{IsAffineLine}\).  If \(n=0\), then there are
+no pairs \((p,\lambda)\in P\times L_0\), so \(I=0\).  If \(\ell_0=0\), then
+there are again no such pairs, so \(I=0\).  In either case the right hand side
+of the desired inequality is nonnegative, and the claim follows.  Henceforth
+assume \(n>0\) and \(\ell_0>0\).
+
+Discard from \(L_0\) every line incident to no point of \(P\), and denote the
+remaining set by \(L\); put \(\ell=|L|\).  A discarded line contributes no pair
+to the product count in \(\noderef{LineIncidences}\), so
+\[
+  I(P,L_0)=I(P,L).
+\]
+Also \(L\subseteq L_0\), hence \(\ell\le\ell_0\).  For each
+\(\lambda\in L\), let
+\[
+  P_\lambda=\{p\in P:p\in\lambda\}, \qquad r_\lambda=|P_\lambda|.
+\]
+By the definition of \(L\), \(r_\lambda\ge1\).
+
+We next build the consecutive-pair graph.  Because \(\lambda\) is an affine
+line in the sense of \(\noderef{IsAffineLine}\), it is nonempty and its
+direction subspace has dimension \(1\).  Choose a point \(a_\lambda\in\lambda\)
+and a nonzero vector \(v_\lambda\) spanning its direction.  Every
+\(p\in\lambda\) is uniquely expressible as
+\[
+  p=a_\lambda+t(p)v_\lambda
+\]
+for a real scalar \(t(p)\).  Order the finite set \(P_\lambda\) by these
+scalars.  Whenever two points are consecutive in this order, place an
+unordered edge between them.  Let \(G\) be the graph with vertex set \(P\) and
+with all these consecutive-pair edges.
+
+The graph is simple.  No edge is a loop, because consecutive points in the
+ordered list of \(P_\lambda\) are distinct.  Suppose that two lines
+\(\lambda,\mu\in L\) produced the same unordered edge with distinct endpoints
+\(p,q\in P\).  Then both affine lines contain \(p\) and \(q\).  Since
+\(p\ne q\), the vector \(q-p\) is nonzero and lies in the direction subspace
+of each line.  Each direction subspace is one-dimensional, so both directions
+are exactly the span of \(q-p\).  Both affine subspaces also contain \(p\), and
+therefore both are \(p+\mathbb{R}(q-p)\).  Hence \(\lambda=\mu\).  Thus no two
+distinct lines create the same edge, and within one ordered list each
+consecutive unordered pair occurs only once.
+
+For a fixed \(\lambda\), the ordered set \(P_\lambda\) has \(r_\lambda\)
+points and therefore contributes exactly \(r_\lambda-1\) edges.  The preceding
+paragraph shows that these contributions are disjoint over different lines.
+If \(e=|E(G)|\), then
+\[
+  e=\sum_{\lambda\in L}(r_\lambda-1).
+\]
+On the other hand, by \(\noderef{LineIncidences}\),
+\[
+  I=I(P,L)=\sum_{\lambda\in L} r_\lambda .
+\]
+Since every retained line has \(r_\lambda\ge1\), subtracting one from each
+summand gives
+\[
+  I=\sum_{\lambda\in L} r_\lambda
+   =\sum_{\lambda\in L}(r_\lambda-1)+\ell
+   =e+\ell .
+\]
+
+Draw this graph by straight segments.  The vertex placement sends each vertex
+\(p\in P\) to the same point \(p\in\mathbb{R}^2\), hence is injective.  The
+edge created by consecutive points \(p,q\in P_\lambda\) is represented by the
+closed segment \([p,q]\), with relative interior the open segment
+\((p,q)\).  The segment is nondegenerate because \(p\ne q\), and its endpoints
+are exactly the placed endpoints of the edge.  Thus every edge is one of the
+straight-segment arcs allowed in \(\noderef{GeometricArcDrawing}\).
+
+We verify the remaining hypotheses of \(\noderef{GeometricArcDrawing}\).  No
+placed vertex lies in the relative interior of an edge.  Indeed, the open
+segment between consecutive points \(p,q\in P_\lambda\) is contained in
+\(\lambda\).  If a point \(x\in P\) lay in that open segment, then
+\(x\in P_\lambda\) and its scalar \(t(x)\) would lie strictly between
+\(t(p)\) and \(t(q)\), contradicting the consecutiveness of \(p\) and \(q\).
+
+No two distinct edge carriers share a nondegenerate subarc.  If their
+supporting lines are distinct, then a common nondegenerate subarc would contain
+two distinct points lying on both lines; the uniqueness-of-a-line argument
+from the simplicity proof would force the two supporting lines to be equal.
+If their supporting line is the same \(\lambda\), then the two carriers are
+closed intervals between consecutive points in one linear order.  Distinct
+such intervals have disjoint relative interiors and meet, if at all, only in a
+common endpoint.  Thus they cannot contain a common nondegenerate subarc.
+Finally, the set of interior intersection points is finite: there are finitely
+many edges; two edges on the same supporting line have disjoint relative
+interiors; and two edges on distinct supporting lines have at most one common
+point.  Taking exactly these finitely many interior intersection points as the
+recorded set gives a finite geometric-arc drawing \(D\) of \(G\).
+
+Let \(N=D.\mathrm{localPairCount}\), the local pair-count appearing in
+\(\noderef{GeometricArcDrawing}\).  We claim that
+\[
+  N\le \binom{\ell}{2}\le \ell^2 .
+\]
+For every local pair counted by \(N\), choose an interior intersection point
+\(x\) and an unordered pair of distinct edge interiors passing through \(x\).
+The two edges cannot have the same supporting line, since edges on one
+supporting line have disjoint relative interiors.  Send this local pair to the
+unordered pair of its two supporting lines in \(L\).  This map is injective:
+for a fixed unordered pair \(\{\lambda,\mu\}\) of distinct affine lines, the
+two lines have at most one common point; and at that point each of
+\(\lambda\) and \(\mu\) contains at most one consecutive segment whose relative
+interior contains the point, because the consecutive segments on one line have
+disjoint relative interiors.  Therefore the unordered pair of supporting lines
+determines both the intersection point and the two edges.  Hence the number of
+local pairs is at most the number of unordered pairs of lines in \(L\), namely
+\(\binom{\ell}{2}\), and this is at most \(\ell^2\).
+
+Applying \(\noderef{PolygonalReplacementForGeometricArcs}\) to the
+geometric-arc drawing \(D\) gives an ordinary polygonal drawing of the same
+finite simple graph \(G\) and, in particular,
+\[
+  \operatorname{cr}(G)\le N\le \ell^2\le \ell_0^2 .
+\]
+
+It remains to estimate \(I=e+\ell\).  First suppose \(e<4n\).  Then
+\[
+  I=e+\ell<4n+\ell_0
+   \le 5\bigl((n\ell_0)^{2/3}+n+\ell_0\bigr),
+\]
+because \((n\ell_0)^{2/3}\ge0\), \(n\ge0\), and \(\ell_0\ge0\).
+
+Now suppose \(e\ge4n\).  Since \(n>0\), the graph has at least one vertex, so
+\(\noderef{CrossingLemma}\) applies to \(G\).  Together with the crossing
+number bound just proved, it gives
+\[
+  \frac{e^3}{100n^2}\le \operatorname{cr}(G)\le\ell_0^2 .
+\]
+Multiplying by the positive number \(100n^2\) and taking real cube roots gives
+\[
+  e\le 100^{1/3} n^{2/3}\ell_0^{2/3}
+    =100^{1/3}(n\ell_0)^{2/3}.
+\]
+Since \(100^{1/3}<5\), we have
+\[
+  I=e+\ell
+   \le 5(n\ell_0)^{2/3}+\ell_0
+   \le 5\bigl((n\ell_0)^{2/3}+n+\ell_0\bigr).
+\]
+
+The two cases cover all possibilities, so \(C=5\) proves the theorem.
 \end{proof}
