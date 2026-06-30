@@ -10,85 +10,150 @@ Jordan local-side data.
 Use the cyclic edge presentation in \(\noderef{SimpleClosedPolygonalCurve}\).
 For each edge arc, use the finite vertex list in \(\noderef{PolygonalArc}\) and
 subdivide at all listed bends, deleting only redundant collinear subdivision
-points.  This gives a finite cyclic family of nondegenerate straight
-subsegments.  Consecutive subsegments meet exactly at their common endpoint:
+points.  This produces a finite cyclic list of nondegenerate directed straight
+subsegments.  Consecutive subsegments meet exactly in their common endpoint:
 inside one edge arc this is the adjacent-segment condition in
 \(\noderef{PolygonalArc}\), and at the passage from an edge arc to its
-successor this is the adjacent-endpoint and adjacent-intersection data in
+successor it is the adjacent-endpoint and adjacent-intersection data in
 \(\noderef{SimpleClosedPolygonalCurve}\).  Nonconsecutive subsegments are
 disjoint, by the nonadjacent segment condition inside each polygonal arc and
-the nonadjacent-disjoint condition between different edge arcs.
+the nonadjacent-disjoint condition between different edge arcs.  The carrier
+of \(J\) is the union of these finitely many subsegments.
 
-First choose the vertex and bend disks.  For each subdivision vertex \(v\),
-let \(I_v\) be the union of the one or two incident radial germs of the cyclic
-subsegment list, truncated to a very small preliminary length.  Every
-nonincident closed subsegment is compact and disjoint from \(\{v\}\).  Applying
-\(\noderef{PositiveSeparation}\) to \(\{v\}\) and to each such nonincident
-subsegment, and then taking the minimum over the finite list of resulting
-positive distances, gives a radius for which the disk about \(v\) misses all
-nonincident subsegments.  Shrink the finitely many disks once more so that
-they are pairwise disjoint and so that an incident subsegment meets its
-endpoint disk only in the prescribed radial germ.  Thus each chosen disk meets
-\(J\) exactly in its incident radial germ or germs.  When the disk has two
-incident germs, these two closed radial subarcs cut the punctured disk into
-two open connected sectors.  The orientation of the cyclic curve labels one
-sector as the left sector, connecting the left side of the incoming subsegment
-to the left side of the outgoing subsegment, and the other as the right
+First choose control disks around every subdivision vertex, including the
+endpoints of the original edge arcs and the internal bends of those arcs.  Fix
+such a vertex \(v\).  Every closed subsegment not incident with \(v\) is compact
+and is disjoint from the one-point compact set \(\{v\}\).  By
+\(\noderef{PositiveSeparation}\), each nonincident subsegment has a positive
+distance from \(\{v\}\).  Taking the minimum over this finite list, and also
+over the positive distances from \(v\) to the other subdivision vertices and
+the positive lengths of the incident subsegments, gives a radius \(r_v>0\).
+If the list of nonincident subsegments is empty, use only the latter positive
+bounds.  Choose the radii successively smaller if necessary so that the closed
+disks \(\overline B(v,r_v)\) are pairwise disjoint.  Then
+\(B(v,r_v)\) meets \(J\) exactly in the one or two incident straight radial
+germs at \(v\): no nonincident subsegment enters the disk, and an incident
+straight subsegment meets it in the initial radial subarc because the radius is
+smaller than the distance to the next subdivision point.
+
+When two incident germs occur in \(B(v,r_v)\), deleting the two radial subarcs
+from the disk leaves two open connected sectors.  The orientation of the
+cyclic list determines which sector contains the left side of the incoming
+subsegment together with the left side of the outgoing subsegment; call this
+the left sector at \(v\).  The other sector is the right sector.  This
+description applies both to original curve vertices and to internal bends of
+an original polygonal edge arc.
+
+Now choose the straight middle rectangles.  For each directed straight
+subsegment \(s=[a,b]\), remove small initial and terminal radial pieces lying
+inside the already chosen control disks, and let \(M_s\) be the remaining
+closed middle subsegment.  Shrink the two adjacent control radii, if necessary,
+so that \(M_s\) is nonempty for every \(s\).  The finitely many sets \(M_s\)
+are compact.  Whenever \(M_s\) is not supposed to meet a nonincident
+subsegment, a nonadjacent middle piece, or a nonadjacent control disk, those
+two compact sets are disjoint by the preceding paragraph and by the
+intersection clauses of \(\noderef{PolygonalArc}\) and
+\(\noderef{SimpleClosedPolygonalCurve}\).  Applying
+\(\noderef{PositiveSeparation}\) to all such compact disjoint pairs and taking
+one positive minimum gives a uniform safety margin.  Around each \(M_s\) choose
+a thin open rectangle whose long direction is parallel to \(s\), whose width is
+smaller than this safety margin, and whose two short ends overlap the adjacent
+control disks in small annuli.  The left and right open half-rectangles are
+therefore disjoint from all of \(J\), except for the center segment itself
+which is not in either half-rectangle.  No endpoint disk, adjacent edge germ,
+or incident vertex germ has been used as a forbidden compact set for thickening
+the segment that meets it; the separation estimates involve only compact sets
+already disjoint from the piece being thickened.
+
+We next define, for each original oriented edge arc \(\gamma\), an actual
+side-strip object of the kind specified in
+\(\noderef{PolygonalSideStrips}\).  On every straight subsegment of
+\(\gamma\), use the middle rectangle just chosen.  At an internal bend of
+\(\gamma\), put the whole open control disk into the collar of \(\gamma\).
+Inside this disk the two incident radial germs of \(\gamma\) are part of
+\(\gamma.relativeInterior\), and deleting them from the disk leaves exactly
+the two open bend sectors.  These two sectors are assigned to the left and
+right strips according to the orientation.  At the source and target endpoints
+of \(\gamma\), do not put the endpoint itself into the collar, since those
+endpoints are not in \(\gamma.relativeInterior\).  Instead, in coordinates
+with the incident subsegment as the positive \(x\)-axis, use a punctured
+tapered wedge
+\[
+  \{(x,y):0<x<r,\ |y|<\varepsilon x\}
+\]
+chosen so narrow that its two sides lie inside the two preselected sectors of
+the curve at that endpoint and so that it overlaps the adjacent middle
+rectangle.  This open wedge contains the whole endpoint-adjacent open germ of
+\(\gamma\), omits the endpoint itself, and after removing the germ splits
+exactly into the two open side wedges \(y>0\) and \(y<0\).  One of these side
+wedges lies in the local left sector and the other lies in the local right
 sector.
 
-Now construct the edge-interior rectangles.  Remove the two adjacent chosen
-vertex disks from every straight subsegment.  The remaining middle piece is
-compact, possibly after shrinking the endpoint disks so that it is
-nondegenerate; if a middle piece is empty, shrink the two adjacent disks before
-continuing.  Each middle piece is disjoint from every nonincident subsegment,
-from every nonadjacent middle piece, and from every vertex disk except the two
-adjacent ones.  Another finite application of \(\noderef{PositiveSeparation}\)
-to all these compact disjoint pairs gives a single positive lower bound for
-unwanted distances.  Around each middle piece choose a thin open rectangle,
-parallel to the subsegment and of width smaller than this lower bound.  Its
-left and right half-rectangles are disjoint from \(J\), from all nonincident
-rectangles, and from all nonadjacent vertex disks.  This is the only collar
-step: the forbidden compact sets are nonincident pieces and truncated
-middle pieces, all disjoint from the middle segment being thickened.  No
-endpoint disk is ever put into a forbidden set for a collar of an arc that
-meets that endpoint.
+Let \(C_\gamma\) be the union of all middle rectangles of \(\gamma\), all open
+control disks at internal bends of \(\gamma\), and the two punctured endpoint
+wedges just described.  This is an open set.  Every point of
+\(\gamma.relativeInterior\) lies in \(C_\gamma\): a point in the middle of a
+straight subsegment lies in its rectangle, a point on an endpoint-adjacent
+open germ lies in the corresponding punctured wedge, and an internal bend point
+or internal bend germ lies in the bend disk.  Define \(L_\gamma\) as the union
+of the left half-rectangles, the left bend sectors, and the left endpoint
+wedges; define \(R_\gamma\) analogously.  The local coordinate descriptions
+show that \(L_\gamma\) and \(R_\gamma\) are open, connected, disjoint from
+\(\gamma.carrier\), and disjoint from one another.  Connectedness follows
+because adjacent pieces overlap in the intended annular part of a control disk,
+or both meet the same bend sector, and the endpoint wedges overlap the first
+and last half-rectangles.
 
-For an original oriented edge arc \(\gamma\), define its collar by taking the
-union of the thin rectangles on the subsegments of \(\gamma\), the left and
-right bend sectors at internal bends of \(\gamma\), and small endpoint wedges
-inside the already chosen vertex sectors at the source and target of
-\(\gamma\).  The left strip of \(\gamma\) is the union of the left
-half-rectangles, left bend sectors, and left endpoint wedges; the right strip
-is defined analogously.  By construction these strips are open, connected,
-disjoint from the carrier of \(\gamma\), and disjoint from one another, and
-the collar with the relative interior of \(\gamma\) removed is exactly their
-union.  Hence they form side-strip data in the sense of
-\(\noderef{PolygonalSideStrips}\).
+Moreover,
+\[
+  C_\gamma\setminus \gamma.relativeInterior = L_\gamma\cup R_\gamma .
+\]
+Indeed this equality holds separately on each kind of local piece: a rectangle
+minus its center subsegment is the disjoint union of its two open
+half-rectangles; an internal bend disk minus the two incident radial germs and
+the bend point is the union of the two bend sectors; and a punctured endpoint
+wedge minus its open radial germ is the union of its two side wedges, with no
+endpoint left over because the punctured wedge omitted that endpoint.  Since
+the overlaps between neighboring pieces occur only inside the same left side
+or the same right side, the local equalities glue to the displayed equality.
+Thus \((C_\gamma,L_\gamma,R_\gamma)\) is a
+\(\noderef{PolygonalSideStrips}\) witness for the original edge arc
+\(\gamma\), not merely for the truncated middle subsegments.
 
 Let \(L(J)\) be the union of all left half-rectangles, all left bend sectors,
-and all left sectors at the cyclic vertices.  Let \(R(J)\) be the analogous
-right union.  These sets are open and are contained in
-\(\mathbb R^2\setminus J\), because every piece was chosen in a disk sector or
-rectangle disjoint from \(J\).  They are nonempty because
-\(\noderef{SimpleClosedPolygonalCurve}\) supplies at least one edge arc, hence
-at least one nondegenerate subsegment.  The successor on edge arcs is a single
-cycle, and the bend sectors connect consecutive subsegments inside each edge
-arc; therefore the left pieces form one connected set, and the same argument
-applies to the right pieces.
+and all left vertex-sector pieces at original cyclic vertices; equivalently it
+is the union of the strips \(L_\gamma\) together with the left sectors that
+connect an edge arc to its successor.  Let \(R(J)\) be the analogous right
+union.  These sets are open.  They are contained in
+\(\mathbb R^2\setminus J\), because every half-rectangle was chosen off the
+center line and away from all nonincident pieces, every bend sector is a
+component of a control disk after the two incident curve germs are removed, and
+every endpoint side wedge lies inside one of the two curve sectors at the
+endpoint.  They are nonempty because
+\(\noderef{SimpleClosedPolygonalCurve}\) supplies at least one edge arc, and
+\(\noderef{PolygonalArc}\) gives that each edge arc has a nondegenerate
+straight subsegment.  The successor on edge arcs is a single cycle, the bend
+sectors connect consecutive subsegments inside an edge arc, and the vertex
+sectors connect the terminal left strip of each edge arc to the initial left
+strip of its successor.  Hence all left pieces lie in one connected open set;
+the same argument gives connectedness of \(R(J)\).
 
 Every point of \(J\) lies in the closure of both \(L(J)\) and \(R(J)\).  If the
-point lies in the relative interior of a straight subsegment, arbitrarily
-nearby points in the two half-rectangles lie on the left and right sides.  If
-the point is a subdivision vertex, arbitrarily nearby points in the two
-sectors of its chosen disk lie respectively in the left and right unions.  The
-side-strip data just constructed for each oriented edge arc has its left strip
-contained in \(L(J)\) and its right strip contained in \(R(J)\).  At the common
+point lies in the relative interior of a straight subsegment, points with small
+positive and negative normal displacement inside the adjacent rectangle or
+tapered wedge lie respectively in the left and right unions and converge to
+the point.  If the point is an internal bend or an original curve vertex,
+points in the two open sectors of the chosen control disk converge to it, one
+sector belonging to \(L(J)\) and the other to \(R(J)\).  For every original
+edge arc \(\gamma\), the side-strip witness just constructed has
+\(L_\gamma\subseteq L(J)\) and \(R_\gamma\subseteq R(J)\).  At the common
 vertex between an edge arc \(\gamma\) and its successor, the chosen left sector
-is an open connected subset of the complement contained in \(L(J)\), meets the
-chosen left strips of both \(\gamma\) and its successor, and has that common
-vertex in its closure; the right sector has the analogous properties for
-\(R(J)\).  These are exactly the edge-strip and vertex-sector witnesses
-required by \(\noderef{JordanLocalSideData}\).
+is a nonempty open connected subset of \(\mathbb R^2\setminus J\), is contained
+in \(L(J)\), meets both \(L_\gamma\) and \(L_{\sigma(\gamma)}\) because the
+endpoint wedges were chosen inside it, and has the common vertex in its
+closure.  The right sector has the analogous properties for \(R(J)\).  These
+are exactly the edge-strip and vertex-sector witnesses required by
+\(\noderef{JordanLocalSideData}\).
 
 It remains to provide the exterior-access witness in
 \(\noderef{JordanLocalSideData}\).  Choose a linear coordinate \(\ell\) in
