@@ -18,6 +18,7 @@
 | DeleteNonbridgeMergesFaces | proof | - | open |
 | DrawingFaceComponent | definition | - | closed |
 | EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | open |
+| EveryFaceIncidentDart | proof | - | open |
 | FaceDegreeLowerBound | proof | - | open |
 | FinitePolygonalPerturbation | proof | - | open |
 | FinitePolygonalSet | definition | - | closed |
@@ -68,4 +69,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 23/63 closed
+**Summary:** 23/64 closed

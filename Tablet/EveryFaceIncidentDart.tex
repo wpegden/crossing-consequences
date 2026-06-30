@@ -1,0 +1,107 @@
+\begin{lemma}
+Let \(G\) be a finite simple connected graph with \(n\ge3\) vertices, let
+\(D\) be a crossing-free ordinary polygonal drawing of \(G\), and let \(A\)
+be face data for \(D\).  If \(G\) has at least one edge, then every face of
+\(A\) is incident with the left side of some dart: for every face \(F\) there
+is a dart \(d\) with \(F_L(d)=F\).
+\end{lemma}
+\begin{proof}
+Write \(K=|D|\), as defined in \(\noderef{OrdinaryDrawingImage}\), and fix a
+face \(F\) of the face data.  Put \(C=A.\operatorname{faceSet}(F)\).  By
+\(\noderef{PlaneFaceData}\), the set \(C\) is a face component of
+\(\mathbb R^2\setminus K\); by \(\noderef{DrawingFaceComponent}\) and
+\(\noderef{ComplementComponent}\) this means that \(C\) is nonempty, contained
+in \(K^c\), connected, and maximal among connected subsets of \(K^c\).  Choose
+a point \(p\in C\).
+
+Because \(G\) has an edge, \(K\) is nonempty: an edge \(e\) has a polygonal arc
+in the sense of \(\noderef{OrdinaryPolygonalDrawing}\), and
+\(\noderef{PolygonalArc}\) gives at least two listed vertices and hence at
+least one point of its carrier.  By \(\noderef{OrdinaryDrawingImageCompact}\),
+the set \(K\) is compact.  Since \(p\in K^c\), the distance from \(p\) to
+\(K\) is positive and is attained at some point \(x\in K\).  Let
+\(r=\operatorname{dist}(p,x)\).  If \(0\le t<1\) and
+\[
+  y_t=(1-t)p+t x,
+\]
+then \(y_t\notin K\): otherwise \(y_t\in K\) would give
+\(\operatorname{dist}(p,y_t)=t r<r\), contradicting the choice of \(x\).
+Thus the half-open segment \([p,x)\) is contained in \(K^c\).  This segment is
+connected and contains \(p\), so \(C\cup[p,x)\) is a connected subset of
+\(K^c\) containing \(C\).  The maximality clause in
+\(\noderef{ComplementComponent}\) therefore implies \([p,x)\subseteq C\).
+Consequently every point sufficiently close to \(x\) on the segment from \(p\)
+to \(x\), but different from \(x\), still lies in the same face \(C\).
+
+We now use the local form of the drawing at the first contact point \(x\).  By
+\(\noderef{OrdinaryDrawingImage}\), the point \(x\) is either a point of the
+relative interior of some edge arc or a placed vertex point.  These alternatives
+cover all possibilities because \(\noderef{PolygonalArc}\) says that an edge
+carrier is its relative interior together with its two endpoints, and
+\(\noderef{OrdinaryPolygonalDrawing}\) identifies those endpoints with placed
+vertices.
+
+First suppose that \(x\) lies in the relative interior of the drawn edge for an
+edge \(e\).  Choose an orientation \(d\) of \(e\) for which the side approached
+by the segment \([p,x)\) is the left side of the oriented edge.  This is just
+the usual orientation convention for the two side strips of an oriented
+polygonal arc: reversing the dart interchanges the two local sides.  The
+side-strip data in \(\noderef{PlaneFaceData}\), together with
+\(\noderef{PolygonalSideStrips}\), gives an open collar of the relative
+interior of the dart arc, whose complement after deleting the open arc is the
+union of its two side strips.  Since \(x\) is in the relative interior and the
+collar is open, points of \([p,x)\) sufficiently near \(x\) lie in this collar.
+They are not on the edge arc because \([p,x)\subseteq K^c\).  Hence, for a
+point \(y\in[p,x)\) close enough to \(x\), the point \(y\) lies in the left
+side strip of the chosen dart \(d\).  We already know \(y\in C\).  The
+definition of \(F_L(d)\) in \(\noderef{PlaneFaceData}\) says that the left
+side strip of \(d\) is contained in \(A.\operatorname{faceSet}(F_L(d))\), so
+\[
+  y\in C\cap A.\operatorname{faceSet}(F_L(d)).
+\]
+The uniqueness part of the complement-face assignment in
+\(\noderef{PlaneFaceData}\) says that a point of \(K^c\) belongs to exactly
+one indexed face.  Therefore \(F_L(d)=F\), giving the required dart in this
+case.
+
+It remains to handle the case in which \(x\) is a vertex point,
+\(x=D.\operatorname{vertexPlacement}(v)\).  Because \(G\) is connected and has
+at least one edge, \(v\) is incident with some edge: if \(v\) were isolated,
+then the connected component of \(v\) would contain no endpoint of the existing
+edge, contradicting connectedness.  The local disk data in
+\(\noderef{PlaneFaceData}\) gives a radius \(\rho>0\) such that the disk
+\(B_\rho(x)\) meets the drawing only in \(x\) and in the radial germs of darts
+with tail \(v\).  Choose \(t<1\) so close to \(1\) that
+\(y=y_t\) lies in this punctured disk.  The point \(y\) is not in the drawing,
+so it is not on any of the radial germs.
+
+The finitely many incident radial germs at \(v\) have the cyclic clockwise
+order recorded in \(\noderef{PlaneFaceData}\).  In the punctured disk, deleting
+these radial germs leaves exactly the open sectors between consecutive germs
+in that cyclic order.  Hence \(y\) lies in one such sector.  Let \(d\) be the
+dart arriving at \(v\) whose reverse germ is the first boundary germ of this
+sector; then the other boundary germ is the germ of \(\phi(d)\), where
+\(\phi\) is the successor permutation.  The
+\(\operatorname{successor\_clockwise\_sector}\) part of
+\(\noderef{PlaneFaceData}\) supplies an open connected sector \(S\subseteq
+K^c\) for precisely this clockwise turn, and this sector meets both the left
+side strip of \(d\) and the left side strip of \(\phi(d)\).  Shrinking within
+the same angular sector if necessary, we may take the chosen point \(y\) to lie
+in \(S\).
+
+Since \(y\in C\cap S\), and \(S\) is connected and contained in \(K^c\), the
+union \(C\cup S\) is a connected subset of \(K^c\) containing \(C\).  Maximality
+of \(C\) as a complement component therefore gives \(S\subseteq C\).  Choose a
+point \(z\in S\) lying in the left side strip of \(d\), which exists by the
+sector data.  Then \(z\in C\) and, by the definition of \(F_L(d)\) in
+\(\noderef{PlaneFaceData}\), also
+\[
+  z\in A.\operatorname{faceSet}(F_L(d)).
+\]
+Again the unique-face property of \(\noderef{PlaneFaceData}\) identifies the
+two indexed faces, so \(F_L(d)=F\).  This supplies an incident dart for \(F\)
+in the vertex-contact case as well.
+
+The two cases cover every possible first contact point \(x\in K\).  Therefore
+every face \(F\) is the left face of at least one dart.
+\end{proof}

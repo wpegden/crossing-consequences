@@ -1,6 +1,6 @@
 import Tablet.DartSuccessorPreservesFace
+import Tablet.EveryFaceIncidentDart
 import Tablet.PlaneFaceData
-import Tablet.PolygonalArcCollar
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 
 open Classical

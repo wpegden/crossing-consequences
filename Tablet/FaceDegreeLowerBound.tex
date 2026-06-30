@@ -4,11 +4,17 @@ Let \(G\) be a finite simple connected graph with \(n\ge3\) vertices and let
 one edge, then every face of \(D\) has degree at least \(3\).
 \end{lemma}
 \begin{proof}
-Fix a face \(F\).  By \(\noderef{DartSuccessorPreservesFace}\), the darts
-incident with \(F\) are a union of orbits of the successor permutation
-\(\phi\).  It is enough to prove that every such orbit has length at least
-\(3\), because \(\deg(F)\) is the number of darts incident with \(F\) by
-\(\noderef{PlaneFaceData}\).
+Fix a face \(F\).  By \(\noderef{EveryFaceIncidentDart}\), using the
+connectedness of \(G\), the hypothesis \(n\ge3\), and the assumption that
+\(G\) has at least one edge, there is a dart \(d_0\) with \(F_L(d_0)=F\).  By
+\(\noderef{DartSuccessorPreservesFace}\), the darts incident with \(F\) are a
+union of orbits of the successor permutation \(\phi\).  Therefore the entire
+\(\phi\)-orbit of \(d_0\) is contained in the set
+\[
+  I_F=\{d:F_L(d)=F\}.
+\]
+It is enough to prove that this orbit has length at least \(3\), because
+\(\deg(F)=|I_F|\) by \(\noderef{PlaneFaceData}\).
 
 An orbit of length \(1\) would contain a dart \(d=(u,v)\) with
 \(\phi(d)=d\).  But by construction \(\phi(d)\) has tail \(v\), while \(d\)
@@ -31,13 +37,8 @@ Because \(G\) is connected, if both endpoints of the edge \(uv\) have degree
 \(1\), the connected component containing them is just that single edge.  Thus
 the whole graph would have exactly two vertices, contradicting \(n\ge3\).
 
-Therefore every successor orbit incident with \(F\) has length at least \(3\).
-When the graph has an edge, every face of a plane drawing is incident with at
-least one edge side: otherwise that face would be a connected component of the
-complement separated from all edge collars, which is impossible by moving
-inside the component toward the finite drawing until first contact; the local
-collar at that first contacted edge side is supplied by
-\(\noderef{PolygonalArcCollar}\).  Hence the set of darts incident with \(F\)
-is a nonempty union of orbits, each of length at least \(3\), and so
-\(\deg(F)\ge3\).
+Therefore the successor orbit of \(d_0\) has at least \(3\) distinct darts.
+This orbit is contained in \(I_F\), so \(|I_F|\ge3\).  Finally
+\(\noderef{PlaneFaceData}\) identifies the face degree with this cardinality,
+\(\deg(F)=|I_F|\).  Hence \(\deg(F)\ge3\), as required.
 \end{proof}
