@@ -5,12 +5,23 @@ vertex occurrences \([\gamma_i,\gamma_{i+1}]\) of \(\gamma\) with
 \(\gamma_i\ne\gamma_{i+1}\), and over the listed nondegenerate segments \(s\)
 of \(K\), of
 \[
-  \bigl|\operatorname{relint}([\gamma_i,\gamma_{i+1}])
-    \cap \operatorname{relint}(s)\bigr|.
+  \operatorname{ncard}\bigl(
+    \operatorname{relint}([\gamma_i,\gamma_{i+1}])
+    \cap \operatorname{relint}(s)\bigr).
 \]
+Here \(\operatorname{ncard}\) denotes Lean's \texttt{Set.ncard}, so each
+summand is the totalized cardinality of the relative-interior intersection: a
+finite intersection contributes its ordinary finite number of points, while an
+infinite intersection contributes \(0\).  In
+particular, if a nondegenerate segment of the path overlaps a listed segment of
+\(K\) in a nondegenerate subsegment, that summand is \(0\) under this
+totalized convention.
 The sum is taken over occurrences in the chosen polygonal decomposition of
 \(\gamma\), not merely over geometric segments.  Thus repeated traversals by
 \(\gamma\) are counted repeatedly.  Intersections at listed endpoints are not
 counted, since the paper's parity arguments count relative-interior
-intersections of the chosen nondegenerate segment decompositions.
+intersections of the chosen nondegenerate segment decompositions.  In the
+paper's general-position applications there are no such overlaps and all
+relative-interior intersections in the summands are finite, so this convention
+agrees with the paper's decomposition multiplicity \(N\).
 \end{definition}
