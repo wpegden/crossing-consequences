@@ -1,0 +1,20 @@
+\begin{theorem}
+Let \(G\) be a finite simple graph with \(n\ge1\) vertices and \(e\) edges.  If
+\(e\ge4n\), then
+\[
+  \operatorname{cr}(G)\ge \frac{e^3}{100n^2}.
+\]
+\end{theorem}
+\begin{proof}
+By \(\noderef{RandomizedCrossingBound}\), the same hypotheses give the
+stronger estimate
+\[
+  \operatorname{cr}(G)\ge \frac{e^3}{64n^2}.
+\]
+Since \(n\ge1\) and \(e\ge4n\), both \(n\) and \(e\) are positive.  Therefore
+\(e^3/n^2\ge0\), and \(64<100\) implies
+\[
+  \frac{e^3}{100n^2}\le \frac{e^3}{64n^2}.
+\]
+Combining the two inequalities proves the stated crossing lemma.
+\end{proof}

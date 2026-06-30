@@ -1,0 +1,53 @@
+\begin{lemma}
+Let \(G\) be a finite simple graph with \(n\ge1\) vertices and \(e\) edges.  If
+\(e\ge4n\), then
+\[
+  \operatorname{cr}(G)\ge \frac{e^3}{64n^2}.
+\]
+\end{lemma}
+\begin{proof}
+Choose, by \(\noderef{NoAdjacentMinimalDrawing}\), a crossing-minimal ordinary
+polygonal drawing \(D\) of \(G\) with no adjacent-edge crossings.  Write
+\(C=\operatorname{cr}(G)\) for its crossing count.  Since adjacent edges do not
+cross in \(D\), every crossing of \(D\) is between two edges with four distinct
+endpoints.
+
+Set \(p=4n/e\).  The hypotheses \(n\ge1\) and \(e\ge4n\) imply \(0<p\le1\).
+Choose a random vertex subset \(X\) by retaining each vertex independently with
+probability \(p\).  Let \(G_X\) be the induced subgraph on \(X\), and let
+\(D_X\) be the drawing inherited from \(D\).  Denote by \(v_X\), \(e_X\), and
+\(c_X\) the numbers of vertices, edges, and crossings in this inherited
+drawing.
+
+Linearity of expectation gives
+\[
+  \mathbb{E}[v_X]=pn,\qquad \mathbb{E}[e_X]=p^2e,
+\]
+because each vertex survives with probability \(p\) and each edge survives
+exactly when its two endpoints survive.  A crossing of \(D\) survives exactly
+when the four distinct endpoints of the two crossing edges survive, so
+\[
+  \mathbb{E}[c_X]=p^4C.
+\]
+
+For every outcome \(X\), \(\noderef{LinearCrossingInequality}\) applied to
+\(G_X\) gives \(e_X-3v_X\le \operatorname{cr}(G_X)\).  The inherited drawing
+\(D_X\) is one drawing of \(G_X\), so \(\operatorname{cr}(G_X)\le c_X\).  Hence
+\[
+  e_X-3v_X\le c_X
+\]
+for every \(X\).  Taking expectations yields
+\[
+  p^2e-3pn\le p^4C.
+\]
+Substituting \(p=4n/e\) gives
+\[
+  p^2e-3pn=\frac{16n^2}{e}-\frac{12n^2}{e}=\frac{4n^2}{e},
+  \qquad
+  p^4=\frac{256n^4}{e^4}.
+\]
+Therefore
+\[
+  C\ge \frac{4n^2/e}{256n^4/e^4}=\frac{e^3}{64n^2}.
+\]
+\end{proof}

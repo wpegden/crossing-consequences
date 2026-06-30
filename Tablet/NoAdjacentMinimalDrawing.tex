@@ -1,0 +1,34 @@
+\begin{lemma}
+Every finite simple graph \(G\) has an ordinary polygonal drawing \(D\) whose
+crossing count is \(\operatorname{cr}(G)\), as defined in
+\(\noderef{CrossingNumber}\), and in which no two adjacent edges cross.
+\end{lemma}
+\begin{proof}
+By the definition of crossing number in \(\noderef{CrossingNumber}\), choose an
+ordinary polygonal drawing \(D\) of \(G\) whose crossing count is
+\(\operatorname{cr}(G)\).  Among all such crossing-minimal drawings, choose one
+with the fewest adjacent-edge crossings.
+
+Suppose, for a contradiction, that adjacent edges \(e=uv\) and \(f=uw\) cross
+at an interior point.  Parametrize their two polygonal arcs from the common
+endpoint \(u\).  Choose a crossing point \(x\) between these two arcs for which
+the sum of the two parameters is minimal.  Let \(A\) and \(B\) be the initial
+subarcs from \(u\) to \(x\).  Minimality of the parameter sum implies that
+\(A\cap B=\{u,x\}\), so \(A\cup B\) is a simple polygonal bigon.
+
+Let \(a\) be the number of crossings, other than \(x\), on the relative
+interior of \(A\) with edge portions not contained in \(B\), and define \(b\)
+symmetrically for the relative interior of \(B\).  If \(a\le b\), take a point
+\(y\) on \(f\) just after \(x\) and replace the part of \(f\) from \(u\) to
+\(y\) by a polygonal arc running very close to \(A\) and bypassing \(x\).  The
+replacement avoids all vertices except \(u\), avoids the old arc except at the
+prescribed endpoints, and after an arbitrarily small perturbation is again an
+ordinary drawing.  It creates at most the \(a\) crossings corresponding to the
+old crossings on \(A\), while the crossing \(x\) and the \(b\) crossings on the
+old subarc of \(B\) disappear.  Thus the total crossing count changes by at
+most \(a-b-1\le -1\), contradicting the crossing-minimality of \(D\).
+
+If \(b<a\), the same rerouting argument with the roles of \(A\) and \(B\)
+interchanged again lowers the crossing count.  Both cases are impossible, so
+the chosen crossing-minimal drawing has no adjacent-edge crossings.
+\end{proof}

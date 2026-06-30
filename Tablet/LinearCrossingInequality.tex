@@ -1,0 +1,26 @@
+\begin{lemma}
+For every finite simple graph \(G\) with \(n\) vertices and \(e\) edges,
+\[
+  \operatorname{cr}(G)\ge e-3n .
+\]
+\end{lemma}
+\begin{proof}
+Use \(\noderef{NoAdjacentMinimalDrawing}\) to choose an ordinary polygonal
+drawing \(D\) whose crossing count is \(\operatorname{cr}(G)\) and in which no
+two adjacent edges cross.  For every crossing point of \(D\), choose one of the
+two edges passing through that crossing point, and let \(S\) be the set of
+chosen edges after repetitions are removed.  Then \(|S|\le \operatorname{cr}(G)\).
+
+Delete all edges in \(S\).  Every crossing point of \(D\) used at least one
+edge of \(S\), so the inherited drawing of the remaining graph is
+crossing-free.  The remaining graph has \(n\) vertices and exactly \(e-|S|\)
+edges.  By \(\noderef{PlanarEdgeBound}\),
+\[
+  e-|S|\le3n.
+\]
+Since \(|S|\le\operatorname{cr}(G)\), we have
+\[
+  e-\operatorname{cr}(G)\le e-|S|\le3n.
+\]
+Rearranging gives \(\operatorname{cr}(G)\ge e-3n\).
+\end{proof}

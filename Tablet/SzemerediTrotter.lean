@@ -1,5 +1,6 @@
 import Tablet.IsAffineLine
 import Tablet.LineIncidences
+import Tablet.CrossingLemma
 
 open scoped Real
 
