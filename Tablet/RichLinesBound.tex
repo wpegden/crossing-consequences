@@ -1,0 +1,10 @@
+\begin{theorem}
+There is an absolute constant \(C>0\) such that, whenever \(P\subset\mathbb{R}^2\) is finite and \(2\le k\le \sqrt{|P|}\), the set of affine lines containing at least \(k\) points of \(P\) is finite and has cardinality at most
+\[
+  C\frac{|P|^2}{k^3}.
+\]
+\end{theorem}
+\begin{proof}
+SKETCH:
+Let \(L\) be the set of lines containing at least \(k\) points of \(P\). Applying \(\noderef{SzemerediTrotter}\) to \(P\) and \(L\), the incidence count is at least \(k|L|\) and at most a constant multiple of \((|P||L|)^{2/3}+|P|+|L|\). Under \(2\le k\le\sqrt{|P|}\), the standard rearrangement gives \(|L|\le C|P|^2/k^3\), after enlarging the absolute constant to handle the lower-order terms.
+\end{proof}

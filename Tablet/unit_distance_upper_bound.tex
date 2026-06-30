@@ -1,0 +1,11 @@
+\begin{theorem}
+There is an absolute constant \(C>0\) such that every finite set \(P\subset\mathbb{R}^2\) determines at most
+\[
+  C\,|P|^{4/3}
+\]
+unit distances, where the number of unit distances is \(\operatorname{unitDist}(P)\).
+\end{theorem}
+\begin{proof}
+SKETCH:
+This is the Spencer--Szemerédi--Trotter unit-distance bound in the paper. The double-counting identity \(\noderef{UnitCircleIncidenceDoubleCount}\) rewrites point-circle incidences as twice the unit-distance count. The geometric input \(\noderef{UnitCirclesIntersectionsAtMostTwo}\) says that two distinct unit circles meet in at most two points, which is the crossing-count control used in the circular-arc graph. After discarding low-incidence circles and parallel duplicate arcs as in the paper, one obtains a simple graph with \(e\ge \operatorname{unitDist}(P)-|P|\) and crossing number at most \(2|P|^2\). The crossing lemma then gives \(e=O(|P|^{4/3})\), and hence \(\operatorname{unitDist}(P)=O(|P|^{4/3})\).
+\end{proof}

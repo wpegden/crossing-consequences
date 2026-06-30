@@ -1,0 +1,10 @@
+\begin{lemma}
+For every finite set \(P\subset\mathbb{R}^2\), the number of incidences between points of \(P\) and the unit circles centered at points of \(P\) is twice the number of unit distances in \(P\):
+\[
+  \operatorname{UnitCircleIncidenceCount}(P)=2\,\operatorname{unitDist}(P).
+\]
+\end{lemma}
+\begin{proof}
+SKETCH:
+Unfold \(\noderef{UnitCircleIncidenceCount}\) and \(\noderef{unitDist}\). Each unordered unit-distance pair \(\{p,q\}\) contributes exactly the two ordered circle incidences \((p,q)\) and \((q,p)\), and no other ordered pair contributes. Thus the ordered incidence count is exactly twice the unordered unit-distance count.
+\end{proof}

@@ -1,0 +1,11 @@
+\begin{theorem}
+There is an absolute constant \(C>0\) such that, for every finite set \(P\) of points in \(\mathbb{R}^2\) and every finite set \(L\) of affine lines in \(\mathbb{R}^2\),
+\[
+  I(P,L)\le C\bigl((|P|\,|L|)^{2/3}+|P|+|L|\bigr),
+\]
+where \(I(P,L)\) is the incidence count of \(\noderef{LineIncidences}\) and every member of \(L\) is an affine line in the sense of \(\noderef{IsAffineLine}\).
+\end{theorem}
+\begin{proof}
+SKETCH:
+This is Theorem~\(\mathrm{ST}\) from the paper. Discard lines with no incident point, build the consecutive-pair graph along each remaining line, observe that \(I=e+|L|\), bound the drawing crossings by \(|L|^2\), and apply the crossing lemma when \(e\ge 4|P|\); the complementary case \(e<4|P|\) is immediate.
+\end{proof}
