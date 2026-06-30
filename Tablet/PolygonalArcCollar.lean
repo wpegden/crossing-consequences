@@ -2,6 +2,9 @@ import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArc
 import Tablet.PolygonalSideStrips
 import Tablet.DrawingFaceComponent
+import Tablet.ComplementComponent
+import Tablet.OrdinaryDrawingImage
+import Tablet.PositiveSeparation
 
 open Classical
 noncomputable section

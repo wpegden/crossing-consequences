@@ -35,7 +35,7 @@
 | PlaneFaceData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
 | PlaneTreeOneFace | lemma | proof | open | - | - | PendantArcComplementConnected, PlaneFaceData |
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
-| PolygonalArcCollar | lemma | proof | open | - | - | DrawingFaceComponent, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalSideStrips |
+| PolygonalArcCollar | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalSideStrips, PositiveSeparation |
 | PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
 | PolygonalPath | definition | definition | closed | - | - | Preamble |
 | PolygonalPathInGeneralPosition | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
@@ -43,6 +43,7 @@
 | PolygonalReplacementForGeometricArcs | lemma | proof | open | - | Polygonal replacement for finite geometric-arc drawings | CrossingNumber, EndpointFixedPolygonalDiskFilling, GeometricArcDrawing |
 | PolygonalSideStrips | definition | definition | closed | - | - | PolygonalArc |
 | PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
+| PositiveSeparation | lemma | proof | open | - | - | Preamble |
 | Preamble | preamble | preamble | closed | - | - | - |
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
@@ -58,4 +59,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 54 nodes | **Closed:** 22 | **Open:** 32
+**Total:** 55 nodes | **Closed:** 22 | **Open:** 33

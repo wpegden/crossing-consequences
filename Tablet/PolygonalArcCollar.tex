@@ -10,36 +10,134 @@ crossing-free ordinary polygonal drawing, each side strip is contained in a
 unique face component of \(\mathbb R^2\setminus |D|\).
 \end{lemma}
 \begin{proof}
-Subdivide \(\gamma\) into its finitely many straight segments.  On the relative
-interior of a single segment, choose a rectangle whose long sides are parallel
-to the segment and whose width is smaller than the distance from the compact
-subsegment under consideration to every nonincident segment of \(\gamma\).
-Because \(F\) is compact and disjoint from the compact carrier of the arc, the
-collar pieces can be chosen inside a sufficiently small neighborhood of the
-arc that remains disjoint from \(F\).  The definition of polygonal arc in
-\(\noderef{PolygonalArc}\) says that
-nonadjacent segments are disjoint and adjacent segments meet only at their
-common endpoint, so such a positive width exists after shrinking near the
-vertices.
+Write the vertices of the polygonal arc, after deleting redundant collinear
+subdivision points and subdividing at all bends, as
+\[
+  p_0,p_1,\ldots,p_m .
+\]
+The definition of polygonal arc, \(\noderef{PolygonalArc}\), gives a finite
+list of straight subsegments \([p_i,p_{i+1}]\), says that adjacent subsegments
+meet only at their common endpoint, and says that nonadjacent subsegments are
+disjoint.  Each subsegment is compact, so the carrier of \(\gamma\), being a
+finite union of these compact subsegments, is compact.
 
-At a vertex of the polygonal arc, take a disk so small that it meets only the
-two incident segment germs, or only one germ at an endpoint.  The two germs cut
-the punctured disk into sectors.  The side strips from the adjacent rectangles
-are joined through the corresponding sectors.  Since there are only finitely
-many vertices and finitely many nonincident segments, all chosen disks and
-rectangles can be made mutually compatible.  The resulting collar is disjoint
-from \(F\), contains the relative interior of the arc, and after the open arc
-is removed leaves precisely the two side strips recorded by
-\(\noderef{PolygonalSideStrips}\).  These strips are open, connected along
-each side of the oriented arc, disjoint from each other, and avoid the arc
-itself.
+First choose the scale on which the collar will be drawn.  If \(F\neq
+\varnothing\), apply \(\noderef{PositiveSeparation}\) to the compact carrier of
+\(\gamma\) and the compact set \(F\).  This gives a number
+\(\delta_F>0\) such that every point of \(F\) has distance at least
+\(\delta_F\) from every point of the carrier.  Choose
+\(0<\eta<\delta_F/3\).  If \(F=\varnothing\), choose any \(\eta>0\).  All
+pieces constructed below will lie in the \(\eta\)-neighborhood of the carrier;
+therefore, in the nonempty case, every collar point is still at positive
+distance from \(F\), and in the empty case this is automatic.
 
-Now suppose the arc is an edge arc of a crossing-free ordinary drawing in the
-sense of \(\noderef{OrdinaryPolygonalDrawing}\).  Shrink the collar further so
-that it avoids all vertex placements and all nonincident edge arcs.  This is
-possible because the drawing has finitely many edge arcs, no vertex in an edge
-interior, and no crossings.  A connected side strip is then a connected subset
-of \(\mathbb R^2\setminus |D|\), so it lies in exactly one connected component
-of that complement, i.e. in a unique face component in the sense of
-\(\noderef{DrawingFaceComponent}\).
+Choose pairwise disjoint control disks around the vertices.  Around an
+interior bend \(p_i\), \(0<i<m\), choose a disk \(B_i\) so small that it is
+contained in the \(\eta\)-neighborhood of the carrier, meets the carrier only
+in the two incident subsegment germs, and meets no nonincident subsegment.
+This is possible because every nonincident subsegment is compact and disjoint
+from \(p_i\), so \(\noderef{PositiveSeparation}\), applied to the one-point
+set \(\{p_i\}\) and to each such subsegment, gives a positive forbidden
+distance; there are only finitely many such distances and finitely many bends.
+Choose endpoint control disks \(B_0\) and \(B_m\) in the same way, but requiring
+each to meet the carrier only in the single endpoint germ.  Shrink all these
+disks once more so that they are pairwise disjoint.
+
+For each straight subsegment \([p_i,p_{i+1}]\), remove the two adjacent control
+disks from it.  The remaining middle piece \(C_i\), if nonempty, is compact.
+It is disjoint from \(F\), from every nonadjacent subsegment, and from every
+other middle piece except for the intended adjacency through a common bend
+disk.  Applying \(\noderef{PositiveSeparation}\) to the finitely many relevant
+pairs of compact disjoint sets gives a positive lower bound for all unwanted
+distances.  Choose an open rectangle \(R_i\) around \(C_i\), with long direction
+parallel to the subsegment and with perpendicular half-width smaller than this
+lower bound and smaller than \(\eta\).  Then \(R_i\) meets no forbidden set: it
+is disjoint from \(F\), from all nonadjacent subsegments, from all nonadjacent
+rectangles, and from all vertex disks except the two adjacent ones.  If
+\(C_i\) is empty because the adjacent disks overlap the whole subsegment, first
+shrink those two disks; since there are finitely many subsegments this can be
+done without losing the preceding separation properties.
+
+Inside each endpoint control disk use a tapering triangular wedge along the
+single incident germ rather than the whole disk.  The wedge contains the part
+of the relative interior of \(\gamma\) in that disk, has two open sides, and
+its width tends to \(0\) at the endpoint; hence the two sides do not join
+around the endpoint.  Inside each interior bend disk \(B_i\), the two incident
+radial subarcs divide the disk, after deleting those radial arcs, into exactly
+two open sectors.  The orientation of \(\gamma\) identifies one sector as
+joining the left half-rectangle of \([p_{i-1},p_i]\) to the left
+half-rectangle of \([p_i,p_{i+1}]\), and the other sector as joining the two
+right half-rectangles.  Let \(U\) be the union of all rectangles, all interior
+bend sectors, and the two endpoint wedges.
+
+By construction \(U\) is open and contains the relative interior of
+\(\gamma\).  The only points of the carrier lying in \(U\) are the open arc
+itself.  Removing that open arc from \(U\) leaves exactly two sets: the union
+of all left half-rectangles, left bend sectors, and left endpoint wedges, and
+the analogous union on the right.  Each of these two sets is open.  Each is
+nonempty because \(\gamma\) has at least one nondegenerate subsegment, and each
+is connected because consecutive pieces meet through the appropriate bend
+sector and the endpoint wedges attach to the first and last half-rectangles.
+They are disjoint from one another and from the carrier of \(\gamma\).  Thus
+these two sets, together with the collar \(U\), are exactly side-strip data in
+the sense of \(\noderef{PolygonalSideStrips}\), and the collar is disjoint
+from \(F\).
+
+Now suppose \(\gamma=D.\operatorname{edgeArc}(e)\) in a crossing-free ordinary
+polygonal drawing \(D\), with \(D.\operatorname{crossingSet}\) of cardinality
+\(0\).  We repeat the finite choices above with additional forbidden sets.
+First choose endpoint disks centered at the two endpoint vertices of \(e\).
+The vertex placements are finite and injective, and
+\(\noderef{OrdinaryPolygonalDrawing}\) says that no vertex placement lies in an
+edge interior; therefore the endpoint disks may be made disjoint from every
+nonincident vertex and from every nonincident edge arc.  For an edge incident
+with the same endpoint, shrink the endpoint disk until the edge contributes
+only its initial straight germ.  Two such incident germs cannot share a
+nondegenerate initial subarc, by the
+\(\operatorname{no\_shared\_nondegenerate\_subarc}\) condition in
+\(\noderef{OrdinaryPolygonalDrawing}\).  Nor can the germ of \(e\) meet another
+incident germ at an interior point of the disk: by
+\(\operatorname{crossingSet\_spec}\) such a point would lie in the crossing
+set, while the hypothesis \(D.\operatorname{crossingSet}.\operatorname{card}=0\)
+says that the crossing set is empty.  Hence the finitely many incident germs
+determine finitely many angular sectors at the endpoint, and the two sectors
+immediately adjacent to the oriented germ of \(e\) are free of all other edge
+germs.  The endpoint wedges for the left and right strips are chosen inside
+these two free sectors.
+
+Away from the endpoint disks, every vertex point and every edge-arc piece not
+belonging to \(e\) is compact and disjoint from the corresponding compact
+middle pieces of \(e\).  If a nonincident edge piece met such a middle piece,
+\(\operatorname{crossingSet\_spec}\) would put the meeting point in the
+crossing set; if it overlapped a nondegenerate interval, the
+\(\operatorname{no\_shared\_nondegenerate\_subarc}\) condition would be
+violated.  Thus the only possible intersections are the prescribed common
+endpoint germs already handled inside the endpoint disks.  Applying
+\(\noderef{PositiveSeparation}\) to this finite list of disjoint compact pairs
+and shrinking the rectangles and bend sectors accordingly, we obtain side
+strips that avoid every vertex placement and every edge carrier.  Equivalently,
+each side strip is a nonempty connected subset of
+\(\mathbb R^2\setminus |D|\), where \(|D|\) is the drawing image of
+\(\noderef{OrdinaryDrawingImage}\).
+
+It remains only to justify uniqueness of the containing face.  Let \(T\) be
+one of the two side strips and let \(K=|D|\).  Define \(C_T\) to be the union of
+all connected subsets \(C\subseteq K^c\) with \(T\subseteq C\).  The set \(T\)
+itself is one of these subsets, so \(C_T\) is nonempty and contains \(T\).
+Every set in the union is contained in \(K^c\), hence so is \(C_T\).  The union
+is connected because all its members contain the common nonempty connected set
+\(T\).  Finally, if \(C'\subseteq K^c\) is connected, nonempty, and contains
+\(C_T\), then it also contains \(T\), so it was one of the sets included in the
+union; hence \(C'\subseteq C_T\).  Therefore \(C_T\) is maximal among nonempty
+connected subsets of \(K^c\).  By \(\noderef{ComplementComponent}\) and
+\(\noderef{DrawingFaceComponent}\), \(C_T\) is a face component of the drawing
+and contains \(T\).
+
+If \(L\) and \(L'\) are two face components both containing \(T\), then
+\(L\cup L'\) is connected because \(L\cap L'\) contains \(T\), and it is still
+contained in \(K^c\).  The maximality clause in
+\(\noderef{ComplementComponent}\) applied first to \(L\) and then to \(L'\)
+gives \(L'=L\).  Thus the left side strip lies in a unique face component, and
+the same argument applied to the right side strip gives its unique face
+component.
 \end{proof}

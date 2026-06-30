@@ -1,0 +1,21 @@
+\begin{lemma}
+Let \(A,B\subseteq\mathbb R^2\) be nonempty compact disjoint sets.  Then
+there is a number \(\delta>0\) such that
+\[
+  \delta\le \operatorname{dist}(a,b)
+\]
+for every \(a\in A\) and every \(b\in B\).
+\end{lemma}
+\begin{proof}
+Consider the product \(A\times B\).  It is nonempty because both factors are
+nonempty, and it is compact because both factors are compact.  The function
+\[
+  (a,b)\longmapsto \operatorname{dist}(a,b)
+\]
+is continuous on \(A\times B\), so it attains a minimum value \(m\) at some
+pair \((a_0,b_0)\in A\times B\).  The value \(m\) is nonnegative.  If
+\(m=0\), then \(\operatorname{dist}(a_0,b_0)=0\), hence \(a_0=b_0\).  This
+point would belong to both \(A\) and \(B\), contradicting the disjointness of
+the two sets.  Thus \(m>0\).  Taking \(\delta=m\), minimality gives
+\(\delta\le\operatorname{dist}(a,b)\) for every \(a\in A\) and \(b\in B\).
+\end{proof}
