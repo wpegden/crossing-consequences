@@ -15,7 +15,7 @@
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
 | PolygonalReplacementForGeometricArcs | lemma | proof | open | - | Polygonal replacement for finite geometric-arc drawings | CrossingNumber, EndpointFixedPolygonalDiskFilling, GeometricArcDrawing |
 | Preamble | preamble | preamble | closed | - | - | - |
-| RichLinesBound | theorem | proof | open | - | - | IsAffineLine, SzemerediTrotter |
+| RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
 | SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences, PolygonalReplacementForGeometricArcs |
 | UnitCircle | definition | definition | closed | - | - | Preamble |
 | UnitCircleIncidenceCount | definition | definition | closed | - | - | UnitCircle |

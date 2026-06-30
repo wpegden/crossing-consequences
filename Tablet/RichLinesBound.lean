@@ -1,4 +1,5 @@
 import Tablet.IsAffineLine
+import Tablet.LineIncidences
 import Tablet.SzemerediTrotter
 
 open Classical
