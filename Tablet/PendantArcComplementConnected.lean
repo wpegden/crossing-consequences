@@ -1,7 +1,8 @@
 import Tablet.PolygonalArc
 import Tablet.PolygonallyPathConnected
-import Tablet.PolygonalArcCollar
+import Tablet.ArcCrossingEliminationInCollar
 import Tablet.FinitePolygonalPerturbation
+import Tablet.FinitePolygonalSet
 
 open Classical
 noncomputable section

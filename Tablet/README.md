@@ -4,6 +4,7 @@
 
 | Name | Kind | Title | Status |
 |------|------|-------|--------|
+| ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | open |
 | ClosedPolygonalPathEvenIntersections | proof | - | open |
 | ComplementComponent | definition | - | closed |
 | ConnectedEulerFormula | proof | - | open |
@@ -61,4 +62,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 23/56 closed
+**Summary:** 23/57 closed

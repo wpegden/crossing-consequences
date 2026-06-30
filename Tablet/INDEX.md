@@ -2,6 +2,7 @@
 
 | Name | Env | Kind | Status | Labels | Title | Imports |
 |------|-----|------|--------|--------|-------|---------|
+| ArcCrossingEliminationInCollar | lemma | proof | open | - | Collar elimination of finitely many pendant-arc crossings | FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PolygonalArcCollar, PolygonalPathInGeneralPosition, PositiveSeparation |
 | ClosedPolygonalPathEvenIntersections | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity, SimpleClosedPolygonalCurve |
 | ComplementComponent | definition | definition | closed | - | - | Preamble |
 | ConnectedEulerFormula | lemma | proof | open | - | - | DeleteNonbridgeMergesFaces, PlaneTreeOneFace |
@@ -31,7 +32,7 @@
 | OrdinaryDrawingImageCompact | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryDrawingImageComplementOpen | lemma | proof | open | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
-| PendantArcComplementConnected | lemma | proof | open | - | - | FinitePolygonalPerturbation, PolygonalArc, PolygonalArcCollar, PolygonallyPathConnected |
+| PendantArcComplementConnected | lemma | proof | open | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonallyPathConnected |
 | PlanarEdgeBound | lemma | proof | open | - | - | ConnectedPlanarEdgeBound, OrdinaryPolygonalDrawing |
 | PlaneFaceData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
 | PlaneTreeOneFace | lemma | proof | open | - | - | OrdinaryDrawingImageCompact, PendantArcComplementConnected, PlaneFaceData |
@@ -60,4 +61,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 56 nodes | **Closed:** 23 | **Open:** 33
+**Total:** 57 nodes | **Closed:** 23 | **Open:** 34

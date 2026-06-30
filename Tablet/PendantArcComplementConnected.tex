@@ -6,30 +6,37 @@ disjoint from \(K\).  Then
 \(\mathbb R^2\setminus (K\cup\gamma)\) is polygonally path connected.
 \end{lemma}
 \begin{proof}
-Let \(a\) be the endpoint where \(\gamma\) attaches to \(K\).  Subdivide
-\(\gamma\) into finitely many straight segments.  By \(\noderef{PolygonalArc}\)
-the arc has no self-intersection except at adjacent segment endpoints, and it
-meets \(K\) only at \(a\).
+Let \(p,q\in\mathbb R^2\setminus(K\cup\gamma)\).  By
+\(\noderef{PolygonallyPathConnected}\), applied to
+\(\mathbb R^2\setminus K\), there is a polygonal path \(\alpha\) from \(p\) to
+\(q\) whose carrier is contained in \(\mathbb R^2\setminus K\).
 
-Take two points \(p,q\) outside \(K\cup\gamma\).  Since
-\(\mathbb R^2\setminus K\) is polygonally path connected in the sense of
-\(\noderef{PolygonallyPathConnected}\), there is a polygonal path \(\pi\) from
-\(p\) to \(q\) avoiding \(K\).  Apply
-\(\noderef{FinitePolygonalPerturbation}\) in the open set
-\(\mathbb R^2\setminus K\), with the finite polygonal set given by the arc
-\(\gamma\) together with its attachment point.  With endpoints fixed, perturb
-\(\pi\) so that it still avoids \(K\), avoids the attachment point, and meets
-the interior segments of \(\gamma\) only finitely many times and transversely.
+Use \(\noderef{PolygonalArc}\) to list the finitely many vertices and straight
+segments of \(\gamma\), and form from that list a finite polygonal set
+\(\Gamma\) in the sense of \(\noderef{FinitePolygonalSet}\), with
+\(|\Gamma|=|\gamma|\) and with every vertex of \(\gamma\) among the listed
+points.  The set \(U=\mathbb R^2\setminus K\) is open because \(K\) is compact.
+The endpoints \(p,q\) lie in \(U\setminus|\Gamma|\).  Apply
+\(\noderef{FinitePolygonalPerturbation}\) to the path \(\alpha\), the open set
+\(U\), and the finite polygonal set \(\Gamma\), with endpoints fixed.  We
+obtain a polygonal path \(\alpha_0\) from \(p\) to \(q\), still with carrier in
+\(U\), which is in general position with \(\Gamma\).  In particular, by
+\(\noderef{PolygonalPathInGeneralPosition}\), it meets \(\gamma\) only in a
+finite set of transverse interior intersections, and it avoids every listed
+point of \(\Gamma\), including both endpoints of \(\gamma\).
 
-Whenever \(\pi\) crosses \(\gamma\), pair consecutive intersection points along
-\(\pi\).  The subpath between such a pair lies on one side of the pendant arc
-and can be replaced by a path running in a thin collar along the corresponding
-subarc of \(\gamma\), on the other side, without touching \(K\) or \(\gamma\).
-The collar exists by \(\noderef{PolygonalArcCollar}\), and near the attached
-endpoint \(a\) we use a sufficiently small punctured disk avoiding \(K\) except
-for the incident germs already accounted for.  Each replacement removes two
-intersections with \(\gamma\) and creates none.  Because there are finitely many
-intersections, iteration gives a polygonal path from \(p\) to \(q\) in
-\(\mathbb R^2\setminus (K\cup\gamma)\).  Thus the new complement remains
-polygonally path connected.
+The hypotheses on \(\gamma\) say exactly that \(\gamma\cap K\) is one endpoint
+and that the other endpoint is outside \(K\).  Therefore the perturbed path
+\(\alpha_0\) satisfies all hypotheses of
+\(\noderef{ArcCrossingEliminationInCollar}\): its carrier lies in
+\(\mathbb R^2\setminus K\), its endpoints are \(p,q\notin K\cup\gamma\), it
+avoids the two endpoints of \(\gamma\), and it is in general position with the
+finite polygonal presentation \(\Gamma\) of \(\gamma\).  That lemma gives a
+polygonal path from \(p\) to \(q\) whose carrier is contained in
+\(\mathbb R^2\setminus(K\cup\gamma)\).
+
+Since \(p\) and \(q\) were arbitrary points of
+\(\mathbb R^2\setminus(K\cup\gamma)\), the definition
+\(\noderef{PolygonallyPathConnected}\) proves that
+\(\mathbb R^2\setminus(K\cup\gamma)\) is polygonally path connected.
 \end{proof}
