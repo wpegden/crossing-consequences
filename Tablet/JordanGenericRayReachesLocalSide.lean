@@ -1,5 +1,7 @@
 import Tablet.JordanLocalSideData
 import Tablet.PolygonalSideStrips
+import Tablet.SimpleClosedPolygonalCurve
+import Tablet.PolygonalArc
 import Tablet.SimpleClosedCurveAsFinitePolygonalSet
 import Tablet.FinitePolygonalSet
 import Tablet.JordanExteriorLocalSideUnbounded

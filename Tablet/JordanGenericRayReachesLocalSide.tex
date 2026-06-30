@@ -5,44 +5,90 @@ let \(p\notin J\).  Then there is a connected set
 two local-side regions.
 \end{lemma}
 \begin{proof}
-Choose a finite polygonal-set presentation \(K\) of \(J\) by
-\(\noderef{SimpleClosedCurveAsFinitePolygonalSet}\).  Write the finitely many
-listed segments as \([a_i,b_i]\), and include the finitely many listed points
-of \(\noderef{FinitePolygonalSet}\).  We choose a direction vector \(u\) for
-the ray \(\rho(t)=p+tu\), \(t\ge 0\), avoiding the following finite set of bad
-directions: directions parallel to a listed segment, directions pointing from
-\(p\) to a listed point of \(K\), and, for each listed segment, the two
-directions for which the ray would lie on the supporting line of that segment.
-The union of these forbidden directions is finite on the unit circle, so an
-allowed direction exists.
+We first choose the generic ray direction from the actual edge-arc
+presentation of \(J\).  By \(\noderef{SimpleClosedPolygonalCurve}\), the
+carrier of \(J\) is the union of the carriers of the finitely many oriented
+edge arcs \(\gamma\in J.edgeArcs\).  By \(\noderef{PolygonalArc}\), each such
+arc \(\gamma\) has a finite vertex list and its carrier is exactly the union
+of the closed straight segments joining consecutive listed vertices.
 
-For this choice of \(u\), the ray contains no listed point of \(K\), is not
-parallel to any listed segment, and cannot overlap any listed segment in a
-nondegenerate interval.  Each supporting line of a listed segment meets the
-ray in at most one point, so the ray meets the finite union \(J\) in a finite
-set.  Every such meeting is in the relative interior of a unique listed
-segment and is transverse, because endpoints and listed intersection points
-were excluded and no parallel supporting direction was allowed.
+Let \(V\) be the finite set of all listed vertices occurring in all edge arcs
+of \(J\), and let \(E\) be the finite set of all consecutive vertex pairs
+\((a,b)\) occurring in these lists.  Consecutive vertices are distinct,
+because the vertex list of each polygonal arc is nodup.  We choose a nonzero
+direction vector \(u\) for the ray
+\[
+  \rho(t)=p+tu,\qquad t\ge0,
+\]
+avoiding the following finite set of bad directions on the unit circle:
+directions parallel to one of the segment directions \(b-a\) with
+\((a,b)\in E\), directions pointing from \(p\) to a vertex \(v\in V\), and
+the corresponding degenerate supporting-line directions for the same
+segments.  Since \(V\) and \(E\) are finite, only finitely many directions are
+excluded, so such a direction exists.
+
+For this choice of \(u\), the ray contains no listed edge-arc vertex of \(J\),
+is not parallel to any straight subsegment of any edge arc, and cannot overlap
+any such subsegment in a nondegenerate interval.  Each supporting line of a
+subsegment meets the ray in at most one point, and there are only finitely
+many subsegments; hence the set of parameters \(t\ge0\) with
+\(\rho(t)\in J.carrier\) is finite.  At any such intersection, the ray is
+transverse to the straight subsegment containing the intersection point,
+because the direction of the ray is not parallel to that subsegment.
 
 First suppose that the ray meets \(J\).  The set of intersection parameters is
 a nonempty finite subset of \([0,\infty)\); since \(p\notin J\), all of them
 are positive.  Let \(t_0\) be the least such parameter and put
-\(q=\rho(t_0)\).  By the preceding paragraph, \(q\) lies in the relative
-interior of a unique listed segment, hence in the relative interior of one
-oriented edge arc of \(J\).  The local-side data
-\(\noderef{JordanLocalSideData}\) supplies chosen side-strip data
-\(\noderef{PolygonalSideStrips}\) for that edge, with the left strip contained
-in \(S.leftRegion\) and the right strip contained in \(S.rightRegion\).
-Because the ray crosses the edge transversely at \(q\), points
-\(q^-=\rho(t_0-\epsilon)\), for all sufficiently small
-\(\epsilon>0\), lie in the collar of this edge, are not on the edge, and lie
-on one of the two sides of the edge.  The collar decomposition in
-\(\noderef{PolygonalSideStrips}\) then puts \(q^-\) in the left strip or the
-right strip.  Thus \(q^-\in S.leftRegion\) or
-\(q^-\in S.rightRegion\).  By minimality of \(t_0\), the segment
-\(\rho([0,t_0-\epsilon])\) is disjoint from \(J\).  This segment is connected,
-contains \(p\), and meets one of the local-side regions at \(q^-\); it is the
-desired set \(C\) in the intersecting case.
+\(q=\rho(t_0)\).
+
+We now justify the key local claim using only the edge-arc statements
+themselves.  From \(q\in J.carrier\) and the carrier-union field of
+\(\noderef{SimpleClosedPolygonalCurve}\), choose an oriented edge arc
+\(\gamma\in J.edgeArcs\) with \(q\in\gamma.carrier\).  From the carrier
+description in \(\noderef{PolygonalArc}\), choose consecutive listed vertices
+\(a,b\) of \(\gamma\) such that \(q\in [a,b]\).  The generic direction
+prevents \(q\) from being a listed vertex: if \(q=v\in V\), then the ray from
+\(p\) to \(q\) would have the forbidden direction from \(p\) to \(v\), while
+\(p\ne v\) because \(p\notin J\) and each listed vertex lies on one of its
+incident subsegments, hence in its edge-arc carrier and then in
+\(J.carrier\).  Hence \(q\ne a\) and \(q\ne b\), so \(q\) is in the relative
+interior of the straight subsegment \([a,b]\).  The same vertex avoidance also
+rules out the possibility that \(q\) is the source, the target, an internal
+bend vertex of \(\gamma\), or the common endpoint of two adjacent edge arcs.
+Therefore, in particular, \(q\ne\gamma.source\) and
+\(q\ne\gamma.target\).  Since \(q\in\gamma.carrier\), the equality
+\[
+  \gamma.relativeInterior
+  =\gamma.carrier\setminus\{\gamma.source,\gamma.target\}
+\]
+from \(\noderef{PolygonalArc}\) gives \(q\in\gamma.relativeInterior\).
+
+The local-side data \(\noderef{JordanLocalSideData}\) supplies chosen
+side-strip data \(\noderef{PolygonalSideStrips}\) for this edge arc
+\(\gamma\), with the left strip contained in \(S.leftRegion\) and the right
+strip contained in \(S.rightRegion\).  Because
+\(q\in\gamma.relativeInterior\), the collar field of
+\(\noderef{PolygonalSideStrips}\) puts \(q\) in the open collar of
+\(\gamma\).  Choose \(\epsilon>0\) so small that \(t_0-\epsilon>0\) and
+\[
+  q^-=\rho(t_0-\epsilon)
+\]
+still lies in this collar.  Minimality of \(t_0\) gives
+\(\rho(t)\notin J.carrier\) for every \(0\le t<t_0\), hence
+\(q^-\notin J.carrier\), and therefore
+\(q^-\notin\gamma.relativeInterior\).  Thus \(q^-\) lies in the collar of
+\(\gamma\) with \(\gamma.relativeInterior\) removed.  The collar decomposition
+in \(\noderef{PolygonalSideStrips}\) says that this punctured collar is
+exactly the union of the left and right strips, so \(q^-\) lies in the left
+strip or the right strip.  Using the containment fields in
+\(\noderef{JordanLocalSideData}\), we get
+\[
+  q^-\in S.leftRegion \quad\text{or}\quad q^-\in S.rightRegion .
+\]
+Again by minimality of \(t_0\), the segment \(\rho([0,t_0-\epsilon])\) is
+disjoint from \(J\).  This segment is connected, contains \(p\), is contained
+in \(\mathbb R^2\setminus J\), and meets one of the local-side regions at
+\(q^-\).  It is the desired set \(C\) in the intersecting case.
 
 Now suppose that the ray does not meet \(J\).  Then the whole ray
 \(R=\rho([0,\infty))\) is a connected subset of \(\mathbb R^2\setminus J\),
@@ -50,9 +96,15 @@ contains \(p\), and is unbounded.  The repaired exterior-access lemma
 \(\noderef{JordanExteriorLocalSideUnbounded}\), which uses the ray-to-infinity
 witness stored in \(\noderef{JordanLocalSideData}\), gives a connected
 unbounded set \(T\subseteq \mathbb R^2\setminus J\) meeting one of the
-local-side regions.  Since \(K\) has finitely many points and closed segments,
-its carrier \(J\) is bounded.  Choose a closed disk \(D\) containing \(J\).
-The exterior \(\mathbb R^2\setminus D\) is connected and is contained in
+local-side regions.
+
+To see that \(J\) is bounded, choose a finite polygonal-set presentation
+\(K\) of \(J\) by \(\noderef{SimpleClosedCurveAsFinitePolygonalSet}\).  The
+definition \(\noderef{FinitePolygonalSet}\) presents \(K.carrier\) as a finite
+union of listed points and closed straight segments, so it is bounded; since
+\(K.carrier=J.carrier\), the carrier of \(J\) is bounded as well.  Choose a
+closed disk \(D\) containing \(J\).  The exterior
+\(\mathbb R^2\setminus D\) is connected and is contained in
 \(\mathbb R^2\setminus J\).  Because \(R\) is unbounded, it contains a point
 outside \(D\); because \(T\) is unbounded, it also contains a point outside
 \(D\).  Therefore \(R\), \(T\), and the exterior of \(D\) form a connected
