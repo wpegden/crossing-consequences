@@ -58,11 +58,10 @@ sector whose endpoint on the outgoing \(f\)-branch is \(y\), whose
 two-dimensional part lies in the free quadrant, and whose side adjacent to the
 incoming \(A\)-branch has \(x\) in its closure but does not include \(x\).
 The sector has points other than \(y\), all in the free quadrant.  The point
-\(y\) was chosen on the outgoing
-\(f\)-branch and \(B^+\subseteq\Delta_x\); the side-collar endpoint gate and
-the short connector from that gate to \(y\) are not prescribed here.  They are
-produced later by the endpoint-sector side-corridor construction used inside
-\(\noderef{BigonReroute}\).
+\(y\) was chosen on the outgoing \(f\)-branch and \(B^+\subseteq\Delta_x\).
+The chosen side of the \(A\)-collar has its terminal wedge in the same free
+quadrant, adjacent to the incoming \(A\)-branch and to the side of \(Q_x\)
+whose closure contains \(x\).
 
 Define
 \[
@@ -106,8 +105,39 @@ the old drawing except at \(y\).  Since \(A\), \(B\), \(B^+\), \(R_f\), and
 Together with \(x,y\in\Delta_x\), \(B^+\subseteq\Delta_x\),
 \(Q_x\subseteq\Delta_x\), \(x\in\overline{Q_x}\), \(y\in Q_x\), the existence
 of a point of \(Q_x\) other than \(y\), and \(x\notin Q_x\), this is exactly
-the terminal crossing-disk and free-sector package in the strengthened
+the basic terminal crossing-disk and free-sector package in the strengthened
 statement of \(\noderef{BigonReroute}\).
+
+It remains to check the finite-avoidance part of that terminal package.  Let
+\(F\subseteq\mathbb R^2\) be finite.  In the ordinary crossing disk, the free
+quadrant contains an open two-dimensional region on both sides of the boundary
+line of the triangular sector \(Q_x\) adjacent to the incoming \(A\)-branch.
+The selected side-collar wedge occupies the side outside \(Q_x\), while the
+interior of \(Q_x\) occupies the other side.  Since \(F\) is finite and no old
+edge portion enters this quadrant except the boundary germs already accounted
+for, choose a point \(z\) in the side-collar wedge outside
+\[
+  A\cup B\cup B^+\cup R_f\cup H_f\cup F
+\]
+and choose a nearby point \(\omega\in Q_x\setminus(F\cup\{y\})\) so that the
+short segment from \(z\) to \(\omega\) crosses into \(Q_x\) only at
+\(\omega\).  This segment is the terminal side-collar approach \(T^-\); after
+shrinking within the free quadrant its relative interior avoids
+\[
+  A\cup B\cup B^+\cup R_f\cup H_f\cup F,
+\]
+its carrier lies in \(\Delta_x\), and its intersection with \(Q_x\) is exactly
+\(\{\omega\}\).  Because \(Q_x\) is a convex polygonal sector with nonempty
+interior near \(\omega\) and with old drawing intersection only at \(y\), a
+polygonal arc \(T^+\) from \(\omega\) to \(y\) can be chosen inside \(Q_x\)
+whose relative interior avoids the finite set \(F\); if the straight segment
+from \(\omega\) to \(y\) hits a forbidden point, insert one intermediate point
+in the interior of \(Q_x\) avoiding the finitely many forbidden lines and
+points.  Its relative interior also avoids
+\(A\cup B\cup B^+\cup R_f\cup H_f\), because \(Q_x\) meets those old sets only
+at the endpoint \(y\).  Thus the terminal side-collar approach and short
+connector required by \(\noderef{BigonReroute}\) exist for this arbitrary
+finite \(F\).
 
 Let \(X_A\) and \(X_B\) be the finite sets of points satisfying
 \[

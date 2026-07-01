@@ -63,6 +63,27 @@ finite set.  Assume:
     \[
       Q_x\cap(|A|\cup|B|\cup|B^+|\cup R_\beta\cup H)=\{t(B^+)\}.
     \]
+    In addition \(Q_x\) is compatible with the already chosen side of the
+    \(A\)-collar at the terminal crossing disk: there are a gate point
+    \(\omega\) and polygonal arcs \(T^-\) and \(T^+\) such that, with
+    \[
+      E=|A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z,
+    \]
+    the source of \(T^-\) lies in \(\Delta_x\setminus Q_x\) and outside \(E\),
+    the target of \(T^-\) is \(\omega\), the source of \(T^+\) is
+    \(\omega\), the target of \(T^+\) is \(t(B^+)\), \(\omega\in Q_x\),
+    \(\omega\ne t(B^+)\), \(\omega\notin Z\),
+    \[
+      |T^-|\subseteq\Delta_x,\qquad |T^-|\cap Q_x=\{\omega\},\qquad
+      (T^-)^\circ\cap E=\varnothing,
+    \]
+    and
+    \[
+      |T^+|\subseteq Q_x,\qquad (T^+)^\circ\cap E=\varnothing.
+    \]
+    The arc \(T^-\) is the terminal side-collar approach supplied by the
+    chosen side of \(A\), and \(T^+\) is the short connector inside the free
+    quadrant from the gate to \(t(B^+)\).
 \end{enumerate}
 Then there are a natural number \(n\), polygonal arcs
 \(P_0,\ldots,P_n\), a finite set \(X_{\rm new}\), and a map
@@ -96,9 +117,9 @@ Then there are a natural number \(n\), polygonal arcs
     piece whose relative interior is disjoint from both \(H\) and
     \(R_\beta\).  These are precisely the local pieces where the side copy is
     routed around the unreplaced \(\beta\)-branch instead of crossing it.
-  \item The final gate and terminal connector are produced by the corridor
-    itself: for some \(m\) with \(m+1=n\), the carrier of \(P_n\) is contained
-    in \(Q_x\), \(s(P_n)\in Q_x\), \(s(P_n)\ne t(B^+)\), and
+  \item The terminal gate and connector are incorporated as the last pieces of
+    the corridor: for some \(m\) with \(m+1=n\), the carrier of \(P_n\) is
+    contained in \(Q_x\), \(s(P_n)\in Q_x\), \(s(P_n)\ne t(B^+)\), and
     \[
       |P_m|\cap Q_x=\{s(P_n)\}.
     \]
@@ -201,34 +222,29 @@ witnessing the same-\(\beta\) bypass condition.  It contributes no point to
 \(X_{\rm new}\) and creates no crossing; this is the local detour around the
 same \(\beta\)-branch described in the paper.
 
-At the terminal end we do not prescribe a gate before the collar is chosen.
-The side rectangles and bend/crossing connectors just constructed approach
-the endpoint disk on the chosen side of \(A\).  Since \(Q_x\) is a convex
-sector contained in \(\Delta_x\), has \(x\) on its boundary, contains \(y\)
-and another sector point, does not contain \(x\), and
-meets
+At the terminal end we use the explicit terminal-sector compatibility
+hypothesis.  Let \(\omega,T^-,T^+\) be the supplied gate, terminal
+side-collar approach, and final connector.  The source of \(T^-\) lies in the
+terminal disk, outside \(Q_x\), and outside
 \[
-  |A|\cup|B|\cup|B^+|\cup R_\beta\cup H
+  E=|A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z .
 \]
-only at \(y\), there is a small polygonal subpiece of the already selected
-side collar inside \(\Delta_x\) whose terminal point \(\omega\) lies in
-\(Q_x\), whose carrier before \(\omega\) is disjoint from \(Q_x\), and whose
-carrier is disjoint from the old sets and from \(Z\).  This is the actual
-terminal gate produced by the side-collar construction.  Now choose the final
-piece \(P_n\) to be the polygonal segment, or a two-segment polygonal arc if a
-small bend is needed, inside the convex set \(Q_x\) from \(\omega\) to \(y\).
-Since \(Q_x\) meets the old drawing set only at \(y\), this connector has
-relative interior disjoint from
-\(|A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z\), and it does not pass through
-the old crossing point \(x\).  Shrink the preceding terminal collar subpiece
-if necessary so that it meets \(Q_x\) exactly at \(\omega\).  This is the
-endpoint-sector step missing from an argument that first names a terminal
-gate and only afterward asks a collar lemma to hit it.
+Thus the ordinary side-strip construction is stopped at this source point,
+and \(T^-\) is appended as the last side-collar piece.  Its target is
+\(\omega\), its relative interior is disjoint from \(E\), and
+\(|T^-|\cap Q_x=\{\omega\}\).  The connector \(T^+\) starts at the same
+\(\omega\), ends at \(y=t(B^+)\), has carrier contained in \(Q_x\), and has
+relative interior disjoint from \(E\).  Since \(\omega\in Q_x\),
+\(\omega\ne y\), and \(\omega\notin Z\), \(\omega\) is an allowed internal
+concatenation point.  This is precisely the local quadrant step in the paper:
+the side copy reaches an actual gate on the chosen side of \(A\), and only
+then the short connector inside the free quadrant runs from that gate to
+\(y\), bypassing the old crossing point \(x\).
 
 We now list all constructed pieces in traversal order: the initial sector
 piece, ordinary side rectangles, bend-sector connectors, crossing-disk
-connectors, the terminal side-collar subpiece ending at \(\omega\), and the
-final connector in \(Q_x\) from \(\omega\) to \(y\).  There are finitely many
+connectors, the supplied terminal side-collar piece \(T^-\), and the supplied
+final connector \(T^+\) in \(Q_x\) from \(\omega\) to \(y\).  There are finitely many
 of them because the vertex list of \(A\), the bend set, the finite set \(Z\),
 and \(X_A\) are finite.  Consecutive pieces were chosen with matching endpoint
 gates.  By the repeated positive-separation shrinkings and by including every
