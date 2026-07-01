@@ -24,6 +24,12 @@ and let \(X_A\) be a finite set of points.  Assume:
     \(P_0,\ldots,P_n\).  The source of \(P_0\) is \(u\), the target of
     \(P_n\) is \(y\), consecutive pieces meet exactly in the common endpoint
     at which they are concatenated, and nonconsecutive pieces are disjoint.
+    For each internal concatenation point
+    \(j_i=\operatorname{target}(P_i)=\operatorname{source}(P_{i+1})\),
+    \(0\le i<n\), one has
+    \[
+      j_i\notin |A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z .
+    \]
     The relative interior of every piece is disjoint from
     \[
       |A|\cup |B|\cup |B^+|\cup R_\beta\cup Z.
@@ -90,25 +96,31 @@ or non-endpoint meetings.  Let \(B'\) be the polygonal arc represented by this
 list.  Its source is \(u\), its target is \(y\), and its carrier is precisely
 \(\bigcup_{i=0}^n |P_i|\).
 
-We next compute the intersections with the old arcs.  The relative interior of
-every corridor piece is disjoint from
-\(|A|\cup|B|\cup|B^+|\cup R_\beta\cup Z\).  The only endpoint of the
-concatenation lying on \(|A|\) is the initial point \(u\): the terminal point
-\(y\) is not in \(|A|\) by (C3), and all internal concatenation endpoints are
-included in the relative interiors of adjacent pieces of the final arc, hence
-are covered by the same avoidance condition.  Thus
-\(|B'|\cap |A|=\{u\}\).  Similarly, the initial endpoint \(u\) is the only
-contact with \(|B|\), and the terminal endpoint \(y\) is the only contact with
-\(|B^+|\); (C2) and (C3) exclude any accidental endpoint identification with
-\(x\).  Hence \(|B'|\cap(|B|\cup|B^+|)=\{u,y\}\).  The relative interiors of
-the pieces avoid \(R_\beta\), and (C3) says that among the two endpoints only
-\(y\) lies on the relevant remaining \(\beta\)-tail.  Therefore
-\(|B'|\cap R_\beta=\{y\}\).  The same relative-interior avoidance gives
+We next compute the intersections with the old arcs.  A point of the carrier
+of \(B'\) is either an endpoint \(u\) or \(y\), an internal concatenation point
+\(j_i\), or a point in the relative interior of one of the corridor pieces.
+The relative interior of every corridor piece is disjoint from
+\(|A|\cup|B|\cup|B^+|\cup R_\beta\cup Z\), and the displayed join-point
+condition in (C5) gives the same avoidance, with \(H\) added, for every
+internal \(j_i\).  Thus the only point of \(|B'|\cap |A|\) is the initial
+point \(u\): the terminal point \(y\) is not in \(|A|\) by (C3).  Similarly,
+the only contacts with \(|B|\cup |B^+|\) are \(u\) and \(y\): (C2) and (C3)
+exclude any accidental endpoint identification with \(x\), the pieces have no
+relative-interior contact with \(|B|\cup |B^+|\), and the internal joins have
+no such contact.  The relative interiors of the pieces avoid \(R_\beta\), the
+internal joins avoid \(R_\beta\), and (C3) says that among the two endpoints
+only \(y\) lies on the relevant remaining \(\beta\)-tail.  Therefore
+\[
+  |B'|\cap |A|=\{u\},\qquad
+  |B'|\cap(|B|\cup|B^+|)=\{u,y\},\qquad
+  |B'|\cap R_\beta=\{y\}.
+\]
+The same relative-interior and join-point avoidance gives
 \((B')^\circ\cap Z=\varnothing\).
 
 Because the carrier of \(B'\) is the union of the carriers of the pieces and
-the internal junctions are not new contacts with \(H\), the displayed
-equivalence in (C6) becomes exactly
+the internal junctions are explicitly outside \(H\), the displayed equivalence
+in (C6) becomes exactly
 \[
   q\in X_{\rm new}
   \quad\Longleftrightarrow\quad

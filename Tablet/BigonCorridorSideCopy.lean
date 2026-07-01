@@ -61,6 +61,12 @@ lemma BigonCorridorSideCopy
                                                 i + 1 < j →
                                                   Disjoint (Piece i).carrier
                                                     (Piece j).carrier) →
+                                                (∀ i : ℕ, i < n →
+                                                  (Piece i).target ∉
+                                                    (Aarc.carrier ∪
+                                                      Barc.carrier ∪
+                                                        BplusArc.carrier ∪
+                                                          Rbeta ∪ H ∪ Bad)) →
                                                 (∀ i : ℕ, i ≤ n →
                                                   (Piece i).relativeInterior ∩
                                                       (Aarc.carrier ∪
