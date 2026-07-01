@@ -104,17 +104,31 @@ necessary also gives \(y\neq x\), \(B\cap B^+=\{x\}\), and
 The same crossing disk supplies the terminal data required by
 \(\noderef{BigonReroute}\).  Since no old edge portion other than the two
 straight crossing branches enters \(\Delta_x\), the open quadrant just named
-is free of old edge portions.  Pick a point \(\tau_x\) in that quadrant, very
-close to the incoming \(A\)-branch on the selected side and different from
-\(y\).  Then choose a small polygonal sector \(Q_x\subseteq\Delta_x\) whose
-interior lies in the quadrant, whose boundary meets the old drawing only at
-\(y\), and which contains both \(\tau_x\) and \(y\) but not \(x\).  For
-example, take a sufficiently thin triangle with one vertex at \(y\), a second
-vertex \(\tau_x\), and the third vertex still inside the same open quadrant.
-Let \(T_x\) be a polygonal arc inside this triangle from \(\tau_x\) to \(y\).
-The construction has \(x\notin Q_x\), \(B^+\subseteq\Delta_x\), and
-\(|T_x|\subseteq Q_x\).  Once the remaining old drawing sets are named below,
-we will use the fact that this sector touches the old drawing only at \(y\).
+is free of old edge portions.  Before the collar around \(A\) is shrunk, choose
+a very thin terminal collar substrip in this quadrant adjacent to the incoming
+\(A\)-branch.  Pick its final gate \(\sigma_x\) on the selected side of the
+incoming \(A\)-branch, and then pick a second point \(\tau_x\), still in the
+same quadrant, so close to \(\sigma_x\) that the straight polygonal segment
+\(C_x\) from \(\sigma_x\) to \(\tau_x\) stays in the quadrant and avoids the
+two old crossing branches.  We make these choices away from the finitely many
+old vertices, old crossings other than \(x\), and listed bend points, which is
+possible because the quadrant is open and contains no old edge portion.  Thus
+\(\sigma_x,\tau_x\in\Delta_x\), \(\sigma_x\ne\tau_x\), and \(C_x\) is the
+collar attachment from the final side-strip gate to the terminal connector
+gate.
+
+After \(C_x\) is fixed, choose a small polygonal sector
+\(Q_x\subseteq\Delta_x\) whose interior lies in the same quadrant, which
+contains \(y\) and \(\tau_x\) but not \(x\), whose intersection with
+\(|C_x|\) is exactly \(\{\tau_x\}\), and whose boundary meets the old drawing
+only at \(y\).  For example, take a sufficiently thin triangle with one vertex
+at \(y\), a second vertex \(\tau_x\), and the third vertex still inside the
+same open quadrant and on the side of \(C_x\) away from \(\sigma_x\).  Let
+\(T_x\) be a polygonal arc inside this triangle from \(\tau_x\) to \(y\).
+The construction has \(x\notin Q_x\), \(B^+\subseteq\Delta_x\),
+\(|C_x|\cap Q_x=\{\tau_x\}\), and \(|T_x|\subseteq Q_x\).  Once the remaining
+old drawing sets are named below, we will use the fact that \(C_x\) avoids the
+old drawing and that \(Q_x\) touches the old drawing only at \(y\).
 
 Define
 \[
@@ -146,18 +160,24 @@ many polygonal edge arcs, deleting these finitely many subarcs edge by edge
 and adding finitely many vertex points gives a finite polygonal set
 representing \(H_f\).
 
-The terminal sector chosen in \(\Delta_x\) is disjoint from the old drawing
-except at \(y\).  Since \(A\), \(B\), \(B^+\), \(R_f\), and \(H_f\) are all
-made from old edge portions and vertex images, and since \(y\in B^+\cap R_f\)
-and \(y\in H_f\), this gives
+The terminal attachment \(C_x\) is disjoint from the old drawing, and the
+terminal sector chosen in \(\Delta_x\) is disjoint from the old drawing except
+at \(y\).  Since \(A\), \(B\), \(B^+\), \(R_f\), and \(H_f\) are all made from
+old edge portions and vertex images, since the collar gate \(\sigma_x\) was
+chosen off those old portions, and since \(y\in B^+\cap R_f\) and
+\(y\in H_f\), this gives
 \[
   Q_x\cap(A\cup B\cup B^+\cup R_f\cup H_f)=\{y\}.
 \]
 Together with the already noted relations
-\(x,y,\tau_x\in\Delta_x\), \(B^+\subseteq\Delta_x\),
-\(Q_x\subseteq\Delta_x\), \(y,\tau_x\in Q_x\), \(\tau_x\ne y\),
-\(x\notin Q_x\), and \(|T_x|\subseteq Q_x\), this is exactly the terminal
-crossing-disk package in the strengthened statement of
+\(x,y,\sigma_x,\tau_x\in\Delta_x\), \(B^+\subseteq\Delta_x\),
+\(Q_x\subseteq\Delta_x\), \(y,\tau_x\in Q_x\), \(\sigma_x\ne\tau_x\),
+\(\tau_x\ne y\), \(\sigma_x\notin A\cup B\cup B^+\cup R_f\cup H_f\),
+\(x\notin Q_x\), \(|C_x|\subseteq\Delta_x\),
+\(|C_x|\cap(A\cup B\cup B^+\cup R_f\cup H_f)=\varnothing\),
+\(|C_x|\cap Q_x=\{\tau_x\}\), and \(|T_x|\subseteq Q_x\), this is exactly the
+terminal crossing-disk and collar-attachment package in the strengthened
+statement of
 \(\noderef{BigonReroute}\).
 
 Let \(X_A\) and \(X_B\) be the finite sets of points satisfying
@@ -187,8 +207,8 @@ the other summands.  The same argument with \(A\) and \(B\) interchanged
 identifies \(X_B\) with the old crossings counted by \(b_x\).  Thus
 \(|X_A|=a_x\) and \(|X_B|=b_x\).  The subarcs \(A\), \(B\), and \(B^+\), the
 displayed formulas for \(R_f\) and \(H_f\), the clean-tail equality, the
-terminal package \((\Delta_x,Q_x,\tau_x,T_x)\), and the preceding finiteness
-and endpoint checks are exactly the strengthened hypotheses of
+terminal package \((\Delta_x,Q_x,\sigma_x,\tau_x,C_x,T_x)\), and the preceding
+finiteness and endpoint checks are exactly the strengthened hypotheses of
 \(\noderef{BigonReroute}\).  Applying that lemma to reroute the old subarc
 \(B\cup B^+\) along the side of \(A\) gives an ordinary drawing
 \(D'\) of the same graph satisfying

@@ -13,7 +13,7 @@ noncomputable section
 lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
     [Fintype G.edgeSet] (D : OrdinaryPolygonalDrawing G)
     (alpha beta : G.edgeFinset) (u : V)
-    (x y terminalGate : EuclideanSpace ℝ (Fin 2))
+    (x y terminalCollarGate terminalGate : EuclideanSpace ℝ (Fin 2))
     (A B Bplus Rbeta H DeltaX Qx : Set (EuclideanSpace ℝ (Fin 2)))
     (XA XB : Finset (EuclideanSpace ℝ (Fin 2))) :
     alpha ≠ beta →
@@ -90,22 +90,40 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                                                 p ∈ XA → p ∉ Rbeta) →
                                                                 x ∈ DeltaX →
                                                                 y ∈ DeltaX →
-                                                                  terminalGate ∈ DeltaX →
-                                                                    Bplus ⊆ DeltaX →
-                                                                      Qx ⊆ DeltaX →
-                                                                        y ∈ Qx →
-                                                                          terminalGate ∈ Qx →
-                                                                            terminalGate ≠ y →
-                                                                              x ∉ Qx →
-                                                                                Qx ∩
-                                                                                    (A ∪ B ∪ Bplus ∪ Rbeta ∪ H) =
-                                                                                  ({y} :
-                                                                                    Set (EuclideanSpace ℝ (Fin 2))) →
-                                                                                  (∃ TerminalArc : PolygonalArc,
-                                                                                    TerminalArc.source =
-                                                                                        terminalGate ∧
-                                                                                      TerminalArc.target = y ∧
-                                                                                        TerminalArc.carrier ⊆ Qx) →
+                                                                  terminalCollarGate ∈ DeltaX →
+                                                                    terminalGate ∈ DeltaX →
+                                                                      Bplus ⊆ DeltaX →
+                                                                        Qx ⊆ DeltaX →
+                                                                          y ∈ Qx →
+                                                                            terminalGate ∈ Qx →
+                                                                              terminalCollarGate ≠ terminalGate →
+                                                                                terminalGate ≠ y →
+                                                                                  terminalCollarGate ∉
+                                                                                    (A ∪ B ∪ Bplus ∪ Rbeta ∪ H) →
+                                                                                    x ∉ Qx →
+                                                                                      Qx ∩
+                                                                                          (A ∪ B ∪ Bplus ∪ Rbeta ∪ H) =
+                                                                                        ({y} :
+                                                                                          Set (EuclideanSpace ℝ (Fin 2))) →
+                                                                                        (∃ TerminalAttachment : PolygonalArc,
+                                                                                          TerminalAttachment.source =
+                                                                                              terminalCollarGate ∧
+                                                                                            TerminalAttachment.target =
+                                                                                                terminalGate ∧
+                                                                                              TerminalAttachment.carrier ⊆
+                                                                                                DeltaX ∧
+                                                                                                TerminalAttachment.carrier ∩
+                                                                                                    (A ∪ B ∪ Bplus ∪ Rbeta ∪ H) =
+                                                                                                  (∅ :
+                                                                                                    Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                                                                                  TerminalAttachment.carrier ∩ Qx =
+                                                                                                    ({terminalGate} :
+                                                                                                      Set (EuclideanSpace ℝ (Fin 2)))) →
+                                                                                          (∃ TerminalArc : PolygonalArc,
+                                                                                            TerminalArc.source =
+                                                                                                terminalGate ∧
+                                                                                              TerminalArc.target = y ∧
+                                                                                                TerminalArc.carrier ⊆ Qx) →
                                                               (∀ p : EuclideanSpace ℝ (Fin 2),
                                                                 p ∈ XB ↔
                                                                   p ∈ B \
