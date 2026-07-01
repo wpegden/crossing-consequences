@@ -72,7 +72,7 @@
 | PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
 | PositiveSeparation | lemma | proof | open | - | - | Preamble |
 | Preamble | preamble | preamble | closed | - | - | - |
-| PuncturedSideStripCorridor | lemma | proof | open | - | Punctured side-strip corridor | FinitePolygonalSet, PolygonalArc, PolygonalArcCollar, PositiveSeparation |
+| PuncturedSideStripCorridor | lemma | proof | open | - | Punctured polygonal corridor | FinitePolygonalSet, PolygonalArc, PolygonalArcCollar, PositiveSeparation |
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |

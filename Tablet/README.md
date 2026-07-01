@@ -73,7 +73,7 @@
 | PolygonalSideStrips | definition | - | closed |
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | open |
-| PuncturedSideStripCorridor | proof | Punctured side-strip corridor | open |
+| PuncturedSideStripCorridor | proof | Punctured polygonal corridor | open |
 | RichLinesBound | proof | - | open |
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
