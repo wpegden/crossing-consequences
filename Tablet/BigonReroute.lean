@@ -1,5 +1,7 @@
 import Tablet.BigonCorridorSideCopy
+import Tablet.EndpointSectorCollarAttachment
 import Tablet.EndpointSectorSideCorridor
+import Tablet.EndpointSidePrefixAttachment
 import Tablet.FinitePolygonalSet
 import Tablet.OrdinaryPolygonalDrawing
 
@@ -97,63 +99,6 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                                                                   (A ∪ B ∪ Bplus ∪ Rbeta ∪ H) =
                                                                                 ({y} :
                                                                                   Set (EuclideanSpace ℝ (Fin 2))) →
-                                                                                  (∀ Bad :
-                                                                                    Set
-                                                                                      (EuclideanSpace ℝ
-                                                                                        (Fin 2)),
-                                                                                    Set.Finite Bad →
-                                                                                      ∃ omega :
-                                                                                        EuclideanSpace ℝ
-                                                                                          (Fin 2),
-                                                                                        ∃ TerminalSide TerminalConnector :
-                                                                                          PolygonalArc,
-                                                                                          TerminalSide.source ∈
-                                                                                              DeltaX ∧
-                                                                                            TerminalSide.source ∉
-                                                                                              Qx ∧
-                                                                                              TerminalSide.source ∉
-                                                                                                (A ∪ B ∪
-                                                                                                  Bplus ∪
-                                                                                                    Rbeta ∪
-                                                                                                      H ∪ Bad) ∧
-                                                                                                TerminalSide.target =
-                                                                                                  omega ∧
-                                                                                                  TerminalConnector.source =
-                                                                                                    omega ∧
-                                                                                                    TerminalConnector.target =
-                                                                                                      y ∧
-                                                                                                      omega ∈ Qx ∧
-                                                                                                        omega ≠
-                                                                                                          y ∧
-                                                                                                          omega ∉ Bad ∧
-                                                                                                            TerminalSide.carrier ⊆
-                                                                                                              DeltaX ∧
-                                                                                                              TerminalSide.carrier ∩
-                                                                                                                  Qx =
-                                                                                                                ({omega} :
-                                                                                                                  Set
-                                                                                                                    (EuclideanSpace ℝ
-                                                                                                                      (Fin 2))) ∧
-                                                                                                                TerminalSide.relativeInterior ∩
-                                                                                                                    (A ∪ B ∪
-                                                                                                                      Bplus ∪
-                                                                                                                        Rbeta ∪
-                                                                                                                          H ∪ Bad) =
-                                                                                                                  (∅ :
-                                                                                                                    Set
-                                                                                                                      (EuclideanSpace ℝ
-                                                                                                                        (Fin 2))) ∧
-                                                                                                                  TerminalConnector.carrier ⊆
-                                                                                                                    Qx ∧
-                                                                                                                    TerminalConnector.relativeInterior ∩
-                                                                                                                        (A ∪ B ∪
-                                                                                                                          Bplus ∪
-                                                                                                                            Rbeta ∪
-                                                                                                                              H ∪ Bad) =
-                                                                                                                      (∅ :
-                                                                                                                        Set
-                                                                                                                          (EuclideanSpace ℝ
-                                                                                                                            (Fin 2)))) →
                                                               (∀ p : EuclideanSpace ℝ (Fin 2),
                                                                 p ∈ XB ↔
                                                                   p ∈ B \

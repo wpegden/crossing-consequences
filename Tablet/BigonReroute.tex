@@ -75,28 +75,8 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
     \[
       Q_x\cap(A\cup B\cup B^+\cup R_\beta\cup H)=\{y\}.
     \]
-    Moreover the sector is compatible with the chosen side of the \(A\)-collar
-    in the following finite-avoidance sense.  For every finite set
-    \(F\subseteq\mathbb R^2\), there are a gate point \(\omega\) and polygonal
-    arcs \(T^-\) and \(T^+\) such that, with
-    \[
-      E_F=A\cup B\cup B^+\cup R_\beta\cup H\cup F,
-    \]
-    the source of \(T^-\) lies in \(\Delta_x\setminus Q_x\) and outside
-    \(E_F\), the target of \(T^-\) is \(\omega\), the source of \(T^+\) is
-    \(\omega\), the target of \(T^+\) is \(y\), \(\omega\in Q_x\),
-    \(\omega\ne y\), \(\omega\notin F\),
-    \[
-      |T^-|\subseteq\Delta_x,\qquad |T^-|\cap Q_x=\{\omega\},\qquad
-      (T^-)^\circ\cap E_F=\varnothing,
-    \]
-    and
-    \[
-      |T^+|\subseteq Q_x,\qquad (T^+)^\circ\cap E_F=\varnothing.
-    \]
-    The arc \(T^-\) is the terminal side-collar approach on the selected side
-    of \(A\), and \(T^+\) is the short connector inside the free terminal
-    quadrant.
+    The side of the \(A\)-collar is the side adjacent, inside \(\Delta_x\), to
+    this free quadrant.
 \end{enumerate}
 
 Then there are a polygonal arc \(B'\) and an ordinary polygonal drawing \(D'\)
@@ -147,7 +127,7 @@ only \(B\setminus\{u_0,x\}\) and \(B^+\setminus\{x,y\}\), so the unreplaced
 \(y\notin A\), for otherwise \(A\) would meet \(B^+\) away from \(x\), giving
 another crossing on \(B^+\).
 
-We next prepare the finite data for the two support lemmas.  Although (H5)
+We next prepare the finite data for the support lemmas.  Although (H5)
 only asserts that \(H\) has some finite polygonal presentation, take a
 presentation \(K\) directly from the displayed edge-indexed formula for \(H\):
 the remaining \(\alpha\)-piece, the remaining \(\beta\)-piece, every full
@@ -218,20 +198,20 @@ point of \(Q_x\) other than \(y\), with \(x\notin Q_x\), and
 \[
   Q_x\cap(A\cup B\cup B^+\cup R_\beta\cup H)=\{y\}.
 \]
-Apply the finite-avoidance part of (H7) to the finite set \(Z\).  We obtain a
-gate \(\omega\), a terminal side-collar approach \(T^-\), and a connector
-\(T^+\).  Their source, target, containment, and disjointness properties are
-exactly the terminal-sector compatibility hypotheses required by
-\(\noderef{EndpointSectorSideCorridor}\), with the bad set there equal to
-this \(Z\).  In particular \(T^-\) starts outside
-\(A\cup B\cup B^+\cup R_\beta\cup H\cup Z\), meets \(Q_x\) exactly at
-\(\omega\), and \(T^+\) runs inside \(Q_x\) from \(\omega\) to \(y\) with
-relative interior avoiding the same finite forbidden set.
+The same verified hypotheses are precisely the inputs to
+\(\noderef{EndpointSectorCollarAttachment}\), with the bad set there equal to
+the finite set \(Z\).  Applying that lemma produces an endpoint
+side-prefix attachment in the sense of \(\noderef{EndpointSidePrefixAttachment}\):
+an ordered side-collar prefix with its clean charged contacts, its
+same-\(\beta\) bypass pieces, and terminal arcs \(T^-\) and \(T^+\) attached
+so that the final ordinary prefix piece ends at \(s(T^-)\).  In particular,
+the terminal approach is not chosen independently of the side strip; it is
+attached to the actual last side-collar piece on the selected side of \(A\).
 
 All hypotheses of \(\noderef{EndpointSectorSideCorridor}\) are now verified
 for the arcs \(A_0,B_0,B^+_0\), the sets \(R_\beta,H,Z,S_0,\Delta_x,Q_x\),
-the presentation \(K\), the finite set \(X_A\), and the terminal data just
-chosen.  Applying that lemma gives
+the presentation \(K\), the finite set \(X_A\), and the attached prefix data
+just constructed.  Applying that lemma gives
 a finite ordered family of polygonal pieces \(P_0,\ldots,P_n\), a finite set
 \(X_{\rm new}\), and an injective charging map
 \(\chi:X_{\rm new}\to X_A\setminus R_\beta\).  The pieces start at \(u_0\),

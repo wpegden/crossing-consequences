@@ -1,6 +1,7 @@
 import Tablet.BigonReroute
 import Tablet.CrossingNumber
 import Tablet.CrossingNumberAttained
+import Tablet.EndpointSectorCollarAttachment
 import Tablet.OrdinaryPolygonalDrawing
 
 open Classical

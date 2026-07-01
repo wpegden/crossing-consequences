@@ -1,0 +1,178 @@
+\begin{lemma}[Endpoint-sector collar attachment]
+Let \(A\), \(B\), and \(B^+\) be polygonal arcs in \(\mathbb R^2\), with
+respective carriers \(|A|\), \(|B|\), and \(|B^+|\), satisfying
+\[
+  s(A)=s(B),\qquad t(A)=t(B),\qquad s(B^+)=t(A),
+\]
+and with \(s(A)\), \(t(A)\), and \(t(B^+)\) pairwise distinct.  Let
+\(R_\beta,H,Z,S_0,\Delta_x,Q_x\subseteq\mathbb R^2\), let \(K\) be a finite
+polygonal set with carrier \(H\), and let \(X_A\) be a finite set.  Assume the
+following finite set, old-arc incidence, local crossing, initial sector, and
+terminal sector hypotheses.  The set \(Z\) is finite and contains the
+listed points of \(K\); the old arcs meet only at the displayed bigon
+endpoints; \(B^+\cap H=\{t(A),t(B^+)\}\); \(R_\beta\subseteq H\),
+\(t(B^+)\in R_\beta\),
+\[
+  R_\beta\cap(|B|\cup |B^+|)=\{t(B^+)\};
+\]
+\(X_A\) is exactly
+\[
+  |A|\setminus\{s(A),t(A)\}\cap H;
+\]
+\(|A|\) has no nondegenerate segment in common with \(H\); every point of
+\(X_A\) has the clean isolated \(H\)-segment model, with the listed
+\(R_\beta\)/non-\(R_\beta\) alternative; \(S_0\) is an initial sector meeting
+the old drawing and \(Z\) only at \(s(A)\); and the terminal disk and sector
+satisfy
+\[
+  t(A),t(B^+)\in\Delta_x,\quad |B^+|\subseteq\Delta_x,\quad
+  Q_x\subseteq\Delta_x,\quad Q_x\text{ is convex},
+\]
+\[
+  t(A)\in\overline{Q_x},\quad t(B^+)\in Q_x,\quad
+  Q_x\setminus\{t(B^+)\}\ne\varnothing,\quad t(A)\notin Q_x,
+\]
+and
+\[
+  Q_x\cap(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H)=\{t(B^+)\}.
+\]
+Then there is an endpoint side-prefix attachment, in the sense of
+\(\noderef{EndpointSidePrefixAttachment}\), for
+\[
+  (A,B,B^+,R_\beta,H,Z,\Delta_x,Q_x,K,X_A).
+\]
+\end{lemma}
+\begin{proof}
+Let \(u=s(A)\), \(x=t(A)\), and \(y=t(B^+)\).  We construct one finite object:
+the side-collar prefix on the selected side of \(A\), stopped at a genuine
+terminal gate in \(\Delta_x\setminus Q_x\), together with the two terminal
+arcs from that gate through the free quadrant to \(y\).  This is the local
+construction described in the paper before the final concatenation step.
+
+First isolate all old contacts of the relative interior of \(A\) with the
+remaining drawing \(H\).  The definition of \(X_A\) says that these contacts
+are exactly the points of \(X_A\).  For each \(p\in X_A\), the clean local
+model gives one segment of \(A\), one listed segment \(S_p\) of
+\(\noderef{FinitePolygonalSet}\), and a radius \(\rho_p>0\) such that the ball
+\(B(p,\rho_p)\) meets \(H\) exactly in \(S_p\).  If \(p\in R_\beta\), the same
+ball meets \(R_\beta\) exactly in \(S_p\); if \(p\notin R_\beta\), it is
+disjoint from \(R_\beta\).  Since \(p\) lies in the relative interior of a
+single segment of the polygonal arc \(A\), the defining segment structure of
+\(\noderef{PolygonalArc}\) lets us shrink \(\rho_p\) so that the ball also
+meets \(|A|\) only in that local segment of \(A\).  Choose closed subdisks
+\(\Delta_p\subset B(p,\rho_p)\), pairwise disjoint and disjoint from the
+endpoint sectors, so each \(\Delta_p\) contains precisely the two relevant
+straight local branches: the \(A\)-branch and the listed \(H\)-branch.
+
+Next choose the side strip of the open arc \(A\).  Around all bends of \(A\),
+around the endpoints \(u,x\), and around the isolated crossing disks
+\(\Delta_p\), choose small control disks.  The finitely many compact sets that
+must remain separated are disjoint after these local disks have been removed:
+the forbidden set is made from \(|B|\), \(|B^+|\), \(R_\beta\), \(H\), \(Z\),
+and the previously chosen control pieces.  By \(\noderef{PositiveSeparation}\)
+there is a positive distance between each pair of compact disjoint pieces, and
+we shrink all control disks below these distances.  On every closed subarc of
+\(A\) left after deleting the control disks, apply
+\(\noderef{PolygonalArcCollar}\) and then shrink the resulting rectangles.
+The chosen side is the one fixed at the initial sector and at the terminal
+quadrant.  Its rectangles and bend-sector connectors have relative interiors
+disjoint from
+\[
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup Z,
+\]
+and they meet \(H\) only inside the deliberately isolated crossing disks.
+Inside \(S_0\), the first prefix piece starts at \(u\), immediately leaves the
+old drawing, and has no old contact because \(S_0\) meets the old drawing and
+\(Z\) only at \(u\).
+
+For a crossing disk \(\Delta_p\) with \(p\notin R_\beta\), join the incoming
+and outgoing side-strip gates by a polygonal connector through the disk which
+crosses the unique listed \(H\)-segment once.  The endpoint-fixed disk-filling
+lemma \(\noderef{EndpointFixedPolygonalDiskFilling}\) gives connectors with
+the prescribed endpoints inside the disk; if necessary,
+\(\noderef{FinitePolygonalPerturbation}\) perturbs the chosen connector with
+endpoints fixed so that it avoids the finite forbidden set and crosses the
+listed segment transversely at a point \(q_p\) that is not a listed point of
+\(K\) and is not in \(Z\).  Because the disk contains no \(R_\beta\)-branch in
+this case and no other branch of \(H\), this connector has exactly one
+relative-interior contact with \(H\), namely \(q_p\).
+
+For a crossing disk \(\Delta_p\) with \(p\in R_\beta\), the isolated
+\(H\)-segment is the unreplaced \(\beta\)-tail.  Join the same two side-strip
+ports by a small detour in the side sector going around that diameter.  The
+disk contains no old branch except that diameter and the \(A\)-branch, so after
+shrinking the detour its relative interior is disjoint from both \(H\) and
+\(R_\beta\).  This detour is recorded as the same-\(\beta\) bypass piece; it
+contributes no charged point.
+
+It remains to choose the terminal pieces together with the side-collar prefix,
+which is the step that cannot be postponed to an arbitrary point.  In the
+ordinary crossing disk \(\Delta_x\), the sector \(Q_x\) lies in the free
+quadrant between the terminal branch of \(A\) and the outgoing branch
+\(B^+\), contains \(y\), and meets the old drawing only at \(y\).  The selected
+side strip of \(A\) has its terminal wedge on the same side of \(A\) and
+adjacent to the side of \(Q_x\) whose closure contains \(x\).  Because the old
+sets and \(Z\) are finite or compact inside the disk after the two crossing
+branches have been isolated, choose the last ordinary side-collar gate
+\(z\in\Delta_x\setminus Q_x\) in that terminal wedge, outside
+\[
+  |A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z,
+\]
+and make the final ordinary side-collar prefix piece end at \(z\).  This piece
+is chosen as part of the same shrunken collar, so its relative interior has
+the same avoidance as all ordinary prefix pieces and its endpoint \(z\) is a
+valid internal gate.
+
+Now choose \(\omega\in Q_x\setminus (Z\cup\{y\})\), close to \(z\) and inside
+the same free quadrant, so that the short segment from \(z\) to \(\omega\)
+enters \(Q_x\) only at \(\omega\).  Let this segment, or a two-segment
+polygonal arc after a harmless finite perturbation, be \(T^-\).  Its source is
+exactly the target \(z\) of the final ordinary prefix piece, its carrier lies
+in \(\Delta_x\), its carrier meets \(Q_x\) exactly in \(\{\omega\}\), and its
+relative interior avoids the old drawing and \(Z\).  Because \(Q_x\) is convex
+and meets the old drawing only at \(y\), choose \(T^+\) inside \(Q_x\) from
+\(\omega\) to \(y\), avoiding \(Z\) in its relative interior; if a straight
+segment hits a forbidden point, insert one intermediate point in the interior
+of \(Q_x\) avoiding the finitely many forbidden lines and points.  Then
+\((T^+)^\circ\) avoids the old drawing and \(Z\), and \(\omega\) lies outside
+the old drawing because the only old point in \(Q_x\) is \(y\), while
+\(\omega\ne y\).
+
+List all ordinary side-collar pieces constructed before \(T^-\) in traversal
+order and call them \(C_0,\ldots,C_r\), with \(C_r\) the final ordinary
+side-collar piece ending at \(z=s(T^-)\).  The repeated shrinkings by
+\(\noderef{PositiveSeparation}\), together with the rule that each later
+choice treats all earlier compact pieces as forbidden except for the intended
+shared endpoint, give the required consecutive and nonconsecutive intersection
+properties.  In particular
+\[
+  |C_r|\cap |T^-|=\{s(T^-)\},
+\]
+all earlier \(C_i\) are disjoint from \(T^-\), and every \(C_i\) is disjoint
+from \(T^+\), because \(T^+\subseteq Q_x\) while the prefix reaches \(Q_x\)
+only through the subsequent arc \(T^-\).
+
+Set
+\[
+  X_{\rm pre}=\{q_p:p\in X_A\setminus R_\beta\}
+\]
+and define \(\chi_{\rm pre}(q_p)=p\).  The disks \(\Delta_p\) are pairwise
+disjoint and each non-\(R_\beta\) disk contains exactly one chosen charged
+point, so \(\chi_{\rm pre}\) is injective and has image in
+\(X_A\setminus R_\beta\).  Outside those disks the prefix was constructed
+disjoint from \(H\); inside such a disk it meets \(H\) only at \(q_p\); and in
+the \(p\in R_\beta\) disks the bypass piece is disjoint from \(H\).  Hence
+\(X_{\rm pre}\) is exactly the set of relative-interior contacts of the prefix
+with \(H\).  The local disk construction gives the asserted clean
+transversality and uniqueness of the listed segment of \(K\) at each charged
+point.  The bypass pieces recorded above give the required witness for every
+\(p\in X_A\cap R_\beta\).
+
+The data
+\[
+  (C_0,\ldots,C_r),\quad X_{\rm pre},\quad \chi_{\rm pre},\quad
+  \omega,\quad T^-,\quad T^+
+\]
+therefore satisfy every field in \(\noderef{EndpointSidePrefixAttachment}\).
+This proves the claimed endpoint side-prefix attachment.
+\end{proof}

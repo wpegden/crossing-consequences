@@ -1,9 +1,6 @@
-import Tablet.EndpointFixedPolygonalDiskFilling
-import Tablet.FinitePolygonalPerturbation
+import Tablet.EndpointSidePrefixAttachment
 import Tablet.FinitePolygonalSet
 import Tablet.PolygonalArc
-import Tablet.PolygonalArcCollar
-import Tablet.PositiveSeparation
 
 open Classical
 noncomputable section
@@ -121,55 +118,10 @@ lemma EndpointSectorSideCorridor
                                                                 Set
                                                                   (EuclideanSpace ℝ
                                                                     (Fin 2))) →
-                                                                (∃ omega : EuclideanSpace ℝ (Fin 2),
-                                                                  ∃ TerminalSide TerminalConnector :
-                                                                    PolygonalArc,
-                                                                    TerminalSide.source ∈ DeltaX ∧
-                                                                      TerminalSide.source ∉ Qx ∧
-                                                                      TerminalSide.source ∉
-                                                                        (Aarc.carrier ∪
-                                                                          Barc.carrier ∪
-                                                                            BplusArc.carrier ∪
-                                                                              Rbeta ∪ H ∪ Bad) ∧
-                                                                        TerminalSide.target = omega ∧
-                                                                          TerminalConnector.source =
-                                                                            omega ∧
-                                                                            TerminalConnector.target =
-                                                                              BplusArc.target ∧
-                                                                              omega ∈ Qx ∧
-                                                                                omega ≠
-                                                                                  BplusArc.target ∧
-                                                                                  omega ∉ Bad ∧
-                                                                                    TerminalSide.carrier ⊆
-                                                                                      DeltaX ∧
-                                                                                      TerminalSide.carrier ∩
-                                                                                          Qx =
-                                                                                        ({omega} :
-                                                                                          Set
-                                                                                            (EuclideanSpace ℝ
-                                                                                              (Fin 2))) ∧
-                                                                                        TerminalSide.relativeInterior ∩
-                                                                                            (Aarc.carrier ∪
-                                                                                              Barc.carrier ∪
-                                                                                                BplusArc.carrier ∪
-                                                                                                  Rbeta ∪ H ∪
-                                                                                                    Bad) =
-                                                                                          (∅ :
-                                                                                            Set
-                                                                                              (EuclideanSpace ℝ
-                                                                                                (Fin 2))) ∧
-                                                                                          TerminalConnector.carrier ⊆
-                                                                                            Qx ∧
-                                                                                            TerminalConnector.relativeInterior ∩
-                                                                                                (Aarc.carrier ∪
-                                                                                                  Barc.carrier ∪
-                                                                                                    BplusArc.carrier ∪
-                                                                                                      Rbeta ∪ H ∪
-                                                                                                        Bad) =
-                                                                                              (∅ :
-                                                                                                Set
-                                                                                                  (EuclideanSpace ℝ
-                                                                                                    (Fin 2)))) →
+                                                                Nonempty
+                                                                  (EndpointSidePrefixAttachment
+                                                                    Aarc Barc BplusArc Rbeta H
+                                                                    Bad DeltaX Qx K XA) →
                                                               ∃ n : ℕ,
                                                               ∃ Piece : ℕ → PolygonalArc,
                                                               ∃ Xnew :
