@@ -1,0 +1,79 @@
+\begin{lemma}[Offset pieces over retained subarcs]
+Let \(C\) be a polygonal arc, let \(H\) be represented by a finite polygonal
+set \(K\), let \(Z\) be finite, let \(A\) be compact, and let \(U\) carry a
+finite control-disk family for \((C,K,H,Z,A,U)\).  Fix
+\(\epsilon>0\).  Suppose \(C_0,\ldots,C_n\), with \(n>0\), is a finite ordered
+family of retained nondegenerate compact straight subarcs satisfying:
+each \(|C_i|\) is contained in \(C^\circ\setminus U\), each \(|C_i|\) is
+disjoint from \(H\cup Z\cup A\), nonconsecutive retained subarcs are disjoint,
+and every point of \(C^\circ\setminus U\) lies on some \(|C_i|\).  Then there
+are side-strip data \(S\) for \(C\), a choice of one side \(S_*\in
+\{S_{\rm left},S_{\rm right}\}\), polygonal arcs
+\[
+  P_0,\ldots,P_n,
+\]
+and gate points \(a_i,b_i\), such that:
+\begin{enumerate}[label=\textup{(O\arabic*)}]
+  \item \(s(P_i)=a_i\), \(t(P_i)=b_i\), the two gates lie in the chosen side
+    \(S_*\), and neither gate lies in \(U\);
+  \item \(|P_i|\subseteq S_*\) for every \(i\);
+  \item for \(i<n\), the outgoing gate \(b_i\) and incoming gate \(a_{i+1}\)
+    lie on the boundary circle of one common control disk;
+  \item every \(|P_i|\) is disjoint from
+    \[
+      |C|\cup H\cup Z\cup A
+    \]
+    and from \(U\);
+  \item nonconsecutive \(P_i\)'s are disjoint;
+  \item every point of every \(|P_i|\) is within \(\epsilon\) of \(|C|\);
+  \item every point of \(|C_i|\) is within \(\epsilon\) of \(|P_i|\), and
+    therefore every point of \(C^\circ\setminus U\) is within \(\epsilon\) of
+    at least one \(|P_i|\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Apply the collar construction \(\noderef{PolygonalArcCollar}\) to \(C\) after
+the finite control disks and retained subarcs have been fixed.  The input
+forbidden set is the finite union of the compact obstacles that are disjoint
+from the retained subarcs: the compact pieces of \(H\) from
+\(\noderef{FinitePolygonalSet}\), the finite set \(Z\), the compact set \(A\),
+the closed control disks that are not incident to the retained subarc in
+question, and the previously listed nonconsecutive retained subarcs.  For
+each retained \(|C_i|\), all these compact sets are disjoint from \(|C_i|\).
+By applying \(\noderef{PositiveSeparation}\) to the finitely many such
+compact disjoint pairs, and taking the minimum of the positive separations,
+choose a collar width smaller than that minimum and smaller than
+\(\epsilon\).
+
+Choose one of the two side strips of \(C\) and use it consistently for all
+retained subarcs.  Over the straight subarc \(|C_i|\), take the center line of
+the corresponding thin rectangular half-strip on the chosen side.  Trim that
+center line at the adjacent control disks.  Its endpoints are the gates
+\(a_i,b_i\); they lie on boundary circles of the adjacent control disks, hence
+are outside the open control region \(U\), and they lie in the chosen side
+strip.  Because the retained subarc itself lies outside \(U\) and the chosen
+width is smaller than the relevant separations, the trimmed center line is
+disjoint from \(|C|\), from \(H\), from \(Z\), from \(A\), from every
+nonincident control disk, and from the incident open disks.  Thus it is
+disjoint from \(U\) as well.
+
+The center line just described is a straight polygonal arc, or a finite
+concatenation of straight polygonal arcs if the retained subarc was subdivided
+inside one listed segment.  In either case it is a polygonal arc by
+\(\noderef{PolygonalArc}\); call it \(P_i\).  It is contained in the selected
+side strip, and each of its points is at the chosen collar width from a point
+of \(|C_i|\subseteq |C|\).  Since the width is \(<\epsilon\), every point of
+\(|P_i|\) is within \(\epsilon\) of \(|C|\), and every point of \(|C_i|\) is
+within \(\epsilon\) of \(|P_i|\).
+
+If \(i<n\), the order of the retained subarcs along \(C\) says that the gap
+between \(C_i\) and \(C_{i+1}\) is one of the finite control disks: an endpoint
+disk, a bend disk, a crossing disk, or an isolated forbidden-point disk.
+Therefore the outgoing gate \(b_i\) and incoming gate \(a_{i+1}\) lie on the
+same boundary circle.  Nonconsecutive retained subarcs were separated before
+the collar width was chosen.  The same positive-separation minimum therefore
+keeps the corresponding offset center lines disjoint.  Finally, every point
+of \(C^\circ\setminus U\) lies on some retained \(|C_i|\), and the previous
+paragraph puts that point within \(\epsilon\) of the corresponding
+\(|P_i|\).  This proves the stated finite side-offset construction.
+\end{proof}

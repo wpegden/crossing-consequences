@@ -1,90 +1,100 @@
 \begin{lemma}[Punctured polygonal corridor]
 Let \(C\) be a polygonal arc, let \(H\) be represented by a finite polygonal
-set \(K\), let \(Z\) be a finite forbidden set, and let \(A\) be an additional
-compact forbidden set.  Let \(U\) be the union of the endpoint, bend,
-crossing, and forbidden-point control disks.  Assume \(U\) is open and
+set \(K\), let \(Z,A,U\subseteq\mathbb R^2\), and let \(\epsilon>0\).  Assume
+that \(Z\) is finite, \(A\) is compact, and \(U\) is equipped with finite
+control-disk data for \((C,K,H,Z,A,U)\) in the sense of
+\(\noderef{FiniteControlDiskFamily}\).  Assume also that \(|C|\) has no
+nondegenerate straight segment in common with \(H\).
+
+Then there are side-strip data \(S\) for \(C\), a chosen side
+\(S_*\in\{S_{\rm left},S_{\rm right}\}\), an integer \(n>0\), retained
+polygonal subarcs
 \[
-  |C|\cap(H\cup Z\cup A)\subseteq U.
+  C_0,\ldots,C_n,
 \]
-Assume also that \(|C|\) has no nondegenerate line segment in common with
-\(H\), and that the control disks have been chosen small enough that
-\(C^\circ\setminus U\) is nonempty.  Then, for every \(\epsilon>0\), after
-shrinking the control disks if necessary, there is a finite ordered family of
-polygonal arcs \(P_0,\ldots,P_n\), with \(n>0\), such that:
+polygonal side pieces
+\[
+  P_0,\ldots,P_n,
+\]
+and gate points \(a_i,b_i\) such that:
 \begin{enumerate}[label=\textup{(P\arabic*)}]
-  \item every \(P_i\) is disjoint from
+  \item each retained core \(|C_i|\) is contained in
+    \(C^\circ\setminus U\);
+  \item each \(|C_i|\) is disjoint from \(H\cup Z\cup A\);
+  \item each \(|C_i|\) is compact and is a nondegenerate closed segment;
+  \item nonconsecutive retained cores are disjoint;
+  \item every point of \(C^\circ\setminus U\) lies on at least one
+    \(|C_i|\);
+  \item \(s(P_i)=a_i\), \(t(P_i)=b_i\), both gates lie in \(S_*\), and neither
+    gate lies in \(U\);
+  \item each \(|P_i|\) is contained in \(S_*\);
+  \item if \(i<n\), then \(b_i\) and \(a_{i+1}\) lie on the boundary circle of
+    one common control disk from the finite control-disk family;
+  \item every \(|P_i|\) is disjoint from
     \[
       |C|\cup H\cup Z\cup A
     \]
-    and is also disjoint from the control region \(U\);
-  \item nonconsecutive pieces are disjoint;
-  \item every point of every \(P_i\) is within distance \(\epsilon\) of
+    and from \(U\);
+  \item nonconsecutive \(P_i\)'s are disjoint;
+  \item every point of every \(|P_i|\) is within distance \(\epsilon\) of
     \(|C|\);
+  \item every point of \(|C_i|\) is within distance \(\epsilon\) of
+    \(|P_i|\);
   \item every point of \(C^\circ\setminus U\) is within distance
-    \(\epsilon\) of at least one of the polygonal arcs \(P_i\).
+    \(\epsilon\) of at least one \(|P_i|\).
 \end{enumerate}
-In particular, no point of \(Z\cap |C|\) remains as an unisolated obstruction:
-all such points lie in the control region before the polygonal pieces are
-chosen.
 \end{lemma}
 \begin{proof}
-The arc \(C\) has a finite vertex list by \(\noderef{PolygonalArc}\).  Insert
-subdivision vertices at all bends and suppress redundant collinear vertices;
-this does not change \(|C|\).  The carrier of \(C\) is a finite union of
-compact line segments, hence compact.
+The data \(U\) are not an arbitrary open set.  By
+\(\noderef{FiniteControlDiskFamily}\), \(U\) is the union of finitely many
+specified open disks with pairwise disjoint closed disks; all contacts of
+\(|C|\) with \(H\cup Z\cup A\) and all listed vertices of \(C\) have already
+been put into these disks; every disk meets \(|C|\) only in at most two local
+listed segment germs; contacts with \(H\) have the clean transverse local
+model against the finite polygonal presentation \(K\); and
+\(C^\circ\setminus U\) contains a nondegenerate retained segment.
 
-The set \(H\) is the carrier of the finite polygonal set \(K\).  By
-\(\noderef{FinitePolygonalSet}\), \(H\) is the union of finitely many listed
-points and finitely many listed closed segments.  The set \(Z\) is finite and
-\(A\) is compact.  The hypothesis
+Apply \(\noderef{FiniteControlDiskRetainedSubarcs}\) with the present
+\(C,K,H,Z,A,U\), the given finite control-disk family, the equality
+\(|K|=H\), the finiteness of \(Z\), the compactness of \(A\), and the
+hypothesis that \(|C|\) has no nondegenerate segment in common with \(H\).
+It gives an integer \(n>0\) and retained polygonal subarcs
 \[
-  |C|\cap(H\cup Z\cup A)\subseteq U
+  C_0,\ldots,C_n
 \]
-means that every point where the old drawing, a forbidden point, or the
-additional compact obstacle touches \(C\) has already been placed inside a
-control disk.  This includes all points of \(Z\cap |C|\); none of them is left
-on the unpunctured subarcs.
+with the following exact properties: each \(|C_i|\) lies in
+\(C^\circ\setminus U\), each \(|C_i|\) is disjoint from \(H\cup Z\cup A\),
+each \(|C_i|\) is compact and is a nondegenerate closed segment,
+nonconsecutive retained cores are disjoint, and every point of
+\(C^\circ\setminus U\) lies on some \(|C_i|\).
 
-Shrink the finitely many control disks while preserving the displayed
-inclusion and their required local models.  Because \(|C|\) has no
-nondegenerate segment in common with \(H\), a listed segment of \(K\) cannot
-coincide with a positive-length subarc of \(C\).  Therefore, after the control
-disks around the finitely many contacts with \(H\), \(Z\), \(A\), the
-endpoints, and the bends have been removed, each remaining component of
+Now apply \(\noderef{RetainedSubarcSideOffset}\) to this retained ordered
+family and to the same finite control-disk data.  Its hypotheses are exactly
+the retained-core properties just obtained, together with \(\epsilon>0\).  It
+returns side-strip data \(S\) for \(C\), a choice of one side
+\(S_*\in\{S_{\rm left},S_{\rm right}\}\), polygonal arcs
 \[
-  C^\circ\setminus U
+  P_0,\ldots,P_n,
 \]
-is a compact straight subarc of \(C\) disjoint from \(H\cup Z\cup A\) and
-disjoint from every nonincident control disk.  There are only finitely many
-such components.
+and gates \(a_i,b_i\).  The cited statement gives, for every \(i\le n\), that
+\(s(P_i)=a_i\), \(t(P_i)=b_i\), the two gates lie in \(S_*\), neither gate
+lies in \(U\), and \(|P_i|\subseteq S_*\).  For \(i<n\), it gives a control
+disk whose boundary circle contains both \(b_i\) and \(a_{i+1}\).  It also
+gives the avoidance
+\[
+  |P_i|\cap(|C|\cup H\cup Z\cup A)=\varnothing,\qquad
+  |P_i|\cap U=\varnothing,
+\]
+the disjointness of nonconsecutive \(P_i\)'s, the fact that every point of
+\(|P_i|\) is within \(\epsilon\) of \(|C|\), the fact that every point of
+\(|C_i|\) is within \(\epsilon\) of \(|P_i|\), and the resulting
+\(\epsilon\)-coverage of every point of \(C^\circ\setminus U\) by at least one
+side piece.
 
-Apply \(\noderef{PositiveSeparation}\) to each remaining compact subarc and
-to each compact forbidden set from which it is disjoint: the corresponding
-pieces of \(H\), the finite set \(Z\), the compact set \(A\), the boundary of
-the control region relevant to nonincident disks, and all nonadjacent
-remaining subarcs.  Since the list is finite, there is a positive lower bound
-for all unwanted distances.  Choose a width smaller than that lower bound and
-also smaller than \(\epsilon\).
-
-Now apply the collar construction \(\noderef{PolygonalArcCollar}\) on the
-chosen side of \(C\), but keep only the rectangular side-strip portions over
-the compact subarcs of \(C^\circ\setminus U\).  At a bend or crossing disk the
-side strip is not filled by this lemma; that disk is part of the control
-region and will be handled by a separate connector.  The chosen width ensures
-that every retained rectangle is disjoint from \(|C|\), from \(H\), from
-\(Z\), from \(A\), and from \(U\).  It also ensures that every point of a
-retained rectangle is within \(\epsilon\) of \(|C|\), and that every point of
-the underlying unpunctured subarc is within \(\epsilon\) of the corresponding
-rectangle.
-
-List these retained side-strip rectangles in the order in which their
-underlying subarcs occur along \(C\).  If a long unpunctured subarc has been
-subdivided into several rectangles, list those rectangles consecutively.  The
-separation choices make nonconsecutive pieces disjoint; adjacent pieces either
-belong to the same subdivided subarc and meet at their intended gate, or are
-separated by a control disk and are connected later by the appropriate
-endpoint, bend, or crossing connector.  The list is finite.  It is nonempty
-because \(C^\circ\setminus U\) is assumed nonempty.  These listed rectangles,
-viewed as polygonal arcs along their center lines with the inherited side
-offset, are the required pieces \(P_0,\ldots,P_n\).
+Take exactly the side-strip data, chosen side, integer \(n\), retained cores,
+side pieces, and gates produced in the preceding two paragraphs.  Clauses
+(P1)--(P5) are the retained-subarc conclusions from
+\(\noderef{FiniteControlDiskRetainedSubarcs}\).  Clauses (P6)--(P13) are the
+side-offset conclusions from \(\noderef{RetainedSubarcSideOffset}\).  These
+are precisely the asserted punctured side-corridor data.
 \end{proof}

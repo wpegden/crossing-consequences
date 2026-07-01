@@ -30,6 +30,8 @@
 | EndpointSectorSideCorridor | proof | Endpoint-sector side corridor | open |
 | EveryFaceIncidentDart | proof | - | open |
 | FaceDegreeLowerBound | proof | - | open |
+| FiniteControlDiskFamily | definition | - | closed |
+| FiniteControlDiskRetainedSubarcs | proof | Retained subarcs outside finite control disks | open |
 | FinitePolygonalPerturbation | proof | - | open |
 | FinitePolygonalSet | definition | - | closed |
 | FinitePolygonalSetComplementComponents | proof | - | open |
@@ -74,6 +76,7 @@
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | open |
 | PuncturedSideStripCorridor | proof | Punctured polygonal corridor | open |
+| RetainedSubarcSideOffset | proof | Offset pieces over retained subarcs | open |
 | RichLinesBound | proof | - | open |
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
@@ -90,4 +93,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 28/85 closed
+**Summary:** 29/88 closed

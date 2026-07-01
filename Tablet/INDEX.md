@@ -28,6 +28,8 @@
 | EndpointSectorSideCorridor | lemma | proof | open | - | Endpoint-sector side corridor | EndpointFixedPolygonalDiskFilling, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonalArcCollar, PositiveSeparation |
 | EveryFaceIncidentDart | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
+| FiniteControlDiskFamily | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc |
+| FiniteControlDiskRetainedSubarcs | lemma | proof | open | - | Retained subarcs outside finite control disks | FiniteControlDiskFamily, PositiveSeparation |
 | FinitePolygonalPerturbation | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
 | FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
@@ -72,7 +74,8 @@
 | PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
 | PositiveSeparation | lemma | proof | open | - | - | Preamble |
 | Preamble | preamble | preamble | closed | - | - | - |
-| PuncturedSideStripCorridor | lemma | proof | open | - | Punctured polygonal corridor | FinitePolygonalSet, PolygonalArc, PolygonalArcCollar, PositiveSeparation |
+| PuncturedSideStripCorridor | lemma | proof | open | - | Punctured polygonal corridor | FiniteControlDiskFamily, FiniteControlDiskRetainedSubarcs, RetainedSubarcSideOffset |
+| RetainedSubarcSideOffset | lemma | proof | open | - | Offset pieces over retained subarcs | FiniteControlDiskRetainedSubarcs, PolygonalArcCollar |
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
@@ -89,4 +92,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 85 nodes | **Closed:** 28 | **Open:** 57
+**Total:** 88 nodes | **Closed:** 29 | **Open:** 59

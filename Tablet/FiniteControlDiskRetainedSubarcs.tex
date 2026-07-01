@@ -1,0 +1,65 @@
+\begin{lemma}[Retained subarcs outside finite control disks]
+Let \(C\) be a polygonal arc, let \(H\) be represented by a finite polygonal
+set \(K\), let \(Z\) be finite, let \(A\) be compact, and let \(U\) be equipped
+with finite control-disk data in the sense of
+\(\noderef{FiniteControlDiskFamily}\).  Assume that \(|C|\) has no
+nondegenerate straight segment in common with \(H\).  Then the retained set
+\[
+  C^\circ\setminus U
+\]
+is covered by a finite ordered family of nondegenerate compact straight
+subarcs \(C_0,\ldots,C_n\), with \(n>0\), such that:
+\begin{enumerate}[label=\textup{(R\arabic*)}]
+  \item each \(|C_i|\) is contained in \(C^\circ\setminus U\);
+  \item each \(|C_i|\) is disjoint from \(H\cup Z\cup A\);
+  \item each \(|C_i|\) is compact and is a nondegenerate closed segment;
+  \item nonconsecutive retained subarcs are disjoint;
+  \item every point of \(C^\circ\setminus U\) lies on at least one
+    \(|C_i|\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use the vertex list of \(C\) supplied by \(\noderef{PolygonalArc}\).  The
+carrier of \(C\) is the finite union of the listed closed segments, and its
+relative interior is obtained from that carrier by deleting the two endpoints.
+By \(\noderef{FiniteControlDiskFamily}\), every listed vertex of \(C\) lies in
+the control region \(U\), and each control disk meets \(|C|\) only in the
+local part of at most two listed segments.  The disks are indexed by a finite
+set and have pairwise disjoint closed disks.
+
+Work one listed segment of \(C\) at a time.  On a fixed segment, the
+intersections with the finitely many control disks are finitely many open
+intervals or endpoint intervals along that segment, because each disk is
+convex and its intersection with a line segment is an interval.  Removing
+these finitely many intervals from the segment leaves a finite union of closed
+subsegments, possibly empty.  Since all listed vertices and the two endpoints
+of \(C\) are in \(U\), every nonempty leftover subsegment lies in
+\(C^\circ\setminus U\).  Subdivide once more if a single leftover subsegment
+would be the only retained piece; the nondegenerate retained-segment clause in
+\(\noderef{FiniteControlDiskFamily}\) permits such a subdivision.  Listing the
+nonempty leftover subsegments in the order inherited from the oriented vertex
+list gives \(C_0,\ldots,C_n\) with \(n>0\).
+
+Each \(C_i\) is a closed subsegment of one listed segment of \(C\), hence is
+compact and nondegenerate.  It is contained in \(C^\circ\setminus U\) by
+construction.  The contact-covering clause of
+\(\noderef{FiniteControlDiskFamily}\) gives
+\[
+  |C|\cap(H\cup Z\cup A)\subseteq U .
+\]
+Because \(|C_i|\subseteq |C|\setminus U\), no point of \(|C_i|\) can lie in
+\(H\cup Z\cup A\).  Thus every retained subarc avoids all three forbidden
+sets.
+
+Adjacent retained subarcs can occur only as consecutive pieces along the same
+listed segment or across a control disk.  Nonconsecutive retained subarcs lie
+in disjoint intervals of the subdivided vertex list, or in nonadjacent listed
+segments of \(C\).  The segment-intersection condition in
+\(\noderef{PolygonalArc}\) says that nonadjacent listed segments of a simple
+polygonal arc are disjoint, and the removal of the control intervals separates
+nonconsecutive leftovers on the same listed segment.  Hence nonconsecutive
+retained subarcs are disjoint.  Finally, every point of
+\(C^\circ\setminus U\) belongs to some listed segment of \(C\) and is not
+removed by any control interval, so it lies in one of the listed retained
+subarcs.  This proves all asserted properties.
+\end{proof}

@@ -1,0 +1,32 @@
+\begin{definition}
+Let \(C\) be a polygonal arc, let \(H\) be represented by a finite polygonal
+set \(K\), and let \(Z,A,U\subseteq\mathbb R^2\).  A finite control-disk
+family for \((C,K,H,Z,A,U)\) consists of a finite index set \(I\), centres
+\(c_i\in\mathbb R^2\), and radii \(r_i>0\), such that:
+\begin{enumerate}[label=\textup{(D\arabic*)}]
+  \item
+    \[
+      U=\bigcup_{i\in I} B(c_i,r_i),
+    \]
+    and the closed disks \(\overline B(c_i,r_i)\) are pairwise disjoint.
+  \item Every point of
+    \[
+      |C|\cap(H\cup Z\cup A)
+    \]
+    lies in \(U\), and every listed vertex of \(C\) lies in \(U\).
+  \item Each disk meets \(|C|\) only in the local part of at most two listed
+    straight segments of \(C\).  Thus a disk is an endpoint disk, a bend disk,
+    a crossing disk, or an isolated forbidden-point disk, but not an arbitrary
+    open region.
+  \item If \(p\in C^\circ\cap H\), then \(p\) lies in one of the control
+    disks and has the clean crossing model used in the paper: \(p\) lies in
+    the relative interior of one listed segment of \(C\), lies in the relative
+    interior of a unique listed segment of \(K\), and the two supporting
+    lines are not parallel.
+  \item The retained part is genuinely nondegenerate: there are distinct
+    points \(p,q\) with
+    \[
+      [p,q]\subseteq C^\circ\setminus U .
+    \]
+\end{enumerate}
+\end{definition}
