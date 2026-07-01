@@ -16,32 +16,81 @@ Suppose, for a contradiction, that adjacent edges \(e=uv\) and \(f=uw\) cross
 at an interior point.  Parametrize their two polygonal arcs
 \(\alpha\) and \(\beta\) from the common endpoint \(u\).  The set of crossing
 points between these two polygonal arcs is finite, because it is contained in
-the finite crossing set of \(D\).  Choose a crossing point
-\(x=\alpha(s)=\beta(t)\) for which \(s+t\) is minimal.  Let \(A\) and \(B\) be
-the initial subarcs from \(u\) to \(x\).  We claim that
+the finite crossing set of \(D\).
+
+We first choose the crossing and the orientation of the two edges.  For an
+ordered pair of the two arcs, say \((\eta,\theta)\), call an interior crossing
+\(z\) \(\eta\)-first if no point of \(\eta\) between \(u\) and \(z\) is an
+interior crossing with \(\theta\).  If \(z\) is \(\eta\)-first, then the
+initial \(\eta\)-subarc \(A_z\) from \(u\) to \(z\) meets the whole
+\(\theta\)-arc only at \(u\) and \(z\).  In particular, if \(B_z\) is the
+initial \(\theta\)-subarc from \(u\) to \(z\), then
+\[
+  A_z\cap B_z=\{u,z\}
+\]
+and, after a short terminal segment of \(\theta\) past \(z\) is removed, no
+point of \(A_z\setminus\{u,z\}\) lies on the unreplaced \(\theta\)-tail.  This
+is exactly the clean-tail condition required by \(\noderef{BigonReroute}\).
+
+For such ordered data, let \(a_z\) be the number of old crossings on the
+relative interior of \(A_z\) with edge portions not contained in \(B_z\), and
+let \(b_z\) be the corresponding number for the relative interior of \(B_z\).
+We claim that, after possibly interchanging \(e\) and \(f\), there is an
+\(\eta\)-first crossing \(x\) with \(a_x\le b_x\).  Suppose not.  Let
+\(x_\alpha\) be the first crossing along \(\alpha\), and let \(x_\beta\) be
+the first crossing along \(\beta\).  The assumed failure gives
+\(a_{x_\alpha}>b_{x_\alpha}\) and, with the roles reversed,
+\(b_{x_\beta}>a_{x_\beta}\).  If \(x_\alpha=x_\beta\), these two strict
+inequalities are incompatible.  Hence the two first crossings are distinct;
+their order along \(\alpha\) is opposite to their order along \(\beta\).
+
+Among the finitely many crossings of \(\alpha\) and \(\beta\) in the parameter
+rectangle between \(x_\alpha\) and \(x_\beta\), choose an innermost pair
+\(r,s\) such that the subarc \(C\) of \(\alpha\) from \(r\) to \(s\) and the
+subarc \(E\) of \(\beta\) from \(r\) to \(s\) have no further mutual
+intersection.  Equivalently, \(r\) and \(s\) are consecutive on both boundary
+arcs of the lens.  Therefore \(C\cap E=\{r,s\}\), the interior of \(C\) is
+disjoint from the remaining \(\beta\)-edge, and the interior of \(E\) is
+disjoint from the remaining \(\alpha\)-edge.  Let \(c\) and \(d\) be the
+numbers of crossings of the relative interiors of \(C\) and \(E\),
+respectively, with the rest of the drawing after the other lens side has been
+removed.
+
+If \(c\le d\), redraw the \(E\)-subarc inside a sufficiently thin side
+corridor of \(C\).  The collar rectangles are supplied by
+\(\noderef{PolygonalArcCollar}\), after shrinking by
+\(\noderef{PositiveSeparation}\) away from all old edge portions not incident
+with the chosen lens side.  The crossing disks are filled with endpoints fixed,
+using \(\noderef{EndpointFixedPolygonalDiskFilling}\), and any final
+general-position adjustment is made inside the same disks by
+\(\noderef{FinitePolygonalPerturbation}\).  Thus every crossing of \(C\) with
+the remaining drawing contributes at most one new transverse crossing, and the
+consecutive-on-both-sides property means that no connector has to cross an
+unreplaced piece of the same edge.  Small endpoint disks at \(r\) and \(s\)
+splice the new subarc to the two unchanged parts of the \(\beta\)-edge without
+passing through either old crossing point.  The perturbation is confined to
+the corridor and crossing disks, so it creates at most \(c\) new crossings,
+deletes the \(d\) old crossings on \(E\), and deletes the adjacent-edge
+crossings at \(r\) and \(s\).  Thus the total crossing count strictly
+decreases.  The case
+\(d<c\) is symmetric, redrawing \(C\) along \(E\).  Both alternatives
+contradict the crossing minimality of \(D\).  This proves the claim.
+
+Interchange the names of \(e,\alpha\) and \(f,\beta\), if necessary, so that
+the claim gives an \(\alpha\)-first crossing
+\(x=\alpha(s)=\beta(t)\) with \(a_x\le b_x\).  Let \(A\) and \(B\) be the
+initial subarcs from \(u\) to \(x\).  Since \(x\) is first on \(\alpha\), the
+subarc \(A\) meets the whole \(\beta\)-edge only at \(u\) and \(x\).  Hence
 \[
   A\cap B=\{u,x\}.
 \]
-The points \(u\) and \(x\) are certainly in the intersection.  Conversely, if
-there were another point \(z\in A\cap B\), then \(z\) could not be a
-nonincident vertex, because ordinary drawings have no vertex in an edge
-relative interior; it could not belong to a shared nondegenerate subarc,
-because ordinary drawings exclude such subarcs.  Hence \(z\) would be an
-interior intersection point of \(\alpha\) and \(\beta\).  Its two parameters
-would be at most \(s\) and \(t\), and at least one would be strictly smaller
-unless \(z=x\).  This contradicts the minimality of \(s+t\).  Thus
-\(A\cup B\) is a simple polygonal bigon.
-
-Let \(a\) be the number of crossings, other than \(x\), involving the relative
-interior of \(A\) with edge portions not contained in \(B\), and define \(b\)
-symmetrically for the relative interior of \(B\) with edge portions not
-contained in \(A\).  If \(a\le b\), choose a point \(y\) on \(f\) immediately
-after \(x\), so close to \(x\) that the subarc \(B^+\) of \(\beta\) from \(x\)
-to \(y\) contains no vertex and no crossing point of \(D\) except \(x\).  This
-is possible because only finitely many vertices and crossing points lie on
-\(\beta\), and because near the ordinary crossing \(x\) the two crossing
-branches are straight transverse branches.  Shrinking the choice if necessary
-also gives \(y\neq x\), \(B\cap B^+=\{x\}\), and
+Choose a point \(y\) on \(f\) immediately after \(x\), so close to \(x\) that
+the subarc \(B^+\) of \(\beta\) from \(x\) to \(y\) contains no vertex and no
+crossing point of \(D\) except \(x\).  This is possible because only finitely
+many vertices and crossing points lie on \(\beta\), and because near the
+ordinary crossing \(x\) the two crossing branches are straight transverse
+branches.  Shrinking the choice if necessary also gives \(y\neq x\),
+\(B\cap B^+=\{x\}\), and
 \[
   B^+\setminus\{x\}\subseteq \gamma_D(f)^\circ .
 \]
@@ -88,51 +137,40 @@ and
 \]
 The choice of \(B^+\) removes no crossing of \(A\) or \(B\) other than the
 already excluded point \(x\): \(B^+\) contains no crossing point except \(x\)
-and meets \(B\) only at \(x\).  The edge-indexed definition of \(H_f\) then
-identifies \(X_A\) exactly with the old crossings counted by \(a\).  Indeed,
-the \(e\)-summand removes the relative interior of \(A\) itself, so points are
-not counted merely because they lie on \(A\); but every old edge portion not
-contained in \(B\) is still present in one of the other summands, including
-the unreplaced later part of the \(f\)-edge.  The same argument with \(A\) and
-\(B\) interchanged identifies \(X_B\) with the old crossings counted by \(b\).
-Thus \(|X_A|=a\) and \(|X_B|=b\).  The subarcs \(A\), \(B\), and \(B^+\), the
-displayed formulas for \(R_f\) and \(H_f\), and the preceding finiteness and
-endpoint checks are exactly the strengthened hypotheses of
-\(\noderef{BigonReroute}\).  Applying that lemma to reroute the old subarc
-\(B\cup B^+\) along the side of \(A\) gives an ordinary drawing \(D'\) of the
-same graph satisfying
+and meets \(B\) only at \(x\).  Since \(x\) is first on \(\alpha\), no point of
+\(A\setminus\{D(u),x\}\) lies on the unreplaced \(f\)-tail \(R_f\).  Hence
 \[
-  |D'.\mathrm{crossingSet}|+b+1
-    \le |D.\mathrm{crossingSet}|+a .
+  X_A\cap R_f=\varnothing ,
 \]
-Since \(a\le b\), this implies
+which is the new clean-tail hypothesis of \(\noderef{BigonReroute}\).
+
+The edge-indexed definition of \(H_f\) identifies \(X_A\) exactly with the old
+crossings counted by \(a_x\).  The \(e\)-summand removes the relative interior
+of \(A\) itself, so points are not counted merely because they lie on \(A\);
+but every old edge portion not contained in \(B\) is still present in one of
+the other summands.  The same argument with \(A\) and \(B\) interchanged
+identifies \(X_B\) with the old crossings counted by \(b_x\).  Thus
+\(|X_A|=a_x\) and \(|X_B|=b_x\).  The subarcs \(A\), \(B\), and \(B^+\), the
+displayed formulas for \(R_f\) and \(H_f\), the clean-tail equality, and the
+preceding finiteness and endpoint checks are exactly the strengthened
+hypotheses of \(\noderef{BigonReroute}\).  Applying that lemma to reroute the
+old subarc \(B\cup B^+\) along the side of \(A\) gives an ordinary drawing
+\(D'\) of the same graph satisfying
+\[
+  |D'.\mathrm{crossingSet}|+b_x+1
+    \le |D.\mathrm{crossingSet}|+a_x .
+\]
+Since \(a_x\le b_x\), this implies
 \[
   |D'.\mathrm{crossingSet}|+1\le |D.\mathrm{crossingSet}|,
 \]
 so \(D'\) has strictly fewer crossings than \(D\).  But
 \(|D.\mathrm{crossingSet}|=\operatorname{cr}(G)\), while
 \(\noderef{CrossingNumberAttained}\) says that every ordinary drawing of \(G\)
-has at least \(\operatorname{cr}(G)\) crossings.  This contradiction rules out
-the case \(a\le b\).
+has at least \(\operatorname{cr}(G)\) crossings, a contradiction.
 
-If \(b<a\), repeat the same construction with the roles of \(e,\alpha,A,a\)
-and \(f,\beta,B,b\) interchanged.  Namely choose a point immediately after
-\(x\) on the outgoing branch of \(\alpha\), define the corresponding short
-subarc, remaining old \(e\)-edge set, remaining drawing set, and crossing sets
-by the same displayed formulas with \(A\) and \(B\) swapped, and apply
-\(\noderef{BigonReroute}\) to reroute the initial part of \(e\) along the side
-of \(B\).  The same count gives
-\[
-  |D'.\mathrm{crossingSet}|+a+1
-    \le |D.\mathrm{crossingSet}|+b,
-\]
-and \(b<a\) again implies
-\(|D'.\mathrm{crossingSet}|<|D.\mathrm{crossingSet}|\), contradicting the
-minimality property supplied by \(\noderef{CrossingNumberAttained}\).
-
-Both alternatives \(a\le b\) and \(b<a\) are impossible.  Hence no adjacent
-edge pair crosses in \(D\).  By the definition of the adjacent-edge crossing
-count in \(\noderef{OrdinaryPolygonalDrawing}\), the adjacent-edge crossing
-count of \(D\) is therefore \(0\).  This \(D\) is crossing-minimal and has no
-adjacent crossings, as required.
+Therefore no adjacent edge pair crosses in \(D\).  By the definition of the
+adjacent-edge crossing count in \(\noderef{OrdinaryPolygonalDrawing}\), the
+adjacent-edge crossing count of \(D\) is \(0\).  This \(D\) is
+crossing-minimal and has no adjacent crossings, as required.
 \end{proof}

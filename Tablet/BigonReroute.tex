@@ -66,6 +66,13 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
       p\in B\setminus\{D(u),x\}\ \text{and}\ p\in H
     \]
     for every point \(p\in\mathbb R^2\).
+  \item No point of the \(A\)-side crossing set lies on the unreplaced
+    \(\beta\)-tail:
+    \[
+      X_A\cap R_\beta=\varnothing .
+    \]
+    Equivalently, every point of \(A\setminus\{D(u),x\}\) that remains in
+    \(H\) is a contact with an edge portion other than \(R_\beta\).
 \end{enumerate}
 
 Then there are a polygonal arc \(B'\) and an ordinary polygonal drawing \(D'\)
@@ -160,24 +167,25 @@ no-shared-nondegenerate-subarc field of
 contains no nondegenerate segment.
 
 If \(p\in X_A\), then \(p\) lies in the relative interior of \(A\) and in
-\(H\).  It cannot be a vertex image, by the no-vertex-in-edge-interior field
-of \(\noderef{OrdinaryPolygonalDrawing}\).  It is therefore a meeting of the
-\(\alpha\)-edge with one remaining edge portion.  The edge-indexed definition
-of \(H\) is essential here: if a third edge crosses \(A\) at \(p\), then
-\(p\) is present in \(H\) through that third edge's summand even though the
-\(\alpha\)-summand removed the relative interior of \(A\).  Since \(D\) is
-ordinary, no three edge interiors meet at \(p\), no nondegenerate overlap
-occurs, and the two local edge segments are transverse.  Hence \(p\) lies on
-one segment of \(A_0\) and on a unique segment \(S_p\) of \(K\), and those two
-segments are nonparallel.  By the way \(K\) was chosen, \(p\) was not inserted
-as a listed point: it is not an endpoint or bend of the remaining old edge
-portion, it is not an intersection of two remaining \(H\)-segments, and it is
-not listed merely because the deleted \(A\)-arc crossed the remaining segment
-there.  Since the drawing has finitely many old vertices, bends, crossings,
-and remaining segment intersections, and since no other remaining branch of
-\(H\) passes through \(p\), there is a radius \(\epsilon_p>0\) so small that
-the disk \(B(p,\epsilon_p)\) meets \(H\) exactly in
-\(B(p,\epsilon_p)\cap S_p\).
+\(H\).  By (H7) it is not a point of \(R_\beta\).  It cannot be a vertex
+image, by the no-vertex-in-edge-interior field of
+\(\noderef{OrdinaryPolygonalDrawing}\).  It is therefore a meeting of the
+\(\alpha\)-edge with one remaining edge portion different from the unreplaced
+\(\beta\)-tail.  The edge-indexed definition of \(H\) is essential here: if a
+third edge crosses \(A\) at \(p\), then \(p\) is present in \(H\) through that
+third edge's summand even though the \(\alpha\)-summand removed the relative
+interior of \(A\).  Since \(D\) is ordinary, no three edge interiors meet at
+\(p\), no nondegenerate overlap occurs, and the two local edge segments are
+transverse.  Hence \(p\) lies on one segment of \(A_0\) and on a unique segment
+\(S_p\) of \(K\), and those two segments are nonparallel.  By the way \(K\)
+was chosen, \(p\) was not inserted as a listed point: it is not an endpoint or
+bend of the remaining old edge portion, it is not an intersection of two
+remaining \(H\)-segments, and it is not listed merely because the deleted
+\(A\)-arc crossed the remaining segment there.  Since the drawing has
+finitely many old vertices, bends, crossings, and remaining segment
+intersections, and since no other remaining branch of \(H\) passes through
+\(p\), there is a radius \(\epsilon_p>0\) so small that the disk
+\(B(p,\epsilon_p)\) meets \(H\) exactly in \(B(p,\epsilon_p)\cap S_p\).
 
 Choose all control disks simultaneously.  There is a small disk at \(u_0\) in
 which the finitely many incident edge germs are radial and no two incident
@@ -211,30 +219,20 @@ between the branch of \(A\) and the outgoing branch \(B^+\) which contains no
 other edge portion, and draw a short polygonal tube to \(y\) without passing
 through \(x\).  This is the only use of the terminal \(x,y\)-piece.
 
-The crossing disks are filled according to their two paper-prescribed local
-models.  If \(p\in X_A\setminus R_\beta\), choose a point \(q_p\) on the
+Every crossing disk is now of the charged type.  Indeed, (H7) says that no
+point of \(X_A\) lies on \(R_\beta\), so the impossible same-\(\beta\) local
+model is never invoked.  For each \(p\in X_A\), choose a point \(q_p\) on the
 local \(K\)-segment \(S_p\), arbitrarily close to \(p\), but not equal to
 \(p\) and not in the finite set \(Z\cup K.\mathrm{points}\).  Join the two
 adjacent side-strip boundary points by a short polygonal connector crossing
 \(S_p\) exactly once at \(q_p\).  Since the two old local segments are
 nonparallel and no other branch of \(H\) enters \(\Delta_p\), this creates one
 clean transverse intersection with \(H\), and no other contact in the disk.
-Charge this new point \(q_p\) to the old point \(p\).
-
-If \(p\in X_A\cap R_\beta\), the crossing disk is treated as an uncharged
-same-\(\beta\) local model.  The disk contains exactly the local branch of
-\(A\) and the local branch of the unreplaced \(\beta\)-tail.  The corridor
-piece through this disk is chosen as the paper prescribes: it connects the two
-adjacent corridor gates in the traversal order of the copy of \(A\), runs in a
-polygonal sector of the punctured disk avoiding both old branches, and has
-relative interior disjoint from \(H\).  Thus it creates neither a crossing
-with the remaining \(\beta\)-tail nor a self-intersection of the redrawn
-\(\beta\)-edge.  This is a local disk datum; no path is sent along
-\(R_\beta\), and the terminal \(y\)-disk is not used to connect the two sides
-of this local contact.
+Charge this new point \(q_p\) to the old point \(p\).  The charge lands in
+\(X_A\setminus R_\beta\) by (H7).
 
 There are only finitely many ordinary side rectangles, bend sectors, endpoint
-pieces, crossing-disk connectors, and same-\(\beta\) local pieces.  Choose them
+pieces, and charged crossing-disk connectors.  Choose them
 successively, always shrinking by \(\noderef{PositiveSeparation}\) and using
 \(\noderef{EndpointFixedPolygonalDiskFilling}\) only to fill disks with the
 specified boundary endpoints and finite general-position requirements.  When a
@@ -252,11 +250,10 @@ side-strip rectangle or in a boundary subarc of a control disk that was selected
 away from the old straight diameters and away from the finite set \(Z\).  In a
 charged disk, the only point where the connector meets \(H\) is the prescribed
 interior crossing \(q_p\); its two gates are off the local \(K\)-segment
-\(S_p\).  In a same-\(\beta\) disk, the gates lie in the sector avoiding both
-the \(A\)-branch and the \(R_\beta\)-branch.  The initial endpoint \(u_0\) and
-the terminal endpoint \(y\) are the only allowed endpoint contacts with the
-old drawing.  Therefore every internal concatenation point of the ordered
-corridor is outside
+\(S_p\).  By (H7) there are no same-\(\beta\) disks to fill.  The initial
+endpoint \(u_0\) and the terminal endpoint \(y\) are the only allowed endpoint
+contacts with the old drawing.  Therefore every internal concatenation point
+of the ordered corridor is outside
 \[
   A\cup B\cup B^+\cup R_\beta\cup H\cup Z .
 \]
@@ -268,20 +265,22 @@ this was arranged by the pairwise disjoint control disks, by the shrunken
 side-strip rectangles, and by including every previously chosen compact piece
 among the forbidden compact obstacles when choosing later pieces.  Let
 \(X_{\mathrm{new}}\) be the finite set of charged points \(q_p\) arising from
-the disks with \(p\in X_A\setminus R_\beta\), and define the charging map by
+the disks with \(p\in X_A\), and define the charging map by
 \(\chi(q_p)=p\).  The disks are pairwise disjoint and each charged disk
 contains exactly one such \(q_p\), so \(\chi\) is injective.  The preceding
 construction shows that a point of the ordered corridor lies in \(H\) exactly
 when it is one of these charged points: side strips, bend pieces, endpoint
-pieces, terminal tube, and same-\(\beta\) pieces avoid \(H\), while a charged
-disk contributes the single transverse point \(q_p\).  Each \(q_p\) lies
+pieces, and the terminal tube avoid \(H\), while a charged disk contributes
+the single transverse point \(q_p\).  Each \(q_p\) lies
 outside \(Z\) and outside the listed point set of \(K\), and it lies on a
 unique listed segment of \(K\), namely \(S_p\).
 
 All hypotheses of \(\noderef{BigonCorridorSideCopy}\) now hold for
 \(A_0,B_0,B^+_0\), the sets \(R_\beta,H,Z\), the presentation \(K\), the
 finite set \(X_A\), the ordered corridor pieces just constructed, the finite
-set \(X_{\mathrm{new}}\), and the charging map \(\chi\).  Applying it gives a
+set \(X_{\mathrm{new}}\), and the charging map \(\chi\).  Its final
+same-\(\beta\) hypothesis is vacuous, because (H7) says that no
+\(p\in X_A\) lies in \(R_\beta\).  Applying it gives a
 polygonal arc \(B'\) from \(u_0\) to \(y\) such that
 \[
   |B'|\cap A=\{u_0\},\qquad
