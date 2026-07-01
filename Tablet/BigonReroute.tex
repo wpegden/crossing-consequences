@@ -79,23 +79,33 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
     is the terminal crossing neighbourhood,
     \(x,y,\rho_x,\sigma_x,\tau_x\in\Delta_x\),
     \(\rho_x\ne\sigma_x\), \(\sigma_x\ne\tau_x\), \(\tau_x\ne y\), and
-    \(B^+\subseteq\Delta_x\).  The points \(\rho_x\) and \(\sigma_x\) are,
-    respectively, the incoming and outgoing gates of the final supplied
-    \(A\)-side collar subpiece inside \(\Delta_x\), and
+    \(B^+\subseteq\Delta_x\).  The point \(\rho_x\) is not prescribed before
+    the \(A\)-side collar is chosen: it is the actual terminal gate at which
+    the last ordinary side-collar piece in \(\Delta_x\) meets the following
+    terminal side piece.  The point \(\sigma_x\) is the outgoing gate of that
+    following terminal side piece, and
     \[
       \rho_x,\sigma_x\notin A\cup B\cup B^+\cup R_\beta\cup H .
     \]
-    There are polygonal arcs \(P_x,C_x,T_x\), in the sense of
+    There are polygonal arcs \(P_x^-,P_x,C_x,T_x\), in the sense of
     \(\noderef{PolygonalArc}\), with the following properties.  The arc
-    \(P_x\) is the final terminal side-collar piece, attached to the preceding
-    side-corridor pieces at its source \(\rho_x\): its target is
-    \(\sigma_x\), its carrier is contained in \(\Delta_x\), and its carrier is
-    disjoint from
-    \(A\cup B\cup B^+\cup R_\beta\cup H\) and from \(Q_x\).  The arc \(C_x\)
-    is the terminal collar attachment: its source is \(\sigma_x\), its target
-    is \(\tau_x\), its carrier is contained in \(\Delta_x\), its carrier is
-    disjoint from \(A\cup B\cup B^+\cup R_\beta\cup H\), and
+    \(P_x^-\) is the final ordinary \(A\)-side collar piece supplied together
+    with the selected collar corridor.  Its target is \(\rho_x\), its carrier
+    is contained in \(\Delta_x\), and its carrier is disjoint from
+    \(A\cup B\cup B^+\cup R_\beta\cup H\) and from \(Q_x\).  The arc \(P_x\)
+    is the next terminal side-collar piece: its source is \(\rho_x\), its
+    target is \(\sigma_x\), its carrier is contained in \(\Delta_x\), its
+    carrier is disjoint from
+    \(A\cup B\cup B^+\cup R_\beta\cup H\) and from \(Q_x\), and
     \[
+      |P_x^-|\cap |P_x|=\{\rho_x\}.
+    \]
+    The arc \(C_x\) is the terminal collar attachment: its source is
+    \(\sigma_x\), its target is \(\tau_x\), its carrier is contained in
+    \(\Delta_x\), its carrier is disjoint from
+    \(A\cup B\cup B^+\cup R_\beta\cup H\), and
+    \[
+      |P_x^-|\cap |C_x|=\varnothing,\qquad
       |P_x|\cap |C_x|=\{\sigma_x\}.
     \]
     The terminal sector \(Q_x\subseteq\Delta_x\) contains \(y\) and
@@ -193,30 +203,38 @@ contain points of \(X_A\).  These are old crossings on \(A\); the new side
 copy will pass through small disks near them but will avoid the old crossing
 points themselves.
 
-By the terminal hypothesis (H8), fix the final terminal side-collar piece
-\(P_x\) from \(\rho_x\) to \(\sigma_x\), the terminal collar attachment
-\(C_x\) from \(\sigma_x\) to \(\tau_x\), and the terminal connector \(T_x\)
-from \(\tau_x\) to \(y\).  Thus the final part of the ordered corridor has
-three already specified pieces
+By the terminal hypothesis (H8), fix the final ordinary terminal side-collar
+piece \(P_x^-\), the following terminal side-collar piece \(P_x\), the
+terminal collar attachment \(C_x\), and the terminal connector \(T_x\).  Write
+\(\lambda_x\) for the source of \(P_x^-\).  Then the final part of the
+ordered corridor has four specified pieces
 \[
+  P_x^-:\lambda_x\to\rho_x,\qquad
   P_x:\rho_x\to\sigma_x,\qquad
   C_x:\sigma_x\to\tau_x,\qquad
   T_x:\tau_x\to y.
 \]
 The points \(\rho_x\) and \(\sigma_x\) are explicitly off
-\(A\cup B\cup B^+\cup R_\beta\cup H\).  Since
+\(A\cup B\cup B^+\cup R_\beta\cup H\).  The point \(\lambda_x\) is also off
+that old set and off \(Q_x\), because \(\noderef{PolygonalArc}\) places the
+source of \(P_x^-\) on its carrier, and that carrier is disjoint from both
+sets.  Since
 \(\tau_x\in Q_x\), \(\tau_x\ne y\), and
 \[
   Q_x\cap(A\cup B\cup B^+\cup R_\beta\cup H)=\{y\},
 \]
 the gate \(\tau_x\) is not on \(A\), \(B\), \(B^+\), \(R_\beta\), or \(H\).
-None of the three gates \(\rho_x,\sigma_x,\tau_x\) lies in \(Z\): listed
-points of \(K\) lie in \(H\), listed points of \(A_0,B_0,B^+_0\) lie on
-\(A,B,B^+\), and old vertices and old crossings lie on the old drawing
-portions already excluded from \(Q_x\), \(|P_x|\), or \(|C_x|\), except for
-the endpoint \(y\), which is not one of these gates.  The carriers of
-\(P_x\) and \(C_x\) are disjoint from
-\(A\cup B\cup B^+\cup R_\beta\cup H\); \(P_x\) is also disjoint from \(Q_x\),
+None of the four terminal gates
+\(\lambda_x,\rho_x,\sigma_x,\tau_x\) lies in \(Z\): listed points of \(K\)
+lie in \(H\), listed points of \(A_0,B_0,B^+_0\) lie on \(A,B,B^+\), and old
+vertices and old crossings lie on the old drawing portions already excluded
+from \(Q_x\), \(|P_x^-|\), \(|P_x|\), or \(|C_x|\), except for the endpoint
+\(y\), which is not one of these gates.  The carriers of \(P_x^-\), \(P_x\),
+and \(C_x\) are disjoint from
+\(A\cup B\cup B^+\cup R_\beta\cup H\); the two side pieces \(P_x^-\) and
+\(P_x\) are also disjoint from \(Q_x\),
+\(|P_x^-|\cap |P_x|=\{\rho_x\}\),
+\(|P_x^-|\cap |C_x|=\varnothing\),
 \(|P_x|\cap |C_x|=\{\sigma_x\}\), \(|C_x|\cap Q_x=\{\tau_x\}\), and
 \(|C_x|\cap |T_x|=\{\tau_x\}\).  Since \(|T_x|\subseteq Q_x\), the terminal
 connector meets \(A\cup B\cup B^+\cup R_\beta\cup H\) only at its target
@@ -257,13 +275,16 @@ Choose all control disks simultaneously.  There is a small disk at \(u_0\) in
 which the finitely many incident edge germs are radial and no two incident
 germs share an initial segment; hence a sector adjacent to the germ of \(A\)
 on the selected side contains no other old edge germ.  At the terminal end we
-use the already specified neighbourhood \(\Delta_x\), final side-collar piece
-\(P_x\) from \(\rho_x\) to \(\sigma_x\), attachment \(C_x\), sector \(Q_x\),
-terminal connector gate \(\tau_x\), and connector \(T_x\); no additional
+use the already specified neighbourhood \(\Delta_x\), the final ordinary
+side-collar piece \(P_x^-\) from \(\lambda_x\) to \(\rho_x\), the following
+terminal side piece \(P_x\) from \(\rho_x\) to \(\sigma_x\), attachment
+\(C_x\), sector \(Q_x\), terminal connector gate \(\tau_x\), and connector
+\(T_x\).  Thus the side-collar construction chooses its actual terminal piece
+before the gates \(\rho_x,\sigma_x,\tau_x\) are used; no additional
 endpoint-controlled side strip inside \(\Delta_x\) is asserted.  At each
 point \(p\in X_A\), choose a closed disk
 \(\Delta_p\subset B(p,\epsilon_p)\), avoiding
-\(u_0,x,y,\rho_x,\sigma_x,\tau_x\) and avoiding
+\(u_0,x,y,\lambda_x,\rho_x,\sigma_x,\tau_x\) and avoiding
 every point of \(Z\) except possibly its center, in which the segment of \(A\)
 and the unique segment \(S_p\) are straight nonparallel diameters and no other
 piece of \(H\) appears.  Around every remaining bend of \(A\), and around
@@ -284,22 +305,27 @@ with this finite forbidden compact set, and then shrinking by
 from the forbidden old drawing.  At a bend disk the two adjacent rectangles
 are connected by the corresponding bend sector.  At the initial disk, start
 inside the empty sector at \(u_0\).  At the terminal end, H8 supplies the
-missing endpoint-controlled side datum itself.  We use the ordinary side
-rectangles and crossing disks only up to the declared incoming gate
-\(\rho_x\) of the final terminal side-collar piece, and then append \(P_x\).
-Thus no step asks \(\noderef{PolygonalArcCollar}\) to produce a last
-side-strip rectangle with a preassigned endpoint \(\sigma_x\).  The given
-piece \(P_x\) carries the ordered corridor from \(\rho_x\) to \(\sigma_x\),
-the arc \(C_x\) carries it from \(\sigma_x\) to \(\tau_x\), and the connector
-\(T_x\) carries it from \(\tau_x\) to \(y\).  The carriers of \(P_x\) and
-\(C_x\) are disjoint from \(A\), \(B\), \(B^+\), \(R_\beta\), and \(H\); the
-carrier of \(P_x\) is disjoint from \(Q_x\),
+final ordinary collar piece \(P_x^-\) itself.  The source \(\lambda_x\) of
+\(P_x^-\) is the actual final gate selected with that collar piece, not a
+point chosen independently before applying \(\noderef{PolygonalArcCollar}\).
+Thus the preceding ordinary side rectangles and crossing-disk connectors are
+ordered only up to \(\lambda_x\), and then \(P_x^-\) carries the corridor from
+\(\lambda_x\) to \(\rho_x\).  No step asks
+\(\noderef{PolygonalArcCollar}\) to produce a side-strip rectangle with a
+preassigned endpoint \(\rho_x\) or \(\sigma_x\).  The piece \(P_x\) carries
+the ordered corridor from \(\rho_x\) to \(\sigma_x\), the arc \(C_x\) carries
+it from \(\sigma_x\) to \(\tau_x\), and the connector \(T_x\) carries it from
+\(\tau_x\) to \(y\).  The carriers of \(P_x^-\), \(P_x\), and \(C_x\) are
+disjoint from \(A\), \(B\), \(B^+\), \(R_\beta\), and \(H\); the carriers of
+\(P_x^-\) and \(P_x\) are disjoint from \(Q_x\),
+\(|P_x^-|\cap |P_x|=\{\rho_x\}\),
+\(|P_x^-|\cap |C_x|=\varnothing\),
 \(|P_x|\cap |C_x|=\{\sigma_x\}\),
 \(|C_x|\cap |T_x|=\{\tau_x\}\), and \(|T_x|\subseteq Q_x\).  Together with
 the displayed intersection equality for \(Q_x\), these conditions show that
 the terminal pieces reach \(y\) without meeting any old set except at \(y\),
 and \(x\notin Q_x\) shows that the final connector bypasses the old crossing
-point.  These three arcs are the only use of the terminal \(x,y\)-piece.
+point.  These four arcs are the only use of the terminal \(x,y\)-piece.
 
 Every crossing disk is now of the charged type.  Indeed, (H7) says that no
 point of \(X_A\) lies on \(R_\beta\), so the impossible same-\(\beta\) local
@@ -314,9 +340,10 @@ Charge this new point \(q_p\) to the old point \(p\).  The charge lands in
 \(X_A\setminus R_\beta\) by (H7).
 
 There are only finitely many ordinary side rectangles, bend sectors, endpoint
-pieces, the specified terminal side piece \(P_x\), the specified terminal
-attachment \(C_x\), the specified terminal connector \(T_x\), and charged
-crossing-disk connectors.  Choose the nonterminal pieces
+pieces, the specified final ordinary terminal side piece \(P_x^-\), the
+specified terminal side piece \(P_x\), the specified terminal attachment
+\(C_x\), the specified terminal connector \(T_x\), and charged crossing-disk
+connectors.  Choose the nonterminal pieces
 successively, always shrinking by \(\noderef{PositiveSeparation}\) and using
 \(\noderef{EndpointFixedPolygonalDiskFilling}\) only to fill disks with the
 specified boundary endpoints and finite general-position requirements.  When a
@@ -327,9 +354,8 @@ polygonal region with endpoints fixed.  The region is disjoint from the old
 forbidden set except at the charged crossing point in a non-\(R_\beta\) disk,
 so this perturbation does not introduce any unlisted contact with
 \(A\), \(B\), \(B^+\), \(R_\beta\), \(H\), or \(Z\).  The supplied terminal
-side piece, terminal attachment, and terminal connector are not perturbed;
-their required avoidance and mutual-intersection properties have already been
-supplied by (H8).
+pieces \(P_x^-,P_x,C_x,T_x\) are not perturbed; their required avoidance and
+mutual-intersection properties have already been supplied by (H8).
 
 The endpoints at which consecutive corridor pieces are glued are chosen at the
 same time as the side gates.  Each such gate lies in the interior of a
@@ -339,9 +365,10 @@ charged disk, the only point where the connector meets \(H\) is the prescribed
 interior crossing \(q_p\); its two gates are off the local \(K\)-segment
 \(S_p\).  By (H7) there are no same-\(\beta\) disks to fill.  The initial
 endpoint \(u_0\) and the terminal endpoint \(y\) are the only allowed endpoint
-contacts with the old drawing.  The final three internal concatenation points
-are \(\rho_x\), \(\sigma_x\), and \(\tau_x\); the paragraph following
-the definition of \(Z\) proved that all three points lie outside
+contacts with the old drawing.  The final terminal internal concatenation
+points are \(\lambda_x\), \(\rho_x\), \(\sigma_x\), and \(\tau_x\); the
+paragraph following the definition of \(Z\) proved that all four points lie
+outside
 \(A\cup B\cup B^+\cup R_\beta\cup H\cup Z\).  Therefore every internal
 concatenation point of the ordered corridor is outside
 \[
@@ -349,27 +376,33 @@ concatenation point of the ordered corridor is outside
 \]
 
 Order all of the resulting pieces by the traversal from \(u_0\) along the
-copy of \(A\), then through the supplied terminal side piece \(P_x\), then
-through the terminal attachment \(C_x\), and finally through the terminal
-connector \(T_x\) to \(y\).
+copy of \(A\), then through the supplied final ordinary side piece \(P_x^-\),
+then through the supplied terminal side piece \(P_x\), then through the
+terminal attachment \(C_x\), and finally through the terminal connector
+\(T_x\) to \(y\).
 Consecutive pieces share exactly their declared endpoint.  Nonconsecutive
 pieces are disjoint: this was arranged by the pairwise disjoint control disks,
 by the shrunken side-strip rectangles, by including every previously chosen
 compact piece among the forbidden compact obstacles when choosing later
 pieces, and by the terminal conditions
-\(|P_x|\cap |C_x|=\{\sigma_x\}\), \(|P_x|\cap Q_x=\varnothing\),
-\(|C_x|\cap Q_x=\{\tau_x\}\), \(|C_x|\cap |T_x|=\{\tau_x\}\), and
-\(|T_x|\subseteq Q_x\): the pieces before \(P_x\) meet it only at the
-declared gate \(\rho_x\), \(P_x\) meets \(C_x\) only at \(\sigma_x\), and
-\(C_x\) meets the final connector only at \(\tau_x\).  Let
+\(|P_x^-|\cap |P_x|=\{\rho_x\}\), \(|P_x^-|\cap |C_x|=\varnothing\),
+\(|P_x^-|\cap Q_x=\varnothing\), \(|P_x|\cap |C_x|=\{\sigma_x\}\),
+\(|P_x|\cap Q_x=\varnothing\), \(|C_x|\cap Q_x=\{\tau_x\}\),
+\(|C_x|\cap |T_x|=\{\tau_x\}\), and \(|T_x|\subseteq Q_x\): the ordinary
+pieces before \(P_x^-\) meet it only at its actual source gate
+\(\lambda_x\), \(P_x^-\) meets \(P_x\) only at \(\rho_x\), \(P_x\) meets
+\(C_x\) only at \(\sigma_x\), and \(C_x\) meets the final connector only at
+\(\tau_x\).  Let
 \(X_{\mathrm{new}}\) be the finite set of charged points \(q_p\) arising from
 the disks with \(p\in X_A\), and define the charging map by
 \(\chi(q_p)=p\).  The disks are pairwise disjoint and each charged disk
 contains exactly one such \(q_p\), so \(\chi\) is injective.  The preceding
-construction shows that a point of the ordered corridor lies in \(H\) exactly
-when it is one of these charged points: side strips, bend pieces, endpoint
-pieces, the terminal side piece, the terminal attachment, and the terminal
-connector avoid \(H\), while a charged disk
+construction shows that a point lying in the relative interior of one of the
+ordered corridor pieces is in \(H\) exactly when it is one of these charged
+points: side strips, bend pieces, endpoint pieces, \(P_x^-\), \(P_x\), and
+\(C_x\) are disjoint from \(H\), the relative interior of \(T_x\) is disjoint
+from \(H\) because \(T_x\subseteq Q_x\) and
+\(Q_x\cap H\subseteq\{y\}\), and a charged disk
 contributes the single transverse point \(q_p\).  Each \(q_p\) lies
 outside \(Z\) and outside the listed point set of \(K\), and it lies on a
 unique listed segment of \(K\), namely \(S_p\).
