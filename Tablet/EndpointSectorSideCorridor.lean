@@ -60,16 +60,40 @@ lemma EndpointSectorSideCorridor
                                                     openSegment ℝ
                                                       Aarc.vertices[j]
                                                       Aarc.vertices[j + 1] ∧
-                                                  ∃! s :
-                                                    EuclideanSpace ℝ (Fin 2) ×
-                                                      EuclideanSpace ℝ (Fin 2),
-                                                    s ∈ K.segments ∧
-                                                      p ∈ openSegment ℝ s.1 s.2 ∧
-                                                        ¬ ∃ c : ℝ,
-                                                          s.2 - s.1 =
-                                                            c •
-                                                              (Aarc.vertices[j + 1] -
-                                                                Aarc.vertices[j])) →
+                                              ∃! s :
+                                                EuclideanSpace ℝ (Fin 2) ×
+                                                  EuclideanSpace ℝ (Fin 2),
+                                                s ∈ K.segments ∧
+                                                  p ∈ openSegment ℝ s.1 s.2 ∧
+                                                    ¬ ∃ c : ℝ,
+                                                      s.2 - s.1 =
+                                                        c •
+                                                          (Aarc.vertices[j + 1] -
+                                                            Aarc.vertices[j])) →
+                                        (∀ p : EuclideanSpace ℝ (Fin 2),
+                                          p ∈ XA →
+                                            ∃ s :
+                                              EuclideanSpace ℝ (Fin 2) ×
+                                                EuclideanSpace ℝ (Fin 2),
+                                              ∃ ρ : ℝ,
+                                                0 < ρ ∧
+                                                  s ∈ K.segments ∧
+                                                    p ∈ openSegment ℝ s.1 s.2 ∧
+                                                      Metric.ball p ρ ∩ H =
+                                                        Metric.ball p ρ ∩
+                                                          segment ℝ s.1 s.2 ∧
+                                                        ((p ∈ Rbeta ∧
+                                                            segment ℝ s.1 s.2 ⊆
+                                                              Rbeta ∧
+                                                              Metric.ball p ρ ∩ Rbeta =
+                                                                Metric.ball p ρ ∩
+                                                                  segment ℝ s.1 s.2) ∨
+                                                          (p ∉ Rbeta ∧
+                                                            Metric.ball p ρ ∩ Rbeta =
+                                                              (∅ :
+                                                                Set
+                                                                  (EuclideanSpace ℝ
+                                                                    (Fin 2)))))) →
                                       Aarc.source ∈ StartSector →
                                           StartSector ∩
                                                 (Aarc.carrier ∪ Barc.carrier ∪

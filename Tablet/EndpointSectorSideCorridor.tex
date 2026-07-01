@@ -36,7 +36,21 @@ finite set.  Assume:
     relative interior of one segment of \(A\), and lies in the relative
     interior of a unique listed segment of \(K\); the supporting line of that
     \(K\)-segment is not parallel to the supporting line of the corresponding
-    segment of \(A\).
+    segment of \(A\).  Moreover this unique \(K\)-segment has an isolating
+    local disk.  Thus for every \(p\in X_A\) there are a listed segment
+    \(S_p\) of \(K\) and a radius \(\rho_p>0\), with
+    \(p\in S_p^\circ\), such that
+    \[
+      B(p,\rho_p)\cap H=B(p,\rho_p)\cap S_p .
+    \]
+    If \(p\in R_\beta\), then \(S_p\subseteq R_\beta\) and
+    \[
+      B(p,\rho_p)\cap R_\beta=B(p,\rho_p)\cap S_p .
+    \]
+    If \(p\notin R_\beta\), then
+    \[
+      B(p,\rho_p)\cap R_\beta=\varnothing .
+    \]
   \item \(S_0\) is an initial sector at \(s(A)\): \(s(A)\in S_0\) and
     \[
       S_0\cap(|A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z)=\{s(A)\}.
@@ -104,16 +118,25 @@ and listed segments of \(K\), and the finitely many vertices and segments of
 points and segments at which later disks and rectangles must be separated.
 The equivalence defining \(X_A\) says that every contact of the relative
 interior of \(A\) with \(H\) is a point of \(X_A\), and no other point of
-\(|A|\setminus\{u,x\}\) lies in \(H\).  By the clean local-model hypothesis,
-each \(p\in X_A\) lies in the relative interiors of exactly one segment of
-\(A\) and one listed segment of \(K\), and these two supporting lines are not
-parallel.  Because \(p\) is not a listed point of \(K\), and distinct listed
-segments of \(K\) meet only at listed points by \(\noderef{FinitePolygonalSet}\),
-there is a closed disk \(\Delta_p\) in which precisely those two local
-segments appear as straight nonparallel diameters and no other piece of \(H\)
-appears.  The disks are chosen pairwise disjoint and disjoint from the
-endpoint sectors \(S_0\) and \(Q_x\), except that the terminal disk may meet
-the endpoint \(x\) as prescribed.
+\(|A|\setminus\{u,x\}\) lies in \(H\).  By the clean local-model and
+isolating-disk hypotheses, each \(p\in X_A\) lies in the relative interiors of
+exactly one segment of \(A\) and one listed segment \(S_p\) of \(K\), and
+these two supporting lines are not parallel.  Choose the radius \(\rho_p\)
+supplied by the hypothesis.  Since \(p\) is an interior point of the relevant
+segment of the polygonal arc \(A\), the definition of
+\(\noderef{PolygonalArc}\) lets us shrink \(\rho_p\), without changing the
+displayed old-drawing equalities, so that the open ball also meets \(|A|\)
+only in that one local segment of \(A\).  Taking a still smaller closed subdisk
+\(\Delta_p\subset B(p,\rho_p)\), we have a straight nonparallel two-diameter
+model: the \(A\)-diameter and the \(S_p\)-diameter are the only old local
+branches from \(|A|\) and \(H\).  The same hypothesis classifies \(S_p\)
+relative to the unreplaced beta tail.  If \(p\in R_\beta\), then
+\(\Delta_p\cap R_\beta=\Delta_p\cap S_p\), so the unique \(K\)-segment is the
+local \(R_\beta\)-branch.  If \(p\notin R_\beta\), then
+\(\Delta_p\cap R_\beta=\varnothing\).  Because \(X_A\), the endpoint data, and
+the listed control sets are finite, the disks \(\Delta_p\) are chosen pairwise
+disjoint and disjoint from the endpoint sectors \(S_0\) and \(Q_x\), except
+that the terminal disk may meet the endpoint \(x\) as prescribed.
 
 Around every bend of \(A\) and every remaining point of the finite list lying
 on \(A\), choose a small control disk meeting only the relevant local germ or
@@ -145,34 +168,38 @@ the first piece has source \(u\), immediately leaves the old drawing, and has
 no unintended old contact.
 
 For a disk \(\Delta_p\) with \(p\in X_A\), there are two local models.  If
-\(p\notin R_\beta\), the listed segment of \(K\) through \(p\) is an edge
-portion other than the unreplaced \(\beta\)-tail.  Choose a point \(q_p\) on
-that remaining segment, arbitrarily close to \(p\), but not equal to \(p\) and
-not in \(Z\) or in the listed point set of \(K\).  By
+\(p\notin R_\beta\), the isolating disk is disjoint from \(R_\beta\), and its
+intersection with \(H\) is exactly the unique non-\(R_\beta\) listed segment
+\(S_p\).  Choose a point \(q_p\) on that remaining segment, arbitrarily close
+to \(p\), but not equal to \(p\) and not in \(Z\) or in the listed point set of
+\(K\).  By
 \(\noderef{EndpointFixedPolygonalDiskFilling}\), with the two side-strip gate
 points on the boundary of \(\Delta_p\) fixed, we draw a short polygonal
 connector through the disk from the incoming gate to the outgoing gate.  Since
-the two local diameters are nonparallel and no other branch of \(H\) enters
-\(\Delta_p\), the connector is chosen to cross the unique listed segment of
-\(K\) exactly once at \(q_p\), transversely, and to have no other contact with
-\(H\), \(R_\beta\), \(A\), \(B\), \(B^+\), or \(Z\).  If a small adjustment of
+the two local diameters are nonparallel, no other branch of \(H\) enters
+\(\Delta_p\), and \(R_\beta\) is absent from \(\Delta_p\), the connector is
+chosen to cross the unique listed segment of \(K\) exactly once at \(q_p\),
+transversely, and to have no other contact with \(H\), \(R_\beta\), \(A\),
+\(B\), \(B^+\), or \(Z\).  If a small adjustment of
 the connector is needed to avoid a listed point or an accidental parallelism,
 \(\noderef{FinitePolygonalPerturbation}\) is applied inside the same disk with
 endpoints fixed; the disk contains no other old piece, so this perturbation
 does not change the single prescribed transverse crossing.
 
 If \(p\in R_\beta\), the listed segment of \(K\) through \(p\) is part of the
-unreplaced \(\beta\)-tail.  In the same straight-diameter disk, route the
-connector from the incoming side-strip gate to the outgoing side-strip gate in
-one of the two small polygonal arcs parallel to the \(A\)-diameter but lying on
-the chosen side and missing the \(\beta\)-diameter.  Shrinking the disk if
-necessary, this bypass connector has relative interior disjoint from both
-\(H\) and \(R_\beta\), because no old piece except the two local diameters
-enters \(\Delta_p\), and it also avoids \(A\), \(B\), \(B^+\), and \(Z\).  We
-record this connector itself as the corridor piece witnessing the
-same-\(\beta\) bypass condition.  It contributes no point to \(X_{\rm new}\)
-and creates no crossing; this is the local detour around the same
-\(\beta\)-branch described in the paper.
+unreplaced \(\beta\)-tail: the isolating disk gives
+\(\Delta_p\cap R_\beta=\Delta_p\cap S_p\), and no other piece of \(H\) enters
+\(\Delta_p\).  Instead of drawing a charged crossing, take the two side-strip
+ports immediately before and after \(\Delta_p\) and join them by a small
+polygonal detour in the local bypass sector on the chosen side of \(A\), going
+around the \(S_p\)-diameter rather than through it.  The disk contains no
+other old branch, and the only \(R_\beta\)-branch in the disk is this
+\(S_p\)-diameter, so after shrinking the detour its relative interior is
+disjoint from both \(H\) and \(R_\beta\); it also avoids \(A\), \(B\),
+\(B^+\), and \(Z\).  We record this detour itself as the corridor piece
+witnessing the same-\(\beta\) bypass condition.  It contributes no point to
+\(X_{\rm new}\) and creates no crossing; this is the local detour around the
+same \(\beta\)-branch described in the paper.
 
 At the terminal end we do not prescribe a gate before the collar is chosen.
 The side rectangles and bend/crossing connectors just constructed approach
