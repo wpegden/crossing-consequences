@@ -34,6 +34,7 @@
 | FinitePolygonalSetCyclicCurvePresentation | proof | - | open |
 | GeometricArcDrawing | definition | - | closed |
 | InnermostLensReroute | proof | Rerouting an innermost adjacent-edge lens | open |
+| InnermostLensSideCorridor | proof | Lens-side corridor with charged crossings | open |
 | IsAffineLine | definition | - | closed |
 | JordanComponentFrontiers | proof | - | open |
 | JordanExteriorLocalSideUnbounded | proof | - | open |
@@ -86,4 +87,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 28/81 closed
+**Summary:** 28/82 closed

@@ -1,0 +1,216 @@
+\begin{lemma}[Lens-side corridor with charged crossings]
+Let \(G\) be a finite simple graph with finite edge set, let \(D\) be an
+ordinary polygonal drawing of \(G\), and let \(\alpha\ne\beta\) be two edge
+indices.  Let \(r\ne s\) be crossing points of \(D\) lying in the relative
+interiors of both \(\gamma_D(\alpha)\) and \(\gamma_D(\beta)\).  Let \(C\)
+and \(E\) be polygonal arcs from \(r\) to \(s\), with
+\[
+  |C|\subseteq |\gamma_D(\alpha)|,\qquad
+  |E|\subseteq |\gamma_D(\beta)|.
+\]
+Assume
+\[
+  |C|\cap |E|=\{r,s\},
+\]
+that \((|C|\setminus\{r,s\})\cap|\gamma_D(\beta)|=\varnothing\), and that
+\((|E|\setminus\{r,s\})\cap|\gamma_D(\alpha)|=\varnothing\).  Let \(H\) be a
+remaining old drawing set represented by a finite polygonal set \(K\), let
+\(Z\subseteq\mathbb R^2\) be a finite forbidden set containing the listed
+points of \(K\) and the endpoint crossings \(r,s\), and let \(X_C\) be a
+finite set satisfying
+\[
+  p\in X_C
+  \quad\Longleftrightarrow\quad
+  p\in |C|\setminus\{r,s\}\ \text{and}\ p\in H .
+\]
+Assume that \(|C|\) has no nondegenerate line segment in common with \(H\).
+Assume also that every \(p\in X_C\) has the clean local model determined by
+the drawing and the chosen presentation \(K\): \(p\) is not a listed point of
+\(K\), it lies in the relative interior of one segment of \(C\), it lies in
+the relative interior of a unique listed segment of \(K\), and these two
+supporting lines are not parallel.
+
+Then there exist two splice points \(\rho,\sigma\), a polygonal arc \(E'\)
+from \(\rho\) to \(\sigma\), an old \(\beta\)-subarc
+\(R_{\rho\sigma}\) from \(\rho\) to \(\sigma\), a finite ordered family of
+polygonal pieces \(P_0,\ldots,P_n\) with \(n>0\), a finite set
+\(X_{\rm new}\), and a charge map \(\chi:X_{\rm new}\to X_C\), such that:
+\begin{enumerate}[label=\textup{(L\arabic*)}]
+  \item The points \(\rho\) and \(\sigma\) lie in the relative interior of
+    the old \(\beta\)-edge, lie in \(H\), lie outside \(|E|\cup Z\), and are
+    distinct.
+  \item The old arc \(R_{\rho\sigma}\) is contained in
+    \(|\gamma_D(\beta)|\), contains \(|E|\) and the endpoint crossings \(r\)
+    and \(s\), and
+    \[
+      |R_{\rho\sigma}|\cap |E'|=\{\rho,\sigma\}.
+    \]
+  \item \(P_0\) starts at \(\rho\), \(P_n\) ends at \(\sigma\), and
+    consecutive pieces meet exactly at their common endpoint; nonconsecutive
+    pieces are disjoint.
+  \item Every internal concatenation point lies outside
+    \[
+      |C|\cup |E|\cup |\gamma_D(\beta)|\cup H\cup Z,
+    \]
+    and the relative interior of each \(P_i\) is disjoint from
+    \[
+      |C|\cup |E|\cup |\gamma_D(\beta)|\cup Z .
+    \]
+  \item Each piece is contained in \(|E'|\), and
+    \[
+      q\in (E')^\circ
+      \quad\Longleftrightarrow\quad
+      q\in P_i^\circ\ \text{for some }0\le i\le n .
+    \]
+    Moreover
+    \[
+      |E'|\cap |C|=\varnothing,\qquad
+      |E'|\cap |E|=\varnothing,\qquad
+      |E'|\cap |\gamma_D(\beta)|=\{\rho,\sigma\},
+    \]
+    and \((E')^\circ\cap Z=\varnothing\).
+  \item For every point \(q\),
+    \[
+      q\in X_{\rm new}
+      \quad\Longleftrightarrow\quad
+      q\in (E')^\circ\ \text{and}\ q\in H .
+    \]
+    The charge map is injective and is also onto \(X_C\): for every
+    \(p\in X_C\) there is a unique \(q\in X_{\rm new}\) with
+    \(\chi(q)=p\).
+  \item Every \(q\in X_{\rm new}\) lies outside \(Z\) and outside the listed
+    point set of \(K\), and at \(q\) a segment of \(E'\) meets a unique listed
+    segment of \(K\) transversely.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The hypotheses put \(C\cup E\) in the local situation of the lens in the
+paper.  The two arcs have the same endpoints and otherwise are disjoint, so
+their union is a simple polygonal closed curve.  At the crossing point \(r\),
+the old \(\beta\)-edge has one germ belonging to \(E\) and one germ outside
+\(E\); the same is true at \(s\).  Choose the side of \(C\) which is adjacent,
+at both endpoint disks, to the old \(\beta\)-germs outside \(E\).  This is the
+side exterior to the lens \(C\cup E\); the other side is adjacent to the
+deleted \(E\)-germ.
+
+By ordinaryness of \(D\), cited as \(\noderef{OrdinaryPolygonalDrawing}\),
+there are pairwise disjoint closed disks \(\Delta_r\) and \(\Delta_s\) about
+\(r\) and \(s\) so small that each disk contains no vertex image, no crossing
+point except its centre, and no old edge portion except the two straight
+transverse diameters coming from the \(\alpha\)- and \(\beta\)-edges.  Shrink
+the disks so that they meet \(C\cup E\) only in the incident endpoint germs
+and meet \(Z\) only possibly at their centres.  In \(\Delta_r\), choose a
+point \(\rho\) on the old \(\beta\)-germ not contained in \(E\), and choose a
+gate \(c_r\) on the selected side of \(C\).  The open sector between that
+\(\beta\)-germ and the selected side of \(C\) contains no old drawing.  The
+endpoint-fixed disk filling lemma \(\noderef{EndpointFixedPolygonalDiskFilling}\)
+therefore gives a polygonal connector from \(\rho\) to \(c_r\) whose relative
+interior stays in this sector and avoids \(H\), \(C\), \(E\), the old
+\(\beta\)-edge, and \(Z\).  Make the analogous choice in \(\Delta_s\), giving
+a gate \(c_s\) on the same side of \(C\), a splice point \(\sigma\) on the old
+\(\beta\)-germ outside \(E\), and a terminal connector from \(c_s\) to
+\(\sigma\).  These choices put \(\rho,\sigma\) in the relative interior of the
+old \(\beta\)-edge and in the remaining set \(H\), while keeping them outside
+\(|E|\cup Z\).
+
+Let \(R_{\rho\sigma}\) be the subarc of the old \(\beta\)-edge that starts at
+\(\rho\), follows the \(\beta\)-edge through the crossing \(r\), then along
+the subarc \(E\) from \(r\) to \(s\), and then follows the other old
+\(\beta\)-germ to \(\sigma\).  This is a polygonal arc by
+\(\noderef{PolygonalArc}\), because it is obtained by restricting the simple
+old \(\beta\)-edge arc to an interval of its vertex list and, if necessary,
+subdividing at \(\rho,r,s,\sigma\).  Its carrier is contained in
+\(|\gamma_D(\beta)|\), and it contains \(|E|\), \(r\), and \(s\).
+
+Next isolate the old contacts of the relative interior of \(C\) with \(H\).
+By the defining equivalence for \(X_C\), these contacts are exactly the
+points of \(X_C\).  For each \(p\in X_C\), the clean local-model hypothesis
+gives one segment of \(C\) and one listed segment of \(K\) crossing
+transversely at \(p\), with no listed point of \(K\) at \(p\).  Because
+\(K\) is a finite polygonal set, \(\noderef{FinitePolygonalSet}\) lets us
+choose a closed disk \(\Delta_p\) around \(p\) in which exactly these two
+segments appear as straight nonparallel diameters and no other listed segment
+of \(K\), no listed point of \(K\), and no point of \(Z\) appears except
+possibly \(p\) itself.  Choose all disks \(\Delta_p\) pairwise disjoint and
+disjoint from the endpoint disks.
+
+Around every bend of \(C\), and around every remaining listed point that could
+affect the side strip, choose additional pairwise disjoint control disks
+meeting \(C\) only in the relevant local germ or bend.  After removing all
+endpoint, crossing, and bend disks from the relative interior of \(C\), the
+remaining subarcs are finitely many compact polygonal subarcs.  They are
+disjoint from the compact forbidden set
+\[
+  |E|\cup|\gamma_D(\beta)|\cup H\cup Z
+\]
+and from all nonadjacent control pieces.  The absence of a nondegenerate
+common segment between \(|C|\) and \(H\), together with the isolation of the
+finitely many point contacts \(X_C\), is what makes this separation strict.
+Applying \(\noderef{PositiveSeparation}\) to these finitely many compact
+disjoint pairs and then applying the collar construction
+\(\noderef{PolygonalArcCollar}\), choose thin side-strip rectangles on the
+selected side of \(C\).  Shrink them so that they have pairwise disjoint
+interiors, attach to the chosen control-disk gates in the order in which the
+points occur along \(C\), and have relative interiors disjoint from
+\[
+  |C|\cup |E|\cup |\gamma_D(\beta)|\cup Z .
+\]
+Outside the crossing disks they also avoid \(H\).
+
+For a crossing disk \(\Delta_p\), \(p\in X_C\), keep the two adjacent
+side-strip gates fixed.  Inside \(\Delta_p\), draw a connector from the
+incoming gate to the outgoing gate that crosses the unique listed segment of
+\(K\) exactly once and otherwise avoids \(H\), \(C\), \(E\), the old
+\(\beta\)-edge, and \(Z\).  This is again an endpoint-fixed polygonal disk
+filling.  Choose the crossing point \(q_p\) away from \(p\), away from \(Z\),
+and away from all listed points of \(K\).  If a small adjustment is needed to
+make the crossing transverse or to avoid a finite accidental coincidence, use
+\(\noderef{FinitePolygonalPerturbation}\) inside the same disk with endpoints
+fixed.  Since the disk contains no other part of \(H\), this perturbation
+preserves the fact that there is exactly one intersection with \(H\) in the
+disk.
+
+List all pieces in order: the initial endpoint connector, the side-strip
+rectangles, bend connectors, one crossing connector for each point of
+\(X_C\), and the final endpoint connector.  There are finitely many pieces.
+The separation choices ensure that consecutive pieces meet exactly in the
+gate where they are concatenated, and that nonconsecutive pieces are
+disjoint.  All internal gates were chosen outside
+\[
+  |C|\cup |E|\cup |\gamma_D(\beta)|\cup H\cup Z,
+\]
+and the relative interiors have the avoidance stated above.
+
+Concatenate these finitely many polygonal pieces by appending their vertex
+lists and deleting the repeated gate at each join.  The ordered-intersection
+properties just proved, together with the definition of polygonal arcs in
+\(\noderef{PolygonalArc}\), show that the result is a simple polygonal arc
+\(E'\) from \(\rho\) to \(\sigma\).  Its carrier is the union of the piece
+carriers, and its relative interior is exactly the union of the piece relative
+interiors.  The endpoint connectors begin and end on the old \(\beta\)-edge
+only at \(\rho\) and \(\sigma\), and every other piece avoids the old
+\(\beta\)-edge.  All pieces avoid \(|C|\) and \(|E|\).  Therefore
+\[
+  |E'|\cap |C|=\varnothing,\qquad
+  |E'|\cap |E|=\varnothing,\qquad
+  |E'|\cap |\gamma_D(\beta)|=\{\rho,\sigma\},
+\]
+and the relative interior of \(E'\) is disjoint from \(Z\).  Since
+\(|R_{\rho\sigma}|\subseteq|\gamma_D(\beta)|\) and
+\(\rho,\sigma\in |R_{\rho\sigma}|\), this also gives
+\[
+  |R_{\rho\sigma}|\cap |E'|=\{\rho,\sigma\}.
+\]
+
+Define \(X_{\rm new}=\{q_p:p\in X_C\}\), and define the charge map by
+\(\chi(q_p)=p\).  The disks \(\Delta_p\) are pairwise disjoint, so different
+points \(p\) give different points \(q_p\).  Hence \(\chi\) is injective, and
+by construction every \(p\in X_C\) has exactly one charged point \(q_p\).  The
+description of the pieces also proves the membership equivalence for
+\(X_{\rm new}\): outside the crossing disks, the relative interior of \(E'\)
+is disjoint from \(H\); inside \(\Delta_p\), it meets \(H\) exactly at
+\(q_p\).  Each \(q_p\) was chosen outside \(Z\) and outside the listed point
+set of \(K\), and its local model is a transverse intersection between one
+segment of \(E'\) and the unique listed segment of \(K\) in the disk.  This
+proves all the asserted corridor data.
+\end{proof}

@@ -1,10 +1,7 @@
-import Tablet.EndpointFixedPolygonalDiskFilling
-import Tablet.FinitePolygonalPerturbation
 import Tablet.FinitePolygonalSet
+import Tablet.InnermostLensSideCorridor
 import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArc
-import Tablet.PolygonalArcCollar
-import Tablet.PositiveSeparation
 
 open Classical
 noncomputable section
