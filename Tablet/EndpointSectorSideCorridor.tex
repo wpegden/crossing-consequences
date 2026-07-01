@@ -1,0 +1,220 @@
+\begin{lemma}[Endpoint-sector side corridor]
+Let \(A\), \(B\), and \(B^+\) be polygonal arcs in \(\mathbb R^2\), with
+respective carriers \(|A|\), \(|B|\), and \(|B^+|\), sources and targets
+satisfying
+\[
+  s(A)=s(B),\qquad t(A)=t(B),\qquad s(B^+)=t(A),
+\]
+and with the three endpoint points \(s(A)\), \(t(A)\), and \(t(B^+)\)
+pairwise distinct.  Let \(R_\beta,H,Z,S_0,\Delta_x,Q_x\subseteq\mathbb R^2\),
+let \(K\) be a finite polygonal set with carrier \(H\), and let \(X_A\) be a
+finite set.  Assume:
+\begin{enumerate}[label=\textup{(E\arabic*)}]
+  \item \(Z\) is finite and contains every listed point of \(K\).
+  \item
+    \[
+      |A|\cap|B|=\{s(A),t(A)\},\qquad
+      |A|\cap|B^+|=\{t(A)\},\qquad
+      |B|\cap|B^+|=\{t(A)\}.
+    \]
+  \item \(|B^+|\cap H=\{t(A),t(B^+)\}\), \(R_\beta\subseteq H\),
+    \(t(B^+)\in R_\beta\),
+    \[
+      R_\beta\cap(|B|\cup|B^+|)=\{t(B^+)\},
+    \]
+    and \(t(B^+)\notin |A|\).
+  \item For every point \(p\),
+    \[
+      p\in X_A
+      \quad\Longleftrightarrow\quad
+      p\in |A|\setminus\{s(A),t(A)\}\ \text{and}\ p\in H,
+    \]
+    the carrier \(|A|\) has no nondegenerate line segment in common with
+    \(H\), and \(X_A\cap R_\beta=\varnothing\).
+  \item Each contact in \(X_A\) has a clean local model: for every
+    \(p\in X_A\), the point \(p\) is not a listed point of \(K\), lies in the
+    relative interior of one segment of \(A\), and lies in the relative
+    interior of a unique listed segment of \(K\); the supporting line of that
+    \(K\)-segment is not parallel to the supporting line of the corresponding
+    segment of \(A\).
+  \item \(S_0\) is an initial sector at \(s(A)\): \(s(A)\in S_0\) and
+    \[
+      S_0\cap(|A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z)=\{s(A)\}.
+    \]
+  \item The terminal disk and sector satisfy
+    \(t(A),t(B^+)\in\Delta_x\), \(|B^+|\subseteq\Delta_x\),
+    \(Q_x\subseteq\Delta_x\), \(Q_x\) is convex,
+    \(t(A)\in\overline{Q_x}\), \(t(B^+)\in Q_x\), \(Q_x\) contains a point
+    other than \(t(B^+)\), \(t(A)\notin Q_x\), and
+    \[
+      Q_x\cap(|A|\cup|B|\cup|B^+|\cup R_\beta\cup H)=\{t(B^+)\}.
+    \]
+\end{enumerate}
+Then there are a natural number \(n\), polygonal arcs
+\(P_0,\ldots,P_n\), a finite set \(X_{\rm new}\), and a map
+\(\chi:X_{\rm new}\to X_A\setminus R_\beta\) such that:
+\begin{enumerate}[label=\textup{(F\arabic*)}]
+  \item \(s(P_0)=s(A)\), \(t(P_n)=t(B^+)\), and
+    \(t(P_i)=s(P_{i+1})\) for \(0\le i<n\).
+  \item Consecutive pieces meet exactly in their common endpoint and
+    nonconsecutive pieces are disjoint.
+  \item Every internal concatenation point lies outside
+    \[
+      |A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z,
+    \]
+    and the relative interior of every \(P_i\) is disjoint from
+    \[
+      |A|\cup |B|\cup |B^+|\cup R_\beta\cup Z.
+    \]
+  \item For every point \(q\),
+    \[
+      q\in X_{\rm new}
+      \quad\Longleftrightarrow\quad
+      q\in \bigcup_{i=0}^n P_i^\circ\ \text{and}\ q\in H.
+    \]
+    The map \(\chi\) is injective, \(\chi(q)\in X_A\setminus R_\beta\) for
+    every \(q\in X_{\rm new}\), and each \(q\in X_{\rm new}\) lies outside
+    \(Z\) and outside the listed point set of \(K\), where it is a transverse
+    intersection of one segment of one \(P_i\) with a unique listed segment of
+    \(K\).
+  \item The same-\(\beta\) bypass condition required by a finite-corridor
+    side copy is vacuous: for every \(p\in X_A\cap R_\beta\) there is a
+    corridor piece whose relative interior is disjoint from both \(H\) and
+    \(R_\beta\).
+  \item The final gate and terminal connector are produced by the corridor
+    itself: for some \(m\) with \(m+1=n\), the carrier of \(P_n\) is contained
+    in \(Q_x\), \(s(P_n)\in Q_x\), \(s(P_n)\ne t(B^+)\), and
+    \[
+      |P_m|\cap Q_x=\{s(P_n)\}.
+    \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We construct the corridor in the order used in the paper: first the side copy
+of \(A\), including its actual terminal gate in the endpoint sector, and only
+then the short final connector to \(t(B^+)\).  The polygonal arc data are
+those of \(\noderef{PolygonalArc}\), and the finite forbidden set is presented
+by \(\noderef{FinitePolygonalSet}\).
+
+Let \(u=s(A)\), \(x=t(A)\), and \(y=t(B^+)\).  Since \(K\) is a finite
+polygonal set and \(Z\) is finite, the set made from \(Z\), the listed points
+and listed segments of \(K\), and the finitely many vertices and segments of
+\(A\), \(B\), and \(B^+\) is finite.  We use this finite list as the set of
+points and segments at which later disks and rectangles must be separated.
+The equivalence defining \(X_A\) says that every contact of the relative
+interior of \(A\) with \(H\) is a point of \(X_A\), and no other point of
+\(|A|\setminus\{u,x\}\) lies in \(H\).  By the clean local-model hypothesis,
+each \(p\in X_A\) lies in the relative interiors of exactly one segment of
+\(A\) and one listed segment of \(K\), and these two supporting lines are not
+parallel.  Because \(p\) is not a listed point of \(K\), and distinct listed
+segments of \(K\) meet only at listed points by \(\noderef{FinitePolygonalSet}\),
+there is a closed disk \(\Delta_p\) in which precisely those two local
+segments appear as straight nonparallel diameters and no other piece of \(H\)
+appears.  The disks are chosen pairwise disjoint and disjoint from the
+endpoint sectors \(S_0\) and \(Q_x\), except that the terminal disk may meet
+the endpoint \(x\) as prescribed.
+
+Around every bend of \(A\) and every remaining point of the finite list lying
+on \(A\), choose a small control disk meeting only the relevant local germ or
+bend of \(A\).  The finitely many compact sets that must be kept apart are
+disjoint after the listed contacts have been isolated.  Therefore
+\(\noderef{PositiveSeparation}\) gives positive distances between them, and
+we shrink the control disks so that they are pairwise disjoint and meet no
+forbidden old piece except the local germ for which they were chosen.
+
+Remove all these control disks from the relative interior of \(A\).  Each
+remaining closed subarc of \(A\) is compact and is disjoint from the compact
+forbidden set made from
+\[
+  |B|\cup |B^+|\cup R_\beta\cup H\cup Z
+\]
+and from all previously chosen control pieces.  Applying
+\(\noderef{PolygonalArcCollar}\) to these subarcs, and shrinking the resulting
+rectangles using \(\noderef{PositiveSeparation}\), gives side-strip rectangles
+on the chosen side of \(A\) whose relative interiors avoid
+\(|A|\cup|B|\cup|B^+|\cup R_\beta\cup Z\), and which meet \(H\) only in the
+crossing disks that have been deliberately removed from the rectangles.  At a
+bend disk, the adjacent rectangles are joined by the corresponding side
+sector; at the initial endpoint the first piece is chosen inside the open
+sector \(S_0\).  Since
+\[
+  S_0\cap(|A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z)=\{u\},
+\]
+the first piece has source \(u\), immediately leaves the old drawing, and has
+no unintended old contact.
+
+For a disk \(\Delta_p\) with \(p\in X_A\), the clean-tail hypothesis
+\(X_A\cap R_\beta=\varnothing\) says that the local remaining segment belongs
+to an edge portion other than \(R_\beta\).  Choose a point \(q_p\) on that
+remaining segment, arbitrarily close to \(p\), but not equal to \(p\) and not
+in \(Z\) or in the listed point set of \(K\).  By
+\(\noderef{EndpointFixedPolygonalDiskFilling}\), with the two side-strip gate
+points on the boundary of \(\Delta_p\) fixed, we can draw a short polygonal
+connector through the disk from the incoming gate to the outgoing gate.  Since
+the two local diameters are nonparallel and no other branch of \(H\) enters
+\(\Delta_p\), the connector is chosen to cross the unique listed segment of
+\(K\) exactly once at \(q_p\), transversely, and to have no other contact with
+\(H\), \(R_\beta\), \(A\), \(B\), \(B^+\), or \(Z\).  If a small adjustment of
+the connector is needed to avoid a listed point or an accidental parallelism,
+\(\noderef{FinitePolygonalPerturbation}\) is applied inside the same disk with
+endpoints fixed; the disk contains no other old piece, so this perturbation
+does not change the single prescribed transverse crossing.
+
+At the terminal end we do not prescribe a gate before the collar is chosen.
+The side rectangles and bend/crossing connectors just constructed approach
+the endpoint disk on the chosen side of \(A\).  Since \(Q_x\) is a convex
+sector contained in \(\Delta_x\), has \(x\) on its boundary, contains \(y\)
+and another sector point, does not contain \(x\), and
+meets
+\[
+  |A|\cup|B|\cup|B^+|\cup R_\beta\cup H
+\]
+only at \(y\), there is a small polygonal subpiece of the already selected
+side collar inside \(\Delta_x\) whose terminal point \(\omega\) lies in
+\(Q_x\), whose carrier before \(\omega\) is disjoint from \(Q_x\), and whose
+carrier is disjoint from the old sets and from \(Z\).  This is the actual
+terminal gate produced by the side-collar construction.  Now choose the final
+piece \(P_n\) to be a short polygonal arc in \(Q_x\) from \(\omega\) to \(y\).
+Because \(Q_x\) is open and its only contact with the old drawing set is
+\(y\), this connector has relative interior disjoint from
+\(|A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z\), and it does not pass through
+the old crossing point \(x\).  Shrink the preceding terminal collar subpiece
+if necessary so that it meets \(Q_x\) exactly at \(\omega\).  This is the
+endpoint-sector step missing from an argument that first names a terminal
+gate and only afterward asks a collar lemma to hit it.
+
+We now list all constructed pieces in traversal order: the initial sector
+piece, ordinary side rectangles, bend-sector connectors, crossing-disk
+connectors, the terminal side-collar subpiece ending at \(\omega\), and the
+final connector in \(Q_x\) from \(\omega\) to \(y\).  There are finitely many
+of them because the vertex list of \(A\), the bend set, the finite set \(Z\),
+and \(X_A\) are finite.  Consecutive pieces were chosen with matching endpoint
+gates.  By the repeated positive-separation shrinkings and by including every
+previously chosen compact piece among the forbidden obstacles for later
+choices, consecutive pieces meet only in their common endpoint and
+nonconsecutive pieces are disjoint.  The internal gates are chosen away from
+\(|A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z\), including the terminal gate
+\(\omega\), because \(Q_x\) meets the old sets only at \(y\) and
+\(\omega\ne y\).  The relative interiors of all pieces avoid
+\(|A|\cup|B|\cup|B^+|\cup R_\beta\cup Z\) by construction.
+
+Let \(X_{\rm new}=\{q_p:p\in X_A\}\), omitting no point and identifying it
+with the finite image set of the chosen crossing points.  Define
+\(\chi(q_p)=p\).  The crossing disks are pairwise disjoint and each contains
+exactly one chosen point \(q_p\), so \(\chi\) is injective.  Each value
+\(\chi(q_p)\) belongs to \(X_A\setminus R_\beta\) by the clean-tail
+hypothesis.  The preceding construction also proves the displayed
+equivalence for \(X_{\rm new}\): outside the crossing disks every piece is
+disjoint from \(H\); inside the disk for \(p\) the connector meets \(H\) only
+at \(q_p\).  Each \(q_p\) was chosen outside \(Z\) and outside the listed
+points of \(K\), and its local model is a transverse intersection with a
+unique listed segment of \(K\).
+
+Finally, if \(p\in X_A\cap R_\beta\), then there is no such \(p\), again by
+the clean-tail hypothesis.  Hence the same-\(\beta\) bypass condition is
+vacuously true.  Taking \(m=n-1\) for the penultimate terminal subpiece, the
+last paragraph of the terminal construction gives
+\(|P_n|\subseteq Q_x\), \(s(P_n)=\omega\in Q_x\), \(\omega\ne y\), and
+\(|P_m|\cap Q_x=\{\omega\}\).  This proves all of the asserted finite
+ordered-corridor data.
+\end{proof}
