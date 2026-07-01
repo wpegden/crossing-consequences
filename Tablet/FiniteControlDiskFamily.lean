@@ -29,6 +29,9 @@ structure FiniteControlDiskFamily
   disk_arc_locality :
     ∀ i : index, ∃ J : Finset ℕ,
       J.card ≤ 2 ∧
+        (∀ j : ℕ, j ∈ J → j + 1 < C.vertices.length) ∧
+          (∀ j k : ℕ, j ∈ J → k ∈ J → j ≠ k →
+            j + 1 = k ∨ k + 1 = j) ∧
         ∀ z : EuclideanSpace ℝ (Fin 2),
           z ∈
               {z : EuclideanSpace ℝ (Fin 2) | dist z (center i) < radius i} ∩
@@ -37,6 +40,31 @@ structure FiniteControlDiskFamily
               j ∈ J ∧
                 ∃ hj : j + 1 < C.vertices.length,
                   z ∈ segment ℝ C.vertices[j] C.vertices[j + 1]
+  disk_arc_nonspanning :
+    ∀ i : index, ∀ j : ℕ, ∀ hj : j + 1 < C.vertices.length,
+      ¬ segment ℝ C.vertices[j] C.vertices[j + 1] ⊆
+        {z : EuclideanSpace ℝ (Fin 2) | dist z (center i) < radius i}
+  disk_classification :
+    ∀ i : index,
+      (C.source ∈
+          {z : EuclideanSpace ℝ (Fin 2) | dist z (center i) < radius i} ∨
+        C.target ∈
+          {z : EuclideanSpace ℝ (Fin 2) | dist z (center i) < radius i}) ∨
+        (∃ v : EuclideanSpace ℝ (Fin 2),
+          v ∈ C.vertices ∧
+            v ≠ C.source ∧
+              v ≠ C.target ∧
+                v ∈
+                  {z : EuclideanSpace ℝ (Fin 2) | dist z (center i) < radius i}) ∨
+          (∃ p : EuclideanSpace ℝ (Fin 2),
+            p ∈
+                {z : EuclideanSpace ℝ (Fin 2) | dist z (center i) < radius i} ∧
+              p ∈ C.relativeInterior ∩ H) ∨
+            (∃ p : EuclideanSpace ℝ (Fin 2),
+              p ∈
+                  {z : EuclideanSpace ℝ (Fin 2) | dist z (center i) < radius i} ∧
+                p ∈ C.carrier ∩ (Bad ∪ Avoid) ∧
+                  p ∉ H)
   crossing_disk_local_model :
     ∀ p : EuclideanSpace ℝ (Fin 2),
       p ∈ C.relativeInterior ∩ H →
