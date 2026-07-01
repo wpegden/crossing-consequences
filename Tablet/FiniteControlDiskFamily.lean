@@ -14,6 +14,7 @@ structure FiniteControlDiskFamily
   center : index → EuclideanSpace ℝ (Fin 2)
   radius : index → ℝ
   radius_pos : ∀ i : index, 0 < radius i
+  carrier_eq : K.carrier = H
   control_eq :
     Control = ⋃ i : index,
       {z : EuclideanSpace ℝ (Fin 2) | dist z (center i) < radius i}
