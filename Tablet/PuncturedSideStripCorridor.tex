@@ -1,0 +1,91 @@
+\begin{lemma}[Punctured side-strip corridor]
+Let \(C\) be a polygonal arc, let \(H\) be represented by a finite polygonal
+set \(K\), let \(Z\) be a finite forbidden set, and let \(A\) be an additional
+compact forbidden set.  Let \(U\) be the union of the endpoint, bend,
+crossing, and forbidden-point control disks.  Assume \(U\) is open and
+\[
+  |C|\cap(H\cup Z\cup A)\subseteq U.
+\]
+Assume also that \(|C|\) has no nondegenerate line segment in common with
+\(H\), and that the control disks have been chosen small enough that
+\(C^\circ\setminus U\) is nonempty.  Then, for every \(\epsilon>0\), after
+shrinking the control disks if necessary, there is a finite ordered family of
+polygonal side-strip pieces
+\(P_0,\ldots,P_n\), with \(n>0\), lying on one chosen side of \(C\), such that:
+\begin{enumerate}[label=\textup{(P\arabic*)}]
+  \item every \(P_i\) is disjoint from
+    \[
+      |C|\cup H\cup Z\cup A
+    \]
+    and is also disjoint from the control region \(U\);
+  \item nonconsecutive pieces are disjoint;
+  \item every point of every \(P_i\) is within distance \(\epsilon\) of
+    \(|C|\);
+  \item every point of \(C^\circ\setminus U\) is within distance
+    \(\epsilon\) of at least one side-strip piece.
+\end{enumerate}
+In particular, no point of \(Z\cap |C|\) remains as an unisolated obstruction:
+all such points lie in the control region before the side-strip pieces are
+chosen.
+\end{lemma}
+\begin{proof}
+The arc \(C\) has a finite vertex list by \(\noderef{PolygonalArc}\).  Insert
+subdivision vertices at all bends and suppress redundant collinear vertices;
+this does not change \(|C|\).  The carrier of \(C\) is a finite union of
+compact line segments, hence compact.
+
+The set \(H\) is the carrier of the finite polygonal set \(K\).  By
+\(\noderef{FinitePolygonalSet}\), \(H\) is the union of finitely many listed
+points and finitely many listed closed segments.  The set \(Z\) is finite and
+\(A\) is compact.  The hypothesis
+\[
+  |C|\cap(H\cup Z\cup A)\subseteq U
+\]
+means that every point where the old drawing, a forbidden point, or the
+additional compact obstacle touches \(C\) has already been placed inside a
+control disk.  This includes all points of \(Z\cap |C|\); none of them is left
+on the unpunctured subarcs.
+
+Shrink the finitely many control disks while preserving the displayed
+inclusion and their required local models.  Because \(|C|\) has no
+nondegenerate segment in common with \(H\), a listed segment of \(K\) cannot
+coincide with a positive-length subarc of \(C\).  Therefore, after the control
+disks around the finitely many contacts with \(H\), \(Z\), \(A\), the
+endpoints, and the bends have been removed, each remaining component of
+\[
+  C^\circ\setminus U
+\]
+is a compact straight subarc of \(C\) disjoint from \(H\cup Z\cup A\) and
+disjoint from every nonincident control disk.  There are only finitely many
+such components.
+
+Apply \(\noderef{PositiveSeparation}\) to each remaining compact subarc and
+to each compact forbidden set from which it is disjoint: the corresponding
+pieces of \(H\), the finite set \(Z\), the compact set \(A\), the boundary of
+the control region relevant to nonincident disks, and all nonadjacent
+remaining subarcs.  Since the list is finite, there is a positive lower bound
+for all unwanted distances.  Choose a width smaller than that lower bound and
+also smaller than \(\epsilon\).
+
+Now apply the collar construction \(\noderef{PolygonalArcCollar}\) on the
+chosen side of \(C\), but keep only the rectangular side-strip portions over
+the compact subarcs of \(C^\circ\setminus U\).  At a bend or crossing disk the
+side strip is not filled by this lemma; that disk is part of the control
+region and will be handled by a separate connector.  The chosen width ensures
+that every retained rectangle is disjoint from \(|C|\), from \(H\), from
+\(Z\), from \(A\), and from \(U\).  It also ensures that every point of a
+retained rectangle is within \(\epsilon\) of \(|C|\), and that every point of
+the underlying unpunctured subarc is within \(\epsilon\) of the corresponding
+rectangle.
+
+List these retained side-strip rectangles in the order in which their
+underlying subarcs occur along \(C\).  If a long unpunctured subarc has been
+subdivided into several rectangles, list those rectangles consecutively.  The
+separation choices make nonconsecutive pieces disjoint; adjacent pieces either
+belong to the same subdivided subarc and meet at their intended gate, or are
+separated by a control disk and are connected later by the appropriate
+endpoint, bend, or crossing connector.  The list is finite.  It is nonempty
+because \(C^\circ\setminus U\) is assumed nonempty.  These listed rectangles,
+viewed as polygonal arcs along their center lines with the inherited side
+offset, are the required pieces \(P_0,\ldots,P_n\).
+\end{proof}

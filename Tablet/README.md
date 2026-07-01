@@ -7,6 +7,7 @@
 | ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | open |
 | BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
 | BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
+| ChargedCrossingDiskConnector | proof | Charged crossing-disk connector | open |
 | ClosedPolygonalPathEvenIntersections | proof | - | open |
 | ComplementComponent | definition | - | closed |
 | ConnectedEulerFormula | proof | - | open |
@@ -24,6 +25,7 @@
 | DeleteNonbridgeMergesFaces | proof | - | open |
 | DeletedEdgeComplementComponents | proof | - | open |
 | DrawingFaceComponent | definition | - | closed |
+| EndpointCrossingDiskConnector | proof | Endpoint crossing-disk connector | open |
 | EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | open |
 | EndpointSectorSideCorridor | proof | Endpoint-sector side corridor | open |
 | EveryFaceIncidentDart | proof | - | open |
@@ -71,6 +73,7 @@
 | PolygonalSideStrips | definition | - | closed |
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | open |
+| PuncturedSideStripCorridor | proof | Punctured side-strip corridor | open |
 | RichLinesBound | proof | - | open |
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
@@ -87,4 +90,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 28/82 closed
+**Summary:** 28/85 closed

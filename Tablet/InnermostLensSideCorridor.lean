@@ -1,10 +1,9 @@
-import Tablet.EndpointFixedPolygonalDiskFilling
-import Tablet.FinitePolygonalPerturbation
+import Tablet.ChargedCrossingDiskConnector
+import Tablet.EndpointCrossingDiskConnector
 import Tablet.FinitePolygonalSet
 import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArc
-import Tablet.PolygonalArcCollar
-import Tablet.PositiveSeparation
+import Tablet.PuncturedSideStripCorridor
 
 open Classical
 noncomputable section
