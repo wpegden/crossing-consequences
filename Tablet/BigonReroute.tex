@@ -181,6 +181,30 @@ each point of \(X_A\) has the required disk model: the unique \(K\)-segment is
 identified as the \(R_\beta\)-branch precisely in the same-\(\beta\) case, and
 the non-\(R_\beta\) case contains no \(R_\beta\)-branch at all.
 
+We also supply the certified same-component bypass-port data required for
+contacts with the unreplaced \(\beta\)-tail.  Fix
+\(p\in X_A\cap R_\beta\).  The local disk at \(p\) still has the transverse
+diameter model described above, but that model alone is not used to connect
+the two ordinary side-copy gates.  Instead view the relevant portion of
+\(R_\beta\) as a subarc of the old \(\beta\)-edge with endpoint \(y\) retained
+and with carrier disjoint from the finite forbidden set \(Z\) except at listed
+old data.  The collar construction for deleting crossings with a pendant arc,
+\(\noderef{ArcCrossingEliminationInCollar}\), gives the following local
+object around this occurrence: after choosing the side of the \(A\)-collar and
+shrinking away from all earlier control pieces, there is an open permitted set
+\(U_p\), contained in the chosen crossing neighbourhood, whose points avoid
+\[
+  A\cup B\cup B^+\cup R_\beta\cup H\cup Z,
+\]
+and there is a connected component \(C_p\) of \(U_p\) containing two intended
+ports \(a_p,b_p\).  The incoming side-collar piece is ended at \(a_p\), the
+outgoing side-collar piece is begun at \(b_p\), and \(a_p\ne b_p\) because the
+two ports are chosen on distinct small gate segments.  Thus every
+\(p\in X_A\cap R_\beta\) has exactly the same-component bypass datum requested
+by \(\noderef{EndpointSectorCollarAttachment}\).  This datum is chosen before
+the finite corridor pieces are listed, so the eventual bypass arc is attached
+to its neighboring prefix pieces rather than being an isolated afterthought.
+
 At the initial endpoint \(u_0\), ordinaryness gives the local free sector
 needed by the endpoint-sector corridor lemma.  In a sufficiently small disk
 around \(u_0\), the finitely many incident edge germs are straight radial

@@ -36,6 +36,7 @@
 | FinitePolygonalSetCyclicCurvePresentation | proof | - | open |
 | GeometricArcDrawing | definition | - | closed |
 | IsAffineLine | definition | - | closed |
+| IsolatedBranchComponentBypass | proof | Same-component isolated-branch bypass | open |
 | JordanComponentFrontiers | proof | - | open |
 | JordanExteriorLocalSideUnbounded | proof | - | open |
 | JordanGenericRayReachesLocalSide | proof | - | open |
@@ -87,4 +88,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 30/82 closed
+**Summary:** 30/83 closed

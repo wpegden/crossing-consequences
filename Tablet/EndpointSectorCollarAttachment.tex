@@ -21,9 +21,17 @@ endpoints; \(B^+\cap H=\{t(A),t(B^+)\}\); \(R_\beta\subseteq H\),
 \]
 \(|A|\) has no nondegenerate segment in common with \(H\); every point of
 \(X_A\) has the clean isolated \(H\)-segment model, with the listed
-\(R_\beta\)/non-\(R_\beta\) alternative; \(S_0\) is an initial sector meeting
-the old drawing and \(Z\) only at \(s(A)\); and the terminal disk and sector
-satisfy
+\(R_\beta\)/non-\(R_\beta\) alternative; and every same-\(\beta\) contact
+\(p\in X_A\cap R_\beta\) comes with certified bypass-port data.  Namely,
+there are a radius \(\rho_p>0\), an open set \(U_p\subseteq B(p,\rho_p)\),
+a connected component \(C_p\) of \(U_p\), and two distinct intended collar
+ports \(a_p,b_p\in C_p\), such that
+\[
+  U_p\cap
+  \bigl(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z\bigr)=\varnothing .
+\]
+Finally, \(S_0\) is an initial sector meeting the old drawing and \(Z\) only
+at \(s(A)\), and the terminal disk and sector satisfy
 \[
   t(A),t(B^+)\in\Delta_x,\quad |B^+|\subseteq\Delta_x,\quad
   Q_x\subseteq\Delta_x,\quad Q_x\text{ is convex},
@@ -131,12 +139,28 @@ this case and no other branch of \(H\), this connector has exactly one
 relative-interior contact with \(H\), namely \(q_p\).
 
 For a crossing disk \(\Delta_p\) with \(p\in R_\beta\), the isolated
-\(H\)-segment is the unreplaced \(\beta\)-tail.  Join the same two side-strip
-ports by a small detour in the side sector going around that diameter.  The
-disk contains no old branch except that diameter and the \(A\)-branch, so after
-shrinking the detour its relative interior is disjoint from both \(H\) and
-\(R_\beta\).  This detour is recorded as the same-\(\beta\) bypass piece; it
-contributes no charged point.
+\(H\)-segment is the unreplaced \(\beta\)-tail.  We do not infer a bypass from
+the two ordinary side-strip gates: in the transverse local model those gates
+may lie on opposite sides of the \(R_\beta\)-diameter.  Instead use the
+certified same-component bypass data from the statement.  Let
+\(\rho_p,U_p,C_p,a_p,b_p\) be the data for \(p\).  The neighboring prefix
+pieces are chosen together with this bypass: the incoming side-collar piece is
+made to end at the port \(a_p\), and the outgoing side-collar piece is made to
+start at the port \(b_p\).  Both ports lie in the same connected component
+\(C_p\) of the open allowed set \(U_p\), and \(U_p\) is disjoint from
+\[
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z .
+\]
+By \(\noderef{IsolatedBranchComponentBypass}\), applied with this \(U_p\),
+component \(C_p\), forbidden set
+\(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z\), and endpoints
+\(a_p,b_p\), there is a polygonal arc \(\Gamma_p\) from \(a_p\) to \(b_p\)
+whose carrier is contained in \(U_p\) and whose relative interior is disjoint
+from that whole forbidden set.  Insert \(\Gamma_p\) as the same-\(\beta\)
+bypass piece.  It is attached to the actual neighboring prefix pieces by the
+equalities \(s(\Gamma_p)=a_p\) and \(t(\Gamma_p)=b_p\), it has relative
+interior disjoint from both \(H\) and \(R_\beta\), and it contributes no
+charged point.
 
 It remains to choose the terminal pieces together with the side-collar prefix,
 which is the step that cannot be postponed to an arbitrary point.  In the
@@ -185,6 +209,14 @@ all earlier \(C_i\) are disjoint from \(T^-\), and every \(C_i\) is disjoint
 from \(T^+\), because \(T^+\subseteq Q_x\) while the prefix reaches \(Q_x\)
 only through the subsequent arc \(T^-\).
 
+For each \(p\in X_A\cap R_\beta\), record the index \(i_p\) of the inserted
+piece \(\Gamma_p\), its ports \(a_p,b_p\), and its same-component data
+\(U_p,C_p\).  Since the prefix was assembled in traversal order, the bypass is
+neither the first piece nor the terminal piece, so \(0<i_p<r\).  Its source
+and target are the named ports, its carrier lies in \(U_p\), the ports lie in
+the same component \(C_p\), and the displayed disjointness of \(U_p\) gives the
+new attached-bypass fields in \(\noderef{EndpointSidePrefixAttachment}\).
+
 Set
 \[
   X_{\rm pre}=\{q_p:p\in X_A\setminus R_\beta\}
@@ -194,12 +226,14 @@ disjoint and each non-\(R_\beta\) disk contains exactly one chosen charged
 point, so \(\chi_{\rm pre}\) is injective and has image in
 \(X_A\setminus R_\beta\).  Outside those disks the prefix was constructed
 disjoint from \(H\); inside such a disk it meets \(H\) only at \(q_p\); and in
-the \(p\in R_\beta\) disks the bypass piece is disjoint from \(H\).  Hence
+the \(p\in R_\beta\) disks the inserted component-bypass piece is disjoint
+from \(H\) because its carrier lies in \(U_p\).  Hence
 \(X_{\rm pre}\) is exactly the set of relative-interior contacts of the prefix
 with \(H\).  The local disk construction gives the asserted clean
 transversality and uniqueness of the listed segment of \(K\) at each charged
-point.  The bypass pieces recorded above give the required witness for every
-\(p\in X_A\cap R_\beta\).
+point.  The attached bypass records give the required witness for every
+\(p\in X_A\cap R_\beta\), with the extra source, target, open-set, and
+component fields tied to the actual prefix pieces.
 
 The data
 \[

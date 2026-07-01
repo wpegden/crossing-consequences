@@ -1,3 +1,4 @@
+import Tablet.ComplementComponent
 import Tablet.FinitePolygonalSet
 import Tablet.PolygonalArc
 
@@ -87,6 +88,39 @@ structure EndpointSidePrefixAttachment
                 (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
                 (prefixPiece i).relativeInterior ∩ Rbeta =
                   (∅ : Set (EuclideanSpace ℝ (Fin 2)))
+  sameBetaBypassIndex : EuclideanSpace ℝ (Fin 2) → ℕ
+  sameBetaBypassSource :
+    EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)
+  sameBetaBypassTarget :
+    EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)
+  sameBetaBypassOpen :
+    EuclideanSpace ℝ (Fin 2) → Set (EuclideanSpace ℝ (Fin 2))
+  sameBetaBypassComponent :
+    EuclideanSpace ℝ (Fin 2) → Set (EuclideanSpace ℝ (Fin 2))
+  same_beta_bypass_attached :
+    ∀ p : EuclideanSpace ℝ (Fin 2),
+      p ∈ XA →
+        p ∈ Rbeta →
+          0 < sameBetaBypassIndex p ∧
+            sameBetaBypassIndex p < r ∧
+              (prefixPiece (sameBetaBypassIndex p)).source =
+                sameBetaBypassSource p ∧
+                (prefixPiece (sameBetaBypassIndex p)).target =
+                  sameBetaBypassTarget p ∧
+                  (prefixPiece (sameBetaBypassIndex p)).carrier ⊆
+                    sameBetaBypassOpen p ∧
+                    IsOpen (sameBetaBypassOpen p) ∧
+                      ComplementComponent
+                        (sameBetaBypassOpen p)ᶜ
+                        (sameBetaBypassComponent p) ∧
+                        sameBetaBypassSource p ∈
+                          sameBetaBypassComponent p ∧
+                          sameBetaBypassTarget p ∈
+                            sameBetaBypassComponent p ∧
+                            sameBetaBypassOpen p ∩
+                                (Aarc.carrier ∪ Barc.carrier ∪
+                                  BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
+                              (∅ : Set (EuclideanSpace ℝ (Fin 2)))
   terminal_source_mem_delta : terminalSide.source ∈ DeltaX
   terminal_source_not_mem_Q : terminalSide.source ∉ Qx
   terminal_source_avoid :

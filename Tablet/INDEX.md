@@ -4,7 +4,7 @@
 |------|-----|------|--------|--------|-------|---------|
 | ArcCrossingEliminationInCollar | lemma | proof | open | - | Collar elimination of finitely many pendant-arc crossings | FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PolygonalArcCollar, PolygonalPathInGeneralPosition, PositiveSeparation |
 | BigonCorridorSideCopy | lemma | proof | open | - | Finite-corridor side copy for a bigon | FinitePolygonalSet, PolygonalArc |
-| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | BigonCorridorSideCopy, EndpointSectorCollarAttachment, EndpointSidePrefixAttachment, FinitePolygonalSet, OrdinaryPolygonalDrawing |
+| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | ArcCrossingEliminationInCollar, BigonCorridorSideCopy, EndpointSectorCollarAttachment, EndpointSidePrefixAttachment, FinitePolygonalSet, OrdinaryPolygonalDrawing |
 | ClosedPolygonalPathEvenIntersections | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, CyclicPresentationTriangleGeneralPosition, FinitePolygonalSet, FinitePolygonalSetCyclicCurvePresentation, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity, PolygonalPathMultiplicityCyclicPresentation, SimpleClosedPolygonalCurve, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryEvenIntersections |
 | ComplementComponent | definition | definition | closed | - | - | Preamble |
 | ConnectedEulerFormula | lemma | proof | open | - | - | DeleteNonbridgeMergesFaces, PlaneFaceData, PlaneTreeOneFace |
@@ -23,9 +23,9 @@
 | DeletedEdgeComplementComponents | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalArcCollar, PolygonalSideStrips |
 | DrawingFaceComponent | definition | definition | closed | - | - | ComplementComponent, OrdinaryDrawingImage |
 | EndpointFixedPolygonalDiskFilling | lemma | proof | open | - | Endpoint-fixed polygonal filling of a disk | PolygonalArc |
-| EndpointSectorCollarAttachment | lemma | proof | open | - | Endpoint-sector collar attachment | EndpointFixedPolygonalDiskFilling, EndpointSectorSideCorridor, EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonalArcCollar, PositiveSeparation |
+| EndpointSectorCollarAttachment | lemma | proof | open | - | Endpoint-sector collar attachment | EndpointFixedPolygonalDiskFilling, EndpointSectorSideCorridor, EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PositiveSeparation |
 | EndpointSectorSideCorridor | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc |
-| EndpointSidePrefixAttachment | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc |
+| EndpointSidePrefixAttachment | definition | definition | closed | - | - | ComplementComponent, FinitePolygonalSet, PolygonalArc |
 | EveryFaceIncidentDart | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
 | FinitePolygonalPerturbation | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
@@ -34,6 +34,7 @@
 | FinitePolygonalSetCyclicCurvePresentation | lemma | proof | open | - | - | CyclicCurvePresentation, FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
+| IsolatedBranchComponentBypass | lemma | proof | open | - | Same-component isolated-branch bypass | ComplementComponent, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalPath |
 | JordanComponentFrontiers | lemma | proof | open | - | - | ComplementComponent, JordanLocalSideData, SimpleClosedPolygonalCurveComplementOpen |
 | JordanExteriorLocalSideUnbounded | lemma | proof | open | - | - | JordanLocalSideData |
 | JordanGenericRayReachesLocalSide | lemma | proof | open | - | - | FinitePolygonalSet, JordanExteriorLocalSideUnbounded, JordanLocalSideData, PolygonalArc, PolygonalSideStrips, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
@@ -86,4 +87,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 82 nodes | **Closed:** 30 | **Open:** 52
+**Total:** 83 nodes | **Closed:** 30 | **Open:** 53

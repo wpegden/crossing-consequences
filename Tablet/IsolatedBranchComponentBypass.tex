@@ -1,0 +1,56 @@
+\begin{lemma}[Same-component isolated-branch bypass]
+Let \(U,C,F\subseteq\mathbb R^2\), and let \(a,b\in\mathbb R^2\) with
+\(a\ne b\).  Suppose that \(U\) is open, that \(C\) is a connected component
+of \(U\) in the sense of \(\noderef{ComplementComponent}\), that
+\(a,b\in C\), and that \(U\cap F=\varnothing\).  Then there is a polygonal
+arc \(\Gamma\), in the sense of \(\noderef{PolygonalArc}\), such that
+\[
+  s(\Gamma)=a,\qquad t(\Gamma)=b,\qquad |\Gamma|\subseteq U,
+\]
+and
+\[
+  \Gamma^\circ\cap F=\varnothing .
+\]
+\end{lemma}
+\begin{proof}
+Because \(C\) is a connected component of \(U\), the component convention in
+\(\noderef{ComplementComponent}\) gives \(C\subseteq U\), \(C\ne\varnothing\),
+and connectedness of \(C\).  Since \(U\) is open, applying
+\(\noderef{OpenConnectedComponentPolygonallyConnected}\) to the open set
+\(U\) and the component \(C\) gives polygonal path connectedness of \(C\).
+Thus there is a polygonal path \(\gamma\), in the sense of
+\(\noderef{PolygonalPath}\), from \(a\) to \(b\) with
+\[
+  |\gamma|\subseteq C\subseteq U .
+\]
+
+We now replace this path by a simple polygonal subpath with the same endpoints.
+List the finitely many straight segments of \(\gamma\).  Subdivide the vertex
+list at every intersection point of two such segments and at every endpoint
+of such a segment.  This does not change the carrier of \(\gamma\), and it
+turns the subdivided carrier into a finite planar graph whose edges are
+straight subsegments contained in \(|\gamma|\subseteq U\).  The traversal of
+\(\gamma\) is a walk in this finite graph from \(a\) to \(b\).  Erase closed
+cycles from the walk one at a time: whenever the walk first returns to a
+previously visited graph vertex, delete the intervening closed subwalk.  This
+process terminates because the walk is finite, and it leaves a finite vertex
+sequence from \(a\) to \(b\) with no repeated vertices.
+
+Consecutive vertices in the remaining sequence are joined by straight
+subsegments of the subdivided carrier, hence by segments contained in \(U\).
+No two nonconsecutive remaining segments meet.  Indeed, every intersection of
+two subdivided carrier segments was made into a graph vertex; if two
+nonconsecutive segments in the remaining sequence met, they would share such
+a graph vertex, contradicting the absence of repeated vertices in the
+cycle-erased sequence.  Adjacent segments meet only at their common endpoint,
+again because all other intersections were subdivision vertices and would
+repeat a vertex.  Since \(a\ne b\), the remaining sequence has at least two
+vertices.  Therefore the sequence is the vertex list of a polygonal arc
+\(\Gamma\) in the sense of \(\noderef{PolygonalArc}\), with source \(a\),
+target \(b\), and carrier contained in \(|\gamma|\subseteq U\).
+
+Finally, \(\Gamma^\circ\subseteq |\Gamma|\subseteq U\), while the hypothesis
+\(U\cap F=\varnothing\) says that no point of \(U\) lies in \(F\).  Hence
+\(\Gamma^\circ\cap F=\varnothing\).  The constructed arc has all the asserted
+properties.
+\end{proof}

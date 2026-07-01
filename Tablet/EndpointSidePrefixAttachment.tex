@@ -28,7 +28,25 @@ lies outside \(Z\) and outside the listed point set of \(K\), where it is a
 transverse intersection between one prefix segment and a unique listed segment
 of \(K\).  For each \(p\in X_A\cap R_\beta\), one prefix piece is the local
 same-\(\beta\) bypass whose relative interior is disjoint from both \(H\) and
-\(R_\beta\).
+\(R_\beta\).  This bypass is not an anonymous existence witness: the data also
+name an index \(i_p\), an incoming port \(a_p\), an outgoing port \(b_p\), an
+open permitted set \(U_p\), and a component \(C_p\) of \(U_p\).  They satisfy
+\[
+  0<i_p<r,\qquad s(C_{i_p})=a_p,\qquad t(C_{i_p})=b_p,\qquad
+  |C_{i_p}|\subseteq U_p,
+\]
+\[
+  a_p,b_p\in C_p,\qquad
+  C_p\text{ is a connected component of }U_p,
+\]
+and
+\[
+  U_p\cap
+  \bigl(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z\bigr)=\varnothing .
+\]
+Thus the same-\(\beta\) bypass is tied to the actual neighboring prefix pieces
+by its source and target ports and by a same-component certificate in the
+allowed local complement.
 
 The terminal arc \(T^-\) starts at the target of \(C_r\), lies in
 \(\Delta_x\), starts outside \(Q_x\), and has source outside
