@@ -47,6 +47,8 @@
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | PendantArcComplementConnected | proof | - | open |
 | PlanarEdgeBound | proof | - | open |
+| PlaneDrawingDartSectorCompatibility | proof | - | open |
+| PlaneDrawingDartSectorData | definition | - | closed |
 | PlaneFaceData | definition | - | closed |
 | PlaneFaceDataExists | proof | - | open |
 | PlaneTreeOneFace | proof | - | open |
@@ -75,4 +77,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 23/70 closed
+**Summary:** 24/72 closed

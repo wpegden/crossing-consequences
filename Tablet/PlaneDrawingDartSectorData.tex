@@ -1,0 +1,39 @@
+\begin{definition}
+Let \(D\) be a crossing-free ordinary polygonal drawing of a finite simple
+graph \(G\), and write \(K=|D|\).  Local dart-sector data for \(D\) consists
+of the part of the face-data construction that is local to edge sides and
+vertex stars, but not the finite indexing of faces.
+
+For each dart \(d\), the data chooses the underlying edge, an oriented
+polygonal arc with the same carrier as the drawn edge and with source and
+target equal to the placed tail and head of \(d\), and left and right side
+strips for that oriented arc.  Each chosen left side strip and each chosen
+right side strip lies in a unique complement face component of
+\(\mathbb R^2\setminus K\).
+
+For each vertex \(v\), the data chooses a positive radius \(\rho_v\).  In the
+ball \(B(D(v),\rho_v)\), the drawing is exactly the vertex point \(D(v)\)
+together with the radial germs of the darts whose tail is \(v\).  Each germ is
+an open segment in a nonzero direction, is contained in the corresponding
+edge-arc carrier, and the incident germs are cyclically ordered by positive
+clockwise turns.  The local clockwise-next map sends a germ to the first germ
+encountered after a positive clockwise turn, and sends the unique germ to
+itself in the one-incident-germ case.
+
+The global successor \(\phi\) sends a dart \(d=(u,v)\) to the dart obtained at
+\(v\) by applying the local clockwise-next map to the reverse germ
+\(\bar d=(v,u)\).  Thus \(\phi(d)\) has tail \(v\), agrees with the local
+clockwise-next construction, and equals \(\bar d\) when \(\bar d\) is the only
+incident germ at \(v\).
+
+Finally, for each dart \(d=(u,v)\), the data includes the endpoint sector
+swept clockwise from the reverse germ \(\bar d\) to the germ of \(\phi(d)\).
+This sector is open, connected, contained in
+\(B(D(v),\rho_v)\cap K^c\), disjoint from all radial germs at \(v\), and meets
+both the left side strip of \(d\) and the left side strip of \(\phi(d)\).
+Moreover, whenever \(v\) is incident to an edge, these successor sectors cover
+the punctured local complement
+\[
+  B(D(v),\rho_v)\setminus\bigl(\{D(v)\}\cup K\bigr).
+\]
+\end{definition}

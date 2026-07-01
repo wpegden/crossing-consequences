@@ -4,9 +4,9 @@ import Tablet.FinitePolygonalSetComplementComponents
 import Tablet.OrdinaryDrawingImage
 import Tablet.OrdinaryDrawingImageFinitePolygonalSet
 import Tablet.OrdinaryPolygonalDrawing
+import Tablet.PlaneDrawingDartSectorCompatibility
+import Tablet.PlaneDrawingDartSectorData
 import Tablet.PlaneFaceData
-import Tablet.PolygonalArc
-import Tablet.PolygonalArcCollar
 
 open Classical
 noncomputable section
