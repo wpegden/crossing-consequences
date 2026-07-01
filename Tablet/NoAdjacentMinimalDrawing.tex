@@ -102,23 +102,78 @@ the old drawing except at \(y\).  Since \(A\), \(B\), \(B^+\), \(R_f\), and
 \[
   Q_x\cap(A\cup B\cup B^+\cup R_f\cup H_f)=\{y\}.
 \]
-This choice also gives the exposed finite-avoidance access required by
-\(\noderef{TerminalSectorAccess}\).  Indeed, fix any finite set \(F\).  Because
-the quadrant is two-dimensional and only finitely many points and lines are
-forbidden, choose an entry point \(\omega\in Q_x\), \(\omega\ne y\), avoiding
-\(F\) and avoiding every line through \(y\) and a point of \(F\).  Then choose
-a side gate \(z\) in the adjacent terminal wedge of the selected \(A\)-collar,
-outside \(Q_x\), so close to \(\omega\) that \([z,\omega]\subseteq\Delta_x\)
-and \([z,\omega]\cap Q_x=\{\omega\}\), while \(z\) and the open segment
-\((z,\omega)\) avoid \(F\).  The free quadrant and its adjacent collar wedge
-contain no old edge portion except for the endpoint \(y\) on the outgoing
-\(f\)-branch, so \(z\), \(\omega\), \((z,\omega)\), and the open segment
-\((\omega,y)\) all avoid the old set
+This choice also gives the exposed ordered terminal access required by
+\(\noderef{TerminalSectorAccess}\).  Let \(U_{\rm term}\) be a still smaller
+open wedge in \(\Delta_x\setminus Q_x\), adjacent to the selected side of the
+\(A\)-collar and to the side of \(Q_x\) whose closure contains \(x\).  Shrink
+it so that it contains no old edge portion and is disjoint from \(Q_x\).  This
+is the terminal side-region in the access datum.
+
+First fix any finite set \(F\).  Because the quadrant is two-dimensional and
+only finitely many points and lines are forbidden, choose an entry point
+\(\omega\in Q_x\), \(\omega\ne y\), avoiding \(F\) and avoiding every line
+through \(y\) and a point of \(F\).  Then choose a side gate \(z\in
+U_{\rm term}\), outside \(Q_x\), so close to \(\omega\) that
+\([z,\omega]\subseteq\Delta_x\) and \([z,\omega]\cap Q_x=\{\omega\}\), while
+\(z\) and the open segment \((z,\omega)\) avoid \(F\).  The free quadrant and
+the terminal wedge \(U_{\rm term}\) contain no old edge portion except for the
+endpoint \(y\) on the outgoing \(f\)-branch, so \(z\), \(\omega\),
+\((z,\omega)\), and the open segment \((\omega,y)\) all avoid the old set
 \[
   A\cup B\cup B^+\cup R_f\cup H_f
 \]
 except for the endpoint \(y\), which is not in either open segment and is not
-\(\omega\).  Thus the terminal sector satisfies
+\(\omega\).  This proves the finite-point gate clause of
+\(\noderef{TerminalSectorAccess}\).
+
+For the ordered terminal-step clause, fix a finite set \(Bad\), compact
+reserved sets \(R_{\rm fin}\) and \(R_{\rm term}\), and an incoming gate
+\(g\in U_{\rm term}\) satisfying
+\[
+  U_{\rm term}\cap
+    \bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\cup R_{\rm fin}\bigr)
+    =\emptyset ,
+\]
+\[
+  U_{\rm term}\cap R_{\rm term}=\{g\},\qquad
+  Q_x\cap R_{\rm term}=\emptyset .
+\]
+Inside the open wedge \(U_{\rm term}\), choose a point \(z\ne g\) and a
+one- or two-segment polygonal arc \(C\) from \(g\) to \(z\) whose carrier lies
+in \(U_{\rm term}\).  Choose it so that, except for its source \(g\), it avoids
+the compact set \(R_{\rm term}\); this is possible because
+\(U_{\rm term}\cap R_{\rm term}=\{g\}\).  The displayed disjointness of
+\(U_{\rm term}\) from the old set, \(Bad\), and \(R_{\rm fin}\) then gives
+\[
+  |C|\cap R_{\rm fin}=\emptyset,\qquad
+  C^\circ\cap\bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)
+  =\emptyset .
+\]
+Next choose \(\omega\in Q_x\), \(\omega\ne y\), avoiding \(Bad\) and avoiding
+every line through \(y\) and a point of \(Bad\), and so close to the side of
+\(Q_x\) adjacent to \(U_{\rm term}\) that the segment
+\([z,\omega]\) lies in \(\Delta_x\), meets \(Q_x\) only at \(\omega\), and its
+half-open part from \(z\) up to \(\omega\) lies in \(U_{\rm term}\) and avoids
+the already chosen compact arc \(C\) except at \(z\).  Since
+\(U_{\rm term}\cap R_{\rm term}=\{g\}\), \(z\ne g\), and
+\(Q_x\cap R_{\rm term}=\emptyset\), this segment is disjoint from
+\(R_{\rm term}\).  It also avoids the old set and \(Bad\), because its
+non-\(Q_x\) part lies in \(U_{\rm term}\) and \(\omega\) was chosen outside
+\(Bad\).
+
+Let \(T^-\) be the one-segment polygonal arc from \(z\) to \(\omega\), and let
+\(T^+\) be the one-segment polygonal arc from \(\omega\) to \(y\).  Convexity
+of \(Q_x\) gives \(|T^+|\subseteq Q_x\).  By the choice of \(\omega\), the
+open segment \((\omega,y)\) avoids \(Bad\); and because \(Q_x\) meets the old
+drawing only at \(y\), it also avoids the old set.  The same containment in
+\(Q_x\), together with \(Q_x\cap R_{\rm term}=\emptyset\), makes \(T^+\)
+disjoint from \(R_{\rm term}\).  The choices above give
+\[
+  |C|\cap |T^-|=\{z\},\qquad |C|\cap |T^+|=\emptyset,
+\]
+and all remaining source, target, containment, \(Q_x\)-meeting, and
+old/bad-avoidance fields are exactly those listed in
+\(\noderef{TerminalSectorAccess}\).  Thus the terminal sector satisfies
 \(\noderef{TerminalSectorAccess}\) for this old set and terminal point \(y\).
 Together with \(x,y\in\Delta_x\), \(B^+\subseteq\Delta_x\),
 \(Q_x\subseteq\Delta_x\), \(x\in\overline{Q_x}\), \(y\in Q_x\), the existence

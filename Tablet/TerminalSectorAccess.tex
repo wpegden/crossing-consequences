@@ -1,8 +1,8 @@
 \begin{definition}
 Let \(Old,\Delta_x,Q_x\subseteq\mathbb R^2\), and let \(y\in\mathbb R^2\).
 A terminal-sector access datum for \((Old,\Delta_x,Q_x,y)\) is the following
-finite-avoidance boundary-access property.  For every finite set
-\(F\subseteq\mathbb R^2\) there are points \(z\) and \(\omega\) such that
+finite- and compact-avoidance boundary-access property.  First, for every
+finite set \(F\subseteq\mathbb R^2\) there are points \(z\) and \(\omega\) such that
 \[
   z\in\Delta_x\setminus Q_x,\qquad
   z\notin Old\cup F,\qquad
@@ -22,4 +22,63 @@ outside \(Q_x\), while \(\omega\) is the first point of entry into the free
 terminal quadrant.  The quantification over finite \(F\) records that the gate
 and entry point can be chosen after all finite listed points and previous local
 choices have been fixed.
+
+The access datum also specifies an open terminal side-region
+\(U_{\rm term}\subseteq\Delta_x\) disjoint from \(Q_x\).  This is the small
+side-collar wedge through which the ordered prefix reaches the terminal
+quadrant.
+
+Second, the access datum includes the ordered terminal step needed when the
+side-collar prefix has already been built up to its last incoming gate.  Let
+\(Bad\subseteq\mathbb R^2\) be finite, let \(R_{\mathrm{fin}}\) and
+\(R_{\mathrm{term}}\) be compact reserved sets, and let
+\(g\in U_{\rm term}\).
+Assume
+\[
+  U_{\rm term}\cap(Old\cup Bad\cup R_{\mathrm{fin}})=\emptyset ,
+\]
+and
+\[
+  U_{\rm term}\cap R_{\mathrm{term}}=\{g\},\qquad
+  Q_x\cap R_{\mathrm{term}}=\emptyset .
+\]
+Then there are polygonal arcs \(C\), \(T^-\), and \(T^+\), and a point
+\(\omega\), such that
+\[
+  s(C)=g,\qquad t(C)=s(T^-),\qquad |C|\subseteq U_{\rm term},\qquad
+  |C|\cap R_{\mathrm{fin}}=\emptyset,\qquad
+  C^\circ\cap(Old\cup Bad)=\emptyset,
+\]
+\[
+  |C|\cap |T^-|=\{s(T^-)\},\qquad
+  R_{\mathrm{term}}\cap |T^-|=\emptyset,\qquad
+  |C|\cap |T^+|=\emptyset,\qquad
+  R_{\mathrm{term}}\cap |T^+|=\emptyset.
+\]
+The terminal arcs themselves satisfy
+\[
+  s(T^-)\in\Delta_x\setminus Q_x,\qquad
+  s(T^-)\notin Old\cup Bad,\qquad t(T^-)=\omega,
+\]
+\[
+  s(T^+)=\omega,\qquad t(T^+)=y,\qquad
+  \omega\in Q_x,\qquad \omega\ne y,\qquad
+  \omega\notin Old\cup Bad,
+\]
+and
+\[
+  |T^-|\subseteq\Delta_x,\qquad |T^-|\cap Q_x=\{\omega\},\qquad
+  (T^-)^\circ\cap(Old\cup Bad)=\emptyset,
+\]
+\[
+  |T^+|\subseteq Q_x,\qquad
+  (T^+)^\circ\cap(Old\cup Bad)=\emptyset.
+\]
+Thus the access datum does not merely choose two endpoint points: it supplies
+the final side-prefix piece, the terminal side arc, and the terminal connector
+as one ordered terminal event.  The compact set \(R_{\mathrm{fin}}\) is kept
+away from the final prefix piece, while \(R_{\mathrm{term}}\) is kept away
+from both terminal arcs; this distinction allows the final prefix piece to
+meet its immediate predecessor at the incoming gate while the terminal arcs
+remain disjoint from all earlier prefix pieces.
 \end{definition}

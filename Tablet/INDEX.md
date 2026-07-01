@@ -79,7 +79,7 @@
 | SimpleClosedPolygonalCurveComplementOpen | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
 | SumFaceDegrees | lemma | proof | open | - | - | PlaneFaceData |
 | SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences, PolygonalReplacementForGeometricArcs |
-| TerminalSectorAccess | definition | definition | closed | - | - | Preamble |
+| TerminalSectorAccess | definition | definition | closed | - | - | PolygonalArc |
 | TerminalSectorDetour | definition | definition | closed | - | - | PolygonalArc |
 | TerminalSectorDetourConstruction | lemma | proof | open | - | Terminal detour from exposed sector access | PolygonalArc, TerminalSectorAccess, TerminalSectorDetour |
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | definition | closed | - | - | CyclicCurvePresentation |

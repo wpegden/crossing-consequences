@@ -63,16 +63,18 @@ and
 \[
   Q_x\cap(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H)=\{t(B^+)\}.
 \]
-Finally, the terminal disk has exposed finite-avoidance access to \(Q_x\), in
+Finally, the terminal disk has exposed ordered terminal access to \(Q_x\), in
 the sense of \(\noderef{TerminalSectorAccess}\), for
 \[
   Old=|A|\cup |B|\cup |B^+|\cup R_\beta\cup H
 \]
-and \(y=t(B^+)\).  Thus, after any finite set of listed or previously chosen
-points has been fixed, there is a side-collar gate outside \(Q_x\) and an entry
-point in \(Q_x\) joined by a segment in \(\Delta_x\) which enters \(Q_x\) only
-at that entry point, and the entry point can then be joined to \(y\) while
-avoiding the same finite set.
+and \(y=t(B^+)\).  Thus, after the side-prefix construction reaches its last
+incoming terminal gate, and after the finite bad set and the compact reserved
+prefix carriers have been fixed, the access datum supplies the final prefix
+piece, the terminal side arc entering \(Q_x\), and the terminal connector to
+\(y\) as one ordered event.  It records the required compact disjointness from
+previous prefix carriers and the required intersections between the final
+prefix piece and the terminal arcs.
 Then there is an endpoint side-prefix attachment in the sense of
 \(\noderef{EndpointSidePrefixAttachment}\).
 \end{lemma}
@@ -111,7 +113,8 @@ list by the boundary gates of the chosen endpoint, bend, and crossing disks.
 Consequently every slot of \(\mathcal E\) is one of the following: an initial
 sector piece, an ordinary side-collar interval, a bend connector, a
 non-\(R_\beta\) crossing connector, a same-\(\beta\) five-piece bypass block,
-or the final ordinary prefix piece ending at the terminal gate.
+or the ordered terminal event that supplies the final prefix piece together
+with the two terminal arcs.
 
 The side of the collar is fixed once and for all by the initial sector
 \(S_0\) and the terminal sector \(Q_x\).  On the compact subarcs of \(A\) left
@@ -153,11 +156,12 @@ avoidance, separation from earlier nonadjacent pieces, or containment in a
 reserved local region that was proved for \(\gamma_\nu\) transfers immediately
 to \(C_\nu\) by this carrier containment.  Once \(C_\nu\) is accepted, its
 carrier is added to the forbidden family for all later nonadjacent choices.
-This is the finite-avoidance schedule for the entire prefix.  We use this
+This is the finite-avoidance schedule for the nonterminal prefix.  We use this
 arcification step only for ordinary side-collar intervals, bend connectors,
-the nonmiddle same-\(\beta\) pieces \(L^-_p,I_p,O_p,L^+_p\), and the final
-ordinary prefix piece; the marked non-\(R_\beta\) crossing connectors are
-constructed directly in their crossing disks below.
+and the nonmiddle same-\(\beta\) pieces \(L^-_p,I_p,O_p,L^+_p\); the marked
+non-\(R_\beta\) crossing connectors are constructed directly in their crossing
+disks below, and the final terminal prefix piece is constructed by the
+terminal access datum at the terminal event.
 
 The initial event is handled inside \(S_0\).  Since \(S_0\) meets
 \[
@@ -271,16 +275,62 @@ The terminal event is chosen before the prefix list is closed.  Put
 \[
   Old=|A|\cup |B|\cup |B^+|\cup R_\beta\cup H .
 \]
-The exposed-access hypothesis says that the side of the collar reaches an
-actual terminal wedge outside \(Q_x\), not merely an abstract convex set whose
-closure contains \(x\).  Since \(Z\) is finite, apply
-\(\noderef{TerminalSectorDetourConstruction}\) with \(Bad=Z\).  This gives a
-terminal detour, in the sense of \(\noderef{TerminalSectorDetour}\), consisting
-of a point \(\omega\), a side arc \(T^-\), and a connector \(T^+\).  Write
+After all nonterminal events have been processed, let \(g\) be the incoming
+terminal gate, namely the target of the last already accepted prefix piece.
+Let \(U_{\rm term}\) be the terminal side-region carried by
+\(\noderef{TerminalSectorAccess}\), matched with the selected side of the
+collar.  The access datum and the simultaneous positive-separation choices
+made before the induction give
+\[
+  g\in U_{\rm term},\qquad
+  U_{\rm term}\subseteq\Delta_x,\qquad
+  U_{\rm term}\cap Q_x=\emptyset .
+\]
+Let \(R_{\rm fin}\) be the finite union of the carriers of all already chosen
+prefix pieces that are nonconsecutive to the final prefix piece, and let
+\(R_{\rm term}\) be the finite union of the carriers of all already chosen
+prefix pieces.  These are compact sets, since each prefix carrier is a finite
+union of compact segments and there are only finitely many previous pieces.
+The terminal side-region was shrunk after these pieces had been reserved, so
+\[
+  U_{\rm term}\cap(Old\cup Z\cup R_{\rm fin})=\emptyset .
+\]
+The immediate predecessor of the final prefix piece is not included in
+\(R_{\rm fin}\); its only permitted contact with \(U_{\rm term}\) is the gate
+\(g\), and this gives the usual consecutive join with the final prefix piece.
+Every earlier nonpredecessor carrier is included in \(R_{\rm fin}\) and was
+separated from \(U_{\rm term}\) when its local control region was chosen.  The
+predecessor piece was chosen in the adjacent side region with target \(g\),
+and that adjacent region meets \(U_{\rm term}\) only at this boundary gate.
+All previously chosen prefix carriers are also kept out of the terminal
+quadrant, so
+\[
+  U_{\rm term}\cap R_{\rm term}=\{g\},\qquad
+  Q_x\cap R_{\rm term}=\emptyset .
+\]
+
+Now apply the ordered terminal-step field of
+\(\noderef{TerminalSectorAccess}\) with \(Bad=Z\), final-prefix reserved set
+\(R_{\rm fin}\), terminal-arc reserved set \(R_{\rm term}\), and incoming gate
+\(g\in U_{\rm term}\).  It returns a final prefix arc
+\(C_{\rm term}\), terminal arcs \(T^-\) and \(T^+\), and a point \(\omega\).
+Write
 \[
   z=s(T^-).
 \]
-The detour fields give
+The access fields give
+\[
+  s(C_{\rm term})=g,\qquad t(C_{\rm term})=z,\qquad
+  |C_{\rm term}|\subseteq U_{\rm term},
+\]
+\[
+  |C_{\rm term}|\cap |T^-|=\{z\},\qquad
+  R_{\rm term}\cap |T^-|=\emptyset,\qquad
+  |C_{\rm term}|\cap |T^+|=\emptyset,\qquad
+  R_{\rm term}\cap |T^+|=\emptyset,
+\]
+and \(C_{\rm term}\) is disjoint from \(R_{\rm fin}\) and has relative
+interior disjoint from \(Old\cup Z\).  The same ordered terminal step gives
 \[
   z\in\Delta_x\setminus Q_x,\qquad
   z\notin Old\cup Z,\qquad
@@ -289,19 +339,16 @@ The detour fields give
   \omega\notin Old\cup Z,
 \]
 \[
+  t(T^-)=\omega,\qquad s(T^+)=\omega,\qquad t(T^+)=y,
+\]
+\[
   |T^-|\subseteq\Delta_x,\qquad
-  |T^-|\cap Q_x=\{\omega\},\qquad
-  |T^+|\subseteq Q_x,
+  |T^-|\cap Q_x=\{\omega\},\qquad |T^+|\subseteq Q_x,
 \]
 and both \((T^-)^\circ\) and \((T^+)^\circ\) are disjoint from \(Old\cup Z\).
-Reserve this exposed gate \(z\) as the target of the final ordinary prefix
-piece, and reserve the side segment of \(T^-\) as the next terminal piece.  The
-terminal wedge containing \(T^-\setminus\{z\}\) is disjoint from all earlier
-control regions.  Because \(z\) lies in the terminal wedge outside \(Q_x\) and
-outside the finite forbidden set, the ordered finite-avoidance induction above
-chooses the final ordinary prefix piece with target \(z\), with
-\(|T^-|\setminus\{z\}\) and every earlier nonadjacent prefix carrier in the
-forbidden family, and with all prefix pieces kept out of \(Q_x\).
+Thus the final prefix piece and the two terminal arcs are not chosen as
+independent later data: they are the final ordered event, with the compact
+reserved prefix carriers already built into the construction.
 
 Let
 \[
@@ -309,9 +356,9 @@ Let
 \]
 be the finite list obtained by concatenating, in traversal order, all
 one-piece ordinary and bend blocks, all non-\(R_\beta\) crossing connectors,
-and all same-\(\beta\) five-piece blocks.  The last piece \(C_r\) is the
-ordinary terminal prefix piece ending at \(z=s(T^-)\).  We verify the fields
-of \(\noderef{EndpointSidePrefixAttachment}\) by cases on this final list.
+all same-\(\beta\) five-piece blocks, and finally the terminal prefix piece
+\(C_{\rm term}\), which is \(C_r\).  We verify the fields of
+\(\noderef{EndpointSidePrefixAttachment}\) by cases on this final list.
 
 The source field is the initial-sector choice \(s(C_0)=u=s(A)\), and the
 target field is \(t(C_r)=z=s(T^-)\).  For consecutive source and
@@ -320,7 +367,10 @@ bend-to-ordinary, ordinary-to-non-\(R_\beta\), non-\(R_\beta\)-to-ordinary,
 entry into a same-\(\beta\) block, exit from a same-\(\beta\) block, and the
 joins between distinct event blocks are all induction joins: the later piece
 was chosen with source equal to the previous target and with the earlier
-carrier forbidden except at that gate.  The four internal joins of a
+carrier forbidden except at that gate.  The final join into \(C_r\) is the
+terminal step: \(s(C_r)=g\), where \(g\) is the target of the preceding prefix
+piece, and the predecessor meets \(U_{\rm term}\) only at \(g\), while
+\(|C_r|\subseteq U_{\rm term}\).  The four internal joins of a
 same-\(\beta\) block are precisely
 \[
   |L^-_p|\cap |I_p|,\quad |I_p|\cap|\Gamma_p|,\quad
@@ -338,7 +388,9 @@ exception, so the carriers are disjoint.  This covers ordinary pieces
 separated by another ordinary piece, ordinary pieces separated by a
 non-\(R_\beta\) connector, pieces in distinct same-\(\beta\) blocks, and any
 piece of a same-\(\beta\) block against a later ordinary, bend, terminal, or
-non-\(R_\beta\) connector.
+non-\(R_\beta\) connector.  If the later piece is the final terminal prefix
+piece \(C_r\), the earlier nonconsecutive carrier lies in \(R_{\rm fin}\), and
+the ordered terminal access field gives \(|C_r|\cap R_{\rm fin}=\emptyset\).
 
 The internal-gate avoidance field is also a case check.  Ordinary and bend
 gates were chosen outside the old forbidden set.  The gates of a
@@ -351,7 +403,12 @@ avoidance follows from the same cases: ordinary and bend pieces lie in the
 shrunken side strip, non-\(R_\beta\) connectors have only their single
 transverse contact with \(H\), the four nonmiddle same-\(\beta\) pieces were
 chosen by finite avoidance, and \(\Gamma_p^\circ\) avoids the forbidden set by
-\(\noderef{IsolatedBranchComponentBypass}\).
+\(\noderef{IsolatedBranchComponentBypass}\).  For the final prefix piece
+\(C_r=C_{\rm term}\), the ordered terminal access field gives
+\[
+  C_r^\circ\cap(Old\cup Z)=\emptyset,
+\]
+which is stronger than the required avoidance for that prefix piece.
 
 Set
 \[
@@ -401,7 +458,7 @@ plus the nonconsecutive disjointness, gate avoidance, and relative-interior
 avoidance already proved by cases on the same final list.
 
 It remains to record the terminal fields.  The terminal side arc is \(T^-\)
-and the terminal connector is \(T^+\).  The detour construction gives
+and the terminal connector is \(T^+\).  The ordered terminal access step gives
 \[
   s(T^-)=z\in\Delta_x\setminus Q_x,\qquad t(T^-)=\omega,\qquad
   s(T^+)=\omega,\qquad t(T^+)=y=t(B^+),
@@ -410,18 +467,25 @@ with \(\omega\in Q_x\), \(\omega\ne y\), and both \(z\) and \(\omega\)
 outside the old drawing and \(Z\).  The carrier of \(T^-\) is contained in
 \(\Delta_x\), it meets \(Q_x\) exactly in \(\{\omega\}\), and its relative
 interior avoids the old forbidden set.  The carrier of \(T^+\) is contained
-in \(Q_x\), and its relative interior avoids the same set.  The final prefix
-piece \(C_r\) was chosen with target \(z=s(T^-)\) and with
-\(|T^-|\setminus\{z\}\) excluded from its carrier, so
+in \(Q_x\), and its relative interior avoids the same set.  The same terminal
+access fields give the predecessor contact
 \[
   |C_r|\cap |T^-|=\{s(T^-)\}
 \]
-and all earlier \(C_i\) are disjoint from \(T^-\) because their control regions
-were separated from the terminal wedge before any piece was chosen.  All prefix
-pieces are disjoint from \(T^+\): the terminal quadrant \(Q_x\) was reserved for
-the terminal connector, prefix pieces lie outside \(Q_x\), whereas
-\(|T^+|\subseteq Q_x\), and the only entry into \(Q_x\) is the subsequent
-terminal side arc \(T^-\).
+because \(C_r=C_{\rm term}\).  If \(i<r\), then \(|C_i|\subseteq R_{\rm term}\),
+so the terminal-reserved disjointness field gives
+\[
+  |C_i|\cap |T^-|=\emptyset .
+\]
+For the connector, the access step gives
+\[
+  |C_r|\cap |T^+|=\emptyset
+\]
+and also \(R_{\rm term}\cap |T^+|=\emptyset\); hence every earlier prefix
+piece \(C_i\), \(i<r\), is disjoint from \(T^+\).  These are precisely
+predecessor\_meets\_terminal, earlier\_prefix\_disjoint\_terminal, and
+prefix\_disjoint\_terminal\_connector in
+\(\noderef{EndpointSidePrefixAttachment}\).
 
 Thus the data
 \[
