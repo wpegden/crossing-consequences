@@ -1,0 +1,45 @@
+\begin{definition}
+Let \(C\) be a polygonal arc, let \(H\) be represented by a finite polygonal
+set \(K\), let \(Z,A,U\subseteq\mathbb R^2\), and let \(\mathcal D\) be a
+finite control-disk family for \((C,K,H,Z,A,U)\).  An ordered retained-subarc
+family for this data consists of:
+\begin{enumerate}[label=\textup{(O\arabic*)}]
+  \item a natural number \(n\) and polygonal arcs \(C_0,\ldots,C_n\);
+  \item for each \(i\le n\), an incoming endpoint \(\ell_i\), an outgoing
+    endpoint \(r_i\), a listed segment index of \(C\), and scalar traversal
+    labels \(0\le a_i<b_i\le 1\), with
+    \[
+      \ell_i=(1-a_i)p_j+a_i p_{j+1},\qquad
+      r_i=(1-b_i)p_j+b_i p_{j+1}
+    \]
+    on the listed segment \([p_j,p_{j+1}]\) of \(C\);
+  \item for each \(i<n\), a named control disk \(D_i\) and a gap carrier
+    \(G_i\subseteq |C|\).
+\end{enumerate}
+The data are required to satisfy the following conditions.  Each \(C_i\) is
+the nondegenerate closed segment from \(\ell_i\) to \(r_i\), with source
+\(\ell_i\) and target \(r_i\), and
+\[
+  |C_i|\subseteq C^\circ\setminus U,\qquad
+  |C_i|\cap (H\cup Z\cup A)=\varnothing .
+\]
+Each \(|C_i|\) is compact.  If \(i+1<j\), then \(|C_i|\) and \(|C_j|\) are
+disjoint.  The traversal labels are weakly increasing in the order of the
+arc: if \(i<j\), then either the listed segment index for \(C_i\) is smaller
+than that for \(C_j\), or the two cores lie on the same listed segment and
+\(b_i\le a_j\).  Every point of \(C^\circ\setminus U\) lies on at least one
+core \(|C_i|\).
+
+For each consecutive pair \(C_i,C_{i+1}\), the named disk \(D_i\) is the
+control disk occupying the gap between them.  The outgoing endpoint \(r_i\)
+and incoming endpoint \(\ell_{i+1}\) lie on the boundary circle of \(D_i\).
+The gap carrier \(G_i\) contains these two endpoints, is contained in
+\(|C|\cap\overline{D_i}\), and its part away from the two endpoints lies in
+the open disk \(D_i\).  Moreover
+\[
+  G_i\cap(C^\circ\setminus U)=\{r_i,\ell_{i+1}\}.
+\]
+Thus the package records not only the retained straight cores, but also their
+order along \(C\) and the specific finite control disk separating each
+consecutive pair.
+\end{definition}

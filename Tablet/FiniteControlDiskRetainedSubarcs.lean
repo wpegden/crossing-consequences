@@ -1,5 +1,6 @@
 import Tablet.FiniteControlDiskFamily
-import Tablet.PositiveSeparation
+import Tablet.OrderedRetainedSubarcFamily
+import Tablet.PolygonalArc
 
 open Classical
 noncomputable section
@@ -16,30 +17,7 @@ lemma FiniteControlDiskRetainedSubarcs
             p ≠ q →
               segment ℝ p q ⊆ C.carrier ∩ H →
                 False) →
-            ∃ n : ℕ,
-            ∃ Core : ℕ → PolygonalArc,
-              0 < n ∧
-                (∀ i : ℕ,
-                  i ≤ n →
-                    (Core i).carrier ⊆ C.relativeInterior \ Control) ∧
-                  (∀ i : ℕ,
-                    i ≤ n →
-                      (Core i).carrier ∩ (H ∪ Bad ∪ Avoid) =
-                        (∅ : Set (EuclideanSpace ℝ (Fin 2)))) ∧
-                    (∀ i : ℕ,
-                      i ≤ n →
-                        IsCompact (Core i).carrier) ∧
-                      (∀ i : ℕ,
-                        i ≤ n →
-                          ∃ a b : EuclideanSpace ℝ (Fin 2),
-                            a ≠ b ∧ (Core i).carrier = segment ℝ a b) ∧
-                        (∀ i j : ℕ,
-                          i ≤ n →
-                            j ≤ n →
-                              i + 1 < j →
-                                Disjoint (Core i).carrier (Core j).carrier) ∧
-                          (∀ p : EuclideanSpace ℝ (Fin 2),
-                            p ∈ C.relativeInterior \ Control →
-                              ∃ i : ℕ, i ≤ n ∧ p ∈ (Core i).carrier) := by
+            ∃ R : OrderedRetainedSubarcFamily C K H Bad Avoid Control Dsk,
+              True := by
 -- BODY
   sorry

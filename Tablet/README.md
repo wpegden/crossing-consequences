@@ -52,6 +52,7 @@
 | LinearCrossingInequality | proof | - | open |
 | NoAdjacentMinimalDrawing | proof | - | open |
 | OpenConnectedComponentPolygonallyConnected | proof | - | open |
+| OrderedRetainedSubarcFamily | definition | - | closed |
 | OrdinaryDrawingImage | definition | - | closed |
 | OrdinaryDrawingImageCompact | proof | - | closed |
 | OrdinaryDrawingImageComplementOpen | proof | - | open |
@@ -76,7 +77,7 @@
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | open |
 | PuncturedSideStripCorridor | proof | Punctured polygonal corridor | open |
-| RetainedSubarcSideOffset | proof | Offset pieces over retained subarcs | open |
+| RetainedSubarcSideOffset | proof | Offset pieces over an ordered retained-subarc family | open |
 | RichLinesBound | proof | - | open |
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
@@ -93,4 +94,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 29/88 closed
+**Summary:** 30/89 closed

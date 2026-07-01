@@ -7,7 +7,7 @@ control-disk data for \((C,K,H,Z,A,U)\) in the sense of
 nondegenerate straight segment in common with \(H\).
 
 Then there are side-strip data \(S\) for \(C\), a chosen side
-\(S_*\in\{S_{\rm left},S_{\rm right}\}\), an integer \(n>0\), retained
+\(S_*\in\{S_{\rm left},S_{\rm right}\}\), a natural number \(n\), retained
 polygonal subarcs
 \[
   C_0,\ldots,C_n,
@@ -58,19 +58,26 @@ Apply \(\noderef{FiniteControlDiskRetainedSubarcs}\) with the present
 \(C,K,H,Z,A,U\), the given finite control-disk family, the equality
 \(|K|=H\), the finiteness of \(Z\), the compactness of \(A\), and the
 hypothesis that \(|C|\) has no nondegenerate segment in common with \(H\).
-It gives an integer \(n>0\) and retained polygonal subarcs
+It gives an ordered retained-subarc family
+\(\mathcal R\) in the sense of
+\(\noderef{OrderedRetainedSubarcFamily}\).  Write its natural-number index as
+\(n\) and its retained cores as
 \[
-  C_0,\ldots,C_n
+  C_0,\ldots,C_n .
 \]
-with the following exact properties: each \(|C_i|\) lies in
-\(C^\circ\setminus U\), each \(|C_i|\) is disjoint from \(H\cup Z\cup A\),
-each \(|C_i|\) is compact and is a nondegenerate closed segment,
-nonconsecutive retained cores are disjoint, and every point of
-\(C^\circ\setminus U\) lies on some \(|C_i|\).
+The fields of \(\mathcal R\) give the following exact properties: each
+\(|C_i|\) lies in \(C^\circ\setminus U\), each \(|C_i|\) is disjoint from
+\(H\cup Z\cup A\), each \(|C_i|\) is compact and is a nondegenerate closed
+segment, nonconsecutive retained cores are disjoint, and every point of
+\(C^\circ\setminus U\) lies on some \(|C_i|\).  The same package also records
+the traversal order and the named control disk between each consecutive pair,
+although the present statement only needs the boundary-circle consequence for
+the side-piece gates.
 
-Now apply \(\noderef{RetainedSubarcSideOffset}\) to this retained ordered
-family and to the same finite control-disk data.  Its hypotheses are exactly
-the retained-core properties just obtained, together with \(\epsilon>0\).  It
+Now apply \(\noderef{RetainedSubarcSideOffset}\) to the ordered family
+\(\mathcal R\) and to the same finite control-disk data.  Its hypotheses are
+the ordered-family package just obtained, together with \(\epsilon>0\), the
+finiteness of \(Z\), and the compactness of \(A\).  It
 returns side-strip data \(S\) for \(C\), a choice of one side
 \(S_*\in\{S_{\rm left},S_{\rm right}\}\), polygonal arcs
 \[
@@ -79,7 +86,8 @@ returns side-strip data \(S\) for \(C\), a choice of one side
 and gates \(a_i,b_i\).  The cited statement gives, for every \(i\le n\), that
 \(s(P_i)=a_i\), \(t(P_i)=b_i\), the two gates lie in \(S_*\), neither gate
 lies in \(U\), and \(|P_i|\subseteq S_*\).  For \(i<n\), it gives a control
-disk whose boundary circle contains both \(b_i\) and \(a_{i+1}\).  It also
+disk, namely the named gap disk from \(\mathcal R\), whose boundary circle
+contains both \(b_i\) and \(a_{i+1}\).  It also
 gives the avoidance
 \[
   |P_i|\cap(|C|\cup H\cup Z\cup A)=\varnothing,\qquad
@@ -91,10 +99,12 @@ the disjointness of nonconsecutive \(P_i\)'s, the fact that every point of
 \(\epsilon\)-coverage of every point of \(C^\circ\setminus U\) by at least one
 side piece.
 
-Take exactly the side-strip data, chosen side, integer \(n\), retained cores,
+Take exactly the side-strip data, chosen side, natural number \(n\), retained cores,
 side pieces, and gates produced in the preceding two paragraphs.  Clauses
 (P1)--(P5) are the retained-subarc conclusions from
-\(\noderef{FiniteControlDiskRetainedSubarcs}\).  Clauses (P6)--(P13) are the
-side-offset conclusions from \(\noderef{RetainedSubarcSideOffset}\).  These
-are precisely the asserted punctured side-corridor data.
+\(\noderef{FiniteControlDiskRetainedSubarcs}\), unpacked through
+\(\noderef{OrderedRetainedSubarcFamily}\).  Clauses (P6)--(P13) are the
+side-offset conclusions from \(\noderef{RetainedSubarcSideOffset}\), with the
+named gap disk rephrased as the existential common control disk required in
+(P8).  These are precisely the asserted punctured side-corridor data.
 \end{proof}

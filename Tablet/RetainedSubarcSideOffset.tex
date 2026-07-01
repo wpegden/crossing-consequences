@@ -1,24 +1,25 @@
-\begin{lemma}[Offset pieces over retained subarcs]
+\begin{lemma}[Offset pieces over an ordered retained-subarc family]
 Let \(C\) be a polygonal arc, let \(H\) be represented by a finite polygonal
 set \(K\), let \(Z\) be finite, let \(A\) be compact, and let \(U\) carry a
-finite control-disk family for \((C,K,H,Z,A,U)\).  Fix
-\(\epsilon>0\).  Suppose \(C_0,\ldots,C_n\), with \(n>0\), is a finite ordered
-family of retained nondegenerate compact straight subarcs satisfying:
-each \(|C_i|\) is contained in \(C^\circ\setminus U\), each \(|C_i|\) is
-disjoint from \(H\cup Z\cup A\), nonconsecutive retained subarcs are disjoint,
-and every point of \(C^\circ\setminus U\) lies on some \(|C_i|\).  Then there
-are side-strip data \(S\) for \(C\), a choice of one side \(S_*\in
-\{S_{\rm left},S_{\rm right}\}\), polygonal arcs
+finite control-disk family \(\mathcal D\) for \((C,K,H,Z,A,U)\).  Fix
+\(\epsilon>0\).  Suppose
 \[
-  P_0,\ldots,P_n,
+  \mathcal R=(C_0,\ldots,C_n;\ell_i,r_i;D_i,G_i)
 \]
-and gate points \(a_i,b_i\), such that:
-\begin{enumerate}[label=\textup{(O\arabic*)}]
-  \item \(s(P_i)=a_i\), \(t(P_i)=b_i\), the two gates lie in the chosen side
-    \(S_*\), and neither gate lies in \(U\);
+is an ordered retained-subarc family in the sense of
+\(\noderef{OrderedRetainedSubarcFamily}\).  Then there are side-strip data
+\(S\) for \(C\), a choice of one side
+\[
+  S_*\in\{S_{\rm left},S_{\rm right}\},
+\]
+polygonal arcs \(P_0,\ldots,P_n\), and gate points \(a_i,b_i\), such that:
+\begin{enumerate}[label=\textup{(S\arabic*)}]
+  \item \(s(P_i)=a_i\), \(t(P_i)=b_i\), the two gates lie in \(S_*\), and
+    neither gate lies in \(U\);
   \item \(|P_i|\subseteq S_*\) for every \(i\);
   \item for \(i<n\), the outgoing gate \(b_i\) and incoming gate \(a_{i+1}\)
-    lie on the boundary circle of one common control disk;
+    lie on the boundary circle of the named gap disk \(D_i\) from
+    \(\mathcal R\);
   \item every \(|P_i|\) is disjoint from
     \[
       |C|\cup H\cup Z\cup A
@@ -32,48 +33,115 @@ and gate points \(a_i,b_i\), such that:
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Apply the collar construction \(\noderef{PolygonalArcCollar}\) to \(C\) after
-the finite control disks and retained subarcs have been fixed.  The input
-forbidden set is the finite union of the compact obstacles that are disjoint
-from the retained subarcs: the compact pieces of \(H\) from
-\(\noderef{FinitePolygonalSet}\), the finite set \(Z\), the compact set \(A\),
-the closed control disks that are not incident to the retained subarc in
-question, and the previously listed nonconsecutive retained subarcs.  For
-each retained \(|C_i|\), all these compact sets are disjoint from \(|C_i|\).
-By applying \(\noderef{PositiveSeparation}\) to the finitely many such
-compact disjoint pairs, and taking the minimum of the positive separations,
-choose a collar width smaller than that minimum and smaller than
-\(\epsilon\).
+We use the data in \(\noderef{OrderedRetainedSubarcFamily}\) literally.  For
+each \(i\le n\), the retained core \(C_i\) is the compact nondegenerate segment
+\([\ell_i,r_i]\), is contained in \(C^\circ\setminus U\), and is disjoint from
+\(H\cup Z\cup A\).  The same package records the traversal order of the cores
+along the listed segments of \(C\), and for every \(i<n\) it names a control
+disk \(D_i\) whose boundary contains \(r_i\) and \(\ell_{i+1}\).  Its gap
+carrier \(G_i\) lies on \(|C|\), is contained in the closed disk
+\(\overline D_i\), has open part contained in \(D_i\), and satisfies
+\[
+  G_i\cap(C^\circ\setminus U)=\{r_i,\ell_{i+1}\}.
+\]
+Thus no assertion about the gap disk is being inferred from a mere ordering of
+the cores; it is part of the supplied retained-family data.
 
-Choose one of the two side strips of \(C\) and use it consistently for all
-retained subarcs.  Over the straight subarc \(|C_i|\), take the center line of
-the corresponding thin rectangular half-strip on the chosen side.  Trim that
-center line at the adjacent control disks.  Its endpoints are the gates
-\(a_i,b_i\); they lie on boundary circles of the adjacent control disks, hence
-are outside the open control region \(U\), and they lie in the chosen side
-strip.  Because the retained subarc itself lies outside \(U\) and the chosen
-width is smaller than the relevant separations, the trimmed center line is
-disjoint from \(|C|\), from \(H\), from \(Z\), from \(A\), from every
-nonincident control disk, and from the incident open disks.  Thus it is
-disjoint from \(U\) as well.
+Choose a side of the oriented arc \(C\), say the left side; the right side
+would be handled identically.  We construct side-strip data directly rather
+than appealing to the abstract collar lemma.  Use the vertex list of
+\(\noderef{PolygonalArc}\).  Around every listed vertex choose a small disk
+meeting \(|C|\) only in the incident segment germ or two incident segment
+germs, and choose these disks pairwise disjoint.  On each listed straight
+segment remove the adjacent vertex disks and take a very thin open rectangle
+around the remaining middle part.  In a vertex disk join the two adjacent
+left half-rectangles by the left sector determined by the two incident germs;
+at an endpoint use a tapering left wedge.  The analogous right half-rectangles
+and sectors give the right side.  Taking the union of the rectangles, sectors,
+and endpoint wedges gives an open collar whose two open side components
+satisfy exactly the requirements in \(\noderef{PolygonalSideStrips}\).  We
+call the resulting data \(S\) and set \(S_*=S_{\rm left}\).
 
-The center line just described is a straight polygonal arc, or a finite
-concatenation of straight polygonal arcs if the retained subarc was subdivided
-inside one listed segment.  In either case it is a polygonal arc by
-\(\noderef{PolygonalArc}\); call it \(P_i\).  It is contained in the selected
-side strip, and each of its points is at the chosen collar width from a point
-of \(|C_i|\subseteq |C|\).  Since the width is \(<\epsilon\), every point of
-\(|P_i|\) is within \(\epsilon\) of \(|C|\), and every point of \(|C_i|\) is
-within \(\epsilon\) of \(|P_i|\).
+It remains to choose the width small enough and then select the center-line
+pieces.  The finite polygonal presentation \(\noderef{FinitePolygonalSet}\)
+and the equality \(|K|=H\) make \(H\) a finite union of compact points and
+closed segments.  The set \(Z\) is finite, hence compact, and \(A\) is compact
+by hypothesis.  For each retained core \(C_i\), the compact set \(|C_i|\) is
+disjoint from \(H\cup Z\cup A\).  It is also disjoint from every closed control
+disk that is not one of the disks incident to an endpoint of \(C_i\), because
+the closed control disks in \(\noderef{FiniteControlDiskFamily}\) are pairwise
+disjoint and \(|C_i|\subseteq C^\circ\setminus U\).  For nonconsecutive cores
+\(C_i,C_j\), the retained-family package says that the two compact carriers
+are disjoint.  Apply \(\noderef{PositiveSeparation}\) to this finite list of
+compact disjoint pairs and take a single positive number \(\eta\) smaller than
+all the resulting separations and smaller than \(\epsilon\).  Shrink the
+rectangles and vertex sectors in the side-strip construction so that every
+point of the chosen side over \(C_i\) is within distance \(\eta\) of
+\(|C_i|\), and so that different nonconsecutive retained neighborhoods remain
+disjoint.
 
-If \(i<n\), the order of the retained subarcs along \(C\) says that the gap
-between \(C_i\) and \(C_{i+1}\) is one of the finite control disks: an endpoint
-disk, a bend disk, a crossing disk, or an isolated forbidden-point disk.
-Therefore the outgoing gate \(b_i\) and incoming gate \(a_{i+1}\) lie on the
-same boundary circle.  Nonconsecutive retained subarcs were separated before
-the collar width was chosen.  The same positive-separation minimum therefore
-keeps the corresponding offset center lines disjoint.  Finally, every point
-of \(C^\circ\setminus U\) lies on some retained \(|C_i|\), and the previous
-paragraph puts that point within \(\epsilon\) of the corresponding
-\(|P_i|\).  This proves the stated finite side-offset construction.
+Fix \(i\le n\).  Over the straight segment \([\ell_i,r_i]\), take the line
+parallel to this segment at signed distance \(\eta/2\) on the chosen side.
+Inside the already chosen thin rectangle this line is a straight open
+centerline.  At an internal incoming end \(i>0\), trim the centerline where it
+first meets the boundary circle of the preceding named disk \(D_{i-1}\); at
+the first incoming end \(i=0\), start it at a point of the same centerline
+very near \(\ell_0\) but outside every control disk.  At an internal outgoing
+end \(i<n\), trim the centerline where it first meets the boundary circle of
+the named disk \(D_i\); at the final outgoing end \(i=n\), end it at a point
+of the centerline very near \(r_n\) but outside every control disk.  The local
+disk condition in \(\noderef{FiniteControlDiskFamily}\), together with the
+gap-carrier fields of \(\noderef{OrderedRetainedSubarcFamily}\), ensures that
+near \(r_i\) and \(\ell_{i+1}\) the arc \(C\) enters the same disk \(D_i\) and
+that the chosen side centerlines cross the boundary circle of that disk
+exactly once before entering its open part.  Denote the incoming and outgoing
+trim points by \(a_i\) and \(b_i\).
+
+Let \(P_i\) be the one-segment polygonal arc from \(a_i\) to \(b_i\).  The
+points \(a_i,b_i\) are distinct because the original core endpoints
+\(\ell_i,r_i\) are distinct and the centerline was chosen parallel to
+\([\ell_i,r_i]\).  By \(\noderef{PolygonalArc}\), this gives a polygonal arc
+with source \(a_i\), target \(b_i\), and carrier the closed segment
+\([a_i,b_i]\).  The whole segment lies in the chosen side strip, so
+\(|P_i|\subseteq S_*\), and both gates lie in \(S_*\).
+
+For \(i<n\), the construction of the trim points gives
+\[
+  \operatorname{dist}(b_i,c(D_i))=r(D_i),\qquad
+  \operatorname{dist}(a_{i+1},c(D_i))=r(D_i),
+\]
+so \(b_i\) and \(a_{i+1}\) lie on the boundary circle of the named gap disk
+\(D_i\).  A boundary point of \(D_i\) is not in its open disk, and it is not in
+any other control disk because the closed disks of
+\(\noderef{FiniteControlDiskFamily}\) are pairwise disjoint.  The endpoint
+gates at \(i=0\) and \(i=n\) were chosen outside all control disks.  Hence no
+gate lies in \(U\).
+
+The avoidance properties follow from the choice of \(\eta\).  Since
+\(S_*\) is disjoint from \(|C|\) by \(\noderef{PolygonalSideStrips}\), every
+\(|P_i|\subseteq S_*\) is disjoint from \(|C|\).  The distance from
+\(|P_i|\) to the compact forbidden sets \(H\), \(Z\), and \(A\) is positive by
+the separation choice, so \(|P_i|\) is disjoint from each of them.  The same
+separation from all nonincident closed control disks, together with the
+trimming at the incident disks before entering their open parts, gives
+\[
+  |P_i|\cap U=\varnothing .
+\]
+The positive separation imposed between nonconsecutive retained cores and the
+subsequent shrinkage of the rectangles give disjointness of
+\(|P_i|\) and \(|P_j|\) whenever \(i+1<j\).
+
+Finally, every point \(z\in |P_i|\) lies on the centerline over
+\(|C_i|\), within distance \(\eta/2<\epsilon\) of the corresponding point of
+\(|C_i|\subseteq |C|\).  Conversely, orthogonal projection from the straight
+core \(|C_i|\) to its parallel centerline sends each point of \(|C_i|\) to a
+point of \(|P_i|\) at distance \(\eta/2<\epsilon\); at the trimmed ends this
+remains true because the gates were chosen outside the control disk and
+arbitrarily close to the retained endpoints.  Therefore every point of
+\(|C_i|\) is within \(\epsilon\) of \(|P_i|\).  If
+\(p\in C^\circ\setminus U\), the coverage field of
+\(\noderef{OrderedRetainedSubarcFamily}\) gives some \(i\le n\) with
+\(p\in |C_i|\), and the previous sentence supplies a point of \(|P_i|\)
+within \(\epsilon\) of \(p\).  This proves all clauses of the stated
+side-offset construction.
 \end{proof}

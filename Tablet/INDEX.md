@@ -29,7 +29,7 @@
 | EveryFaceIncidentDart | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
 | FiniteControlDiskFamily | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc |
-| FiniteControlDiskRetainedSubarcs | lemma | proof | open | - | Retained subarcs outside finite control disks | FiniteControlDiskFamily, PositiveSeparation |
+| FiniteControlDiskRetainedSubarcs | lemma | proof | open | - | Retained subarcs outside finite control disks | FiniteControlDiskFamily, OrderedRetainedSubarcFamily, PolygonalArc |
 | FinitePolygonalPerturbation | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
 | FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
@@ -50,6 +50,7 @@
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
 | NoAdjacentMinimalDrawing | lemma | proof | open | - | - | BigonReroute, CrossingNumber, CrossingNumberAttained, InnermostLensReroute, OrdinaryPolygonalDrawing |
 | OpenConnectedComponentPolygonallyConnected | lemma | proof | open | - | - | ComplementComponent, PolygonalPath, PolygonallyPathConnected |
+| OrderedRetainedSubarcFamily | definition | definition | closed | - | - | FiniteControlDiskFamily |
 | OrdinaryDrawingImage | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingImageCompact | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryDrawingImageComplementOpen | lemma | proof | open | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
@@ -74,8 +75,8 @@
 | PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
 | PositiveSeparation | lemma | proof | open | - | - | Preamble |
 | Preamble | preamble | preamble | closed | - | - | - |
-| PuncturedSideStripCorridor | lemma | proof | open | - | Punctured polygonal corridor | FiniteControlDiskFamily, FiniteControlDiskRetainedSubarcs, RetainedSubarcSideOffset |
-| RetainedSubarcSideOffset | lemma | proof | open | - | Offset pieces over retained subarcs | FiniteControlDiskRetainedSubarcs, PolygonalArcCollar |
+| PuncturedSideStripCorridor | lemma | proof | open | - | Punctured polygonal corridor | FiniteControlDiskFamily, FiniteControlDiskRetainedSubarcs, OrderedRetainedSubarcFamily, RetainedSubarcSideOffset |
+| RetainedSubarcSideOffset | lemma | proof | open | - | Offset pieces over an ordered retained-subarc family | FiniteControlDiskFamily, FinitePolygonalSet, OrderedRetainedSubarcFamily, PolygonalArc, PolygonalSideStrips, PositiveSeparation |
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
@@ -92,4 +93,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 88 nodes | **Closed:** 29 | **Open:** 59
+**Total:** 89 nodes | **Closed:** 30 | **Open:** 59

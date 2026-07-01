@@ -1,5 +1,6 @@
 import Tablet.FiniteControlDiskFamily
 import Tablet.FiniteControlDiskRetainedSubarcs
+import Tablet.OrderedRetainedSubarcFamily
 import Tablet.RetainedSubarcSideOffset
 
 open Classical
@@ -24,10 +25,9 @@ lemma PuncturedSideStripCorridor
               ∃ Core : ℕ → PolygonalArc,
               ∃ Piece : ℕ → PolygonalArc,
               ∃ leftGate rightGate : ℕ → EuclideanSpace ℝ (Fin 2),
-                0 < n ∧
-                  (∀ i : ℕ,
-                    i ≤ n →
-                      (Core i).carrier ⊆ C.relativeInterior \ Control) ∧
+                (∀ i : ℕ,
+                  i ≤ n →
+                    (Core i).carrier ⊆ C.relativeInterior \ Control) ∧
                     (∀ i : ℕ,
                       i ≤ n →
                         (Core i).carrier ∩ (H ∪ Bad ∪ Avoid) =
