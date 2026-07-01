@@ -140,6 +140,61 @@ structure EndpointSidePrefixAttachment
                   Disjoint
                     (prefixPiece (sameBetaBypassIndex p - 1)).carrier
                     (prefixPiece (sameBetaBypassIndex p + 1)).carrier
+  same_beta_bypass_outer_splices :
+    ∀ p : EuclideanSpace ℝ (Fin 2),
+      p ∈ XA →
+        p ∈ Rbeta →
+          1 < sameBetaBypassIndex p ∧
+            sameBetaBypassIndex p + 1 < r ∧
+              (prefixPiece (sameBetaBypassIndex p - 2)).target =
+                (prefixPiece (sameBetaBypassIndex p - 1)).source ∧
+                (prefixPiece (sameBetaBypassIndex p + 1)).target =
+                  (prefixPiece (sameBetaBypassIndex p + 2)).source ∧
+                  (prefixPiece (sameBetaBypassIndex p - 2)).carrier ∩
+                      (prefixPiece (sameBetaBypassIndex p - 1)).carrier =
+                    ({(prefixPiece (sameBetaBypassIndex p - 2)).target} :
+                      Set (EuclideanSpace ℝ (Fin 2))) ∧
+                    (prefixPiece (sameBetaBypassIndex p + 1)).carrier ∩
+                        (prefixPiece (sameBetaBypassIndex p + 2)).carrier =
+                      ({(prefixPiece (sameBetaBypassIndex p + 1)).target} :
+                        Set (EuclideanSpace ℝ (Fin 2))) ∧
+                      Disjoint
+                        (prefixPiece (sameBetaBypassIndex p - 2)).carrier
+                        (prefixPiece (sameBetaBypassIndex p)).carrier ∧
+                        Disjoint
+                          (prefixPiece (sameBetaBypassIndex p - 2)).carrier
+                          (prefixPiece (sameBetaBypassIndex p + 1)).carrier ∧
+                          Disjoint
+                            (prefixPiece (sameBetaBypassIndex p - 2)).carrier
+                            (prefixPiece (sameBetaBypassIndex p + 2)).carrier ∧
+                            Disjoint
+                              (prefixPiece (sameBetaBypassIndex p - 1)).carrier
+                              (prefixPiece (sameBetaBypassIndex p + 2)).carrier ∧
+                              Disjoint
+                                (prefixPiece (sameBetaBypassIndex p)).carrier
+                                (prefixPiece (sameBetaBypassIndex p + 2)).carrier ∧
+                                (prefixPiece (sameBetaBypassIndex p - 2)).target ∉
+                                  (Aarc.carrier ∪ Barc.carrier ∪
+                                    BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) ∧
+                                  (prefixPiece (sameBetaBypassIndex p + 1)).target ∉
+                                    (Aarc.carrier ∪ Barc.carrier ∪
+                                      BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) ∧
+                                    (prefixPiece (sameBetaBypassIndex p - 2)).relativeInterior ∩
+                                        (Aarc.carrier ∪ Barc.carrier ∪
+                                          BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
+                                      (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                      (prefixPiece (sameBetaBypassIndex p - 1)).relativeInterior ∩
+                                          (Aarc.carrier ∪ Barc.carrier ∪
+                                            BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
+                                        (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                        (prefixPiece (sameBetaBypassIndex p + 1)).relativeInterior ∩
+                                            (Aarc.carrier ∪ Barc.carrier ∪
+                                              BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
+                                          (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                          (prefixPiece (sameBetaBypassIndex p + 2)).relativeInterior ∩
+                                              (Aarc.carrier ∪ Barc.carrier ∪
+                                                BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
+                                            (∅ : Set (EuclideanSpace ℝ (Fin 2)))
   terminal_source_mem_delta : terminalSide.source ∈ DeltaX
   terminal_source_not_mem_Q : terminalSide.source ∉ Qx
   terminal_source_avoid :

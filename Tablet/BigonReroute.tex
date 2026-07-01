@@ -197,20 +197,32 @@ shrinking away from all earlier control pieces, there is an open permitted set
   A\cup B\cup B^+\cup R_\beta\cup H\cup Z,
 \]
 and there is a connected component \(C_p\) of \(U_p\) containing two intended
-ports \(a_p,b_p\).  The same local collar choice also supplies the neighboring
-port pieces required by \(\noderef{EndpointSectorCollarAttachment}\).  Namely,
-the incoming side-collar piece \(I_p\) is trimmed to end at \(a_p\), and the
-outgoing side-collar piece \(O_p\) is trimmed to begin at \(b_p\).  The
-shrinking is done before any finite corridor pieces are listed and while all
-previously chosen compact pieces are treated as forbidden.  Consequently
+ports \(a_p,b_p\).  The same local collar choice also supplies the four
+side-collar pieces required by \(\noderef{EndpointSectorCollarAttachment}\):
+the preceding ordinary piece \(L^-_p\), the incoming local piece \(I_p\), the
+outgoing local piece \(O_p\), and the following ordinary piece \(L^+_p\).  The
+piece \(I_p\) is trimmed to end at \(a_p\), \(O_p\) is trimmed to begin at
+\(b_p\), and the ordinary neighbors are trimmed at the two outer splice gates.
+The shrinking is done before any finite corridor pieces are listed and while
+all previously chosen compact pieces are treated as forbidden.  Consequently
 \[
-  t(I_p)=a_p,\qquad s(O_p)=b_p,\qquad
+  t(L^-_p)=s(I_p),\qquad t(I_p)=a_p,\qquad
+  s(O_p)=b_p,\qquad t(O_p)=s(L^+_p),
+\]
+\[
+  |L^-_p|\cap |I_p|=\{s(I_p)\},\qquad
   |I_p|\cap U_p=\{a_p\},\qquad |O_p|\cap U_p=\{b_p\},
 \]
 \[
-  |I_p|\cap |O_p|=\varnothing,
+  |O_p|\cap |L^+_p|=\{t(O_p)\},\qquad
+  |L^-_p|\cap U_p=\varnothing,\qquad |L^+_p|\cap U_p=\varnothing,
 \]
-and the relative interiors of \(I_p\) and \(O_p\) avoid
+all nonconsecutive pairs among \(L^-_p,I_p,O_p,L^+_p\) are disjoint, the outer
+splice gates avoid
+\[
+  A\cup B\cup B^+\cup R_\beta\cup H\cup Z,
+\]
+and the relative interiors of \(L^-_p,I_p,O_p,L^+_p\) avoid
 \[
   A\cup B\cup B^+\cup R_\beta\cup H\cup Z .
 \]

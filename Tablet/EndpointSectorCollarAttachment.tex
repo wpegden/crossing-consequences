@@ -41,6 +41,28 @@ at \(b_p\),
 \[
   |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z .
 \]
+Moreover these local pieces are tied to the neighboring ordinary side-collar
+pieces.  There are polygonal arcs \(L^-_p\) and \(L^+_p\) such that
+\[
+  t(L^-_p)=s(I_p),\qquad t(O_p)=s(L^+_p),
+\]
+\[
+  |L^-_p|\cap |I_p|=\{s(I_p)\},\qquad
+  |O_p|\cap |L^+_p|=\{t(O_p)\},
+\]
+\[
+  |L^-_p|\cap U_p=\varnothing,\qquad |L^+_p|\cap U_p=\varnothing,
+\]
+all nonconsecutive pairs among
+\[
+  L^-_p,\ I_p,\ O_p,\ L^+_p
+\]
+are disjoint, the outer splice gates \(s(I_p)\) and \(t(O_p)\) lie outside
+\[
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z,
+\]
+and the relative interiors of \(L^-_p,I_p,O_p,L^+_p\) are disjoint from this
+same set.
 Finally, \(S_0\) is an initial sector meeting the old drawing and \(Z\) only
 at \(s(A)\), and the terminal disk and sector satisfy
 \[
@@ -156,15 +178,31 @@ may lie on opposite sides of the \(R_\beta\)-diameter.  Instead use the
 certified same-component and local prefix-attachment data from the statement.
 Let
 \[
-  \rho_p,\ U_p,\ C_p,\ a_p,\ b_p,\ I_p,\ O_p
+  \rho_p,\ U_p,\ C_p,\ a_p,\ b_p,\ I_p,\ O_p,\ L^-_p,\ L^+_p
 \]
-be this data for \(p\).  The pieces \(I_p\) and \(O_p\) are already the
-incoming and outgoing collar pieces for this crossing disk: by hypothesis
+be this data for \(p\).  The pieces \(L^-_p,I_p,O_p,L^+_p\) are already the
+part of the side-collar prefix surrounding this crossing disk: \(I_p\) ends at
+the incoming bypass port, \(O_p\) starts at the outgoing bypass port, and
+\(L^-_p,L^+_p\) are the ordinary side-collar neighbors outside the local
+bypass.  By hypothesis
 \[
-  t(I_p)=a_p,\qquad s(O_p)=b_p,\qquad
+  t(L^-_p)=s(I_p),\qquad t(I_p)=a_p,\qquad
+  s(O_p)=b_p,\qquad t(O_p)=s(L^+_p),
+\]
+\[
+  |L^-_p|\cap |I_p|=\{s(I_p)\},\qquad
   |I_p|\cap U_p=\{a_p\},\qquad |O_p|\cap U_p=\{b_p\},
 \]
-and \(|I_p|\cap |O_p|=\varnothing\).  Their relative interiors avoid
+\[
+  |O_p|\cap |L^+_p|=\{t(O_p)\},\qquad
+  |L^-_p|\cap U_p=\varnothing,\qquad |L^+_p|\cap U_p=\varnothing.
+\]
+All nonconsecutive pairs among \(L^-_p,I_p,O_p,L^+_p\) are disjoint, and the
+outer splice gates \(s(I_p)\) and \(t(O_p)\) avoid
+\[
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z .
+\]
+The relative interiors of \(L^-_p,I_p,O_p,L^+_p\) avoid
 \[
   |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z .
 \]
@@ -180,20 +218,28 @@ component \(C_p\), forbidden set
 whose carrier is contained in \(U_p\) and whose relative interior is disjoint
 from that whole forbidden set.
 
-Insert the three-piece local block
+Insert the five-piece local block
 \[
-  I_p,\quad \Gamma_p,\quad O_p
+  L^-_p,\quad I_p,\quad \Gamma_p,\quad O_p,\quad L^+_p
 \]
 in the ordered prefix at the position of the old crossing disk.  The source
 and target equalities give
 \[
+  t(L^-_p)=s(I_p),\qquad
   t(I_p)=a_p=s(\Gamma_p),\qquad
-  t(\Gamma_p)=b_p=s(O_p).
+  t(\Gamma_p)=b_p=s(O_p),\qquad
+  t(O_p)=s(L^+_p).
 \]
-The consecutive intersections are exactly the two intended ports.  Indeed,
-\(|\Gamma_p|\subseteq U_p\) and \(|I_p|\cap U_p=\{a_p\}\), while both
-\(a_p=t(I_p)\) and \(a_p=s(\Gamma_p)\) belong to the corresponding carriers
-by \(\noderef{PolygonalArc}\); hence
+The outer consecutive intersections
+\[
+  |L^-_p|\cap |I_p|=\{s(I_p)\},\qquad
+  |O_p|\cap |L^+_p|=\{t(O_p)\}
+\]
+are part of the local prefix-attachment datum.  The two inner consecutive
+intersections are exactly the intended ports.  Indeed, \(|\Gamma_p|\subseteq
+U_p\) and \(|I_p|\cap U_p=\{a_p\}\), while both \(a_p=t(I_p)\) and
+\(a_p=s(\Gamma_p)\) belong to the corresponding carriers by
+\(\noderef{PolygonalArc}\); hence
 \[
   |I_p|\cap|\Gamma_p|=\{a_p\}.
 \]
@@ -201,15 +247,21 @@ The same argument using \(|O_p|\cap U_p=\{b_p\}\) gives
 \[
   |\Gamma_p|\cap|O_p|=\{b_p\}.
 \]
-The nonconsecutive pair in this local block is disjoint because
-\(|I_p|\cap |O_p|=\varnothing\).  The internal gates \(a_p\) and \(b_p\) lie
-in \(U_p\), since they lie in the component \(C_p\) of \(U_p\) in the sense of
+Every nonconsecutive pair in the five-piece block is disjoint.  For pairs not
+involving \(\Gamma_p\) this is part of the local prefix-attachment datum.  The
+pairs \(L^-_p,\Gamma_p\) and \(L^+_p,\Gamma_p\) are disjoint because
+\(|\Gamma_p|\subseteq U_p\) while \(|L^-_p|\cap U_p=\varnothing\) and
+\(|L^+_p|\cap U_p=\varnothing\).  The pairs \(I_p,O_p\), \(L^-_p,O_p\),
+\(L^-_p,L^+_p\), and \(I_p,L^+_p\) are among the nonconsecutive pairs recorded
+in the same datum.  The internal gates \(a_p\) and \(b_p\) lie in \(U_p\),
+since they lie in the component \(C_p\) of \(U_p\) in the sense of
 \(\noderef{ComplementComponent}\), and therefore they avoid the old drawing
-and \(Z\).  Finally, the relative interiors of \(I_p\) and \(O_p\) avoid the
-whole forbidden set by the local attachment datum, and the relative interior
-of \(\Gamma_p\) avoids it by
+and \(Z\); the outer gates \(s(I_p)\) and \(t(O_p)\) avoid the same forbidden
+set by the strengthened local datum.  Finally, the relative interiors of
+\(L^-_p,I_p,O_p,L^+_p\) avoid the whole forbidden set by the local attachment
+datum, and the relative interior of \(\Gamma_p\) avoids it by
 \(\noderef{IsolatedBranchComponentBypass}\).  Thus the same-\(\beta\) disk
-contributes a port-attached bypass block with no charged point.
+contributes a fully spliced five-piece bypass block with no charged point.
 
 It remains to choose the terminal pieces together with the side-collar prefix,
 which is the step that cannot be postponed to an arbitrary point.  In the
@@ -247,13 +299,24 @@ the old drawing because the only old point in \(Q_x\) is \(y\), while
 List all prefix pieces constructed before \(T^-\) in traversal order and call
 them \(C_0,\ldots,C_r\).  This list includes the ordinary side-collar
 rectangles and bend connectors, the non-\(R_\beta\) crossing-disk connectors,
-and, at each same-\(\beta\) disk, the three-piece block
-\(I_p,\Gamma_p,O_p\).  The last piece \(C_r\) is the final ordinary
-side-collar piece ending at \(z=s(T^-)\).  The repeated shrinkings by
+and, at each same-\(\beta\) disk, the five-piece block
+\[
+  L^-_p,\ I_p,\ \Gamma_p,\ O_p,\ L^+_p .
+\]
+The last piece \(C_r\) is the final ordinary side-collar piece ending at
+\(z=s(T^-)\).  The order is the traversal order along the selected side of
+\(A\): before a same-\(\beta\) disk the ordinary collar runs up to
+\(L^-_p\), then passes through the five-piece block above, and after
+\(L^+_p\) continues along the next ordinary collar rectangle or bend
+connector.  The required consecutive and nonconsecutive intersection
+properties are now checked in two parts.  Inside each same-\(\beta\) block
+they are the explicit outer-splice, inner-splice, and nonconsecutive
+disjointness facts verified in the previous paragraph.  Away from these
+blocks, and between distinct blocks, the repeated shrinkings by
 \(\noderef{PositiveSeparation}\), together with the rule that each later
 choice treats all earlier compact pieces as forbidden except for the intended
-shared endpoint, give the required consecutive and nonconsecutive intersection
-properties.  In particular
+shared endpoint, give the corresponding consecutive and nonconsecutive
+intersection properties.  In particular
 \[
   |C_r|\cap |T^-|=\{s(T^-)\},
 \]
@@ -263,15 +326,17 @@ only through the subsequent arc \(T^-\).
 
 For each \(p\in X_A\cap R_\beta\), record the index \(i_p\) of the inserted
 piece \(\Gamma_p\), its ports \(a_p,b_p\), and its same-component data
-\(U_p,C_p\).  In the ordered list the piece immediately before \(\Gamma_p\)
-is the incoming collar piece \(I_p\), and the piece immediately after
-\(\Gamma_p\) is the outgoing collar piece \(O_p\).  Hence the bypass is
-neither the first piece nor the terminal piece, so \(0<i_p<r\).  Its source
-and target are the named ports, its carrier lies in \(U_p\), the ports lie in
-the same component \(C_p\), and the displayed disjointness of \(U_p\) gives the
-open-set part of the attached-bypass fields in
+\(U_p,C_p\).  In the ordered list the two pieces immediately before
+\(\Gamma_p\) are \(L^-_p\) and \(I_p\), and the two pieces immediately after
+\(\Gamma_p\) are \(O_p\) and \(L^+_p\).  Hence
+\[
+  1<i_p,\qquad i_p+1<r.
+\]
+Its source and target are the named ports, its carrier lies in \(U_p\), the
+ports lie in the same component \(C_p\), and the displayed disjointness of
+\(U_p\) gives the open-set part of the attached-bypass fields in
 \(\noderef{EndpointSidePrefixAttachment}\).  The equalities and intersections
-proved in the local block give the new neighbor-joint fields:
+proved in the local block give the neighbor-joint fields:
 \[
   t(C_{i_p-1})=a_p,\qquad s(C_{i_p+1})=b_p,
 \]
@@ -279,7 +344,19 @@ proved in the local block give the new neighbor-joint fields:
   |C_{i_p-1}|\cap |C_{i_p}|=\{a_p\},\qquad
   |C_{i_p}|\cap |C_{i_p+1}|=\{b_p\},
 \]
-and \(C_{i_p-1}\) is disjoint from \(C_{i_p+1}\).
+and \(C_{i_p-1}\) is disjoint from \(C_{i_p+1}\).  The strengthened
+outer-splice fields are the corresponding statements
+\[
+  t(C_{i_p-2})=s(C_{i_p-1}),\qquad
+  t(C_{i_p+1})=s(C_{i_p+2}),
+\]
+\[
+  |C_{i_p-2}|\cap |C_{i_p-1}|=\{t(C_{i_p-2})\},\qquad
+  |C_{i_p+1}|\cap |C_{i_p+2}|=\{t(C_{i_p+1})\},
+\]
+together with the nonconsecutive disjointness inside the five-piece block, the
+avoidance of the two outer gates, and the relative-interior avoidance of the
+four ordinary/local side-collar pieces in that block.
 
 Set
 \[
@@ -289,15 +366,17 @@ and define \(\chi_{\rm pre}(q_p)=p\).  The disks \(\Delta_p\) are pairwise
 disjoint and each non-\(R_\beta\) disk contains exactly one chosen charged
 point, so \(\chi_{\rm pre}\) is injective and has image in
 \(X_A\setminus R_\beta\).  Outside those disks the prefix was constructed
-disjoint from \(H\); inside such a disk it meets \(H\) only at \(q_p\); and in
-the \(p\in R_\beta\) disks the inserted component-bypass piece is disjoint
-from \(H\) because its carrier lies in \(U_p\).  Hence
+disjoint from \(H\); inside a non-\(R_\beta\) disk it meets \(H\) only at
+\(q_p\); and in a \(p\in R_\beta\) disk every piece of the five-piece block has
+relative interior disjoint from \(H\): \(L^-_p,I_p,O_p,L^+_p\) by the local
+attachment datum and \(\Gamma_p\) because its carrier lies in the open set
+\(U_p\) disjoint from \(H\).  Hence
 \(X_{\rm pre}\) is exactly the set of relative-interior contacts of the prefix
 with \(H\).  The local disk construction gives the asserted clean
 transversality and uniqueness of the listed segment of \(K\) at each charged
 point.  The attached bypass records give the required witness for every
-\(p\in X_A\cap R_\beta\), with the extra source, target, open-set, and
-component fields tied to the actual prefix pieces.
+\(p\in X_A\cap R_\beta\), with the extra source, target, open-set, component,
+inner-neighbor, and outer-splice fields tied to the actual prefix pieces.
 
 The data
 \[
