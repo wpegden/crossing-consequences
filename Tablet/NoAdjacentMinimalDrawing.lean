@@ -3,6 +3,7 @@ import Tablet.CrossingNumber
 import Tablet.CrossingNumberAttained
 import Tablet.EndpointSectorCollarAttachment
 import Tablet.OrdinaryPolygonalDrawing
+import Tablet.TerminalSectorAccess
 
 open Classical
 noncomputable section

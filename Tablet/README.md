@@ -80,6 +80,9 @@
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | open |
 | SumFaceDegrees | proof | - | open |
 | SzemerediTrotter | proof | - | open |
+| TerminalSectorAccess | definition | - | closed |
+| TerminalSectorDetour | definition | - | closed |
+| TerminalSectorDetourConstruction | proof | Terminal detour from exposed sector access | open |
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | - | closed |
 | TriangleBoundaryEvenIntersections | proof | - | open |
 | UnitCircle | definition | - | closed |
@@ -90,4 +93,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 30/85 closed
+**Summary:** 32/88 closed

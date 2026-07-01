@@ -102,16 +102,34 @@ the old drawing except at \(y\).  Since \(A\), \(B\), \(B^+\), \(R_f\), and
 \[
   Q_x\cap(A\cup B\cup B^+\cup R_f\cup H_f)=\{y\}.
 \]
+This choice also gives the exposed finite-avoidance access required by
+\(\noderef{TerminalSectorAccess}\).  Indeed, fix any finite set \(F\).  Because
+the quadrant is two-dimensional and only finitely many points and lines are
+forbidden, choose an entry point \(\omega\in Q_x\), \(\omega\ne y\), avoiding
+\(F\) and avoiding every line through \(y\) and a point of \(F\).  Then choose
+a side gate \(z\) in the adjacent terminal wedge of the selected \(A\)-collar,
+outside \(Q_x\), so close to \(\omega\) that \([z,\omega]\subseteq\Delta_x\)
+and \([z,\omega]\cap Q_x=\{\omega\}\), while \(z\) and the open segment
+\((z,\omega)\) avoid \(F\).  The free quadrant and its adjacent collar wedge
+contain no old edge portion except for the endpoint \(y\) on the outgoing
+\(f\)-branch, so \(z\), \(\omega\), \((z,\omega)\), and the open segment
+\((\omega,y)\) all avoid the old set
+\[
+  A\cup B\cup B^+\cup R_f\cup H_f
+\]
+except for the endpoint \(y\), which is not in either open segment and is not
+\(\omega\).  Thus the terminal sector satisfies
+\(\noderef{TerminalSectorAccess}\) for this old set and terminal point \(y\).
 Together with \(x,y\in\Delta_x\), \(B^+\subseteq\Delta_x\),
 \(Q_x\subseteq\Delta_x\), \(x\in\overline{Q_x}\), \(y\in Q_x\), the existence
 of a point of \(Q_x\) other than \(y\), and \(x\notin Q_x\), this is exactly
-the basic terminal crossing-disk and free-sector package in
+the basic terminal crossing-disk, free-sector, and exposed-access package in
 \(\noderef{BigonReroute}\).
 
 No separate bare terminal arc is chosen here.  The \(\noderef{BigonReroute}\)
-statement needs only the terminal crossing disk and free sector data just
-verified.  After \(K\), \(Z\), \(X_A\), and the local crossing models have
-been assembled inside that proof,
+statement needs the terminal crossing disk, the free sector, and the exposed
+access data just verified.  After \(K\), \(Z\), \(X_A\), and the local crossing
+models have been assembled inside that proof,
 \(\noderef{EndpointSectorCollarAttachment}\) constructs the finite
 side-collar prefix and the terminal arcs attached to its actual last ordinary
 piece.

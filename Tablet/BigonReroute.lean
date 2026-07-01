@@ -5,6 +5,7 @@ import Tablet.EndpointSidePrefixConstruction
 import Tablet.FinitePolygonalSet
 import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArc
+import Tablet.TerminalSectorAccess
 
 open Classical
 noncomputable section
@@ -100,6 +101,9 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                                                                   (A ∪ B ∪ Bplus ∪ Rbeta ∪ H) =
                                                                                 ({y} :
                                                                                   Set (EuclideanSpace ℝ (Fin 2))) →
+                                                                                  TerminalSectorAccess
+                                                                                    (A ∪ B ∪ Bplus ∪ Rbeta ∪ H)
+                                                                                    DeltaX Qx y →
                                                               (∀ p : EuclideanSpace ℝ (Fin 2),
                                                                 p ∈ XB ↔
                                                                   p ∈ B \

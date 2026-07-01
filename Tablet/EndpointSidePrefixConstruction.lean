@@ -6,6 +6,9 @@ import Tablet.PolygonalArc
 import Tablet.PolygonalArcCollar
 import Tablet.PolygonalPathToPolygonalArc
 import Tablet.PositiveSeparation
+import Tablet.TerminalSectorAccess
+import Tablet.TerminalSectorDetour
+import Tablet.TerminalSectorDetourConstruction
 
 open Classical
 noncomputable section
@@ -114,7 +117,7 @@ lemma EndpointSidePrefixConstruction
                                                               q ≠ BplusArc.target) →
                                                             BplusArc.target ∈ Qx →
                                                               Aarc.target ∉ Qx →
-                                                                Qx ∩
+                                                              Qx ∩
                                                                 (Aarc.carrier ∪
                                                                   Barc.carrier ∪
                                                                     BplusArc.carrier ∪
@@ -123,6 +126,13 @@ lemma EndpointSidePrefixConstruction
                                                                 Set
                                                                   (EuclideanSpace ℝ
                                                                     (Fin 2))) →
+                                                                TerminalSectorAccess
+                                                                  (Aarc.carrier ∪
+                                                                    Barc.carrier ∪
+                                                                      BplusArc.carrier ∪
+                                                                        Rbeta ∪ H)
+                                                                  DeltaX Qx
+                                                                  BplusArc.target →
                                                                 Nonempty
                                                                   (EndpointSidePrefixAttachment
                                                                     Aarc Barc BplusArc

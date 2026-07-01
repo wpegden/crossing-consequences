@@ -63,6 +63,16 @@ and
 \[
   Q_x\cap(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H)=\{t(B^+)\}.
 \]
+Finally, the terminal disk has exposed finite-avoidance access to \(Q_x\), in
+the sense of \(\noderef{TerminalSectorAccess}\), for
+\[
+  Old=|A|\cup |B|\cup |B^+|\cup R_\beta\cup H
+\]
+and \(y=t(B^+)\).  Thus, after any finite set of listed or previously chosen
+points has been fixed, there is a side-collar gate outside \(Q_x\) and an entry
+point in \(Q_x\) joined by a segment in \(\Delta_x\) which enters \(Q_x\) only
+at that entry point, and the entry point can then be joined to \(y\) while
+avoiding the same finite set.
 Then there is an endpoint side-prefix attachment in the sense of
 \(\noderef{EndpointSidePrefixAttachment}\).
 \end{lemma}
@@ -257,30 +267,41 @@ were separated by the finite-avoidance schedule, while
 ports \(a_p,b_p\) lie in \(U_p\), hence outside the old drawing and \(Z\), and
 the two outer splice gates were chosen outside the same forbidden set.
 
-The terminal event is chosen before the prefix list is closed.  In
-\(\Delta_x\), the convex sector \(Q_x\) is the free quadrant between the
-terminal branch of \(A\) and the outgoing branch \(B^+\); it contains \(y\)
-and meets the old drawing only at \(y\).  Choose the last prefix gate
+The terminal event is chosen before the prefix list is closed.  Put
 \[
-  z\in \Delta_x\setminus Q_x
+  Old=|A|\cup |B|\cup |B^+|\cup R_\beta\cup H .
 \]
-in the terminal wedge, outside
+The exposed-access hypothesis says that the side of the collar reaches an
+actual terminal wedge outside \(Q_x\), not merely an abstract convex set whose
+closure contains \(x\).  Since \(Z\) is finite, apply
+\(\noderef{TerminalSectorDetourConstruction}\) with \(Bad=Z\).  This gives a
+terminal detour, in the sense of \(\noderef{TerminalSectorDetour}\), consisting
+of a point \(\omega\), a side arc \(T^-\), and a connector \(T^+\).  Write
 \[
-  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z,
+  z=s(T^-).
 \]
-and make the final ordinary prefix piece end at \(z\).  Then choose
-\(\omega\in Q_x\setminus(Z\cup\{y\})\) close enough to \(z\) that a short
-polygonal arc \(T^-\) from \(z\) to \(\omega\) lies in \(\Delta_x\) and meets
-\(Q_x\) exactly at \(\omega\).  Since \(Q_x\) is convex and contains both
-\(\omega\) and \(y\), choose a polygonal arc \(T^+\subseteq Q_x\) from
-\(\omega\) to \(y\), perturbing the intermediate vertex if necessary to avoid
-the finitely many forbidden points and supporting lines determined by \(Z\).
-The relative interiors of \(T^-\) and \(T^+\) avoid
+The detour fields give
 \[
-  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z,
+  z\in\Delta_x\setminus Q_x,\qquad
+  z\notin Old\cup Z,\qquad
+  \omega\in Q_x,\qquad
+  \omega\ne y,\qquad
+  \omega\notin Old\cup Z,
 \]
-and \(\omega\) avoids the same set because \(Q_x\) meets the old drawing only
-at \(y\) and \(\omega\ne y\).
+\[
+  |T^-|\subseteq\Delta_x,\qquad
+  |T^-|\cap Q_x=\{\omega\},\qquad
+  |T^+|\subseteq Q_x,
+\]
+and both \((T^-)^\circ\) and \((T^+)^\circ\) are disjoint from \(Old\cup Z\).
+Reserve this exposed gate \(z\) as the target of the final ordinary prefix
+piece, and reserve the side segment of \(T^-\) as the next terminal piece.  The
+terminal wedge containing \(T^-\setminus\{z\}\) is disjoint from all earlier
+control regions.  Because \(z\) lies in the terminal wedge outside \(Q_x\) and
+outside the finite forbidden set, the ordered finite-avoidance induction above
+chooses the final ordinary prefix piece with target \(z\), with
+\(|T^-|\setminus\{z\}\) and every earlier nonadjacent prefix carrier in the
+forbidden family, and with all prefix pieces kept out of \(Q_x\).
 
 Let
 \[
@@ -380,7 +401,7 @@ plus the nonconsecutive disjointness, gate avoidance, and relative-interior
 avoidance already proved by cases on the same final list.
 
 It remains to record the terminal fields.  The terminal side arc is \(T^-\)
-and the terminal connector is \(T^+\).  We chose
+and the terminal connector is \(T^+\).  The detour construction gives
 \[
   s(T^-)=z\in\Delta_x\setminus Q_x,\qquad t(T^-)=\omega,\qquad
   s(T^+)=\omega,\qquad t(T^+)=y=t(B^+),
@@ -389,16 +410,18 @@ with \(\omega\in Q_x\), \(\omega\ne y\), and both \(z\) and \(\omega\)
 outside the old drawing and \(Z\).  The carrier of \(T^-\) is contained in
 \(\Delta_x\), it meets \(Q_x\) exactly in \(\{\omega\}\), and its relative
 interior avoids the old forbidden set.  The carrier of \(T^+\) is contained
-in \(Q_x\), and its relative interior avoids the same set.  Since \(C_r\) was
-chosen before \(T^-\) and ends at \(z=s(T^-)\), while every earlier prefix
-carrier was forbidden when \(T^-\) was chosen,
+in \(Q_x\), and its relative interior avoids the same set.  The final prefix
+piece \(C_r\) was chosen with target \(z=s(T^-)\) and with
+\(|T^-|\setminus\{z\}\) excluded from its carrier, so
 \[
   |C_r|\cap |T^-|=\{s(T^-)\}
 \]
-and all earlier \(C_i\) are disjoint from \(T^-\).  All prefix pieces are
-disjoint from \(T^+\): prefix pieces lie outside the terminal quadrant
-\(Q_x\), whereas \(|T^+|\subseteq Q_x\), and the only entry into \(Q_x\) is
-the subsequent terminal side arc \(T^-\).
+and all earlier \(C_i\) are disjoint from \(T^-\) because their control regions
+were separated from the terminal wedge before any piece was chosen.  All prefix
+pieces are disjoint from \(T^+\): the terminal quadrant \(Q_x\) was reserved for
+the terminal connector, prefix pieces lie outside \(Q_x\), whereas
+\(|T^+|\subseteq Q_x\), and the only entry into \(Q_x\) is the subsequent
+terminal side arc \(T^-\).
 
 Thus the data
 \[

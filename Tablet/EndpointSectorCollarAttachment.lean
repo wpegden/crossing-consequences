@@ -3,6 +3,7 @@ import Tablet.EndpointSidePrefixAttachment
 import Tablet.EndpointSidePrefixConstruction
 import Tablet.FinitePolygonalSet
 import Tablet.PolygonalArc
+import Tablet.TerminalSectorAccess
 
 open Classical
 noncomputable section
@@ -120,6 +121,13 @@ lemma EndpointSectorCollarAttachment
                                                                 Set
                                                                   (EuclideanSpace ℝ
                                                                     (Fin 2))) →
+                                                                TerminalSectorAccess
+                                                                  (Aarc.carrier ∪
+                                                                    Barc.carrier ∪
+                                                                      BplusArc.carrier ∪
+                                                                        Rbeta ∪ H)
+                                                                  DeltaX Qx
+                                                                  BplusArc.target →
                                                                 Nonempty
                                                                   (EndpointSectorSideCorridor
                                                                     Aarc Barc BplusArc
