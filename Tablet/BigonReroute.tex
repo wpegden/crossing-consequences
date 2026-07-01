@@ -80,9 +80,11 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
     terminal access to \(Q_x\), in the sense of
     \(\noderef{TerminalSectorAccess}\), for the old set
     \(A\cup B\cup B^+\cup R_\beta\cup H\) and the terminal point \(y\).  This
-    access includes the incoming side-region and incoming side-prefix arc on
-    the selected side of \(A\), so the terminal gate is the target of an
-    actual last nonterminal side-prefix slot.
+    access includes a boundary terminal gate, the incoming side-region and
+    incoming side-prefix arc on the selected side of \(A\), and the
+    carrier-level singleton contact between that incoming arc and the terminal
+    side region, so the terminal gate is the target of an actual last
+    nonterminal side-prefix slot.
 \end{enumerate}
 
 Then there are a polygonal arc \(B'\) and an ordinary polygonal drawing \(D'\)
@@ -230,12 +232,15 @@ point of \(Q_x\) other than \(y\), with \(x\notin Q_x\), and
 It also supplies the exposed terminal-sector access.  This access includes
 finite avoidance for the listed bad set \(Z\), and, more importantly for the
 ordered side-copy construction, it chooses the terminal side-region and the
-incoming gate before the nonterminal prefix is closed.  The endpoint-sector
-construction keeps that region and \(Q_x\) reserved while it builds the
-preceding side-prefix pieces, makes the last nonterminal piece end at the
-chosen gate, and only then applies the compact-reserved terminal step to obtain
-the final prefix piece, the terminal side arc, and the connector to \(y\) with
-the required disjointness.
+boundary incoming gate before the nonterminal prefix is closed.  It also
+records the incoming side-prefix arc ending at that gate and the fact that the
+incoming and terminal wedges meet only through their closures there.  The
+endpoint-sector construction keeps the terminal wedge together with the gate
+and \(Q_x\) reserved while it builds the preceding side-prefix pieces, makes
+the last nonterminal piece end at the chosen gate, and only then applies the
+compact-reserved terminal step to obtain the final prefix piece, the terminal
+side arc, and the connector to \(y\) with the required carrier-level
+disjointness.
 The same verified hypotheses are precisely the inputs to
 \(\noderef{EndpointSectorCollarAttachment}\), with the bad set there equal to
 the finite set \(Z\).  Applying that lemma directly gives a finite ordered

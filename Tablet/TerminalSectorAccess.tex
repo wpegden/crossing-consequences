@@ -29,65 +29,92 @@ an open set \(U_{\rm term}(Bad)\) and a point \(g(Bad)\) such that
 \[
   U_{\rm term}(Bad)\subseteq\Delta_x,\qquad
   U_{\rm term}(Bad)\cap Q_x=\emptyset,\qquad
-  U_{\rm term}(Bad)\cap(Old\cup Bad)=\emptyset,\qquad
-  g(Bad)\in U_{\rm term}(Bad).
+  U_{\rm term}(Bad)\cap(Old\cup Bad)=\emptyset,
 \]
-Geometrically, \(U_{\rm term}(Bad)\) is the designated small side-collar wedge
-outside \(Q_x\) through which the ordered prefix must enter the terminal disk;
-\(g(Bad)\) is the incoming terminal gate that will be fixed as the target of
-the last nonterminal side-prefix piece.
+and
+\[
+  g(Bad)\in\Delta_x,\qquad g(Bad)\notin Q_x,\qquad
+  g(Bad)\notin Old\cup Bad,\qquad
+  g(Bad)\in\overline{U_{\rm term}(Bad)},\qquad
+  g(Bad)\notin U_{\rm term}(Bad).
+\]
+Geometrically, \(U_{\rm term}(Bad)\) is the designated small open terminal
+side wedge outside \(Q_x\), and \(g(Bad)\) is a boundary gate of that wedge.
+The ordered prefix is allowed to end at this boundary point, but it is not
+forced to place a nontrivial predecessor arc inside an open set containing
+the same endpoint.
 
-The access datum also records the missing reachability and adjacency datum for
-that gate.  For the same finite set \(Bad\), it gives an open incoming
-side-region \(V_{\rm in}(Bad)\) and a polygonal arc
-\(C_{\rm in}(Bad)\).  These are part of the already selected side-collar
-corridor, before the terminal step is taken.  They satisfy
+The access datum also records the reachability and adjacency datum for that
+boundary gate.  For the same finite set \(Bad\), it gives an open incoming
+side-region \(V_{\rm in}(Bad)\) and a polygonal arc \(C_{\rm in}(Bad)\).
+These are part of the already selected side-collar corridor, before the
+terminal step is taken.  They satisfy
 \[
   V_{\rm in}(Bad)\subseteq\Delta_x,\qquad
   V_{\rm in}(Bad)\cap Q_x=\emptyset,\qquad
   V_{\rm in}(Bad)\cap(Old\cup Bad)=\emptyset,
 \]
 \[
-  V_{\rm in}(Bad)\cap U_{\rm term}(Bad)=\{g(Bad)\}.
+  g(Bad)\in\overline{V_{\rm in}(Bad)},\qquad
+  g(Bad)\notin V_{\rm in}(Bad),
 \]
-The incoming side-prefix arc has target \(g(Bad)\), lies in this incoming
-side-region, and meets the terminal side-region exactly at that terminal gate:
+and the two open wedges meet only by closure at the gate:
 \[
+  \overline{V_{\rm in}(Bad)}\cap
+  \overline{U_{\rm term}(Bad)}=\{g(Bad)\},\qquad
+  V_{\rm in}(Bad)\cap U_{\rm term}(Bad)=\emptyset .
+\]
+The incoming side-prefix arc starts in the incoming side-region, has target
+\(g(Bad)\), and is otherwise contained in the incoming side-region:
+\[
+  s(C_{\rm in}(Bad))\in V_{\rm in}(Bad),\qquad
   t(C_{\rm in}(Bad))=g(Bad),\qquad
-  |C_{\rm in}(Bad)|\subseteq V_{\rm in}(Bad),
+  |C_{\rm in}(Bad)|\subseteq V_{\rm in}(Bad)\cup\{g(Bad)\}.
 \]
+Its carrier has the exact terminal-side contact
 \[
-  |C_{\rm in}(Bad)|\cap U_{\rm term}(Bad)=\{g(Bad)\}.
+  |C_{\rm in}(Bad)|\cap
+  \bigl(U_{\rm term}(Bad)\cup\{g(Bad)\}\bigr)=\{g(Bad)\},
 \]
-Moreover
+and
 \[
+  C_{\rm in}(Bad)^\circ\subseteq V_{\rm in}(Bad),\qquad
   C_{\rm in}(Bad)^\circ\cap(Old\cup Bad)=\emptyset,\qquad
   |C_{\rm in}(Bad)|\cap Q_x=\emptyset .
 \]
 Thus the terminal gate is not a free point chosen after the nonterminal prefix
 has already been built.  It comes with the actual adjacent side-prefix slot
 which the ordered finite-avoidance construction must use as its last
-nonterminal piece.
+nonterminal piece, and the adjacency is expressed by closure and carrier
+contacts rather than by asking two open wedges containing \(g(Bad)\) to have
+singleton intersection.
 
 Finally, the access datum includes the ordered terminal step needed after that
 same assigned \(U_{\rm term}(Bad)\) and \(g(Bad)\) have been reserved
 throughout the preceding finite-avoidance construction.  Let
 \(Bad\subseteq\mathbb R^2\) be finite, and let \(R_{\mathrm{fin}}\) and
-\(R_{\mathrm{term}}\) be compact reserved sets.
-Assume
+\(R_{\mathrm{term}}\) be compact reserved sets.  Assume
 \[
-  U_{\rm term}(Bad)\cap(Old\cup Bad\cup R_{\mathrm{fin}})=\emptyset ,
+  \bigl(U_{\rm term}(Bad)\cup\{g(Bad)\}\bigr)\cap
+  (Old\cup Bad\cup R_{\mathrm{fin}})=\emptyset ,
 \]
 and
 \[
-  U_{\rm term}(Bad)\cap R_{\mathrm{term}}=\{g(Bad)\},\qquad
+  \bigl(U_{\rm term}(Bad)\cup\{g(Bad)\}\bigr)\cap
+  R_{\mathrm{term}}=\{g(Bad)\},\qquad
   Q_x\cap R_{\mathrm{term}}=\emptyset .
 \]
 Then there are polygonal arcs \(C\), \(T^-\), and \(T^+\), and a point
 \(\omega\), such that
 \[
-  s(C)=g(Bad),\qquad t(C)=s(T^-),\qquad |C|\subseteq U_{\rm term}(Bad),\qquad
+  s(C)=g(Bad),\qquad t(C)=s(T^-),\qquad
+  |C|\subseteq U_{\rm term}(Bad)\cup\{g(Bad)\},\qquad
+  C^\circ\subseteq U_{\rm term}(Bad),
+\]
+\[
   |C|\cap R_{\mathrm{fin}}=\emptyset,\qquad
+  |C|\cap R_{\mathrm{term}}=\{g(Bad)\},\qquad
+  |C|\cap |C_{\rm in}(Bad)|=\{g(Bad)\},\qquad
   C^\circ\cap(Old\cup Bad)=\emptyset,
 \]
 \[
@@ -98,8 +125,9 @@ Then there are polygonal arcs \(C\), \(T^-\), and \(T^+\), and a point
 \]
 The terminal arcs themselves satisfy
 \[
-  s(T^-)\in\Delta_x\setminus Q_x,\qquad
-  s(T^-)\notin Old\cup Bad,\qquad t(T^-)=\omega,
+  s(T^-)\in\Delta_x,\qquad s(T^-)\in U_{\rm term}(Bad),\qquad
+  s(T^-)\notin Q_x,\qquad s(T^-)\notin Old\cup Bad,\qquad
+  t(T^-)=\omega,
 \]
 \[
   s(T^+)=\omega,\qquad t(T^+)=y,\qquad
@@ -118,8 +146,9 @@ and
 Thus the access datum does not merely choose two endpoint points: it supplies
 the final side-prefix piece, the terminal side arc, and the terminal connector
 as one ordered terminal event.  The compact set \(R_{\mathrm{fin}}\) is kept
-away from the final prefix piece, while \(R_{\mathrm{term}}\) is kept away
-from both terminal arcs; this distinction allows the final prefix piece to
-meet its immediate predecessor at the incoming gate while the terminal arcs
-remain disjoint from all earlier prefix pieces.
+away from the final prefix piece, while \(R_{\mathrm{term}}\) meets that piece
+only at the incoming boundary gate and is kept away from both terminal arcs.
+This distinction allows the final prefix piece to meet its immediate
+predecessor at \(g(Bad)\) while the terminal arcs remain disjoint from all
+earlier prefix pieces.
 \end{definition}

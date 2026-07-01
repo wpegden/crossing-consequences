@@ -38,7 +38,11 @@ structure TerminalSectorAccess
               (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
               terminalRegion Bad ∩ (Old ∪ Bad) =
                 (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
-                terminalGate Bad ∈ terminalRegion Bad
+                terminalGate Bad ∈ DeltaX ∧
+                  terminalGate Bad ∉ Qx ∧
+                    terminalGate Bad ∉ Old ∪ Bad ∧
+                      terminalGate Bad ∈ closure (terminalRegion Bad) ∧
+                        terminalGate Bad ∉ terminalRegion Bad
   incomingRegion :
     Set (EuclideanSpace ℝ (Fin 2)) → Set (EuclideanSpace ℝ (Fin 2))
   incomingPrefix :
@@ -52,26 +56,47 @@ structure TerminalSectorAccess
               (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
               incomingRegion Bad ∩ (Old ∪ Bad) =
                 (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
-                incomingRegion Bad ∩ terminalRegion Bad =
-                  ({terminalGate Bad} :
-                    Set (EuclideanSpace ℝ (Fin 2))) ∧
-                  (incomingPrefix Bad).target = terminalGate Bad ∧
-                    (incomingPrefix Bad).carrier ⊆ incomingRegion Bad ∧
-                      (incomingPrefix Bad).carrier ∩ terminalRegion Bad =
-                        ({terminalGate Bad} :
-                          Set (EuclideanSpace ℝ (Fin 2))) ∧
-                        (incomingPrefix Bad).relativeInterior ∩ (Old ∪ Bad) =
-                          (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
-                          (incomingPrefix Bad).carrier ∩ Qx =
-                            (∅ : Set (EuclideanSpace ℝ (Fin 2)))
+                terminalGate Bad ∈ closure (incomingRegion Bad) ∧
+                  terminalGate Bad ∉ incomingRegion Bad ∧
+                    closure (incomingRegion Bad) ∩
+                        closure (terminalRegion Bad) =
+                      ({terminalGate Bad} :
+                        Set (EuclideanSpace ℝ (Fin 2))) ∧
+                      incomingRegion Bad ∩ terminalRegion Bad =
+                        (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                      (incomingPrefix Bad).source ∈ incomingRegion Bad ∧
+                        (incomingPrefix Bad).target = terminalGate Bad ∧
+                          (incomingPrefix Bad).carrier ⊆
+                            incomingRegion Bad ∪
+                              ({terminalGate Bad} :
+                                Set (EuclideanSpace ℝ (Fin 2))) ∧
+                            (incomingPrefix Bad).carrier ∩
+                                (terminalRegion Bad ∪
+                                  ({terminalGate Bad} :
+                                    Set (EuclideanSpace ℝ (Fin 2)))) =
+                              ({terminalGate Bad} :
+                                Set (EuclideanSpace ℝ (Fin 2))) ∧
+                              (incomingPrefix Bad).relativeInterior ⊆
+                                incomingRegion Bad ∧
+                                (incomingPrefix Bad).relativeInterior ∩
+                                    (Old ∪ Bad) =
+                                  (∅ :
+                                    Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                  (incomingPrefix Bad).carrier ∩ Qx =
+                                    (∅ : Set (EuclideanSpace ℝ (Fin 2)))
   choose_terminal_step :
     ∀ (Bad FinalReserved TerminalReserved : Set (EuclideanSpace ℝ (Fin 2))),
       Set.Finite Bad →
         IsCompact FinalReserved →
           IsCompact TerminalReserved →
-            terminalRegion Bad ∩ (Old ∪ Bad ∪ FinalReserved) =
+            (terminalRegion Bad ∪
+                ({terminalGate Bad} :
+                  Set (EuclideanSpace ℝ (Fin 2)))) ∩
+                (Old ∪ Bad ∪ FinalReserved) =
                 (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
-              terminalRegion Bad ∩ TerminalReserved =
+              (terminalRegion Bad ∪
+                  ({terminalGate Bad} :
+                    Set (EuclideanSpace ℝ (Fin 2)))) ∩ TerminalReserved =
                   ({terminalGate Bad} : Set (EuclideanSpace ℝ (Fin 2))) →
                 Qx ∩ TerminalReserved =
                     (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
@@ -79,11 +104,23 @@ structure TerminalSectorAccess
                       ∃ omega : EuclideanSpace ℝ (Fin 2),
                         finalPrefix.source = terminalGate Bad ∧
                           finalPrefix.target = terminalSide.source ∧
-                            finalPrefix.carrier ⊆ terminalRegion Bad ∧
-                              Disjoint finalPrefix.carrier FinalReserved ∧
-                                finalPrefix.relativeInterior ∩ (Old ∪ Bad) =
-                                  (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
-                                  finalPrefix.carrier ∩ terminalSide.carrier =
+                            finalPrefix.carrier ⊆
+                              terminalRegion Bad ∪
+                                ({terminalGate Bad} :
+                                  Set (EuclideanSpace ℝ (Fin 2))) ∧
+                              finalPrefix.relativeInterior ⊆
+                                terminalRegion Bad ∧
+                                Disjoint finalPrefix.carrier FinalReserved ∧
+                                  finalPrefix.carrier ∩ TerminalReserved =
+                                    ({terminalGate Bad} :
+                                      Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                    finalPrefix.carrier ∩
+                                        (incomingPrefix Bad).carrier =
+                                      ({terminalGate Bad} :
+                                        Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                      finalPrefix.relativeInterior ∩ (Old ∪ Bad) =
+                                        (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                      finalPrefix.carrier ∩ terminalSide.carrier =
                                     ({terminalSide.source} :
                                       Set (EuclideanSpace ℝ (Fin 2))) ∧
                                     Disjoint TerminalReserved
@@ -93,6 +130,8 @@ structure TerminalSectorAccess
                                         Disjoint TerminalReserved
                                           terminalConnector.carrier ∧
                                           terminalSide.source ∈ DeltaX ∧
+                                            terminalSide.source ∈
+                                              terminalRegion Bad ∧
                                             terminalSide.source ∉ Qx ∧
                                               terminalSide.source ∉ Old ∪ Bad ∧
                                                 terminalSide.target = omega ∧

@@ -70,15 +70,17 @@ the sense of \(\noderef{TerminalSectorAccess}\), for
 \]
 and \(y=t(B^+)\).  Thus, once the finite bad set is fixed and before the
 nonterminal prefix is closed, the access datum supplies a terminal side-region
-and incoming gate, together with the adjacent incoming side-region and the
-incoming side-prefix arc whose target is that gate.  This arc is the last
-nonterminal side-prefix piece.  After the preceding prefix carriers have been
-reserved with this terminal region and \(Q_x\) kept out of all earlier choices,
-the same access datum supplies the final prefix piece, the terminal side arc
+and boundary incoming gate, together with the adjacent incoming side-region and
+the incoming side-prefix arc whose target is that gate.  This arc is the last
+nonterminal side-prefix piece, and its exact contact with the terminal side is
+recorded as a carrier-level singleton at the boundary gate.  After the
+preceding prefix carriers have been reserved with this terminal region
+together with the gate and with \(Q_x\) kept out of all earlier choices, the
+same access datum supplies the final prefix piece, the terminal side arc
 entering \(Q_x\), and the terminal connector to \(y\) as one ordered event.
 It records the required compact disjointness from previous prefix carriers and
-the required intersections between the incoming side-prefix arc, the final
-prefix piece, and the terminal arcs.
+the required carrier intersections between the incoming side-prefix arc, the
+final prefix piece, and the terminal arcs.
 Then there is an endpoint side-prefix attachment in the sense of
 \(\noderef{EndpointSidePrefixAttachment}\).
 \end{lemma}
@@ -136,27 +138,41 @@ arc for this finite set \(Z\).  The access datum gives
 \[
   U_{\rm term}\subseteq\Delta_x,\qquad
   U_{\rm term}\cap Q_x=\emptyset,\qquad
-  U_{\rm term}\cap(Old\cup Z)=\emptyset,\qquad
-  g\in U_{\rm term}.
+  U_{\rm term}\cap(Old\cup Z)=\emptyset,
+\]
+and it makes \(g\) a boundary gate of this terminal wedge:
+\[
+  g\in\Delta_x,\qquad g\notin Q_x,\qquad
+  g\notin Old\cup Z,\qquad
+  g\in\overline{U_{\rm term}},\qquad g\notin U_{\rm term}.
 \]
 It also gives
 \[
   V_{\rm in}\subseteq\Delta_x,\qquad
   V_{\rm in}\cap Q_x=\emptyset,\qquad
-  V_{\rm in}\cap(Old\cup Z)=\emptyset,\qquad
-  V_{\rm in}\cap U_{\rm term}=\{g\},
+  V_{\rm in}\cap(Old\cup Z)=\emptyset,
+\]
+with
+\[
+  g\in\overline{V_{\rm in}},\qquad g\notin V_{\rm in},\qquad
+  \overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\},\qquad
+  V_{\rm in}\cap U_{\rm term}=\emptyset,
 \]
 and
 \[
-  t(C_{\rm in})=g,\qquad |C_{\rm in}|\subseteq V_{\rm in},\qquad
-  |C_{\rm in}|\cap U_{\rm term}=\{g\},
+  s(C_{\rm in})\in V_{\rm in},\qquad
+  t(C_{\rm in})=g,\qquad
+  |C_{\rm in}|\subseteq V_{\rm in}\cup\{g\},\qquad
+  |C_{\rm in}|\cap(U_{\rm term}\cup\{g\})=\{g\},
 \]
-with \(C_{\rm in}^{\circ}\cap(Old\cup Z)=\emptyset\) and
+with \(C_{\rm in}^{\circ}\subseteq V_{\rm in}\),
+\(C_{\rm in}^{\circ}\cap(Old\cup Z)=\emptyset\), and
 \(|C_{\rm in}|\cap Q_x=\emptyset\).  The event list is refined so that
 \(C_{\rm in}\) is its last nonterminal side-collar slot.  Thus the last
-nonterminal target is the already chosen gate \(g\), and the adjacent
-nonterminal side-region and \(U_{\rm term}\) meet only at that gate.  This is
-exported by the access datum, not inferred after a prefix has been built.
+nonterminal target is the already chosen boundary gate \(g\), and the adjacent
+nonterminal side-region and terminal side-region have only the closure contact
+and carrier contact just displayed.  This is exported by the access datum,
+not inferred after a prefix has been built.
 Then shrink all side rectangles, bend sectors, crossing subdisks,
 \(V_{\rm in}\), \(U_{\rm term}\), and the terminal quadrant \(Q_x\)
 simultaneously.  The shrinkings use
@@ -165,11 +181,11 @@ simultaneously.  The shrinkings use
   |B|\cup |B^+|\cup R_\beta\cup H\cup Z
 \]
 and all nonadjacent reserved control pieces, with \(V_{\rm in}\),
-\(U_{\rm term}\), and \(Q_x\) included in the reserved terminal control
-family from the start.  Hence each local region is available only to the piece
-or block assigned to the corresponding event, the last nonterminal slot is the
-fixed arc \(C_{\rm in}\) with target \(g\), and nonadjacent regions are
-separated before any final polygonal arc is chosen.
+\(U_{\rm term}\cup\{g\}\), and \(Q_x\) included in the reserved terminal
+control family from the start.  Hence each local region is available only to
+the piece or block assigned to the corresponding event, the last nonterminal
+slot is the fixed arc \(C_{\rm in}\) with target \(g\), and nonadjacent
+regions are separated before any final polygonal arc is chosen.
 
 We choose the actual prefix pieces by induction over the ordered list
 \(\mathcal E\), except that the final nonterminal side-prefix piece is the
@@ -203,10 +219,11 @@ to \(C_\nu\) by this carrier containment.  Once \(C_\nu\) is accepted, its
 carrier is added to the forbidden family for all later nonadjacent choices.
 This is the finite-avoidance schedule for the nonterminal prefix up to
 \(C_{\rm in}\).  After the preceding stage reaches \(s(C_{\rm in})\), append
-\(C_{\rm in}\) itself; its carrier lies in \(V_{\rm in}\), its target is
-\(g\), its relative interior avoids \(Old\cup Z\), and it is disjoint from
-\(Q_x\), all by \(\noderef{TerminalSectorAccess}\).  We use this arcification
-step only for ordinary side-collar intervals, bend connectors, and the
+\(C_{\rm in}\) itself; its carrier lies in \(V_{\rm in}\cup\{g\}\), its
+target is \(g\), its relative interior lies in \(V_{\rm in}\) and avoids
+\(Old\cup Z\), and it is disjoint from \(Q_x\), all by
+\(\noderef{TerminalSectorAccess}\).  We use this arcification step only for
+ordinary side-collar intervals, bend connectors, and the
 nonmiddle same-\(\beta\) pieces \(L^-_p,I_p,O_p,L^+_p\); the marked
 non-\(R_\beta\) crossing connectors are constructed directly in their crossing
 disks below, \(C_{\rm in}\) is supplied by the terminal access datum, and the
@@ -326,10 +343,11 @@ The terminal event is chosen before the prefix list is closed.  The gate
 side-region \(V_{\rm in}\), and the incoming prefix arc \(C_{\rm in}\) are the
 ones fixed above by \(\noderef{TerminalSectorAccess}\), before the
 nonterminal induction started.  The nonterminal induction was then run with
-\(V_{\rm in}\), \(U_{\rm term}\), and \(Q_x\) in the reserved terminal control
-family, and with the stage before the incoming slot prescribed to end at
-\(s(C_{\rm in})\).  The incoming slot itself is \(C_{\rm in}\), whose target
-is \(g\) and whose carrier meets \(U_{\rm term}\) exactly in \(\{g\}\).
+\(V_{\rm in}\), \(U_{\rm term}\cup\{g\}\), and \(Q_x\) in the reserved
+terminal control family, and with the stage before the incoming slot
+prescribed to end at \(s(C_{\rm in})\).  The incoming slot itself is
+\(C_{\rm in}\), whose target is \(g\) and whose carrier meets
+\(U_{\rm term}\cup\{g\}\) exactly in \(\{g\}\).
 Thus, when all nonterminal events have been processed, the target of the last
 accepted nonterminal prefix piece is already the chosen point \(g\); this is
 an exported terminal-access datum used by the construction, not posterior
@@ -342,34 +360,40 @@ prefix pieces.  These are compact sets, since each prefix carrier is a finite
 union of compact segments and there are only finitely many previous pieces.
 The terminal-region and incoming-prefix clauses give
 \[
-  g\in U_{\rm term},\qquad
   U_{\rm term}\subseteq\Delta_x,\qquad
   U_{\rm term}\cap Q_x=\emptyset,\qquad
   U_{\rm term}\cap(Old\cup Z)=\emptyset .
 \]
+They make \(g\) the boundary gate:
+\[
+  g\in\Delta_x,\qquad g\notin Q_x,\qquad
+  g\notin Old\cup Z,\qquad
+  g\in\overline{U_{\rm term}},\qquad g\notin U_{\rm term}.
+\]
 They also give
 \[
-  |C_{\rm in}|\cap U_{\rm term}=\{g\},\qquad
+  |C_{\rm in}|\cap(U_{\rm term}\cup\{g\})=\{g\},\qquad
   |C_{\rm in}|\cap Q_x=\emptyset .
 \]
 The finite-avoidance induction adds the carrier of each accepted piece to the
 future forbidden family, except for the one consecutive gate by which the next
-piece is supposed to start or end.  Since \(U_{\rm term}\) was one of the
-reserved terminal control regions from the start, every prefix carrier before
-\(C_{\rm in}\) was chosen disjoint from \(U_{\rm term}\).  The immediate
-predecessor of the final terminal prefix piece is precisely \(C_{\rm in}\),
-and the access datum gives \(|C_{\rm in}|\cap U_{\rm term}=\{g\}\).
-Therefore the nonpredecessor union is disjoint from \(U_{\rm term}\), while
-the full previous-prefix union meets \(U_{\rm term}\) exactly at the planned
-terminal gate:
+piece is supposed to start or end.  Since \(U_{\rm term}\cup\{g\}\) was one
+of the reserved terminal control regions from the start, every prefix carrier
+before \(C_{\rm in}\) was chosen disjoint from \(U_{\rm term}\cup\{g\}\).
+The immediate predecessor of the final terminal prefix piece is precisely
+\(C_{\rm in}\), and the access datum gives
+\(|C_{\rm in}|\cap(U_{\rm term}\cup\{g\})=\{g\}\).  Therefore the
+nonpredecessor union is disjoint from \(U_{\rm term}\cup\{g\}\), while the
+full previous-prefix union meets \(U_{\rm term}\cup\{g\}\) exactly at the
+planned terminal gate:
 \[
-  U_{\rm term}\cap R_{\rm fin}=\emptyset,\qquad
-  U_{\rm term}\cap R_{\rm term}=\{g\}.
+  (U_{\rm term}\cup\{g\})\cap R_{\rm fin}=\emptyset,\qquad
+  (U_{\rm term}\cup\{g\})\cap R_{\rm term}=\{g\}.
 \]
 Combining the first equality with \(U_{\rm term}\cap(Old\cup Z)=\emptyset\)
-gives
+and \(g\notin Old\cup Z\) gives
 \[
-  U_{\rm term}\cap(Old\cup Z\cup R_{\rm fin})=\emptyset .
+  (U_{\rm term}\cup\{g\})\cap(Old\cup Z\cup R_{\rm fin})=\emptyset .
 \]
 Likewise \(Q_x\) was reserved throughout the same induction, and the incoming
 arc \(C_{\rm in}\) is disjoint from \(Q_x\) by
@@ -384,9 +408,9 @@ Now apply the ordered terminal-step field of
 \(\noderef{TerminalSectorAccess}\) with terminal side-region
 \(U_{\rm term}\), with \(Bad=Z\), with final-prefix reserved set
 \(R_{\rm fin}\), with terminal-arc reserved set \(R_{\rm term}\), and with the
-incoming gate \(g\in U_{\rm term}\).  The hypotheses just established are
-exactly the gate, disjointness, and reserved-set hypotheses of that field.  It
-returns a final prefix arc
+incoming boundary gate \(g\).  The hypotheses just established are exactly
+the boundary-gate, disjointness, and reserved-set hypotheses of that field.
+It returns a final prefix arc
 \(C_{\rm term}\), terminal arcs \(T^-\) and \(T^+\), and a point \(\omega\).
 Write
 \[
@@ -395,9 +419,12 @@ Write
 The access fields give
 \[
   s(C_{\rm term})=g,\qquad t(C_{\rm term})=z,\qquad
-  |C_{\rm term}|\subseteq U_{\rm term},
+  |C_{\rm term}|\subseteq U_{\rm term}\cup\{g\},\qquad
+  C_{\rm term}^{\circ}\subseteq U_{\rm term},
 \]
 \[
+  |C_{\rm term}|\cap R_{\rm term}=\{g\},\qquad
+  |C_{\rm term}|\cap |C_{\rm in}|=\{g\},\qquad
   |C_{\rm term}|\cap |T^-|=\{z\},\qquad
   R_{\rm term}\cap |T^-|=\emptyset,\qquad
   |C_{\rm term}|\cap |T^+|=\emptyset,\qquad
@@ -407,6 +434,7 @@ and \(C_{\rm term}\) is disjoint from \(R_{\rm fin}\) and has relative
 interior disjoint from \(Old\cup Z\).  The same ordered terminal step gives
 \[
   z\in\Delta_x\setminus Q_x,\qquad
+  z\in U_{\rm term},\qquad
   z\notin Old\cup Z,\qquad
   \omega\in Q_x,\qquad
   \omega\ne y,\qquad
@@ -445,9 +473,12 @@ was chosen with source equal to the previous target and with the earlier
 carrier forbidden except at that gate.  The join into the incoming terminal
 arc is the construction stage ending at \(s(C_{\rm in})\).  The final join
 into \(C_r\) is the terminal step: \(s(C_r)=g\), where \(g=t(C_{\rm in})\) by
-\(\noderef{TerminalSectorAccess}\), and \(C_{\rm in}\) meets
-\(U_{\rm term}\) only at \(g\), while \(|C_r|\subseteq U_{\rm term}\).  The
-four internal joins of a
+\(\noderef{TerminalSectorAccess}\), and the same terminal-step field gives
+the carrier-level contact
+\[
+  |C_{\rm in}|\cap |C_r|=\{g\}.
+\]
+The four internal joins of a
 same-\(\beta\) block are precisely
 \[
   |L^-_p|\cap |I_p|,\quad |I_p|\cap|\Gamma_p|,\quad

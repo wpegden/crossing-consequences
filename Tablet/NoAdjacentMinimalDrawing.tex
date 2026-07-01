@@ -124,56 +124,78 @@ except for the endpoint \(y\), which is not in either open segment and is not
 \(\omega\).  This proves the finite-point gate clause of
 \(\noderef{TerminalSectorAccess}\).
 
-Next fix a finite set \(Bad\).  Choose a still smaller open wedge
-\(U_{\rm term}\subseteq\Delta_x\setminus Q_x\), adjacent to the same selected
-side of the \(A\)-collar and to the same side of \(Q_x\).  Since the old
-drawing meets this free quadrant only at \(y\in Q_x\), and since \(Bad\) is
-finite, shrink \(U_{\rm term}\) away from the old set and away from every
-point of \(Bad\).  The wedge remains nonempty, so choose a point
-\(g\in U_{\rm term}\).  Then
+Next fix a finite set \(Bad\).  Work in a still smaller triangular
+neighbourhood inside the same free quadrant, outside \(Q_x\), adjacent to the
+selected side of the \(A\)-collar and to the side of \(Q_x\) whose closure
+contains \(x\).  Since the old drawing meets this free quadrant only at
+\(y\in Q_x\), and since \(Bad\) is finite, choose a boundary point
+\[
+  g\in\Delta_x\setminus\bigl(Q_x\cup(A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)
+\]
+on that small terminal interface, avoiding the finitely many bad points.
+Then choose two disjoint open triangular wedges \(V_{\rm in}\) and
+\(U_{\rm term}\), both contained in \(\Delta_x\setminus Q_x\), with vertex
+closure point \(g\), with \(V_{\rm in}\) on the incoming side-collar side and
+\(U_{\rm term}\) on the terminal side of the interface, and so small that
+both open wedges are disjoint from
+\[
+  (A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad .
+\]
+The wedges can be chosen with no common open point and with closure contact
+only at \(g\).  Thus
 \[
   U_{\rm term}\subseteq\Delta_x,\qquad
   U_{\rm term}\cap Q_x=\emptyset,\qquad
   U_{\rm term}\cap
     \bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)=\emptyset,
-  \qquad g\in U_{\rm term}.
 \]
-This proves the terminal-region and incoming-gate clause of
+\[
+  g\in\Delta_x,\qquad g\notin Q_x,\qquad
+  g\notin (A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad,
+\]
+and
+\[
+  g\in\overline{U_{\rm term}},\qquad g\notin U_{\rm term}.
+\]
+This proves the terminal-region and boundary-gate clause of
 \(\noderef{TerminalSectorAccess}\).  The point \(g\) is not chosen after a
 prefix exists; it is the boundary gate that the subsequent finite corridor
 construction will reserve as the target of its last nonterminal side piece.
 
-For the incoming-prefix clause, use the same local terminal picture.  On the
-selected side of the \(A\)-collar, choose a still smaller incoming
-side-region \(V_{\rm in}\subseteq\Delta_x\setminus Q_x\) adjacent to
-\(U_{\rm term}\), with common boundary reduced to the single gate \(g\).
-Because the old drawing enters the disk only along the \(A\)-branch and the
-outgoing \(f\)-branch, and because \(U_{\rm term}\) was chosen in the free
-quadrant between them, this incoming side-region can be taken in the side
-collar immediately before the terminal wedge.  Shrink it away from the old
-set and away from \(Bad\).  Then
+The same two-wedge choice proves the incoming-region part of the access
+datum.  We have
 \[
   V_{\rm in}\subseteq\Delta_x,\qquad
   V_{\rm in}\cap Q_x=\emptyset,\qquad
   V_{\rm in}\cap
     \bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)=\emptyset,
 \]
-and
 \[
-  V_{\rm in}\cap U_{\rm term}=\{g\}.
-\]
-Choose a point \(h\in V_{\rm in}\), \(h\ne g\), so close to \(g\) that the
-straight segment \([h,g]\) lies in \(V_{\rm in}\cup\{g\}\).  Avoiding the
-finitely many points of \(Bad\) and the finitely many old segment lines
-removes only finitely many choices of \(h\), so choose \(h\) with the open
-segment \((h,g)\) disjoint from the old set and from \(Bad\).  Let
-\(C_{\rm in}\) be the one-segment polygonal arc from \(h\) to \(g\).  Then
-\[
-  t(C_{\rm in})=g,\qquad |C_{\rm in}|\subseteq V_{\rm in},\qquad
-  |C_{\rm in}|\cap U_{\rm term}=\{g\},
+  g\in\overline{V_{\rm in}},\qquad g\notin V_{\rm in},
 \]
 and
 \[
+  \overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\},\qquad
+  V_{\rm in}\cap U_{\rm term}=\emptyset .
+\]
+Choose a point \(h\in V_{\rm in}\) so close to \(g\) that the straight
+segment \([h,g]\) lies in \(V_{\rm in}\cup\{g\}\).  Avoiding the finitely many
+points of \(Bad\) and the finitely many old segment lines removes only
+finitely many choices of \(h\), so choose \(h\) with the open segment
+\((h,g)\) disjoint from the old set and from \(Bad\).  Let \(C_{\rm in}\) be
+the one-segment polygonal arc from \(h\) to \(g\).  Then
+\[
+  s(C_{\rm in})=h\in V_{\rm in},\qquad
+  t(C_{\rm in})=g,\qquad
+  |C_{\rm in}|\subseteq V_{\rm in}\cup\{g\},
+\]
+and the closure separation of the two wedges gives the carrier contact
+\[
+  |C_{\rm in}|\cap(U_{\rm term}\cup\{g\})=\{g\}.
+\]
+Moreover
+\[
+  C_{\rm in}^{\circ}\subseteq V_{\rm in},\qquad
   C_{\rm in}^{\circ}\cap
     \bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)=\emptyset,\qquad
   |C_{\rm in}|\cap Q_x=\emptyset .
@@ -182,32 +204,37 @@ This proves the incoming side-prefix reachability clause of
 \(\noderef{TerminalSectorAccess}\).  In particular, the later ordered
 side-prefix construction is not asked to discover a terminal gate after the
 fact: its last nonterminal side-prefix slot is already the specific arc
-\(C_{\rm in}\) ending at \(g\), and the adjacent nonterminal region meets
-the terminal wedge only at that endpoint.
+\(C_{\rm in}\) ending at \(g\), and its contact with the terminal side wedge
+is exactly the boundary endpoint \(g\).
 
-For the ordered terminal-step clause, keep a finite set \(Bad\), and let
-\(U_{\rm term}\) and \(g\) be the terminal wedge and incoming gate assigned
-above for this \(Bad\).  Now fix compact reserved sets \(R_{\rm fin}\) and
+For the ordered terminal-step clause, keep the same finite set \(Bad\), and
+let \(U_{\rm term}\), \(V_{\rm in}\), \(g\), and \(C_{\rm in}\) be the data
+just assigned.  Now fix compact reserved sets \(R_{\rm fin}\) and
 \(R_{\rm term}\) satisfying
 \[
-  U_{\rm term}\cap
+  (U_{\rm term}\cup\{g\})\cap
     \bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\cup R_{\rm fin}\bigr)
     =\emptyset ,
 \]
 \[
-  U_{\rm term}\cap R_{\rm term}=\{g\},\qquad
+  (U_{\rm term}\cup\{g\})\cap R_{\rm term}=\{g\},\qquad
   Q_x\cap R_{\rm term}=\emptyset .
 \]
-Inside the open wedge \(U_{\rm term}\), choose a point \(z\ne g\) and a
-one- or two-segment polygonal arc \(C\) from \(g\) to \(z\) whose carrier lies
-in \(U_{\rm term}\).  Choose it so that, except for its source \(g\), it avoids
-the compact set \(R_{\rm term}\); this is possible because
-\(U_{\rm term}\cap R_{\rm term}=\{g\}\).  The displayed disjointness of
-\(U_{\rm term}\) from the old set, \(Bad\), and \(R_{\rm fin}\) then gives
+Choose a point \(z\in U_{\rm term}\) close enough to \(g\) that the straight
+segment \([g,z]\) has carrier in \(U_{\rm term}\cup\{g\}\) and relative
+interior in \(U_{\rm term}\).  Let \(C\) be the one-segment polygonal arc from
+\(g\) to \(z\).  The displayed reserved-set assumptions give
 \[
   |C|\cap R_{\rm fin}=\emptyset,\qquad
+  |C|\cap R_{\rm term}=\{g\},\qquad
   C^\circ\cap\bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)
   =\emptyset .
+\]
+Since \(|C|\subseteq U_{\rm term}\cup\{g\}\), while
+\(|C_{\rm in}|\subseteq V_{\rm in}\cup\{g\}\) and the two wedge closures meet
+only at \(g\), we also have
+\[
+  |C|\cap |C_{\rm in}|=\{g\}.
 \]
 Next choose \(\omega\in Q_x\), \(\omega\ne y\), avoiding \(Bad\) and avoiding
 every line through \(y\) and a point of \(Bad\), and so close to the side of
@@ -215,11 +242,11 @@ every line through \(y\) and a point of \(Bad\), and so close to the side of
 \([z,\omega]\) lies in \(\Delta_x\), meets \(Q_x\) only at \(\omega\), and its
 half-open part from \(z\) up to \(\omega\) lies in \(U_{\rm term}\) and avoids
 the already chosen compact arc \(C\) except at \(z\).  Since
-\(U_{\rm term}\cap R_{\rm term}=\{g\}\), \(z\ne g\), and
-\(Q_x\cap R_{\rm term}=\emptyset\), this segment is disjoint from
-\(R_{\rm term}\).  It also avoids the old set and \(Bad\), because its
-non-\(Q_x\) part lies in \(U_{\rm term}\) and \(\omega\) was chosen outside
-\(Bad\).
+\(U_{\rm term}\cap R_{\rm term}=\emptyset\) follows from the displayed
+reserved-set equality, and since \(Q_x\cap R_{\rm term}=\emptyset\), this
+segment is disjoint from \(R_{\rm term}\).  It also avoids the old set and
+\(Bad\), because its non-\(Q_x\) part lies in \(U_{\rm term}\) and
+\(\omega\) was chosen outside \(Bad\).
 
 Let \(T^-\) be the one-segment polygonal arc from \(z\) to \(\omega\), and let
 \(T^+\) be the one-segment polygonal arc from \(\omega\) to \(y\).  Convexity
@@ -227,12 +254,17 @@ of \(Q_x\) gives \(|T^+|\subseteq Q_x\).  By the choice of \(\omega\), the
 open segment \((\omega,y)\) avoids \(Bad\); and because \(Q_x\) meets the old
 drawing only at \(y\), it also avoids the old set.  The same containment in
 \(Q_x\), together with \(Q_x\cap R_{\rm term}=\emptyset\), makes \(T^+\)
-disjoint from \(R_{\rm term}\).  The choices above give
+disjoint from \(R_{\rm term}\).  Also
+\[
+  z=s(T^-)\in U_{\rm term}\subseteq\Delta_x,\qquad z\notin Q_x,\qquad
+  z\notin (A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad .
+\]
+The choices above give
 \[
   |C|\cap |T^-|=\{z\},\qquad |C|\cap |T^+|=\emptyset,
 \]
-and all remaining source, target, containment, \(Q_x\)-meeting, and
-old/bad-avoidance fields are exactly those listed in
+and all remaining source, target, containment, \(Q_x\)-meeting, reserved-set
+disjointness, and old/bad-avoidance fields are exactly those listed in
 \(\noderef{TerminalSectorAccess}\).  Thus the terminal sector satisfies
 \(\noderef{TerminalSectorAccess}\) for this old set and terminal point \(y\).
 Together with \(x,y\in\Delta_x\), \(B^+\subseteq\Delta_x\),
