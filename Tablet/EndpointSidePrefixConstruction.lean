@@ -97,12 +97,15 @@ lemma EndpointSidePrefixConstruction
                                                                 Set
                                                                   (EuclideanSpace ℝ
                                                                     (Fin 2)))))) →
-                                          Aarc.source ∈ StartSector →
-                                            StartSector ∩
+                                          IsOpen StartSector →
+                                            Convex ℝ StartSector →
+                                              Aarc.source ∈ closure StartSector →
+                                                Aarc.source ∉ StartSector →
+                                                  StartSector ∩
                                                   (Aarc.carrier ∪ Barc.carrier ∪
                                                     BplusArc.carrier ∪ Rbeta ∪
                                                       H ∪ Bad) =
-                                                ({Aarc.source} :
+                                                (∅ :
                                                   Set (EuclideanSpace ℝ (Fin 2))) →
                                               Aarc.target ∈ DeltaX →
                                                 BplusArc.target ∈ DeltaX →
@@ -131,10 +134,20 @@ lemma EndpointSidePrefixConstruction
                                                                         Rbeta ∪ H)
                                                                   DeltaX Qx
                                                                   BplusArc.target →
-                                                                Nonempty
-                                                                  (EndpointSidePrefixAttachment
+                                                                ∃ E :
+                                                                  EndpointSidePrefixAttachment
                                                                     Aarc Barc BplusArc
                                                                     Rbeta H Bad DeltaX Qx
-                                                                    K XA) := by
+                                                                    K XA,
+                                                                  (E.prefixPiece 0).source =
+                                                                      Aarc.source ∧
+                                                                    (E.prefixPiece 0).carrier ⊆
+                                                                        StartSector ∪
+                                                                          ({Aarc.source} :
+                                                                            Set
+                                                                              (EuclideanSpace ℝ
+                                                                                (Fin 2))) ∧
+                                                                      (E.prefixPiece 0).relativeInterior ⊆
+                                                                        StartSector := by
 -- BODY
   sorry

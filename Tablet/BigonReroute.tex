@@ -196,7 +196,7 @@ the ordered side-prefix construction.  For a point
 which the \(H\)-branch is the unreplaced \(\beta\)-tail; for
 \(p\in X_A\setminus R_\beta\), the local disk has no \(R_\beta\)-branch.  The
 support lemma \(\noderef{EndpointSidePrefixConstruction}\) takes these clean
-disk data, together with the initial sector and the terminal free quadrant,
+disk data, together with the initial boundary sector and the terminal free quadrant,
 and constructs one traversal-order prefix list.  In that list a
 non-\(R_\beta\) event contributes one crossing connector and one charged point,
 while a same-\(\beta\) event contributes the entire five-piece block
@@ -212,17 +212,33 @@ gate-avoidance, relative-interior, charge, and same-\(\beta\) index fields of
 the resulting endpoint side-prefix attachment by cases on that final ordered
 list.
 
-At the initial endpoint \(u_0\), ordinaryness gives the local free sector
+At the initial endpoint \(u_0\), ordinaryness gives the boundary free sector
 needed to start the ordered side-prefix corridor.  In a sufficiently small disk
-around \(u_0\), the finitely many incident edge germs are straight radial
-arcs; no two incident edges share an initial segment, and no nonincident edge
-or non-\(u\) vertex enters the disk.  On the side of \(A\) selected for the
-collar, choose the sector \(S_0\) adjacent to the \(A\)-germ and free of all
-other incident germs.  Shrinking once more away from the finite set \(Z\), we
-obtain an open set \(S_0\) with
+around \(u_0\), the incident edge germs are finitely many straight radial arcs.
+The definition of \(\noderef{OrdinaryPolygonalDrawing}\) gives injective vertex
+placement, excludes vertex images from edge interiors, and forbids two edge
+arcs from sharing a nondegenerate initial subarc.  Hence, after shrinking the
+disk, no nonincident edge portion and no non-\(u\) vertex image enters the disk,
+and the incident germs have distinct radial directions.  On the side of \(A\)
+selected for the collar, choose the open angular sector \(S_0\) adjacent to the
+\(A\)-germ, with the \(A\)-germ as a boundary ray rather than as part of the
+sector, and free of all other incident germs.  Shrinking the radius once more
+away from the finite set \(Z\) and the finitely many local control pieces gives
 \[
-  S_0\cap(A\cup B\cup B^+\cup R_\beta\cup H\cup Z)=\{u_0\}.
+  S_0\text{ open and convex},\qquad
+  u_0\in\overline{S_0},\qquad u_0\notin S_0,
 \]
+and
+\[
+  S_0\cap(A\cup B\cup B^+\cup R_\beta\cup H\cup Z)=\varnothing .
+\]
+This is the initial analogue of the terminal boundary-gate condition: the new
+arc is allowed to start at the boundary point \(u_0\), but the open sector
+itself contains no old drawing point and no bad point.  The first side-prefix
+piece will therefore have source \(u_0\), carrier in \(S_0\cup\{u_0\}\), and
+relative interior in \(S_0\); it no longer requires an impossible open
+neighbourhood of \(u_0\) whose intersection with the old arcs is only
+\(\{u_0\}\).
 At the terminal endpoint, (H7) supplies the convex free sector
 \(Q_x\subseteq\Delta_x\), with \(x\in\overline{Q_x}\), \(y\in Q_x\), with a
 point of \(Q_x\) other than \(y\), with \(x\notin Q_x\), and
@@ -243,16 +259,22 @@ side arc, and the connector to \(y\) with the required carrier-level
 disjointness.
 
 Now apply \(\noderef{EndpointSidePrefixConstruction}\) with the bad set equal
-to \(Z\).  Unpack the resulting endpoint side-prefix attachment, in the sense
-of \(\noderef{EndpointSidePrefixAttachment}\), as
+to \(Z\) and with the boundary initial sector \(S_0\) just constructed.  Unpack
+the resulting endpoint side-prefix attachment, in the sense of
+\(\noderef{EndpointSidePrefixAttachment}\), as
 \[
   C_0,\ldots,C_r,\qquad X_{\rm pre},\qquad
   \chi_{\rm pre},\qquad \omega,\qquad T^-,\qquad T^+ .
 \]
-Here the prefix list starts at \(u_0\), the last prefix piece ends at
-\(s(T^-)\), the consecutive prefix pieces meet exactly at their common
-endpoints, nonconsecutive prefix pieces are disjoint, all internal prefix
-gates avoid
+The same construction also returns the initial boundary-sector facts
+\[
+  s(C_0)=u_0,\qquad |C_0|\subseteq S_0\cup\{u_0\},\qquad
+  C_0^\circ\subseteq S_0 .
+\]
+Here the prefix list starts at \(u_0\), immediately leaves \(u_0\) through the
+open sector \(S_0\), the last prefix piece ends at \(s(T^-)\), the consecutive
+prefix pieces meet exactly at their common endpoints, nonconsecutive prefix
+pieces are disjoint, all internal prefix gates avoid
 \[
   A\cup B\cup B^+\cup R_\beta\cup H\cup Z,
 \]

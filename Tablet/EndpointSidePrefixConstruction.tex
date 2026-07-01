@@ -46,9 +46,16 @@ or \(p\notin R_\beta\) and
   B(p,\rho_p)\cap R_\beta=\varnothing .
 \]
 
-Assume also that \(S_0\) is an initial sector with \(s(A)\in S_0\) and
+Assume also that \(S_0\) is an open initial side sector on the selected side of
+the germ of \(A\), with \(s(A)\) as a boundary gate:
 \[
-  S_0\cap(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z)=\{s(A)\},
+  S_0\text{ is open and convex},\qquad
+  s(A)\in\overline{S_0},\qquad
+  s(A)\notin S_0,
+\]
+and
+\[
+  S_0\cap(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z)=\varnothing,
 \]
 and that the terminal disk and sector satisfy
 \[
@@ -82,7 +89,12 @@ It records the required compact disjointness from previous prefix carriers and
 the required carrier intersections between the incoming side-prefix arc, the
 final prefix piece, and the terminal arcs.
 Then there is an endpoint side-prefix attachment in the sense of
-\(\noderef{EndpointSidePrefixAttachment}\).
+\(\noderef{EndpointSidePrefixAttachment}\).  Moreover, if \(C_0\) is its first
+prefix piece, then
+\[
+  s(C_0)=s(A),\qquad |C_0|\subseteq S_0\cup\{s(A)\},\qquad
+  C_0^\circ\subseteq S_0 .
+\]
 \end{lemma}
 \begin{proof}
 Write
@@ -126,10 +138,13 @@ non-\(R_\beta\) crossing connector, a same-\(\beta\) five-piece bypass block,
 or the ordered terminal event that supplies the final prefix piece together
 with the two terminal arcs.
 
-The side of the collar is fixed once and for all by the initial sector
-\(S_0\) and the terminal sector \(Q_x\).  On the compact subarcs of \(A\) left
-after removing the control disks, apply \(\noderef{PolygonalArcCollar}\) on
-that side.  Before the induction chooses any nonterminal prefix piece, apply
+The side of the collar is fixed once and for all by the initial boundary sector
+\(S_0\) and the terminal sector \(Q_x\).  The open convex set \(S_0\) does not
+contain the endpoint \(u\); instead \(u\) is a boundary point of \(S_0\), and
+the first prefix piece is allowed to use \(u\) as its boundary source while all
+positive length immediately enters \(S_0\).  On the compact subarcs of \(A\)
+left after removing the control disks, apply \(\noderef{PolygonalArcCollar}\)
+on that side.  Before the induction chooses any nonterminal prefix piece, apply
 the terminal-region and incoming-prefix clauses of
 \(\noderef{TerminalSectorAccess}\) with \(Bad=Z\).  Write \(U_{\rm term}\),
 \(g\), \(V_{\rm in}\), and \(C_{\rm in}\) for the assigned terminal
@@ -230,16 +245,29 @@ disks below, \(C_{\rm in}\) is supplied by the terminal access datum, and the
 final terminal prefix piece is constructed by the terminal access datum at
 the terminal event.
 
-The initial event is handled inside \(S_0\).  Since \(S_0\) meets
+The initial event is handled as a boundary-gate event for \(S_0\).  Since
+\(S_0\) is open and convex, \(u\in\overline{S_0}\), and \(u\notin S_0\), choose
+the first side-strip gate \(g_0\in S_0\) so close to \(u\) that it avoids the
+finite reserved gate set and all later nonadjacent reserved control pieces.
+Convexity and the boundary condition imply that the short initial polygonal
+segment from \(u\) to \(g_0\) is contained in \(S_0\cup\{u\}\) and has relative
+interior in \(S_0\).  This one-segment path is a polygonal arc by
+\(\noderef{PolygonalArc}\).  Because \(S_0\) is disjoint from
 \[
   |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z
 \]
-only at \(u\), the first accepted piece has source \(u\), target the first
-side-strip gate, and relative interior disjoint from the old drawing and
-\(Z\).  Ordinary side-collar intervals and bend events are chosen by the same
-induction inside their shrunken side rectangles and bend sectors.  They start
-at the previous gate, end at the next gate, avoid every earlier nonadjacent
-piece, and have relative interiors disjoint from
+and \(g_0\in S_0\), this first internal gate is outside the old drawing and
+\(Z\).  Let \(C_0\) be this first accepted piece.  Then
+\[
+  s(C_0)=u,\qquad |C_0|\subseteq S_0\cup\{u\},\qquad
+  C_0^\circ\subseteq S_0 .
+\]
+In particular \(C_0^\circ\) is disjoint from the old drawing and \(Z\), while
+the boundary source \(u\) is the one permitted contact with the old arcs.
+Ordinary side-collar intervals and bend events are chosen by the same induction
+inside their shrunken side rectangles and bend sectors.  They start at the
+previous gate, end at the next gate, avoid every earlier nonadjacent piece, and
+have relative interiors disjoint from
 \[
   |A|\cup |B|\cup |B^+|\cup R_\beta\cup Z.
 \]
@@ -460,7 +488,13 @@ be the finite list obtained by concatenating, in traversal order, all
 one-piece ordinary and bend blocks, all non-\(R_\beta\) crossing connectors,
 all same-\(\beta\) five-piece blocks, the incoming terminal side-prefix arc
 \(C_{\rm in}\), and finally the terminal prefix piece \(C_{\rm term}\), which
-is \(C_r\).  We verify the fields of
+is \(C_r\).  The first piece in this list is the initial boundary-sector piece
+constructed in \(S_0\), so it satisfies
+\[
+  s(C_0)=u=s(A),\qquad |C_0|\subseteq S_0\cup\{u\},\qquad
+  C_0^\circ\subseteq S_0 .
+\]
+We verify the fields of
 \(\noderef{EndpointSidePrefixAttachment}\) by cases on this final list.
 
 The source field is the initial-sector choice \(s(C_0)=u=s(A)\), and the
@@ -600,6 +634,7 @@ Thus the data
   (C_0,\ldots,C_r),\quad X_{\rm pre},\quad \chi_{\rm pre},\quad
   \omega,\quad T^-,\quad T^+
 \]
-satisfy every field of \(\noderef{EndpointSidePrefixAttachment}\).  This is
-the required endpoint side-prefix attachment.
+satisfy every field of \(\noderef{EndpointSidePrefixAttachment}\).  Together
+with the displayed containment and relative-interior facts for \(C_0\), this is
+the required endpoint side-prefix attachment with boundary initial sector.
 \end{proof}
