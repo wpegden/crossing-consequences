@@ -125,7 +125,46 @@ lemma EndpointSectorCollarAttachment
                                                                     (∅ :
                                                                       Set
                                                                         (EuclideanSpace ℝ
-                                                                          (Fin 2)))) →
+                                                                          (Fin 2))) ∧
+                                                                    ∃ Incoming Outgoing :
+                                                                      PolygonalArc,
+                                                                      Incoming.target = a ∧
+                                                                        Outgoing.source = b ∧
+                                                                          Incoming.carrier ∩
+                                                                              U =
+                                                                            ({a} :
+                                                                              Set
+                                                                                (EuclideanSpace ℝ
+                                                                                  (Fin 2))) ∧
+                                                                            Outgoing.carrier ∩
+                                                                                U =
+                                                                              ({b} :
+                                                                                Set
+                                                                                  (EuclideanSpace ℝ
+                                                                                    (Fin 2))) ∧
+                                                                              Disjoint
+                                                                                Incoming.carrier
+                                                                                Outgoing.carrier ∧
+                                                                                Incoming.relativeInterior ∩
+                                                                                    (Aarc.carrier ∪
+                                                                                      Barc.carrier ∪
+                                                                                        BplusArc.carrier ∪
+                                                                                          Rbeta ∪ H ∪
+                                                                                            Bad) =
+                                                                                  (∅ :
+                                                                                    Set
+                                                                                      (EuclideanSpace ℝ
+                                                                                        (Fin 2))) ∧
+                                                                                  Outgoing.relativeInterior ∩
+                                                                                      (Aarc.carrier ∪
+                                                                                        Barc.carrier ∪
+                                                                                          BplusArc.carrier ∪
+                                                                                            Rbeta ∪ H ∪
+                                                                                              Bad) =
+                                                                                    (∅ :
+                                                                                      Set
+                                                                                        (EuclideanSpace ℝ
+                                                                                          (Fin 2)))) →
                                       Aarc.source ∈ StartSector →
                                           StartSector ∩
                                                 (Aarc.carrier ∪ Barc.carrier ∪

@@ -121,6 +121,25 @@ structure EndpointSidePrefixAttachment
                                 (Aarc.carrier ∪ Barc.carrier ∪
                                   BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
                               (∅ : Set (EuclideanSpace ℝ (Fin 2)))
+  same_beta_bypass_neighbor_joints :
+    ∀ p : EuclideanSpace ℝ (Fin 2),
+      p ∈ XA →
+        p ∈ Rbeta →
+          (prefixPiece (sameBetaBypassIndex p - 1)).target =
+            sameBetaBypassSource p ∧
+            (prefixPiece (sameBetaBypassIndex p + 1)).source =
+              sameBetaBypassTarget p ∧
+              (prefixPiece (sameBetaBypassIndex p - 1)).carrier ∩
+                  (prefixPiece (sameBetaBypassIndex p)).carrier =
+                ({sameBetaBypassSource p} :
+                  Set (EuclideanSpace ℝ (Fin 2))) ∧
+                (prefixPiece (sameBetaBypassIndex p)).carrier ∩
+                    (prefixPiece (sameBetaBypassIndex p + 1)).carrier =
+                  ({sameBetaBypassTarget p} :
+                    Set (EuclideanSpace ℝ (Fin 2))) ∧
+                  Disjoint
+                    (prefixPiece (sameBetaBypassIndex p - 1)).carrier
+                    (prefixPiece (sameBetaBypassIndex p + 1)).carrier
   terminal_source_mem_delta : terminalSide.source ∈ DeltaX
   terminal_source_not_mem_Q : terminalSide.source ∉ Qx
   terminal_source_avoid :

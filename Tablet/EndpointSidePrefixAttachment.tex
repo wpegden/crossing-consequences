@@ -44,9 +44,18 @@ and
   U_p\cap
   \bigl(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z\bigr)=\varnothing .
 \]
-Thus the same-\(\beta\) bypass is tied to the actual neighboring prefix pieces
-by its source and target ports and by a same-component certificate in the
-allowed local complement.
+The neighboring prefix pieces are recorded as part of the same datum:
+\[
+  t(C_{i_p-1})=a_p,\qquad s(C_{i_p+1})=b_p,
+\]
+\[
+  |C_{i_p-1}|\cap |C_{i_p}|=\{a_p\},\qquad
+  |C_{i_p}|\cap |C_{i_p+1}|=\{b_p\},
+\]
+and \(C_{i_p-1}\) is disjoint from \(C_{i_p+1}\).  Thus the
+same-\(\beta\) bypass is tied to the actual neighboring prefix pieces by its
+source and target ports, by the consecutive-intersection equalities, and by a
+same-component certificate in the allowed local complement.
 
 The terminal arc \(T^-\) starts at the target of \(C_r\), lies in
 \(\Delta_x\), starts outside \(Q_x\), and has source outside

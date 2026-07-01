@@ -197,11 +197,27 @@ shrinking away from all earlier control pieces, there is an open permitted set
   A\cup B\cup B^+\cup R_\beta\cup H\cup Z,
 \]
 and there is a connected component \(C_p\) of \(U_p\) containing two intended
-ports \(a_p,b_p\).  The incoming side-collar piece is ended at \(a_p\), the
-outgoing side-collar piece is begun at \(b_p\), and \(a_p\ne b_p\) because the
-two ports are chosen on distinct small gate segments.  Thus every
-\(p\in X_A\cap R_\beta\) has exactly the same-component bypass datum requested
-by \(\noderef{EndpointSectorCollarAttachment}\).  This datum is chosen before
+ports \(a_p,b_p\).  The same local collar choice also supplies the neighboring
+port pieces required by \(\noderef{EndpointSectorCollarAttachment}\).  Namely,
+the incoming side-collar piece \(I_p\) is trimmed to end at \(a_p\), and the
+outgoing side-collar piece \(O_p\) is trimmed to begin at \(b_p\).  The
+shrinking is done before any finite corridor pieces are listed and while all
+previously chosen compact pieces are treated as forbidden.  Consequently
+\[
+  t(I_p)=a_p,\qquad s(O_p)=b_p,\qquad
+  |I_p|\cap U_p=\{a_p\},\qquad |O_p|\cap U_p=\{b_p\},
+\]
+\[
+  |I_p|\cap |O_p|=\varnothing,
+\]
+and the relative interiors of \(I_p\) and \(O_p\) avoid
+\[
+  A\cup B\cup B^+\cup R_\beta\cup H\cup Z .
+\]
+The ports are distinct because they are chosen on distinct small gate
+segments.  Thus every \(p\in X_A\cap R_\beta\) has exactly the
+same-component and port-to-prefix attachment datum requested by
+\(\noderef{EndpointSectorCollarAttachment}\).  This datum is chosen before
 the finite corridor pieces are listed, so the eventual bypass arc is attached
 to its neighboring prefix pieces rather than being an isolated afterthought.
 
