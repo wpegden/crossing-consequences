@@ -46,7 +46,8 @@ the same endpoint.
 
 The access datum also records the reachability and adjacency datum for that
 boundary gate.  For the same finite set \(Bad\), it gives an open incoming
-side-region \(V_{\rm in}(Bad)\) and a polygonal arc \(C_{\rm in}(Bad)\).
+side-region \(V_{\rm in}(Bad)\), a predecessor side-collar arc
+\(P_{\rm in}(Bad)\), and an incoming side-collar arc \(C_{\rm in}(Bad)\).
 These are part of the already selected side-collar corridor, before the
 terminal step is taken.  They satisfy
 \[
@@ -64,7 +65,25 @@ and the two open wedges meet only by closure at the gate:
   \overline{U_{\rm term}(Bad)}=\{g(Bad)\},\qquad
   V_{\rm in}(Bad)\cap U_{\rm term}(Bad)=\emptyset .
 \]
-The incoming side-prefix arc starts in the incoming side-region, has target
+Write \(h(Bad)=s(C_{\rm in}(Bad))\).  The predecessor side-collar arc is the
+actual last approach slot before \(C_{\rm in}(Bad)\): it starts at the
+previous terminal-side gate, ends at \(h(Bad)\), and stays in the incoming
+side-region,
+\[
+  s(P_{\rm in}(Bad))\in V_{\rm in}(Bad),\qquad
+  t(P_{\rm in}(Bad))=h(Bad),\qquad
+  |P_{\rm in}(Bad)|\subseteq V_{\rm in}(Bad),
+\]
+\[
+  P_{\rm in}(Bad)^\circ\subseteq V_{\rm in}(Bad),\qquad
+  P_{\rm in}(Bad)^\circ\cap(Old\cup Bad)=\emptyset,\qquad
+  |P_{\rm in}(Bad)|\cap Q_x=\emptyset .
+\]
+It meets the incoming arc only at their common gate:
+\[
+  |P_{\rm in}(Bad)|\cap|C_{\rm in}(Bad)|=\{h(Bad)\}.
+\]
+The incoming side-prefix arc then starts at this reachable gate, has target
 \(g(Bad)\), and is otherwise contained in the incoming side-region:
 \[
   s(C_{\rm in}(Bad))\in V_{\rm in}(Bad),\qquad
@@ -83,11 +102,14 @@ and
   |C_{\rm in}(Bad)|\cap Q_x=\emptyset .
 \]
 Thus the terminal gate is not a free point chosen after the nonterminal prefix
-has already been built.  It comes with the actual adjacent side-prefix slot
-which the ordered finite-avoidance construction must use as its last
-nonterminal piece, and the adjacency is expressed by closure and carrier
-contacts rather than by asking two open wedges containing \(g(Bad)\) to have
-singleton intersection.
+has already been built.  It comes with the actual predecessor side-collar slot
+from the previous terminal-side gate to \(s(C_{\rm in}(Bad))\), followed by
+the adjacent incoming side-prefix slot from \(s(C_{\rm in}(Bad))\) to
+\(g(Bad)\).  The ordered finite-avoidance construction reaches
+\(s(P_{\rm in}(Bad))\), appends \(P_{\rm in}(Bad)\), then appends
+\(C_{\rm in}(Bad)\); the adjacency to the terminal side is expressed by
+closure and carrier contacts rather than by asking two open wedges containing
+\(g(Bad)\) to have singleton intersection.
 
 Finally, the access datum includes the ordered terminal step needed after that
 same assigned \(U_{\rm term}(Bad)\) and \(g(Bad)\) have been reserved

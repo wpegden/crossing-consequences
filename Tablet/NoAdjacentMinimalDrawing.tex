@@ -160,7 +160,8 @@ and
 This proves the terminal-region and boundary-gate clause of
 \(\noderef{TerminalSectorAccess}\).  The point \(g\) is not chosen after a
 prefix exists; it is the boundary gate that the subsequent finite corridor
-construction will reserve as the target of its last nonterminal side piece.
+construction will reach by first appending a predecessor side-collar slot and
+then an incoming side-collar slot.
 
 The same two-wedge choice proves the incoming-region part of the access
 datum.  We have
@@ -178,12 +179,32 @@ and
   \overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\},\qquad
   V_{\rm in}\cap U_{\rm term}=\emptyset .
 \]
-Choose a point \(h\in V_{\rm in}\) so close to \(g\) that the straight
-segment \([h,g]\) lies in \(V_{\rm in}\cup\{g\}\).  Avoiding the finitely many
-points of \(Bad\) and the finitely many old segment lines removes only
-finitely many choices of \(h\), so choose \(h\) with the open segment
-\((h,g)\) disjoint from the old set and from \(Bad\).  Let \(C_{\rm in}\) be
-the one-segment polygonal arc from \(h\) to \(g\).  Then
+Choose two points \(k,h\in V_{\rm in}\) on a short polygonal ray aimed at
+\(g\), in the order \(k,h,g\), so close to \(g\) that the straight segment
+\([k,h]\) lies in \(V_{\rm in}\), the segment \([h,g]\) lies in
+\(V_{\rm in}\cup\{g\}\), and the two segments meet exactly at \(h\).
+Avoiding the finitely many points of \(Bad\) and the finitely many old
+segment lines removes only finitely many choices of this short ray, so choose
+it with the open segments \((k,h)\) and \((h,g)\) disjoint from the old set
+and from \(Bad\).  Let \(P_{\rm in}\) be the one-segment polygonal arc from
+\(k\) to \(h\), and let \(C_{\rm in}\) be the one-segment polygonal arc from
+\(h\) to \(g\).  Then
+\[
+  s(P_{\rm in})=k\in V_{\rm in},\qquad
+  t(P_{\rm in})=h=s(C_{\rm in}),\qquad
+  |P_{\rm in}|\subseteq V_{\rm in},
+\]
+\[
+  P_{\rm in}^{\circ}\subseteq V_{\rm in},\qquad
+  P_{\rm in}^{\circ}\cap
+    \bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)=\emptyset,\qquad
+  |P_{\rm in}|\cap Q_x=\emptyset,
+\]
+and
+\[
+  |P_{\rm in}|\cap |C_{\rm in}|=\{h\}=\{s(C_{\rm in})\}.
+\]
+Also
 \[
   s(C_{\rm in})=h\in V_{\rm in},\qquad
   t(C_{\rm in})=g,\qquad
@@ -203,13 +224,16 @@ Moreover
 This proves the incoming side-prefix reachability clause of
 \(\noderef{TerminalSectorAccess}\).  In particular, the later ordered
 side-prefix construction is not asked to discover a terminal gate after the
-fact: its last nonterminal side-prefix slot is already the specific arc
-\(C_{\rm in}\) ending at \(g\), and its contact with the terminal side wedge
-is exactly the boundary endpoint \(g\).
+fact or to guess how to reach the source of the incoming arc: it reaches
+\(s(P_{\rm in})\), then uses the specific predecessor arc \(P_{\rm in}\) and
+the specific incoming arc \(C_{\rm in}\) ending at \(g\).  The contact between
+these two slots is exactly \(\{s(C_{\rm in})\}\), and the contact with the
+terminal side wedge is exactly the boundary endpoint \(g\).
 
 For the ordered terminal-step clause, keep the same finite set \(Bad\), and
-let \(U_{\rm term}\), \(V_{\rm in}\), \(g\), and \(C_{\rm in}\) be the data
-just assigned.  Now fix compact reserved sets \(R_{\rm fin}\) and
+let \(U_{\rm term}\), \(V_{\rm in}\), \(g\), \(P_{\rm in}\), and
+\(C_{\rm in}\) be the data just assigned.  Now fix compact reserved sets
+\(R_{\rm fin}\) and
 \(R_{\rm term}\) satisfying
 \[
   (U_{\rm term}\cup\{g\})\cap
