@@ -181,54 +181,28 @@ each point of \(X_A\) has the required disk model: the unique \(K\)-segment is
 identified as the \(R_\beta\)-branch precisely in the same-\(\beta\) case, and
 the non-\(R_\beta\) case contains no \(R_\beta\)-branch at all.
 
-We also supply the certified same-component bypass-port data required for
-contacts with the unreplaced \(\beta\)-tail, but this data is not a consequence
-of the pendant-arc crossing-elimination lemma.  It is selected directly from
-the same ordered collar construction along \(A\).  Fix
-\(p\in X_A\cap R_\beta\).  The local disk at \(p\) has the transverse diameter
-model described above: one diameter is the \(A\)-branch and the other is the
-unreplaced \(\beta\)-tail.  After the side of the \(A\)-collar has been fixed,
-put this disk into the traversal-order event list before choosing any final
-corridor piece.  Reserve a small neighbourhood of the intended same-\(\beta\)
-detour and shrink it, using \(\noderef{PositiveSeparation}\), away from
+At this point no independent same-\(\beta\) port shell remains to be supplied.
+The clean local classification just proved is exactly the local input used by
+the ordered side-prefix construction.  For a point
+\(p\in X_A\cap R_\beta\), the local disk has the transverse diameter model in
+which the \(H\)-branch is the unreplaced \(\beta\)-tail; for
+\(p\in X_A\setminus R_\beta\), the local disk has no \(R_\beta\)-branch.  The
+support lemma \(\noderef{EndpointSidePrefixConstruction}\) takes these clean
+disk data, together with the initial sector and the terminal free quadrant,
+and constructs one traversal-order prefix list.  In that list a
+non-\(R_\beta\) event contributes one crossing connector and one charged point,
+while a same-\(\beta\) event contributes the entire five-piece block
 \[
-  A\cup B\cup B^+\cup R_\beta\cup H\cup Z
+  L^-_p,\ I_p,\ \Gamma_p,\ O_p,\ L^+_p
 \]
-and away from every previously reserved nonadjacent control piece.  The
-remaining permitted open set is denoted \(U_p\).  Its component \(C_p\) contains
-the two ports \(a_p,b_p\) where the detour will leave and re-enter the local
-side-collar pieces; these ports are distinct because they lie on distinct
-small gate segments.
-
-The same event choice trims the four neighbouring side-collar pieces in the
-ordered prefix: \(L^-_p\) is the last ordinary piece before the disk,
-\(I_p\) runs from the first outer splice gate to \(a_p\), \(O_p\) runs from
-\(b_p\) to the second outer splice gate, and \(L^+_p\) is the first ordinary
-piece after the disk.  All four are chosen before the global list is closed,
-and all later choices treat their carriers as forbidden except at the intended
-next gate.  Thus
-\[
-  t(L^-_p)=s(I_p),\qquad t(I_p)=a_p,\qquad
-  s(O_p)=b_p,\qquad t(O_p)=s(L^+_p),
-\]
-\[
-  |L^-_p|\cap |I_p|=\{s(I_p)\},\qquad
-  |I_p|\cap U_p=\{a_p\},\qquad |O_p|\cap U_p=\{b_p\},
-\]
-\[
-  |O_p|\cap |L^+_p|=\{t(O_p)\},\qquad
-  |L^-_p|\cap U_p=\varnothing,\qquad |L^+_p|\cap U_p=\varnothing.
-\]
-The finite shrinkings also ensure that every nonconsecutive pair among
-\(L^-_p,I_p,O_p,L^+_p\) is disjoint, that the two outer splice gates avoid
-\[
-  A\cup B\cup B^+\cup R_\beta\cup H\cup Z,
-\]
-and that the relative interiors of the four pieces avoid this same set.  Hence
-each \(p\in X_A\cap R_\beta\) has the same-component and port-to-prefix
-attachment datum requested by \(\noderef{EndpointSectorCollarAttachment}\),
-chosen as part of the single traversal-order prefix rather than as a later
-independent shell.
+at the moment the event is reached.  The middle arc \(\Gamma_p\) is the
+same-component bypass, but the neighboring pieces and both outer joins are
+ordinary consecutive pieces of the same global list; they are not later
+existential data attached to an already chosen prefix.  The same lemma checks
+the source, target, consecutive-meeting, nonconsecutive-disjointness,
+gate-avoidance, relative-interior, charge, and same-\(\beta\) index fields of
+the resulting endpoint side-prefix attachment by cases on that final ordered
+list.
 
 At the initial endpoint \(u_0\), ordinaryness gives the local free sector
 needed by the endpoint-sector corridor lemma.  In a sufficiently small disk

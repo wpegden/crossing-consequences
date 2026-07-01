@@ -1,9 +1,10 @@
 import Tablet.BigonCorridorSideCopy
 import Tablet.EndpointSectorCollarAttachment
 import Tablet.EndpointSidePrefixAttachment
+import Tablet.EndpointSidePrefixConstruction
 import Tablet.FinitePolygonalSet
 import Tablet.OrdinaryPolygonalDrawing
-import Tablet.PositiveSeparation
+import Tablet.PolygonalArc
 
 open Classical
 noncomputable section

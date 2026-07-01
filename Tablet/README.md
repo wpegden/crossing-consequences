@@ -28,6 +28,7 @@
 | EndpointSectorCollarAttachment | proof | Endpoint-sector collar attachment | open |
 | EndpointSectorSideCorridor | definition | - | closed |
 | EndpointSidePrefixAttachment | definition | - | closed |
+| EndpointSidePrefixConstruction | proof | Ordered endpoint side-prefix construction | open |
 | EveryFaceIncidentDart | proof | - | open |
 | FaceDegreeLowerBound | proof | - | open |
 | FinitePolygonalPerturbation | proof | - | open |
@@ -88,4 +89,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 30/83 closed
+**Summary:** 30/84 closed
