@@ -2,6 +2,13 @@ import Tablet.SimpleClosedPolygonalCurve
 import Tablet.FinitePolygonalSet
 import Tablet.PolygonalPathInGeneralPosition
 import Tablet.PolygonalPathIntersectionMultiplicity
+import Tablet.CyclicCurvePresentation
+import Tablet.CyclicCurvePresentationIntersectionMultiplicity
+import Tablet.CyclicPresentationTriangleGeneralPosition
+import Tablet.FinitePolygonalSetCyclicCurvePresentation
+import Tablet.PolygonalPathMultiplicityCyclicPresentation
+import Tablet.TriangleBoundaryCyclicIntersectionMultiplicity
+import Tablet.TriangleBoundaryEvenIntersections
 
 open Classical
 noncomputable section

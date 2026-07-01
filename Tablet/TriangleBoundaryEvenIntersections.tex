@@ -1,0 +1,54 @@
+\begin{lemma}
+Let \(R\) be a cyclic curve presentation, and let \(T\) be a nondegenerate
+triangle with vertices \(z,a,b\).  If \(R\) is in general position with the
+boundary of \(T\), then the triangle-boundary cyclic intersection
+multiplicity from
+\(\noderef{TriangleBoundaryCyclicIntersectionMultiplicity}\) is even.
+\end{lemma}
+\begin{proof}
+Use the cyclic successor in \(\noderef{CyclicCurvePresentation}\) to
+parametrize \(R\) by a circle.  Concretely, choose one cyclic vertex as a
+basepoint.  Since the successor is a single cycle on the finite vertex set,
+the sequence of successor iterates lists every cyclic vertex exactly once
+before returning to the basepoint.  Map the corresponding consecutive
+subintervals of the parameter circle linearly onto the successor segments of
+the presentation.
+
+Let \(U\) be the inverse image of the interior of the triangle \(T\) under
+this parametrization.  The triangle is nondegenerate, so its interior is open;
+hence \(U\) is an open subset of the circle.  By
+\(\noderef{CyclicPresentationTriangleGeneralPosition}\), no cyclic vertex
+maps to the triangle boundary and no triangle vertex lies on the carrier of
+\(R\).  The same general-position condition excludes overlaps of a successor
+segment with a side and makes every side intersection transverse.  Therefore
+the preimage of \(\partial T\) is a finite set, and every point in that
+preimage lies in the interior of exactly one parameter interval and maps to a
+relative-interior intersection of exactly one successor segment with exactly
+one side of \(T\).
+
+If the boundary preimage is empty, then the triangle-boundary multiplicity is
+zero, which is even.  Otherwise remove those finitely many boundary preimage
+points from the circle.  The complement is a finite disjoint union of open
+arcs.  On each such arc the parametrized path cannot cross the boundary of
+the triangle, so the image of the whole arc lies either in the interior of
+\(T\) or in the exterior of \(T\).  Thus \(U\) is the union of some of these
+open arcs.  Every open arc contained in \(U\) has exactly two endpoints on the
+circle, and both endpoints belong to the boundary preimage.  Conversely, by
+transversality, every boundary-preimage point is crossed from one side of
+\(\partial T\) to the other, so it is an endpoint of exactly one open arc of
+\(U\).  Hence the number of boundary-preimage points is twice the number of
+open arcs in \(U\).
+
+It remains to identify this parameter count with the stated multiplicity.
+Because no intersection occurs at a cyclic vertex or at a triangle vertex,
+and because overlaps are excluded, each boundary-preimage point corresponds
+to one and only one relative-interior intersection between a successor segment
+of \(R\) and one side of \(T\).  Repeated visits to the same geometric point
+at different parameters remain distinct preimage points and are counted as
+distinct successor-segment occurrences.  Finiteness and transversality ensure
+that the \(\texttt{Set.ncard}\) summands in
+\(\noderef{TriangleBoundaryCyclicIntersectionMultiplicity}\) are ordinary
+finite cardinalities.  Therefore that multiplicity is exactly the number of
+boundary-preimage points, which is twice the number of interior arcs and is
+even.
+\end{proof}

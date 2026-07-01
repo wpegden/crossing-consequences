@@ -6,21 +6,34 @@ multiplicity \(N(\Gamma,K)\) from
 \(\noderef{PolygonalPathIntersectionMultiplicity}\) is even.
 \end{lemma}
 \begin{proof}
-The finite polygonal presentation \(K\) supplies finitely many listed
-nondegenerate segments whose pairwise intersections occur only at listed
-points, by \(\noderef{FinitePolygonalSet}\).  Since \(K\) has the same carrier
-as the simple closed polygonal curve \(J\), these listed segments are a
-subdivision of the chosen polygonal curve.  General position in
-\(\noderef{PolygonalPathInGeneralPosition}\) says that no vertex of
-\(\Gamma\) lies on \(K\), no listed point of \(K\) lies on \(\Gamma\), no
-segment of \(\Gamma\) overlaps a listed segment of \(K\), and every
-relative-interior intersection is transverse and finite.  Thus
-\(N(\Gamma,K)\) is exactly the paper's intersection count over the chosen
-segment occurrences: repeated traversals by \(\Gamma\) remain separate
-summands, while endpoint contacts are excluded.
+Apply \(\noderef{FinitePolygonalSetCyclicCurvePresentation}\) to \(J\), \(K\),
+and the carrier equality \(K.carrier=J.carrier\).  We obtain a cyclic curve
+presentation \(R\) of \(J\) refined by \(K\).  By
+\(\noderef{CyclicCurvePresentation}\), the vertices of \(R\) are exactly the
+listed points of \(K\), the successor map is a single cyclic order, the
+successor segments have carrier \(J\), each successor segment lies in a listed
+segment of \(K\), and each listed segment of \(K\) is the union of the
+successor segments contained in it.  This is the missing passage from the
+unordered finite presentation \(K\) to the ordered closed polygonal traversal
+used in the paper.
+
+The comparison lemma
+\(\noderef{PolygonalPathMultiplicityCyclicPresentation}\), applied to the
+given general-position hypothesis
+\(\noderef{PolygonalPathInGeneralPosition}\), gives
+\[
+  N(\Gamma,K)=N(\Gamma,R),
+\]
+where the right-hand side is the occurrence count of
+\(\noderef{CyclicCurvePresentationIntersectionMultiplicity}\).  In that
+comparison, the listed points of \(K\) and the vertices of \(\Gamma\) do not
+contribute, every counted meeting is a finite transverse relative-interior
+meeting, and the totalized \(\texttt{Set.ncard}\) convention agrees with the
+ordinary finite count.  It is therefore enough to prove that \(N(\Gamma,R)\)
+is even.
 
 Remove zero-length pieces from the polygonal decomposition of \(\Gamma\).  If
-no nondegenerate piece remains, every summand in \(N(\Gamma,K)\) is zero and
+no nondegenerate piece remains, every summand in \(N(\Gamma,R)\) is zero and
 the result is immediate.  Otherwise write the remaining closed cyclic list of
 vertices as
 \[
@@ -30,35 +43,57 @@ with each segment \([a_i,a_{i+1}]\) nondegenerate and with repeated visits to
 the same geometric point kept as repeated entries in the list.
 
 Choose a point \(z\) outside the finite union of forbidden points and lines
-used in the paper: \(z\) is not on \(K\); no radial segment \([z,a_i]\)
-contains a listed point of \(K\); no radial segment overlaps a listed segment
-of \(K\); every triangle \(T_i=\triangle(z,a_i,a_{i+1})\) is nondegenerate;
-and every intersection of a radial segment with a listed segment of \(K\) is
-transverse and occurs in the relative interiors of both segments.  Only
-finitely many lines and points are excluded, so such a \(z\) exists.
+determined by the finite list \(a_i\) and the finite cyclic presentation
+\(R\).  We require: \(z\notin J\); \(z\) is not collinear with any
+nondegenerate side \([a_i,a_{i+1}]\); no radial segment \([z,a_i]\) contains
+a vertex of \(R\); no radial segment overlaps a successor segment of \(R\);
+and every relative-interior intersection of a radial segment with a successor
+segment of \(R\) is transverse.  These exclusions are finite: they consist of
+the carrier points already listed, the finitely many lines through pairs
+\((a_i,a_{i+1})\), the finitely many lines through an \(a_i\) and a vertex of
+\(R\), and the finitely many lines through an \(a_i\) parallel to a successor
+segment of \(R\).  A finite union of points and lines cannot cover the plane,
+so such a \(z\) exists.  For each \(i\), let
+\(T_i=\triangle(z,a_i,a_{i+1})\).
 
-For each \(i\), the boundary \(\partial T_i\) meets the closed curve \(J\)
-evenly in the same multiplicity sense.  Indeed, parametrize \(J\) once around
-the curve, using the segment subdivision supplied by \(K\).  The inverse image
-of the interior of \(T_i\) is an open subset of the parameter circle.  The
-generic choices above and the general-position hypotheses imply that the
-boundary-intersection preimage is finite, with no intersection at a vertex of
-\(J\) or of \(T_i\).  Hence that open subset is either the whole circle or a
-finite disjoint union of open intervals.  In the first case the boundary count
-is zero.  In the second case its endpoints are exactly the parameter values at
-which \(J\) crosses \(\partial T_i\), and the multiplicity count records those
-parameter values, not just their geometric images.  Therefore
-\(N(\partial T_i,K)\) is twice the number of such intervals and is even.
+The original general-position hypothesis says that no \(a_i\), being a vertex
+of \(\Gamma\), lies on \(K.carrier=J.carrier\).  The choice of \(z\) gives
+\(z\notin J\), excludes radial endpoint and overlap accidents, and makes the
+radial intersections transverse.  Together with the given general position of
+the original sides \([a_i,a_{i+1}]\) against \(K\), and with the multiplicity
+comparison between \(K\) and \(R\), this says exactly that \(R\) is in general
+position with the boundary of each nondegenerate triangle \(T_i\) in the
+sense of \(\noderef{CyclicPresentationTriangleGeneralPosition}\).  Therefore
+\(\noderef{TriangleBoundaryEvenIntersections}\) gives that the
+triangle-boundary multiplicity
+\[
+  N(R,\partial T_i)
+\]
+from \(\noderef{TriangleBoundaryCyclicIntersectionMultiplicity}\) is even for
+every \(i\).
 
-Now sum the even integers \(N(\partial T_i,K)\) over all \(i\), modulo \(2\).
-Each radial side \([z,a_i]\) appears in exactly the two adjacent triangle
-boundaries \(\partial T_{i-1}\) and \(\partial T_i\).  Thus every
-relative-interior intersection contributed by a radial side is counted twice
-and cancels modulo \(2\), even when the same vertex \(a_i\) occurs more than
-once in the closed path.  The only sides left with odd total occurrence are
-the original nondegenerate segment occurrences \([a_i,a_{i+1}]\) of
-\(\Gamma\).  By the definition of
-\(\noderef{PolygonalPathIntersectionMultiplicity}\), their remaining
-contribution is exactly \(N(\Gamma,K)\).  Hence \(N(\Gamma,K)\equiv 0
-\pmod 2\), so \(N(\Gamma,K)\) is even.
+Now sum these even integers over all \(i\), modulo \(2\).  In the displayed
+list of triangle boundaries, the radial side \([z,a_i]\) occurs once as a
+side of \(T_{i-1}\) and once as a side of \(T_i\).  Since relative interiors
+of straight segments are independent of orientation, the two corresponding
+summands are identical and cancel modulo \(2\).  This cancellation is by
+occurrence index: if the closed path \(\Gamma\) visits the same geometric
+vertex several times, each occurrence has its own incoming and outgoing
+radial side and hence still contributes an even number of identical radial
+summands.
+
+After all radial sides cancel, the only side occurrences left with odd total
+multiplicity are the nondegenerate path segments
+\([a_i,a_{i+1}]\) of \(\Gamma\), counted with their occurrences in the closed
+polygonal path.  The given general-position hypothesis excludes intersections
+at vertices of \(\Gamma\) and at vertices of \(R\), so these remaining
+summands are exactly the definition of \(N(\Gamma,R)\) in
+\(\noderef{CyclicCurvePresentationIntersectionMultiplicity}\).  Hence
+\[
+  N(\Gamma,R)\equiv 0 \pmod 2.
+\]
+Thus \(N(\Gamma,R)\) is even, and the equality
+\(N(\Gamma,K)=N(\Gamma,R)\) from
+\(\noderef{PolygonalPathMultiplicityCyclicPresentation}\) proves that
+\(N(\Gamma,K)\) is even.
 \end{proof}

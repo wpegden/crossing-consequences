@@ -1,0 +1,67 @@
+\begin{lemma}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set with the same carrier, and let \(R\) be a cyclic curve presentation of
+\(J\) refined by \(K\).  If a polygonal path \(\Gamma\) is in general
+position with \(K\), then the multiplicity
+\(N(\Gamma,K)\) of \(\noderef{PolygonalPathIntersectionMultiplicity}\) is
+equal to the occurrence count \(N(\Gamma,R)\) of
+\(\noderef{CyclicCurvePresentationIntersectionMultiplicity}\).
+\end{lemma}
+\begin{proof}
+Fix a consecutive segment occurrence
+\(\sigma_i=[\Gamma_i,\Gamma_{i+1}]\) of \(\Gamma\).  If
+\(\Gamma_i=\Gamma_{i+1}\), then both definitions assign zero to this
+occurrence, so assume \(\sigma_i\) is nondegenerate.  By
+\(\noderef{PolygonalPathInGeneralPosition}\), no vertex of \(\Gamma\) lies on
+\(K\), no listed point of \(K\) lies on \(\Gamma\), no nondegenerate subsegment
+of \(\sigma_i\) is contained in a listed segment of \(K\), and every
+relative-interior meeting with a listed segment of \(K\) is transverse.  The
+same definition gives finiteness of the total intersection set.  Hence every
+\(\texttt{Set.ncard}\) summand that occurs below is the ordinary finite
+cardinality of a finite set of transverse interior--interior intersections;
+the totalized infinite-cardinality convention in
+\(\noderef{PolygonalPathIntersectionMultiplicity}\) is never invoked in this
+general-position situation.
+
+The cyclic presentation \(R\), by
+\(\noderef{CyclicCurvePresentation}\), has vertex set exactly the listed point
+set of \(K\).  Therefore \(\Gamma\) avoids every cyclic vertex of \(R\).
+Consider a listed segment \(s=[u,v]\) of \(K\).  The
+segment-refinement field of \(R\) writes \(s\) as the union of the successor
+segments of \(R\) contained in \(s\).  The endpoints of those successor
+segments are cyclic vertices, hence listed points of \(K\), and \(\Gamma\)
+does not meet them.  Consequently
+\[
+  \operatorname{relint}(\sigma_i)\cap \operatorname{relint}(s)
+\]
+is the disjoint union, over the successor segments \(e\) of \(R\) contained in
+\(s\), of
+\[
+  \operatorname{relint}(\sigma_i)\cap \operatorname{relint}(e).
+\]
+Taking ordinary finite cardinalities gives the equality of the \(s\)-summand
+with the sum of the corresponding successor-segment summands.
+
+No successor-segment summand is assigned to two different listed segments of
+\(K\).  Indeed, if a nondegenerate successor segment of \(R\) lay in two
+distinct listed segments of \(K\), then every point of that successor segment
+would lie in the intersection of those two listed segments.  The
+intersection-listing field in \(\noderef{FinitePolygonalSet}\), together with
+the listed-segment-intersection field in
+\(\noderef{CyclicCurvePresentation}\), would force all those points to be
+vertices of \(R\), contradicting finiteness of the vertex set and the
+nondegeneracy of the successor segment.  Thus the above disjoint refinements
+partition exactly the same intersections as the original sum over the listed
+segments of \(K\).
+
+Summing the preceding equality over all listed segments \(s\) of \(K\), and
+then over all nonzero segment occurrences \(\sigma_i\) of \(\Gamma\), gives
+precisely the two definitions
+\(\noderef{PolygonalPathIntersectionMultiplicity}\) and
+\(\noderef{CyclicCurvePresentationIntersectionMultiplicity}\).  Listed points
+of \(K\), including redundant isolated listed points and subdivision points,
+do not contribute: they are cyclic vertices and are avoided by \(\Gamma\).
+Vertices of \(\Gamma\) do not contribute because the definitions use relative
+interiors and because general position excludes vertices of \(\Gamma\) from
+the carrier of \(K\).  Hence \(N(\Gamma,K)=N(\Gamma,R)\).
+\end{proof}

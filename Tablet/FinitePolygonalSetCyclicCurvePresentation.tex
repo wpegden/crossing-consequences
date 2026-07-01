@@ -1,0 +1,92 @@
+\begin{lemma}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set, and suppose that \(K\) and \(J\) have the same carrier.  Then \(J\) has a
+cyclic curve presentation refined by \(K\) in the sense of
+\(\noderef{CyclicCurvePresentation}\).
+\end{lemma}
+\begin{proof}
+We first recover an ordered traversal of \(J\) from the data of
+\(\noderef{SimpleClosedPolygonalCurve}\).  The finite set of edge arcs is
+nonempty.  Choose one edge arc \(\alpha_0\).  The successor permutation on the
+finite subtype of listed edge arcs is a single cycle: for any two listed edge
+arcs \(\alpha,\beta\), the field
+\(\texttt{successor\_single\_cycle}\) gives an integer \(n\) with
+\(\sigma^n(\alpha)=\beta\).  Therefore the successive arcs
+\[
+  \alpha_0,\sigma(\alpha_0),\sigma^2(\alpha_0),\ldots
+\]
+list every edge arc exactly once before returning to \(\alpha_0\).  The
+adjacent-endpoint field says that the target of each arc is the source of its
+successor, so these arcs concatenate to a closed cyclic traversal.  The
+carrier-equality field says that the union of their carriers is \(J\).
+
+Each edge arc in this cyclic order is itself an ordered polygonal arc by
+\(\noderef{PolygonalArc}\).  Thus it has a finite vertex list, a source and
+target agreeing with the first and last vertices, and its carrier is the union
+of the consecutive closed straight segments in that list.  The arc
+intersection fields say that adjacent straight pieces of one arc meet only at
+their common endpoint and nonadjacent pieces of that arc are disjoint; the
+simple-closed-curve fields say that adjacent edge arcs meet only in their
+common endpoint and nonadjacent edge arcs are disjoint.  Hence the
+concatenated edge-arc vertex lists give a finite cyclic one-dimensional
+polygonal traversal of \(J\) with no branching.
+
+Now superimpose the finite presentation \(K\).  By
+\(\noderef{FinitePolygonalSet}\), the carrier of \(K\) is the union of its
+finite point set and its finitely many nondegenerate listed segments, the
+endpoints of every listed segment are listed points, and intersections of
+distinct listed segments are listed points.  Since \(K.carrier=J.carrier\),
+every listed point of \(K\) lies on the cyclic traversal of \(J\), and every
+listed segment of \(K\) is contained in \(J\).  Insert every listed point of
+\(K\) into its position on the cyclic traversal of \(J\).  If a listed point
+is the common endpoint of two adjacent edge arcs, insert it only once in the
+cyclic order.  If it lies in the relative interior of one of the straight
+pieces of an edge arc, split that straight piece at the point.  Because the
+point set of \(K\) is finite, only finitely many insertions are made.
+
+After this insertion, take the listed points of \(K\) as the vertex set and
+order them by the cyclic order induced from the traversal of \(J\).  Consecutive
+listed points are distinct; otherwise the cyclic traversal would contain a
+zero-length successor interval between two equal occurrences, contradicting
+the fact that duplicate occurrences were identified when the point was
+inserted.  The successor map on these listed points is a single cycle, because
+it is the cyclic order obtained by walking once around the connected closed
+traversal of \(J\).
+
+We verify that this ordered point set has the refinement properties.  Let
+\([x,y]\) be a successor segment between consecutive listed points in the new
+cyclic order.  Its relative interior contains no listed point of \(K\).  Since
+the carrier of \(K\) is \(J\), every point of \([x,y]\) lies in the union of
+the listed segments of \(K\).  If the interior of \([x,y]\) had to pass from
+one listed segment of \(K\) to another, the two listed segments would meet at
+the transition point.  The intersection-listing condition in
+\(\noderef{FinitePolygonalSet}\) would make that transition point a listed
+point of \(K\), contradicting the choice of \(x\) and \(y\) as consecutive.
+Thus the whole successor segment is contained in one listed segment of \(K\).
+
+Conversely fix a listed segment \(s=[u,v]\) of \(K\).  Its endpoints \(u\) and
+\(v\) are listed points, hence vertices of the cyclic order.  The closed
+segment \(s\) is contained in \(J\).  As one walks along \(s\), the only places
+where the underlying traversal of \(J\) can change from one straight piece to
+another while staying in the same straight segment are collinear adjacent
+vertices of the original edge-arc lists; these vertices are harmless, since
+they lie in the interior of \(s\) and do not have to be vertices of the common
+presentation unless they are listed points of \(K\).  Any non-collinear change
+of direction on \(J\) would force \(s\), a straight segment, to leave \(J\),
+so it cannot occur in the relative interior of \(s\).  Therefore \(s\) is
+exactly the union of the successor segments whose interiors lie in \(s\),
+with additional cuts only at listed points of \(K\) lying on \(s\).  This
+proves the segment-refinement field, including the case where \(K\) merges
+several collinear adjacent edge-arc pieces into one listed segment and the
+case where \(K\) subdivides a straight piece by extra listed points.
+
+Finally, if two distinct listed segments of \(K\) met away from the cyclic
+vertices, \(\noderef{FinitePolygonalSet}\) would make the meeting point a
+listed point of \(K\), hence a cyclic vertex.  In particular there are no
+unrecorded branches, and a duplicate reversed copy of a nondegenerate segment
+would force every point of that segment to be a listed point, impossible for a
+finite point set.  Isolated listed points simply become vertices of the cyclic
+order; since no successor segment has such a point in its relative interior,
+they do not create additional segment occurrences.  The constructed data is
+therefore a cyclic curve presentation refined by \(K\).
+\end{proof}

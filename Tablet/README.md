@@ -14,6 +14,9 @@
 | CrossingNumber | definition | - | closed |
 | CrossingNumberAttained | proof | Attainment of the ordinary crossing number | open |
 | CurveLocalSideSeparation | definition | - | closed |
+| CyclicCurvePresentation | definition | - | closed |
+| CyclicCurvePresentationIntersectionMultiplicity | definition | - | closed |
+| CyclicPresentationTriangleGeneralPosition | definition | - | closed |
 | DartSuccessorPreservesFace | proof | - | open |
 | DeleteEdgeInheritedFaceData | proof | - | open |
 | DeleteEdgeOldFaceMap | proof | - | open |
@@ -26,6 +29,7 @@
 | FinitePolygonalPerturbation | proof | - | open |
 | FinitePolygonalSet | definition | - | closed |
 | FinitePolygonalSetComplementComponents | proof | - | open |
+| FinitePolygonalSetCyclicCurvePresentation | proof | - | open |
 | GeometricArcDrawing | definition | - | closed |
 | IsAffineLine | definition | - | closed |
 | JordanComponentFrontiers | proof | - | open |
@@ -58,6 +62,7 @@
 | PolygonalPath | definition | - | closed |
 | PolygonalPathInGeneralPosition | definition | - | closed |
 | PolygonalPathIntersectionMultiplicity | definition | - | closed |
+| PolygonalPathMultiplicityCyclicPresentation | proof | - | open |
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | open |
 | PolygonalSideStrips | definition | - | closed |
 | PolygonallyPathConnected | definition | - | closed |
@@ -69,6 +74,8 @@
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | open |
 | SumFaceDegrees | proof | - | open |
 | SzemerediTrotter | proof | - | open |
+| TriangleBoundaryCyclicIntersectionMultiplicity | definition | - | closed |
+| TriangleBoundaryEvenIntersections | proof | - | open |
 | UnitCircle | definition | - | closed |
 | UnitCircleIncidenceCount | definition | - | closed |
 | UnitCircleIncidenceDoubleCount | proof | - | open |
@@ -77,4 +84,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 24/72 closed
+**Summary:** 28/79 closed
