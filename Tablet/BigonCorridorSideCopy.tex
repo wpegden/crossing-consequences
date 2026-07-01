@@ -45,12 +45,13 @@ and let \(X_A\) be a finite set of points.  Assume:
     Each point of \(X_{\rm new}\) lies outside \(Z\) and outside the listed
     point set of \(K\), and is a transverse intersection of one segment of
     the corresponding corridor piece with a unique listed segment of \(K\).
-  \item The local model at a contact with the remaining \(\beta\)-edge is
-    uncharged: for every \(p\in X_A\cap R_\beta\), one of the corridor pieces
-    crossing the control disk for \(p\) has relative interior disjoint from
-    \(H\), hence disjoint from the local branch of \(R_\beta\).  This is a
-    local datum of the finite corridor; it is not a passage along
-    \(R_\beta\) to the terminal point \(y\).
+  \item For every \(p\in X_A\) with \(p\in R_\beta\), there exists an index
+    \(i\le n\) such that
+    \[
+      P_i^\circ\cap H=\varnothing
+      \qquad\text{and}\qquad
+      P_i^\circ\cap R_\beta=\varnothing .
+    \]
 \end{enumerate}
 Then there is a polygonal arc \(B'\) from \(u\) to \(y\) such that:
 \begin{enumerate}[label=\textup{(S\arabic*)}]
@@ -128,10 +129,11 @@ in (C6) becomes exactly
 \]
 At a charged crossing disk, the point is listed in \(X_{\rm new}\) and is
 charged by \(\chi\) to the original contact of \(A\) with a remaining edge
-portion not belonging to \(R_\beta\).  At a same-\(\beta\) disk, condition
-(C7) says that the local corridor piece has relative interior disjoint from
-\(H\), so it contributes no point to \(X_{\rm new}\).  Since \(\chi\) is an
-injective map from \(X_{\rm new}\) into \(X_A\), finiteness of the two sets
+portion not belonging to \(R_\beta\).  For contacts \(p\in X_A\) lying on
+\(R_\beta\), condition (C7) records an uncharged corridor piece: its relative
+interior is disjoint from \(H\), hence it contributes no point to
+\(X_{\rm new}\), and it is also disjoint from \(R_\beta\).  Since \(\chi\) is
+an injective map from \(X_{\rm new}\) into \(X_A\), finiteness of the two sets
 gives \(|X_{\rm new}|\le |X_A|\).
 
 Finally let \(q\in X_{\rm new}\).  By (C6), \(q\) lies outside \(Z\) and
