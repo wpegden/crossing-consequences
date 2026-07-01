@@ -1,5 +1,7 @@
 import Tablet.ComplementComponent
 import Tablet.FinitePolygonalSet
+import Tablet.OpenConnectedComponentPolygonallyConnected
+import Tablet.PositiveSeparation
 
 open Classical
 noncomputable section
