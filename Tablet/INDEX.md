@@ -26,7 +26,7 @@
 | EndpointSectorCollarAttachment | lemma | proof | open | - | Endpoint-sector collar attachment | EndpointSectorSideCorridor, EndpointSidePrefixAttachment, EndpointSidePrefixConstruction, FinitePolygonalSet, PolygonalArc, TerminalSectorAccess |
 | EndpointSectorSideCorridor | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | ComplementComponent, FinitePolygonalSet, PolygonalArc |
-| EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess, TerminalSectorDetourConstruction |
+| EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
 | EveryFaceIncidentDart | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
 | FinitePolygonalPerturbation | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
@@ -80,8 +80,6 @@
 | SumFaceDegrees | lemma | proof | open | - | - | PlaneFaceData |
 | SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences, PolygonalReplacementForGeometricArcs |
 | TerminalSectorAccess | definition | definition | closed | - | - | PolygonalArc |
-| TerminalSectorDetour | definition | definition | closed | - | - | PolygonalArc |
-| TerminalSectorDetourConstruction | lemma | proof | open | - | Terminal detour from exposed sector access | PolygonalArc, TerminalSectorAccess, TerminalSectorDetour |
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | definition | closed | - | - | CyclicCurvePresentation |
 | TriangleBoundaryEvenIntersections | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicPresentationTriangleGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity |
 | UnitCircle | definition | definition | closed | - | - | Preamble |
@@ -92,4 +90,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 88 nodes | **Closed:** 32 | **Open:** 56
+**Total:** 86 nodes | **Closed:** 31 | **Open:** 55

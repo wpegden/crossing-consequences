@@ -103,7 +103,7 @@ the old drawing except at \(y\).  Since \(A\), \(B\), \(B^+\), \(R_f\), and
   Q_x\cap(A\cup B\cup B^+\cup R_f\cup H_f)=\{y\}.
 \]
 This choice also gives the exposed ordered terminal access required by
-\(\noderef{TerminalSectorAccess}\).  We verify the three parts of that access
+\(\noderef{TerminalSectorAccess}\).  We verify the four parts of that access
 datum inside the same free quadrant.  First fix any finite set \(F\).  Because
 the quadrant is two-dimensional and only finitely many points and lines are
 forbidden, choose an entry point \(\omega\in Q_x\), \(\omega\ne y\), avoiding
@@ -142,6 +142,48 @@ This proves the terminal-region and incoming-gate clause of
 \(\noderef{TerminalSectorAccess}\).  The point \(g\) is not chosen after a
 prefix exists; it is the boundary gate that the subsequent finite corridor
 construction will reserve as the target of its last nonterminal side piece.
+
+For the incoming-prefix clause, use the same local terminal picture.  On the
+selected side of the \(A\)-collar, choose a still smaller incoming
+side-region \(V_{\rm in}\subseteq\Delta_x\setminus Q_x\) adjacent to
+\(U_{\rm term}\), with common boundary reduced to the single gate \(g\).
+Because the old drawing enters the disk only along the \(A\)-branch and the
+outgoing \(f\)-branch, and because \(U_{\rm term}\) was chosen in the free
+quadrant between them, this incoming side-region can be taken in the side
+collar immediately before the terminal wedge.  Shrink it away from the old
+set and away from \(Bad\).  Then
+\[
+  V_{\rm in}\subseteq\Delta_x,\qquad
+  V_{\rm in}\cap Q_x=\emptyset,\qquad
+  V_{\rm in}\cap
+    \bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)=\emptyset,
+\]
+and
+\[
+  V_{\rm in}\cap U_{\rm term}=\{g\}.
+\]
+Choose a point \(h\in V_{\rm in}\), \(h\ne g\), so close to \(g\) that the
+straight segment \([h,g]\) lies in \(V_{\rm in}\cup\{g\}\).  Avoiding the
+finitely many points of \(Bad\) and the finitely many old segment lines
+removes only finitely many choices of \(h\), so choose \(h\) with the open
+segment \((h,g)\) disjoint from the old set and from \(Bad\).  Let
+\(C_{\rm in}\) be the one-segment polygonal arc from \(h\) to \(g\).  Then
+\[
+  t(C_{\rm in})=g,\qquad |C_{\rm in}|\subseteq V_{\rm in},\qquad
+  |C_{\rm in}|\cap U_{\rm term}=\{g\},
+\]
+and
+\[
+  C_{\rm in}^{\circ}\cap
+    \bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)=\emptyset,\qquad
+  |C_{\rm in}|\cap Q_x=\emptyset .
+\]
+This proves the incoming side-prefix reachability clause of
+\(\noderef{TerminalSectorAccess}\).  In particular, the later ordered
+side-prefix construction is not asked to discover a terminal gate after the
+fact: its last nonterminal side-prefix slot is already the specific arc
+\(C_{\rm in}\) ending at \(g\), and the adjacent nonterminal region meets
+the terminal wedge only at that endpoint.
 
 For the ordered terminal-step clause, keep a finite set \(Bad\), and let
 \(U_{\rm term}\) and \(g\) be the terminal wedge and incoming gate assigned

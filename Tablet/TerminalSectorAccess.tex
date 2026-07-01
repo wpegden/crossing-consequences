@@ -37,6 +37,38 @@ outside \(Q_x\) through which the ordered prefix must enter the terminal disk;
 \(g(Bad)\) is the incoming terminal gate that will be fixed as the target of
 the last nonterminal side-prefix piece.
 
+The access datum also records the missing reachability and adjacency datum for
+that gate.  For the same finite set \(Bad\), it gives an open incoming
+side-region \(V_{\rm in}(Bad)\) and a polygonal arc
+\(C_{\rm in}(Bad)\).  These are part of the already selected side-collar
+corridor, before the terminal step is taken.  They satisfy
+\[
+  V_{\rm in}(Bad)\subseteq\Delta_x,\qquad
+  V_{\rm in}(Bad)\cap Q_x=\emptyset,\qquad
+  V_{\rm in}(Bad)\cap(Old\cup Bad)=\emptyset,
+\]
+\[
+  V_{\rm in}(Bad)\cap U_{\rm term}(Bad)=\{g(Bad)\}.
+\]
+The incoming side-prefix arc has target \(g(Bad)\), lies in this incoming
+side-region, and meets the terminal side-region exactly at that terminal gate:
+\[
+  t(C_{\rm in}(Bad))=g(Bad),\qquad
+  |C_{\rm in}(Bad)|\subseteq V_{\rm in}(Bad),
+\]
+\[
+  |C_{\rm in}(Bad)|\cap U_{\rm term}(Bad)=\{g(Bad)\}.
+\]
+Moreover
+\[
+  C_{\rm in}(Bad)^\circ\cap(Old\cup Bad)=\emptyset,\qquad
+  |C_{\rm in}(Bad)|\cap Q_x=\emptyset .
+\]
+Thus the terminal gate is not a free point chosen after the nonterminal prefix
+has already been built.  It comes with the actual adjacent side-prefix slot
+which the ordered finite-avoidance construction must use as its last
+nonterminal piece.
+
 Finally, the access datum includes the ordered terminal step needed after that
 same assigned \(U_{\rm term}(Bad)\) and \(g(Bad)\) have been reserved
 throughout the preceding finite-avoidance construction.  Let

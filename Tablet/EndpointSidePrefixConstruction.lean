@@ -7,7 +7,6 @@ import Tablet.PolygonalArcCollar
 import Tablet.PolygonalPathToPolygonalArc
 import Tablet.PositiveSeparation
 import Tablet.TerminalSectorAccess
-import Tablet.TerminalSectorDetourConstruction
 
 open Classical
 noncomputable section

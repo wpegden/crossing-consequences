@@ -39,6 +39,31 @@ structure TerminalSectorAccess
               terminalRegion Bad ∩ (Old ∪ Bad) =
                 (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
                 terminalGate Bad ∈ terminalRegion Bad
+  incomingRegion :
+    Set (EuclideanSpace ℝ (Fin 2)) → Set (EuclideanSpace ℝ (Fin 2))
+  incomingPrefix :
+    Set (EuclideanSpace ℝ (Fin 2)) → PolygonalArc
+  incoming_prefix_spec :
+    ∀ Bad : Set (EuclideanSpace ℝ (Fin 2)),
+      Set.Finite Bad →
+        IsOpen (incomingRegion Bad) ∧
+          incomingRegion Bad ⊆ DeltaX ∧
+            incomingRegion Bad ∩ Qx =
+              (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+              incomingRegion Bad ∩ (Old ∪ Bad) =
+                (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                incomingRegion Bad ∩ terminalRegion Bad =
+                  ({terminalGate Bad} :
+                    Set (EuclideanSpace ℝ (Fin 2))) ∧
+                  (incomingPrefix Bad).target = terminalGate Bad ∧
+                    (incomingPrefix Bad).carrier ⊆ incomingRegion Bad ∧
+                      (incomingPrefix Bad).carrier ∩ terminalRegion Bad =
+                        ({terminalGate Bad} :
+                          Set (EuclideanSpace ℝ (Fin 2))) ∧
+                        (incomingPrefix Bad).relativeInterior ∩ (Old ∪ Bad) =
+                          (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                          (incomingPrefix Bad).carrier ∩ Qx =
+                            (∅ : Set (EuclideanSpace ℝ (Fin 2)))
   choose_terminal_step :
     ∀ (Bad FinalReserved TerminalReserved : Set (EuclideanSpace ℝ (Fin 2))),
       Set.Finite Bad →
