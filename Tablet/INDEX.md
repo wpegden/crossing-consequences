@@ -26,7 +26,7 @@
 | EndpointSectorCollarAttachment | lemma | proof | open | - | Endpoint-sector collar attachment | EndpointSectorSideCorridor, EndpointSidePrefixAttachment, EndpointSidePrefixConstruction, FinitePolygonalSet, PolygonalArc |
 | EndpointSectorSideCorridor | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | ComplementComponent, FinitePolygonalSet, PolygonalArc |
-| EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointFixedPolygonalDiskFilling, EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PositiveSeparation |
+| EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation |
 | EveryFaceIncidentDart | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
 | FinitePolygonalPerturbation | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
@@ -67,6 +67,7 @@
 | PolygonalPathInGeneralPosition | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
 | PolygonalPathIntersectionMultiplicity | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
 | PolygonalPathMultiplicityCyclicPresentation | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity |
+| PolygonalPathToPolygonalArc | lemma | proof | open | - | Simple subarc of a polygonal path | PolygonalArc, PolygonalPath |
 | PolygonalReplacementForGeometricArcs | lemma | proof | open | - | Polygonal replacement for finite geometric-arc drawings | CrossingNumber, EndpointFixedPolygonalDiskFilling, GeometricArcDrawing |
 | PolygonalSideStrips | definition | definition | closed | - | - | PolygonalArc |
 | PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
@@ -88,4 +89,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 84 nodes | **Closed:** 30 | **Open:** 54
+**Total:** 85 nodes | **Closed:** 30 | **Open:** 55

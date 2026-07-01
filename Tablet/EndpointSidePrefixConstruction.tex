@@ -123,13 +123,31 @@ accepted pieces except for the single source gate at which the new piece is
 supposed to begin.  The source and target gates for the new piece have already
 been reserved on adjacent control pieces.  Inside the corresponding open
 rectangle, bend sector, or disk, \(\noderef{FinitePolygonalPerturbation}\)
-chooses a polygonal path with these endpoints fixed, in general position with
-\(K\), and disjoint from the forbidden set.  Deleting any cycles of the
-resulting finite polygonal path gives a polygonal arc with the same endpoints,
-still lying in the same region and still avoiding the forbidden set.  Once a
-piece is accepted, its carrier is added to the forbidden family for all later
-nonadjacent choices.  This is the finite-avoidance schedule for the entire
-prefix.
+chooses a polygonal path \(\gamma_\nu\) with the prescribed endpoints fixed,
+with \(|\gamma_\nu|\) contained in that local region, in general position with
+\(K\), and disjoint from the current forbidden compact set.  The two gates of
+an ordinary piece are distinct: they lie on different boundary gates of the
+same shrunken region, or on different adjacent control pieces, and the
+positive-separation choices made those gates disjoint.  Therefore
+\[
+  s(\gamma_\nu)\ne t(\gamma_\nu).
+\]
+Apply \(\noderef{PolygonalPathToPolygonalArc}\) to \(\gamma_\nu\).  This gives
+a polygonal arc \(C_\nu\) with the same source and target and with
+\[
+  |C_\nu|\subseteq|\gamma_\nu|.
+\]
+Consequently \(C_\nu\) is still contained in the same rectangle, bend sector,
+or disk; it is still disjoint from the current forbidden compact set; and any
+avoidance, separation from earlier nonadjacent pieces, or containment in a
+reserved local region that was proved for \(\gamma_\nu\) transfers immediately
+to \(C_\nu\) by this carrier containment.  Once \(C_\nu\) is accepted, its
+carrier is added to the forbidden family for all later nonadjacent choices.
+This is the finite-avoidance schedule for the entire prefix.  We use this
+arcification step only for ordinary side-collar intervals, bend connectors,
+the nonmiddle same-\(\beta\) pieces \(L^-_p,I_p,O_p,L^+_p\), and the final
+ordinary prefix piece; the marked non-\(R_\beta\) crossing connectors are
+constructed directly in their crossing disks below.
 
 The initial event is handled inside \(S_0\).  Since \(S_0\) meets
 \[
@@ -147,17 +165,36 @@ piece, and have relative interiors disjoint from
 
 Consider a crossing event \(p\in X_A\setminus R_\beta\).  In \(\Delta_p\) the
 only branch of \(H\) is the listed segment \(S_p\), and there is no
-\(R_\beta\)-branch.  The two gates on the selected side of the local
-\(A\)-branch are joined by a connector through \(\Delta_p\).  The disk-filling
-lemma \(\noderef{EndpointFixedPolygonalDiskFilling}\) supplies endpoint-fixed
-polygonal connectors through the disk, and
-\(\noderef{FinitePolygonalPerturbation}\), with \(Z\), the listed points of
-\(K\), and the earlier prefix pieces included in the forbidden data, makes
-the chosen connector meet \(S_p\) in exactly one transverse point \(q_p\),
-away from \(Z\) and away from the listed point set of \(K\).  Since
-\(\Delta_p\) contains no other branch of \(H\), this is the only
-relative-interior contact of that connector with \(H\).  The event contributes
-one prefix piece and one charged point.
+\(R_\beta\)-branch.  After shrinking, the local \(A\)-branch and the segment
+\(S_p\) are straight transverse chords of the disk.  Choose the two side gates
+\(a_p,b_p\) on the selected side of the \(A\)-branch so close to the
+corresponding gates of the collar that the straight segment \([a_p,b_p]\)
+lies in \(\Delta_p\), is a small translate of the local \(A\)-chord, and
+meets \(S_p\) in one point \(q_p\).  Because the supporting line of
+\([a_p,b_p]\) is parallel to the local \(A\)-chord while the \(A\)-chord is
+transverse to \(S_p\), the meeting is transverse and \(q_p\) lies in the
+relative interiors of both \([a_p,b_p]\) and \(S_p\).  As the translate varies
+in a small one-parameter family, the intersection point with \(S_p\) moves
+through a nontrivial interval around \(p\).  Avoiding the finitely many points
+of \(Z\), the listed points of \(K\), the finitely many boundary gates, and
+the finitely many earlier prefix pieces removes only finitely many choices of
+the translate, so choose the translate with
+\[
+  q_p\notin Z,\qquad q_p\notin K.points,
+\]
+and with \([a_p,b_p]\) otherwise disjoint from the current forbidden compact
+family except at the allowed source gate.
+
+The one-segment broken line from \(a_p\) to \(b_p\) is a polygonal arc by
+\(\noderef{PolygonalArc}\).  Its marked point \(q_p\) is in the relative
+interior of its unique segment, so it cannot be lost by a later cycle-erasure
+step; no such step is used for this connector.  Since \(\Delta_p\) contains
+no branch of \(H\) except \(S_p\), and the chosen segment meets \(S_p\) only
+at \(q_p\), the connector has exactly one relative-interior contact with
+\(H\).  The clean local model for \(p\) says that \(S_p\) is the unique listed
+segment of \(K\) through the crossing disk, so \(q_p\) is the unique listed
+segment contact used in the \(xPrefix\) cleanliness field.  The event
+contributes this one prefix piece and this one charged point.
 
 Now consider a crossing event \(p\in X_A\cap R_\beta\).  In the disk
 \(\Delta_p\), the local \(H\)-branch is the unreplaced \(\beta\)-tail.  The

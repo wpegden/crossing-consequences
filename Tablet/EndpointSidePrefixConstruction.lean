@@ -1,10 +1,10 @@
-import Tablet.EndpointFixedPolygonalDiskFilling
 import Tablet.EndpointSidePrefixAttachment
 import Tablet.FinitePolygonalPerturbation
 import Tablet.FinitePolygonalSet
 import Tablet.IsolatedBranchComponentBypass
 import Tablet.PolygonalArc
 import Tablet.PolygonalArcCollar
+import Tablet.PolygonalPathToPolygonalArc
 import Tablet.PositiveSeparation
 
 open Classical
