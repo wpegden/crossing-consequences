@@ -5,6 +5,7 @@
 | Name | Kind | Title | Status |
 |------|------|-------|--------|
 | ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | open |
+| BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
 | BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
 | ClosedPolygonalPathEvenIntersections | proof | - | open |
 | ComplementComponent | definition | - | closed |
@@ -67,7 +68,6 @@
 | PolygonalSideStrips | definition | - | closed |
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | open |
-| PuncturedArcSideCopy | proof | Punctured side copy of a polygonal arc | open |
 | RichLinesBound | proof | - | open |
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |

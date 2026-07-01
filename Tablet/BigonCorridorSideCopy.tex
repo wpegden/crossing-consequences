@@ -1,0 +1,135 @@
+\begin{lemma}[Finite-corridor side copy for a bigon]
+Let \(A\), \(B\), and \(B^+\) be simple polygonal arcs in \(\mathbb R^2\),
+with respective carriers \(|A|\), \(|B|\), and \(|B^+|\).  Suppose that
+\(A\) and \(B\) have the same source \(u\) and the same target \(x\), that
+\(B^+\) has source \(x\) and target \(y\), and that \(u,x,y\) are distinct.
+Let \(R_\beta,H,Z\subseteq\mathbb R^2\), let \(K\) be a finite polygonal set,
+and let \(X_A\) be a finite set of points.  Assume:
+\begin{enumerate}[label=\textup{(C\arabic*)}]
+  \item \(K\) has carrier \(H\), \(Z\) is finite, and \(Z\) contains every
+    listed point of \(K\).
+  \item \(|A|\cap|B|=\{u,x\}\), \(|A|\cap|B^+|=\{x\}\), and
+    \(|B|\cap|B^+|=\{x\}\).
+  \item \(|B^+|\cap H=\{x,y\}\), \(R_\beta\subseteq H\), \(y\in R_\beta\),
+    \(R_\beta\cap(|B|\cup|B^+|)=\{y\}\), and \(y\notin |A|\).
+  \item
+    \[
+      p\in X_A
+      \quad\Longleftrightarrow\quad
+      p\in |A|\setminus\{u,x\}\ \text{and}\ p\in H
+    \]
+    for every \(p\in\mathbb R^2\), and \(|A|\) has no non-degenerate line
+    segment in common with \(H\).
+  \item There is a finite ordered family of polygonal corridor pieces
+    \(P_0,\ldots,P_n\).  The source of \(P_0\) is \(u\), the target of
+    \(P_n\) is \(y\), consecutive pieces meet exactly in the common endpoint
+    at which they are concatenated, and nonconsecutive pieces are disjoint.
+    The relative interior of every piece is disjoint from
+    \[
+      |A|\cup |B|\cup |B^+|\cup R_\beta\cup Z.
+    \]
+  \item A finite set \(X_{\rm new}\) and a charging map
+    \(\chi:X_{\rm new}\to X_A\setminus R_\beta\) are specified.  The map
+    \(\chi\) is injective, and for every \(q\in\mathbb R^2\),
+    \[
+      q\in X_{\rm new}
+      \quad\Longleftrightarrow\quad
+      q\in \bigcup_{i=0}^n P_i^\circ\ \text{and}\ q\in H .
+    \]
+    Each point of \(X_{\rm new}\) lies outside \(Z\) and outside the listed
+    point set of \(K\), and is a transverse intersection of one segment of
+    the corresponding corridor piece with a unique listed segment of \(K\).
+  \item The local model at a contact with the remaining \(\beta\)-edge is
+    uncharged: for every \(p\in X_A\cap R_\beta\), one of the corridor pieces
+    crossing the control disk for \(p\) has relative interior disjoint from
+    \(H\), hence disjoint from the local branch of \(R_\beta\).  This is a
+    local datum of the finite corridor; it is not a passage along
+    \(R_\beta\) to the terminal point \(y\).
+\end{enumerate}
+Then there is a polygonal arc \(B'\) from \(u\) to \(y\) such that:
+\begin{enumerate}[label=\textup{(S\arabic*)}]
+  \item
+    \[
+      |B'|\cap |A|=\{u\},\qquad
+      |B'|\cap(|B|\cup|B^+|)=\{u,y\},\qquad
+      |B'|\cap R_\beta=\{y\}.
+    \]
+  \item The relative interior of \(B'\) is disjoint from \(Z\).
+  \item
+    \[
+      q\in X_{\rm new}
+      \quad\Longleftrightarrow\quad
+      q\in (B')^\circ\ \text{and}\ q\in H .
+    \]
+  \item \(|X_{\rm new}|\le |X_A|\).
+  \item Every point of \(X_{\rm new}\) lies outside \(Z\) and outside the
+    listed point set of \(K\), and is a transverse intersection between a
+    segment of \(B'\) and a unique listed segment of \(K\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+List the vertices of each polygonal piece \(P_i\) in its own traversal order,
+as allowed by \(\noderef{PolygonalArc}\).  Because the target of \(P_i\) is
+the source of \(P_{i+1}\), form a single ordered list by writing the vertex
+list of \(P_0\), then appending the vertex list of \(P_1\) with its first
+vertex omitted, then appending the vertex list of \(P_2\) with its first
+vertex omitted, and so on through \(P_n\).  The resulting list is finite, has
+first vertex \(u\), and has last vertex \(y\).
+
+The consecutive-intersection hypothesis says that the last point of \(P_i\)
+is the only point common to \(P_i\) and \(P_{i+1}\).  The nonconsecutive
+disjointness hypothesis says that no earlier piece meets any later nonadjacent
+piece.  Within one piece, the defining properties in \(\noderef{PolygonalArc}\)
+say that adjacent segments meet only at their shared endpoint, nonadjacent
+segments are disjoint, and no listed vertex lies in the relative interior of a
+nonincident segment.  These three facts together show that the appended vertex
+list is an injective polygonal arc: every possible self-meeting is either
+inside a single piece, between two consecutive pieces, or between two
+nonconsecutive pieces, and the hypotheses have ruled out all nonconsecutive
+or non-endpoint meetings.  Let \(B'\) be the polygonal arc represented by this
+list.  Its source is \(u\), its target is \(y\), and its carrier is precisely
+\(\bigcup_{i=0}^n |P_i|\).
+
+We next compute the intersections with the old arcs.  The relative interior of
+every corridor piece is disjoint from
+\(|A|\cup|B|\cup|B^+|\cup R_\beta\cup Z\).  The only endpoint of the
+concatenation lying on \(|A|\) is the initial point \(u\): the terminal point
+\(y\) is not in \(|A|\) by (C3), and all internal concatenation endpoints are
+included in the relative interiors of adjacent pieces of the final arc, hence
+are covered by the same avoidance condition.  Thus
+\(|B'|\cap |A|=\{u\}\).  Similarly, the initial endpoint \(u\) is the only
+contact with \(|B|\), and the terminal endpoint \(y\) is the only contact with
+\(|B^+|\); (C2) and (C3) exclude any accidental endpoint identification with
+\(x\).  Hence \(|B'|\cap(|B|\cup|B^+|)=\{u,y\}\).  The relative interiors of
+the pieces avoid \(R_\beta\), and (C3) says that among the two endpoints only
+\(y\) lies on the relevant remaining \(\beta\)-tail.  Therefore
+\(|B'|\cap R_\beta=\{y\}\).  The same relative-interior avoidance gives
+\((B')^\circ\cap Z=\varnothing\).
+
+Because the carrier of \(B'\) is the union of the carriers of the pieces and
+the internal junctions are not new contacts with \(H\), the displayed
+equivalence in (C6) becomes exactly
+\[
+  q\in X_{\rm new}
+  \quad\Longleftrightarrow\quad
+  q\in (B')^\circ\ \text{and}\ q\in H .
+\]
+At a charged crossing disk, the point is listed in \(X_{\rm new}\) and is
+charged by \(\chi\) to the original contact of \(A\) with a remaining edge
+portion not belonging to \(R_\beta\).  At a same-\(\beta\) disk, condition
+(C7) says that the local corridor piece has relative interior disjoint from
+\(H\), so it contributes no point to \(X_{\rm new}\).  Since \(\chi\) is an
+injective map from \(X_{\rm new}\) into \(X_A\), finiteness of the two sets
+gives \(|X_{\rm new}|\le |X_A|\).
+
+Finally let \(q\in X_{\rm new}\).  By (C6), \(q\) lies outside \(Z\) and
+outside the listed point set of \(K\), and lies in the relative interior of one
+segment of one corridor piece.  The construction of \(B'\) only concatenates
+piece vertex lists and deletes duplicate endpoints at the joins; it does not
+change any segment containing such an interior point \(q\).  Hence the same
+segment is also a segment of \(B'\).  The unique listed segment of \(K\) that
+met the original piece transversely at \(q\) remains unique, because no other
+listed segment of \(K\) enters the local model at \(q\), and transversality is
+a statement about the two supporting lines, which are unchanged.  This proves
+the final clean-intersection assertion and completes the proof.
+\end{proof}

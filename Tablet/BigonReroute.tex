@@ -120,12 +120,13 @@ through the \(\beta\)-summand, even if it also lies geometrically on \(A\);
 the subtraction is not global.  Finally \(y\notin A\), because any point of
 \(A\cap B^+\) other than \(x\) would be another crossing of \(D\) on \(B^+\).
 
-We now choose the finite polygonal data used for the local side-copy lemma.
-Although (H5) records that \(H\) has some finite polygonal presentation, we do
-not rely on an arbitrary presentation.  Instead construct a presentation
-\(K\) directly from the old edge portions appearing in the displayed formula
-for \(H\): take the part of the \(\alpha\)-arc outside
-\(A\setminus\{u_0,x\}\), the part of the \(\beta\)-arc outside
+We now build the finite corridor data used by
+\(\noderef{BigonCorridorSideCopy}\).  Although (H5) records that \(H\) has
+some finite polygonal presentation, we do not rely on an arbitrary
+presentation.  Instead construct a presentation \(K\) directly from the old
+edge portions appearing in the displayed formula for \(H\): take the part of
+the \(\alpha\)-arc outside \(A\setminus\{u_0,x\}\), the part of the
+\(\beta\)-arc outside
 \((B\setminus\{u_0,x\})\cup(B^+\setminus\{x,y\})\), all full edge arcs
 \(\gamma_D(e)\) with \(e\ne\alpha,\beta\), and the isolated vertex points
 \(D(v)\) with \(v\ne u\).  Subdivide these finitely many polygonal pieces at
@@ -138,26 +139,23 @@ intersections between two remaining pieces of \(H\), and at all endpoints and
 bends of those pieces, as required for a finite polygonal set.  By
 \(\noderef{FinitePolygonalSet}\), this gives a finite polygonal set whose
 carrier is exactly \(H\), and whose listed segments are the actual old edge
-portions of the remaining drawing.  Similarly construct \(K_\beta\) from the
-polygonal pieces of \(R_\beta\), using the same subdivision on the
-\(\beta\)-tail; its listed segments are a subfamily of the listed segments of
-\(K\).
+portions of the remaining drawing.
 
 Let \(Z\) be the finite set consisting of all non-\(u\) vertex images, all
 points of \(D.\mathrm{crossingSet}\), and all listed points of the
-presentations of \(K\), \(K_\beta\), \(A_0\), \(B_0\), and \(B^+_0\).  This is
-finite, and it contains every listed point of \(K\) and \(K_\beta\).  Notice
-that \(Z\) is allowed to contain points of \(X_A\).  These are old crossings
-on \(A\); the new side copy will pass through small disks near them but will
-avoid the old crossing points themselves.
+presentations of \(K\), \(A_0\), \(B_0\), and \(B^+_0\).  This is finite, and
+it contains every listed point of \(K\).  Notice that \(Z\) is allowed to
+contain points of \(X_A\).  These are old crossings on \(A\); the new side
+copy will pass through small disks near them but will avoid the old crossing
+points themselves.
 
-We verify the remaining local hypotheses of
-\(\noderef{PuncturedArcSideCopy}\).  The intersection and endpoint hypotheses
-are the equalities already proved above.  The defining equivalence for
-\(X_A\) is exactly (H6).  The carrier \(A\) has no nondegenerate segment in
-common with \(H\): a common segment with the \(\alpha\)-summand has been
-removed from the relative interior of \(A\), a common segment with any other
-edge arc would contradict the no-shared-nondegenerate-subarc field of
+The intersection and endpoint hypotheses of
+\(\noderef{BigonCorridorSideCopy}\) are the equalities proved above.  The
+defining equivalence for \(X_A\) is exactly (H6).  The carrier \(A\) has no
+nondegenerate segment in common with \(H\): a common segment with the
+\(\alpha\)-summand has been removed from the relative interior of \(A\), a
+common segment with any other edge arc would contradict the
+no-shared-nondegenerate-subarc field of
 \(\noderef{OrdinaryPolygonalDrawing}\), and a finite set of vertex points
 contains no nondegenerate segment.
 
@@ -179,155 +177,97 @@ there.  Since the drawing has finitely many old vertices, bends, crossings,
 and remaining segment intersections, and since no other remaining branch of
 \(H\) passes through \(p\), there is a radius \(\epsilon_p>0\) so small that
 the disk \(B(p,\epsilon_p)\) meets \(H\) exactly in
-\(B(p,\epsilon_p)\cap S_p\).  This proves the locally isolated
-regular-contact hypothesis required by \(\noderef{PuncturedArcSideCopy}\).
-If moreover \(p\in R_\beta\), then the same argument applied to the simple
-\(\beta\)-edge and the presentation \(K_\beta\) gives the unique local
-\(K_\beta\)-segment through \(p\).
+\(B(p,\epsilon_p)\cap S_p\).
 
-It remains to supply the \(R_\beta\)-bypass connectors required by
-\(\noderef{PuncturedArcSideCopy}\).  The small transverse disk at a point
-\(p\in X_A\cap R_\beta\) is not enough by itself: the two same-side ports for
-the copy of \(A\) may lie in different components of that disk after the
-local \(R_\beta\)-branch is removed.  We therefore use the graph-level fact
-that \(R_\beta\) is the unreplaced tail of the same simple polygonal
-\(\beta\)-edge, not an arbitrary finite polygonal obstacle.
+Choose all control disks simultaneously.  There is a small disk at \(u_0\) in
+which the finitely many incident edge germs are radial and no two incident
+germs share an initial segment; hence a sector adjacent to the germ of \(A\)
+on the selected side contains no other old edge germ.  There is a terminal
+disk inside \(\Delta_x\) containing the point \(y\), in which the branch of
+\(A\), the incoming branch of \(B\), and the outgoing branch \(B^+\) are the
+only old branches under consideration.  At each point \(p\in X_A\), choose a
+closed disk \(\Delta_p\subset B(p,\epsilon_p)\), avoiding \(u_0,x,y\) and
+avoiding every point of \(Z\) except possibly its center, in which the segment
+of \(A\) and the unique segment \(S_p\) are straight nonparallel diameters and
+no other piece of \(H\) appears.  Around every remaining bend of \(A\), and
+around every remaining point of \(Z\cap A\), choose a small disk meeting only
+the relevant local germ or bend of \(A\).  By applying
+\(\noderef{PositiveSeparation}\) to the finitely many compact old pieces not
+incident to the center under consideration, shrink all of these disks so that
+they are pairwise disjoint and so that each disk contains exactly the local
+old germs just named.
 
-Fix \(p\in X_A\cap R_\beta\).  In the simple polygonal arc
-\(\gamma_D(\beta)\), the set \(R_\beta\) is the closed tail beginning at
-\(y\), obtained by deleting the initial subarc \(B\cup B^+\) but retaining
-the endpoint \(y\).  Let \(\tau_p\) be the subarc of this tail from the local
-branch through \(p\) back to the free endpoint \(y\), subdivided at \(p\) and
-at all old crossings and bends on that subarc.  The arc \(\tau_p\) is simple,
-meets the already chosen side corridor for \(A\) only at the local branch
-through \(p\) and at the terminal \(y\)-disk after the corridor has been
-shrunk, and its other contacts with the remaining old drawing are among the
-finite old crossings already placed in the bad set \(Z\).
+Remove these disks from the relative interior of \(A\).  Each remaining closed
+subarc of \(A\) is compact and disjoint from
+\(|B|\cup|B^+|\cup R_\beta\cup H\cup Z\), because all contacts with those sets
+occur either at the already isolated endpoints or at points of \(X_A\) and
+\(Z\cap A\).  Applying \(\noderef{PolygonalArcCollar}\) to each such subarc,
+with this finite forbidden compact set, and then shrinking by
+\(\noderef{PositiveSeparation}\), gives thin side-strip rectangles disjoint
+from the forbidden old drawing.  At a bend disk the two adjacent rectangles
+are connected by the corresponding bend sector.  At the initial disk, start
+inside the empty sector at \(u_0\).  At the terminal disk, use the quadrant
+between the branch of \(A\) and the outgoing branch \(B^+\) which contains no
+other edge portion, and draw a short polygonal tube to \(y\) without passing
+through \(x\).  This is the only use of the terminal \(x,y\)-piece.
 
-The local side corridor along \(A\) is oriented from \(u_0\) toward \(x\).
-Since \(p\) lies in the relative interior of a single segment of \(A_0\),
-choose two nearby base points \(s^0_p\) and \(t^0_p\) on that same segment
-with \(s^0_p\), then \(p\), then \(t^0_p\) in this order along \(A_0\).  The
-thin chosen side strip has corresponding outer interface points \(e_p\) and
-\(f_p\) on the same side of \(A\).  Choose two nearby inner ports \(s_p\) and
-\(t_p\), still inside the same local side corridor, so that the small side
-piece \(E_p\) runs from \(e_p\) to \(s_p\) and the small side piece \(F_p\)
-runs from \(t_p\) to \(f_p\).  These are respectively the before-\(p\) and
-after-\(p\) pieces of the copied arc, so their source and target equations
-supply the ordered outer-interface and port data required by
-\(\noderef{PuncturedArcSideCopy}\).
+The crossing disks are filled according to their two paper-prescribed local
+models.  If \(p\in X_A\setminus R_\beta\), choose a point \(q_p\) on the
+local \(K\)-segment \(S_p\), arbitrarily close to \(p\), but not equal to
+\(p\) and not in the finite set \(Z\cup K.\mathrm{points}\).  Join the two
+adjacent side-strip boundary points by a short polygonal connector crossing
+\(S_p\) exactly once at \(q_p\).  Since the two old local segments are
+nonparallel and no other branch of \(H\) enters \(\Delta_p\), this creates one
+clean transverse intersection with \(H\), and no other contact in the disk.
+Charge this new point \(q_p\) to the old point \(p\).
 
-We now build the connector from \(s_p\) to \(t_p\) directly.  Let
-\(\mathcal B_p\) be the finite set of points of \(\tau_p\), other than the
-initial point \(p\) and the terminal point \(y\), at which \(\tau_p\) has a
-bend, meets another listed piece of \(K\), meets \(A\), \(B\), or \(B^+\), or
-lies in \(Z\).  This set is finite because all relevant objects are finite
-polygonal sets or polygonal arcs.  Choose pairwise disjoint closed disks
-centered at the points of \(\mathcal B_p\), together with the already fixed
-transverse disk at \(p\) and a terminal disk at \(y\).  The disks are chosen so
-small that every disk around a crossing point contains exactly the two old
-straight branches through that point, every disk around a bend contains only
-the two incident germs of \(\tau_p\), and no disk meets any forbidden old piece
-except for the germs just named.  These simultaneous choices are possible by
-applying \(\noderef{PositiveSeparation}\) to the finite family of compact old
-pieces which are not incident to the center under consideration.
+If \(p\in X_A\cap R_\beta\), the crossing disk is treated as an uncharged
+same-\(\beta\) local model.  The disk contains exactly the local branch of
+\(A\) and the local branch of the unreplaced \(\beta\)-tail.  The corridor
+piece through this disk is chosen as the paper prescribes: it connects the two
+adjacent corridor gates in the traversal order of the copy of \(A\), runs in a
+polygonal sector of the punctured disk avoiding both old branches, and has
+relative interior disjoint from \(H\).  Thus it creates neither a crossing
+with the remaining \(\beta\)-tail nor a self-intersection of the redrawn
+\(\beta\)-edge.  This is a local disk datum; no path is sent along
+\(R_\beta\), and the terminal \(y\)-disk is not used to connect the two sides
+of this local contact.
 
-Delete the interiors of these disks from \(\tau_p\).  Each remaining closed
-subarc of \(\tau_p\) is compact and disjoint from
-\(A\cup B\cup B^+\cup H\cup Z\) except for its own core segment in
-\(R_\beta\subseteq H\).  Applying \(\noderef{PolygonalArcCollar}\) to that
-subarc, with the other old pieces as the forbidden compact set and then
-shrinking by \(\noderef{PositiveSeparation}\), gives two thin polygonal side
-tubes along the subarc, both disjoint from
-\(A\cup B\cup B^+\cup H\cup Z\).  At a removed bend disk, the incident tubes
-are joined by the sector of the disk adjacent to the chosen side of
-\(\tau_p\).  At a removed crossing disk, do not cross either old diameter:
-instead use the small annular cap left between the disk boundary and the two
-neighboring collar rectangles.  The old non-\(\tau_p\) branch exits this cap
-through two prescribed radial gates, so the cap has two polygonal boundary
-arcs avoiding all old germs.  Choose the boundary arc which joins the selected
-incoming tube to the selected outgoing tube and, if necessary, switch to the
-opposite side tube after the disk.  Since only finitely many disks occur, these
-side choices can be made successively along \(\tau_p\).  All such cap arcs
-avoid \(H\), \(A\), \(B\), \(B^+\), and \(Z\), because the forbidden set in
-the cap is exactly the displayed finite family of old germs and the chosen
-arc lies in a complementary polygonal sector.
+There are only finitely many ordinary side rectangles, bend sectors, endpoint
+pieces, crossing-disk connectors, and same-\(\beta\) local pieces.  Choose them
+successively, always shrinking by \(\noderef{PositiveSeparation}\) and using
+\(\noderef{EndpointFixedPolygonalDiskFilling}\) only to fill disks with the
+specified boundary endpoints and finite general-position requirements.  When a
+minor perturbation is needed to avoid an accidental listed point or accidental
+parallelism with a listed segment of \(K\), apply
+\(\noderef{FinitePolygonalPerturbation}\) inside the same already chosen
+polygonal region with endpoints fixed.  The region is disjoint from the old
+forbidden set except at the charged crossing point in a non-\(R_\beta\) disk,
+so this perturbation does not introduce any unlisted contact with
+\(A\), \(B\), \(B^+\), \(R_\beta\), \(H\), or \(Z\).
 
-In the transverse disk at \(p\), the branch of \(R_\beta\) and the branch of
-\(A\) are straight nonparallel diameters.  The two ports \(s_p,t_p\) were
-chosen in the two components of the chosen side strip of \(A\) cut by the
-\(R_\beta\)-diameter.  Connect \(s_p\) to the first side tube of
-\(\tau_p\), and the last side tube back to \(t_p\), by short two-segment arcs
-in the corresponding two quadrants; these arcs avoid both diameters.  In the
-terminal \(y\)-disk, the unreplaced tail \(R_\beta\) and the short deleted
-subarc \(B^+\) are the only incident old germs after shrinking.  The sector
-on the side selected for the redrawn edge connects the two side tubes around
-the endpoint \(y\) without passing through \(y\), \(R_\beta\), or \(B^+\).
+Order all of the resulting pieces by the traversal from \(u_0\) along the
+copy of \(A\) and then through the terminal tube to \(y\).  Consecutive pieces
+share exactly their declared endpoint.  Nonconsecutive pieces are disjoint:
+this was arranged by the pairwise disjoint control disks, by the shrunken
+side-strip rectangles, and by including every previously chosen compact piece
+among the forbidden compact obstacles when choosing later pieces.  Let
+\(X_{\mathrm{new}}\) be the finite set of charged points \(q_p\) arising from
+the disks with \(p\in X_A\setminus R_\beta\), and define the charging map by
+\(\chi(q_p)=p\).  The disks are pairwise disjoint and each charged disk
+contains exactly one such \(q_p\), so \(\chi\) is injective.  The preceding
+construction shows that a point of the ordered corridor lies in \(H\) exactly
+when it is one of these charged points: side strips, bend pieces, endpoint
+pieces, terminal tube, and same-\(\beta\) pieces avoid \(H\), while a charged
+disk contributes the single transverse point \(q_p\).  Each \(q_p\) lies
+outside \(Z\) and outside the listed point set of \(K\), and it lies on a
+unique listed segment of \(K\), namely \(S_p\).
 
-The union of these finitely many side-tube pieces, sector detours, the two
-entrance pieces at \(p\), and the terminal sector at \(y\) is a named
-polygonal corridor component \(W_p\).  It is connected by construction:
-successive pieces have the prescribed common interface endpoint and all
-non-successive pieces have been made disjoint by the separation choices.  It
-contains \(s_p\) and \(t_p\), and
-\[
-  W_p\cap(A\cup B\cup B^+\cup H\cup Z)=\varnothing .
-\]
-Concatenating the ordered straight and two-segment pieces in \(W_p\) gives a
-polygonal arc \(C_p\) with source \(s_p\), target \(t_p\), and carrier
-contained in \(W_p\).  Hence \(C_p\) has the avoidance required for the
-\(R_\beta\)-bypass connector, and the construction has stayed entirely inside
-the finite corridor pieces just described.
-
-Shrink the small pieces \(E_p\) and \(F_p\) and the tube about \(C_p\) once
-more.  Choose the before-\(p\) and after-\(p\) side-piece neighborhoods
-disjoint from one another, and arrange their only contacts with the bypass tube
-to be the separately controlled ports \(s_p\) and \(t_p\).  Let \(U_p\) be
-a compact polygonal control set made from these two closed side-piece
-neighborhoods and tiny closed endpoint neighborhoods at \(e_p,s_p,t_p,f_p\),
-with the interior of the bypass tube removed except at the two port points.
-By the previous positive-separation choices, \(|E_p|\cup|F_p|\subseteq U_p\),
-the compact set \(U_p\) is disjoint from \(A\cup B\cup B^+\cup H\cup Z\), and
-the bypass carrier meets \(U_p\) exactly in \(\{s_p,t_p\}\).  The endpoint
-neighborhoods and the two side-pieces are chosen so small that
-\[
-  |E_p|\cap |C_p|=\{s_p\},\qquad
-  |F_p|\cap |C_p|=\{t_p\},\qquad
-  |E_p|\cap |F_p|=\varnothing .
-\]
-The carrier of a polygonal arc is compact by \(\noderef{PolygonalArc}\), and
-\(U_p\) is compact by construction; hence
-\[
-  P_p:=|E_p|\cup |C_p|\cup |F_p|\cup U_p
-\]
-is compact.  Thus \(C_p\) is not merely an obstacle-avoiding arc: the whole
-compact local package is glued to the ordinary side-copy chain at the outer
-endpoints \(e_p\) and \(f_p\), passes through the prescribed bypass ports
-\(s_p,t_p\), and is already internally simple in the order
-\(E_p,C_p,F_p\).
-
-There are only finitely many points \(p\in X_A\cap R_\beta\).  Choose the
-base points, outer interfaces, ports, adjacent pieces, local corridors,
-collars, and connector arcs successively, each time shrinking by
-\(\noderef{PositiveSeparation}\).  At the \(p\)-th choice, include all
-previously chosen compact package carriers
-\(P_q=|E_q|\cup |C_q|\cup |F_q|\cup U_q\), all charged crossing disks, all endpoint
-tubes, and all ordinary side-strip or bend control pieces not incident to
-\(e_p\) or \(f_p\) among the forbidden compact pieces.  Reserve only the two
-declared outer endpoints for the neighboring ordinary side-strip pieces.  This
-gives pairwise disjoint compact local packages \(P_p\), and each such package
-avoids the ordinary side-copy control pieces except at the prescribed
-consecutive endpoints \(e_p\) and \(f_p\).  These ordered, compact port packages
-are exactly the strengthened bypass data in \(\noderef{PuncturedArcSideCopy}\).
-
-All hypotheses of \(\noderef{PuncturedArcSideCopy}\) now hold for
-\(A_0,B_0,B^+_0\), the sets \(R_\beta,H,Z\), the presentations \(K,K_\beta\),
-the bypass connectors \(C_p\), the outer interface points \(e_p,f_p\), the
-ordered ports \(s_p,t_p\), adjacent pieces \(E_p,F_p\), base points
-\(s^0_p,t^0_p\), local corridors \(U_p\), and the finite set \(X_A\).  Applying
-it gives a polygonal arc \(B'\) from
-\(u_0\) to \(y\) and a finite set
-\(X_{\mathrm{new}}\) such that
+All hypotheses of \(\noderef{BigonCorridorSideCopy}\) now hold for
+\(A_0,B_0,B^+_0\), the sets \(R_\beta,H,Z\), the presentation \(K\), the
+finite set \(X_A\), the ordered corridor pieces just constructed, the finite
+set \(X_{\mathrm{new}}\), and the charging map \(\chi\).  Applying it gives a
+polygonal arc \(B'\) from \(u_0\) to \(y\) such that
 \[
   |B'|\cap A=\{u_0\},\qquad
   |B'|\cap(B\cup B^+)=\{u_0,y\},\qquad
