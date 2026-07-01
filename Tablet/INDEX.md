@@ -76,7 +76,8 @@
 | PositiveSeparation | lemma | proof | open | - | - | Preamble |
 | Preamble | preamble | preamble | closed | - | - | - |
 | PuncturedSideStripCorridor | lemma | proof | open | - | Punctured polygonal corridor | FiniteControlDiskFamily, FiniteControlDiskRetainedSubarcs, OrderedRetainedSubarcFamily, RetainedSubarcSideOffset |
-| RetainedSubarcSideOffset | lemma | proof | open | - | Offset pieces over an ordered retained-subarc family | FiniteControlDiskFamily, FinitePolygonalSet, OrderedRetainedSubarcFamily, PolygonalArc, PolygonalSideStrips, PositiveSeparation |
+| RetainedSubarcOffsetBoundaryTrim | lemma | proof | open | - | Side-centerline trims at control-disk boundaries | FiniteControlDiskFamily, OrderedRetainedSubarcFamily, PolygonalArc, PolygonalSideStrips, PositiveSeparation |
+| RetainedSubarcSideOffset | lemma | proof | open | - | Offset pieces over an ordered retained-subarc family | FiniteControlDiskFamily, FinitePolygonalSet, OrderedRetainedSubarcFamily, PolygonalArc, PolygonalSideStrips, PositiveSeparation, RetainedSubarcOffsetBoundaryTrim |
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
@@ -93,4 +94,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 89 nodes | **Closed:** 30 | **Open:** 59
+**Total:** 90 nodes | **Closed:** 30 | **Open:** 60

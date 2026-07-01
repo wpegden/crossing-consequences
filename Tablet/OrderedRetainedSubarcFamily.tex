@@ -14,7 +14,9 @@ family for this data consists of:
     \]
     on the listed segment \([p_j,p_{j+1}]\) of \(C\);
   \item for each \(i<n\), a named control disk \(D_i\) and a gap carrier
-    \(G_i\subseteq |C|\).
+    \(G_i\subseteq |C|\);
+  \item for each core \(C_i\), a specified incidence relation saying which
+    control disks are incident to \(C_i\).
 \end{enumerate}
 The data are required to satisfy the following conditions.  Each \(C_i\) is
 the nondegenerate closed segment from \(\ell_i\) to \(r_i\), with source
@@ -39,7 +41,12 @@ the open disk \(D_i\).  Moreover
 \[
   G_i\cap(C^\circ\setminus U)=\{r_i,\ell_{i+1}\}.
 \]
+The disk \(D_i\) is incident to both adjacent cores \(C_i\) and \(C_{i+1}\).
+For every core \(C_i\), each nonincident closed control disk is disjoint from
+\(|C_i|\), and every incident closed control disk can meet \(|C_i|\) only at
+the two endpoints \(\ell_i,r_i\).
 Thus the package records not only the retained straight cores, but also their
-order along \(C\) and the specific finite control disk separating each
-consecutive pair.
+order along \(C\), the specific finite control disk separating each
+consecutive pair, and the closed-disk clearance needed for side-offset
+trimming.
 \end{definition}

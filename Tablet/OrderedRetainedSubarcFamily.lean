@@ -18,6 +18,7 @@ structure OrderedRetainedSubarcFamily
   exitParam : ℕ → ℝ
   gapCarrier : ℕ → Set (EuclideanSpace ℝ (Fin 2))
   gapDisk : ∀ i : ℕ, i < n → Dsk.index
+  incidentDisk : ℕ → Dsk.index → Prop
   core_subset_retained :
     ∀ i : ℕ, i ≤ n → (Core i).carrier ⊆ C.relativeInterior \ Control
   core_avoid_forbidden :
@@ -77,6 +78,22 @@ structure OrderedRetainedSubarcFamily
     ∀ i : ℕ, (hi : i < n) →
       dist (leftEndpoint (i + 1)) (Dsk.center (gapDisk i hi)) =
         Dsk.radius (gapDisk i hi)
+  gap_right_incident :
+    ∀ i : ℕ, (hi : i < n) → incidentDisk i (gapDisk i hi)
+  gap_left_incident :
+    ∀ i : ℕ, (hi : i < n) → incidentDisk (i + 1) (gapDisk i hi)
+  core_disjoint_nonincident_closed_disk :
+    ∀ i : ℕ, i ≤ n → ∀ d : Dsk.index, ¬ incidentDisk i d →
+      Disjoint (Core i).carrier
+        {z : EuclideanSpace ℝ (Fin 2) |
+          dist z (Dsk.center d) ≤ Dsk.radius d}
+  incident_closed_disk_meets_core_only_at_endpoints :
+    ∀ i : ℕ, i ≤ n → ∀ d : Dsk.index, incidentDisk i d →
+      (Core i).carrier ∩
+          {z : EuclideanSpace ℝ (Fin 2) |
+            dist z (Dsk.center d) ≤ Dsk.radius d} ⊆
+        ({leftEndpoint i, rightEndpoint i} :
+          Set (EuclideanSpace ℝ (Fin 2)))
   gap_right_mem :
     ∀ i : ℕ, i < n → rightEndpoint i ∈ gapCarrier i
   gap_left_mem :

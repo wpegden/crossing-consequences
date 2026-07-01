@@ -4,6 +4,7 @@ import Tablet.OrderedRetainedSubarcFamily
 import Tablet.PolygonalArc
 import Tablet.PolygonalSideStrips
 import Tablet.PositiveSeparation
+import Tablet.RetainedSubarcOffsetBoundaryTrim
 
 open Classical
 noncomputable section

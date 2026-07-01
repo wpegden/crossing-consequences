@@ -1,0 +1,116 @@
+\begin{lemma}[Side-centerline trims at control-disk boundaries]
+Let \(C\) be a polygonal arc, let \(H\) be represented by a finite polygonal
+set \(K\), let \(Z,A,U\subseteq\mathbb R^2\), and let \(\mathcal D\) be a
+finite control-disk family for \((C,K,H,Z,A,U)\).  Let
+\(\mathcal R=(C_0,\ldots,C_n;\ell_i,r_i;D_i,G_i)\) be an ordered
+retained-subarc family in the sense of
+\(\noderef{OrderedRetainedSubarcFamily}\).  For every \(\eta>0\) there are
+side-strip data \(S\) for \(C\), one chosen side
+\[
+  S_*\in\{S_{\rm left},S_{\rm right}\},
+\]
+polygonal arcs \(Q_0,\ldots,Q_n\), and gate points \(a_i,b_i\), such that:
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+  \item \(s(Q_i)=a_i\), \(t(Q_i)=b_i\), the two gates lie in \(S_*\), and
+    neither gate lies in \(U\);
+  \item \(|Q_i|\subseteq S_*\);
+  \item for \(i<n\), \(b_i\) and \(a_{i+1}\) lie on the boundary circle of
+    the named gap disk \(D_i\);
+  \item \(|Q_i|\cap U=\varnothing\);
+  \item every point of \(|Q_i|\) is within \(\eta\) of \(|C_i|\);
+  \item every point of \(|C_i|\) is within \(\eta\) of \(|Q_i|\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write \(C_i=[\ell_i,r_i]\), oriented from \(\ell_i\) to \(r_i\).  By
+\(\noderef{OrderedRetainedSubarcFamily}\), each \(C_i\) is a nondegenerate
+closed straight segment contained in \(C^\circ\setminus U\), its endpoints
+are the recorded source and target of the corresponding polygonal arc, and
+the family is ordered along the listed segments of \(C\).  The same retained
+family records an incidence relation between cores and control disks.  The
+named gap disk \(D_i\) is incident to both \(C_i\) and \(C_{i+1}\), the
+points \(r_i\) and \(\ell_{i+1}\) lie on its boundary circle, and every
+nonincident closed control disk is disjoint from the core under discussion.
+If a closed incident disk meets a core, the retained-family data also says
+that the contact is confined to the two endpoints of that core.
+
+Choose the left side of \(C\); the construction on the right side is
+identical.  Around each listed vertex of \(C\), take a disk so small that it
+meets \(|C|\) only in the incident segment germs.  On every listed straight
+segment, remove the adjacent vertex disks and take a thin open rectangle on
+the left of the remaining middle part.  Inside a vertex disk, join the two
+adjacent left rectangles through the left sector determined by the two
+incident germs; at an endpoint, use the corresponding left wedge.  Because
+the vertex list is finite and \(\noderef{PolygonalArc}\) makes the arc simple
+with only adjacent segment intersections, the vertex disks and rectangles can
+be chosen pairwise compatible.  Their union, together with the analogous
+right rectangles and sectors, gives side-strip data \(S\) satisfying
+\(\noderef{PolygonalSideStrips}\).  Let \(S_*=S_{\rm left}\).
+
+It remains to make the left rectangles narrow enough.  The index set of
+\(\mathcal D\) is finite by \(\noderef{FiniteControlDiskFamily}\), and the
+list \(C_0,\ldots,C_n\) is finite.  For a fixed core \(C_i\), every
+nonincident closed control disk is compact and disjoint from \(|C_i|\) by the
+clearance field of \(\noderef{OrderedRetainedSubarcFamily}\).  Hence there is
+a positive distance from \(|C_i|\) to each such disk by
+\(\noderef{PositiveSeparation}\).  Taking the minimum over the finitely many
+relevant pairs, and also comparing with \(\eta\), choose a positive width
+\(\rho\) so small that the left \(\rho\)-tube over each core misses every
+nonincident closed control disk and lies within distance \(\eta/2\) of that
+core.
+
+Now fix \(i\le n\).  On the listed segment of \(C\) that contains
+\([\ell_i,r_i]\), take the line segment parallel to \([\ell_i,r_i]\) at
+signed distance \(\rho\) on the chosen side.  Near an internal outgoing
+endpoint \(r_i\) with \(i<n\), the gap carrier \(G_i\) follows \(C\) from
+\(r_i\) into the open disk \(D_i\), while \(r_i\) itself is on the boundary
+circle.  Since the boundary circle is a smooth circle and the control disk
+does not contain an entire listed segment of \(C\), a sufficiently close
+parallel left centerline crosses that same boundary circle once before it
+enters the open disk.  Trim the centerline at this first crossing and call
+the trim point \(b_i\).  The same argument at the incoming endpoint
+\(\ell_{i+1}\) trims the next centerline at a point \(a_{i+1}\) on the same
+boundary circle.  At the first incoming end and the last outgoing end, where
+there is no adjacent gap disk on that side, choose the corresponding endpoint
+gate on the centerline just inside the retained core and outside all closed
+control disks; this is possible by the positive clearance just chosen and by
+the endpoint-contact clause for incident disks.
+
+Let \(a_i\) and \(b_i\) be the resulting incoming and outgoing gates for
+\(C_i\), and let \(Q_i\) be the one-segment polygonal arc from \(a_i\) to
+\(b_i\).  The gates are distinct because \(\ell_i\ne r_i\) and the chosen
+centerline is parallel to the nondegenerate core.  Therefore
+\(\noderef{PolygonalArc}\) supplies a polygonal arc with source \(a_i\),
+target \(b_i\), and carrier the closed segment \([a_i,b_i]\).  By
+construction, this segment lies in the chosen left rectangle, hence in
+\(S_*\), and its gates also lie in \(S_*\).
+
+For \(i<n\), the definitions of the trim points give
+\[
+  \operatorname{dist}(b_i,c(D_i))=r(D_i),\qquad
+  \operatorname{dist}(a_{i+1},c(D_i))=r(D_i),
+\]
+so the required boundary-circle condition holds.  Boundary points are not in
+the open disk \(D_i\).  Pairwise closed-disjointness of the control disks
+from \(\noderef{FiniteControlDiskFamily}\) implies that such a boundary gate
+is not inside any other control disk.  The endpoint gates were chosen outside
+all closed control disks.  Thus no gate lies in \(U\).
+
+Finally, the whole segment \(|Q_i|\) avoids \(U\).  It avoids every
+nonincident disk by the choice of \(\rho\).  At an incident disk, the only
+possible contact with the original core is at an endpoint, and the centerline
+has been stopped at the boundary before entering the open disk; hence no
+point of \(|Q_i|\) lies in the open part of an incident disk.  Since
+\(U\) is exactly the union of the open control disks by
+\(\noderef{FiniteControlDiskFamily}\), this proves
+\(|Q_i|\cap U=\varnothing\).
+
+Every point of \(|Q_i|\) lies on the parallel centerline over
+\(|C_i|\), at distance at most \(\rho<\eta\) from the corresponding point of
+\(|C_i|\).  Conversely, orthogonal projection from \(|C_i|\) to the parallel
+centerline gives a point of \(|Q_i|\) within distance \(\rho<\eta\); at the
+trimmed ends this remains true because the trim points can be taken
+arbitrarily close to the retained endpoints before the centerline enters the
+open control disk.  This proves the two \(\eta\)-closeness assertions and
+therefore all listed clauses.
+\end{proof}

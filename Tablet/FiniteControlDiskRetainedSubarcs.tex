@@ -22,21 +22,30 @@ at most two adjacent listed segments.  No one control disk contains a whole
 listed segment.
 
 Work along the listed segments of \(C\) in their traversal order.  On a fixed
-listed segment \(I=[p_j,p_{j+1}]\), the intersection of \(I\) with one control
-disk is a convex relatively open interval of \(I\), possibly empty or an
-endpoint interval.  There are only finitely many control disks, so
-\[
-  I\setminus U
-\]
-is a finite union of closed subsegments of \(I\), after deleting empty and
-degenerate intervals.  Because the endpoints \(p_j,p_{j+1}\) are in control
-disks and closed control disks are pairwise disjoint, every nondegenerate
-leftover subsegment has two distinct endpoints, lies in \(C^\circ\setminus U\),
-and is separated from the next leftover subsegment, if any, by a nonempty
-portion of exactly one control disk.  The same assertion holds across a bend:
-the bend vertex is in a unique control disk, and any leftover subsegment
-ending before the bend and the next leftover subsegment starting after the
-bend are separated by that bend disk.
+listed segment \(I=[p_j,p_{j+1}]\), the intersection of \(I\) with one open
+control disk is a convex relatively open interval of \(I\), possibly empty or
+an endpoint interval.  The boundary circle of that disk meets the straight
+segment \(I\) in at most two points.  Since there are only finitely many
+control disks, the endpoints of all open control intervals together with all
+closed-disk boundary contacts form a finite subdivision of \(I\).  Remove the
+open control intervals and then cut the remaining closed set at every
+boundary-contact point in this finite subdivision.  After deleting empty and
+degenerate pieces, the result is a finite ordered list of closed
+nondegenerate subsegments of \(I\).
+
+Because the endpoints \(p_j,p_{j+1}\) are in control disks and closed control
+disks are pairwise disjoint, every nondegenerate leftover subsegment has two
+distinct endpoints and lies in \(C^\circ\setminus U\).  Moreover, every
+closed control disk that meets such a leftover subsegment does so only at one
+of its two endpoints: all boundary-contact points were made subdivision
+points, and an interior point in an open disk would have been removed.  The
+gap to the next leftover subsegment, if any, is either a nonempty portion of a
+unique open control disk or a single boundary-contact point of a unique closed
+control disk; uniqueness follows from pairwise disjointness of the closed
+control disks.  The same assertion holds across a bend: the bend vertex is in
+a unique control disk, and any leftover subsegment ending before the bend and
+the next leftover subsegment starting after the bend are separated by that
+bend disk.
 
 List all nondegenerate leftover subsegments in the order just described and
 write them as
@@ -72,17 +81,34 @@ meetings between nonadjacent listed segments.
 
 For \(i<n\), define the gap carrier \(G_i\) to be the part of \(|C|\) traversed
 from \(r_i\) to \(\ell_{i+1}\), including the two endpoints.  By the preceding
-construction, the open part of this gap lies in exactly one control disk; call
-that disk \(D_i\).  The pairwise disjointness of the closed control disks in
-\(\noderef{FiniteControlDiskFamily}\) makes \(D_i\) unique.  The two endpoints
-\(r_i\) and \(\ell_{i+1}\) lie on the boundary circle of \(D_i\): they are not
-inside \(U\), because they belong to retained cores, while every immediately
-interior point of the gap lies in the open disk \(D_i\).  Hence the gap
-carrier is contained in \(|C|\cap\overline{D_i}\), its part away from the two
-endpoints is contained in the open disk \(D_i\), and
+construction, the part of this gap away from the two endpoints lies in exactly
+one open control disk, unless the gap is the degenerate boundary-contact gap
+consisting of a single point; in that case the same unique closed control disk
+is named.  Call the resulting disk \(D_i\).  The pairwise disjointness of the
+closed control disks in \(\noderef{FiniteControlDiskFamily}\) makes \(D_i\)
+unique.  The two endpoints \(r_i\) and \(\ell_{i+1}\) lie on the boundary
+circle of \(D_i\): they are not inside \(U\), because they belong to retained
+cores, and the subdivision cut was made exactly at the boundary of the named
+disk.  Hence the gap carrier is contained in \(|C|\cap\overline{D_i}\), its
+part away from the two endpoints is contained in the open disk \(D_i\), and
 \[
   G_i\cap(C^\circ\setminus U)=\{r_i,\ell_{i+1}\}.
 \]
+
+Define a control disk to be incident to \(C_i\) if its closed disk meets
+\(|C_i|\).  The named gap disk \(D_i\) is incident to \(C_i\), because
+\(r_i\in |C_i|\cap\partial D_i\), and it is incident to \(C_{i+1}\), because
+\(\ell_{i+1}\in |C_{i+1}|\cap\partial D_i\).  With this definition, a
+nonincident closed control disk is disjoint from \(|C_i|\) by definition.
+It remains only to check that incident closed disks meet a retained core only
+at its endpoints.  This is precisely why the construction cut every listed
+segment at every closed-disk boundary contact.  If a closed control disk met
+an interior point of \(|C_i|\), then either that point would lie in the open
+disk, contradicting \(|C_i|\subseteq C^\circ\setminus U\), or it would be a
+boundary-contact point.  In the latter case it would have been a subdivision
+point and hence could not lie in the interior of a retained subsegment.  Thus
+any closed-disk contact with \(|C_i|\) occurs at \(\ell_i\) or \(r_i\), exactly
+as required in the incidence and closed-clearance fields.
 
 Finally, every point of \(C^\circ\setminus U\) lies on one of the leftover
 closed subsegments by construction: such a point lies on a listed segment of

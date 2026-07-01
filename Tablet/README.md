@@ -77,6 +77,7 @@
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | open |
 | PuncturedSideStripCorridor | proof | Punctured polygonal corridor | open |
+| RetainedSubarcOffsetBoundaryTrim | proof | Side-centerline trims at control-disk boundaries | open |
 | RetainedSubarcSideOffset | proof | Offset pieces over an ordered retained-subarc family | open |
 | RichLinesBound | proof | - | open |
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
@@ -94,4 +95,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 30/89 closed
+**Summary:** 30/90 closed
