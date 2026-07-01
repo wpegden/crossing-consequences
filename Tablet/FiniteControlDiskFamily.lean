@@ -64,7 +64,13 @@ structure FiniteControlDiskFamily
               p ∈
                   {z : EuclideanSpace ℝ (Fin 2) | dist z (center i) < radius i} ∧
                 p ∈ C.carrier ∩ (Bad ∪ Avoid) ∧
-                  p ∉ H)
+                  p ∉ H ∧
+                    ∀ q : EuclideanSpace ℝ (Fin 2),
+                      q ∈
+                          {z : EuclideanSpace ℝ (Fin 2) | dist z (center i) < radius i} →
+                        q ∈ C.carrier ∩ (Bad ∪ Avoid) →
+                          q ∉ H →
+                            q = p)
   crossing_disk_local_model :
     ∀ p : EuclideanSpace ℝ (Fin 2),
       p ∈ C.relativeInterior ∩ H →
@@ -73,12 +79,16 @@ structure FiniteControlDiskFamily
             ∃ j : ℕ,
               ∃ hj : j + 1 < C.vertices.length,
                 p ∈ openSegment ℝ C.vertices[j] C.vertices[j + 1] ∧
-                  ∃! s : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
+                  ∃ s : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
                     s ∈ K.segments ∧
                       p ∈ openSegment ℝ s.1 s.2 ∧
-                        ¬ ∃ c : ℝ,
-                          s.2 - s.1 =
-                            c • (C.vertices[j + 1] - C.vertices[j])
+                        (∀ t : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
+                          t ∈ K.segments →
+                            p ∈ openSegment ℝ t.1 t.2 →
+                              t = s) ∧
+                          ¬ ∃ c : ℝ,
+                            s.2 - s.1 =
+                              c • (C.vertices[j + 1] - C.vertices[j])
   retained_segment :
     ∃ p q : EuclideanSpace ℝ (Fin 2),
       p ≠ q ∧ segment ℝ p q ⊆ C.relativeInterior \ Control
