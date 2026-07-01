@@ -25,8 +25,6 @@
 | DeletedEdgeComplementComponents | proof | - | open |
 | DrawingFaceComponent | definition | - | closed |
 | EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | open |
-| EndpointSectorCollarAttachment | proof | Endpoint-sector collar attachment | open |
-| EndpointSectorSideCorridor | definition | - | closed |
 | EndpointSidePrefixAttachment | definition | - | closed |
 | EndpointSidePrefixConstruction | proof | Ordered endpoint side-prefix construction | open |
 | EveryFaceIncidentDart | proof | - | open |
@@ -91,4 +89,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 31/86 closed
+**Summary:** 30/84 closed

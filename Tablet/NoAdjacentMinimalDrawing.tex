@@ -274,12 +274,13 @@ the basic terminal crossing-disk, free-sector, and exposed-access package in
 \(\noderef{BigonReroute}\).
 
 No separate bare terminal arc is chosen here.  The \(\noderef{BigonReroute}\)
-statement needs the terminal crossing disk, the free sector, and the exposed
-access data just verified.  After \(K\), \(Z\), \(X_A\), and the local crossing
-models have been assembled inside that proof,
-\(\noderef{EndpointSectorCollarAttachment}\) constructs the finite
-side-collar prefix and the terminal arcs attached to its actual last ordinary
-piece.
+statement needs exactly the terminal crossing disk, the free sector, and the
+exposed access data just verified.  After \(K\), \(Z\), \(X_A\), and the local
+crossing models have been assembled inside that proof, \(\noderef{BigonReroute}\)
+uses the ordered side-prefix construction and then appends its two terminal
+arcs in the same finite corridor before applying the side-copy argument.  Thus
+the finite corridor belongs to the reroute proof itself, while the present
+paragraph verifies the terminal-access hypotheses that allow that proof to run.
 
 Let \(X_A\) and \(X_B\) be the finite sets of points satisfying
 \[
