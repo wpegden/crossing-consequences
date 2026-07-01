@@ -84,16 +84,37 @@ subarc \(A\) meets the whole \(\beta\)-edge only at \(u\) and \(x\).  Hence
 \[
   A\cap B=\{u,x\}.
 \]
-Choose a point \(y\) on \(f\) immediately after \(x\), so close to \(x\) that
-the subarc \(B^+\) of \(\beta\) from \(x\) to \(y\) contains no vertex and no
-crossing point of \(D\) except \(x\).  This is possible because only finitely
-many vertices and crossing points lie on \(\beta\), and because near the
-ordinary crossing \(x\) the two crossing branches are straight transverse
-branches.  Shrinking the choice if necessary also gives \(y\neq x\),
-\(B\cap B^+=\{x\}\), and
+Choose the ordinary crossing disk \(\Delta_x\) at \(x\) before choosing
+\(y\).  Shrink it so that it contains no vertex, contains no crossing point
+other than \(x\), and meets the two edges \(e\) and \(f\) only in the two
+straight transverse crossing branches through \(x\).  We choose the side of
+the \(A\)-collar which, inside \(\Delta_x\), is adjacent to the quadrant
+bounded by the incoming \(A\)-branch and the outgoing \(f\)-branch.  Now choose
+a point \(y\) on \(f\) immediately after \(x\), inside this disk and so close
+to \(x\) that the subarc \(B^+\) of \(\beta\) from \(x\) to \(y\) is contained
+in \(\Delta_x\) and contains no vertex and no crossing point of \(D\) except
+\(x\).  This is possible because only finitely many vertices and crossing
+points lie on \(\beta\), and because near the ordinary crossing \(x\) the two
+crossing branches are straight transverse branches.  Shrinking the choice if
+necessary also gives \(y\neq x\), \(B\cap B^+=\{x\}\), and
 \[
   B^+\setminus\{x\}\subseteq \gamma_D(f)^\circ .
 \]
+
+The same crossing disk supplies the terminal data required by
+\(\noderef{BigonReroute}\).  Since no old edge portion other than the two
+straight crossing branches enters \(\Delta_x\), the open quadrant just named
+is free of old edge portions.  Pick a point \(\tau_x\) in that quadrant, very
+close to the incoming \(A\)-branch on the selected side and different from
+\(y\).  Then choose a small polygonal sector \(Q_x\subseteq\Delta_x\) whose
+interior lies in the quadrant, whose boundary meets the old drawing only at
+\(y\), and which contains both \(\tau_x\) and \(y\) but not \(x\).  For
+example, take a sufficiently thin triangle with one vertex at \(y\), a second
+vertex \(\tau_x\), and the third vertex still inside the same open quadrant.
+Let \(T_x\) be a polygonal arc inside this triangle from \(\tau_x\) to \(y\).
+The construction has \(x\notin Q_x\), \(B^+\subseteq\Delta_x\), and
+\(|T_x|\subseteq Q_x\).  Once the remaining old drawing sets are named below,
+we will use the fact that this sector touches the old drawing only at \(y\).
 
 Define
 \[
@@ -125,6 +146,20 @@ many polygonal edge arcs, deleting these finitely many subarcs edge by edge
 and adding finitely many vertex points gives a finite polygonal set
 representing \(H_f\).
 
+The terminal sector chosen in \(\Delta_x\) is disjoint from the old drawing
+except at \(y\).  Since \(A\), \(B\), \(B^+\), \(R_f\), and \(H_f\) are all
+made from old edge portions and vertex images, and since \(y\in B^+\cap R_f\)
+and \(y\in H_f\), this gives
+\[
+  Q_x\cap(A\cup B\cup B^+\cup R_f\cup H_f)=\{y\}.
+\]
+Together with the already noted relations
+\(x,y,\tau_x\in\Delta_x\), \(B^+\subseteq\Delta_x\),
+\(Q_x\subseteq\Delta_x\), \(y,\tau_x\in Q_x\), \(\tau_x\ne y\),
+\(x\notin Q_x\), and \(|T_x|\subseteq Q_x\), this is exactly the terminal
+crossing-disk package in the strengthened statement of
+\(\noderef{BigonReroute}\).
+
 Let \(X_A\) and \(X_B\) be the finite sets of points satisfying
 \[
   p\in X_A\quad\Longleftrightarrow\quad
@@ -151,10 +186,11 @@ but every old edge portion not contained in \(B\) is still present in one of
 the other summands.  The same argument with \(A\) and \(B\) interchanged
 identifies \(X_B\) with the old crossings counted by \(b_x\).  Thus
 \(|X_A|=a_x\) and \(|X_B|=b_x\).  The subarcs \(A\), \(B\), and \(B^+\), the
-displayed formulas for \(R_f\) and \(H_f\), the clean-tail equality, and the
-preceding finiteness and endpoint checks are exactly the strengthened
-hypotheses of \(\noderef{BigonReroute}\).  Applying that lemma to reroute the
-old subarc \(B\cup B^+\) along the side of \(A\) gives an ordinary drawing
+displayed formulas for \(R_f\) and \(H_f\), the clean-tail equality, the
+terminal package \((\Delta_x,Q_x,\tau_x,T_x)\), and the preceding finiteness
+and endpoint checks are exactly the strengthened hypotheses of
+\(\noderef{BigonReroute}\).  Applying that lemma to reroute the old subarc
+\(B\cup B^+\) along the side of \(A\) gives an ordinary drawing
 \(D'\) of the same graph satisfying
 \[
   |D'.\mathrm{crossingSet}|+b_x+1
