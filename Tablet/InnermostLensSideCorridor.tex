@@ -99,166 +99,278 @@ polygonal pieces \(P_0,\ldots,P_n\) with \(n>0\), a finite set
 \end{lemma}
 \begin{proof}
 The hypotheses put \(C\cup E\) in the local situation of the innermost lens
-from the paper.  The two polygonal arcs have the same endpoints and otherwise
-are disjoint, so their union is a simple polygonal closed curve.  At \(r\) and
-at \(s\) the old \(\beta\)-edge has one germ belonging to \(E\) and one germ
-outside \(E\).  We choose the side of \(C\) adjacent to the two outside
-\(\beta\)-germs.  This is the exterior side of the lens; the other side faces
-the deleted \(E\)-germ.  The displayed formula for \(H\) keeps exactly these
-outside \(\beta\)-germs, because it deletes only
-\(|E|\setminus\{r,s\}\) from the \(\beta\)-edge carrier and leaves the rest of
-that carrier in \(H\).
+from the paper.  The arcs \(C\) and \(E\) have endpoints \(r,s\), meet only at
+those endpoints, and \(C\) has no other contact with the old \(\beta\)-edge.
+At \(r\) and \(s\) the \(\beta\)-edge therefore has one germ belonging to
+\(E\) and one germ outside \(E\).  Choose the side of \(C\) adjacent to these
+two outside \(\beta\)-germs.  This is the side on which the replacement will
+run.  The displayed formula for \(H\) keeps precisely the outside
+\(\beta\)-germs, because it deletes \(|E|\setminus\{r,s\}\) from the
+\(\beta\)-edge carrier and leaves the rest of that edge in \(H\).
 
 By ordinaryness of \(D\), cited as \(\noderef{OrdinaryPolygonalDrawing}\),
-choose pairwise disjoint endpoint disks \(\Delta_r,\Delta_s\) around \(r\) and
-\(s\).  Each disk is so small that it contains no vertex image, no crossing
-point except its centre, and no old edge portion except the two transverse
-straight diameters from the \(\alpha\)- and \(\beta\)-edges.  Shrink the disks
-so that they meet \(C\cup E\) only in the incident endpoint germs and meet
-\(Z\) only at the centre, since \(Z\) is finite and contains \(r,s\).  In
-\(\Delta_r\), choose a splice point \(\rho\) on the retained outside
-\(\beta\)-germ and a side-collar gate \(c_r\) on the selected side of \(C\).
-The open sector from \(\rho\) to \(c_r\) is disjoint from
+choose pairwise disjoint endpoint disks \(\Delta_r,\Delta_s\).  Each endpoint
+disk contains no vertex image, contains no crossing except its centre, and
+meets the drawing only in the two transverse straight diameters belonging to
+the \(\alpha\)- and \(\beta\)-edges.  Shrink them so that they meet
+\(|C|\cup |E|\) only in the corresponding endpoint germs and meet \(Z\) only
+at the endpoint crossing itself.  Choose splice points
+\(\rho,\sigma\) on the retained outside \(\beta\)-germs in
+\(\Delta_r,\Delta_s\), respectively, away from \(r,s\).  Then
+\[
+  \rho,\sigma\in H,\qquad
+  \rho,\sigma\in \gamma_D(\beta)^\circ,\qquad
+  \rho,\sigma\notin |E|\cup Z,
+\]
+and \(\rho\ne\sigma\).  Let \(R_{\rho\sigma}\) be the old \(\beta\)-subarc
+from \(\rho\) to \(\sigma\) which goes through \(r\), then along \(E\) from
+\(r\) to \(s\), and then through the retained outside germ to \(\sigma\).
+Restricting the simple polygonal arc \(\gamma_D(\beta)\) to this parameter
+interval and subdividing at \(\rho,r,s,\sigma\) gives, by
+\(\noderef{PolygonalArc}\), a polygonal arc with carrier contained in
+\(|\gamma_D(\beta)|\), containing \(|E|\), \(r\), and \(s\).
+
+We now choose the finite control disks.  Put
+\[
+  A:=|E|\cup|\gamma_D(\beta)|.
+\]
+For every \(p\in X_C\), the defining equivalence for \(X_C\) says
+\[
+  p\in |C|\setminus\{r,s\}\quad\text{and}\quad p\in H.
+\]
+The clean local-model hypothesis then gives a unique listed segment of \(K\)
+through \(p\) and one listed segment of \(C\), with nonparallel supporting
+lines and with \(p\) not a listed point of \(K\).  Using the finite
+presentation in \(\noderef{FinitePolygonalSet}\) and positive separation of
+finitely many compact pieces from \(\noderef{PositiveSeparation}\), choose a
+small crossing disk \(\Delta_p\) in which only those two local straight
+diameters appear.  These crossing disks are pairwise closed-disjoint and are
+disjoint from the endpoint disks.
+
+Add small bend disks around every listed bend of \(C\).  Add also an isolated
+forbidden-point disk around every point of
+\[
+  |C|\cap (Z\cup A)
+\]
+not already covered and not lying in \(H\).  The lens hypotheses make the
+points of \(|C|\cap A\) equal to the endpoint contacts already covered by
+\(\Delta_r,\Delta_s\): \(|C|\cap |E|=\{r,s\}\) and
+\((|C|\setminus\{r,s\})\cap|\gamma_D(\beta)|=\varnothing\).  Thus the only
+new isolated disks are for finite points of \(Z\cap |C|\) not already covered.
+Shrink all disks so that their closed disks are pairwise disjoint; a crossing
+disk contains no part of \(Z\) except possibly its centre if that centre were
+listed in \(Z\), and an isolated forbidden-point disk is disjoint from \(H\)
+and contains exactly its named point of \(Z\cap |C|\).  Let \(U\) be the union
+of the resulting open disks.  The data just chosen satisfy
+\(\noderef{FiniteControlDiskFamily}\): the union description of \(U\), the
+pairwise closed-disk disjointness, the coverage
+\[
+  |C|\cap(H\cup Z\cup A)\subseteq U,
+\]
+the coverage of listed vertices of \(C\), the local one- or two-segment
+description of the intersection with \(C\), the non-tangential boundary
+crossing condition, the crossing-disk local model, and the existence of a
+nondegenerate retained segment after the disks have been made sufficiently
+small.  This last point follows because only finitely many small disks were
+removed from the open arc \(C^\circ\).
+
+Apply \(\noderef{FiniteControlDiskRetainedSubarcs}\) to this control-disk
+family.  We obtain an ordered retained-subarc family
+\[
+  \mathcal R=(C_0,\ldots,C_m;\ell_i,r_i;D_i,G_i)
+\]
+in the sense of \(\noderef{OrderedRetainedSubarcFamily}\).  Thus each retained
+core \(C_i\) is a nondegenerate compact segment in
+\(C^\circ\setminus U\), disjoint from \(H\cup Z\cup A\), the cores occur in
+the traversal order of \(C\), every point of \(C^\circ\setminus U\) lies on a
+core, and for each \(i<m\) the gap \(G_i\) between \(C_i\) and \(C_{i+1}\)
+lies in the named control disk \(D_i\), except for its two boundary endpoints.
+The ordered-family fields also say that the outgoing endpoint \(r_i\) and the
+incoming endpoint \(\ell_{i+1}\) lie on \(\partial D_i\), that just after
+\(r_i\) and just before \(\ell_{i+1}\) the original arc runs inside \(D_i\),
+and that nonincident closed control disks miss each core while incident closed
+control disks meet a core only at its endpoints.
+
+Choose a positive side-offset width smaller than all finitely many separation
+constants between retained cores, nonincident closed control disks, \(H\),
+\(Z\), and \(A\).  On the chosen side of \(C\), construct a parallel
+one-segment side copy of every retained core.  For an interior right endpoint
+of \(C_i\), \(i<m\), apply \(\noderef{StraightSegmentDiskOffsetGate}\) to the
+straight core segment and the named disk \(D_i\).  The hypotheses required by
+that node are exactly the boundary equation at \(r_i\), the endpoint-only
+closed-disk contact of \(D_i\) with \(C_i\), and the adjacent parameter
+neighborhood in \(G_i\) entering the open disk.  It gives an outgoing gate
+\(b_i\in\partial D_i\) and trims the side copy so that it stays outside the
+open disk \(D_i\).  Applying the same lemma to the reversed core \(C_{i+1}\)
+gives the incoming gate \(a_{i+1}\in\partial D_i\).  At the two outer ends,
+choose the free gates \(a_0\) and \(b_m\) in the endpoint sectors
+\(\Delta_r,\Delta_s\), respectively, on the selected side and outside all
+open control disks.  The endpoint disks were chosen before the offset width,
+so these free gates can be chosen as close to the first and last retained
+cores as necessary.
+
+Let \(Q_i\) be the trimmed side-copy segment from \(a_i\) to \(b_i\).  The
+preceding construction is the explicit side-offset construction summarized by
+\(\noderef{RetainedSubarcSideOffset}\), and the same side-piece package is the
+punctured side-strip output of \(\noderef{PuncturedSideStripCorridor}\) once
+the retained-family data are hidden.  Here we keep the retained-family and
+gap-disk names visible because they are needed for the connector construction.
+The \(Q_i\)'s lie in one selected side strip of \(C\), are disjoint from
+\(U\), and, by the chosen positive separations, are disjoint from
+\[
+  |C|\cup H\cup Z\cup A
+  = |C|\cup H\cup Z\cup |E|\cup|\gamma_D(\beta)|.
+\]
+Nonconsecutive \(Q_i\)'s are disjoint because they lie in disjoint small
+neighborhoods of nonconsecutive retained cores.  The gate \(b_i\) and the
+next gate \(a_{i+1}\) lie on the same boundary circle \(\partial D_i\).
+Moreover, every point of \(X_C\) lies in exactly one gap disk.  Indeed, if
+\(p\in X_C\), then \(p\in C^\circ\cap H\), so the control-disk coverage puts
+\(p\) in a crossing disk.  Pairwise closed-disk disjointness makes this disk
+unique.  The subdivision argument in
+\(\noderef{FiniteControlDiskRetainedSubarcs}\), recorded in the gap-carrier
+fields of \(\mathcal R\), puts the traversed portion of \(C\) through that
+disk between two consecutive retained cores, hence as one of the gaps
+\(G_i\).  Conversely, if a gap disk has a point of \(C^\circ\cap H\), the
+equivalence defining \(X_C\) makes that point a member of \(X_C\).
+
+We fill the endpoint sectors first.  In \(\Delta_r\), the open sector from
+\(\rho\) to the free gate \(a_0\) on the selected side is disjoint from
 \[
   |C|\cup |E|\cup |\gamma_D(\beta)|\cup H\cup Z
 \]
-except at the endpoint \(\rho\) on the retained \(\beta\)-germ.  Applying
-\(\noderef{EndpointCrossingDiskConnector}\) gives a polygonal connector from
-\(\rho\) to \(c_r\) whose relative interior lies in that sector and avoids all
-of those old and forbidden sets.  The same construction in \(\Delta_s\), with
-a splice point \(\sigma\) on the retained outside \(\beta\)-germ and a
-side-collar gate \(c_s\), gives a connector from \(\sigma\) to \(c_s\); reverse
-this connector, using the vertex-list reversal allowed by
-\(\noderef{PolygonalArc}\), to obtain the terminal piece from \(c_s\) to
-\(\sigma\).  The edge-indexed formula for \(H\) puts \(\rho\) and \(\sigma\)
-in \(H\), they lie in the relative interior of the old \(\beta\)-edge, and
-their choice away from the centres of the endpoint disks puts them outside
-\(|E|\cup Z\).
+except for the endpoint \(\rho\) on the retained \(\beta\)-germ.  Thus
+\(\noderef{EndpointCrossingDiskConnector}\) gives a polygonal connector
+\(\Gamma_r\) from \(\rho\) to \(a_0\), with relative interior in that sector,
+whose only possible contact with \(H\cup|\gamma_D(\beta)|\) is \(\rho\), and
+whose carrier is disjoint from \(|C|\cup|E|\cup Z\).  The same argument in
+\(\Delta_s\) gives a terminal connector \(\Gamma_s\) from \(b_m\) to
+\(\sigma\), with the analogous avoidance and with only possible old
+\(\beta\)-contact at \(\sigma\).
 
-Let \(R_{\rho\sigma}\) be the old \(\beta\)-subarc that starts at \(\rho\),
-passes through \(r\), follows \(E\) from \(r\) to \(s\), and then follows the
-other retained \(\beta\)-germ to \(\sigma\).  It is a polygonal arc by
-\(\noderef{PolygonalArc}\): restrict the simple old \(\beta\)-edge arc to the
-corresponding parameter interval and subdivide at
-\(\rho,r,s,\sigma\).  Its carrier is contained in
-\(|\gamma_D(\beta)|\), and it contains \(|E|\), \(r\), and \(s\).
-
-We next choose all control disks before constructing any side strip.  For
-each \(p\in X_C\), the defining equivalence for \(X_C\) says that \(p\) is
-exactly a contact of \(C^\circ\) with \(H\).  The clean local-model hypothesis
-then gives one segment of \(C\) and one unique listed segment of \(K\), meeting
-transversely at \(p\), with \(p\) not a listed point of \(K\).  Using
-\(\noderef{FinitePolygonalSet}\), choose a disk \(\Delta_p\) in which precisely
-these two local segments appear as nonparallel diameters and no other listed
-segment or listed point of \(K\) appears.  Choose the disks \(\Delta_p\)
-pairwise disjoint and disjoint from the endpoint disks.
-
-Add bend disks around every bend of \(C\).  Also add control disks around
-every point of \(Z\cap |C|\) which has not already been covered, and around
-the finitely many remaining points where \(|C|\) meets
-\(|E|\cup|\gamma_D(\beta)|\).  The endpoint intersections \(r,s\) are already
-covered by \(\Delta_r,\Delta_s\); the lens hypotheses exclude any further
-intersection with \(|E|\) or the old \(\beta\)-edge away from the endpoints.
-Thus the union \(U\) of the endpoint, crossing, bend, and forbidden-point
-control disks satisfies
+Now fix a gap \(i<m\).  If the named gap disk \(D_i\) is a bend disk or an
+isolated forbidden-point disk, then by construction the selected-side sector
+from \(b_i\) to \(a_{i+1}\) contains no point of
 \[
-  |C|\cap\bigl(H\cup Z\cup |E|\cup|\gamma_D(\beta)|\bigr)\subseteq U.
+  |C|\cup |E|\cup |\gamma_D(\beta)|\cup H\cup Z .
 \]
-This is the point at which the finiteness of \(Z\) is used: points of
-\(Z\cap |C|\) are not left on the unpunctured subarcs.
+For an isolated forbidden-point disk this is why the disk was chosen around a
+single point of \(Z\cap |C|\setminus H\), and the connector is taken around
+that point on the selected side rather than through it.  Applying
+\(\noderef{EndpointCrossingDiskConnector}\) gives a gap connector
+\(\Gamma_i\) from \(b_i\) to \(a_{i+1}\) whose relative interior avoids the
+same forbidden union.  Such a connector contributes no new charged crossing.
 
-Apply \(\noderef{PuncturedSideStripCorridor}\) to \(C\), \(K\), \(H\), the
-forbidden set \(Z\), the compact set
-\(|E|\cup|\gamma_D(\beta)|\), and the control region \(U\).  Its hypotheses
-are exactly the displayed containment, the finiteness of \(Z\), compactness of
-the polygonal forbidden pieces, the fact that the finitely many control disks
-were chosen small enough to leave a nonempty part of \(C^\circ\), and the
-assumption that \(|C|\) has no nondegenerate segment in common with \(H\).  It
-gives finitely many ordered side-strip pieces on the selected side of \(C\),
-outside the control region,
-whose carriers are close to \(C\) and disjoint from
+If \(D_i\) is a crossing disk, let \(p_i\in X_C\) be the unique point of
+\(|C|\cap H\) in that disk.  The disk contains only the local segment of
+\(C\) and the unique nonparallel listed segment of \(K\) through \(p_i\).
+Choose a point \(q_i\) on the listed \(K\)-segment, arbitrarily close to
+\(p_i\) but different from \(p_i\), outside \(Z\), and outside the listed
+point set of \(K\).  The gates \(b_i,a_{i+1}\) are the two selected-side
+boundary gates produced by the offset construction; for the disk small enough
+and the offset width small enough, the straight connector between them lies
+in the disk, avoids
 \[
-  |C|\cup H\cup Z\cup |E|\cup|\gamma_D(\beta)|.
+  |C|\cup |E|\cup |\gamma_D(\beta)|\cup Z,
 \]
-In the bend control disks, the adjacent side-strip gates lie in a small free
-sector disjoint from the same forbidden union, so
-\(\noderef{EndpointCrossingDiskConnector}\) supplies the corresponding bend
-connectors.  These connectors have no contact with \(H\) and create no charged
-crossing.
+and meets \(H\) exactly at \(q_i\).  Since the supporting line of the listed
+segment of \(K\) is not parallel to the connector, the hypotheses of
+\(\noderef{ChargedCrossingDiskConnector}\) hold.  We obtain a connector
+\(\Gamma_i\) from \(b_i\) to \(a_{i+1}\) whose relative interior meets \(H\)
+only at \(q_i\), and there it is a transverse crossing with the unique listed
+segment of \(K\).  These crossing-disk connectors are the only gap connectors
+that meet \(H\).
 
-For a crossing disk \(\Delta_p\), \(p\in X_C\), let \(a_p\) and \(b_p\) be the
-incoming and outgoing side-strip gates on the selected side.  Inside
-\(\Delta_p\) choose a point \(q_p\) on the unique listed segment of \(K\),
-close to \(p\) but distinct from \(p\), outside \(Z\), and outside the listed
-point set of \(K\).  The disk contains no old drawing except the two local
-diameters, so the open segment from \(a_p\) to \(b_p\) can be chosen to meet
-\(H\) exactly at \(q_p\) and to avoid
+List the final corridor pieces in traversal order:
 \[
-  |C|\cup |E|\cup |\gamma_D(\beta)|\cup Z
+  \Gamma_r,\ Q_0,\ \Gamma_0,\ Q_1,\ \Gamma_1,\ldots,\Gamma_{m-1},\
+  Q_m,\ \Gamma_s,
 \]
-otherwise.  The local segment of \(K\) is not parallel to the side connector.
-Therefore \(\noderef{ChargedCrossingDiskConnector}\) gives a polygonal
-connector from \(a_p\) to \(b_p\) whose relative interior meets \(H\) exactly
-at \(q_p\), where the meeting is a transverse crossing with that unique
-listed segment of \(K\), and whose relative interior has no other forbidden
-contact.  These are the only pieces that meet \(H\).
-
-List the pieces in traversal order from \(\rho\) to \(\sigma\): the initial
-endpoint-sector connector, the punctured side-strip pieces, the bend
-connectors, the charged crossing-disk connectors, and the reversed terminal
-endpoint-sector connector, ordered by their gates along the chosen side of
-\(C\).  There are finitely many pieces because \(C\) has finitely many bends,
-\(X_C\) is a finite set, and \(Z\cap |C|\) is finite.  The disks and side
-rectangles were chosen pairwise disjoint except at intended gates.  Hence
-consecutive pieces meet exactly at their common gate, nonconsecutive pieces
-are disjoint, every internal gate lies outside
+omitting the \(\Gamma_i\)'s if \(m=0\).  Let this finite list be
 \[
-  |C|\cup |E|\cup|\gamma_D(\beta)|\cup H\cup Z,
+  P_0,\ldots,P_N .
 \]
-and each piece has the relative-interior avoidance asserted in the statement.
-
-Concatenate the finite ordered list by appending vertex lists and deleting the
-repeated gate at each join.  The preceding intersection checks and
-\(\noderef{PolygonalArc}\) show that the result is a simple polygonal arc
-\(E'\) from \(\rho\) to \(\sigma\), that each listed piece is contained in
-\(|E'|\), and that
+There are at least three listed pieces when \(m=0\), so \(N>0\).  Consecutive
+pieces share exactly the gate by which they were joined:
+\(\Gamma_r\) ends at \(a_0=s(Q_0)\), each \(Q_i\) ends at
+\(b_i=s(\Gamma_i)\), each \(\Gamma_i\) ends at
+\(a_{i+1}=s(Q_{i+1})\), and \(Q_m\) ends at \(b_m=s(\Gamma_s)\).  The endpoint
+sectors, side rectangles, and closed control disks were chosen pairwise
+disjoint except for these prescribed boundary gates, while nonconsecutive
+side pieces were separated by the retained-core separation.  Hence
+consecutive pieces meet exactly in their common endpoint and nonconsecutive
+pieces are disjoint.  Every internal gate is either a free endpoint gate or a
+boundary point of a control disk; the side-offset construction and the
+sector choices put all such gates outside
 \[
-  q\in (E')^\circ
+  |C|\cup |E|\cup|\gamma_D(\beta)|\cup H\cup Z .
+\]
+The relative interior of every piece is disjoint from
+\[
+  |C|\cup |E|\cup|\gamma_D(\beta)|\cup Z,
+\]
+and the only relative-interior contacts with \(H\) are the charged points
+\(q_i\) in the crossing disks.
+
+Concatenate the finite ordered list by appending the vertex list of each
+piece and deleting the repeated joining gate.  The preceding consecutive and
+nonconsecutive intersection checks are precisely the injectivity checks in
+\(\noderef{PolygonalArc}\), so the resulting object is a polygonal arc
+\(E'\) with source \(\rho\) and target \(\sigma\).  Its carrier is the union
+of the carriers of the listed pieces, each \(P_i\) is contained in \(|E'|\),
+and, because all internal gates are outside the old and forbidden sets, the
+relative interior of \(E'\) is exactly the union of the relative interiors of
+the \(P_i\)'s:
+\[
+  z\in (E')^\circ
   \quad\Longleftrightarrow\quad
-  q\in P_i^\circ\ \text{for some listed piece }P_i .
+  z\in P_i^\circ\ \text{for some }i\le N .
 \]
-The endpoint-sector connectors meet the old \(\beta\)-edge only at
-\(\rho\) and \(\sigma\), all side-strip and bend pieces avoid the old
-\(\beta\)-edge, and the charged crossing connectors avoid it by construction.
-All pieces avoid \(|C|\) and \(|E|\).  Therefore
+The endpoint connectors meet \(|\gamma_D(\beta)|\) only at
+\(\rho,\sigma\), all side pieces and all gap connectors avoid the old
+\(\beta\)-edge in their relative interiors, and \(\rho,\sigma\) lie on the
+old \(\beta\)-edge.  Therefore
 \[
-  |E'|\cap |C|=\varnothing,\qquad
-  |E'|\cap |E|=\varnothing,\qquad
-  |E'|\cap |\gamma_D(\beta)|=\{\rho,\sigma\},
+  |E'|\cap |\gamma_D(\beta)|=\{\rho,\sigma\}.
 \]
-and \((E')^\circ\cap Z=\varnothing\).  Since
-\(|R_{\rho\sigma}|\subseteq|\gamma_D(\beta)|\) and
-\(\rho,\sigma\in |R_{\rho\sigma}|\), we also have
+All pieces avoid \(|C|\) and \(|E|\), so
+\[
+  |E'|\cap |C|=\varnothing,\qquad |E'|\cap |E|=\varnothing,
+  \qquad (E')^\circ\cap Z=\varnothing .
+\]
+Since \(R_{\rho\sigma}\subseteq |\gamma_D(\beta)|\) and contains
+\(\rho,\sigma\), the same beta-edge intersection gives
 \[
   |R_{\rho\sigma}|\cap |E'|=\{\rho,\sigma\}.
 \]
 
-Define \(X_{\rm new}=\{q_p:p\in X_C\}\) and define
-\(\chi(q_p)=p\).  The crossing disks \(\Delta_p\) are pairwise disjoint and
-each contains exactly one charged point \(q_p\), so different \(p\)'s give
-different \(q_p\)'s.  Thus \(\chi\) is injective, and every \(p\in X_C\) has
-a unique preimage.  Outside the crossing disks, all pieces are disjoint from
-\(H\) by the punctured side-strip and endpoint-sector connector statements.
-Inside \(\Delta_p\), the charged connector statement says the relative
-interior meets \(H\) exactly at \(q_p\).  Hence
+Define
 \[
-  q\in X_{\rm new}
-  \quad\Longleftrightarrow\quad
-  q\in (E')^\circ\ \text{and}\ q\in H.
+  X_{\rm new}:=\{q_i:\ D_i\text{ is a crossing disk}\}
 \]
-For each charged point, \(\noderef{ChargedCrossingDiskConnector}\) also gives
-that \(q_p\notin Z\), \(q_p\) is not a listed point of \(K\), and \(q_p\) lies
-in the relative interior of one segment of \(E'\) and of a unique listed
-segment of \(K\), with nonparallel supporting lines.  This proves all the
-asserted corridor data.
+and set \(\chi(q_i)=p_i\), where \(p_i\in X_C\) is the original contact of
+\(C\) with \(H\) in the same crossing disk.  Pairwise closed-disk
+disjointness makes the disks, and hence the points \(q_i\), distinct.  Thus
+\(\chi\) is injective.  The paragraph above showing that every
+\(p\in X_C\) lies in exactly one crossing gap disk gives a preimage \(q_i\)
+for every \(p\in X_C\), and uniqueness follows from the same disjointness.
+Outside the crossing disks every piece is disjoint from \(H\); inside a
+crossing disk, \(\noderef{ChargedCrossingDiskConnector}\) says that the
+connector's relative interior meets \(H\) exactly at the corresponding
+\(q_i\).  Hence, for every point \(z\),
+\[
+  z\in X_{\rm new}
+  \quad\Longleftrightarrow\quad
+  z\in (E')^\circ\ \text{and}\ z\in H.
+\]
+Finally, each charged connector supplied by
+\(\noderef{ChargedCrossingDiskConnector}\) gives
+\[
+  q_i\notin Z,\qquad q_i\notin K.\mathrm{points},
+\]
+and exhibits \(q_i\) in the relative interior of one segment of the connector
+and of a unique listed segment of \(K\), with nonparallel supporting lines.
+Those connector segments are unchanged when the pieces are concatenated into
+\(E'\), so the same local segment and uniqueness data hold for \(E'\).  This
+proves all the asserted corridor data.
 \end{proof}

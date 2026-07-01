@@ -36,7 +36,7 @@
 | FinitePolygonalSetCyclicCurvePresentation | lemma | proof | open | - | - | CyclicCurvePresentation, FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
 | InnermostLensReroute | lemma | proof | open | - | Rerouting an innermost adjacent-edge lens | FinitePolygonalSet, InnermostLensSideCorridor, OrdinaryPolygonalDrawing, PolygonalArc |
-| InnermostLensSideCorridor | lemma | proof | open | - | Lens-side corridor with charged crossings | ChargedCrossingDiskConnector, EndpointCrossingDiskConnector, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, PuncturedSideStripCorridor |
+| InnermostLensSideCorridor | lemma | proof | open | - | Lens-side corridor with charged crossings | ChargedCrossingDiskConnector, EndpointCrossingDiskConnector, FiniteControlDiskFamily, FiniteControlDiskRetainedSubarcs, FinitePolygonalSet, OrderedRetainedSubarcFamily, OrdinaryPolygonalDrawing, PolygonalArc, PositiveSeparation, PuncturedSideStripCorridor, RetainedSubarcSideOffset, StraightSegmentDiskOffsetGate |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
 | JordanComponentFrontiers | lemma | proof | open | - | - | ComplementComponent, JordanLocalSideData, SimpleClosedPolygonalCurveComplementOpen |
 | JordanExteriorLocalSideUnbounded | lemma | proof | open | - | - | JordanLocalSideData |
