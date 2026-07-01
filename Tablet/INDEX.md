@@ -26,7 +26,7 @@
 | EndpointSectorCollarAttachment | lemma | proof | open | - | Endpoint-sector collar attachment | EndpointSectorSideCorridor, EndpointSidePrefixAttachment, EndpointSidePrefixConstruction, FinitePolygonalSet, PolygonalArc, TerminalSectorAccess |
 | EndpointSectorSideCorridor | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | ComplementComponent, FinitePolygonalSet, PolygonalArc |
-| EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess, TerminalSectorDetour, TerminalSectorDetourConstruction |
+| EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess, TerminalSectorDetourConstruction |
 | EveryFaceIncidentDart | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
 | FinitePolygonalPerturbation | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |

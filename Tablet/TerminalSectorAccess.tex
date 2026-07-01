@@ -23,29 +23,38 @@ terminal quadrant.  The quantification over finite \(F\) records that the gate
 and entry point can be chosen after all finite listed points and previous local
 choices have been fixed.
 
-The access datum also specifies an open terminal side-region
-\(U_{\rm term}\subseteq\Delta_x\) disjoint from \(Q_x\).  This is the small
-side-collar wedge through which the ordered prefix reaches the terminal
-quadrant.
+The access datum next assigns the terminal side-region before the ordered
+prefix is closed.  For every finite set \(Bad\subseteq\mathbb R^2\), it gives
+an open set \(U_{\rm term}(Bad)\) and a point \(g(Bad)\) such that
+\[
+  U_{\rm term}(Bad)\subseteq\Delta_x,\qquad
+  U_{\rm term}(Bad)\cap Q_x=\emptyset,\qquad
+  U_{\rm term}(Bad)\cap(Old\cup Bad)=\emptyset,\qquad
+  g(Bad)\in U_{\rm term}(Bad).
+\]
+Geometrically, \(U_{\rm term}(Bad)\) is the designated small side-collar wedge
+outside \(Q_x\) through which the ordered prefix must enter the terminal disk;
+\(g(Bad)\) is the incoming terminal gate that will be fixed as the target of
+the last nonterminal side-prefix piece.
 
-Second, the access datum includes the ordered terminal step needed when the
-side-collar prefix has already been built up to its last incoming gate.  Let
-\(Bad\subseteq\mathbb R^2\) be finite, let \(R_{\mathrm{fin}}\) and
-\(R_{\mathrm{term}}\) be compact reserved sets, and let
-\(g\in U_{\rm term}\).
+Finally, the access datum includes the ordered terminal step needed after that
+same assigned \(U_{\rm term}(Bad)\) and \(g(Bad)\) have been reserved
+throughout the preceding finite-avoidance construction.  Let
+\(Bad\subseteq\mathbb R^2\) be finite, and let \(R_{\mathrm{fin}}\) and
+\(R_{\mathrm{term}}\) be compact reserved sets.
 Assume
 \[
-  U_{\rm term}\cap(Old\cup Bad\cup R_{\mathrm{fin}})=\emptyset ,
+  U_{\rm term}(Bad)\cap(Old\cup Bad\cup R_{\mathrm{fin}})=\emptyset ,
 \]
 and
 \[
-  U_{\rm term}\cap R_{\mathrm{term}}=\{g\},\qquad
+  U_{\rm term}(Bad)\cap R_{\mathrm{term}}=\{g(Bad)\},\qquad
   Q_x\cap R_{\mathrm{term}}=\emptyset .
 \]
 Then there are polygonal arcs \(C\), \(T^-\), and \(T^+\), and a point
 \(\omega\), such that
 \[
-  s(C)=g,\qquad t(C)=s(T^-),\qquad |C|\subseteq U_{\rm term},\qquad
+  s(C)=g(Bad),\qquad t(C)=s(T^-),\qquad |C|\subseteq U_{\rm term}(Bad),\qquad
   |C|\cap R_{\mathrm{fin}}=\emptyset,\qquad
   C^\circ\cap(Old\cup Bad)=\emptyset,
 \]

@@ -103,20 +103,18 @@ the old drawing except at \(y\).  Since \(A\), \(B\), \(B^+\), \(R_f\), and
   Q_x\cap(A\cup B\cup B^+\cup R_f\cup H_f)=\{y\}.
 \]
 This choice also gives the exposed ordered terminal access required by
-\(\noderef{TerminalSectorAccess}\).  Let \(U_{\rm term}\) be a still smaller
-open wedge in \(\Delta_x\setminus Q_x\), adjacent to the selected side of the
-\(A\)-collar and to the side of \(Q_x\) whose closure contains \(x\).  Shrink
-it so that it contains no old edge portion and is disjoint from \(Q_x\).  This
-is the terminal side-region in the access datum.
-
-First fix any finite set \(F\).  Because the quadrant is two-dimensional and
-only finitely many points and lines are forbidden, choose an entry point
-\(\omega\in Q_x\), \(\omega\ne y\), avoiding \(F\) and avoiding every line
-through \(y\) and a point of \(F\).  Then choose a side gate \(z\in
-U_{\rm term}\), outside \(Q_x\), so close to \(\omega\) that
+\(\noderef{TerminalSectorAccess}\).  We verify the three parts of that access
+datum inside the same free quadrant.  First fix any finite set \(F\).  Because
+the quadrant is two-dimensional and only finitely many points and lines are
+forbidden, choose an entry point \(\omega\in Q_x\), \(\omega\ne y\), avoiding
+\(F\) and avoiding every line through \(y\) and a point of \(F\).  Choose a
+small auxiliary wedge \(W\subseteq\Delta_x\setminus Q_x\), adjacent to the
+selected side of the \(A\)-collar and to the side of \(Q_x\) whose closure
+contains \(x\), and shrink it so that it contains no old edge portion.  Then
+choose a side gate \(z\in W\), outside \(Q_x\), so close to \(\omega\) that
 \([z,\omega]\subseteq\Delta_x\) and \([z,\omega]\cap Q_x=\{\omega\}\), while
 \(z\) and the open segment \((z,\omega)\) avoid \(F\).  The free quadrant and
-the terminal wedge \(U_{\rm term}\) contain no old edge portion except for the
+the auxiliary wedge \(W\) contain no old edge portion except for the
 endpoint \(y\) on the outgoing \(f\)-branch, so \(z\), \(\omega\),
 \((z,\omega)\), and the open segment \((\omega,y)\) all avoid the old set
 \[
@@ -126,9 +124,29 @@ except for the endpoint \(y\), which is not in either open segment and is not
 \(\omega\).  This proves the finite-point gate clause of
 \(\noderef{TerminalSectorAccess}\).
 
-For the ordered terminal-step clause, fix a finite set \(Bad\), compact
-reserved sets \(R_{\rm fin}\) and \(R_{\rm term}\), and an incoming gate
-\(g\in U_{\rm term}\) satisfying
+Next fix a finite set \(Bad\).  Choose a still smaller open wedge
+\(U_{\rm term}\subseteq\Delta_x\setminus Q_x\), adjacent to the same selected
+side of the \(A\)-collar and to the same side of \(Q_x\).  Since the old
+drawing meets this free quadrant only at \(y\in Q_x\), and since \(Bad\) is
+finite, shrink \(U_{\rm term}\) away from the old set and away from every
+point of \(Bad\).  The wedge remains nonempty, so choose a point
+\(g\in U_{\rm term}\).  Then
+\[
+  U_{\rm term}\subseteq\Delta_x,\qquad
+  U_{\rm term}\cap Q_x=\emptyset,\qquad
+  U_{\rm term}\cap
+    \bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)=\emptyset,
+  \qquad g\in U_{\rm term}.
+\]
+This proves the terminal-region and incoming-gate clause of
+\(\noderef{TerminalSectorAccess}\).  The point \(g\) is not chosen after a
+prefix exists; it is the boundary gate that the subsequent finite corridor
+construction will reserve as the target of its last nonterminal side piece.
+
+For the ordered terminal-step clause, keep a finite set \(Bad\), and let
+\(U_{\rm term}\) and \(g\) be the terminal wedge and incoming gate assigned
+above for this \(Bad\).  Now fix compact reserved sets \(R_{\rm fin}\) and
+\(R_{\rm term}\) satisfying
 \[
   U_{\rm term}\cap
     \bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\cup R_{\rm fin}\bigr)

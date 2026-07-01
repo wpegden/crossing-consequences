@@ -226,11 +226,13 @@ point of \(Q_x\) other than \(y\), with \(x\notin Q_x\), and
 \]
 It also supplies the exposed terminal-sector access.  This access includes
 finite avoidance for the listed bad set \(Z\), and, more importantly for the
-ordered side-copy construction, it includes the compact-reserved terminal
-step: after the endpoint-sector construction has built the prefix up to its
-incoming terminal gate, it may use the already chosen prefix carriers as the
-reserved compact sets and obtain the final prefix piece, the terminal side arc,
-and the connector to \(y\) with the required disjointness.
+ordered side-copy construction, it chooses the terminal side-region and the
+incoming gate before the nonterminal prefix is closed.  The endpoint-sector
+construction keeps that region and \(Q_x\) reserved while it builds the
+preceding side-prefix pieces, makes the last nonterminal piece end at the
+chosen gate, and only then applies the compact-reserved terminal step to obtain
+the final prefix piece, the terminal side arc, and the connector to \(y\) with
+the required disjointness.
 The same verified hypotheses are precisely the inputs to
 \(\noderef{EndpointSectorCollarAttachment}\), with the bad set there equal to
 the finite set \(Z\).  Applying that lemma directly gives a finite ordered

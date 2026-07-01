@@ -25,29 +25,36 @@ structure TerminalSectorAccess
                             (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
                             openSegment ℝ omega y ∩ (Old ∪ F) =
                               (∅ : Set (EuclideanSpace ℝ (Fin 2)))
-  terminalRegion : Set (EuclideanSpace ℝ (Fin 2))
-  terminal_region_open : IsOpen terminalRegion
-  terminal_region_subset_delta : terminalRegion ⊆ DeltaX
-  terminal_region_disjoint_Q :
-    terminalRegion ∩ Qx = (∅ : Set (EuclideanSpace ℝ (Fin 2)))
+  terminalRegion :
+    Set (EuclideanSpace ℝ (Fin 2)) → Set (EuclideanSpace ℝ (Fin 2))
+  terminalGate :
+    Set (EuclideanSpace ℝ (Fin 2)) → EuclideanSpace ℝ (Fin 2)
+  terminal_region_spec :
+    ∀ Bad : Set (EuclideanSpace ℝ (Fin 2)),
+      Set.Finite Bad →
+        IsOpen (terminalRegion Bad) ∧
+          terminalRegion Bad ⊆ DeltaX ∧
+            terminalRegion Bad ∩ Qx =
+              (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+              terminalRegion Bad ∩ (Old ∪ Bad) =
+                (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                terminalGate Bad ∈ terminalRegion Bad
   choose_terminal_step :
-    ∀ (Bad FinalReserved TerminalReserved : Set (EuclideanSpace ℝ (Fin 2)))
-      (g : EuclideanSpace ℝ (Fin 2)),
+    ∀ (Bad FinalReserved TerminalReserved : Set (EuclideanSpace ℝ (Fin 2))),
       Set.Finite Bad →
         IsCompact FinalReserved →
           IsCompact TerminalReserved →
-            g ∈ terminalRegion →
-              terminalRegion ∩ (Old ∪ Bad ∪ FinalReserved) =
-                  (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
-                terminalRegion ∩ TerminalReserved =
-                    ({g} : Set (EuclideanSpace ℝ (Fin 2))) →
-                  Qx ∩ TerminalReserved =
-                      (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
-                    ∃ finalPrefix terminalSide terminalConnector : PolygonalArc,
+            terminalRegion Bad ∩ (Old ∪ Bad ∪ FinalReserved) =
+                (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
+              terminalRegion Bad ∩ TerminalReserved =
+                  ({terminalGate Bad} : Set (EuclideanSpace ℝ (Fin 2))) →
+                Qx ∩ TerminalReserved =
+                    (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
+                  ∃ finalPrefix terminalSide terminalConnector : PolygonalArc,
                       ∃ omega : EuclideanSpace ℝ (Fin 2),
-                        finalPrefix.source = g ∧
+                        finalPrefix.source = terminalGate Bad ∧
                           finalPrefix.target = terminalSide.source ∧
-                            finalPrefix.carrier ⊆ terminalRegion ∧
+                            finalPrefix.carrier ⊆ terminalRegion Bad ∧
                               Disjoint finalPrefix.carrier FinalReserved ∧
                                 finalPrefix.relativeInterior ∩ (Old ∪ Bad) =
                                   (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
