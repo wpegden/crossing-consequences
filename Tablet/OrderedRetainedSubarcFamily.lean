@@ -78,6 +78,44 @@ structure OrderedRetainedSubarcFamily
     ∀ i : ℕ, (hi : i < n) →
       dist (leftEndpoint (i + 1)) (Dsk.center (gapDisk i hi)) =
         Dsk.radius (gapDisk i hi)
+  gap_right_core_closed_disk_only_endpoint :
+    ∀ i : ℕ, (hi : i < n) →
+      (Core i).carrier ∩
+          {z : EuclideanSpace ℝ (Fin 2) |
+            dist z (Dsk.center (gapDisk i hi)) ≤
+              Dsk.radius (gapDisk i hi)} ⊆
+        ({rightEndpoint i} : Set (EuclideanSpace ℝ (Fin 2)))
+  gap_left_core_closed_disk_only_endpoint :
+    ∀ i : ℕ, (hi : i < n) →
+      (Core (i + 1)).carrier ∩
+          {z : EuclideanSpace ℝ (Fin 2) |
+            dist z (Dsk.center (gapDisk i hi)) ≤
+              Dsk.radius (gapDisk i hi)} ⊆
+        ({leftEndpoint (i + 1)} : Set (EuclideanSpace ℝ (Fin 2)))
+  right_gap_parameter_neighborhood :
+    ∀ i : ℕ, (hi : i < n) →
+      ∃ hseg : segmentIndex i + 1 < C.vertices.length,
+        ∃ δ : ℝ, 0 < δ ∧ exitParam i + δ ≤ 1 ∧
+          ∀ t : ℝ, 0 < t → t ≤ δ →
+            let τ : ℝ := exitParam i + t
+            let z : EuclideanSpace ℝ (Fin 2) :=
+              (1 - τ) • C.vertices[segmentIndex i] +
+                τ • C.vertices[segmentIndex i + 1]
+            z ∈ gapCarrier i ∧
+              dist z (Dsk.center (gapDisk i hi)) <
+                Dsk.radius (gapDisk i hi)
+  left_gap_parameter_neighborhood :
+    ∀ i : ℕ, (hi : i < n) →
+      ∃ hseg : segmentIndex (i + 1) + 1 < C.vertices.length,
+        ∃ δ : ℝ, 0 < δ ∧ δ ≤ entryParam (i + 1) ∧
+          ∀ t : ℝ, 0 < t → t ≤ δ →
+            let τ : ℝ := entryParam (i + 1) - t
+            let z : EuclideanSpace ℝ (Fin 2) :=
+              (1 - τ) • C.vertices[segmentIndex (i + 1)] +
+                τ • C.vertices[segmentIndex (i + 1) + 1]
+            z ∈ gapCarrier i ∧
+              dist z (Dsk.center (gapDisk i hi)) <
+                Dsk.radius (gapDisk i hi)
   gap_right_incident :
     ∀ i : ℕ, (hi : i < n) → incidentDisk i (gapDisk i hi)
   gap_left_incident :

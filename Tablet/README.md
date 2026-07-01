@@ -83,6 +83,7 @@
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | open |
+| StraightSegmentDiskOffsetGate | proof | Offset segment gate at a disk boundary | open |
 | SumFaceDegrees | proof | - | open |
 | SzemerediTrotter | proof | - | open |
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | - | closed |
@@ -95,4 +96,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 30/90 closed
+**Summary:** 30/91 closed

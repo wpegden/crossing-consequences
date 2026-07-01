@@ -22,95 +22,161 @@ polygonal arcs \(Q_0,\ldots,Q_n\), and gate points \(a_i,b_i\), such that:
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Write \(C_i=[\ell_i,r_i]\), oriented from \(\ell_i\) to \(r_i\).  By
-\(\noderef{OrderedRetainedSubarcFamily}\), each \(C_i\) is a nondegenerate
-closed straight segment contained in \(C^\circ\setminus U\), its endpoints
-are the recorded source and target of the corresponding polygonal arc, and
-the family is ordered along the listed segments of \(C\).  The same retained
-family records an incidence relation between cores and control disks.  The
-named gap disk \(D_i\) is incident to both \(C_i\) and \(C_{i+1}\), the
-points \(r_i\) and \(\ell_{i+1}\) lie on its boundary circle, and every
-nonincident closed control disk is disjoint from the core under discussion.
-If a closed incident disk meets a core, the retained-family data also says
-that the contact is confined to the two endpoints of that core.
+Write \(C_i=[\ell_i,r_i]\), oriented from \(\ell_i\) to \(r_i\), and write
+\(\overline D(d)\) and \(D(d)\) for the closed and open disks associated to a
+control-disk index \(d\).  By
+\(\noderef{OrderedRetainedSubarcFamily}\), each \(C_i\) is the nondegenerate
+closed straight segment from \(\ell_i\) to \(r_i\), is compact, and is
+contained in \(C^\circ\setminus U\).  The same definition records the listed
+segment and scalar parameters of \(\ell_i,r_i\), the traversal order of the
+cores, the named consecutive gap disk \(D_i\), and the following disk-contact
+facts:
+\[
+  r_i\in\partial D_i,\qquad \ell_{i+1}\in\partial D_i,
+\]
+\(\overline D_i\cap |C_i|\subseteq\{r_i\}\), and
+\(\overline D_i\cap |C_{i+1}|\subseteq\{\ell_{i+1}\}\).  It also records that
+immediately after \(r_i\), along the listed segment containing \(C_i\), the
+arc enters the open disk \(D_i\), and immediately before \(\ell_{i+1}\), along
+the listed segment containing \(C_{i+1}\), the arc is in the same open disk.
 
-Choose the left side of \(C\); the construction on the right side is
-identical.  Around each listed vertex of \(C\), take a disk so small that it
-meets \(|C|\) only in the incident segment germs.  On every listed straight
-segment, remove the adjacent vertex disks and take a thin open rectangle on
-the left of the remaining middle part.  Inside a vertex disk, join the two
-adjacent left rectangles through the left sector determined by the two
-incident germs; at an endpoint, use the corresponding left wedge.  Because
-the vertex list is finite and \(\noderef{PolygonalArc}\) makes the arc simple
-with only adjacent segment intersections, the vertex disks and rectangles can
-be chosen pairwise compatible.  Their union, together with the analogous
-right rectangles and sectors, gives side-strip data \(S\) satisfying
-\(\noderef{PolygonalSideStrips}\).  Let \(S_*=S_{\rm left}\).
+Choose the left side of \(C\); the right-side construction is identical.  On
+each listed segment of \(C\) take the unit normal pointing to the chosen left
+side.  Around the finitely many vertices of \(C\), choose the usual small
+vertex disks meeting \(|C|\) only in the incident segment germs; on the
+remaining middle parts of the listed segments take thin left and right
+rectangles; inside a vertex disk join the adjacent left rectangles through the
+left sector and similarly for the right sector.  The finiteness and simplicity
+conditions in \(\noderef{PolygonalArc}\) allow these disks, rectangles, and
+sectors to be chosen pairwise compatible.  Their union gives side-strip data
+in the sense of \(\noderef{PolygonalSideStrips}\).  We shall choose all
+offset widths and endpoint extensions small enough that every segment built
+below lies in the left strip; denote this chosen side by \(S_*\).
 
-It remains to make the left rectangles narrow enough.  The index set of
-\(\mathcal D\) is finite by \(\noderef{FiniteControlDiskFamily}\), and the
-list \(C_0,\ldots,C_n\) is finite.  For a fixed core \(C_i\), every
-nonincident closed control disk is compact and disjoint from \(|C_i|\) by the
-clearance field of \(\noderef{OrderedRetainedSubarcFamily}\).  Hence there is
-a positive distance from \(|C_i|\) to each such disk by
-\(\noderef{PositiveSeparation}\).  Taking the minimum over the finitely many
-relevant pairs, and also comparing with \(\eta\), choose a positive width
-\(\rho\) so small that the left \(\rho\)-tube over each core misses every
-nonincident closed control disk and lies within distance \(\eta/2\) of that
-core.
+We next choose the numerical margins.  There are finitely many cores and
+finitely many control disks, because \(\mathcal D\) has a finite index set by
+\(\noderef{FiniteControlDiskFamily}\).  For each pair consisting of a core
+\(|C_i|\) and a nonincident closed disk \(\overline D(d)\), the retained-family
+clearance condition gives disjoint compact sets.  Applying
+\(\noderef{PositiveSeparation}\) to all nonempty such pairs, and taking the
+minimum of the resulting positive constants, gives a positive number
+\(\sigma\) such that a point within \(\sigma/4\) of \(|C_i|\) cannot lie in a
+nonincident open control disk.  We also make the later endpoint extensions
+and offset widths short enough that the whole trimmed offset segment stays
+within the \(\sigma/4\)-neighborhood of the corresponding core; in particular
+the extensions are shorter than \(\eta/4\), shorter than one quarter of the
+length of the corresponding nondegenerate core, and shorter than the local
+side-strip width.  Since the list is finite, a single positive upper bound
+satisfying all these requirements exists.
 
-Now fix \(i\le n\).  On the listed segment of \(C\) that contains
-\([\ell_i,r_i]\), take the line segment parallel to \([\ell_i,r_i]\) at
-signed distance \(\rho\) on the chosen side.  Near an internal outgoing
-endpoint \(r_i\) with \(i<n\), the gap carrier \(G_i\) follows \(C\) from
-\(r_i\) into the open disk \(D_i\), while \(r_i\) itself is on the boundary
-circle.  Since the boundary circle is a smooth circle and the control disk
-does not contain an entire listed segment of \(C\), a sufficiently close
-parallel left centerline crosses that same boundary circle once before it
-enters the open disk.  Trim the centerline at this first crossing and call
-the trim point \(b_i\).  The same argument at the incoming endpoint
-\(\ell_{i+1}\) trims the next centerline at a point \(a_{i+1}\) on the same
-boundary circle.  At the first incoming end and the last outgoing end, where
-there is no adjacent gap disk on that side, choose the corresponding endpoint
-gate on the centerline just inside the retained core and outside all closed
-control disks; this is possible by the positive clearance just chosen and by
-the endpoint-contact clause for incident disks.
+Consider first a right endpoint \(r_i\) with \(i<n\).  Let \(d=D_i\) be the
+named gap disk, let \(v_i=r_i-\ell_i\), and let \(\nu_i\) be the chosen unit
+left normal to the listed segment containing \(C_i\).  The boundary equation
+for \(r_i\), the endpoint-only contact
+\(\overline D(d)\cap [\ell_i,r_i]\subseteq\{r_i\}\), and the absence of open
+disk points on the core give the disk hypotheses of
+\(\noderef{StraightSegmentDiskOffsetGate}\) for the segment
+\([\ell_i,r_i]\).  The adjacent-gap parameter field of
+\(\noderef{OrderedRetainedSubarcFamily}\) gives the remaining hypothesis of
+that lemma: because \(r_i\) and \(\ell_i\) lie on the same listed segment and
+the parameter of \(r_i\) is larger than the parameter of \(\ell_i\), a small
+positive increase in the listed-segment parameter is the same as moving from
+\(r_i\) by a positive scalar multiple of \(v_i\); those points lie in the
+open disk \(D(d)\).  Therefore
+\(\noderef{StraightSegmentDiskOffsetGate}\), applied with tolerance
+\(\eta/4\), gives a number \(\epsilon_i^+>0\) such that every offset width
+\(0<\rho<\epsilon_i^+\) has a boundary point \(b_i(\rho)\) on the line
+\([\ell_i,r_i]+\rho\nu_i\), within \(\eta/4\) of \(r_i\), and the segment from
+\(\ell_i+\rho\nu_i\) to \(b_i(\rho)\) is disjoint from the open disk \(D(d)\).
+It also gives the two \(\eta/4\)-closeness statements between this one-ended
+trim and \([\ell_i,r_i]\).
 
-Let \(a_i\) and \(b_i\) be the resulting incoming and outgoing gates for
-\(C_i\), and let \(Q_i\) be the one-segment polygonal arc from \(a_i\) to
-\(b_i\).  The gates are distinct because \(\ell_i\ne r_i\) and the chosen
-centerline is parallel to the nondegenerate core.  Therefore
-\(\noderef{PolygonalArc}\) supplies a polygonal arc with source \(a_i\),
-target \(b_i\), and carrier the closed segment \([a_i,b_i]\).  By
-construction, this segment lies in the chosen left rectangle, hence in
-\(S_*\), and its gates also lie in \(S_*\).
+The incoming endpoint \(\ell_i\) for \(i>0\) is handled by the same lemma
+after reversing the core.  Apply
+\(\noderef{StraightSegmentDiskOffsetGate}\) to the segment
+\([r_i,\ell_i]\), the named disk \(D_{i-1}\), and the same geometric side
+normal.  The left-gap parameter-neighborhood field says that moving just
+before \(\ell_i\) along the original traversal, equivalently moving just past
+\(\ell_i\) in the reversed segment direction, enters the open disk
+\(D_{i-1}\).  The named left endpoint-only field gives
+\(\overline D_{i-1}\cap |C_i|\subseteq\{\ell_i\}\).  Thus, for every
+sufficiently small common offset width, there is a boundary gate
+\(a_i(\rho)\) within \(\eta/4\) of \(\ell_i\), and the segment from
+\(a_i(\rho)\) to \(r_i+\rho\nu_i\) avoids the open disk \(D_{i-1}\).
 
-For \(i<n\), the definitions of the trim points give
+At the two outer ends, \(a_0\) and \(b_n\), no boundary-circle condition is
+required.  For \(a_0\), move a very small positive distance from
+\(\ell_0+\rho\nu_0\) in the direction \(r_0-\ell_0\); for \(b_n\), move a very
+small negative distance from \(r_n+\rho\nu_n\) in the same line.  The
+endpoint-only incident-disk condition in
+\(\noderef{OrderedRetainedSubarcFamily}\), the nonincident closed-disk
+clearance, pairwise closed-disk disjointness from
+\(\noderef{FiniteControlDiskFamily}\), and compactness give positive
+neighborhoods in which these free gates lie outside every closed control
+disk.  Choose them within \(\eta/4\) of the corresponding retained endpoint
+and inside the left side strip.
+
+Now fix \(i\le n\).  Choose one offset width \(\rho_i>0\) smaller than all
+applicable bounds for the two ends of \(C_i\), small enough for the
+\(\sigma/4\)-neighborhood requirement just imposed, and
+small enough for the left strip.  If \(i>0\), let \(a_i\) be the incoming
+boundary gate supplied by the reversed application above with width
+\(\rho_i\); otherwise use the free gate at \(\ell_0\).  If \(i<n\), let
+\(b_i\) be the outgoing boundary gate supplied by the right-end application
+with width \(\rho_i\); otherwise use the free gate at \(r_n\).  The endpoint
+extensions were chosen shorter than one quarter of the core length, so
+\(a_i\ne b_i\).  Let \(Q_i\) be the one-segment polygonal arc from \(a_i\) to
+\(b_i\).  By the one-segment case of \(\noderef{PolygonalArc}\), its carrier is
+the closed segment \([a_i,b_i]\), its source is \(a_i\), and its target is
+\(b_i\).  The side-strip width was chosen after the same finite bounds, so
+\([a_i,b_i]\subseteq S_*\); hence both gates also lie in \(S_*\).
+
+For \(i<n\), the two applications of
+\(\noderef{StraightSegmentDiskOffsetGate}\) give
 \[
   \operatorname{dist}(b_i,c(D_i))=r(D_i),\qquad
-  \operatorname{dist}(a_{i+1},c(D_i))=r(D_i),
+  \operatorname{dist}(a_{i+1},c(D_i))=r(D_i).
 \]
-so the required boundary-circle condition holds.  Boundary points are not in
-the open disk \(D_i\).  Pairwise closed-disjointness of the control disks
-from \(\noderef{FiniteControlDiskFamily}\) implies that such a boundary gate
-is not inside any other control disk.  The endpoint gates were chosen outside
-all closed control disks.  Thus no gate lies in \(U\).
+Thus the required boundary-circle identities hold.  A boundary point of
+\(D_i\) is not in the open disk \(D_i\), and pairwise disjointness of closed
+control disks in \(\noderef{FiniteControlDiskFamily}\) prevents it from lying
+in any other open control disk.  The two free outer gates were chosen outside
+all closed control disks.  Therefore no gate lies in \(U\), using the union
+description of \(U\) in \(\noderef{FiniteControlDiskFamily}\).
 
-Finally, the whole segment \(|Q_i|\) avoids \(U\).  It avoids every
-nonincident disk by the choice of \(\rho\).  At an incident disk, the only
-possible contact with the original core is at an endpoint, and the centerline
-has been stopped at the boundary before entering the open disk; hence no
-point of \(|Q_i|\) lies in the open part of an incident disk.  Since
-\(U\) is exactly the union of the open control disks by
-\(\noderef{FiniteControlDiskFamily}\), this proves
+It remains to prove \(|Q_i|\cap U=\varnothing\).  Let \(d\) be a control disk.
+If \(d\) is nonincident to \(C_i\), then every point of \([a_i,b_i]\) is within
+\(\sigma/4\) of \(|C_i|\), while \(\overline D(d)\) is at distance at least
+\(\sigma\) from \(|C_i|\); hence \([a_i,b_i]\) misses \(D(d)\).  If \(d\) is
+incident to \(C_i\), the retained-family endpoint-only clause says that the
+closed disk can meet the core only at \(\ell_i\) or \(r_i\).  At an interior
+endpoint adjacent to a named gap disk, the relevant application of
+\(\noderef{StraightSegmentDiskOffsetGate}\) says the offset segment is stopped
+at the first boundary gate and is disjoint from that named open disk.  At the
+opposite end of the same core, the gate and the small extension lie in a
+neighborhood separated from this closed disk by pairwise closed-disk
+disjointness and by the named endpoint-only contact.  At an outer endpoint,
+the free gate was chosen outside all incident closed disks.  These cases cover
+every incident disk, so \([a_i,b_i]\) misses every open control disk.  Since
+\[
+  U=\bigcup_d D(d)
+\]
+by \(\noderef{FiniteControlDiskFamily}\), we have
 \(|Q_i|\cap U=\varnothing\).
 
-Every point of \(|Q_i|\) lies on the parallel centerline over
-\(|C_i|\), at distance at most \(\rho<\eta\) from the corresponding point of
-\(|C_i|\).  Conversely, orthogonal projection from \(|C_i|\) to the parallel
-centerline gives a point of \(|Q_i|\) within distance \(\rho<\eta\); at the
-trimmed ends this remains true because the trim points can be taken
-arbitrarily close to the retained endpoints before the centerline enters the
-open control disk.  This proves the two \(\eta\)-closeness assertions and
-therefore all listed clauses.
+Finally we check the two \(\eta\)-closeness assertions.  The gates \(a_i\) and
+\(b_i\) lie on the same chosen-side offset line as the core, at perpendicular
+distance \(\rho_i<\eta/4\), and their signed endpoint extensions have length
+less than \(\eta/4\).  Hence any point of \([a_i,b_i]\) either orthogonally
+projects to a point of \([\ell_i,r_i]\) at distance \(\rho_i<\eta\), or lies
+in one of the two endpoint extensions and is within \(\eta/2\) of the
+corresponding endpoint of the core.  This gives, for every
+\(z\in |Q_i|\), a point \(p\in |C_i|\) with
+\(\operatorname{dist}(z,p)<\eta\).  Conversely, a point of the core whose
+orthogonal offset lies between the two gates is within \(\rho_i<\eta\) of
+\(|Q_i|\); if its offset would fall beyond a trimmed gate, then the point is
+within the chosen \(\eta/4\)-endpoint interval and is therefore within
+\(\eta\) of that gate.  Thus every \(p\in |C_i|\) is within \(\eta\) of
+\(|Q_i|\).  The constructed \(S,S_*,Q_i,a_i,b_i\) satisfy all the listed
+clauses.
 \end{proof}

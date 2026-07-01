@@ -1,0 +1,133 @@
+\begin{lemma}[Offset segment gate at a disk boundary]
+Let \(a,b,c,\nu\in\mathbb R^2\), let \(r>0\), and let \(\eta>0\).  Assume
+\(a\ne b\), \(\|\nu\|=1\), and \(\nu\perp(b-a)\).  Suppose that \(b\) lies on
+the circle \(\partial B(c,r)\), that the closed segment \([a,b]\) has no point
+in the open disk \(B(c,r)\), that
+\[
+  [a,b]\cap \overline B(c,r)\subseteq\{b\},
+\]
+and that the same supporting line enters the open disk immediately after
+\(b\): there is \(\delta_0>0\) such that
+\[
+  b+t(b-a)\in B(c,r)
+  \qquad\text{for every }0<t\le \delta_0 .
+\]
+Then there is \(\epsilon>0\), with \(\epsilon<\eta\), such that for every
+\(\rho\) satisfying \(0<\rho<\epsilon\), there are a scalar \(\tau\) with
+\(|\tau|<\eta\) and a point
+\[
+  g=b+\tau(b-a)+\rho\nu
+\]
+such that \(g\in\partial B(c,r)\), \(\operatorname{dist}(g,b)<\eta\), the
+segment \([a+\rho\nu,g]\) is disjoint from the open disk \(B(c,r)\), every
+point of \([a+\rho\nu,g]\) is within \(\eta\) of \([a,b]\), and every point of
+\([a,b]\) is within \(\eta\) of \([a+\rho\nu,g]\).
+\end{lemma}
+\begin{proof}
+Put \(v=b-a\).  Since \(a\ne b\), \(v\ne0\).  Parametrize the supporting line
+by
+\[
+  L(t)=a+t v \qquad (t\in\mathbb R),
+\]
+so \(L(0)=a\) and \(L(1)=b\).  Define
+\[
+  \phi(t)=\|L(t)-c\|^2-r^2 .
+\]
+The hypotheses say \(\phi(1)=0\), \(\phi(t)>0\) for \(0\le t<1\), and
+\(\phi(1+s)<0\) for every sufficiently small \(s>0\).  Indeed,
+\(\phi(t)<0\) is exactly membership of \(L(t)\) in the open disk, while
+\(\phi(t)\le0\) is membership in the closed disk.  The closed-disk contact
+condition leaves only \(t=1\) in the closed disk on the segment.
+
+The function \(\phi\) is a quadratic polynomial with leading coefficient
+\(\|v\|^2>0\).  Its derivative at \(1\) cannot be \(0\): if
+\(\phi'(1)=0\), then \(t=1\) would be a double root of this quadratic, so
+\(\phi(t)=\|v\|^2(t-1)^2\) and \(\phi(t)\ge0\) on both sides of \(1\),
+contradicting the points \(L(1+s)\) inside the open disk.  Since
+\(\phi(t)>0\) just to the left of \(1\) and \(\phi(t)<0\) just to the right of
+\(1\), the nonzero derivative is negative.  Choose \(\alpha>0\) so small that
+\(\alpha<\eta\), \(\phi\) is strictly decreasing on
+\([1-2\alpha,1+2\alpha]\), \(\phi(1-\alpha)>0\), and
+\(\phi(1+\alpha)<0\).  Shrinking \(\alpha\) further if necessary, also require
+\[
+  \alpha\|v\|<\eta/4 .
+\]
+On the compact interval \([0,1-\alpha]\), the function \(\phi\) is positive,
+so it has a positive minimum \(m\).
+
+For \(\rho\ge0\), offset the line in the chosen normal direction:
+\[
+  L_\rho(t)=L(t)+\rho\nu,\qquad
+  \phi_\rho(t)=\|L_\rho(t)-c\|^2-r^2 .
+\]
+Because \(\nu\perp v\), the derivative of \(\phi_\rho\) with respect to \(t\)
+is
+\[
+  \phi_\rho'(t)=2\langle L(t)-c+\rho\nu,v\rangle
+              =2\langle L(t)-c,v\rangle=\phi'(t).
+\]
+Thus the same strict decrease on \([1-2\alpha,1+2\alpha]\) holds for every
+\(\rho\).  The values \(\phi_\rho(t)\) depend continuously on \(\rho\),
+uniformly for \(t\) in compact intervals.  Hence, for all sufficiently small
+\(\rho>0\), the following three facts hold simultaneously:
+\[
+  \phi_\rho(1-\alpha)>0,\qquad
+  \phi_\rho(1+\alpha)<0,\qquad
+  \phi_\rho(t)>0\quad\text{for }0\le t\le 1-\alpha .
+\]
+Choose \(\epsilon>0\) so that all three inequalities above hold whenever
+\(0<\rho<\epsilon\), and also so that
+\[
+  \epsilon<\eta,\qquad \epsilon<\eta/4 .
+\]
+Now fix an arbitrary \(\rho\) with \(0<\rho<\epsilon\).
+
+By the intermediate value theorem there is a unique
+\(t_\rho\in(1-\alpha,1+\alpha)\) with \(\phi_\rho(t_\rho)=0\), because
+\(\phi_\rho\) is strictly decreasing on that interval.  Moreover
+\(\phi_\rho(t)>0\) for every \(0\le t<t_\rho\): this is true on
+\([0,1-\alpha]\) by the positive-minimum choice, and on
+\([1-\alpha,t_\rho)\) by strict decrease and the definition of the first
+zero.  Let
+\[
+  \tau=t_\rho-1,\qquad g=L_\rho(t_\rho)
+     = b+\tau(b-a)+\rho\nu .
+\]
+Since \(t_\rho\in(1-\alpha,1+\alpha)\), we have \(|\tau|<\alpha<\eta\).
+The equality \(\phi_\rho(t_\rho)=0\) says \(g\in\partial B(c,r)\).  Also
+\[
+  \operatorname{dist}(g,b)
+  \le |\tau|\,\|v\|+\rho
+  < \eta/4+\eta/4 < \eta .
+\]
+The segment \([a+\rho\nu,g]\) is exactly the set
+\(\{L_\rho(t):0\le t\le t_\rho\}\).  For \(t<t_\rho\) we have
+\(\phi_\rho(t)>0\), so \(L_\rho(t)\) is outside the closed disk, and at
+\(t=t_\rho\) it is on the boundary.  Therefore no point of
+\([a+\rho\nu,g]\) lies in the open disk.
+
+It remains to check the two \(\eta\)-closeness assertions.  Let
+\(z=L_\rho(t)\) with \(0\le t\le t_\rho\).  If \(t\le1\), take
+\(p=L(t)\in[a,b]\); then
+\(\operatorname{dist}(z,p)=\rho<\eta\).  If \(1<t\le t_\rho\), take
+\(p=b\).  Since \(t_\rho<1+\alpha\),
+\[
+  \operatorname{dist}(z,b)\le (t-1)\|v\|+\rho
+    \le \alpha\|v\|+\rho < \eta .
+\]
+Thus every point of the offset retained segment is within \(\eta\) of
+\([a,b]\).
+
+Conversely, let \(p=L(t)\in[a,b]\) with \(0\le t\le1\).  If
+\(t\le t_\rho\), choose \(z=L_\rho(t)\in[a+\rho\nu,g]\), giving
+\(\operatorname{dist}(z,p)=\rho<\eta\).  If \(t>t_\rho\), then
+\(t_\rho< t\le1\), so \(t_\rho>1-\alpha\) and \(p\) is within
+\(\alpha\|v\|\) of \(L(t_\rho)\).  Taking \(z=g=L_\rho(t_\rho)\), we get
+\[
+  \operatorname{dist}(p,z)\le (t-t_\rho)\|v\|+\rho
+    \le \alpha\|v\|+\rho < \eta .
+\]
+This proves the reverse \(\eta\)-closeness.  Since the argument after the
+choice of \(\epsilon\) used only \(0<\rho<\epsilon\), the same construction
+gives the required boundary gate for every sufficiently small offset width.
+\end{proof}

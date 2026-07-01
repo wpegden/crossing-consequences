@@ -3,6 +3,7 @@ import Tablet.OrderedRetainedSubarcFamily
 import Tablet.PolygonalArc
 import Tablet.PolygonalSideStrips
 import Tablet.PositiveSeparation
+import Tablet.StraightSegmentDiskOffsetGate
 
 open Classical
 noncomputable section

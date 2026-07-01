@@ -44,6 +44,24 @@ structure FiniteControlDiskFamily
     ∀ i : index, ∀ j : ℕ, ∀ hj : j + 1 < C.vertices.length,
       ¬ segment ℝ C.vertices[j] C.vertices[j + 1] ⊆
         {z : EuclideanSpace ℝ (Fin 2) | dist z (center i) < radius i}
+  disk_boundary_crosses_listed_segments :
+    ∀ i : index, ∀ j : ℕ, ∀ hj : j + 1 < C.vertices.length,
+      ∀ θ : ℝ, 0 ≤ θ → θ ≤ 1 →
+        let p : EuclideanSpace ℝ (Fin 2) :=
+          (1 - θ) • C.vertices[j] + θ • C.vertices[j + 1]
+        dist p (center i) = radius i →
+          (∃ δ : ℝ, 0 < δ ∧ θ + δ ≤ 1 ∧
+            ∀ t : ℝ, 0 < t → t ≤ δ →
+              let τ : ℝ := θ + t
+              let z : EuclideanSpace ℝ (Fin 2) :=
+                (1 - τ) • C.vertices[j] + τ • C.vertices[j + 1]
+              dist z (center i) < radius i) ∨
+            (∃ δ : ℝ, 0 < δ ∧ δ ≤ θ ∧
+              ∀ t : ℝ, 0 < t → t ≤ δ →
+                let τ : ℝ := θ - t
+                let z : EuclideanSpace ℝ (Fin 2) :=
+                  (1 - τ) • C.vertices[j] + τ • C.vertices[j + 1]
+                dist z (center i) < radius i)
   disk_classification :
     ∀ i : index,
       (C.source ∈

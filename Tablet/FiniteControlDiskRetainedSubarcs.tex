@@ -25,7 +25,13 @@ Work along the listed segments of \(C\) in their traversal order.  On a fixed
 listed segment \(I=[p_j,p_{j+1}]\), the intersection of \(I\) with one open
 control disk is a convex relatively open interval of \(I\), possibly empty or
 an endpoint interval.  The boundary circle of that disk meets the straight
-segment \(I\) in at most two points.  Since there are only finitely many
+segment \(I\) in at most two points.  The boundary-crossing clause in
+\(\noderef{FiniteControlDiskFamily}\) says more than finiteness: whenever a
+listed segment of \(C\) hits the boundary circle of a control disk, the
+contact is an actual entry or exit for that disk along the listed segment, not
+a tangency.  Thus every boundary-contact point is adjacent, on at least one
+available parameter side, to a nonempty relatively open interval of
+\(I\cap B(c,r)\) for the same disk.  Since there are only finitely many
 control disks, the endpoints of all open control intervals together with all
 closed-disk boundary contacts form a finite subdivision of \(I\).  Remove the
 open control intervals and then cut the remaining closed set at every
@@ -39,13 +45,14 @@ distinct endpoints and lies in \(C^\circ\setminus U\).  Moreover, every
 closed control disk that meets such a leftover subsegment does so only at one
 of its two endpoints: all boundary-contact points were made subdivision
 points, and an interior point in an open disk would have been removed.  The
-gap to the next leftover subsegment, if any, is either a nonempty portion of a
-unique open control disk or a single boundary-contact point of a unique closed
-control disk; uniqueness follows from pairwise disjointness of the closed
-control disks.  The same assertion holds across a bend: the bend vertex is in
-a unique control disk, and any leftover subsegment ending before the bend and
-the next leftover subsegment starting after the bend are separated by that
-bend disk.
+boundary-crossing clause excludes a gap that is merely a single tangent
+boundary point.  Hence the gap to the next leftover subsegment, if any,
+contains a nonempty traversed portion of a unique open control disk; uniqueness
+follows from pairwise disjointness of the closed control disks.  The same
+assertion holds across a bend: the bend vertex is in a unique control disk,
+and any leftover subsegment ending before the bend and the next leftover
+subsegment starting after the bend are separated by nonempty initial and
+terminal portions of that bend disk on the two incident listed segments.
 
 List all nondegenerate leftover subsegments in the order just described and
 write them as
@@ -82,15 +89,25 @@ meetings between nonadjacent listed segments.
 For \(i<n\), define the gap carrier \(G_i\) to be the part of \(|C|\) traversed
 from \(r_i\) to \(\ell_{i+1}\), including the two endpoints.  By the preceding
 construction, the part of this gap away from the two endpoints lies in exactly
-one open control disk, unless the gap is the degenerate boundary-contact gap
-consisting of a single point; in that case the same unique closed control disk
-is named.  Call the resulting disk \(D_i\).  The pairwise disjointness of the
-closed control disks in \(\noderef{FiniteControlDiskFamily}\) makes \(D_i\)
-unique.  The two endpoints \(r_i\) and \(\ell_{i+1}\) lie on the boundary
-circle of \(D_i\): they are not inside \(U\), because they belong to retained
-cores, and the subdivision cut was made exactly at the boundary of the named
-disk.  Hence the gap carrier is contained in \(|C|\cap\overline{D_i}\), its
-part away from the two endpoints is contained in the open disk \(D_i\), and
+one open control disk.  Call the resulting disk \(D_i\).  The pairwise
+disjointness of the closed control disks in \(\noderef{FiniteControlDiskFamily}\)
+makes \(D_i\) unique.  The two endpoints \(r_i\) and \(\ell_{i+1}\) lie on the
+boundary circle of \(D_i\): they are not inside \(U\), because they belong to
+retained cores, and the subdivision cut was made exactly at the boundary of
+the named disk.  The boundary-crossing clause gives the parameter-neighborhood
+data now recorded in \(\noderef{OrderedRetainedSubarcFamily}\).  At \(r_i\),
+the side of the listed segment lying inside the core is outside the open disk
+and, except for the endpoint, outside the closed disk; therefore the
+open-disk side supplied by the boundary-crossing clause must be the forward
+traversal side.  Thus, for some \(\delta_i^+>0\), all points obtained by
+increasing the listed-segment parameter from the parameter of \(r_i\) by
+\(0<t\le\delta_i^+\) lie in \(G_i\cap D_i\).  The same argument at
+\(\ell_{i+1}\), with the traversal direction reversed, gives
+\(\delta_i^->0\) such that all points obtained by decreasing the
+listed-segment parameter from the parameter of \(\ell_{i+1}\) by
+\(0<t\le\delta_i^-\) lie in \(G_i\cap D_i\).  Hence the gap carrier is
+contained in \(|C|\cap\overline{D_i}\), its part away from the two endpoints is
+contained in the open disk \(D_i\), and
 \[
   G_i\cap(C^\circ\setminus U)=\{r_i,\ell_{i+1}\}.
 \]
@@ -108,7 +125,18 @@ disk, contradicting \(|C_i|\subseteq C^\circ\setminus U\), or it would be a
 boundary-contact point.  In the latter case it would have been a subdivision
 point and hence could not lie in the interior of a retained subsegment.  Thus
 any closed-disk contact with \(|C_i|\) occurs at \(\ell_i\) or \(r_i\), exactly
-as required in the incidence and closed-clearance fields.
+as required in the incidence and closed-clearance fields.  For the named
+right gap disk \(D_i\), the preceding conclusion already shows that
+\(\overline D_i\cap |C_i|\subseteq\{\ell_i,r_i\}\).  The point \(r_i\) belongs
+to this intersection.  If \(\ell_i\) also belonged to it, then the convexity of
+the closed disk \(\overline D_i\) would put the entire nondegenerate segment
+\([\ell_i,r_i]=|C_i|\) in \(\overline D_i\), including interior points that
+are neither endpoint, contradicting the endpoint-only contact just proved.
+Therefore \(\overline D_i\cap |C_i|\subseteq\{r_i\}\).  The identical convexity
+argument applied to \(C_{i+1}\) gives
+\(\overline D_i\cap |C_{i+1}|\subseteq\{\ell_{i+1}\}\).  These are precisely
+the named-gap endpoint-only fields of
+\(\noderef{OrderedRetainedSubarcFamily}\).
 
 Finally, every point of \(C^\circ\setminus U\) lies on one of the leftover
 closed subsegments by construction: such a point lies on a listed segment of
