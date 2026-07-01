@@ -2,7 +2,6 @@ import Tablet.EndpointFixedPolygonalDiskFilling
 import Tablet.FinitePolygonalPerturbation
 import Tablet.FinitePolygonalSet
 import Tablet.OrdinaryPolygonalDrawing
-import Tablet.PendantArcComplementConnected
 import Tablet.PolygonalArcCollar
 import Tablet.PuncturedArcSideCopy
 import Tablet.PositiveSeparation

@@ -217,29 +217,67 @@ after-\(p\) pieces of the copied arc, so their source and target equations
 supply the ordered outer-interface and port data required by
 \(\noderef{PuncturedArcSideCopy}\).
 
-Remove tiny disks around those finitely many bad points on \(\tau_p\), and
-take a sufficiently thin collar of the remaining subarcs of \(\tau_p\), using
-\(\noderef{PolygonalArcCollar}\) and \(\noderef{PositiveSeparation}\) from
-the rest of the finite drawing.  At the endpoint \(y\), this collar joins the
-terminal \(x,y\)-tube.  The subarc of \(R_\beta\) that must be avoided is
-therefore a pendant simple arc attached at \(y\) to the terminal piece of the
-available corridor.  To apply
-\(\noderef{PendantArcComplementConnected}\), let \(K_p\) be the compact
-forbidden set consisting of the finite old drawing pieces, the closed bad
-point disks already removed from the corridor, and the boundary of a large
-closed control disk containing the local construction.  The available corridor
-is a polygonally connected open subset of \(K_p^c\) containing
-\(s_p,t_p\) and \(y\).  Let \(\gamma_p\) be the pendant subarc of
-\(R_\beta\) from \(y\) toward the local branch at \(p\), after the bad disks
-on that subarc have been deleted.  It meets \(K_p\) exactly at the attachment
-point \(y\), and its other endpoint is in the available corridor.  Applying
-\(\noderef{PendantArcComplementConnected}\) to \(K_p\) and \(\gamma_p\), or
-equivalently applying its collar-elimination proof inside the chosen control
-disk, shows that deleting this pendant subarc does not separate \(s_p\) from
-\(t_p\) in the available corridor.  Hence \(s_p\) and \(t_p\) can be joined
-by a polygonal arc \(C_p\) whose source is \(s_p\), whose target is \(t_p\),
-and whose carrier stays in the available corridor while avoiding \(H\), \(A\),
-\(B\), \(B^+\), and \(Z\).
+We now build the connector from \(s_p\) to \(t_p\) directly.  Let
+\(\mathcal B_p\) be the finite set of points of \(\tau_p\), other than the
+initial point \(p\) and the terminal point \(y\), at which \(\tau_p\) has a
+bend, meets another listed piece of \(K\), meets \(A\), \(B\), or \(B^+\), or
+lies in \(Z\).  This set is finite because all relevant objects are finite
+polygonal sets or polygonal arcs.  Choose pairwise disjoint closed disks
+centered at the points of \(\mathcal B_p\), together with the already fixed
+transverse disk at \(p\) and a terminal disk at \(y\).  The disks are chosen so
+small that every disk around a crossing point contains exactly the two old
+straight branches through that point, every disk around a bend contains only
+the two incident germs of \(\tau_p\), and no disk meets any forbidden old piece
+except for the germs just named.  These simultaneous choices are possible by
+applying \(\noderef{PositiveSeparation}\) to the finite family of compact old
+pieces which are not incident to the center under consideration.
+
+Delete the interiors of these disks from \(\tau_p\).  Each remaining closed
+subarc of \(\tau_p\) is compact and disjoint from
+\(A\cup B\cup B^+\cup H\cup Z\) except for its own core segment in
+\(R_\beta\subseteq H\).  Applying \(\noderef{PolygonalArcCollar}\) to that
+subarc, with the other old pieces as the forbidden compact set and then
+shrinking by \(\noderef{PositiveSeparation}\), gives two thin polygonal side
+tubes along the subarc, both disjoint from
+\(A\cup B\cup B^+\cup H\cup Z\).  At a removed bend disk, the incident tubes
+are joined by the sector of the disk adjacent to the chosen side of
+\(\tau_p\).  At a removed crossing disk, do not cross either old diameter:
+instead use the small annular cap left between the disk boundary and the two
+neighboring collar rectangles.  The old non-\(\tau_p\) branch exits this cap
+through two prescribed radial gates, so the cap has two polygonal boundary
+arcs avoiding all old germs.  Choose the boundary arc which joins the selected
+incoming tube to the selected outgoing tube and, if necessary, switch to the
+opposite side tube after the disk.  Since only finitely many disks occur, these
+side choices can be made successively along \(\tau_p\).  All such cap arcs
+avoid \(H\), \(A\), \(B\), \(B^+\), and \(Z\), because the forbidden set in
+the cap is exactly the displayed finite family of old germs and the chosen
+arc lies in a complementary polygonal sector.
+
+In the transverse disk at \(p\), the branch of \(R_\beta\) and the branch of
+\(A\) are straight nonparallel diameters.  The two ports \(s_p,t_p\) were
+chosen in the two components of the chosen side strip of \(A\) cut by the
+\(R_\beta\)-diameter.  Connect \(s_p\) to the first side tube of
+\(\tau_p\), and the last side tube back to \(t_p\), by short two-segment arcs
+in the corresponding two quadrants; these arcs avoid both diameters.  In the
+terminal \(y\)-disk, the unreplaced tail \(R_\beta\) and the short deleted
+subarc \(B^+\) are the only incident old germs after shrinking.  The sector
+on the side selected for the redrawn edge connects the two side tubes around
+the endpoint \(y\) without passing through \(y\), \(R_\beta\), or \(B^+\).
+
+The union of these finitely many side-tube pieces, sector detours, the two
+entrance pieces at \(p\), and the terminal sector at \(y\) is a named
+polygonal corridor component \(W_p\).  It is connected by construction:
+successive pieces have the prescribed common interface endpoint and all
+non-successive pieces have been made disjoint by the separation choices.  It
+contains \(s_p\) and \(t_p\), and
+\[
+  W_p\cap(A\cup B\cup B^+\cup H\cup Z)=\varnothing .
+\]
+Concatenating the ordered straight and two-segment pieces in \(W_p\) gives a
+polygonal arc \(C_p\) with source \(s_p\), target \(t_p\), and carrier
+contained in \(W_p\).  Hence \(C_p\) has the avoidance required for the
+\(R_\beta\)-bypass connector, and the construction has stayed entirely inside
+the finite corridor pieces just described.
 
 Shrink the small pieces \(E_p\) and \(F_p\) and the tube about \(C_p\) once
 more.  Choose the before-\(p\) and after-\(p\) side-piece neighborhoods
