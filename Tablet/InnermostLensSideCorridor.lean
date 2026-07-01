@@ -38,11 +38,30 @@ lemma InnermostLensSideCorridor {V : Type*} [Fintype V] (G : SimpleGraph V)
                                       ({r, s} : Set (EuclideanSpace ℝ (Fin 2)))) ∩
                                       (D.edgeArc beta).carrier =
                                     (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
-                                    (Earc.carrier \
+                                      (Earc.carrier \
                                         ({r, s} :
                                           Set (EuclideanSpace ℝ (Fin 2)))) ∩
                                         (D.edgeArc alpha).carrier =
                                       (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
+                                      H =
+                                          (⋃ edge : G.edgeFinset,
+                                              if edge = alpha then
+                                                (D.edgeArc edge).carrier \
+                                                  (Carc.carrier \
+                                                    ({r, s} :
+                                                      Set (EuclideanSpace ℝ
+                                                        (Fin 2))))
+                                              else if edge = beta then
+                                                (D.edgeArc edge).carrier \
+                                                  (Earc.carrier \
+                                                    ({r, s} :
+                                                      Set (EuclideanSpace ℝ
+                                                        (Fin 2))))
+                                              else
+                                                (D.edgeArc edge).carrier) ∪
+                                            {p : EuclideanSpace ℝ (Fin 2) |
+                                              ∃ v : V,
+                                                p = D.vertexPlacement v} →
                                       K.carrier = H →
                                         Set.Finite Bad →
                                           (K.points :

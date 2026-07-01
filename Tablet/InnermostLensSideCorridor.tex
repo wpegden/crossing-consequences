@@ -13,8 +13,22 @@ Assume
   |C|\cap |E|=\{r,s\},
 \]
 that \((|C|\setminus\{r,s\})\cap|\gamma_D(\beta)|=\varnothing\), and that
-\((|E|\setminus\{r,s\})\cap|\gamma_D(\alpha)|=\varnothing\).  Let \(H\) be a
-remaining old drawing set represented by a finite polygonal set \(K\), let
+\((|E|\setminus\{r,s\})\cap|\gamma_D(\alpha)|=\varnothing\).  Let \(H\) be
+the edge-indexed remaining old drawing set obtained by deleting
+\(|C|\setminus\{r,s\}\) from the \(\alpha\)-edge carrier, deleting
+\(|E|\setminus\{r,s\}\) from the \(\beta\)-edge carrier, keeping every other
+edge carrier of \(D\), and adjoining all vertex images:
+\[
+  H =
+  \left(\bigcup_{\delta\in E(G)}
+    \begin{cases}
+      |\gamma_D(\delta)|\setminus (|C|\setminus\{r,s\}), & \delta=\alpha,\\
+      |\gamma_D(\delta)|\setminus (|E|\setminus\{r,s\}), & \delta=\beta,\\
+      |\gamma_D(\delta)|, & \text{otherwise}
+    \end{cases}\right)
+  \cup \{D(v):v\in V(G)\}.
+\]
+Assume \(H\) is represented by a finite polygonal set \(K\), let
 \(Z\subseteq\mathbb R^2\) be a finite forbidden set containing the listed
 points of \(K\) and the endpoint crossings \(r,s\), and let \(X_C\) be a
 finite set satisfying
@@ -91,7 +105,10 @@ the old \(\beta\)-edge has one germ belonging to \(E\) and one germ outside
 \(E\); the same is true at \(s\).  Choose the side of \(C\) which is adjacent,
 at both endpoint disks, to the old \(\beta\)-germs outside \(E\).  This is the
 side exterior to the lens \(C\cup E\); the other side is adjacent to the
-deleted \(E\)-germ.
+deleted \(E\)-germ.  The displayed definition of \(H\) keeps precisely those
+old \(\beta\)-germs outside \(E\), because it removes from the
+\(\beta\)-edge only \(|E|\setminus\{r,s\}\) and keeps the rest of the
+\(\beta\)-edge carrier.
 
 By ordinaryness of \(D\), cited as \(\noderef{OrdinaryPolygonalDrawing}\),
 there are pairwise disjoint closed disks \(\Delta_r\) and \(\Delta_s\) about
@@ -109,9 +126,11 @@ interior stays in this sector and avoids \(H\), \(C\), \(E\), the old
 \(\beta\)-edge, and \(Z\).  Make the analogous choice in \(\Delta_s\), giving
 a gate \(c_s\) on the same side of \(C\), a splice point \(\sigma\) on the old
 \(\beta\)-germ outside \(E\), and a terminal connector from \(c_s\) to
-\(\sigma\).  These choices put \(\rho,\sigma\) in the relative interior of the
-old \(\beta\)-edge and in the remaining set \(H\), while keeping them outside
-\(|E|\cup Z\).
+\(\sigma\).  The points \(\rho\) and \(\sigma\) are chosen on the retained
+\(\beta\)-germs outside \(E\), so the edge-indexed formula for \(H\) puts them
+in \(H\).  They lie in the relative interior of the old \(\beta\)-edge, and
+by taking the endpoint disks and the points sufficiently close to \(r\) and
+\(s\) but not at their centres, they stay outside \(|E|\cup Z\).
 
 Let \(R_{\rho\sigma}\) be the subarc of the old \(\beta\)-edge that starts at
 \(\rho\), follows the \(\beta\)-edge through the crossing \(r\), then along
