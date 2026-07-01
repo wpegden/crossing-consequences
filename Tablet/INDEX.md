@@ -31,6 +31,7 @@
 | FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | FinitePolygonalSetCyclicCurvePresentation | lemma | proof | open | - | - | CyclicCurvePresentation, FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
+| InnermostLensReroute | lemma | proof | open | - | Rerouting an innermost adjacent-edge lens | EndpointFixedPolygonalDiskFilling, FinitePolygonalPerturbation, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcCollar, PositiveSeparation |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
 | JordanComponentFrontiers | lemma | proof | open | - | - | ComplementComponent, JordanLocalSideData, SimpleClosedPolygonalCurveComplementOpen |
 | JordanExteriorLocalSideUnbounded | lemma | proof | open | - | - | JordanLocalSideData |
@@ -42,7 +43,7 @@
 | JordanUnboundedComplementComponentUnique | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, SimpleClosedCurveAsFinitePolygonalSet |
 | LineIncidences | definition | definition | closed | - | - | IsAffineLine |
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
-| NoAdjacentMinimalDrawing | lemma | proof | open | - | - | BigonReroute, CrossingNumber, CrossingNumberAttained, EndpointFixedPolygonalDiskFilling, FinitePolygonalPerturbation, OrdinaryPolygonalDrawing, PolygonalArcCollar, PositiveSeparation |
+| NoAdjacentMinimalDrawing | lemma | proof | open | - | - | BigonReroute, CrossingNumber, CrossingNumberAttained, InnermostLensReroute, OrdinaryPolygonalDrawing |
 | OpenConnectedComponentPolygonallyConnected | lemma | proof | open | - | - | ComplementComponent, PolygonalPath, PolygonallyPathConnected |
 | OrdinaryDrawingImage | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingImageCompact | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
@@ -84,4 +85,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 80 nodes | **Closed:** 28 | **Open:** 52
+**Total:** 81 nodes | **Closed:** 28 | **Open:** 53

@@ -56,25 +56,46 @@ numbers of crossings of the relative interiors of \(C\) and \(E\),
 respectively, with the rest of the drawing after the other lens side has been
 removed.
 
-If \(c\le d\), redraw the \(E\)-subarc inside a sufficiently thin side
-corridor of \(C\).  The collar rectangles are supplied by
-\(\noderef{PolygonalArcCollar}\), after shrinking by
-\(\noderef{PositiveSeparation}\) away from all old edge portions not incident
-with the chosen lens side.  The crossing disks are filled with endpoints fixed,
-using \(\noderef{EndpointFixedPolygonalDiskFilling}\), and any final
-general-position adjustment is made inside the same disks by
-\(\noderef{FinitePolygonalPerturbation}\).  Thus every crossing of \(C\) with
-the remaining drawing contributes at most one new transverse crossing, and the
-consecutive-on-both-sides property means that no connector has to cross an
-unreplaced piece of the same edge.  Small endpoint disks at \(r\) and \(s\)
-splice the new subarc to the two unchanged parts of the \(\beta\)-edge without
-passing through either old crossing point.  The perturbation is confined to
-the corridor and crossing disks, so it creates at most \(c\) new crossings,
-deletes the \(d\) old crossings on \(E\), and deletes the adjacent-edge
-crossings at \(r\) and \(s\).  Thus the total crossing count strictly
-decreases.  The case
-\(d<c\) is symmetric, redrawing \(C\) along \(E\).  Both alternatives
-contradict the crossing minimality of \(D\).  This proves the claim.
+Let \(H_{C,E}\) be the remaining drawing set obtained by deleting
+\(C\setminus\{r,s\}\) from the \(\alpha\)-edge and
+\(E\setminus\{r,s\}\) from the \(\beta\)-edge, edge by edge, and retaining all
+other edge portions and all vertex images.  Let \(X_C\) and \(X_E\) be the
+finite sets of points on \(C\setminus\{r,s\}\) and \(E\setminus\{r,s\}\),
+respectively, which lie in \(H_{C,E}\).  By construction,
+\(|X_C|=c\) and \(|X_E|=d\).  The edge-indexed definition of \(H_{C,E}\), the
+consecutive-on-both-sides property, and ordinaryness of \(D\) give exactly the
+hypotheses of \(\noderef{InnermostLensReroute}\): the subarcs \(C\) and \(E\)
+are polygonal arcs with endpoints \(r,s\), their only mutual contacts are the
+two endpoint crossings, their relative interiors do not meet the opposite old
+edge outside the lens side, and \(H_{C,E}\) is a finite polygonal set because
+it is obtained from finitely many polygonal edge arcs by deleting finitely many
+subarcs and retaining finitely many vertex points.
+
+If \(c\le d\), apply \(\noderef{InnermostLensReroute}\) with \(C\) as the side
+to copy and \(E\) as the side to replace.  It gives an ordinary drawing \(D_1\)
+of \(G\), equal to \(D\) on all edges except \(\beta\), such that
+\[
+  |D_1.\mathrm{crossingSet}|+d+2
+    \le |D.\mathrm{crossingSet}|+c .
+\]
+Since \(c\le d\), we get
+\[
+  |D_1.\mathrm{crossingSet}|+2
+    \le |D.\mathrm{crossingSet}|,
+\]
+so \(D_1\) has strictly fewer crossings than \(D\).  This contradicts the
+choice of \(D\) as a drawing with crossing count \(\operatorname{cr}(G)\),
+because \(\noderef{CrossingNumberAttained}\) says that every ordinary drawing
+of \(G\) has at least \(\operatorname{cr}(G)\) crossings.  If \(d<c\), the
+same application of \(\noderef{InnermostLensReroute}\) with \(\alpha\) and
+\(\beta\), and hence \(C\) and \(E\), interchanged gives an ordinary drawing
+\(D_2\) with
+\[
+  |D_2.\mathrm{crossingSet}|+c+2
+    \le |D.\mathrm{crossingSet}|+d ,
+\]
+again contradicting crossing minimality.  Both alternatives are impossible,
+so the favorable first-crossing claim is proved.
 
 Interchange the names of \(e,\alpha\) and \(f,\beta\), if necessary, so that
 the claim gives an \(\alpha\)-first crossing

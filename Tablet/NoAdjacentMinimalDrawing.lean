@@ -1,11 +1,8 @@
 import Tablet.BigonReroute
 import Tablet.CrossingNumber
 import Tablet.CrossingNumberAttained
-import Tablet.EndpointFixedPolygonalDiskFilling
-import Tablet.FinitePolygonalPerturbation
+import Tablet.InnermostLensReroute
 import Tablet.OrdinaryPolygonalDrawing
-import Tablet.PolygonalArcCollar
-import Tablet.PositiveSeparation
 
 open Classical
 noncomputable section

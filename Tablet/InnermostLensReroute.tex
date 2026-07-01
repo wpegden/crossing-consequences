@@ -1,0 +1,187 @@
+\begin{lemma}[Rerouting an innermost adjacent-edge lens]
+Let \(G\) be a finite simple graph with finite edge set, and let \(D\) be an
+ordinary polygonal drawing of \(G\), in the sense of
+\(\noderef{OrdinaryPolygonalDrawing}\).  Let \(\alpha\) and \(\beta\) be
+distinct adjacent edges with common vertex \(u\).  Let \(r\neq s\) be two
+interior crossing points of the \(\alpha\)- and \(\beta\)-edge arcs, and let
+\(C\) and \(E\) be polygonal subarcs from \(r\) to \(s\), with
+\(C\subseteq|\gamma_D(\alpha)|\) and
+\(E\subseteq|\gamma_D(\beta)|\).  Assume that
+\[
+  C\cap E=\{r,s\},
+\]
+that \(C\setminus\{r,s\}\) is disjoint from the whole \(\beta\)-edge carrier,
+and that \(E\setminus\{r,s\}\) is disjoint from the whole
+\(\alpha\)-edge carrier.  Thus \(r\) and \(s\) are consecutive crossings on
+both boundary sides of the lens.
+
+Let \(H\) be the edge-indexed remaining drawing set obtained by deleting
+\(C\setminus\{r,s\}\) from the \(\alpha\)-edge and
+\(E\setminus\{r,s\}\) from the \(\beta\)-edge, leaving all other edge
+carriers unchanged, and adjoining all vertex images.  Suppose \(H\) is
+represented by a finite polygonal set \(K\).  Let \(X_C\) and \(X_E\) be
+finite sets defined by
+\[
+  p\in X_C
+  \quad\Longleftrightarrow\quad
+  p\in C\setminus\{r,s\}\ \text{and}\ p\in H
+\]
+and
+\[
+  p\in X_E
+  \quad\Longleftrightarrow\quad
+  p\in E\setminus\{r,s\}\ \text{and}\ p\in H .
+\]
+Then there is an ordinary polygonal drawing \(D'\) of \(G\) with the same
+vertex placement as \(D\), with every edge other than \(\beta\) drawn exactly
+as in \(D\), such that
+\[
+  |D'.\mathrm{crossingSet}|+|X_E|+2
+    \le |D.\mathrm{crossingSet}|+|X_C|.
+\]
+\end{lemma}
+\begin{proof}
+Write \(\gamma_\alpha\) and \(\gamma_\beta\) for the two old edge arcs.  The
+sets \(C\) and \(E\) are polygonal arcs by hypothesis, so their endpoint,
+segment, and relative-interior language is the one supplied by
+\(\noderef{PolygonalArc}\).  Since \(r\) and \(s\) are ordinary crossings of
+\(D\), \(\noderef{OrdinaryPolygonalDrawing}\) gives pairwise disjoint closed
+disks \(\Delta_r\) and \(\Delta_s\) so small that each disk contains no vertex
+image, contains no crossing point of \(D\) other than its centre, and meets
+the old drawing only in the two straight transverse branches of
+\(\gamma_\alpha\) and \(\gamma_\beta\) through that centre.  Shrink the disks
+so that they meet \(C\cup E\) only in the two incident crossing branches at
+their respective centres and meet no listed point of \(K\) except possibly the
+centre.
+
+Choose the side of \(C\) which, at both endpoint disks, is adjacent to the
+unchanged \(\beta\)-tail rather than to the deleted \(E\)-branch.  This is
+possible because \(C\cup E\) is a simple polygonal lens: the assumption
+\(C\cap E=\{r,s\}\) makes the two sides a Jordan polygonal curve, and the
+extra disjointness assumptions say that no other part of the \(\beta\)-edge
+passes through the relative interior of \(C\).  In \(\Delta_r\), choose a
+splice point \(r_\beta\) on the old \(\beta\)-tail outside \(E\), and choose a
+gate \(r_C\) on the selected side of \(C\), both different from \(r\).  The
+quadrant of \(\Delta_r\) bounded by the \(\beta\)-tail and the chosen side of
+\(C\) is free of old drawing except for its boundary germs, so
+\(\noderef{EndpointFixedPolygonalDiskFilling}\) gives a polygonal connector
+from \(r_\beta\) to \(r_C\) inside that quadrant, with relative interior
+disjoint from \(H\), \(C\), \(E\), and all vertex images.  Make the analogous
+choice in \(\Delta_s\): a splice point \(s_\beta\) on the other unchanged
+\(\beta\)-tail, a side gate \(s_C\) next to \(C\), and an endpoint connector
+from the last side-collar gate to \(s_\beta\) inside the corresponding free
+quadrant.  Both endpoint connectors avoid the old crossing points \(r\) and
+\(s\), so the two adjacent-edge crossings at the lens endpoints will be
+deleted.
+
+Now isolate the places where the relative interior of \(C\) meets the
+remaining drawing set \(H\).  By the defining equivalence for \(X_C\), these
+places are exactly the finite set \(X_C\).  Ordinaryness of \(D\) and the
+edge-indexed definition of \(H\) imply the following local model at every
+\(p\in X_C\).  The point \(p\) is not a vertex image, not one of \(r,s\), and
+not a crossing with the \(\beta\)-edge, because
+\((C\setminus\{r,s\})\cap|\gamma_\beta|=\varnothing\).  It is therefore a
+transverse crossing between the \(\alpha\)-edge segment containing \(p\) and a
+unique remaining old edge segment represented in \(K\).  No third edge
+interior passes through \(p\), and there is no nondegenerate segment common to
+\(C\) and \(H\), by \(\noderef{OrdinaryPolygonalDrawing}\).  Refine the finite
+polygonal presentation \(K\), using \(\noderef{FinitePolygonalSet}\), so that
+listed points contain all endpoints, bends, old crossing points, and all
+segment-intersection points of the remaining drawing, while no point of
+\(X_C\) is listed merely because the deleted \(\alpha\)-subarc crossed a
+remaining segment there.  Thus each \(p\in X_C\) has a small closed disk in
+which exactly the \(C\)-segment and one listed segment of \(K\) appear as
+straight nonparallel diameters.
+
+Let \(Z\) be the finite set consisting of all vertex images, all old crossing
+points, all bends and endpoints of the polygonal arcs \(C\) and \(E\), and all
+listed points of the chosen presentation \(K\).  Around every point of
+\(X_C\), around every bend of \(C\), and around the endpoint gates
+\(r_C,s_C\), choose pairwise disjoint control disks.  Outside these control
+disks, each remaining compact subarc of \(C\) is disjoint from the compact
+forbidden set
+\[
+  H\cup E\cup|\gamma_\beta|\cup Z
+\]
+except at the endpoint data already isolated.  The positive separation
+statement \(\noderef{PositiveSeparation}\) gives a positive distance between
+the finitely many disjoint compact pieces, and after shrinking the control
+disks we may apply \(\noderef{PolygonalArcCollar}\) to obtain side-strip
+rectangles on the selected side of \(C\).  These rectangles join the endpoint
+gates and the crossing-disk gates in order, have pairwise disjoint interiors,
+and their relative interiors avoid \(C\), \(E\), the whole old
+\(\beta\)-edge, \(H\), and \(Z\).
+
+For a control disk centered at \(p\in X_C\), keep the two side-strip gate
+points fixed on the boundary.  The disk contains only the local \(C\)-diameter
+and the unique listed \(H\)-diameter.  Using
+\(\noderef{EndpointFixedPolygonalDiskFilling}\), draw a connector from the
+incoming gate to the outgoing gate that crosses the \(H\)-diameter exactly
+once, transversely, at a point \(q_p\), and otherwise avoids
+\[
+  C\cup E\cup|\gamma_\beta|\cup H\cup Z .
+\]
+If a tiny adjustment is needed to keep \(q_p\) away from listed points or to
+make all new intersections transverse, perform it inside the same disk with
+\(\noderef{FinitePolygonalPerturbation}\).  Since no other old drawing piece
+enters the disk, this perturbation preserves the single prescribed crossing.
+The disks for distinct points \(p\) are disjoint, so the chosen points
+\(q_p\) are distinct.  Let
+\[
+  X_{\rm new}=\{q_p:p\in X_C\}.
+\]
+The map \(q_p\mapsto p\) is an injection \(X_{\rm new}\to X_C\), and hence
+\(|X_{\rm new}|\le |X_C|\).
+
+Concatenate, in order along \(C\), the initial endpoint connector in
+\(\Delta_r\), the side-strip rectangles, bend connectors, charged
+crossing-disk connectors, and the final endpoint connector in \(\Delta_s\).
+The previous separation choices ensure that consecutive pieces meet only in
+their common gate and that nonconsecutive pieces are disjoint.  Therefore the
+concatenation is a polygonal arc \(E'\) from \(r_\beta\) to \(s_\beta\), by
+\(\noderef{PolygonalArc}\).  Its relative interior is disjoint from the old
+\(\beta\)-edge, from \(C\), from \(E\), from all vertex images, and from
+\(H\) except at the points of \(X_{\rm new}\).  At every point of
+\(X_{\rm new}\) the intersection is transverse with a unique remaining old
+edge segment represented in \(K\), and all these points lie outside \(Z\).
+
+Define \(D'\) by keeping the vertex placement of \(D\), keeping every edge
+other than \(\beta\) unchanged, and replacing the old \(\beta\)-subarc from
+\(r_\beta\) to \(s_\beta\), which contains \(E\) and the two old crossing
+points \(r,s\), by the new arc \(E'\).  The endpoint connectors meet the old
+\(\beta\)-tail only at \(r_\beta\) and \(s_\beta\), and the rest of \(E'\) is
+disjoint from the old \(\beta\)-edge, so the new \(\beta\)-edge is still an
+injective polygonal arc with the same graph endpoints as before.  No vertex
+image lies in its relative interior.  Away from \(X_{\rm new}\) it has no
+contact with the remaining old drawing, and at each point of \(X_{\rm new}\)
+it meets exactly one old edge segment transversely.  Because \(Z\) contains
+all old crossing points and all listed points of \(K\), no new triple crossing
+or endpoint crossing is introduced.  All unchanged edge pairs remain ordinary
+because they are exactly as in \(D\).  Thus \(D'\) is an ordinary polygonal
+drawing of \(G\), again by the conditions in
+\(\noderef{OrdinaryPolygonalDrawing}\).
+
+It remains only to count crossings.  The only old crossings removed are the
+two endpoint crossings \(r\) and \(s\), together with the crossings on
+\(E\setminus\{r,s\}\) against the remaining drawing set \(H\).  By the
+definition of \(X_E\), the latter set is exactly \(X_E\).  The consecutive
+lens assumptions exclude contacts of \(E\setminus\{r,s\}\) with the
+\(\alpha\)-edge outside \(C\), and \(C\cap E=\{r,s\}\) excludes further
+contacts with \(C\).  Ordinaryness excludes vertices and triple crossings on
+these old interior crossing points.  Conversely, every point of \(X_E\) is an
+old crossing involving the removed \(\beta\)-subarc and so disappears when
+that subarc is deleted.
+
+The preceding construction creates no new crossings except the points of
+\(X_{\rm new}\), and each such point is a single transverse crossing.  Hence
+the new crossing count is at most the old crossing count minus
+\(|X_E|+2\), plus \(|X_{\rm new}|\).  Since
+\(|X_{\rm new}|\le |X_C|\), this is exactly
+\[
+  |D'.\mathrm{crossingSet}|+|X_E|+2
+    \le |D.\mathrm{crossingSet}|+|X_C|.
+\]
+The drawing \(D'\) has the same vertex placement as \(D\) and the same edge
+arcs on all edges other than \(\beta\) by construction, so all asserted
+properties are proved.
+\end{proof}
