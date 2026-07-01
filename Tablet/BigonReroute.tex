@@ -87,9 +87,24 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
     construction on the selected side of \(A\).  The chosen terminal disk also
     has the corresponding local endpoint-sector compatibility: for each finite
     bad set, the terminal side-region and boundary gate supplied by this access
-    have an adjacent open incoming sector on the selected side of \(A\), outside
-    \(Q_x\) and the old set, whose closure meets the terminal side-region only
-    at that gate.
+    have an incoming gate \(h\) on the selected side-collar corridor and an
+    adjacent open convex incoming sector \(V_{\rm in}\) on the selected side of
+    \(A\).  The gate \(h\) is the target reserved for the preceding
+    side-collar event, lies in \(V_{\rm in}\), is different from the terminal
+    gate \(g\), and avoids the old set and the bad set.  Moreover
+    \(V_{\rm in}\subseteq\Delta_x\), \(V_{\rm in}\cap Q_x=\emptyset\), and
+    \(V_{\rm in}\) avoids the old set and the bad set;
+    \(g\in\overline{V_{\rm in}}\setminus V_{\rm in}\);
+    \[
+      [h,g]\subseteq V_{\rm in}\cup\{g\},\qquad
+      (h,g)\subseteq V_{\rm in};
+    \]
+    and
+    \[
+      [h,g]\cap(U_{\rm term}\cup\{g\})=\{g\},\qquad
+      \overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\},\qquad
+      V_{\rm in}\cap U_{\rm term}=\emptyset .
+    \]
 \end{enumerate}
 
 Then there are a polygonal arc \(B'\) and an ordinary polygonal drawing \(D'\)
@@ -256,16 +271,20 @@ and the compact-reserved terminal step.  The access datum does not provide the
 incoming side-collar approach.  The chosen side of the \(A\)-collar supplies
 the separate compatibility input: in the same terminal crossing disk, for each
 finite bad set and for the terminal side-region and gate chosen by the access
-datum, take the adjacent open terminal endpoint sector on the incoming side of
-that gate, outside \(Q_x\), outside the old set and the bad set, and with
-closure meeting the terminal side-region only at the gate.  Then
+datum, take the incoming gate \(h\) already reserved as the target of the
+previous side-collar event, and take the adjacent open convex terminal endpoint
+sector \(V_{\rm in}\) on the incoming side of that gate.  The sector is outside
+\(Q_x\), outside the old set and the bad set, has \(g\) as its boundary gate,
+and is chosen so that the segment \([h,g]\) lies in
+\(V_{\rm in}\cup\{g\}\), its open part lies in \(V_{\rm in}\), and it meets
+the terminal wedge \(U_{\rm term}\cup\{g\}\) only at \(g\).  Thus
 \(\noderef{EndpointSidePrefixConstruction}\) keeps this incoming sector, the
 terminal wedge together with the boundary gate, and \(Q_x\) reserved while it
-builds the selected side-prefix, constructs the last incoming side-collar piece
-as an ordinary consecutive slot of that same finite corridor, and only then
-applies the compact-reserved terminal step to obtain the final prefix piece,
-the terminal side arc, and the connector to \(y\) with the required
-carrier-level disjointness.
+builds the selected side-prefix up to \(h\), appends the explicit boundary
+side-collar segment from \(h\) to \(g\), and only then applies the
+compact-reserved terminal step to obtain the final prefix piece, the terminal
+side arc, and the connector to \(y\) with the required carrier-level
+disjointness.
 
 Now apply \(\noderef{EndpointSidePrefixConstruction}\) with the bad set equal
 to \(Z\), with the boundary initial sector \(S_0\) just constructed, with the

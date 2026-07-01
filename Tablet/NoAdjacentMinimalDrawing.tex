@@ -169,9 +169,21 @@ it avoids
 \[
   (A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad .
 \]
-The two sectors are chosen in the free quadrant on opposite sides of their
-common interface, so their open parts are disjoint and their closures meet
-only at \(g\).  Thus
+Choose a point \(h\in V_{\rm in}\), close to \(g\), avoiding the finite bad set
+and the old drawing.  This point is taken on the selected side-collar
+interface immediately before the terminal endpoint sector; in the later
+ordered side-prefix construction it is the target gate of the preceding
+side-collar event.  Since \(V_{\rm in}\) is a convex triangular sector with
+vertex \(g\), choose \(h\) so that the straight segment from \(h\) to \(g\) is
+contained in \(V_{\rm in}\cup\{g\}\) and its open part is contained in
+\(V_{\rm in}\).  The two sectors are chosen in the free quadrant on opposite
+sides of their common interface, so their open parts are disjoint, their
+closures meet only at \(g\), and this segment meets
+\(U_{\rm term}\cup\{g\}\) only at \(g\).  Thus
+\[
+  h\in V_{\rm in},\qquad h\ne g,\qquad
+  h\notin (A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad,
+\]
 \[
   V_{\rm in}\subseteq\Delta_x,\qquad
   V_{\rm in}\cap Q_x=\emptyset,\qquad
@@ -181,14 +193,22 @@ only at \(g\).  Thus
 \[
   g\in\overline{V_{\rm in}},\qquad g\notin V_{\rm in},
 \]
+\[
+  [h,g]\subseteq V_{\rm in}\cup\{g\},\qquad
+  (h,g)\subseteq V_{\rm in},
+\]
 and
+\[
+  [h,g]\cap(U_{\rm term}\cup\{g\})=\{g\},
+\]
 \[
   \overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\},\qquad
   V_{\rm in}\cap U_{\rm term}=\emptyset .
 \]
-No polygonal arc is chosen here.  This paragraph only identifies the local
-terminal endpoint sector in which the later ordered side-prefix construction
-will choose its own final incoming side-collar piece.
+No terminal-access predecessor is chosen here.  This paragraph identifies the
+local incoming endpoint sector and the boundary gate \(h\) that the later
+ordered side-prefix construction reaches before using the explicit segment
+\([h,g]\) as its final incoming side-collar piece.
 
 For the ordered terminal-step clause, keep the same finite set \(Bad\), and
 let \(U_{\rm term}\) and \(g\) be the data just assigned.  Now fix compact reserved sets

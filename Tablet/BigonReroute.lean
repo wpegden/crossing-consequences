@@ -103,35 +103,59 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                                                                   (T : TerminalSectorAccess
                                                                                     (A ∪ B ∪ Bplus ∪ Rbeta ∪ H)
                                                                                     DeltaX Qx y) →
-                                                                                    (∀ Bad : Set (EuclideanSpace ℝ (Fin 2)),
+                                                                                  (∀ Bad : Set (EuclideanSpace ℝ (Fin 2)),
                                                                                       Set.Finite Bad →
-                                                                                        ∃ Vin : Set (EuclideanSpace ℝ (Fin 2)),
-                                                                                          IsOpen Vin ∧
-                                                                                            Vin ⊆ DeltaX ∧
-                                                                                              Vin ∩ Qx =
-                                                                                                (∅ :
-                                                                                                  Set
-                                                                                                    (EuclideanSpace ℝ
-                                                                                                      (Fin 2))) ∧
-                                                                                                Vin ∩
-                                                                                                    ((A ∪ B ∪ Bplus ∪ Rbeta ∪ H) ∪ Bad) =
-                                                                                                  (∅ :
-                                                                                                    Set
-                                                                                                      (EuclideanSpace ℝ
-                                                                                                        (Fin 2))) ∧
-                                                                                                  T.terminalGate Bad ∈ closure Vin ∧
-                                                                                                    T.terminalGate Bad ∉ Vin ∧
-                                                                                                      closure Vin ∩
-                                                                                                          closure (T.terminalRegion Bad) =
-                                                                                                        ({T.terminalGate Bad} :
-                                                                                                          Set
-                                                                                                            (EuclideanSpace ℝ
-                                                                                                              (Fin 2))) ∧
-                                                                                                        Vin ∩ T.terminalRegion Bad =
+                                                                                        ∃ h : EuclideanSpace ℝ (Fin 2),
+                                                                                          ∃ Vin : Set (EuclideanSpace ℝ (Fin 2)),
+                                                                                            IsOpen Vin ∧
+                                                                                              Convex ℝ Vin ∧
+                                                                                                h ∈ Vin ∧
+                                                                                                  h ≠ T.terminalGate Bad ∧
+                                                                                                    h ∉
+                                                                                                        (A ∪ B ∪ Bplus ∪ Rbeta ∪ H ∪ Bad) ∧
+                                                                                                      Vin ⊆ DeltaX ∧
+                                                                                                        Vin ∩ Qx =
                                                                                                           (∅ :
                                                                                                             Set
                                                                                                               (EuclideanSpace ℝ
-                                                                                                                (Fin 2)))) →
+                                                                                                                (Fin 2))) ∧
+                                                                                                          Vin ∩
+                                                                                                              ((A ∪ B ∪ Bplus ∪ Rbeta ∪ H) ∪ Bad) =
+                                                                                                            (∅ :
+                                                                                                              Set
+                                                                                                                (EuclideanSpace ℝ
+                                                                                                                  (Fin 2))) ∧
+                                                                                                            T.terminalGate Bad ∈ closure Vin ∧
+                                                                                                              T.terminalGate Bad ∉ Vin ∧
+                                                                                                                segment ℝ h (T.terminalGate Bad) ⊆
+                                                                                                                  Vin ∪
+                                                                                                                    ({T.terminalGate Bad} :
+                                                                                                                      Set
+                                                                                                                        (EuclideanSpace ℝ
+                                                                                                                          (Fin 2))) ∧
+                                                                                                                  openSegment ℝ h (T.terminalGate Bad) ⊆
+                                                                                                                    Vin ∧
+                                                                                                                    segment ℝ h (T.terminalGate Bad) ∩
+                                                                                                                        (T.terminalRegion Bad ∪
+                                                                                                                          ({T.terminalGate Bad} :
+                                                                                                                            Set
+                                                                                                                              (EuclideanSpace ℝ
+                                                                                                                                (Fin 2)))) =
+                                                                                                                      ({T.terminalGate Bad} :
+                                                                                                                        Set
+                                                                                                                          (EuclideanSpace ℝ
+                                                                                                                            (Fin 2))) ∧
+                                                                                                                      closure Vin ∩
+                                                                                                                          closure (T.terminalRegion Bad) =
+                                                                                                                        ({T.terminalGate Bad} :
+                                                                                                                          Set
+                                                                                                                            (EuclideanSpace ℝ
+                                                                                                                              (Fin 2))) ∧
+                                                                                                                        Vin ∩ T.terminalRegion Bad =
+                                                                                                                          (∅ :
+                                                                                                                            Set
+                                                                                                                              (EuclideanSpace ℝ
+                                                                                                                                (Fin 2)))) →
                                                               (∀ p : EuclideanSpace ℝ (Fin 2),
                                                                 p ∈ XB ↔
                                                                   p ∈ B \
