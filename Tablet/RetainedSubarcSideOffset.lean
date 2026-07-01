@@ -10,7 +10,8 @@ lemma RetainedSubarcSideOffset
     (H Bad Avoid Control : Set (EuclideanSpace ℝ (Fin 2))) (ε : ℝ)
     (Dsk : FiniteControlDiskFamily C K H Bad Avoid Control)
     (n : ℕ) (Core : ℕ → PolygonalArc) :
-    0 < ε →
+    K.carrier = H →
+      0 < ε →
       Set.Finite Bad →
         IsCompact Avoid →
           0 < n →
