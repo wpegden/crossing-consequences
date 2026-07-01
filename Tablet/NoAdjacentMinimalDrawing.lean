@@ -1,7 +1,6 @@
 import Tablet.BigonReroute
 import Tablet.CrossingNumber
 import Tablet.CrossingNumberAttained
-import Tablet.InnermostLensReroute
 import Tablet.OrdinaryPolygonalDrawing
 
 open Classical

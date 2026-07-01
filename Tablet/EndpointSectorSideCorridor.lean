@@ -70,9 +70,7 @@ lemma EndpointSectorSideCorridor
                                                             c •
                                                               (Aarc.vertices[j + 1] -
                                                                 Aarc.vertices[j])) →
-                                      (∀ p : EuclideanSpace ℝ (Fin 2),
-                                        p ∈ XA → p ∉ Rbeta) →
-                                        Aarc.source ∈ StartSector →
+                                      Aarc.source ∈ StartSector →
                                           StartSector ∩
                                                 (Aarc.carrier ∪ Barc.carrier ∪
                                                   BplusArc.carrier ∪ Rbeta ∪

@@ -66,13 +66,6 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
       p\in B\setminus\{D(u),x\}\ \text{and}\ p\in H
     \]
     for every point \(p\in\mathbb R^2\).
-  \item No point of the \(A\)-side crossing set lies on the unreplaced
-    \(\beta\)-tail:
-    \[
-      X_A\cap R_\beta=\varnothing .
-    \]
-    Equivalently, every point of \(A\setminus\{D(u),x\}\) that remains in
-    \(H\) is a contact with an edge portion other than \(R_\beta\).
   \item The terminal crossing disk and free endpoint sector have been chosen
     after the side of the \(A\)-collar is fixed.  The set \(\Delta_x\) is the
     terminal crossing neighbourhood, \(x,y\in\Delta_x\), \(B^+\subseteq
@@ -154,9 +147,9 @@ segment with the \(\alpha\)-summand was removed from the relative interior of
 no-shared-nondegenerate-subarc condition in
 \(\noderef{OrdinaryPolygonalDrawing}\); and a finite set of vertex points has
 no nondegenerate segment.  If \(p\in X_A\), then by (H6) it lies on
-\(A\setminus\{u_0,x\}\) and in \(H\), and by (H7) it does not lie on
-\(R_\beta\).  Such a point \(p\) is an old crossing of the \(\alpha\)-edge
-with one remaining old edge portion: it is not a vertex image, because
+\(A\setminus\{u_0,x\}\) and in \(H\).  Thus \(p\) is an old crossing of the
+\(\alpha\)-edge with one remaining old edge portion, possibly the unreplaced
+\(\beta\)-tail \(R_\beta\): it is not a vertex image, because
 \(\noderef{OrdinaryPolygonalDrawing}\) excludes vertices from edge interiors,
 and it is not a bend or endpoint of a remaining segment after the chosen
 subdivision.  Ordinaryness also rules out a third edge-interior branch through
@@ -168,7 +161,8 @@ point of \(K\): it is not an endpoint or bend of a remaining old edge portion,
 not an intersection of two remaining \(H\)-segments, and not listed merely
 because the deleted \(A\)-arc crossed the remaining segment there.  This is
 the clean local-contact hypothesis of
-\(\noderef{EndpointSectorSideCorridor}\).
+\(\noderef{EndpointSectorSideCorridor}\), including the same-\(\beta\) local
+model when the unique listed segment belongs to \(R_\beta\).
 
 At the initial endpoint \(u_0\), ordinaryness gives the local free sector
 needed by the endpoint-sector corridor lemma.  In a sufficiently small disk
@@ -181,7 +175,7 @@ obtain an open set \(S_0\) with
 \[
   S_0\cap(A\cup B\cup B^+\cup R_\beta\cup H\cup Z)=\{u_0\}.
 \]
-At the terminal endpoint, (H8) supplies exactly the convex free sector
+At the terminal endpoint, (H7) supplies exactly the convex free sector
 \(Q_x\subseteq\Delta_x\), with \(x\in\overline{Q_x}\), \(y\in Q_x\), with a
 point of \(Q_x\) other than \(y\), with \(x\notin Q_x\), and
 \[
@@ -216,14 +210,15 @@ and final connector lie in \(Q_x\); in particular the corridor reaches \(y\)
 inside the free terminal sector and bypasses \(x\).
 
 The preceding paragraph is exactly the finite-corridor input required by
-\(\noderef{BigonCorridorSideCopy}\).  The remaining hypotheses of that lemma
-were proved above: the pairwise intersections among \(A,B,B^+\), the equality
+\(\noderef{BigonCorridorSideCopy}\), including the nonvacuous
+same-\(\beta\) bypass data for contacts of \(A\) with the unreplaced
+\(\beta\)-tail.  The remaining hypotheses of that lemma were proved above:
+the pairwise intersections among \(A,B,B^+\), the equality
 \(B^+\cap H=\{x,y\}\), the containment \(R_\beta\subseteq H\), the equality
 \(R_\beta\cap(B\cup B^+)=\{y\}\), the fact \(y\notin A\), the defining
 equivalence for \(X_A\), and the absence of a common segment between \(A\) and
-\(H\).  The same-\(\beta\) condition is vacuous because \(X_A\cap
-R_\beta=\varnothing\).  Therefore \(\noderef{BigonCorridorSideCopy}\) gives a
-polygonal arc \(B'\) from \(u_0\) to \(y\) such that
+\(H\).  Therefore \(\noderef{BigonCorridorSideCopy}\) gives a polygonal arc
+\(B'\) from \(u_0\) to \(y\) such that
 \[
   |B'|\cap A=\{u_0\},\qquad
   |B'|\cap(B\cup B^+)=\{u_0,y\},\qquad

@@ -7,7 +7,6 @@
 | ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | open |
 | BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
 | BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
-| ChargedCrossingDiskConnector | proof | Charged crossing-disk connector | open |
 | ClosedPolygonalPathEvenIntersections | proof | - | open |
 | ComplementComponent | definition | - | closed |
 | ConnectedEulerFormula | proof | - | open |
@@ -25,20 +24,15 @@
 | DeleteNonbridgeMergesFaces | proof | - | open |
 | DeletedEdgeComplementComponents | proof | - | open |
 | DrawingFaceComponent | definition | - | closed |
-| EndpointCrossingDiskConnector | proof | Endpoint crossing-disk connector | open |
 | EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | open |
 | EndpointSectorSideCorridor | proof | Endpoint-sector side corridor | open |
 | EveryFaceIncidentDart | proof | - | open |
 | FaceDegreeLowerBound | proof | - | open |
-| FiniteControlDiskFamily | definition | - | closed |
-| FiniteControlDiskRetainedSubarcs | proof | Retained subarcs outside finite control disks | open |
 | FinitePolygonalPerturbation | proof | - | open |
 | FinitePolygonalSet | definition | - | closed |
 | FinitePolygonalSetComplementComponents | proof | - | open |
 | FinitePolygonalSetCyclicCurvePresentation | proof | - | open |
 | GeometricArcDrawing | definition | - | closed |
-| InnermostLensReroute | proof | Rerouting an innermost adjacent-edge lens | open |
-| InnermostLensSideCorridor | proof | Lens-side corridor with charged crossings | open |
 | IsAffineLine | definition | - | closed |
 | JordanComponentFrontiers | proof | - | open |
 | JordanExteriorLocalSideUnbounded | proof | - | open |
@@ -52,7 +46,6 @@
 | LinearCrossingInequality | proof | - | open |
 | NoAdjacentMinimalDrawing | proof | - | open |
 | OpenConnectedComponentPolygonallyConnected | proof | - | open |
-| OrderedRetainedSubarcFamily | definition | - | closed |
 | OrdinaryDrawingImage | definition | - | closed |
 | OrdinaryDrawingImageCompact | proof | - | closed |
 | OrdinaryDrawingImageComplementOpen | proof | - | open |
@@ -76,14 +69,10 @@
 | PolygonalSideStrips | definition | - | closed |
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | open |
-| PuncturedSideStripCorridor | proof | Punctured polygonal corridor | open |
-| RetainedSubarcOffsetBoundaryTrim | proof | Side-centerline trims at control-disk boundaries | open |
-| RetainedSubarcSideOffset | proof | Offset pieces over an ordered retained-subarc family | open |
 | RichLinesBound | proof | - | open |
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | open |
-| StraightSegmentDiskOffsetGate | proof | Offset segment gate at a disk boundary | open |
 | SumFaceDegrees | proof | - | open |
 | SzemerediTrotter | proof | - | open |
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | - | closed |
@@ -96,4 +85,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 30/91 closed
+**Summary:** 28/80 closed

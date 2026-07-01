@@ -83,9 +83,7 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                                                   ({D.vertexPlacement u, x} :
                                                                     Set (EuclideanSpace ℝ (Fin 2))) ∧
                                                                   p ∈ H) →
-                                                              (∀ p : EuclideanSpace ℝ (Fin 2),
-                                                                p ∈ XA → p ∉ Rbeta) →
-                                                                x ∈ DeltaX →
+                                                              x ∈ DeltaX →
                                                                   y ∈ DeltaX →
                                                                     Bplus ⊆ DeltaX →
                                                                       Qx ⊆ DeltaX →
