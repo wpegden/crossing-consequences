@@ -75,21 +75,41 @@ the sense of \(\noderef{TerminalSectorAccess}\), for
 \[
   Old=|A|\cup |B|\cup |B^+|\cup R_\beta\cup H
 \]
-and \(y=t(B^+)\).  Thus, once the finite bad set is fixed and before the
-nonterminal prefix is closed, the access datum supplies a terminal side-region
-and boundary incoming gate, together with the adjacent incoming side-region and
-two consecutive side-collar arcs: a predecessor slot ending at the source of
-the incoming slot, and the incoming slot whose target is that gate.  These are
-the last nonterminal side-prefix pieces, and their exact contacts with each
-other and with the terminal side are recorded as carrier-level singletons.
-After the
-preceding prefix carriers have been reserved with this terminal region
-together with the gate and with \(Q_x\) kept out of all earlier choices, the
-same access datum supplies the final prefix piece, the terminal side arc
-entering \(Q_x\), and the terminal connector to \(y\) as one ordered event.
-It records the required compact disjointness from previous prefix carriers and
-the required carrier intersections between the incoming side-prefix arc, the
-final prefix piece, and the terminal arcs.
+and \(y=t(B^+)\).  Thus, once the finite bad set is fixed, the access datum
+supplies only a terminal side-region and its boundary gate, and later supplies
+the compact-reserved terminal step after the side-prefix has already reached
+that gate.  It does not supply an incoming side-region, a predecessor arc, or
+any other side-collar reachability datum.  The final incoming side-collar piece
+ending at the terminal gate is part of the same ordered finite-avoidance
+corridor as the ordinary rectangles, bend sectors, crossing disks, endpoint
+sector, and same-\(\beta\) blocks.  After the preceding prefix carriers have
+been reserved with this terminal region together with the gate and with \(Q_x\)
+kept out of all earlier choices, the terminal access datum supplies the final
+prefix piece, the terminal side arc entering \(Q_x\), and the terminal
+connector to \(y\) as one ordered terminal event.
+Assume also that this terminal access is compatible with the chosen side of
+the \(A\)-collar in the following local sense.  For every finite set
+\(Bad\), if \(U_{\rm term}(Bad)\) and \(g(Bad)\) are the terminal side-region
+and boundary gate supplied by \(\noderef{TerminalSectorAccess}\), then there
+is an open incoming terminal side sector \(V_{\rm in}(Bad)\) such that
+\[
+  V_{\rm in}(Bad)\subseteq\Delta_x,\qquad
+  V_{\rm in}(Bad)\cap Q_x=\emptyset,\qquad
+  V_{\rm in}(Bad)\cap(Old\cup Bad)=\emptyset,
+\]
+\[
+  g(Bad)\in\overline{V_{\rm in}(Bad)},\qquad
+  g(Bad)\notin V_{\rm in}(Bad),
+\]
+and
+\[
+  \overline{V_{\rm in}(Bad)}\cap\overline{U_{\rm term}(Bad)}
+    =\{g(Bad)\},\qquad
+  V_{\rm in}(Bad)\cap U_{\rm term}(Bad)=\emptyset .
+\]
+This sector is not an extra path or predecessor datum; it is the terminal
+endpoint sector in which the ordered finite-avoidance construction chooses its
+own final incoming side-collar piece.
 Then there is an endpoint side-prefix attachment in the sense of
 \(\noderef{EndpointSidePrefixAttachment}\).  Moreover, if \(C_0\) is its first
 prefix piece, then
@@ -135,10 +155,11 @@ the bend events of \(A\), the crossing events \(p\in X_A\) in the order in
 which they occur along \(A\), and the terminal event at \(x\).  Refine this
 list by the boundary gates of the chosen endpoint, bend, and crossing disks.
 Consequently every slot of \(\mathcal E\) is one of the following: an initial
-sector piece, an ordinary side-collar interval, a bend connector, a
-non-\(R_\beta\) crossing connector, a same-\(\beta\) five-piece bypass block,
-or the ordered terminal event that supplies the final prefix piece together
-with the two terminal arcs.
+  sector piece, an ordinary side-collar interval, a bend connector, a
+  non-\(R_\beta\) crossing connector, a same-\(\beta\) five-piece bypass block,
+  the terminal incoming side-collar slot ending at the boundary terminal gate,
+  or the ordered terminal event that supplies the final prefix piece together
+  with the two terminal arcs.
 
 The side of the collar is fixed once and for all by the initial boundary sector
 \(S_0\) and the terminal sector \(Q_x\).  The open convex set \(S_0\) does not
@@ -146,13 +167,10 @@ contain the endpoint \(u\); instead \(u\) is a boundary point of \(S_0\), and
 the first prefix piece is allowed to use \(u\) as its boundary source while all
 positive length immediately enters \(S_0\).  On the compact subarcs of \(A\)
 left after removing the control disks, apply \(\noderef{PolygonalArcCollar}\)
-on that side.  Before the induction chooses any nonterminal prefix piece, apply
-the terminal-region, incoming-predecessor, and incoming-prefix clauses of
-\(\noderef{TerminalSectorAccess}\) with \(Bad=Z\).  Write \(U_{\rm term}\),
-\(g\), \(V_{\rm in}\), \(P_{\rm in}\), and \(C_{\rm in}\) for the assigned
-terminal side-region, incoming gate, incoming side-region, predecessor
-side-collar arc, and incoming side-prefix arc for this finite set \(Z\).  The
-access datum gives
+on that side.  Before the induction chooses any terminal-adjacent piece, apply
+the terminal-region clause of \(\noderef{TerminalSectorAccess}\) with
+\(Bad=Z\).  Write \(U_{\rm term}\) and \(g\) for the assigned terminal
+side-region and boundary gate for this finite set.  The access datum gives
 \[
   U_{\rm term}\subseteq\Delta_x,\qquad
   U_{\rm term}\cap Q_x=\emptyset,\qquad
@@ -164,45 +182,33 @@ and it makes \(g\) a boundary gate of this terminal wedge:
   g\notin Old\cup Z,\qquad
   g\in\overline{U_{\rm term}},\qquad g\notin U_{\rm term}.
 \]
-It also gives
+
+The incoming approach to \(g\) is now chosen from the same side-collar
+corridor, not from \(\noderef{TerminalSectorAccess}\).  Apply the terminal
+side-compatibility hypothesis with the finite set \(Z\).  It gives the last
+side-collar region \(V_{\rm in}\) on the selected side of \(A\), outside
+\(Q_x\), adjacent to the boundary point \(g\), disjoint from the open terminal
+wedge \(U_{\rm term}\), and satisfying
 \[
   V_{\rm in}\subseteq\Delta_x,\qquad
   V_{\rm in}\cap Q_x=\emptyset,\qquad
   V_{\rm in}\cap(Old\cup Z)=\emptyset,
 \]
-with
 \[
   g\in\overline{V_{\rm in}},\qquad g\notin V_{\rm in},\qquad
   \overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\},\qquad
-  V_{\rm in}\cap U_{\rm term}=\emptyset,
+  V_{\rm in}\cap U_{\rm term}=\emptyset .
 \]
-and
-\[
-  s(P_{\rm in})\in V_{\rm in},\qquad
-  t(P_{\rm in})=s(C_{\rm in}),\qquad
-  |P_{\rm in}|\subseteq V_{\rm in},\qquad
-  |P_{\rm in}|\cap |C_{\rm in}|=\{s(C_{\rm in})\},
-\]
-with \(P_{\rm in}^{\circ}\subseteq V_{\rm in}\),
-\(P_{\rm in}^{\circ}\cap(Old\cup Z)=\emptyset\), and
-\(|P_{\rm in}|\cap Q_x=\emptyset\).  It also gives
-\[
-  s(C_{\rm in})\in V_{\rm in},\qquad
-  t(C_{\rm in})=g,\qquad
-  |C_{\rm in}|\subseteq V_{\rm in}\cup\{g\},\qquad
-  |C_{\rm in}|\cap(U_{\rm term}\cup\{g\})=\{g\},
-\]
-with \(C_{\rm in}^{\circ}\subseteq V_{\rm in}\),
-\(C_{\rm in}^{\circ}\cap(Old\cup Z)=\emptyset\), and
-\(|C_{\rm in}|\cap Q_x=\emptyset\).  The event list is refined so that
-\(P_{\rm in}\) and then \(C_{\rm in}\) are its last two nonterminal
-side-collar slots.  Thus the induction is asked only to reach the already
-specified gate \(s(P_{\rm in})\); the access datum itself supplies the
-side-collar carrier from \(s(P_{\rm in})\) to \(s(C_{\rm in})\) and then the
-incoming carrier from \(s(C_{\rm in})\) to the terminal boundary gate \(g\).
-The adjacent nonterminal side-region and terminal side-region have only the
-closure contact and carrier contact just displayed.  This is exported by the
-access datum, not inferred after a prefix has been built.
+This is the terminal endpoint sector of the chosen side strip: its incoming
+boundary gate is the target of the preceding corridor slot, and its outgoing
+boundary gate is \(g\).  The refined event list therefore has, immediately
+before the terminal event, one ordinary endpoint-fixed finite-avoidance slot
+inside \(V_{\rm in}\cup\{g\}\), with source equal to the previous event's
+target and target equal to \(g\).  This slot is the final incoming
+side-collar piece \(C_{\rm in}\).  Its source is not supplied by terminal
+access; it is the actual consecutive gate selected on the previous local
+piece of the side-collar traversal.
+
 Then shrink all side rectangles, bend sectors, crossing subdisks,
 \(V_{\rm in}\), \(U_{\rm term}\), and the terminal quadrant \(Q_x\)
 simultaneously.  The shrinkings use
@@ -213,21 +219,19 @@ simultaneously.  The shrinkings use
 and all nonadjacent reserved control pieces, with \(V_{\rm in}\),
 \(U_{\rm term}\cup\{g\}\), and \(Q_x\) included in the reserved terminal
 control family from the start.  Hence each local region is available only to
-the piece or block assigned to the corresponding event, the last two
-nonterminal slots are the fixed arcs \(P_{\rm in}\) and \(C_{\rm in}\), with
-targets \(s(C_{\rm in})\) and \(g\), and nonadjacent regions are separated
-before any final polygonal arc is chosen.
+the piece or block assigned to the corresponding event, the final nonterminal
+slot is the \(V_{\rm in}\)-slot with target \(g\), and nonadjacent regions are
+separated before any final polygonal arc is chosen.
 
 We choose the actual prefix pieces by induction over the ordered list
-\(\mathcal E\), except that the final two nonterminal side-prefix pieces are
-the already supplied arcs \(P_{\rm in}\) and \(C_{\rm in}\).  At a stage
+\(\mathcal E\).  At a stage
 \(\nu\), the forbidden set is
 the old finite forbidden set above, together with the compact carriers of all
 earlier accepted pieces except for the single source gate at which the new
 piece is supposed to begin.  The source and target gates for the new piece
-have already been reserved on adjacent control pieces; for the stage
-immediately before the terminal approach pair, the prescribed target is
-\(s(P_{\rm in})\).  Inside the corresponding open rectangle, bend sector, or
+have already been reserved on adjacent control pieces; for the final
+nonterminal stage, the prescribed target is the terminal boundary gate \(g\).
+Inside the corresponding open rectangle, bend sector, endpoint sector, or
 disk, \(\noderef{FinitePolygonalPerturbation}\) chooses a polygonal path
 \(\gamma_\nu\) with the prescribed endpoints fixed, with \(|\gamma_\nu|\)
 contained in that local region, in general position with \(K\), and disjoint
@@ -244,26 +248,34 @@ a polygonal arc \(C_\nu\) with the same source and target and with
   |C_\nu|\subseteq|\gamma_\nu|.
 \]
 Consequently \(C_\nu\) is still contained in the same rectangle, bend sector,
-or disk; it is still disjoint from the current forbidden compact set; and any
+endpoint sector, or disk; it is still disjoint from the current forbidden compact set; and any
 avoidance, separation from earlier nonadjacent pieces, or containment in a
 reserved local region that was proved for \(\gamma_\nu\) transfers immediately
 to \(C_\nu\) by this carrier containment.  Once \(C_\nu\) is accepted, its
 carrier is added to the forbidden family for all later nonadjacent choices.
-This is the finite-avoidance schedule for the nonterminal prefix up to
-\(P_{\rm in}\).  After the preceding stage reaches \(s(P_{\rm in})\), append
-\(P_{\rm in}\) and then \(C_{\rm in}\).  The first of these two arcs has
-target \(s(C_{\rm in})\), lies in \(V_{\rm in}\), avoids \(Q_x\), and meets
-\(C_{\rm in}\) exactly in the common gate \(s(C_{\rm in})\).  The second has
-target \(g\), lies in \(V_{\rm in}\cup\{g\}\), has relative interior in
-\(V_{\rm in}\), avoids \(Q_x\), and meets the terminal side-region only at
-\(g\).  These facts are all fields of \(\noderef{TerminalSectorAccess}\).
-We use this arcification step only for
-ordinary side-collar intervals, bend connectors, and the
-nonmiddle same-\(\beta\) pieces \(L^-_p,I_p,O_p,L^+_p\); the marked
-non-\(R_\beta\) crossing connectors are constructed directly in their crossing
-disks below, \(P_{\rm in}\) and \(C_{\rm in}\) are supplied by the terminal
-access datum, and the final terminal prefix piece is constructed by the
-terminal access datum at the terminal event.
+This is the finite-avoidance schedule for the entire nonterminal prefix,
+including the terminal incoming side-collar slot.  Let \(C_{\rm in}\) denote
+the last nonterminal piece produced by this induction.  By construction
+\[
+  t(C_{\rm in})=g,\qquad
+  |C_{\rm in}|\subseteq V_{\rm in}\cup\{g\},\qquad
+  C_{\rm in}^{\circ}\subseteq V_{\rm in},
+\]
+and
+\[
+  |C_{\rm in}|\cap (U_{\rm term}\cup\{g\})=\{g\},\qquad
+  |C_{\rm in}|\cap Q_x=\emptyset,\qquad
+  C_{\rm in}^{\circ}\cap(Old\cup Z)=\emptyset .
+\]
+The source of \(C_{\rm in}\) is the target of the preceding event in
+\(\mathcal E\), and the consecutive-intersection equality with that preceding
+piece is one of the ordinary induction joins.  We use this arcification step
+for ordinary side-collar intervals, bend connectors, the nonmiddle
+same-\(\beta\) pieces \(L^-_p,I_p,O_p,L^+_p\), and this final incoming
+terminal slot; the marked non-\(R_\beta\) crossing connectors are constructed
+directly in their crossing disks below, and the final terminal prefix piece is
+constructed by \(\noderef{TerminalSectorAccess}\) only after \(C_{\rm in}\)
+has reached \(g\).
 
 The initial event is handled as a boundary-gate event for \(S_0\).  Since
 \(S_0\) is open and convex, \(u\in\overline{S_0}\), and \(u\notin S_0\), choose
@@ -387,28 +399,30 @@ ports \(a_p,b_p\) lie in \(U_p\), hence outside the old drawing and \(Z\), and
 the two outer splice gates were chosen outside the same forbidden set.
 
 The terminal event is chosen before the prefix list is closed.  The gate
-\(g\), the open terminal side-region \(U_{\rm term}\), the incoming
-side-region \(V_{\rm in}\), the predecessor side-collar arc \(P_{\rm in}\),
-and the incoming prefix arc \(C_{\rm in}\) are the ones fixed above by
-\(\noderef{TerminalSectorAccess}\), before the nonterminal induction started.
-The nonterminal induction was then run with \(V_{\rm in}\),
-\(U_{\rm term}\cup\{g\}\), and \(Q_x\) in the reserved terminal control
-family, and with the stage before the terminal approach pair prescribed to
-end at \(s(P_{\rm in})\).  The next two slots are \(P_{\rm in}\) and
-\(C_{\rm in}\): the first ends at \(s(C_{\rm in})\) and meets \(C_{\rm in}\)
-only there, while the second has target \(g\) and carrier meeting
-\(U_{\rm term}\cup\{g\}\) exactly in \(\{g\}\).
+\(g\) and the open terminal side-region \(U_{\rm term}\) come from
+\(\noderef{TerminalSectorAccess}\), but the last incoming side-collar piece
+\(C_{\rm in}\) does not.  It is the final nonterminal piece produced by the
+same finite-avoidance induction as the ordinary side rectangles, bend sectors,
+crossing disks, and same-\(\beta\) blocks.  The induction was run with
+\(V_{\rm in}\), \(U_{\rm term}\cup\{g\}\), and \(Q_x\) in the reserved
+terminal control family, and the final nonterminal stage had source equal to
+the previous event's target and target equal to \(g\).  Hence
+\[
+  t(C_{\rm in})=g,\qquad
+  |C_{\rm in}|\cap(U_{\rm term}\cup\{g\})=\{g\},\qquad
+  |C_{\rm in}|\cap Q_x=\emptyset .
+\]
 Thus, when all nonterminal events have been processed, the target of the last
-accepted nonterminal prefix piece is already the chosen point \(g\); this is
-an exported terminal-access datum used by the construction, not posterior
-information about an already built prefix.
+accepted nonterminal prefix piece is already the terminal boundary gate \(g\);
+this is a consecutive gate of the selected side-collar corridor, not an
+incoming arc exported by terminal access.
 
 Let \(R_{\rm fin}\) be the finite union of the carriers of all already chosen
 prefix pieces that are nonconsecutive to the final prefix piece, and let
 \(R_{\rm term}\) be the finite union of the carriers of all already chosen
 prefix pieces.  These are compact sets, since each prefix carrier is a finite
 union of compact segments and there are only finitely many previous pieces.
-The terminal-region, incoming-predecessor, and incoming-prefix clauses give
+The terminal-region clause gives
 \[
   U_{\rm term}\subseteq\Delta_x,\qquad
   U_{\rm term}\cap Q_x=\emptyset,\qquad
@@ -420,26 +434,18 @@ They make \(g\) the boundary gate:
   g\notin Old\cup Z,\qquad
   g\in\overline{U_{\rm term}},\qquad g\notin U_{\rm term}.
 \]
-They also give
+The final incoming side-collar slot constructed by the induction gives
 \[
   |C_{\rm in}|\cap(U_{\rm term}\cup\{g\})=\{g\},\qquad
-  |C_{\rm in}|\cap Q_x=\emptyset,
-\]
-and the predecessor fields give
-\[
-  |P_{\rm in}|\subseteq V_{\rm in},\qquad
-  |P_{\rm in}|\cap |C_{\rm in}|=\{s(C_{\rm in})\},\qquad
-  |P_{\rm in}|\cap Q_x=\emptyset .
+  |C_{\rm in}|\cap Q_x=\emptyset .
 \]
 The finite-avoidance induction adds the carrier of each accepted piece to the
 future forbidden family, except for the one consecutive gate by which the next
 piece is supposed to start or end.  Since \(U_{\rm term}\cup\{g\}\) was one
 of the reserved terminal control regions from the start, every prefix carrier
-before \(P_{\rm in}\) was chosen disjoint from \(U_{\rm term}\cup\{g\}\).
-The predecessor \(P_{\rm in}\) is contained in \(V_{\rm in}\), which is
-disjoint from \(U_{\rm term}\) and does not contain \(g\).  The immediate
-predecessor of the final terminal prefix piece is precisely \(C_{\rm in}\),
-and the access datum gives
+before \(C_{\rm in}\) was chosen disjoint from \(U_{\rm term}\cup\{g\}\).
+The immediate predecessor of the final terminal prefix piece is precisely
+\(C_{\rm in}\), and the construction gives
 \(|C_{\rm in}|\cap(U_{\rm term}\cup\{g\})=\{g\}\).  Therefore the
 nonpredecessor union is disjoint from \(U_{\rm term}\cup\{g\}\), while the
 full previous-prefix union meets \(U_{\rm term}\cup\{g\}\) exactly at the
@@ -454,19 +460,18 @@ and \(g\notin Old\cup Z\) gives
   (U_{\rm term}\cup\{g\})\cap(Old\cup Z\cup R_{\rm fin})=\emptyset .
 \]
 Likewise \(Q_x\) was reserved throughout the same induction, and both
-\(P_{\rm in}\) and \(C_{\rm in}\) are disjoint from \(Q_x\) by
-\(\noderef{TerminalSectorAccess}\).  No nonterminal prefix carrier is
-permitted to enter \(Q_x\), because \(Q_x\) is assigned only to the terminal
-connector.  Hence
+\(C_{\rm in}\) and all earlier nonterminal prefix carriers are disjoint from
+\(Q_x\) by the finite-avoidance construction.  No nonterminal prefix carrier
+is permitted to enter \(Q_x\), because \(Q_x\) is assigned only to the
+terminal connector.  Hence
 \[
   Q_x\cap R_{\rm term}=\emptyset .
 \]
 
 Now apply the ordered terminal-step field of
-\(\noderef{TerminalSectorAccess}\) with terminal side-region
-\(U_{\rm term}\), with \(Bad=Z\), with final-prefix reserved set
-\(R_{\rm fin}\), with terminal-arc reserved set \(R_{\rm term}\), and with the
-incoming boundary gate \(g\).  The hypotheses just established are exactly
+\(\noderef{TerminalSectorAccess}\) with \(Bad=Z\), with final-prefix reserved
+set \(R_{\rm fin}\), and with terminal-arc reserved set \(R_{\rm term}\).  The
+hypotheses just established are exactly
 the boundary-gate, disjointness, and reserved-set hypotheses of that field.
 It returns a final prefix arc
 \(C_{\rm term}\), terminal arcs \(T^-\) and \(T^+\), and a point \(\omega\).
@@ -482,14 +487,20 @@ The access fields give
 \]
 \[
   |C_{\rm term}|\cap R_{\rm term}=\{g\},\qquad
-  |C_{\rm term}|\cap |C_{\rm in}|=\{g\},\qquad
   |C_{\rm term}|\cap |T^-|=\{z\},\qquad
   R_{\rm term}\cap |T^-|=\emptyset,\qquad
   |C_{\rm term}|\cap |T^+|=\emptyset,\qquad
   R_{\rm term}\cap |T^+|=\emptyset,
 \]
 and \(C_{\rm term}\) is disjoint from \(R_{\rm fin}\) and has relative
-interior disjoint from \(Old\cup Z\).  The same ordered terminal step gives
+interior disjoint from \(Old\cup Z\).  Since \(C_{\rm in}\) is the last
+already-built prefix piece, \(C_{\rm in}\subseteq R_{\rm term}\) and
+\(g=t(C_{\rm in})\in |C_{\rm in}|\).  Hence the displayed equality with
+\(R_{\rm term}\) implies
+\[
+  |C_{\rm term}|\cap |C_{\rm in}|=\{g\}.
+\]
+The same ordered terminal step gives
 \[
   z\in\Delta_x\setminus Q_x,\qquad
   z\in U_{\rm term},\qquad
@@ -516,9 +527,9 @@ Let
 \]
 be the finite list obtained by concatenating, in traversal order, all
 one-piece ordinary and bend blocks, all non-\(R_\beta\) crossing connectors,
-all same-\(\beta\) five-piece blocks, the terminal predecessor side-collar arc
-\(P_{\rm in}\), the incoming terminal side-prefix arc \(C_{\rm in}\), and
-finally the terminal prefix piece \(C_{\rm term}\), which is \(C_r\).  The
+all same-\(\beta\) five-piece blocks, the incoming terminal side-collar arc
+\(C_{\rm in}\), and finally the terminal prefix piece \(C_{\rm term}\), which
+is \(C_r\).  The
 first piece in this list is the initial boundary-sector piece
 constructed in \(S_0\), so it satisfies
 \[
@@ -536,15 +547,11 @@ entry into a same-\(\beta\) block, exit from a same-\(\beta\) block, and the
 joins between distinct event blocks are all induction joins: the later piece
 was chosen with source equal to the previous target and with the earlier
 carrier forbidden except at that gate.  The join into the terminal approach
-pair is the construction stage ending at \(s(P_{\rm in})\).  The access datum
-then gives
-\[
-  t(P_{\rm in})=s(C_{\rm in}),\qquad
-  |P_{\rm in}|\cap |C_{\rm in}|=\{s(C_{\rm in})\}.
-\]
-The final join into \(C_r\) is the terminal step: \(s(C_r)=g\), where
-\(g=t(C_{\rm in})\) by \(\noderef{TerminalSectorAccess}\), and the same
-terminal-step field gives the carrier-level contact
+slot is also an induction join: \(C_{\rm in}\) was chosen with source equal to
+the previous event's target and with the previous carrier forbidden except at
+that source.  The final join into \(C_r\) is the terminal step:
+\(s(C_r)=g=t(C_{\rm in})\), and the reserved-set contact derived above gives
+the carrier-level contact
 \[
   |C_{\rm in}|\cap |C_r|=\{g\}.
 \]

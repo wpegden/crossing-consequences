@@ -41,81 +41,8 @@ structure TerminalSectorAccess
                 terminalGate Bad ∈ DeltaX ∧
                   terminalGate Bad ∉ Qx ∧
                     terminalGate Bad ∉ Old ∪ Bad ∧
-                      terminalGate Bad ∈ closure (terminalRegion Bad) ∧
+                        terminalGate Bad ∈ closure (terminalRegion Bad) ∧
                         terminalGate Bad ∉ terminalRegion Bad
-  incomingRegion :
-    Set (EuclideanSpace ℝ (Fin 2)) → Set (EuclideanSpace ℝ (Fin 2))
-  incomingPrefix :
-    Set (EuclideanSpace ℝ (Fin 2)) → PolygonalArc
-  incomingPredecessor :
-    Set (EuclideanSpace ℝ (Fin 2)) → PolygonalArc
-  incoming_prefix_spec :
-    ∀ Bad : Set (EuclideanSpace ℝ (Fin 2)),
-      Set.Finite Bad →
-        IsOpen (incomingRegion Bad) ∧
-          incomingRegion Bad ⊆ DeltaX ∧
-            incomingRegion Bad ∩ Qx =
-              (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
-              incomingRegion Bad ∩ (Old ∪ Bad) =
-                (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
-                terminalGate Bad ∈ closure (incomingRegion Bad) ∧
-                  terminalGate Bad ∉ incomingRegion Bad ∧
-                    closure (incomingRegion Bad) ∩
-                        closure (terminalRegion Bad) =
-                      ({terminalGate Bad} :
-                        Set (EuclideanSpace ℝ (Fin 2))) ∧
-                      incomingRegion Bad ∩ terminalRegion Bad =
-                        (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
-                      (incomingPredecessor Bad).source ∈
-                          incomingRegion Bad ∧
-                        (incomingPredecessor Bad).target =
-                            (incomingPrefix Bad).source ∧
-                          (incomingPredecessor Bad).carrier ⊆
-                              incomingRegion Bad ∧
-                            (incomingPredecessor Bad).relativeInterior ⊆
-                                incomingRegion Bad ∧
-                              (incomingPredecessor Bad).relativeInterior ∩
-                                  (Old ∪ Bad) =
-                                (∅ :
-                                  Set (EuclideanSpace ℝ (Fin 2))) ∧
-                                (incomingPredecessor Bad).carrier ∩ Qx =
-                                  (∅ :
-                                    Set (EuclideanSpace ℝ (Fin 2))) ∧
-                                  (incomingPredecessor Bad).carrier ∩
-                                      (incomingPrefix Bad).carrier =
-                                    ({(incomingPrefix Bad).source} :
-                                      Set (EuclideanSpace ℝ (Fin 2))) ∧
-                                    (incomingPrefix Bad).source ∈
-                                        incomingRegion Bad ∧
-                                      (incomingPrefix Bad).target =
-                                          terminalGate Bad ∧
-                                        (incomingPrefix Bad).carrier ⊆
-                                          incomingRegion Bad ∪
-                                            ({terminalGate Bad} :
-                                              Set (EuclideanSpace ℝ (Fin 2))) ∧
-                                          (incomingPrefix Bad).carrier ∩
-                                              (terminalRegion Bad ∪
-                                                ({terminalGate Bad} :
-                                                  Set
-                                                    (EuclideanSpace ℝ
-                                                      (Fin 2)))) =
-                                            ({terminalGate Bad} :
-                                              Set
-                                                (EuclideanSpace ℝ
-                                                  (Fin 2))) ∧
-                                            (incomingPrefix Bad).relativeInterior ⊆
-                                              incomingRegion Bad ∧
-                                              (incomingPrefix Bad).relativeInterior ∩
-                                                  (Old ∪ Bad) =
-                                                (∅ :
-                                                  Set
-                                                    (EuclideanSpace ℝ
-                                                      (Fin 2))) ∧
-                                                (incomingPrefix Bad).carrier ∩ Qx =
-                                                  (∅ :
-                                                    Set
-                                                      (EuclideanSpace ℝ
-                                                        (Fin 2)))
   choose_terminal_step :
     ∀ (Bad FinalReserved TerminalReserved : Set (EuclideanSpace ℝ (Fin 2))),
       Set.Finite Bad →
@@ -143,15 +70,11 @@ structure TerminalSectorAccess
                               finalPrefix.relativeInterior ⊆
                                 terminalRegion Bad ∧
                                 Disjoint finalPrefix.carrier FinalReserved ∧
-                                  finalPrefix.carrier ∩ TerminalReserved =
+                                    finalPrefix.carrier ∩ TerminalReserved =
                                     ({terminalGate Bad} :
                                       Set (EuclideanSpace ℝ (Fin 2))) ∧
-                                    finalPrefix.carrier ∩
-                                        (incomingPrefix Bad).carrier =
-                                      ({terminalGate Bad} :
-                                        Set (EuclideanSpace ℝ (Fin 2))) ∧
-                                      finalPrefix.relativeInterior ∩ (Old ∪ Bad) =
-                                        (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                    finalPrefix.relativeInterior ∩ (Old ∪ Bad) =
+                                      (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
                                       finalPrefix.carrier ∩ terminalSide.carrier =
                                     ({terminalSide.source} :
                                       Set (EuclideanSpace ℝ (Fin 2))) ∧

@@ -127,13 +127,43 @@ lemma EndpointSidePrefixConstruction
                                                                 Set
                                                                   (EuclideanSpace ℝ
                                                                     (Fin 2))) →
-                                                                TerminalSectorAccess
+                                                                (T : TerminalSectorAccess
                                                                   (Aarc.carrier ∪
                                                                     Barc.carrier ∪
                                                                       BplusArc.carrier ∪
                                                                         Rbeta ∪ H)
                                                                   DeltaX Qx
-                                                                  BplusArc.target →
+                                                                  BplusArc.target) →
+                                                                  (∀ Bad' : Set (EuclideanSpace ℝ (Fin 2)),
+                                                                    Set.Finite Bad' →
+                                                                      ∃ Vin : Set (EuclideanSpace ℝ (Fin 2)),
+                                                                        IsOpen Vin ∧
+                                                                          Vin ⊆ DeltaX ∧
+                                                                            Vin ∩ Qx =
+                                                                              (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                                                              Vin ∩
+                                                                                  ((Aarc.carrier ∪
+                                                                                        Barc.carrier ∪
+                                                                                          BplusArc.carrier ∪
+                                                                                            Rbeta ∪ H) ∪
+                                                                                    Bad') =
+                                                                                (∅ :
+                                                                                  Set
+                                                                                    (EuclideanSpace ℝ
+                                                                                      (Fin 2))) ∧
+                                                                                T.terminalGate Bad' ∈ closure Vin ∧
+                                                                                  T.terminalGate Bad' ∉ Vin ∧
+                                                                                    closure Vin ∩
+                                                                                        closure (T.terminalRegion Bad') =
+                                                                                      ({T.terminalGate Bad'} :
+                                                                                        Set
+                                                                                          (EuclideanSpace ℝ
+                                                                                            (Fin 2))) ∧
+                                                                                      Vin ∩ T.terminalRegion Bad' =
+                                                                                        (∅ :
+                                                                                          Set
+                                                                                            (EuclideanSpace ℝ
+                                                                                              (Fin 2)))) →
                                                                 ∃ E :
                                                                   EndpointSidePrefixAttachment
                                                                     Aarc Barc BplusArc

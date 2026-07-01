@@ -1,31 +1,33 @@
 \begin{definition}
 Let \(Old,\Delta_x,Q_x\subseteq\mathbb R^2\), and let \(y\in\mathbb R^2\).
 A terminal-sector access datum for \((Old,\Delta_x,Q_x,y)\) is the following
-finite- and compact-avoidance boundary-access property.  First, for every
-finite set \(F\subseteq\mathbb R^2\) there are points \(z\) and \(\omega\) such that
+finite-avoidance and compact-reserved terminal-step package.
+
+First, for every finite set \(F\subseteq\mathbb R^2\) there are points
+\(z\) and \(\omega\) such that
 \[
-  z\in\Delta_x\setminus Q_x,\qquad
-  z\notin Old\cup F,\qquad
-  \omega\in Q_x,\qquad
-  \omega\ne y,\qquad
-  \omega\notin Old\cup F,
+  z\in\Delta_x,\qquad z\notin Q_x,\qquad z\notin Old\cup F,
+\]
+\[
+  \omega\in Q_x,\qquad \omega\ne y,\qquad \omega\notin Old\cup F,
+\]
+\[
+  [z,\omega]\subseteq\Delta_x,\qquad
+  [z,\omega]\cap Q_x=\{\omega\},
 \]
 and
 \[
-  [z,\omega]\subseteq\Delta_x,\qquad
-  [z,\omega]\cap Q_x=\{\omega\}.
+  (z,\omega)\cap(Old\cup F)=\emptyset,\qquad
+  (\omega,y)\cap(Old\cup F)=\emptyset .
 \]
-Moreover the open segment \((z,\omega)\) is disjoint from \(Old\cup F\), and
-the open segment \((\omega,y)\) is disjoint from \(Old\cup F\).
-Geometrically, \(z\) is an exposed side-collar gate in the terminal wedge
-outside \(Q_x\), while \(\omega\) is the first point of entry into the free
-terminal quadrant.  The quantification over finite \(F\) records that the gate
-and entry point can be chosen after all finite listed points and previous local
-choices have been fixed.
+This records that, after finitely many forbidden points have been fixed, an
+entry segment can cross from the terminal side of the crossing disk into the
+free quadrant \(Q_x\), with the open segment from the entry point toward \(y\)
+also avoiding the old drawing and the finite forbidden set.
 
-The access datum next assigns the terminal side-region before the ordered
-prefix is closed.  For every finite set \(Bad\subseteq\mathbb R^2\), it gives
-an open set \(U_{\rm term}(Bad)\) and a point \(g(Bad)\) such that
+Second, for every finite set \(Bad\subseteq\mathbb R^2\), the datum assigns an
+open terminal side-region \(U_{\rm term}(Bad)\) and a boundary gate
+\(g(Bad)\).  They satisfy
 \[
   U_{\rm term}(Bad)\subseteq\Delta_x,\qquad
   U_{\rm term}(Bad)\cap Q_x=\emptyset,\qquad
@@ -34,143 +36,74 @@ an open set \(U_{\rm term}(Bad)\) and a point \(g(Bad)\) such that
 and
 \[
   g(Bad)\in\Delta_x,\qquad g(Bad)\notin Q_x,\qquad
-  g(Bad)\notin Old\cup Bad,\qquad
+  g(Bad)\notin Old\cup Bad,
+\]
+\[
   g(Bad)\in\overline{U_{\rm term}(Bad)},\qquad
   g(Bad)\notin U_{\rm term}(Bad).
 \]
-Geometrically, \(U_{\rm term}(Bad)\) is the designated small open terminal
-side wedge outside \(Q_x\), and \(g(Bad)\) is a boundary gate of that wedge.
-The ordered prefix is allowed to end at this boundary point, but it is not
-forced to place a nontrivial predecessor arc inside an open set containing
-the same endpoint.
+The point \(g(Bad)\) is only a boundary gate for the final terminal side
+piece.  This datum does not supply an incoming side-collar predecessor, an
+incoming side-region, or an arc reaching \(g(Bad)\) from the side-copy
+corridor.  That reachability must be produced by the ordered side-collar
+construction using its own adjacent corridor pieces.
 
-The access datum also records the reachability and adjacency datum for that
-boundary gate.  For the same finite set \(Bad\), it gives an open incoming
-side-region \(V_{\rm in}(Bad)\), a predecessor side-collar arc
-\(P_{\rm in}(Bad)\), and an incoming side-collar arc \(C_{\rm in}(Bad)\).
-These are part of the already selected side-collar corridor, before the
-terminal step is taken.  They satisfy
+Finally, suppose \(Bad\subseteq\mathbb R^2\) is finite and
+\(R_{\rm fin},R_{\rm term}\subseteq\mathbb R^2\) are compact reserved sets.
+Assume
 \[
-  V_{\rm in}(Bad)\subseteq\Delta_x,\qquad
-  V_{\rm in}(Bad)\cap Q_x=\emptyset,\qquad
-  V_{\rm in}(Bad)\cap(Old\cup Bad)=\emptyset,
+  \bigl(U_{\rm term}(Bad)\cup\{g(Bad)\}\bigr)
+    \cap(Old\cup Bad\cup R_{\rm fin})=\emptyset,
 \]
 \[
-  g(Bad)\in\overline{V_{\rm in}(Bad)},\qquad
-  g(Bad)\notin V_{\rm in}(Bad),
-\]
-and the two open wedges meet only by closure at the gate:
-\[
-  \overline{V_{\rm in}(Bad)}\cap
-  \overline{U_{\rm term}(Bad)}=\{g(Bad)\},\qquad
-  V_{\rm in}(Bad)\cap U_{\rm term}(Bad)=\emptyset .
-\]
-Write \(h(Bad)=s(C_{\rm in}(Bad))\).  The predecessor side-collar arc is the
-actual last approach slot before \(C_{\rm in}(Bad)\): it starts at the
-previous terminal-side gate, ends at \(h(Bad)\), and stays in the incoming
-side-region,
-\[
-  s(P_{\rm in}(Bad))\in V_{\rm in}(Bad),\qquad
-  t(P_{\rm in}(Bad))=h(Bad),\qquad
-  |P_{\rm in}(Bad)|\subseteq V_{\rm in}(Bad),
-\]
-\[
-  P_{\rm in}(Bad)^\circ\subseteq V_{\rm in}(Bad),\qquad
-  P_{\rm in}(Bad)^\circ\cap(Old\cup Bad)=\emptyset,\qquad
-  |P_{\rm in}(Bad)|\cap Q_x=\emptyset .
-\]
-It meets the incoming arc only at their common gate:
-\[
-  |P_{\rm in}(Bad)|\cap|C_{\rm in}(Bad)|=\{h(Bad)\}.
-\]
-The incoming side-prefix arc then starts at this reachable gate, has target
-\(g(Bad)\), and is otherwise contained in the incoming side-region:
-\[
-  s(C_{\rm in}(Bad))\in V_{\rm in}(Bad),\qquad
-  t(C_{\rm in}(Bad))=g(Bad),\qquad
-  |C_{\rm in}(Bad)|\subseteq V_{\rm in}(Bad)\cup\{g(Bad)\}.
-\]
-Its carrier has the exact terminal-side contact
-\[
-  |C_{\rm in}(Bad)|\cap
-  \bigl(U_{\rm term}(Bad)\cup\{g(Bad)\}\bigr)=\{g(Bad)\},
+  \bigl(U_{\rm term}(Bad)\cup\{g(Bad)\}\bigr)
+    \cap R_{\rm term}=\{g(Bad)\},
 \]
 and
 \[
-  C_{\rm in}(Bad)^\circ\subseteq V_{\rm in}(Bad),\qquad
-  C_{\rm in}(Bad)^\circ\cap(Old\cup Bad)=\emptyset,\qquad
-  |C_{\rm in}(Bad)|\cap Q_x=\emptyset .
-\]
-Thus the terminal gate is not a free point chosen after the nonterminal prefix
-has already been built.  It comes with the actual predecessor side-collar slot
-from the previous terminal-side gate to \(s(C_{\rm in}(Bad))\), followed by
-the adjacent incoming side-prefix slot from \(s(C_{\rm in}(Bad))\) to
-\(g(Bad)\).  The ordered finite-avoidance construction reaches
-\(s(P_{\rm in}(Bad))\), appends \(P_{\rm in}(Bad)\), then appends
-\(C_{\rm in}(Bad)\); the adjacency to the terminal side is expressed by
-closure and carrier contacts rather than by asking two open wedges containing
-\(g(Bad)\) to have singleton intersection.
-
-Finally, the access datum includes the ordered terminal step needed after that
-same assigned \(U_{\rm term}(Bad)\) and \(g(Bad)\) have been reserved
-throughout the preceding finite-avoidance construction.  Let
-\(Bad\subseteq\mathbb R^2\) be finite, and let \(R_{\mathrm{fin}}\) and
-\(R_{\mathrm{term}}\) be compact reserved sets.  Assume
-\[
-  \bigl(U_{\rm term}(Bad)\cup\{g(Bad)\}\bigr)\cap
-  (Old\cup Bad\cup R_{\mathrm{fin}})=\emptyset ,
-\]
-and
-\[
-  \bigl(U_{\rm term}(Bad)\cup\{g(Bad)\}\bigr)\cap
-  R_{\mathrm{term}}=\{g(Bad)\},\qquad
-  Q_x\cap R_{\mathrm{term}}=\emptyset .
+  Q_x\cap R_{\rm term}=\emptyset .
 \]
 Then there are polygonal arcs \(C\), \(T^-\), and \(T^+\), and a point
-\(\omega\), such that
+\(\omega\), with
 \[
   s(C)=g(Bad),\qquad t(C)=s(T^-),\qquad
   |C|\subseteq U_{\rm term}(Bad)\cup\{g(Bad)\},\qquad
   C^\circ\subseteq U_{\rm term}(Bad),
 \]
 \[
-  |C|\cap R_{\mathrm{fin}}=\emptyset,\qquad
-  |C|\cap R_{\mathrm{term}}=\{g(Bad)\},\qquad
-  |C|\cap |C_{\rm in}(Bad)|=\{g(Bad)\},\qquad
+  |C|\cap R_{\rm fin}=\emptyset,\qquad
+  |C|\cap R_{\rm term}=\{g(Bad)\},\qquad
   C^\circ\cap(Old\cup Bad)=\emptyset,
 \]
 \[
-  |C|\cap |T^-|=\{s(T^-)\},\qquad
-  R_{\mathrm{term}}\cap |T^-|=\emptyset,\qquad
-  |C|\cap |T^+|=\emptyset,\qquad
-  R_{\mathrm{term}}\cap |T^+|=\emptyset.
+  |C|\cap|T^-|=\{s(T^-)\},\qquad
+  R_{\rm term}\cap|T^-|=\emptyset,\qquad
+  |C|\cap|T^+|=\emptyset,\qquad
+  R_{\rm term}\cap|T^+|=\emptyset .
 \]
 The terminal arcs themselves satisfy
 \[
   s(T^-)\in\Delta_x,\qquad s(T^-)\in U_{\rm term}(Bad),\qquad
-  s(T^-)\notin Q_x,\qquad s(T^-)\notin Old\cup Bad,\qquad
-  t(T^-)=\omega,
+  s(T^-)\notin Q_x,\qquad s(T^-)\notin Old\cup Bad,
 \]
 \[
-  s(T^+)=\omega,\qquad t(T^+)=y,\qquad
-  \omega\in Q_x,\qquad \omega\ne y,\qquad
-  \omega\notin Old\cup Bad,
+  t(T^-)=\omega,\qquad s(T^+)=\omega,\qquad t(T^+)=y,
 \]
-and
+\[
+  \omega\in Q_x,\qquad \omega\ne y,\qquad \omega\notin Old\cup Bad,
+\]
 \[
   |T^-|\subseteq\Delta_x,\qquad |T^-|\cap Q_x=\{\omega\},\qquad
   (T^-)^\circ\cap(Old\cup Bad)=\emptyset,
 \]
+and
 \[
-  |T^+|\subseteq Q_x,\qquad
-  (T^+)^\circ\cap(Old\cup Bad)=\emptyset.
+  |T^+|\subseteq Q_x,\qquad (T^+)^\circ\cap(Old\cup Bad)=\emptyset .
 \]
-Thus the access datum does not merely choose two endpoint points: it supplies
-the final side-prefix piece, the terminal side arc, and the terminal connector
-as one ordered terminal event.  The compact set \(R_{\mathrm{fin}}\) is kept
-away from the final prefix piece, while \(R_{\mathrm{term}}\) meets that piece
-only at the incoming boundary gate and is kept away from both terminal arcs.
-This distinction allows the final prefix piece to meet its immediate
-predecessor at \(g(Bad)\) while the terminal arcs remain disjoint from all
-earlier prefix pieces.
+Thus the datum begins after the side-prefix has already reached the terminal
+boundary gate \(g(Bad)\).  The compact set \(R_{\rm term}\) represents the
+previously built prefix carriers and is allowed to touch the final terminal
+side piece only at that gate, while \(R_{\rm fin}\) represents the
+nonconsecutive previous carriers and is kept disjoint from the final piece
+altogether.
 \end{definition}

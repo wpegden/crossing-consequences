@@ -80,13 +80,16 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
     terminal access to \(Q_x\), in the sense of
     \(\noderef{TerminalSectorAccess}\), for the old set
     \(A\cup B\cup B^+\cup R_\beta\cup H\) and the terminal point \(y\).  This
-    access includes a boundary terminal gate, the incoming side-region, a
-    predecessor side-collar arc, and an incoming side-prefix arc on the
-    selected side of \(A\).  The predecessor arc meets the incoming arc only
-    at the latter's source, and the incoming arc meets the terminal side
-    region only at the terminal gate, so the terminal gate is reached by
-    actual last nonterminal side-prefix slots rather than by a point chosen
-    after the prefix has been built.
+    access includes the boundary terminal side-region and the compact-reserved
+    terminal step after the selected side-prefix has already reached its
+    boundary gate.  It does not supply an incoming side-collar predecessor; the
+    final incoming side-collar slot is part of the ordered endpoint-prefix
+    construction on the selected side of \(A\).  The chosen terminal disk also
+    has the corresponding local endpoint-sector compatibility: for each finite
+    bad set, the terminal side-region and boundary gate supplied by this access
+    have an adjacent open incoming sector on the selected side of \(A\), outside
+    \(Q_x\) and the old set, whose closure meets the terminal side-region only
+    at that gate.
 \end{enumerate}
 
 Then there are a polygonal arc \(B'\) and an ordinary polygonal drawing \(D'\)
@@ -248,21 +251,26 @@ point of \(Q_x\) other than \(y\), with \(x\notin Q_x\), and
   Q_x\cap(A\cup B\cup B^+\cup R_\beta\cup H)=\{y\}.
 \]
 It also supplies the exposed terminal-sector access.  This access includes
-finite avoidance for the listed bad set \(Z\), and, more importantly for the
-ordered side-copy construction, it chooses the terminal side-region and the
-boundary incoming gate before the nonterminal prefix is closed.  It also
-records the predecessor side-collar arc ending at the source of the incoming
-arc, the incoming side-prefix arc ending at that gate, and the fact that the
-incoming and terminal wedges meet only through their closures there.  The
-endpoint-sector construction keeps the terminal wedge together with the gate
-and \(Q_x\) reserved while it builds the preceding side-prefix pieces, reaches
-the source of the predecessor arc, appends the predecessor and incoming arcs
-as the final two nonterminal slots, and only then applies the compact-reserved
-terminal step to obtain the final prefix piece, the terminal side arc, and the
-connector to \(y\) with the required carrier-level disjointness.
+finite avoidance for terminal entry points, the boundary terminal side-region,
+and the compact-reserved terminal step.  The access datum does not provide the
+incoming side-collar approach.  The chosen side of the \(A\)-collar supplies
+the separate compatibility input: in the same terminal crossing disk, for each
+finite bad set and for the terminal side-region and gate chosen by the access
+datum, take the adjacent open terminal endpoint sector on the incoming side of
+that gate, outside \(Q_x\), outside the old set and the bad set, and with
+closure meeting the terminal side-region only at the gate.  Then
+\(\noderef{EndpointSidePrefixConstruction}\) keeps this incoming sector, the
+terminal wedge together with the boundary gate, and \(Q_x\) reserved while it
+builds the selected side-prefix, constructs the last incoming side-collar piece
+as an ordinary consecutive slot of that same finite corridor, and only then
+applies the compact-reserved terminal step to obtain the final prefix piece,
+the terminal side arc, and the connector to \(y\) with the required
+carrier-level disjointness.
 
 Now apply \(\noderef{EndpointSidePrefixConstruction}\) with the bad set equal
-to \(Z\) and with the boundary initial sector \(S_0\) just constructed.  Unpack
+to \(Z\), with the boundary initial sector \(S_0\) just constructed, with the
+terminal access datum, and with the local endpoint-sector compatibility on the
+selected side of \(A\).  Unpack
 the resulting endpoint side-prefix attachment, in the sense of
 \(\noderef{EndpointSidePrefixAttachment}\), as
 \[

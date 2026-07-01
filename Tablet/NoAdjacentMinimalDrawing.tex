@@ -103,7 +103,7 @@ the old drawing except at \(y\).  Since \(A\), \(B\), \(B^+\), \(R_f\), and
   Q_x\cap(A\cup B\cup B^+\cup R_f\cup H_f)=\{y\}.
 \]
 This choice also gives the exposed ordered terminal access required by
-\(\noderef{TerminalSectorAccess}\).  We verify the four parts of that access
+\(\noderef{TerminalSectorAccess}\).  We verify the three parts of that access
 datum inside the same free quadrant.  First fix any finite set \(F\).  Because
 the quadrant is two-dimensional and only finitely many points and lines are
 forbidden, choose an entry point \(\omega\in Q_x\), \(\omega\ne y\), avoiding
@@ -133,16 +133,13 @@ contains \(x\).  Since the old drawing meets this free quadrant only at
   g\in\Delta_x\setminus\bigl(Q_x\cup(A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)
 \]
 on that small terminal interface, avoiding the finitely many bad points.
-Then choose two disjoint open triangular wedges \(V_{\rm in}\) and
-\(U_{\rm term}\), both contained in \(\Delta_x\setminus Q_x\), with vertex
-closure point \(g\), with \(V_{\rm in}\) on the incoming side-collar side and
-\(U_{\rm term}\) on the terminal side of the interface, and so small that
-both open wedges are disjoint from
+Then choose an open triangular wedge \(U_{\rm term}\), contained in
+\(\Delta_x\setminus Q_x\), with vertex closure point \(g\), on the terminal
+side of the interface, and so small that it is disjoint from
 \[
   (A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad .
 \]
-The wedges can be chosen with no common open point and with closure contact
-only at \(g\).  Thus
+Thus
 \[
   U_{\rm term}\subseteq\Delta_x,\qquad
   U_{\rm term}\cap Q_x=\emptyset,\qquad
@@ -158,13 +155,23 @@ and
   g\in\overline{U_{\rm term}},\qquad g\notin U_{\rm term}.
 \]
 This proves the terminal-region and boundary-gate clause of
-\(\noderef{TerminalSectorAccess}\).  The point \(g\) is not chosen after a
-prefix exists; it is the boundary gate that the subsequent finite corridor
-construction will reach by first appending a predecessor side-collar slot and
-then an incoming side-collar slot.
+\(\noderef{TerminalSectorAccess}\).  The point \(g\) is not an incoming
+side-collar reachability witness.  It is only the terminal boundary gate; the
+later \(\noderef{EndpointSidePrefixConstruction}\) proof constructs the
+incoming side-collar slot ending at \(g\) as part of its own ordered corridor.
 
-The same two-wedge choice proves the incoming-region part of the access
-datum.  We have
+The same terminal crossing disk verifies the separate local endpoint-sector
+compatibility required by \(\noderef{BigonReroute}\).  Beside
+\(U_{\rm term}\), on the incoming side of the selected \(A\)-collar, choose an
+open triangular sector \(V_{\rm in}\subseteq\Delta_x\setminus Q_x\) with
+vertex closure point \(g\), disjoint from \(U_{\rm term}\), and so small that
+it avoids
+\[
+  (A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad .
+\]
+The two sectors are chosen in the free quadrant on opposite sides of their
+common interface, so their open parts are disjoint and their closures meet
+only at \(g\).  Thus
 \[
   V_{\rm in}\subseteq\Delta_x,\qquad
   V_{\rm in}\cap Q_x=\emptyset,\qquad
@@ -179,60 +186,12 @@ and
   \overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\},\qquad
   V_{\rm in}\cap U_{\rm term}=\emptyset .
 \]
-Choose two points \(k,h\in V_{\rm in}\) on a short polygonal ray aimed at
-\(g\), in the order \(k,h,g\), so close to \(g\) that the straight segment
-\([k,h]\) lies in \(V_{\rm in}\), the segment \([h,g]\) lies in
-\(V_{\rm in}\cup\{g\}\), and the two segments meet exactly at \(h\).
-Avoiding the finitely many points of \(Bad\) and the finitely many old
-segment lines removes only finitely many choices of this short ray, so choose
-it with the open segments \((k,h)\) and \((h,g)\) disjoint from the old set
-and from \(Bad\).  Let \(P_{\rm in}\) be the one-segment polygonal arc from
-\(k\) to \(h\), and let \(C_{\rm in}\) be the one-segment polygonal arc from
-\(h\) to \(g\).  Then
-\[
-  s(P_{\rm in})=k\in V_{\rm in},\qquad
-  t(P_{\rm in})=h=s(C_{\rm in}),\qquad
-  |P_{\rm in}|\subseteq V_{\rm in},
-\]
-\[
-  P_{\rm in}^{\circ}\subseteq V_{\rm in},\qquad
-  P_{\rm in}^{\circ}\cap
-    \bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)=\emptyset,\qquad
-  |P_{\rm in}|\cap Q_x=\emptyset,
-\]
-and
-\[
-  |P_{\rm in}|\cap |C_{\rm in}|=\{h\}=\{s(C_{\rm in})\}.
-\]
-Also
-\[
-  s(C_{\rm in})=h\in V_{\rm in},\qquad
-  t(C_{\rm in})=g,\qquad
-  |C_{\rm in}|\subseteq V_{\rm in}\cup\{g\},
-\]
-and the closure separation of the two wedges gives the carrier contact
-\[
-  |C_{\rm in}|\cap(U_{\rm term}\cup\{g\})=\{g\}.
-\]
-Moreover
-\[
-  C_{\rm in}^{\circ}\subseteq V_{\rm in},\qquad
-  C_{\rm in}^{\circ}\cap
-    \bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)=\emptyset,\qquad
-  |C_{\rm in}|\cap Q_x=\emptyset .
-\]
-This proves the incoming side-prefix reachability clause of
-\(\noderef{TerminalSectorAccess}\).  In particular, the later ordered
-side-prefix construction is not asked to discover a terminal gate after the
-fact or to guess how to reach the source of the incoming arc: it reaches
-\(s(P_{\rm in})\), then uses the specific predecessor arc \(P_{\rm in}\) and
-the specific incoming arc \(C_{\rm in}\) ending at \(g\).  The contact between
-these two slots is exactly \(\{s(C_{\rm in})\}\), and the contact with the
-terminal side wedge is exactly the boundary endpoint \(g\).
+No polygonal arc is chosen here.  This paragraph only identifies the local
+terminal endpoint sector in which the later ordered side-prefix construction
+will choose its own final incoming side-collar piece.
 
 For the ordered terminal-step clause, keep the same finite set \(Bad\), and
-let \(U_{\rm term}\), \(V_{\rm in}\), \(g\), \(P_{\rm in}\), and
-\(C_{\rm in}\) be the data just assigned.  Now fix compact reserved sets
+let \(U_{\rm term}\) and \(g\) be the data just assigned.  Now fix compact reserved sets
 \(R_{\rm fin}\) and
 \(R_{\rm term}\) satisfying
 \[
@@ -253,12 +212,6 @@ interior in \(U_{\rm term}\).  Let \(C\) be the one-segment polygonal arc from
   |C|\cap R_{\rm term}=\{g\},\qquad
   C^\circ\cap\bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)
   =\emptyset .
-\]
-Since \(|C|\subseteq U_{\rm term}\cup\{g\}\), while
-\(|C_{\rm in}|\subseteq V_{\rm in}\cup\{g\}\) and the two wedge closures meet
-only at \(g\), we also have
-\[
-  |C|\cap |C_{\rm in}|=\{g\}.
 \]
 Next choose \(\omega\in Q_x\), \(\omega\ne y\), avoiding \(Bad\) and avoiding
 every line through \(y\) and a point of \(Bad\), and so close to the side of
@@ -294,17 +247,18 @@ disjointness, and old/bad-avoidance fields are exactly those listed in
 Together with \(x,y\in\Delta_x\), \(B^+\subseteq\Delta_x\),
 \(Q_x\subseteq\Delta_x\), \(x\in\overline{Q_x}\), \(y\in Q_x\), the existence
 of a point of \(Q_x\) other than \(y\), and \(x\notin Q_x\), this is exactly
-the basic terminal crossing-disk, free-sector, and exposed-access package in
-\(\noderef{BigonReroute}\).
+the basic terminal crossing-disk, free-sector, exposed-access, and local
+incoming endpoint-sector package in \(\noderef{BigonReroute}\).
 
 No separate bare terminal arc is chosen here.  The \(\noderef{BigonReroute}\)
-statement needs exactly the terminal crossing disk, the free sector, and the
-exposed access data just verified.  After \(K\), \(Z\), \(X_A\), and the local
-crossing models have been assembled inside that proof, \(\noderef{BigonReroute}\)
-uses the ordered side-prefix construction and then appends its two terminal
-arcs in the same finite corridor before applying the side-copy argument.  Thus
-the finite corridor belongs to the reroute proof itself, while the present
-paragraph verifies the terminal-access hypotheses that allow that proof to run.
+statement needs exactly the terminal crossing disk, the free sector, the
+exposed access data, and the adjacent incoming endpoint sector just verified.
+After \(K\), \(Z\), \(X_A\), and the local crossing models have been assembled
+inside that proof, \(\noderef{BigonReroute}\) uses the ordered side-prefix
+construction and then appends its two terminal arcs in the same finite corridor
+before applying the side-copy argument.  Thus the finite corridor belongs to
+the reroute proof itself, while the present paragraph verifies the terminal
+and endpoint-sector hypotheses that allow that proof to run.
 
 Let \(X_A\) and \(X_B\) be the finite sets of points satisfying
 \[
