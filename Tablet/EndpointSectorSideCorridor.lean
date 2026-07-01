@@ -11,6 +11,7 @@ structure EndpointSectorSideCorridor
     (K : FinitePolygonalSet)
     (XA : Finset (EuclideanSpace ℝ (Fin 2))) where
 -- BODY
+  carrier_eq : K.carrier = H
   n : ℕ
   piece : ℕ → PolygonalArc
   xNew : Finset (EuclideanSpace ℝ (Fin 2))
