@@ -4,7 +4,7 @@
 |------|-----|------|--------|--------|-------|---------|
 | ArcCrossingEliminationInCollar | lemma | proof | open | - | Collar elimination of finitely many pendant-arc crossings | FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PolygonalArcCollar, PolygonalPathInGeneralPosition, PositiveSeparation |
 | BigonCorridorSideCopy | lemma | proof | open | - | Finite-corridor side copy for a bigon | FinitePolygonalSet, PolygonalArc |
-| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | ArcCrossingEliminationInCollar, BigonCorridorSideCopy, EndpointSectorCollarAttachment, EndpointSidePrefixAttachment, FinitePolygonalSet, OrdinaryPolygonalDrawing |
+| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | BigonCorridorSideCopy, EndpointSectorCollarAttachment, EndpointSidePrefixAttachment, FinitePolygonalSet, OrdinaryPolygonalDrawing, PositiveSeparation |
 | ClosedPolygonalPathEvenIntersections | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, CyclicPresentationTriangleGeneralPosition, FinitePolygonalSet, FinitePolygonalSetCyclicCurvePresentation, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity, PolygonalPathMultiplicityCyclicPresentation, SimpleClosedPolygonalCurve, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryEvenIntersections |
 | ComplementComponent | definition | definition | closed | - | - | Preamble |
 | ConnectedEulerFormula | lemma | proof | open | - | - | DeleteNonbridgeMergesFaces, PlaneFaceData, PlaneTreeOneFace |

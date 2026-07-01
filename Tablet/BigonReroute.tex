@@ -182,29 +182,31 @@ identified as the \(R_\beta\)-branch precisely in the same-\(\beta\) case, and
 the non-\(R_\beta\) case contains no \(R_\beta\)-branch at all.
 
 We also supply the certified same-component bypass-port data required for
-contacts with the unreplaced \(\beta\)-tail.  Fix
-\(p\in X_A\cap R_\beta\).  The local disk at \(p\) still has the transverse
-diameter model described above, but that model alone is not used to connect
-the two ordinary side-copy gates.  Instead view the relevant portion of
-\(R_\beta\) as a subarc of the old \(\beta\)-edge with endpoint \(y\) retained
-and with carrier disjoint from the finite forbidden set \(Z\) except at listed
-old data.  The collar construction for deleting crossings with a pendant arc,
-\(\noderef{ArcCrossingEliminationInCollar}\), gives the following local
-object around this occurrence: after choosing the side of the \(A\)-collar and
-shrinking away from all earlier control pieces, there is an open permitted set
-\(U_p\), contained in the chosen crossing neighbourhood, whose points avoid
+contacts with the unreplaced \(\beta\)-tail, but this data is not a consequence
+of the pendant-arc crossing-elimination lemma.  It is selected directly from
+the same ordered collar construction along \(A\).  Fix
+\(p\in X_A\cap R_\beta\).  The local disk at \(p\) has the transverse diameter
+model described above: one diameter is the \(A\)-branch and the other is the
+unreplaced \(\beta\)-tail.  After the side of the \(A\)-collar has been fixed,
+put this disk into the traversal-order event list before choosing any final
+corridor piece.  Reserve a small neighbourhood of the intended same-\(\beta\)
+detour and shrink it, using \(\noderef{PositiveSeparation}\), away from
 \[
-  A\cup B\cup B^+\cup R_\beta\cup H\cup Z,
+  A\cup B\cup B^+\cup R_\beta\cup H\cup Z
 \]
-and there is a connected component \(C_p\) of \(U_p\) containing two intended
-ports \(a_p,b_p\).  The same local collar choice also supplies the four
-side-collar pieces required by \(\noderef{EndpointSectorCollarAttachment}\):
-the preceding ordinary piece \(L^-_p\), the incoming local piece \(I_p\), the
-outgoing local piece \(O_p\), and the following ordinary piece \(L^+_p\).  The
-piece \(I_p\) is trimmed to end at \(a_p\), \(O_p\) is trimmed to begin at
-\(b_p\), and the ordinary neighbors are trimmed at the two outer splice gates.
-The shrinking is done before any finite corridor pieces are listed and while
-all previously chosen compact pieces are treated as forbidden.  Consequently
+and away from every previously reserved nonadjacent control piece.  The
+remaining permitted open set is denoted \(U_p\).  Its component \(C_p\) contains
+the two ports \(a_p,b_p\) where the detour will leave and re-enter the local
+side-collar pieces; these ports are distinct because they lie on distinct
+small gate segments.
+
+The same event choice trims the four neighbouring side-collar pieces in the
+ordered prefix: \(L^-_p\) is the last ordinary piece before the disk,
+\(I_p\) runs from the first outer splice gate to \(a_p\), \(O_p\) runs from
+\(b_p\) to the second outer splice gate, and \(L^+_p\) is the first ordinary
+piece after the disk.  All four are chosen before the global list is closed,
+and all later choices treat their carriers as forbidden except at the intended
+next gate.  Thus
 \[
   t(L^-_p)=s(I_p),\qquad t(I_p)=a_p,\qquad
   s(O_p)=b_p,\qquad t(O_p)=s(L^+_p),
@@ -215,23 +217,18 @@ all previously chosen compact pieces are treated as forbidden.  Consequently
 \]
 \[
   |O_p|\cap |L^+_p|=\{t(O_p)\},\qquad
-  |L^-_p|\cap U_p=\varnothing,\qquad |L^+_p|\cap U_p=\varnothing,
+  |L^-_p|\cap U_p=\varnothing,\qquad |L^+_p|\cap U_p=\varnothing.
 \]
-all nonconsecutive pairs among \(L^-_p,I_p,O_p,L^+_p\) are disjoint, the outer
-splice gates avoid
+The finite shrinkings also ensure that every nonconsecutive pair among
+\(L^-_p,I_p,O_p,L^+_p\) is disjoint, that the two outer splice gates avoid
 \[
   A\cup B\cup B^+\cup R_\beta\cup H\cup Z,
 \]
-and the relative interiors of \(L^-_p,I_p,O_p,L^+_p\) avoid
-\[
-  A\cup B\cup B^+\cup R_\beta\cup H\cup Z .
-\]
-The ports are distinct because they are chosen on distinct small gate
-segments.  Thus every \(p\in X_A\cap R_\beta\) has exactly the
-same-component and port-to-prefix attachment datum requested by
-\(\noderef{EndpointSectorCollarAttachment}\).  This datum is chosen before
-the finite corridor pieces are listed, so the eventual bypass arc is attached
-to its neighboring prefix pieces rather than being an isolated afterthought.
+and that the relative interiors of the four pieces avoid this same set.  Hence
+each \(p\in X_A\cap R_\beta\) has the same-component and port-to-prefix
+attachment datum requested by \(\noderef{EndpointSectorCollarAttachment}\),
+chosen as part of the single traversal-order prefix rather than as a later
+independent shell.
 
 At the initial endpoint \(u_0\), ordinaryness gives the local free sector
 needed by the endpoint-sector corridor lemma.  In a sufficiently small disk

@@ -1,9 +1,9 @@
-import Tablet.ArcCrossingEliminationInCollar
 import Tablet.BigonCorridorSideCopy
 import Tablet.EndpointSectorCollarAttachment
 import Tablet.EndpointSidePrefixAttachment
 import Tablet.FinitePolygonalSet
 import Tablet.OrdinaryPolygonalDrawing
+import Tablet.PositiveSeparation
 
 open Classical
 noncomputable section
