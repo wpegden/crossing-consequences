@@ -2,6 +2,7 @@ import Tablet.ComplementComponent
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.PolygonalArc
 import Tablet.PolygonalPath
+import Tablet.PolygonallyPathConnected
 
 open Classical
 noncomputable section

@@ -35,7 +35,7 @@
 | FinitePolygonalSetCyclicCurvePresentation | lemma | proof | open | - | - | CyclicCurvePresentation, FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
-| IsolatedBranchComponentBypass | lemma | proof | open | - | Same-component isolated-branch bypass | ComplementComponent, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalPath |
+| IsolatedBranchComponentBypass | lemma | proof | open | - | Same-component isolated-branch bypass | ComplementComponent, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalPath, PolygonallyPathConnected |
 | JordanComponentFrontiers | lemma | proof | open | - | - | ComplementComponent, JordanLocalSideData, SimpleClosedPolygonalCurveComplementOpen |
 | JordanExteriorLocalSideUnbounded | lemma | proof | open | - | - | JordanLocalSideData |
 | JordanGenericRayReachesLocalSide | lemma | proof | open | - | - | FinitePolygonalSet, JordanExteriorLocalSideUnbounded, JordanLocalSideData, PolygonalArc, PolygonalSideStrips, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |

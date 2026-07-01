@@ -18,36 +18,97 @@ Because \(C\) is a connected component of \(U\), the component convention in
 and connectedness of \(C\).  Since \(U\) is open, applying
 \(\noderef{OpenConnectedComponentPolygonallyConnected}\) to the open set
 \(U\) and the component \(C\) gives polygonal path connectedness of \(C\).
-Thus there is a polygonal path \(\gamma\), in the sense of
+Unpacking \(\noderef{PolygonallyPathConnected}\) for the two points
+\(a,b\in C\), there is a polygonal path \(\gamma\), in the sense of
 \(\noderef{PolygonalPath}\), from \(a\) to \(b\) with
 \[
   |\gamma|\subseteq C\subseteq U .
 \]
 
 We now replace this path by a simple polygonal subpath with the same endpoints.
-List the finitely many straight segments of \(\gamma\).  Subdivide the vertex
-list at every intersection point of two such segments and at every endpoint
-of such a segment.  This does not change the carrier of \(\gamma\), and it
-turns the subdivided carrier into a finite planar graph whose edges are
-straight subsegments contained in \(|\gamma|\subseteq U\).  The traversal of
-\(\gamma\) is a walk in this finite graph from \(a\) to \(b\).  Erase closed
-cycles from the walk one at a time: whenever the walk first returns to a
-previously visited graph vertex, delete the intervening closed subwalk.  This
-process terminates because the walk is finite, and it leaves a finite vertex
-sequence from \(a\) to \(b\) with no repeated vertices.
+Write the vertex list of \(\gamma\) as
+\[
+  v_0,v_1,\ldots,v_n,
+\]
+with \(v_0=a\) and \(v_n=b\).  For each \(i<n\), let
+\(\sigma_i=[v_i,v_{i+1}]\); if \(v_i=v_{i+1}\), this is a degenerate segment
+and it will contribute no edge.  For every pair \(\sigma_i,\sigma_j\), the
+intersection of the two closed straight segments is, by the elementary
+affine-line calculation, either empty, a single point, or a closed straight
+segment.  Form a finite set \(V\) of subdivision points as follows: include
+all path vertices \(v_i\); include every single point occurring as
+\(\sigma_i\cap\sigma_j\); and, when \(\sigma_i\cap\sigma_j\) is a
+nondegenerate closed segment, include the two endpoints of that overlap, not
+all of its points.  This set is finite because there are only finitely many
+segments \(\sigma_i\), and each pair contributes at most two new points.
 
-Consecutive vertices in the remaining sequence are joined by straight
-subsegments of the subdivided carrier, hence by segments contained in \(U\).
-No two nonconsecutive remaining segments meet.  Indeed, every intersection of
-two subdivided carrier segments was made into a graph vertex; if two
-nonconsecutive segments in the remaining sequence met, they would share such
-a graph vertex, contradicting the absence of repeated vertices in the
-cycle-erased sequence.  Adjacent segments meet only at their common endpoint,
-again because all other intersections were subdivision vertices and would
-repeat a vertex.  Since \(a\ne b\), the remaining sequence has at least two
-vertices.  Therefore the sequence is the vertex list of a polygonal arc
-\(\Gamma\) in the sense of \(\noderef{PolygonalArc}\), with source \(a\),
-target \(b\), and carrier contained in \(|\gamma|\subseteq U\).
+For each nondegenerate \(\sigma_i\), order the finite set
+\(V\cap\sigma_i\) by the affine coordinate along \(\sigma_i\) from \(v_i\) to
+\(v_{i+1}\), and replace \(\sigma_i\) by the nondegenerate subsegments between
+consecutive points in this ordered list.  Their union is exactly
+\(\sigma_i\), so the union over all \(i\) is still \(|\gamma|\).  Now identify
+subsegments that are the same geometric closed segment, even if they arose
+from different \(\sigma_i\)'s or with opposite traversal directions.  The
+result is a finite straight-line complex with vertex set contained in \(V\)
+and edge set consisting of nondegenerate closed subsegments of
+\(|\gamma|\).
+
+We record the two intersection properties of this complex.  First, distinct
+edges have disjoint relative interiors.  Indeed, if two retained elementary
+subsegments had a common relative-interior point, then the original segments
+from which they came meet there.  If those two original segments meet only in
+that single point, then that point was inserted into \(V\), so it could not
+lie in the relative interior of either retained subsegment.  Otherwise the two
+original segments have a nondegenerate collinear overlap.  The two endpoints
+of that overlap were inserted into \(V\), and both original segments were
+subdivided at all points of \(V\) lying on them.  Therefore the elementary
+subsegment containing the common relative-interior point on each original
+segment has exactly the same two endpoints; after the identification above,
+it is one edge rather than two distinct edges.  Second, no vertex of \(V\)
+lies in the relative interior of a retained edge, because every retained edge
+was chosen between consecutive points of \(V\) on the original segment
+containing it.  Consequently two distinct edges meet, if at all, only in
+common endpoints belonging to \(V\).
+
+The original traversal of \(\gamma\) induces a finite walk in this complex
+from \(a\) to \(b\): on \(\sigma_i\) one follows the ordered elementary
+subsegments from \(v_i\) to \(v_{i+1}\), and degenerate \(\sigma_i\)'s
+contribute only a stationary vertex.  Delete stationary repetitions, and then
+erase closed cycles from the resulting finite walk.  Explicitly, whenever a
+vertex first repeats, say the current walk contains
+\[
+  w_0,\ldots,w_r,\ldots,w_s,\ldots,w_m
+  \quad\text{with }w_r=w_s\text{ and }r<s,
+\]
+replace that portion by
+\[
+  w_0,\ldots,w_r,w_{s+1},\ldots,w_m .
+\]
+The resulting sequence is still a walk with the same endpoints, because the
+edge after \(w_s\) also starts at \(w_r\).  Its length strictly decreases, so
+the process terminates.  The final walk
+\[
+  z_0,z_1,\ldots,z_m
+\]
+starts at \(z_0=a\), ends at \(z_m=b\), has no repeated vertices, and each
+consecutive pair \(z_i,z_{i+1}\) is an edge of the complex.  Since \(a\ne b\),
+we have \(m\ge 1\).
+
+Let \(\Gamma\) be the broken line with vertex list
+\(z_0,\ldots,z_m\).  Its source is \(a\), its target is \(b\), and its carrier
+is the union of the edge segments \([z_i,z_{i+1}]\), all of which lie in
+\(|\gamma|\subseteq U\).  The vertex list has no repetitions.  If two
+nonconsecutive segments of \(\Gamma\) met, the complex property just proved
+would make their intersection a common endpoint in \(V\); that point would be
+one of the listed vertices \(z_i\), contradicting the absence of repeated
+vertices in the cycle-erased walk.  Adjacent segments meet exactly in their
+shared endpoint: they both contain that endpoint, distinct edges have no
+relative-interior intersection, and no third listed vertex lies in the
+relative interior of either edge.  The same ``no vertex in the relative
+interior of an edge'' property also verifies the nonincident-vertex condition.
+Thus the vertex list satisfies all simplicity fields in
+\(\noderef{PolygonalArc}\), so it defines a polygonal arc \(\Gamma\) with
+carrier contained in \(|\gamma|\subseteq U\).
 
 Finally, \(\Gamma^\circ\subseteq |\Gamma|\subseteq U\), while the hypothesis
 \(U\cap F=\varnothing\) says that no point of \(U\) lies in \(F\).  Hence
