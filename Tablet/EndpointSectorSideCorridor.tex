@@ -1,207 +1,47 @@
-\begin{lemma}[Endpoint-sector side corridor]
-Let \(A\), \(B\), and \(B^+\) be polygonal arcs in \(\mathbb R^2\), with
-respective carriers \(|A|\), \(|B|\), and \(|B^+|\), sources and targets
-satisfying
+\begin{definition}
+For polygonal arcs \(A,B,B^+\), sets
+\(R_\beta,H,Z,\Delta_x,Q_x\subseteq\mathbb R^2\), a finite polygonal
+presentation \(K\) of \(H\), and a finite set \(X_A\), an endpoint-sector
+side corridor consists of the following finite ordered data.
+There are a natural number \(n\), polygonal arcs \(P_0,\ldots,P_n\), a finite
+set \(X_{\rm new}\), and a charging map
+\(\chi:X_{\rm new}\to X_A\setminus R_\beta\).  The first piece starts at
+\(s(A)\), the last piece ends at \(t(B^+)\), and consecutive pieces have
+matching endpoints:
 \[
-  s(A)=s(B),\qquad t(A)=t(B),\qquad s(B^+)=t(A),
+  s(P_0)=s(A),\qquad t(P_n)=t(B^+),\qquad
+  t(P_i)=s(P_{i+1})\quad(0\le i<n).
 \]
-and with the three endpoint points \(s(A)\), \(t(A)\), and \(t(B^+)\)
-pairwise distinct.  Let \(R_\beta,H,Z,S_0,\Delta_x,Q_x\subseteq\mathbb R^2\),
-let \(K\) be a finite polygonal set with carrier \(H\), and let \(X_A\) be a
-finite set.  Assume:
-\begin{enumerate}[label=\textup{(E\arabic*)}]
-  \item \(Z\) is finite and contains every listed point of \(K\).
-  \item
-    \[
-      |A|\cap|B|=\{s(A),t(A)\},\qquad
-      |A|\cap|B^+|=\{t(A)\},\qquad
-      |B|\cap|B^+|=\{t(A)\}.
-    \]
-  \item \(|B^+|\cap H=\{t(A),t(B^+)\}\), \(R_\beta\subseteq H\),
-    \(t(B^+)\in R_\beta\),
-    \[
-      R_\beta\cap(|B|\cup|B^+|)=\{t(B^+)\},
-    \]
-    and \(t(B^+)\notin |A|\).
-  \item For every point \(p\),
-    \[
-      p\in X_A
-      \quad\Longleftrightarrow\quad
-      p\in |A|\setminus\{s(A),t(A)\}\ \text{and}\ p\in H,
-    \]
-    and the carrier \(|A|\) has no nondegenerate line segment in common with
-    \(H\).
-  \item Each contact in \(X_A\) has a clean local model: for every
-    \(p\in X_A\), the point \(p\) is not a listed point of \(K\), lies in the
-    relative interior of one segment of \(A\), and lies in the relative
-    interior of a unique listed segment of \(K\); the two supporting lines are
-    not parallel.  Moreover there are a listed segment \(S_p\) of \(K\) and a
-    radius \(\rho_p>0\), with \(p\in S_p^\circ\), such that
-    \[
-      B(p,\rho_p)\cap H=B(p,\rho_p)\cap S_p .
-    \]
-    If \(p\in R_\beta\), then \(S_p\subseteq R_\beta\) and
-    \[
-      B(p,\rho_p)\cap R_\beta=B(p,\rho_p)\cap S_p ,
-    \]
-    while if \(p\notin R_\beta\), then
-    \[
-      B(p,\rho_p)\cap R_\beta=\varnothing .
-    \]
-  \item \(S_0\) is an initial sector at \(s(A)\): \(s(A)\in S_0\) and
-    \[
-      S_0\cap(|A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z)=\{s(A)\}.
-    \]
-  \item The terminal disk and sector satisfy
-    \(t(A),t(B^+)\in\Delta_x\), \(|B^+|\subseteq\Delta_x\),
-    \(Q_x\subseteq\Delta_x\), \(Q_x\) is convex,
-    \(t(A)\in\overline{Q_x}\), \(t(B^+)\in Q_x\), \(Q_x\) contains a point
-    other than \(t(B^+)\), \(t(A)\notin Q_x\), and
-    \[
-      Q_x\cap(|A|\cup|B|\cup|B^+|\cup R_\beta\cup H)=\{t(B^+)\}.
-    \]
-  \item There is an endpoint side-prefix attachment, in the sense of
-    \(\noderef{EndpointSidePrefixAttachment}\), for the data
-    \[
-      (A,B,B^+,R_\beta,H,Z,\Delta_x,Q_x,K,X_A).
-    \]
-\end{enumerate}
-Then there are a natural number \(n\), polygonal arcs
-\(P_0,\ldots,P_n\), a finite set \(X_{\rm new}\), and a map
-\(\chi:X_{\rm new}\to X_A\setminus R_\beta\) such that:
-\begin{enumerate}[label=\textup{(F\arabic*)}]
-  \item \(s(P_0)=s(A)\), \(t(P_n)=t(B^+)\), and
-    \(t(P_i)=s(P_{i+1})\) for \(0\le i<n\).
-  \item Consecutive pieces meet exactly in their common endpoint and
-    nonconsecutive pieces are disjoint.
-  \item Every internal concatenation point lies outside
-    \[
-      |A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z,
-    \]
-    and the relative interior of every \(P_i\) is disjoint from
-    \[
-      |A|\cup |B|\cup |B^+|\cup R_\beta\cup Z.
-    \]
-  \item For every point \(q\),
-    \[
-      q\in X_{\rm new}
-      \quad\Longleftrightarrow\quad
-      q\in \bigcup_{i=0}^n P_i^\circ\ \text{and}\ q\in H.
-    \]
-    The map \(\chi\) is injective, \(\chi(q)\in X_A\setminus R_\beta\) for
-    every \(q\in X_{\rm new}\), and each \(q\in X_{\rm new}\) lies outside
-    \(Z\) and outside the listed point set of \(K\), where it is a transverse
-    intersection of one segment of one \(P_i\) with a unique listed segment of
-    \(K\).
-  \item For every \(p\in X_A\cap R_\beta\) there is a corridor piece whose
-    relative interior is disjoint from both \(H\) and \(R_\beta\).
-  \item The terminal gate and connector are incorporated as the last pieces of
-    the corridor: for some \(m\) with \(m+1=n\), the carrier of \(P_n\) is
-    contained in \(Q_x\), \(s(P_n)\in Q_x\), \(s(P_n)\ne t(B^+)\), and
-    \[
-      |P_m|\cap Q_x=\{s(P_n)\}.
-    \]
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-Unpack the endpoint side-prefix attachment from (E8).  It gives an ordered
-ordinary side-collar prefix
+Consecutive pieces meet exactly in their common endpoint, while
+nonconsecutive pieces are disjoint.  Every internal concatenation point lies
+outside
 \[
-  C_0,\ldots,C_r,
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z,
 \]
-a finite set \(X_{\rm pre}\), an injective charge
-\(\chi_{\rm pre}:X_{\rm pre}\to X_A\setminus R_\beta\), a gate point
-\(\omega\), and terminal arcs \(T^-\) and \(T^+\).  By the definition
-\(\noderef{EndpointSidePrefixAttachment}\), the prefix starts at \(s(A)\), its
-last piece \(C_r\) has target \(s(T^-)\), consecutive prefix pieces meet
-exactly in their common endpoint, and nonconsecutive prefix pieces are
-disjoint.  The same data say that every prefix join lies outside
+and every piece has relative interior disjoint from
 \[
-  |A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z
-\]
-and that every prefix relative interior is disjoint from
-\[
-  |A|\cup|B|\cup|B^+|\cup R_\beta\cup Z.
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup Z.
 \]
 
-Define \(n=r+2\).  For \(0\le i\le r\), set \(P_i=C_i\); set
-\[
-  P_{r+1}=T^-,
-  \qquad
-  P_{r+2}=T^+ .
-\]
-Let \(X_{\rm new}=X_{\rm pre}\) and \(\chi=\chi_{\rm pre}\).  The first source
-condition is \(s(P_0)=s(C_0)=s(A)\).  The last target condition is
-\[
-  t(P_n)=t(T^+)=t(B^+),
-\]
-which is one of the terminal connector fields.  The matching-source
-conditions hold for the prefix by the prefix fields; for the first terminal
-join they hold because \(t(C_r)=s(T^-)\); and for the second terminal join
-they hold because \(t(T^-)=\omega=s(T^+)\).
-
-The consecutive-intersection clauses are also field-by-field.  Prefix
-consecutive intersections are part of the attachment data.  The join
-\(C_r\) to \(T^-\) is controlled by
-\[
-  |C_r|\cap |T^-|=\{s(T^-)\}.
-\]
-For \(T^-\) and \(T^+\), the carrier of \(T^+\) is contained in \(Q_x\) and
-the carrier of \(T^-\) meets \(Q_x\) exactly in \(\{\omega\}\); since
-\(\omega=s(T^+)=t(T^-)\) and endpoints belong to the carriers of polygonal
-arcs by \(\noderef{PolygonalArc}\), their intersection is exactly
-\(\{\omega\}\).  Nonconsecutive disjointness follows from the prefix
-nonconsecutive field, from the field saying every earlier prefix piece is
-disjoint from \(T^-\), and from the field saying every prefix piece is
-disjoint from \(T^+\).  These are precisely all nonconsecutive pairs in the
-new list \(C_0,\ldots,C_r,T^-,T^+\).
-
-The internal-gate avoidance follows from the prefix gate-avoidance fields for
-the joins inside the prefix, from the field
-\[
-  s(T^-)\notin |A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z
-\]
-for the join between \(C_r\) and \(T^-\), and from the field that
-\(\omega\) lies outside the same old drawing and finite forbidden set for the
-join between \(T^-\) and \(T^+\).  The relative-interior avoidance follows
-from the prefix fields for \(C_0,\ldots,C_r\), from
-\((T^-)^\circ\) avoiding the larger set
-\[
-  |A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z,
-\]
-and from the analogous field for \((T^+)^\circ\).  Avoidance of the larger set
-implies the required avoidance of
-\(|A|\cup|B|\cup|B^+|\cup R_\beta\cup Z\).
-
-It remains to identify the new contacts with \(H\).  By the attachment
-definition,
-\[
-  q\in X_{\rm pre}
-  \quad\Longleftrightarrow\quad
-  q\in\bigcup_{i=0}^r C_i^\circ\ \text{and}\ q\in H .
-\]
-The relative interiors of \(T^-\) and \(T^+\) are disjoint from \(H\), because
-their avoidance fields include \(H\).  Therefore the same equivalence is
-exactly
+The finite set \(X_{\rm new}\) is exactly the set of contacts between the
+relative interiors of the corridor pieces and \(H\):
 \[
   q\in X_{\rm new}
   \quad\Longleftrightarrow\quad
   q\in\bigcup_{i=0}^n P_i^\circ\ \text{and}\ q\in H .
 \]
-The injectivity of \(\chi\), the fact that its values lie in
-\(X_A\setminus R_\beta\), and the clean transverse-intersection description of
-each point of \(X_{\rm new}\) are the corresponding fields of the attachment
-data.  The same-\(\beta\) bypass assertion is also one of those fields: for
-each \(p\in X_A\cap R_\beta\), a prefix piece has relative interior disjoint
-from both \(H\) and \(R_\beta\), hence it is also a corridor piece in the
-extended list.
+The charge map \(\chi\) is injective and takes every charged point to a point
+of \(X_A\setminus R_\beta\).  Each point of \(X_{\rm new}\) lies outside
+\(Z\) and outside the listed point set of \(K\), and is a clean transverse
+intersection of one segment of one corridor piece with a unique listed
+segment of \(K\).
 
-Finally take \(m=r+1\).  Then \(m+1=r+2=n\), \(P_m=T^-\), and \(P_n=T^+\).
-The terminal fields give \(|T^+|\subseteq Q_x\),
-\(s(T^+)=\omega\in Q_x\), \(\omega\ne t(B^+)\), and
+For every old contact \(p\in X_A\cap R_\beta\), one corridor piece is the
+same-\(\beta\) bypass: its relative interior is disjoint from both \(H\) and
+\(R_\beta\).  Finally the terminal pieces are part of the ordered corridor:
+for some \(m\) with \(m+1=n\), the last piece is contained in \(Q_x\), its
+source lies in \(Q_x\) and is not \(t(B^+)\), and
 \[
-  |T^-|\cap Q_x=\{\omega\}=\{s(T^+)\}.
+  |P_m|\cap Q_x=\{s(P_n)\}.
 \]
-This proves the terminal clause and completes the construction of the finite
-ordered endpoint-sector side corridor.
-\end{proof}
+\end{definition}

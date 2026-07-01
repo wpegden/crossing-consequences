@@ -1,6 +1,5 @@
 import Tablet.BigonCorridorSideCopy
 import Tablet.EndpointSectorCollarAttachment
-import Tablet.EndpointSectorSideCorridor
 import Tablet.EndpointSidePrefixAttachment
 import Tablet.FinitePolygonalSet
 import Tablet.OrdinaryPolygonalDrawing

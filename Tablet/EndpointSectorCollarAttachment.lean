@@ -1,4 +1,5 @@
 import Tablet.EndpointFixedPolygonalDiskFilling
+import Tablet.EndpointSectorSideCorridor
 import Tablet.EndpointSidePrefixAttachment
 import Tablet.FinitePolygonalPerturbation
 import Tablet.FinitePolygonalSet
@@ -123,7 +124,7 @@ lemma EndpointSectorCollarAttachment
                                                                   (EuclideanSpace ℝ
                                                                     (Fin 2))) →
                                                                 Nonempty
-                                                                  (EndpointSidePrefixAttachment
+                                                                  (EndpointSectorSideCorridor
                                                                     Aarc Barc BplusArc
                                                                     Rbeta H Bad DeltaX Qx
                                                                     K XA) := by

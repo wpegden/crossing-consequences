@@ -161,7 +161,7 @@ point of \(K\): it is not an endpoint or bend of a remaining old edge portion,
 not an intersection of two remaining \(H\)-segments, and not listed merely
 because the deleted \(A\)-arc crossed the remaining segment there.  This is
 the clean local-contact part of
-\(\noderef{EndpointSectorSideCorridor}\).
+\(\noderef{EndpointSectorCollarAttachment}\).
 
 We also verify the strengthened local \(R_\beta\)-classification required by
 that node.  Let \(S_p\) be the unique listed segment of \(K\) through
@@ -200,19 +200,8 @@ point of \(Q_x\) other than \(y\), with \(x\notin Q_x\), and
 \]
 The same verified hypotheses are precisely the inputs to
 \(\noderef{EndpointSectorCollarAttachment}\), with the bad set there equal to
-the finite set \(Z\).  Applying that lemma produces an endpoint
-side-prefix attachment in the sense of \(\noderef{EndpointSidePrefixAttachment}\):
-an ordered side-collar prefix with its clean charged contacts, its
-same-\(\beta\) bypass pieces, and terminal arcs \(T^-\) and \(T^+\) attached
-so that the final ordinary prefix piece ends at \(s(T^-)\).  In particular,
-the terminal approach is not chosen independently of the side strip; it is
-attached to the actual last side-collar piece on the selected side of \(A\).
-
-All hypotheses of \(\noderef{EndpointSectorSideCorridor}\) are now verified
-for the arcs \(A_0,B_0,B^+_0\), the sets \(R_\beta,H,Z,S_0,\Delta_x,Q_x\),
-the presentation \(K\), the finite set \(X_A\), and the attached prefix data
-just constructed.  Applying that lemma gives
-a finite ordered family of polygonal pieces \(P_0,\ldots,P_n\), a finite set
+the finite set \(Z\).  Applying that lemma directly gives a finite ordered
+family of polygonal pieces \(P_0,\ldots,P_n\), a finite set
 \(X_{\rm new}\), and an injective charging map
 \(\chi:X_{\rm new}\to X_A\setminus R_\beta\).  The pieces start at \(u_0\),
 end at \(y\), have exactly the declared consecutive intersections and no
@@ -233,8 +222,12 @@ Moreover
 each point of \(X_{\rm new}\) is a clean transverse contact with a unique
 listed segment of \(K\), and \(|X_{\rm new}|\le |X_A|\) because \(\chi\) is
 injective.  The terminal clause of the same lemma records that the final gate
-and final connector lie in \(Q_x\); in particular the corridor reaches \(y\)
-inside the free terminal sector and bypasses \(x\).
+and final connector lie in \(Q_x\).  The proof of that construction passes
+through an endpoint side-prefix attachment in the sense of
+\(\noderef{EndpointSidePrefixAttachment}\), so the terminal approach is
+attached to the actual last side-collar piece on the selected side of \(A\);
+it is not chosen independently.  Thus the corridor reaches \(y\) inside the
+free terminal sector and bypasses \(x\).
 
 The preceding paragraph is exactly the finite-corridor input required by
 \(\noderef{BigonCorridorSideCopy}\), including the nonvacuous

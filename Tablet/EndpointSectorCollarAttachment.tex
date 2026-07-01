@@ -36,11 +36,44 @@ and
 \[
   Q_x\cap(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H)=\{t(B^+)\}.
 \]
-Then there is an endpoint side-prefix attachment, in the sense of
-\(\noderef{EndpointSidePrefixAttachment}\), for
-\[
-  (A,B,B^+,R_\beta,H,Z,\Delta_x,Q_x,K,X_A).
-\]
+Then there is an endpoint-sector side corridor in the sense of
+\(\noderef{EndpointSectorSideCorridor}\).  Equivalently, there are a natural
+number \(n\), polygonal arcs \(P_0,\ldots,P_n\), a finite set
+\(X_{\rm new}\), and a map \(\chi:X_{\rm new}\to X_A\setminus R_\beta\) such
+that:
+\begin{enumerate}[label=\textup{(F\arabic*)}]
+  \item \(s(P_0)=s(A)\), \(t(P_n)=t(B^+)\), and
+    \(t(P_i)=s(P_{i+1})\) for \(0\le i<n\).
+  \item Consecutive pieces meet exactly in their common endpoint and
+    nonconsecutive pieces are disjoint.
+  \item Every internal concatenation point lies outside
+    \[
+      |A|\cup|B|\cup|B^+|\cup R_\beta\cup H\cup Z,
+    \]
+    and the relative interior of every \(P_i\) is disjoint from
+    \[
+      |A|\cup |B|\cup |B^+|\cup R_\beta\cup Z.
+    \]
+  \item For every point \(q\),
+    \[
+      q\in X_{\rm new}
+      \quad\Longleftrightarrow\quad
+      q\in \bigcup_{i=0}^n P_i^\circ\ \text{and}\ q\in H .
+    \]
+    The map \(\chi\) is injective, \(\chi(q)\in X_A\setminus R_\beta\) for
+    every \(q\in X_{\rm new}\), and each \(q\in X_{\rm new}\) lies outside
+    \(Z\) and outside the listed point set of \(K\), where it is a transverse
+    intersection of one segment of one \(P_i\) with a unique listed segment of
+    \(K\).
+  \item For every \(p\in X_A\cap R_\beta\) there is a corridor piece whose
+    relative interior is disjoint from both \(H\) and \(R_\beta\).
+  \item The terminal gate and connector are incorporated as the last pieces of
+    the corridor: for some \(m\) with \(m+1=n\), the carrier of \(P_n\) is
+    contained in \(Q_x\), \(s(P_n)\in Q_x\), \(s(P_n)\ne t(B^+)\), and
+    \[
+      |P_m|\cap Q_x=\{s(P_n)\}.
+    \]
+\end{enumerate}
 \end{lemma}
 \begin{proof}
 Let \(u=s(A)\), \(x=t(A)\), and \(y=t(B^+)\).  We construct one finite object:
@@ -174,5 +207,83 @@ The data
   \omega,\quad T^-,\quad T^+
 \]
 therefore satisfy every field in \(\noderef{EndpointSidePrefixAttachment}\).
-This proves the claimed endpoint side-prefix attachment.
+Now fold that attachment data into the finite corridor rather than exporting a
+separate adapter.  Define
+\[
+  n=r+2,\qquad
+  P_i=C_i\ (0\le i\le r),\qquad
+  P_{r+1}=T^-,\qquad P_{r+2}=T^+,
+\]
+and set \(X_{\rm new}=X_{\rm pre}\) and \(\chi=\chi_{\rm pre}\).  The first
+source condition is \(s(P_0)=s(C_0)=s(A)\).  The last target condition is
+\(t(P_n)=t(T^+)=t(B^+)\).  The matching-source conditions hold inside the
+prefix by the prefix fields; at the first terminal join they hold because the
+last prefix piece ends at \(s(T^-)\); and at the second terminal join they
+hold because \(t(T^-)=\omega=s(T^+)\).
+
+The consecutive-intersection clauses are also field-by-field.  Prefix
+consecutive intersections are part of the attachment data.  The join
+\(C_r\) to \(T^-\) is the field
+\[
+  |C_r|\cap |T^-|=\{s(T^-)\}.
+\]
+For \(T^-\) and \(T^+\), the carrier of \(T^+\) is contained in \(Q_x\) and
+the carrier of \(T^-\) meets \(Q_x\) exactly in \(\{\omega\}\); since
+\(\omega=s(T^+)=t(T^-)\) and endpoints belong to the carriers of polygonal
+arcs by \(\noderef{PolygonalArc}\), their intersection is exactly
+\(\{\omega\}\).  Nonconsecutive disjointness follows from the prefix
+nonconsecutive field, from the field saying every earlier prefix piece is
+disjoint from \(T^-\), and from the field saying every prefix piece is
+disjoint from \(T^+\).  These are precisely all nonconsecutive pairs in the
+new list \(C_0,\ldots,C_r,T^-,T^+\).
+
+The internal-gate avoidance follows from the prefix gate-avoidance fields for
+the joins inside the prefix, from the field
+\[
+  s(T^-)\notin |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z
+\]
+for the join between \(C_r\) and \(T^-\), and from the field that \(\omega\)
+lies outside the same old drawing and finite forbidden set for the join
+between \(T^-\) and \(T^+\).  The relative-interior avoidance follows from the
+prefix fields for \(C_0,\ldots,C_r\), from \((T^-)^\circ\) avoiding the larger
+set
+\[
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z,
+\]
+and from the analogous field for \((T^+)^\circ\).  Avoidance of the larger set
+implies the required avoidance of
+\(|A|\cup |B|\cup |B^+|\cup R_\beta\cup Z\).
+
+It remains to identify the new contacts with \(H\).  By the attachment
+definition,
+\[
+  q\in X_{\rm pre}
+  \quad\Longleftrightarrow\quad
+  q\in\bigcup_{i=0}^r C_i^\circ\ \text{and}\ q\in H .
+\]
+The relative interiors of \(T^-\) and \(T^+\) are disjoint from \(H\), because
+their avoidance fields include \(H\).  Therefore the same equivalence is
+exactly
+\[
+  q\in X_{\rm new}
+  \quad\Longleftrightarrow\quad
+  q\in\bigcup_{i=0}^n P_i^\circ\ \text{and}\ q\in H .
+\]
+The injectivity of \(\chi\), the fact that its values lie in
+\(X_A\setminus R_\beta\), and the clean transverse-intersection description of
+each point of \(X_{\rm new}\) are the corresponding fields of the attachment
+data.  The same-\(\beta\) bypass assertion is also one of those fields: for
+each \(p\in X_A\cap R_\beta\), a prefix piece has relative interior disjoint
+from both \(H\) and \(R_\beta\), hence it is also a corridor piece in the
+extended list.
+
+Finally take \(m=r+1\).  Then \(m+1=r+2=n\), \(P_m=T^-\), and \(P_n=T^+\).
+The terminal fields give \(|T^+|\subseteq Q_x\),
+\(s(T^+)=\omega\in Q_x\), \(\omega\ne t(B^+)\), and
+\[
+  |T^-|\cap Q_x=\{\omega\}=\{s(T^+)\}.
+\]
+Thus the displayed data satisfy every field of
+\(\noderef{EndpointSectorSideCorridor}\).  This proves the claimed finite
+ordered endpoint-sector side corridor.
 \end{proof}
