@@ -5,12 +5,13 @@ import Tablet.EndpointUnitDiskLocalConnectorSeparation
 import Tablet.EndpointUnitDiskLocalFivePointVerticesAvoid
 import Tablet.EndpointUnitDiskLocalSpliceNoShared
 import Tablet.EndpointUnitDiskLocalSpliceNoTripleUnique
+import Tablet.EndpointUnitDiskLocalSpliceTransverse
 import Tablet.EndpointUnitDiskLocalTransportWireFamily
 
 open Classical
 noncomputable section
 
-set_option maxHeartbeats 6400000
+set_option maxHeartbeats 5000000
 
 -- [TABLET NODE: EndpointUnitDiskLocalReplacement]
 lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
@@ -1755,7 +1756,18 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
                         ¬ ∃ t : ℝ,
                           (Ξ j).vertices[n + 1] - (Ξ j).vertices[n] =
                             t • ((Ξ i).vertices[m + 1] - (Ξ i).vertices[m]) := by
-      sorry
+      exact
+        EndpointUnitDiskLocalSpliceTransverse
+          (fun i : κ => toWorld (point (-(α i)) (-(m i * α i))))
+          (fun i : κ => toWorld (L i))
+          (fun i : κ => toWorld (M i))
+          (fun i : κ => toWorld (R i))
+          (fun i : κ => toWorld (point (β i) (m i * β i)))
+          u v Ω Ξ hΞ_orient hΩ_vertices
+          (fun i : κ => (hΩ_transported i).2.1)
+          (fun i : κ => (hΩ_transported i).2.2.1)
+          hsep_LL hsep_LR hsep_RR hsep_L_LM hsep_L_MR hsep_R_LM hsep_R_MR
+          hΩ_transverse
     have hΞunique :
         ∀ ⦃i j : κ⦄ ⦃p q : EuclideanSpace ℝ (Fin 2)⦄,
           i ≠ j →

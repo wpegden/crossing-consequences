@@ -1,0 +1,61 @@
+\begin{helper}[Transversality after adjoining separated connectors]
+Let \(\Omega_i\) be polygonal middle wires with vertices
+\((L_i,M_i,R_i)\), source \(L_i\), and target \(R_i\).  Let \(\Xi_i\) be
+obtained from \(\Omega_i\) by adjoining the two connector segments
+\([A_i,L_i]\) and \([R_i,B_i]\), in either orientation:
+\[
+  \Xi_i=(u_i,L_i,M_i,R_i,v_i),\qquad u_i=A_i,\quad v_i=B_i,
+\]
+or
+\[
+  \Xi_i=(u_i,R_i,M_i,L_i,v_i),\qquad u_i=B_i,\quad v_i=A_i.
+\]
+Assume the following connector-separation hypotheses: left connectors for
+distinct indices are disjoint, right connectors for distinct indices are
+disjoint, every left connector is disjoint from every right connector,
+\([A_i,L_i]\cap[L_j,M_j]\) and \([R_i,B_i]\cap[M_j,R_j]\) are empty for
+distinct \(i,j\), and the two remaining connector--middle side combinations
+\([A_i,L_i]\cap[M_j,R_j]\) and \([R_i,B_i]\cap[L_j,M_j]\) are empty for all
+indices.  If every relative-interior intersection point of two distinct
+middle wires \(\Omega_i,\Omega_j\) occurs on transverse middle edges, then
+every relative-interior intersection point of two distinct spliced arcs
+\(\Xi_i,\Xi_j\) occurs on transverse spliced edges.
+\end{helper}
+\begin{proof}
+Fix distinct indices \(i\ne j\), and let \(p\) lie in the relative interiors
+of \(\Xi_i\) and \(\Xi_j\).  From the displayed orientation alternatives,
+each edge of \(\Xi_i\) is either the left connector \([A_i,L_i]\), the right
+connector \([R_i,B_i]\), or one of the two middle edges \([L_i,M_i]\) and
+\([M_i,R_i]\) of \(\Omega_i\).  The reverse orientation only reverses the
+order and direction of these same geometric segments.  If \(p\) lay on a
+connector of \(\Xi_i\), the connector-separation hypotheses would make it
+impossible for \(p\) to lie on any edge of \(\Xi_j\).  Hence \(p\) lies on a
+middle edge of \(\Omega_i\).  The endpoint cases are also impossible: if
+\(p=L_i\), then \(p\) lies on the left connector \([A_i,L_i]\), and if
+\(p=R_i\), then \(p\) lies on the right connector \([R_i,B_i]\); in either
+case the same separation contradiction applies.  Thus \(p\in\Omega_i^\circ\).
+Reversing the roles of \(i\) and \(j\) gives \(p\in\Omega_j^\circ\).
+
+Apply the assumed middle-wire transversality to \(p\in\Omega_i^\circ\cap
+\Omega_j^\circ\).  It gives middle-edge indices \(a,b\) such that \(p\) lies
+on the \(a\)-th edge of \(\Omega_i\) and the \(b\)-th edge of \(\Omega_j\),
+and the two middle-edge direction vectors are not scalar multiples.
+
+It remains only to translate those edge indices to the corresponding edges of
+the spliced arcs.  In the forward order \((u,L,M,R,v)\), the middle edge
+\([L,M]\) of \(\Omega\) is edge \(1\) of \(\Xi\), and the middle edge
+\([M,R]\) is edge \(2\), both with the same direction.  In the reverse order
+\((u,R,M,L,v)\), the middle edge \([M,R]\) of \(\Omega\) is edge \(1\) of
+\(\Xi\) with reversed direction, and the middle edge \([L,M]\) is edge \(2\)
+with reversed direction.  Therefore the chosen spliced edge has the same
+underlying segment as the chosen middle edge, and its direction vector is
+either the middle direction vector or its negative.
+
+Multiplying one of two direction vectors by \(-1\) cannot turn a
+non-scalar-multiple pair into a scalar-multiple pair: if
+\(\pm w_j=t(\pm w_i)\), then \(w_j=t' w_i\) for \(t'=t\), \(-t\), or the
+corresponding signed variant.  This contradicts the middle-wire
+non-scalar-dependence.  The translated spliced edge indices therefore contain
+\(p\) and have non-scalar-dependent directions, which is exactly the desired
+transversality conclusion for \(\Xi_i\) and \(\Xi_j\).
+\end{proof}
