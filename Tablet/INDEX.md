@@ -30,7 +30,9 @@
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | ComplementComponent, FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
-| EndpointUnitDiskWireConstruction | lemma | proof | open | - | Endpoint-fixed polygonal filling of the unit disk | EndpointRectangularWireReplacement, EndpointUnitMultiplePointDisks |
+| EndpointUnitDiskAssemblyFromLocalReplacements | helper | proof | open | - | Finite assembly from local multiple-point replacements | EndpointUnitChordMultiplePointControl, EndpointUnitMultiplePointDisks |
+| EndpointUnitDiskLocalReplacement | helper | proof | open | - | Local replacement inside one multiple-point disk | EndpointRectangularWireReplacement |
+| EndpointUnitDiskWireConstruction | lemma | proof | closed | - | Endpoint-fixed polygonal filling of the unit disk | EndpointRectangularWireReplacement, EndpointUnitDiskAssemblyFromLocalReplacements, EndpointUnitDiskLocalReplacement, EndpointUnitMultiplePointDisks |
 | EndpointUnitMultiplePointDisks | lemma | proof | closed | - | Isolating the multiple chord-intersection points | EndpointUnitChordMultiplePointControl |
 | EveryFaceIncidentDart | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
@@ -108,4 +110,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 104 nodes | **Closed:** 54 | **Open:** 50
+**Total:** 106 nodes | **Closed:** 55 | **Open:** 51

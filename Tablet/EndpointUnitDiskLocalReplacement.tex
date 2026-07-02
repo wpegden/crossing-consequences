@@ -1,0 +1,64 @@
+\begin{helper}[Local replacement inside one multiple-point disk]
+Let \(I\) be finite, let \(a_i,b_i\) be distinct labelled points on the unit
+circle, and let \(z\in B(0,1)\).  Let \(r>0\) be such that
+\(\overline B(z,r)\subset B(0,1)\).  For the finite set
+\[
+  K_z=\{i\in I: z\in(a_i,b_i)\},
+\]
+there are boundary points \(u_i,v_i\in\partial B(z,r)\) and polygonal arcs
+\(\Xi_i\), \(i\in K_z\), such that \(u_i\in(a_i,z)\), \(v_i\in(z,b_i)\),
+\[
+  \overline B(z,r)\cap [a_i,b_i]=[u_i,v_i],
+\]
+the arc \(\Xi_i\) has source \(u_i\), target \(v_i\), carrier in
+\(\overline B(z,r)\), and relative interior in \(B(z,r)\).  For distinct
+indices in \(K_z\), the arcs \(\Xi_i\) share no nondegenerate polygonal
+segment, have no triple relative-interior point, every pairwise
+relative-interior intersection is transverse, and each pair has at most one
+relative-interior intersection.
+\end{helper}
+\begin{proof}
+For each \(i\in K_z\), the point \(z\) lies in the open segment
+\((a_i,b_i)\).  Since \(\overline B(z,r)\subset B(0,1)\), the endpoints
+\(a_i,b_i\) lie outside \(\overline B(z,r)\).  The line segment from \(a_i\)
+to \(b_i\) therefore meets the sphere \(\partial B(z,r)\) in exactly two
+points, one on \((a_i,z)\) and one on \((z,b_i)\); call them \(u_i\) and
+\(v_i\).  Convexity of the closed ball gives
+\(\overline B(z,r)\cap[a_i,b_i]=[u_i,v_i]\).
+
+Translate \(z\) to the origin and rotate coordinates.  Because \(K_z\) is
+finite and no two different chords through \(z\) have the same supporting
+line, we may choose the rotation so that none of those lines is vertical.
+The assertion that two such supporting lines cannot coincide follows from
+the unit-circle hypotheses and the labelled endpoint injectivity: a line
+meets the unit circle in at most two points, so two chords on the same line
+with \(z\) in their interiors would have the same two boundary endpoints.
+
+Choose a small rectangle
+\[
+  Q=[-\epsilon,\epsilon]\times[-H,H]\subset B(z,r)
+\]
+around \(z\), in the rotated coordinates, so that every segment
+\([u_i,v_i]\) enters \(Q\) through the left side and exits through the right
+side.  The left and right boundary points have opposite vertical order,
+because the original straight branches pass through the center \(z\).  Thus
+the hypotheses of \(\noderef{EndpointRectangularWireReplacement}\) apply to
+these side points.  It supplies, inside \(Q\), two-segment wires with the same
+left and right side endpoints, no common nondegenerate segment, no triple
+relative-interior point, transverse pairwise intersections, and at most one
+relative-interior intersection for each pair.
+
+Define \(\Xi_i\) by following the original diameter segment from \(u_i\) to
+the left side of \(Q\), then the rectangular wire through \(Q\), and finally
+the original diameter segment from the right side of \(Q\) to \(v_i\).  Each
+piece lies in \(\overline B(z,r)\), and all non-endpoint pieces lie in
+\(B(z,r)\).  Outside \(Q\), distinct diameter branches through \(z\) are
+disjoint, because their only common point is \(z\), and \(z\) lies inside
+\(Q\).  Hence all intersections between distinct \(\Xi_i\) occur inside
+\(Q\), where they have exactly the properties supplied by
+\(\noderef{EndpointRectangularWireReplacement}\).  Adjacent pieces of each
+\(\Xi_i\) meet only at their shared endpoints, and nonadjacent pieces are
+disjoint by the same outside-\(Q\) disjointness and the simplicity of the
+rectangular wire, so each \(\Xi_i\) is a polygonal arc in the sense of
+\(\noderef{PolygonalArc}\).
+\end{proof}

@@ -1,0 +1,83 @@
+\begin{helper}[Finite assembly from local multiple-point replacements]
+Let \(I\) be finite, let \(a_i,b_i\) be distinct labelled points on the unit
+circle, and let \(T\) be exactly the finite set of points of the open unit
+disk lying in the relative interiors of three distinct chords
+\([a_i,b_i]\).  Suppose radii \(r_z>0\), \(z\in T\), are chosen so that the
+closed disks \(\overline B(z,r_z)\) are contained in \(B(0,1)\), are pairwise
+disjoint, are missed by every chord not passing through their center, and
+contain no pairwise chord-intersection point other than their center.  Suppose
+also that for every \(z\in T\) the incident chord branches have local
+replacement arcs inside \(\overline B(z,r_z)\), with the same boundary
+endpoints on the corresponding chords, no shared nondegenerate segment, no
+triple relative-interior point, transverse pairwise intersections, and at
+most one relative-interior intersection for each incident pair.
+
+Then there are polygonal arcs \(\Gamma_i\) from \(a_i\) to \(b_i\), with
+carrier in \(\overline B(0,1)\) and relative interior in \(B(0,1)\), such
+that distinct arcs share no nondegenerate polygonal segment, no three
+relative interiors meet, every pairwise relative-interior intersection is
+transverse, and each pair of relative interiors has at most one common point.
+\end{helper}
+\begin{proof}
+For each \(i\), start with the chord \(C_i=[a_i,b_i]\).  A chord whose
+relative interior contains a point \(z\in T\) meets the local disk
+\(\overline B(z,r_z)\) in the boundary-to-boundary segment supplied by the
+local data; a chord not passing through \(z\) misses that closed disk by
+hypothesis.  Since the disks are pairwise disjoint, the finitely many disks
+met by \(C_i\) occur in a well-defined linear order from \(a_i\) to \(b_i\).
+
+Construct \(\Gamma_i\) by listing \(a_i\), then, in that order, the entry
+boundary point of each met disk, all vertices of the corresponding local
+replacement arc, the exit boundary point, and finally \(b_i\), omitting only
+duplicated consecutive endpoints.  Consecutive listed points are joined
+either by an unchanged subsegment of \(C_i\) outside all disks or by one of
+the segments of the local replacement arc.  The list is finite because
+\(T\) is finite.  Adjacent pieces meet at their common listed endpoint.
+Nonadjacent unchanged chord pieces are disjoint because they lie on disjoint
+subsegments of a single chord; pieces in different disks are disjoint because
+the closed disks are disjoint; a piece outside all disks is disjoint from a
+local piece in a disk except at the prescribed boundary point because every
+other chord portion either misses the disk or, if it is the same chord,
+meets the disk exactly in the replaced boundary-to-boundary segment.  Inside
+one disk, the local data give the required simplicity of the replacement
+arc.  Thus \(\Gamma_i\) is a polygonal arc in the sense of
+\(\noderef{PolygonalArc}\), with source \(a_i\) and target \(b_i\).
+
+Every unchanged chord piece lies in the closed unit disk, since the closed
+unit disk is convex and its endpoints lie on the unit circle.  Its relative
+interior lies in the open unit disk: otherwise an interior point of a segment
+between two distinct boundary points would also be a boundary point, forcing
+the supporting line to meet the unit circle in more than two points or the
+endpoints to coincide.  Every local replacement piece lies in some
+\(\overline B(z,r_z)\subset B(0,1)\).  Hence each carrier is contained in
+\(\overline B(0,1)\) and each relative interior is contained in \(B(0,1)\).
+
+It remains to compare two or three different final arcs.  Outside the local
+disks, the final arcs are unchanged chord subsegments.  By
+\(\noderef{EndpointUnitChordMultiplePointControl}\), distinct unit-circle
+chords share no nondegenerate segment, a pair of open chords has at most one
+common point, and any common point of two open chords is transverse.  If an
+outside chord piece met a local piece inside \(\overline B(z,r_z)\), then the
+local piece lies in that disk; the chord either is not incident with \(z\), in
+which case it misses the disk, or is incident with \(z\), in which case the
+disk-intersection part of that chord was removed and replaced by its own local
+arc.  Thus no new mixed intersection is created.
+
+For a fixed pair \(i\ne j\), the original open chords have at most one common
+point.  If that point is not in \(T\), it lies outside every local disk and is
+left unchanged.  If it is \(z\in T\), then both branches use the local data in
+the single disk centered at \(z\), and the hypotheses give at most one
+relative-interior intersection there, transverse and with no shared
+nondegenerate segment.  Pairwise disjointness of the disks prevents the same
+pair from acquiring intersections in any other disk.  Therefore each pair of
+final relative interiors has at most one common point and every such point is
+transverse.
+
+Finally, any triple relative-interior point would either lie outside all
+local disks, contradicting the definition of \(T\) as containing every
+triple open-chord point, or lie in one local disk.  In the latter case, any
+arc not incident with that disk center misses the disk, while the incident
+arcs are governed by the local no-triple hypothesis.  Hence no three final
+relative interiors meet.  The same case division proves that no two final
+arcs share a nondegenerate polygonal segment.
+\end{proof}
