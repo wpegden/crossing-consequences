@@ -66,8 +66,40 @@ lemma EndpointRectangularWireReplacement {ι : Type*} [Fintype ι]
                                 q ∈ (Γ j).relativeInterior →
                                   p = q) := by
 -- BODY
-  let M : ι → EuclideanSpace ℝ (Fin 2) :=
-    fun i => WithLp.toLp 2 (fun k : Fin 2 => if k = 0 then 0 else (L i) 1)
+  let pointOnMidline : ℝ → EuclideanSpace ℝ (Fin 2) :=
+    fun y => WithLp.toLp 2 (fun k : Fin 2 => if k = 0 then 0 else y)
+  let middleFromHeights : (ι → ℝ) → ι → EuclideanSpace ℝ (Fin 2) :=
+    fun η i => pointOnMidline (η i)
+  let goodHeights (η : ι → ℝ) : Prop :=
+    (∀ i, |η i| < H) ∧
+      (∀ i j, η i < η j ↔ (L i) 1 < (L j) 1) ∧
+        (∀ ⦃i j : ι⦄, i ≠ j →
+          line[ℝ, L i, middleFromHeights η i] ≠
+              line[ℝ, L j, middleFromHeights η j] ∧
+            line[ℝ, L i, middleFromHeights η i] ≠
+                line[ℝ, middleFromHeights η j, R j] ∧
+              line[ℝ, middleFromHeights η i, R i] ≠
+                  line[ℝ, L j, middleFromHeights η j] ∧
+                line[ℝ, middleFromHeights η i, R i] ≠
+                  line[ℝ, middleFromHeights η j, R j]) ∧
+          (∀ ⦃i j : ι⦄, i ≠ j →
+            ¬ ∃ t : ℝ,
+              R j - middleFromHeights η j =
+                t • (R i - middleFromHeights η i)) ∧
+            (∀ ⦃i j k : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+              i ≠ j → i ≠ k → j ≠ k →
+                p ∈ openSegment ℝ (middleFromHeights η i) (R i) →
+                  p ∈ openSegment ℝ (middleFromHeights η j) (R j) →
+                    p ∈ openSegment ℝ (middleFromHeights η k) (R k) → False)
+  have hη_exists : ∃ η : ι → ℝ, goodHeights η := by
+    -- This is the finite height-avoidance construction from the TeX proof:
+    -- choose η_i in small ordered intervals and avoid the finitely many
+    -- supporting-line, parallelism, and triple-concurrence bad values.
+    sorry
+  obtain ⟨η, hη_good⟩ := hη_exists
+  rcases hη_good with
+    ⟨hη_bound, hη_order, hη_supportLines, hη_rightNonparallel, hη_noRightTriple⟩
+  let M : ι → EuclideanSpace ℝ (Fin 2) := middleFromHeights η
   let Γ : ι → PolygonalArc := fun i =>
     { vertices := [L i, M i, R i]
       length_ge_two := by norm_num
@@ -89,7 +121,8 @@ lemma EndpointRectangularWireReplacement {ι : Type*} [Fintype ι]
           intro h
           have hx : (L i) 0 = (M i) 0 :=
             congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) h
-          have hM0 : (M i) 0 = 0 := by simp [M]
+          have hM0 : (M i) 0 = 0 := by
+            simp [M, middleFromHeights, pointOnMidline]
           linarith [hLx i, hM0, hx]
         have hLR : L i ≠ R i := by
           intro h
@@ -100,32 +133,109 @@ lemma EndpointRectangularWireReplacement {ι : Type*} [Fintype ι]
           intro h
           have hx : (M i) 0 = (R i) 0 :=
             congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) h
-          have hM0 : (M i) 0 = 0 := by simp [M]
+          have hM0 : (M i) 0 = 0 := by
+            simp [M, middleFromHeights, pointOnMidline]
           linarith [hRx i, hM0, hx]
         simp [hLM, hLR, hMR]
       segment_intersections := by
         intro m n hm hn hmn
-        sorry
+        have h_inter :
+            segment ℝ (L i) (M i) ∩ segment ℝ (M i) (R i) = {M i} := by
+          ext p
+          constructor
+          · rintro ⟨hpLM, hpMR⟩
+            rcases hpLM with ⟨a, b, ha, hb, hab, hcombLM⟩
+            rcases hpMR with ⟨c, d, hc, hd, hcd, hcombMR⟩
+            have hxLM : a * (-ε) + b * 0 = p 0 := by
+              have hx :=
+                congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 0) hcombLM
+              simpa [hLx i, M, middleFromHeights, pointOnMidline] using hx
+            have hxMR : c * 0 + d * ε = p 0 := by
+              have hx :=
+                congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 0) hcombMR
+              simpa [hRx i, M, middleFromHeights, pointOnMidline] using hx
+            have ha0 : a = 0 := by
+              nlinarith [ha, hd, hε, hxLM, hxMR]
+            have hb1 : b = 1 := by
+              linarith
+            subst a
+            subst b
+            have hpM : M i = p := by
+              simpa using hcombLM
+            exact Set.mem_singleton_iff.mpr hpM.symm
+          · intro hp
+            rw [Set.mem_singleton_iff] at hp
+            subst hp
+            exact ⟨right_mem_segment ℝ (L i) (M i), left_mem_segment ℝ (M i) (R i)⟩
+        have hm' : m + 1 < 3 := by simpa using hm
+        have hn' : n + 1 < 3 := by simpa using hn
+        have hm0 : m = 0 := by omega
+        have hn1 : n = 1 := by omega
+        subst m
+        subst n
+        simpa using h_inter
       vertices_avoid_nonincident_interiors := by
         intro m n hm hn hnm hnmsucc
-        sorry }
+        have hR_not_left : R i ∉ openSegment ℝ (L i) (M i) := by
+          intro hp
+          have hpseg : R i ∈ segment ℝ (L i) (M i) :=
+            openSegment_subset_segment ℝ (L i) (M i) hp
+          rcases hpseg with ⟨a, b, ha, hb, hab, hcomb⟩
+          have hx : a * (-ε) + b * 0 = ε := by
+            have hx' :=
+              congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 0) hcomb
+            simpa [hLx i, hRx i, M, middleFromHeights, pointOnMidline] using hx'
+          nlinarith [ha, hε, hx]
+        have hL_not_right : L i ∉ openSegment ℝ (M i) (R i) := by
+          intro hp
+          have hpseg : L i ∈ segment ℝ (M i) (R i) :=
+            openSegment_subset_segment ℝ (M i) (R i) hp
+          rcases hpseg with ⟨a, b, ha, hb, hab, hcomb⟩
+          have hx : a * 0 + b * ε = -ε := by
+            have hx' :=
+              congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 0) hcomb
+            simpa [hLx i, hRx i, M, middleFromHeights, pointOnMidline] using hx'
+          nlinarith [hb, hε, hx]
+        have hm' : m + 1 < 3 := by simpa using hm
+        have hn' : n < 3 := by simpa using hn
+        have hm_cases : m = 0 ∨ m = 1 := by omega
+        rcases hm_cases with rfl | rfl
+        · have hn2 : n = 2 := by omega
+          subst n
+          simpa using hR_not_left
+        · have hn0 : n = 0 := by omega
+          subst n
+          simpa using hL_not_right }
   have hM_inj : Function.Injective M := by
     intro i j hij
     apply hLinj
+    have hηij : η i = η j := by
+      have hcoord : (M i) 1 = (M j) 1 :=
+        congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 1) hij
+      simpa [M, middleFromHeights, pointOnMidline] using hcoord
+    have hLij_y : (L i) 1 = (L j) 1 := by
+      rcases lt_trichotomy ((L i) 1) ((L j) 1) with hlt | heq | hgt
+      · have hηlt : η i < η j := (hη_order i j).2 hlt
+        exfalso
+        rw [hηij] at hηlt
+        exact (lt_irrefl (η j)) hηlt
+      · exact heq
+      · have hηlt : η j < η i := (hη_order j i).2 hgt
+        exfalso
+        rw [hηij] at hηlt
+        exact (lt_irrefl (η j)) hηlt
     ext k
     fin_cases k
     · simp [hLx]
-    · have hcoord : (M i) 1 = (M j) 1 :=
-        congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 1) hij
-      simpa [M] using hcoord
+    · exact hLij_y
   have hM_coord : ∀ i, (M i) 0 = 0 ∧ |(M i) 1| < H := by
     intro i
     constructor
-    · simp [M]
-    · simpa [M] using hLy i
+    · simp [M, middleFromHeights, pointOnMidline]
+    · simpa [M, middleFromHeights, pointOnMidline] using hη_bound i
   have hM_order : ∀ i j, (M i) 1 < (M j) 1 ↔ (L i) 1 < (L j) 1 := by
     intro i j
-    simp [M]
+    simpa [M, middleFromHeights, pointOnMidline] using hη_order i j
   have hclosedRect_convex :
       Convex ℝ
         {p : EuclideanSpace ℝ (Fin 2) |
@@ -167,18 +277,18 @@ lemma EndpointRectangularWireReplacement {ι : Type*} [Fintype ι]
           M i ∈
             {p : EuclideanSpace ℝ (Fin 2) |
               -ε ≤ p 0 ∧ p 0 ≤ ε ∧ -H ≤ p 1 ∧ p 1 ≤ H} := by
-        have hy := abs_lt.mp (hLy i)
+        have hy := abs_lt.mp (hη_bound i)
         simp only [Set.mem_setOf_eq]
         constructor
-        · simp [M]
+        · simp [M, middleFromHeights, pointOnMidline]
           linarith [hε]
         constructor
-        · simp [M]
+        · simp [M, middleFromHeights, pointOnMidline]
           linarith [hε]
         constructor
-        · simp [M]
+        · simp [M, middleFromHeights, pointOnMidline]
           linarith
-        · simp [M]
+        · simp [M, middleFromHeights, pointOnMidline]
           linarith
       have hRQ :
           R i ∈
@@ -199,7 +309,115 @@ lemma EndpointRectangularWireReplacement {ι : Type*} [Fintype ι]
       rcases hn_cases with rfl | rfl
       · exact hclosedRect_convex.segment_subset hLQ hMQ (by simpa using hpseg)
       · exact hclosedRect_convex.segment_subset hMQ hRQ (by simpa using hpseg)
-    · sorry
+    · intro p hp
+      have strict_y_of_combo :
+          ∀ {a b y₀ y₁ y : ℝ},
+            0 ≤ a → 0 ≤ b → a + b = 1 →
+              -H < y₀ → y₀ < H → -H < y₁ → y₁ < H →
+                a * y₀ + b * y₁ = y → -H < y ∧ y < H := by
+        intro a b y₀ y₁ y ha hb hab hy₀_low hy₀_high hy₁_low hy₁_high hy
+        constructor
+        · have hy₀_pos : 0 < y₀ + H := by linarith
+          have hy₁_pos : 0 < y₁ + H := by linarith
+          have hsum_pos : 0 < a * (y₀ + H) + b * (y₁ + H) := by
+            by_cases ha_zero : a = 0
+            · have hb_one : b = 1 := by linarith
+              nlinarith [hy₁_pos]
+            · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha_zero)
+              have hterm₀ : 0 < a * (y₀ + H) := mul_pos ha_pos hy₀_pos
+              have hterm₁ : 0 ≤ b * (y₁ + H) :=
+                mul_nonneg hb (le_of_lt hy₁_pos)
+              linarith
+          have hrewrite : y + H = a * (y₀ + H) + b * (y₁ + H) := by
+            nlinarith
+          linarith
+        · have hy₀_pos : 0 < H - y₀ := by linarith
+          have hy₁_pos : 0 < H - y₁ := by linarith
+          have hsum_pos : 0 < a * (H - y₀) + b * (H - y₁) := by
+            by_cases ha_zero : a = 0
+            · have hb_one : b = 1 := by linarith
+              nlinarith [hy₁_pos]
+            · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha_zero)
+              have hterm₀ : 0 < a * (H - y₀) := mul_pos ha_pos hy₀_pos
+              have hterm₁ : 0 ≤ b * (H - y₁) :=
+                mul_nonneg hb (le_of_lt hy₁_pos)
+              linarith
+          have hrewrite : H - y = a * (H - y₀) + b * (H - y₁) := by
+            nlinarith
+          linarith
+      have hLeftOpen :
+          ∀ {p : EuclideanSpace ℝ (Fin 2)},
+            p ∈ segment ℝ (L i) (M i) →
+              p ≠ L i →
+                -ε < p 0 ∧ p 0 < ε ∧ -H < p 1 ∧ p 1 < H := by
+        intro p hpseg hpneL
+        rcases hpseg with ⟨a, b, ha, hb, hab, hcomb⟩
+        have hx : a * (-ε) + b * 0 = p 0 := by
+          have hx' := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 0) hcomb
+          simpa [hLx i, M, middleFromHeights, pointOnMidline] using hx'
+        have hy : a * (L i) 1 + b * η i = p 1 := by
+          have hy' := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 1) hcomb
+          simpa [M, middleFromHeights, pointOnMidline] using hy'
+        have ha_le_one : a ≤ 1 := by nlinarith
+        have ha_lt_one : a < 1 := by
+          refine lt_of_le_of_ne ha_le_one ?_
+          intro ha_eq
+          have hb_zero : b = 0 := by nlinarith
+          apply hpneL
+          subst a
+          subst b
+          simpa using hcomb.symm
+        have hLy_bounds := abs_lt.mp (hLy i)
+        have hη_bounds := abs_lt.mp (hη_bound i)
+        have hy_bounds :=
+          strict_y_of_combo ha hb hab hLy_bounds.1 hLy_bounds.2
+            hη_bounds.1 hη_bounds.2 hy
+        constructor
+        · nlinarith [hε, hx, ha_lt_one]
+        constructor
+        · nlinarith [hε, hx, ha]
+        exact hy_bounds
+      have hRightOpen :
+          ∀ {p : EuclideanSpace ℝ (Fin 2)},
+            p ∈ segment ℝ (M i) (R i) →
+              p ≠ R i →
+                -ε < p 0 ∧ p 0 < ε ∧ -H < p 1 ∧ p 1 < H := by
+        intro p hpseg hpneR
+        rcases hpseg with ⟨a, b, ha, hb, hab, hcomb⟩
+        have hx : a * 0 + b * ε = p 0 := by
+          have hx' := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 0) hcomb
+          simpa [hRx i, M, middleFromHeights, pointOnMidline] using hx'
+        have hy : a * η i + b * (R i) 1 = p 1 := by
+          have hy' := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 1) hcomb
+          simpa [M, middleFromHeights, pointOnMidline] using hy'
+        have hb_le_one : b ≤ 1 := by nlinarith
+        have hb_lt_one : b < 1 := by
+          refine lt_of_le_of_ne hb_le_one ?_
+          intro hb_eq
+          have ha_zero : a = 0 := by nlinarith
+          apply hpneR
+          subst a
+          subst b
+          simpa using hcomb.symm
+        have hη_bounds := abs_lt.mp (hη_bound i)
+        have hRy_bounds := abs_lt.mp (hRy i)
+        have hy_bounds :=
+          strict_y_of_combo ha hb hab hη_bounds.1 hη_bounds.2
+            hRy_bounds.1 hRy_bounds.2 hy
+        constructor
+        · nlinarith [hε, hx, hb]
+        constructor
+        · nlinarith [hε, hx, hb_lt_one]
+        exact hy_bounds
+      simp [Γ] at hp
+      rcases hp with ⟨hpcarrier, hpneL, hpneR⟩
+      rcases hpcarrier with ⟨n, hn, hpseg⟩
+      have hn_cases : n = 0 ∨ n = 1 := by
+        have hn' : n + 1 < 3 := by simpa using hn
+        omega
+      rcases hn_cases with rfl | rfl
+      · exact hLeftOpen (by simpa using hpseg) hpneL
+      · exact hRightOpen (by simpa using hpseg) hpneR
   refine ⟨M, Γ, hM_inj, hM_coord, hM_order, hΓ_basic, ?_, ?_, ?_, ?_⟩
   · intro i j hij
     sorry
