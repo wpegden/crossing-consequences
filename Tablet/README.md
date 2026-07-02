@@ -32,7 +32,7 @@
 | EndpointSidePrefixConstruction | proof | Ordered endpoint side-prefix construction | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskWireConstruction | proof | Endpoint-fixed polygonal filling of the unit disk | open |
-| EndpointUnitMultiplePointDisks | proof | Isolating the multiple chord-intersection points | open |
+| EndpointUnitMultiplePointDisks | proof | Isolating the multiple chord-intersection points | closed |
 | EveryFaceIncidentDart | proof | - | open |
 | FaceDegreeLowerBound | proof | - | open |
 | FinitePolygonalPerturbation | proof | - | open |
@@ -108,4 +108,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 51/103 closed
+**Summary:** 52/103 closed
