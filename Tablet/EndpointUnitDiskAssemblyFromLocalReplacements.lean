@@ -876,6 +876,93 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
         (items := (centerParams i).attach)
         (block := fun t => (localArcAtParam i t).vertices)
         (hendpoint_ne i) hblocks_nodup hblocks_pairwise hA_blocks hB_blocks
+  have hlocalEdgeAvoidsAssembledVertices :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}) ⦃q : ℕ⦄,
+        (hq : q + 1 < (localArcAtParam i t).vertices.length) →
+          ∀ ⦃k : ℕ⦄,
+            (hk : k < (assembledVertices i).length) →
+              (assembledVertices i)[k] ∉
+                openSegment ℝ
+                  (localArcAtParam i t).vertices[q]
+                  (localArcAtParam i t).vertices[q + 1] := by
+    intro i t q hq k hk hpopen
+    let Ξ := localArcAtParam i t
+    generalize hp_def : (assembledVertices i)[k] = p at hpopen
+    have hq_left : q < Ξ.vertices.length := Nat.lt_trans (Nat.lt_succ_self q) hq
+    have hpopen_p :
+        p ∈ openSegment ℝ Ξ.vertices[q] Ξ.vertices[q + 1] := by
+      simpa [Ξ] using hpopen
+    have hq_ne :
+        Ξ.vertices[q] ≠ Ξ.vertices[q + 1] := by
+      intro hsame
+      have hidx_eq : q = q + 1 := by
+        exact (Ξ.simple_vertices.getElem_inj_iff).1 hsame
+      omega
+    have hpseg :
+        p ∈ segment ℝ Ξ.vertices[q] Ξ.vertices[q + 1] :=
+      openSegment_subset_segment ℝ Ξ.vertices[q] Ξ.vertices[q + 1] hpopen_p
+    have hp_carrier :
+        p ∈ Ξ.carrier := by
+      rw [Ξ.carrier_eq]
+      exact ⟨q, hq, hpseg⟩
+    have hp_closed :
+        p ∈
+          Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) := by
+      simpa [Ξ] using (hlocalArcAtParam_props i t).2.2.1 hp_carrier
+    have hvertex_mem : p ∈ assembledVertices i := by
+      rw [← hp_def]
+      exact List.getElem_mem hk
+    clear hp_def
+    simp [assembledVertices, EndpointUnitDiskAlternatingVertexList] at hvertex_mem
+    rcases hvertex_mem with hA | hvertex_mem
+    · have hA_ball :
+          a i ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
+        rw [← hA]
+        exact hclosed (centerOfParam i t) (hcenterOfParam_T i t) hp_closed
+      have hA_dist : dist (a i) (0 : EuclideanSpace ℝ (Fin 2)) < 1 := by
+        simpa [Metric.mem_ball] using hA_ball
+      linarith [ha i]
+    · rcases hvertex_mem with hflat | hB
+      · rcases hflat with ⟨V, hV, hpV⟩
+        rcases List.mem_map.mp hV with ⟨t', _ht', htV⟩
+        rw [← htV] at hpV
+        let Ξ' := localArcAtParam i t'
+        have hp_carrier' :
+            p ∈ Ξ'.carrier :=
+          PolygonalArcVertexMemCarrier Ξ' hpV
+        have hp_closed' :
+            p ∈
+              Metric.closedBall (centerOfParam i t') (r (centerOfParam i t')) := by
+          simpa [Ξ'] using (hlocalArcAtParam_props i t').2.2.1 hp_carrier'
+        by_cases hcenter_eq : centerOfParam i t = centerOfParam i t'
+        · have ht_param : t.1 = t'.1 := by
+            have hinj := AffineMap.lineMap_injective (k := ℝ) (hendpoint_ne i)
+            exact hinj (by simpa [centerOfParam] using hcenter_eq)
+          have ht_eq : t = t' := Subtype.ext ht_param
+          subst t'
+          rcases List.mem_iff_getElem.mp hpV with ⟨l, hl, hget⟩
+          by_cases hlq : l = q
+          · subst l
+            subst p
+            exact hq_ne ((left_mem_openSegment_iff (𝕜 := ℝ)
+              (x := Ξ.vertices[q]) (y := Ξ.vertices[q + 1])).1 hpopen_p)
+          · by_cases hlq1 : l = q + 1
+            · subst l
+              subst p
+              exact hq_ne ((right_mem_openSegment_iff (𝕜 := ℝ)
+                (x := Ξ.vertices[q]) (y := Ξ.vertices[q + 1])).1 hpopen_p)
+            · subst p
+              exact Ξ.vertices_avoid_nonincident_interiors hq hl hlq hlq1 hpopen_p
+        · exact (Set.disjoint_left.mp
+            (hdisjoint (hcenterOfParam_T i t) (hcenterOfParam_T i t') hcenter_eq))
+            hp_closed hp_closed'
+      · have hB_ball :
+            b i ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
+          rw [← hB]
+          exact hclosed (centerOfParam i t) (hcenterOfParam_T i t) hp_closed
+        have hB_dist : dist (b i) (0 : EuclideanSpace ℝ (Fin 2)) < 1 := by
+          simpa [Metric.mem_ball] using hB_ball
+        linarith [hb i]
   have hfixedChordArcConstruction :
       ∀ i,
         (assembledVertices i).Nodup →
