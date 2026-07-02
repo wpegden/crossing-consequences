@@ -1,4 +1,6 @@
 import Tablet.UnitCircle
+import Tablet.UnitCircleCyclicAngleArcRealization
+import Tablet.UnitCircleCyclicAngleOrder
 
 open Classical
 noncomputable section
@@ -41,4 +43,8 @@ lemma UnitCircleCyclicSuccessorArcs
                     Sym2.mk y.1 (succ y).1 →
                     x = y) := by
 -- BODY
-  sorry
+  rcases UnitCircleCyclicAngleOrder p S hS hcard with ⟨D⟩
+  rcases UnitCircleCyclicAngleArcRealization p S D with
+    ⟨carrier, arcInterior, γ, hArc, hNoS, hDisjoint⟩
+  exact ⟨D.succ, carrier, arcInterior, γ, D.succ_bijective, D.succ_ne, hArc,
+    hNoS, hDisjoint, D.endpoint_unique⟩

@@ -1,0 +1,64 @@
+\begin{helper}
+Let \(p\in\mathbb R^2\), and let \(S\) be a finite set with
+\[
+  S\subseteq \operatorname{UnitCircle}(p),\qquad |S|\ge3 .
+\]
+Then there exists \(\operatorname{UnitCircleCyclicAngleData}(p,S)\).
+\end{helper}
+\begin{proof}
+By \(\noderef{UnitCircle}\), each point of \(S\) lies at distance \(1\) from
+\(p\).  Choose the standard oriented orthonormal coordinates centered at \(p\).
+Every point of the unit circle centered at \(p\) has a unique angle in the
+half-open interval \([0,2\pi)\): for each \(x\in S\) choose the unique
+\(\theta_x\in[0,2\pi)\) such that
+\[
+  x=p+(\cos\theta_x,\sin\theta_x).
+\]
+Uniqueness follows because equality of the two coordinate pairs gives equality
+of the corresponding points on the quotient circle \(\mathbb R/2\pi\mathbb Z\),
+and the half-open interval \([0,2\pi)\) contains exactly one representative of
+each class.
+
+Since \(S\) is finite, list these distinct angles in increasing order:
+\[
+  0\le \theta_0<\theta_1<\cdots<\theta_{m-1}<2\pi,
+  \qquad m=|S|\ge3,
+\]
+and write \(x_i=p+(\cos\theta_i,\sin\theta_i)\).  The uniqueness of the
+fundamental angle makes the correspondence \(i\mapsto x_i\) a bijective
+enumeration of \(S\).  Define \(\sigma(x_i)=x_{i+1}\), with indices taken
+modulo \(m\).  This is a cyclic permutation, hence bijective, and
+\(\sigma(x_i)\ne x_i\) because \(m\ge3\).
+
+Set \(\Theta_{x_i}=\theta_{i+1}\) for \(0\le i<m-1\), and
+\(\Theta_{x_{m-1}}=\theta_0+2\pi\).  Then
+\(\sigma(x_i)=p+(\cos\Theta_{x_i},\sin\Theta_{x_i})\); in the final case this
+uses the \(2\pi\)-periodicity of sine and cosine.  The terminal lift is
+therefore either the successor's fundamental angle or that angle plus \(2\pi\).
+The inequalities in the ordered list give
+\[
+  \theta_{x_i}<\Theta_{x_i}<\theta_{x_i}+2\pi
+\]
+for every \(i\): this is immediate for \(i<m-1\), while for \(i=m-1\) it is
+\(\theta_{m-1}<\theta_0+2\pi<\theta_{m-1}+2\pi\), using
+\(\theta_0<\theta_{m-1}\) and \(\theta_0\ge0\).
+
+The open-gap clauses are exactly the assertion that the listed angles are
+cyclically consecutive.  If \(0<t<1\), then
+\((1-t)\theta_{x_i}+t\Theta_{x_i}\) lies strictly between the two adjacent
+lifted endpoints of the \(i\)-th gap.  Reducing modulo \(2\pi\), this angle
+lies in the open circular interval from \(\theta_i\) to \(\theta_{i+1}\) with
+no listed fundamental angle in it.  Hence no point of \(S\) is equal to the
+corresponding coordinate point.  Similarly, distinct gaps in the cyclic list
+are disjoint as open circular intervals.  Therefore two points obtained from
+distinct open gaps, with parameters strictly between \(0\) and \(1\), cannot be
+equal.
+
+It remains only to check unordered endpoint uniqueness in the sense of
+\(\noderef{UnitCircleCyclicAngleData}\).  If
+\(\{x_i,x_{i+1}\}=\{x_j,x_{j+1}\}\), then either \(x_i=x_j\), and hence
+\(i=j\), or \(x_i=x_{j+1}\) and \(x_{i+1}=x_j\).  In the second case the cyclic
+indices give \(i\equiv j+1\) and \(i+1\equiv j\pmod m\), hence
+\(2\equiv0\pmod m\), impossible because \(m\ge3\).  Thus \(i=j\), and all
+fields of \(\operatorname{UnitCircleCyclicAngleData}(p,S)\) have been verified.
+\end{proof}

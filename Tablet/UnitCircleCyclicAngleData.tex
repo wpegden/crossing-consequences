@@ -1,0 +1,50 @@
+\begin{definition}
+For a point \(p\in\mathbb R^2\) and a finite set
+\(S\subset\mathbb R^2\), \(\operatorname{UnitCircleCyclicAngleData}(p,S)\)
+is the following cyclic angular data on the points of \(S\).  It consists of a
+successor map \(\sigma:S\to S\), a starting angle \(\theta_x\in\mathbb R\) and
+a lifted terminal angle \(\Theta_x\in\mathbb R\) for every \(x\in S\), such
+that:
+\[
+  \sigma \text{ is bijective},\qquad x\ne\sigma(x)\quad (x\in S),
+\]
+and the unordered endpoint pair determines the starting point,
+\[
+  \{x,\sigma(x)\}=\{y,\sigma(y)\}\Longrightarrow x=y .
+\]
+Every starting angle lies in the fundamental interval,
+\[
+  0\le \theta_x<2\pi,
+\]
+and the start and terminal endpoint are represented by the corresponding
+unit-circle coordinates about \(p\):
+\[
+  x=p+(\cos\theta_x,\sin\theta_x),\qquad
+  \sigma(x)=p+(\cos\Theta_x,\sin\Theta_x).
+\]
+The terminal lift is compatible with the successor's fundamental angle,
+\[
+  \Theta_x=\theta_{\sigma(x)}
+  \quad\text{or}\quad
+  \Theta_x=\theta_{\sigma(x)}+2\pi,
+\]
+and the lifted gap is positive and shorter than a full turn,
+\[
+  \theta_x<\Theta_x<\theta_x+2\pi .
+\]
+Finally, the open lifted gaps encode cyclic consecutiveness: for every
+\(x,y\in S\) and \(0<t<1\),
+\[
+  y\ne p+\bigl(\cos((1-t)\theta_x+t\Theta_x),
+               \sin((1-t)\theta_x+t\Theta_x)\bigr),
+\]
+and for distinct \(x,y\in S\) and \(0<s,t<1\), the two open-gap points
+\[
+  p+\bigl(\cos((1-s)\theta_x+s\Theta_x),
+          \sin((1-s)\theta_x+s\Theta_x)\bigr)
+  \quad\text{and}\quad
+  p+\bigl(\cos((1-t)\theta_y+t\Theta_y),
+          \sin((1-t)\theta_y+t\Theta_y)\bigr)
+\]
+are distinct.
+\end{definition}

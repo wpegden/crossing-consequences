@@ -1,0 +1,62 @@
+\begin{helper}
+Let \(p\in\mathbb R^2\), let \(S\subset\mathbb R^2\) be finite, and suppose
+that \(D\) is \(\operatorname{UnitCircleCyclicAngleData}(p,S)\) with successor
+\(\sigma\), starting angles \(\theta_x\), and lifted terminal angles
+\(\Theta_x\).  Then there are carrier sets \(C_x\), relative-interior sets
+\(I_x\), and parametrizations \(\gamma_x:[0,1]\to\mathbb R^2\), indexed by
+\(x\in S\), such that for every \(x\in S\), \(\gamma_x\) is continuous and
+injective, lies on \(\operatorname{UnitCircle}(p)\), starts at \(x\), ends at
+\(\sigma(x)\), and
+\[
+  C_x=\gamma_x([0,1]),\qquad I_x=\gamma_x((0,1)).
+\]
+Moreover no point of \(S\) lies in any \(I_x\), and distinct indices have
+disjoint relative interiors.
+\end{helper}
+\begin{proof}
+Use the angular data supplied by \(\noderef{UnitCircleCyclicAngleData}\).  For
+\(x\in S\), define
+\[
+  \gamma_x(t)=
+  p+\bigl(\cos((1-t)\theta_x+t\Theta_x),
+          \sin((1-t)\theta_x+t\Theta_x)\bigr),
+  \qquad 0\le t\le1.
+\]
+Set \(C_x=\gamma_x([0,1])\) and \(I_x=\gamma_x((0,1))\).  These are exactly
+the carrier and relative interior asserted in the statement.
+
+The map \(t\mapsto (1-t)\theta_x+t\Theta_x\) is continuous, and sine and cosine
+are continuous, so \(\gamma_x\) is continuous.  The same formula, together
+with \(\cos^2 u+\sin^2 u=1\), shows that every point of \(\gamma_x\) has
+distance \(1\) from \(p\), hence lies in \(\operatorname{UnitCircle}(p)\) by
+\(\noderef{UnitCircle}\).  At \(t=0\) the formula gives
+\[
+  p+(\cos\theta_x,\sin\theta_x)=x,
+\]
+and at \(t=1\) it gives
+\[
+  p+(\cos\Theta_x,\sin\Theta_x)=\sigma(x),
+\]
+by the start and terminal endpoint fields of the angular data.
+
+To prove injectivity, suppose \(\gamma_x(s)=\gamma_x(t)\) for
+\(s,t\in[0,1]\).  Subtracting \(p\), the two unit vectors with angles
+\((1-s)\theta_x+s\Theta_x\) and
+\((1-t)\theta_x+t\Theta_x\) are equal.  Therefore the two angles differ by an
+integer multiple of \(2\pi\).  Both angles lie in the closed interval
+\([\theta_x,\Theta_x]\), whose length is strictly less than \(2\pi\) by the
+gap-short field of the angular data.  Hence the multiple is \(0\), so the
+angles are equal.  Since the affine function
+\(u\mapsto (1-u)\theta_x+u\Theta_x\) is strictly increasing by
+\(\theta_x<\Theta_x\), it follows that \(s=t\).
+
+If \(y\in S\) lay in \(I_x\), then \(y=\gamma_x(t)\) for some \(0<t<1\).  This
+is forbidden by the no-\(S\)-in-open-gap field of the angular data.  Likewise,
+if \(z\in I_x\cap I_y\) with \(x\ne y\), then
+\[
+  z=\gamma_x(s)=\gamma_y(t)
+\]
+for some \(0<s,t<1\), contradicting the open-gap-disjointness field of the
+angular data.  Thus no point of \(S\) lies in any relative interior, and
+distinct relative interiors are disjoint.
+\end{proof}

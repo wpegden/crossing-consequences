@@ -84,7 +84,10 @@
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | - | closed |
 | TriangleBoundaryEvenIntersections | proof | - | open |
 | UnitCircle | definition | - | closed |
-| UnitCircleCyclicSuccessorArcs | proof | - | open |
+| UnitCircleCyclicAngleArcRealization | proof | - | open |
+| UnitCircleCyclicAngleData | definition | - | closed |
+| UnitCircleCyclicAngleOrder | proof | - | open |
+| UnitCircleCyclicSuccessorArcs | proof | - | closed |
 | UnitCircleIncidenceCount | definition | - | closed |
 | UnitCircleIncidenceDoubleCount | proof | - | closed |
 | UnitCircleRetainedArcDrawingAssembly | proof | - | closed |
@@ -97,4 +100,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 41/92 closed
+**Summary:** 43/95 closed
