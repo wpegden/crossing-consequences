@@ -64,4 +64,267 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
                             q ∈ (Ξ j).relativeInterior →
                               p = q) := by
 -- BODY
+  let κ := {i : ι // z ∈ openSegment ℝ (a i) (b i)}
+  change
+    ∃ u v : κ → EuclideanSpace ℝ (Fin 2),
+      ∃ Ξ : κ → PolygonalArc,
+        (∀ i : κ,
+          u i ∈ Metric.sphere z r ∧
+            v i ∈ Metric.sphere z r ∧
+              u i ∈ openSegment ℝ (a i.1) z ∧
+                v i ∈ openSegment ℝ z (b i.1) ∧
+                  Metric.closedBall z r ∩ segment ℝ (a i.1) (b i.1) =
+                    segment ℝ (u i) (v i)) ∧
+          (∀ i : κ,
+            (Ξ i).source = u i ∧
+              (Ξ i).target = v i ∧
+                (Ξ i).carrier ⊆ Metric.closedBall z r ∧
+                  (Ξ i).relativeInterior ⊆ Metric.ball z r) ∧
+            (∀ ⦃i j : κ⦄,
+              i ≠ j →
+                ¬ ∃ m n : ℕ,
+                  ∃ (hm : m + 1 < (Ξ i).vertices.length)
+                    (hn : n + 1 < (Ξ j).vertices.length),
+                    ∃ p q : EuclideanSpace ℝ (Fin 2),
+                      p ≠ q ∧
+                        segment ℝ p q ⊆
+                          segment ℝ (Ξ i).vertices[m] (Ξ i).vertices[m + 1] ∩
+                            segment ℝ (Ξ j).vertices[n] (Ξ j).vertices[n + 1]) ∧
+              (∀ ⦃i j k : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                i ≠ j → i ≠ k → j ≠ k →
+                  p ∈ (Ξ i).relativeInterior →
+                    p ∈ (Ξ j).relativeInterior →
+                      p ∈ (Ξ k).relativeInterior → False) ∧
+                (∀ ⦃i j : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                  i ≠ j →
+                    p ∈ (Ξ i).relativeInterior →
+                      p ∈ (Ξ j).relativeInterior →
+                        ∃ m n : ℕ,
+                          ∃ (hm : m + 1 < (Ξ i).vertices.length)
+                            (hn : n + 1 < (Ξ j).vertices.length),
+                            p ∈ segment ℝ (Ξ i).vertices[m] (Ξ i).vertices[m + 1] ∧
+                              p ∈ segment ℝ (Ξ j).vertices[n] (Ξ j).vertices[n + 1] ∧
+                                ¬ ∃ t : ℝ,
+                                  (Ξ j).vertices[n + 1] - (Ξ j).vertices[n] =
+                                    t • ((Ξ i).vertices[m + 1] - (Ξ i).vertices[m])) ∧
+                  (∀ ⦃i j : κ⦄ ⦃p q : EuclideanSpace ℝ (Fin 2)⦄,
+                    i ≠ j →
+                      p ∈ (Ξ i).relativeInterior →
+                        p ∈ (Ξ j).relativeInterior →
+                          q ∈ (Ξ i).relativeInterior →
+                            q ∈ (Ξ j).relativeInterior →
+                              p = q)
+  have hendpoint_ne : ∀ i, a i ≠ b i := by
+    intro i h
+    have hsum : (Sum.inl i : ι ⊕ ι) = Sum.inr i := by
+      apply hdistinct
+      simp [h]
+    cases hsum
+  have ha_outside : ∀ i, r < dist z (a i) := by
+    intro i
+    have hnot : a i ∉ Metric.closedBall z r := by
+      intro hai
+      have hball := hclosed hai
+      have hdist_lt : dist (a i) (0 : EuclideanSpace ℝ (Fin 2)) < 1 := by
+        simpa [Metric.mem_ball] using hball
+      linarith [ha i]
+    have hnot_le : ¬ dist (a i) z ≤ r := by
+      intro hle
+      exact hnot (by simpa [Metric.mem_closedBall] using hle)
+    have hlt : r < dist (a i) z := lt_of_not_ge hnot_le
+    simpa [dist_comm] using hlt
+  have hb_outside : ∀ i, r < dist z (b i) := by
+    intro i
+    have hnot : b i ∉ Metric.closedBall z r := by
+      intro hbi
+      have hball := hclosed hbi
+      have hdist_lt : dist (b i) (0 : EuclideanSpace ℝ (Fin 2)) < 1 := by
+        simpa [Metric.mem_ball] using hball
+      linarith [hb i]
+    have hnot_le : ¬ dist (b i) z ≤ r := by
+      intro hle
+      exact hnot (by simpa [Metric.mem_closedBall] using hle)
+    have hlt : r < dist (b i) z := lt_of_not_ge hnot_le
+    simpa [dist_comm] using hlt
+  have chord_diameter_oriented :
+      ∀ {A B z : EuclideanSpace ℝ (Fin 2)} {ρ : ℝ},
+        A ≠ B →
+          z ∈ openSegment ℝ A B →
+            0 < ρ →
+              ρ < dist z A →
+                ρ < dist z B →
+                  ∃ u v : EuclideanSpace ℝ (Fin 2),
+                    u ∈ Metric.sphere z ρ ∧
+                      v ∈ Metric.sphere z ρ ∧
+                        u ∈ openSegment ℝ A z ∧
+                          v ∈ openSegment ℝ z B ∧
+                            Metric.closedBall z ρ ∩ segment ℝ A B =
+                              segment ℝ u v := by
+    intro A B z ρ hAB hzopen hρpos hρA hρB
+    rw [openSegment_eq_image_lineMap] at hzopen
+    rcases hzopen with ⟨t, ht, hzt⟩
+    subst z
+    have dist_lineMap_lineMap_local :
+        ∀ c₁ c₂ : ℝ,
+          dist (AffineMap.lineMap A B c₁) (AffineMap.lineMap A B c₂) =
+            dist c₁ c₂ * dist A B := by
+      intro c₁ c₂
+      rw [dist_eq_norm, Real.dist_eq, dist_eq_norm]
+      have hvec :
+          AffineMap.lineMap A B c₁ - AffineMap.lineMap A B c₂ =
+            (c₁ - c₂) • (B - A) := by
+        apply PiLp.ext
+        intro k
+        simp [AffineMap.lineMap_apply_module]
+        ring
+      rw [hvec, norm_smul, Real.norm_eq_abs]
+      have hnorm : ‖B - A‖ = ‖A - B‖ := by
+        have hneg : B - A = -(A - B) := by
+          abel
+        rw [hneg, norm_neg]
+      rw [hnorm]
+    let d : ℝ := dist A B
+    have hd_pos : 0 < d := by
+      dsimp [d]
+      exact dist_pos.mpr hAB
+    let ε : ℝ := ρ / d
+    have hεpos : 0 < ε := div_pos hρpos hd_pos
+    have hε_lt_t : ε < t := by
+      dsimp [ε]
+      rw [div_lt_iff₀ hd_pos]
+      have hdist : dist (AffineMap.lineMap A B t) A = t * dist A B := by
+        simpa [Real.dist_eq, abs_of_pos ht.1, mul_comm] using
+          dist_lineMap_lineMap_local t 0
+      simpa [d, hdist] using hρA
+    have hε_lt_one_sub : ε < 1 - t := by
+      dsimp [ε]
+      rw [div_lt_iff₀ hd_pos]
+      have hdist : dist (AffineMap.lineMap A B t) B = (1 - t) * dist A B := by
+        calc
+          dist (AffineMap.lineMap A B t) B =
+              dist (AffineMap.lineMap A B t) (AffineMap.lineMap A B (1 : ℝ)) := by
+            rw [AffineMap.lineMap_apply_one]
+          _ = (1 - t) * dist A B := by
+            rw [dist_lineMap_lineMap_local, Real.dist_eq]
+            have habs : |t - 1| = 1 - t := by
+              rw [abs_of_neg (sub_neg.mpr ht.2)]
+              ring
+            rw [habs]
+      simpa [d, hdist] using hρB
+    let u : EuclideanSpace ℝ (Fin 2) := AffineMap.lineMap A B (t - ε)
+    let v : EuclideanSpace ℝ (Fin 2) := AffineMap.lineMap A B (t + ε)
+    have hε_mul_d : ε * d = ρ := by
+      dsimp [ε, d]
+      exact div_mul_cancel₀ ρ hd_pos.ne'
+    have hdist_left_param : dist (t - ε) t = ε := by
+      rw [Real.dist_eq]
+      have hneg : t - ε - t = -ε := by ring
+      rw [hneg, abs_neg, abs_of_pos hεpos]
+    have hdist_right_param : dist (t + ε) t = ε := by
+      rw [Real.dist_eq]
+      ring_nf
+      exact abs_of_pos hεpos
+    have hu_sphere : u ∈ Metric.sphere (AffineMap.lineMap A B t) ρ := by
+      rw [Metric.mem_sphere]
+      dsimp [u]
+      rw [dist_lineMap_lineMap_local, hdist_left_param, hε_mul_d]
+    have hv_sphere : v ∈ Metric.sphere (AffineMap.lineMap A B t) ρ := by
+      rw [Metric.mem_sphere]
+      dsimp [v]
+      rw [dist_lineMap_lineMap_local, hdist_right_param, hε_mul_d]
+    have hu_open : u ∈ openSegment ℝ A (AffineMap.lineMap A B t) := by
+      rw [openSegment_eq_image_lineMap]
+      refine ⟨(t - ε) / t, ?_, ?_⟩
+      · constructor
+        · exact div_pos (sub_pos.mpr hε_lt_t) ht.1
+        · rw [div_lt_one ht.1]
+          linarith [hεpos]
+      · apply PiLp.ext
+        intro k
+        simp [u, AffineMap.lineMap_apply_module]
+        field_simp [ne_of_gt ht.1]
+        ring
+    have hv_open : v ∈ openSegment ℝ (AffineMap.lineMap A B t) B := by
+      rw [openSegment_eq_image_lineMap]
+      refine ⟨ε / (1 - t), ?_, ?_⟩
+      · have hden_pos : 0 < 1 - t := by linarith
+        constructor
+        · exact div_pos hεpos hden_pos
+        · rw [div_lt_one hden_pos]
+          exact hε_lt_one_sub
+      · apply PiLp.ext
+        intro k
+        simp [v, AffineMap.lineMap_apply_module]
+        have hden : 1 - t ≠ 0 := by linarith
+        apply (mul_left_cancel₀ hden)
+        field_simp [hden]
+        ring
+    have hball_u : u ∈ Metric.closedBall (AffineMap.lineMap A B t) ρ := by
+      rw [Metric.mem_closedBall]
+      exact le_of_eq (by simpa [Metric.mem_sphere] using hu_sphere)
+    have hball_v : v ∈ Metric.closedBall (AffineMap.lineMap A B t) ρ := by
+      rw [Metric.mem_closedBall]
+      exact le_of_eq (by simpa [Metric.mem_sphere] using hv_sphere)
+    have hu_seg : u ∈ segment ℝ A B := by
+      rw [segment_eq_image_lineMap]
+      refine ⟨t - ε, ?_, rfl⟩
+      exact ⟨by linarith, by linarith [ht.2, hεpos]⟩
+    have hv_seg : v ∈ segment ℝ A B := by
+      rw [segment_eq_image_lineMap]
+      refine ⟨t + ε, ?_, rfl⟩
+      exact ⟨by linarith [ht.1, hεpos], by linarith⟩
+    have hsub_uv_ball :
+        segment ℝ u v ⊆ Metric.closedBall (AffineMap.lineMap A B t) ρ :=
+      (convex_closedBall (AffineMap.lineMap A B t) ρ).segment_subset hball_u hball_v
+    have hsub_uv_seg : segment ℝ u v ⊆ segment ℝ A B :=
+      (convex_segment A B).segment_subset hu_seg hv_seg
+    have hinter :
+        Metric.closedBall (AffineMap.lineMap A B t) ρ ∩ segment ℝ A B =
+          segment ℝ u v := by
+      apply Set.Subset.antisymm
+      · rintro y ⟨hyball, hyseg⟩
+        rw [segment_eq_image_lineMap] at hyseg
+        rcases hyseg with ⟨s, hs, rfl⟩
+        rw [segment_eq_image_lineMap]
+        have hdist_le : dist s t ≤ ε := by
+          rw [le_div_iff₀ hd_pos]
+          have h := hyball
+          rw [Metric.mem_closedBall, dist_lineMap_lineMap_local] at h
+          simpa [ε, d, mul_comm] using h
+        have habs : |s - t| ≤ ε := by
+          simpa [Real.dist_eq] using hdist_le
+        have hbounds := abs_sub_le_iff.mp habs
+        have hs_lower : t - ε ≤ s := by linarith
+        have hs_upper : s ≤ t + ε := by linarith
+        let lam : ℝ := (s - (t - ε)) / (2 * ε)
+        refine ⟨lam, ?_, ?_⟩
+        · have hden_pos : 0 < 2 * ε := by positivity
+          constructor
+          · exact div_nonneg (sub_nonneg.mpr hs_lower) hden_pos.le
+          · rw [div_le_iff₀ hden_pos]
+            linarith
+        · apply PiLp.ext
+          intro k
+          simp [lam, u, v, AffineMap.lineMap_apply_module]
+          field_simp [hεpos.ne']
+          ring
+      · intro y hy
+        exact ⟨hsub_uv_ball hy, hsub_uv_seg hy⟩
+    exact ⟨u, v, hu_sphere, hv_sphere, hu_open, hv_open, hinter⟩
+  have hdiameter :
+      ∀ i : κ,
+        ∃ u v : EuclideanSpace ℝ (Fin 2),
+          u ∈ Metric.sphere z r ∧
+            v ∈ Metric.sphere z r ∧
+              u ∈ openSegment ℝ (a i.1) z ∧
+                v ∈ openSegment ℝ z (b i.1) ∧
+                  Metric.closedBall z r ∩ segment ℝ (a i.1) (b i.1) =
+                    segment ℝ u v := by
+    intro i
+    exact chord_diameter_oriented (hendpoint_ne i.1) i.2 hr
+      (ha_outside i.1) (hb_outside i.1)
+  choose u v huv using hdiameter
+  refine ⟨u, v, ?_⟩
+  -- The remaining work is the rectangular replacement and the oriented
+  -- polygonal-arc splice between the already constructed boundary points.
   sorry
