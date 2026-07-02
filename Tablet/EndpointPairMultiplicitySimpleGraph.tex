@@ -1,0 +1,34 @@
+\begin{helper}
+Let \(A\) be a finite set of indices and let
+\(\epsilon:A\to \operatorname{Sym}^{2}(V)\) assign to each index an unordered
+pair of vertices of \(V\).  Suppose that no assigned pair is diagonal, and that
+for every unordered pair \(e\) in the image of \(\epsilon\), at most two indices
+of \(A\) are assigned to \(e\).  Then there is a simple graph \(G\) on \(V\)
+with finite edge set such that the edge set of \(G\) is exactly the image of
+\(\epsilon\), and
+\[
+  |A|/2\le |E(G)|.
+\]
+\end{helper}
+\begin{proof}
+Let \(E=\epsilon(A)\), a finite set of unordered pairs of vertices.  Construct
+\(G\) to be the simple graph whose edges are precisely the non-diagonal members
+of \(E\).  Since every member of \(E\) is the value of \(\epsilon(i)\) for some
+\(i\in A\), and every such assigned pair is non-diagonal by hypothesis, no
+element of \(E\) is diagonal.  Therefore the non-diagonal members of \(E\) are
+exactly \(E\) itself, so the edge set of \(G\) is exactly \(E\).  In particular
+the edge set is finite.
+
+It remains to prove the lower bound.  Partition the finite index set \(A\) into
+the fibers of \(\epsilon\) over the finite image \(E\).  These fibers are
+pairwise disjoint and their union is \(A\), hence
+\[
+  |A|=\sum_{e\in E} |\{i\in A:\epsilon(i)=e\}|.
+\]
+By the multiplicity hypothesis, each summand is at most \(2\).  Thus
+\[
+  |A|\le \sum_{e\in E}2=2|E|.
+\]
+Since \(E\) is the edge set of \(G\), this says \(|A|\le2|E(G)|\).  Dividing
+by \(2\) gives \(|A|/2\le |E(G)|\), as required.
+\end{proof}

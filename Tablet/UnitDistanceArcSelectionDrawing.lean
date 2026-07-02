@@ -1,4 +1,5 @@
 import Tablet.GeometricArcDrawing
+import Tablet.EndpointPairMultiplicitySimpleGraph
 import Tablet.UnitCircle
 import Tablet.UnitCircleIncidenceCount
 import Tablet.UnitCircleIncidenceDoubleCount
