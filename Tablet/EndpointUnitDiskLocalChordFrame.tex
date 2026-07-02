@@ -1,0 +1,108 @@
+\begin{helper}[Local chord frame for a multiple-point disk]
+Let \(K\) be a finite set, let \(z\in\mathbb R^2\), and let
+\(u_i,v_i\in\mathbb R^2\), \(i\in K\).  Assume that
+\(z\in(u_i,v_i)\), that \(u_i\ne v_i\), and that the directed vectors
+\(v_i-z\) are pairwise nonparallel: for \(i\ne j\) there is no real number
+\(c\) with \(v_j-z=c(v_i-z)\).  For any real \(r>0\), there are a map
+\(T:\mathbb R^2\to\mathbb R^2\), slopes \(m_i\in\mathbb R\), and positive
+numbers \(\alpha_i,\beta_i\) such that:
+\[
+  T(0)=z,\qquad T(B(0,r))\subseteq B(z,r),\qquad
+  T(\overline B(0,r))\subseteq \overline B(z,r),
+\]
+\(T\) is injective, the slopes \(m_i\) are pairwise distinct, \(T\) sends
+closed and open segments to the corresponding closed and open segments
+between their images, and scalar dependence of differences reflects through
+\(T\).  With
+\[
+  p(x,y)=(x,y),
+\]
+for each \(i\) one has either
+\[
+  u_i=T(p(-\alpha_i,-m_i\alpha_i)),\qquad
+  v_i=T(p(\beta_i,m_i\beta_i)),
+\]
+or the same two displayed image points occur in the reverse order.
+\end{helper}
+\begin{proof}
+Put \(d_i=v_i-z\).  Since \(z\in(u_i,v_i)\) and \(u_i\ne v_i\), the vector
+\(d_i\) is nonzero.  For each \(i\), the finitely many bad values
+\[
+  \begin{cases}
+    0, & (d_i)_1=0,\\
+    (d_i)_2/(d_i)_1, & (d_i)_1\ne0
+  \end{cases}
+\]
+are avoided by some real number \(t\).  Hence
+\[
+  D_i=(d_i)_2-t(d_i)_1
+\]
+is nonzero for every \(i\).  Choose
+\(s=(|t|+2)^{-1}>0\) and define a linear map
+\[
+  L(x,y)=\bigl(sy,\;s(x+ty)\bigr),\qquad T(p)=z+L(p).
+\]
+The map \(L\), and hence \(T\), is injective: from the first coordinate of
+\(L(p)=L(q)\) we get \(p_2=q_2\), and then the second coordinate gives
+\(p_1=q_1\).
+
+The same coordinate formula gives
+\[
+  \|L(p)\|\le |(L(p))_1|+|(L(p))_2|
+    \le s\bigl(|p_2|+|p_1+tp_2|\bigr)
+    \le s(|t|+2)\|p\|=\|p\|.
+\]
+Thus \(T\) sends \(B(0,r)\) into \(B(z,r)\) and
+\(\overline B(0,r)\) into \(\overline B(z,r)\).  Because \(T\) is affine, it
+sends every closed segment and every open segment to the corresponding segment
+between the images.  If
+\[
+  T(q)-T(p)=c\bigl(T(q')-T(p')\bigr),
+\]
+then
+\[
+  L(q-p)=cL(q'-p')=L(c(q'-p')),
+\]
+and injectivity of \(L\) gives \(q-p=c(q'-p')\).
+
+Define
+\[
+  m_i=\frac{(d_i)_1}{D_i}.
+\]
+If \(m_i=m_j\), cross-multiplication gives
+\((d_i)_1(d_j)_2=(d_j)_1(d_i)_2\).  In the plane this means that \(d_j\) is a
+scalar multiple of \(d_i\): if \((d_i)_1=0\), then the displayed equality and
+\(d_i\ne0\) force \((d_j)_1=0\), and otherwise use the scalar
+\((d_j)_1/(d_i)_1\).  The nonparallel hypothesis therefore forces \(i=j\).
+So the slopes \(m_i\) are pairwise distinct.
+
+For each \(i\), the identity
+\[
+  L(p(\tau,m_i\tau))=\frac{s\tau}{D_i}\,d_i
+\]
+follows by substituting the definition of \(m_i\).  Since
+\(z\in(u_i,v_i)\), there is \(\lambda_i\in(0,1)\) with
+\[
+  z=(1-\lambda_i)u_i+\lambda_i v_i,
+\]
+hence
+\[
+  u_i=z-\frac{\lambda_i}{1-\lambda_i}d_i,\qquad v_i=z+d_i.
+\]
+If \(D_i>0\), take
+\[
+  \alpha_i=\frac{\lambda_i}{1-\lambda_i}\frac{D_i}{s},
+  \qquad
+  \beta_i=\frac{D_i}{s};
+\]
+then both are positive and the displayed formula for \(L\) gives the forward
+orientation.  If \(D_i<0\), take
+\[
+  \alpha_i=\frac{-D_i}{s},
+  \qquad
+  \beta_i=\frac{\lambda_i}{1-\lambda_i}\frac{-D_i}{s};
+\]
+then both are positive and the two displayed points are obtained in the
+reverse order.  These alternatives give the required orientation
+disjunction for every \(i\).
+\end{proof}

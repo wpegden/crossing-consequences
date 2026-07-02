@@ -33,6 +33,7 @@
 | EndpointSidePrefixConstruction | proof | Ordered endpoint side-prefix construction | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAssemblyFromLocalReplacements | proof | Finite assembly from local multiple-point replacements | open |
+| EndpointUnitDiskLocalChordFrame | proof | Local chord frame for a multiple-point disk | closed |
 | EndpointUnitDiskLocalReplacement | proof | Local replacement inside one multiple-point disk | open |
 | EndpointUnitDiskWireConstruction | proof | Endpoint-fixed polygonal filling of the unit disk | closed |
 | EndpointUnitMultiplePointDisks | proof | Isolating the multiple chord-intersection points | closed |
@@ -111,4 +112,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 55/106 closed
+**Summary:** 56/107 closed

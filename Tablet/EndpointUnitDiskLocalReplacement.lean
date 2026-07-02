@@ -1,4 +1,6 @@
 import Tablet.EndpointRectangularWireReplacement
+import Tablet.EndpointUnitChordMultiplePointControl
+import Tablet.EndpointUnitDiskLocalChordFrame
 
 open Classical
 noncomputable section
@@ -593,213 +595,66 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
         have hnorm_sq_lt : ‖p‖ ^ 2 < r ^ 2 := lt_of_le_of_lt hnorm_sq_le hhalf_sq_lt
         have habs : |‖p‖| < |r| := sq_lt_sq.mp hnorm_sq_lt
         simpa [abs_of_nonneg (norm_nonneg p), abs_of_pos hr] using habs
-    have chord_slope_frame :
-        ∃ toWorld : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2),
-          ∃ m : κ → ℝ,
-            Function.Injective m ∧
-              toWorld (0 : EuclideanSpace ℝ (Fin 2)) = z ∧
-                (∀ p : EuclideanSpace ℝ (Fin 2),
-                  p ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r →
-                    toWorld p ∈ Metric.ball z r) ∧
-                  (∀ p : EuclideanSpace ℝ (Fin 2),
-                    p ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) r →
-                      toWorld p ∈ Metric.closedBall z r) ∧
-                    (∀ x y : EuclideanSpace ℝ (Fin 2),
-                      toWorld '' segment ℝ x y =
-                        segment ℝ (toWorld x) (toWorld y)) ∧
-                      (∀ x y : EuclideanSpace ℝ (Fin 2),
-                        toWorld '' openSegment ℝ x y =
-                          openSegment ℝ (toWorld x) (toWorld y)) ∧
-                        (∀ i : κ,
-                          ∃ α β : ℝ,
-                            0 < α ∧
-                              0 < β ∧
-                                ((u i = toWorld (point (-α) (-(m i * α))) ∧
-                                    v i = toWorld (point β (m i * β))) ∨
-                                  (u i = toWorld (point β (m i * β)) ∧
-                                    v i = toWorld (point (-α) (-(m i * α)))))) := by
-      let direction : κ → EuclideanSpace ℝ (Fin 2) := fun i => v i - z
-      have hv_ne_z : ∀ i : κ, v i ≠ z := by
-        intro i hvz
-        have hv_open : v i ∈ openSegment ℝ (u i) (v i) := by
-          simpa [hvz] using huv_center_open i
-        have huv_eq : u i = v i :=
-          (right_mem_openSegment_iff (𝕜 := ℝ) (x := u i) (y := v i)).1 hv_open
-        exact huv_ne i huv_eq
-      have hdirection_ne : ∀ i : κ, direction i ≠ 0 := by
-        intro i hdir
-        exact hv_ne_z i (sub_eq_zero.mp (by simpa [direction] using hdir))
-      let badSlope : κ → ℝ :=
-        fun i =>
-          if h : (direction i) 0 = 0 then 0 else (direction i) 1 / (direction i) 0
-      obtain ⟨t, ht_bad⟩ :=
-        Finset.exists_notMem ((Finset.univ.image badSlope) : Finset ℝ)
-      have hdenom_ne :
-          ∀ i : κ, (direction i) 1 - t * (direction i) 0 ≠ 0 := by
-        intro i hzero
-        by_cases hx : (direction i) 0 = 0
-        · have hy : (direction i) 1 = 0 := by
-            simpa [hx] using hzero
-          have hdir_zero : direction i = 0 := by
-            apply PiLp.ext
-            intro k
-            fin_cases k
-            · exact hx
-            · exact hy
-          exact hdirection_ne i hdir_zero
-        · have ht_eq : t = (direction i) 1 / (direction i) 0 := by
-            field_simp [hx]
-            nlinarith
-          have hmem : badSlope i ∈ (Finset.univ.image badSlope : Finset ℝ) := by
-            exact Finset.mem_image.mpr ⟨i, by simp, rfl⟩
-          exact ht_bad (by simpa [badSlope, hx, ht_eq] using hmem)
-      let s : ℝ := (|t| + 2)⁻¹
-      have hden_pos : 0 < |t| + 2 := by positivity
-      have hs_pos : 0 < s := by
-        dsimp [s]
-        exact inv_pos.mpr hden_pos
-      let frameLin : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2) :=
-        { toFun := fun p => point (s * p 1) (s * (p 0 + t * p 1))
-          map_add' := by
-            intro p q
-            apply PiLp.ext
-            intro k
-            fin_cases k <;> simp [point]
-            all_goals ring
-          map_smul' := by
-            intro c p
-            apply PiLp.ext
-            intro k
-            fin_cases k <;> simp [point]
-            all_goals ring }
-      have hframe_nonexpansive :
-          ∀ p : EuclideanSpace ℝ (Fin 2), ‖frameLin p‖ ≤ ‖p‖ := by
-        intro p
-        have hp0 : |p 0| ≤ ‖p‖ := by
-          have hnormsq := PiLp.norm_sq_eq_of_L2 (fun _ : Fin 2 => ℝ) p
-          have hnormsq' : ‖p‖ ^ 2 = (p 0) ^ 2 + (p 1) ^ 2 := by
-            simpa [EuclideanSpace, Fin.sum_univ_two, sq, Real.norm_eq_abs] using hnormsq
-          have hsq : (p 0) ^ 2 ≤ ‖p‖ ^ 2 := by nlinarith [sq_nonneg (p 1)]
-          have h := sq_le_sq.mp hsq
-          simpa [abs_of_nonneg (norm_nonneg p)] using h
-        have hp1 : |p 1| ≤ ‖p‖ := by
-          have hnormsq := PiLp.norm_sq_eq_of_L2 (fun _ : Fin 2 => ℝ) p
-          have hnormsq' : ‖p‖ ^ 2 = (p 0) ^ 2 + (p 1) ^ 2 := by
-            simpa [EuclideanSpace, Fin.sum_univ_two, sq, Real.norm_eq_abs] using hnormsq
-          have hsq : (p 1) ^ 2 ≤ ‖p‖ ^ 2 := by nlinarith [sq_nonneg (p 0)]
-          have h := sq_le_sq.mp hsq
-          simpa [abs_of_nonneg (norm_nonneg p)] using h
-        have hnorm_le_sum :
-            ‖frameLin p‖ ≤ |(frameLin p) 0| + |(frameLin p) 1| := by
-          let q : EuclideanSpace ℝ (Fin 2) := frameLin p
-          have hnormsq := PiLp.norm_sq_eq_of_L2 (fun _ : Fin 2 => ℝ) q
-          have hnormsq' : ‖q‖ ^ 2 = (q 0) ^ 2 + (q 1) ^ 2 := by
-            simpa [EuclideanSpace, Fin.sum_univ_two, sq, Real.norm_eq_abs] using hnormsq
-          have hsq : ‖q‖ ^ 2 ≤ (|q 0| + |q 1|) ^ 2 := by
-            rw [hnormsq']
-            have h0sq : |q 0| ^ 2 = (q 0) ^ 2 := by rw [sq_abs]
-            have h1sq : |q 1| ^ 2 = (q 1) ^ 2 := by rw [sq_abs]
-            nlinarith [sq_nonneg (|q 0|), sq_nonneg (|q 1|),
-              abs_nonneg (q 0), abs_nonneg (q 1), h0sq, h1sq]
-          have h := sq_le_sq.mp hsq
-          have habs_sum : |(|q 0| + |q 1|)| = |q 0| + |q 1| :=
-            abs_of_nonneg (add_nonneg (abs_nonneg _) (abs_nonneg _))
-          simpa [q, abs_of_nonneg (norm_nonneg q), habs_sum] using h
-        have hsum_le : |(frameLin p) 0| + |(frameLin p) 1| ≤ ‖p‖ := by
-          have hs_nonneg : 0 ≤ s := le_of_lt hs_pos
-          have h₁ : |s * p 1| = s * |p 1| := by
-            rw [abs_mul, abs_of_nonneg hs_nonneg]
-          have h₂ : |s * (p 0 + t * p 1)| = s * |p 0 + t * p 1| := by
-            rw [abs_mul, abs_of_nonneg hs_nonneg]
-          have habs_add : |p 0 + t * p 1| ≤ |p 0| + |t| * |p 1| := by
-            calc
-              |p 0 + t * p 1| ≤ |p 0| + |t * p 1| := abs_add_le _ _
-              _ = |p 0| + |t| * |p 1| := by rw [abs_mul]
-          have hinner :
-              |p 1| + |p 0 + t * p 1| ≤ (|t| + 2) * ‖p‖ := by
-            calc
-              |p 1| + |p 0 + t * p 1| ≤
-                  |p 1| + (|p 0| + |t| * |p 1|) := by
-                exact add_le_add (le_refl _) habs_add
-              _ ≤ ‖p‖ + (‖p‖ + |t| * ‖p‖) := by
-                exact add_le_add hp1
-                  (add_le_add hp0 (mul_le_mul_of_nonneg_left hp1 (abs_nonneg t)))
-              _ = (|t| + 2) * ‖p‖ := by ring
-          have hmain :
-              s * |p 1| + s * |p 0 + t * p 1| ≤
-                s * ((|t| + 2) * ‖p‖) := by
-            rw [← mul_add]
-            exact mul_le_mul_of_nonneg_left hinner hs_nonneg
-          have hsden : s * (|t| + 2) = 1 := by
-            dsimp [s]
-            exact inv_mul_cancel₀ (ne_of_gt hden_pos)
-          have htarget : s * ((|t| + 2) * ‖p‖) = ‖p‖ := by
-            rw [← mul_assoc, hsden, one_mul]
-          calc
-            |(frameLin p) 0| + |(frameLin p) 1| =
-                |s * p 1| + |s * (p 0 + t * p 1)| := by
-              simp [frameLin, point]
-            _ = s * |p 1| + s * |p 0 + t * p 1| := by
-              rw [h₁, h₂]
-            _ ≤ ‖p‖ := hmain.trans_eq htarget
-        exact hnorm_le_sum.trans hsum_le
-      let frame : EuclideanSpace ℝ (Fin 2) →ᵃ[ℝ] EuclideanSpace ℝ (Fin 2) :=
-        { toFun := fun p => z + frameLin p
-          linear := frameLin
-          map_vadd' := by
-            intro p q
-            simp [vadd_eq_add]
-            abel }
-      let toWorld : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) :=
-        fun p => frame p
-      let m : κ → ℝ := fun i => (direction i) 0 / ((direction i) 1 - t * (direction i) 0)
-      have hm_inj : Function.Injective m := by
-        -- The remaining point is the paper's unit-circle chord separation:
-        -- equal values of this true slope make the two chord directions
-        -- parallel in the chosen frame, hence put three distinct labelled
-        -- unit-circle endpoints on one affine line.
-        sorry
-      refine ⟨toWorld, m, hm_inj, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    have hchord_control := EndpointUnitChordMultiplePointControl a b ha hb hdistinct
+    have hv_direction_scalar :
+        ∀ i : κ, ∃ c : ℝ, c ≠ 0 ∧ v i - z = c • (b i.1 - a i.1) := by
+      intro i
+      have hzopen := i.2
+      rw [openSegment_eq_image_lineMap] at hzopen
+      rcases hzopen with ⟨τ, hτ, hzτ⟩
+      have hvopen := huv_right_open i
+      rw [openSegment_eq_image_lineMap] at hvopen
+      rcases hvopen with ⟨σ, hσ, hvσ⟩
+      refine ⟨σ * (1 - τ), ?_, ?_⟩
+      · have hpos : 0 < σ * (1 - τ) := by
+          exact mul_pos hσ.1 (by linarith [hτ.2])
+        exact ne_of_gt hpos
       · apply PiLp.ext
         intro k
-        simp [toWorld, frame, frameLin, point]
-      · intro p hp
-        rw [Metric.mem_ball] at hp ⊢
-        have hp_norm : ‖p‖ < r := by
-          simpa [dist_zero_right] using hp
-        have hdist : dist (toWorld p) z = ‖frameLin p‖ := by
-          rw [dist_eq_norm]
-          congr 1
-          apply PiLp.ext
-          intro k
-          simp [toWorld, frame]
-        rw [hdist]
-        exact lt_of_le_of_lt (hframe_nonexpansive p) hp_norm
-      · intro p hp
-        rw [Metric.mem_closedBall] at hp ⊢
-        have hp_norm : ‖p‖ ≤ r := by
-          simpa [dist_zero_right] using hp
-        have hdist : dist (toWorld p) z = ‖frameLin p‖ := by
-          rw [dist_eq_norm]
-          congr 1
-          apply PiLp.ext
-          intro k
-          simp [toWorld, frame]
-        rw [hdist]
-        exact le_trans (hframe_nonexpansive p) hp_norm
-      · intro x y
-        simpa [toWorld] using image_segment ℝ frame x y
-      · intro x y
-        simpa [toWorld] using image_openSegment ℝ frame x y
-      ·
-        -- With `hdenom_ne`, each selected chord has a nonvertical true
-        -- coordinate direction.  One now extracts the signs of the first
-        -- coordinates of `u i - z` and `v i - z` from `huv_center_open i`;
-        -- those signs give the positive `α, β` and decide whether the
-        -- displayed orientation is forward or reversed.
-        sorry
-    obtain ⟨toWorld, m, hm_inj, hframe_zero, hframe_ball, hframe_closedBall,
-      hframe_segment, hframe_openSegment, hframe_chords⟩ := chord_slope_frame
+        have hzcoord := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p k) hzτ
+        have hvcoord := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p k) hvσ
+        simp [AffineMap.lineMap_apply_module, sub_eq_add_neg] at hzcoord hvcoord ⊢
+        ring_nf at hzcoord hvcoord ⊢
+        have hzscaled :
+            σ * z k =
+              σ * (-(τ * (a i.1) k) + τ * (b i.1) k + (a i.1) k) := by
+          rw [← hzcoord]
+        nlinarith [hvcoord, hzscaled]
+    have hchord_nonscalar :
+        ∀ ⦃i j : κ⦄, i ≠ j →
+          ¬ ∃ c : ℝ, b j.1 - a j.1 = c • (b i.1 - a i.1) := by
+      intro i j hij
+      have hij_base : i.1 ≠ j.1 := by
+        intro hbase
+        exact hij (Subtype.ext hbase)
+      exact hchord_control.2.2.2.2 (i := i.1) (j := j.1) (p := z)
+        hij_base i.2 j.2
+    have hdirection_nonparallel :
+        ∀ ⦃i j : κ⦄, i ≠ j →
+          ¬ ∃ c : ℝ, v j - z = c • (v i - z) := by
+      intro i j hij hparallel
+      rcases hv_direction_scalar i with ⟨ci, hci_ne, hvi⟩
+      rcases hv_direction_scalar j with ⟨cj, hcj_ne, hvj⟩
+      rcases hparallel with ⟨c, hpar⟩
+      apply hchord_nonscalar hij
+      refine ⟨(c * ci) / cj, ?_⟩
+      have hvec : cj • (b j.1 - a j.1) = (c * ci) • (b i.1 - a i.1) := by
+        calc
+          cj • (b j.1 - a j.1) = v j - z := hvj.symm
+          _ = c • (v i - z) := hpar
+          _ = c • (ci • (b i.1 - a i.1)) := by rw [hvi]
+          _ = (c * ci) • (b i.1 - a i.1) := by rw [mul_smul]
+      apply PiLp.ext
+      intro k
+      have hcoord := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p k) hvec
+      simp [sub_eq_add_neg] at hcoord ⊢
+      field_simp [hcj_ne]
+      nlinarith
+    obtain ⟨toWorld, m, htoWorld_inj, hm_inj, hframe_zero, hframe_ball,
+      hframe_closedBall, hframe_segment, hframe_openSegment, hframe_reflect,
+      hframe_chords⟩ :=
+        EndpointUnitDiskLocalChordFrame z r hr u v huv_center_open huv_ne
+          hdirection_nonparallel
     choose α β hαβ using hframe_chords
     have hα_pos : ∀ i : κ, 0 < α i := fun i => (hαβ i).1
     have hβ_pos : ∀ i : κ, 0 < β i := fun i => (hαβ i).2.1
