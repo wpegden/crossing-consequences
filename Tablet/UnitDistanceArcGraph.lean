@@ -4,6 +4,7 @@ import Tablet.UnitCircle
 import Tablet.UnitCircleIncidenceCount
 import Tablet.UnitCircleIncidenceDoubleCount
 import Tablet.UnitCirclesIntersectionsAtMostTwo
+import Tablet.UnitDistanceArcSelectionDrawing
 import Tablet.unitDist
 
 open Classical
@@ -16,4 +17,8 @@ lemma UnitDistanceArcGraph (P : Finset (EuclideanSpace ℝ (Fin 2))) :
       (unitDist P : ℝ) - (P.card : ℝ) ≤ (G.edgeFinset.card : ℝ) ∧
         (CrossingNumber G : ℝ) ≤ 2 * (P.card : ℝ) ^ 2 := by
 -- BODY
-  sorry
+  rcases UnitDistanceArcSelectionDrawing P with ⟨G, hGfin, D, hedge, hlocal⟩
+  letI := hGfin
+  rcases PolygonalReplacementForGeometricArcs G D with ⟨_D', _hcard, hcross⟩
+  refine ⟨G, hGfin, hedge, ?_⟩
+  exact (Nat.cast_le.mpr hcross).trans hlocal

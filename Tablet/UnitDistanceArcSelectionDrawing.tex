@@ -1,0 +1,102 @@
+\begin{helper}
+For every finite set \(P\subset\mathbb{R}^2\), there are a finite simple graph
+\(G\) with vertex set \(P\), a finite geometric-arc drawing \(D\) of \(G\) in
+the sense of \(\noderef{GeometricArcDrawing}\), and, writing
+\(u=\operatorname{unitDist}(P)\), \(n=|P|\), \(e=|E(G)|\), and
+\(N=D.\operatorname{localPairCount}\), one has
+\[
+  e\ge u-n
+  \qquad\text{and}\qquad
+  N\le 2n^2 .
+\]
+\end{helper}
+\begin{proof}
+For \(p\in P\), let \(C_p=\operatorname{UnitCircle}(p)\), as in
+\(\noderef{UnitCircle}\), and put
+\[
+  r_p=|P\cap C_p|.
+\]
+The definition of \(\noderef{UnitCircleIncidenceCount}\) says that
+\(\sum_{p\in P}r_p\) is the ordered incidence count between the points of \(P\)
+and the unit circles centered at points of \(P\).  By
+\(\noderef{UnitCircleIncidenceDoubleCount}\), this count is
+\[
+  \sum_{p\in P}r_p=2\operatorname{unitDist}(P)=2u,
+\]
+where \(u\) is the unordered unit-distance count defined in
+\(\noderef{unitDist}\).
+
+For every \(p\) with \(r_p\ge3\), list the finite set \(P\cap C_p\) in cyclic
+order around the circle \(C_p\).  Between each point and its cyclic successor,
+choose the closed circular arc on \(C_p\) whose relative interior contains no
+point of \(P\cap C_p\).  Discard all circles with \(r_p\le2\).  Let \(A\) be
+the total number of chosen arcs.  A retained circle contributes exactly \(r_p\)
+arcs, while each discarded circle contributes at most \(2\) to the incidence
+sum.  Hence
+\[
+  A=\sum_{p:r_p\ge3}r_p
+    \ge \sum_{p\in P}r_p-2|P|
+    =2u-2n .
+\]
+
+The chosen arcs define a multigraph on vertex set \(P\): the endpoints of each
+arc are its two consecutive points of \(P\cap C_p\).  There are no loops,
+because consecutive points in the cyclic listing are distinct.  Fix two
+distinct vertices \(a,b\in P\).  If a chosen arc has endpoints \(a\) and \(b\)
+and lies on the circle centered at \(p\), then \(a,b\in C_p\).  Equivalently,
+\(p\in C_a\cap C_b\).  Since \(a\ne b\),
+\(\noderef{UnitCirclesIntersectionsAtMostTwo}\) says that there are at most two
+possible centers \(p\).  Therefore at most two chosen arcs have any fixed
+unordered pair of endpoints.  Keep one representative arc for each endpoint
+pair that occurs, and discard the remaining representatives.  The resulting
+object is a finite simple graph \(G\) on vertex set \(P\).  Because every edge
+of \(G\) represents at most two of the original chosen arcs,
+\[
+  e=|E(G)|\ge A/2\ge u-n .
+\]
+
+Use the representative arcs to define a geometric-arc drawing \(D\) of \(G\).
+The vertex placement sends a vertex of the subtype \(P\) to the corresponding
+point of \(\mathbb{R}^2\), so it is injective.  Each edge is assigned its kept
+closed circular arc, with source and target the two endpoint vertices, so the
+endpoint field of \(\noderef{GeometricArcDrawing}\) holds.  The assigned arc is
+a simple circular arc because it is one of the two arcs between cyclically
+consecutive points on a circle, and its relative interior contains no point of
+\(P\cap C_p\).  Thus no vertex of \(G\), all of which are points of \(P\), lies
+in the relative interior of that edge arc.
+
+The remaining drawing hypotheses also hold.  Two arcs on the same circle have
+disjoint relative interiors, since they join cyclically consecutive points in
+the same cyclic list.  Two arcs on distinct unit circles cannot share a
+nondegenerate subarc: by \(\noderef{UnitCirclesIntersectionsAtMostTwo}\), two
+distinct unit circles have at most two common points, whereas a nondegenerate
+subarc contains infinitely many points.  The interior intersection set is
+finite because it is contained in the finite union, over unordered pairs of
+distinct centers in \(P\), of the finite sets \(C_p\cap C_q\).  Taking that
+finite set as the recorded intersection set, and taking the local pair-count
+to be the sum required in \(\noderef{GeometricArcDrawing}\), gives a finite
+geometric-arc drawing \(D\).
+
+It remains to bound \(N=D.\operatorname{localPairCount}\).  At an interior
+intersection point \(x\), suppose \(r_x\) representative arc interiors contain
+\(x\).  No two of those arcs lie on the same unit circle, because arcs on one
+circle have disjoint relative interiors.  Thus each unordered pair of arcs
+through \(x\) determines an unordered pair of distinct centers
+\(\{p,q\}\subset P\) such that \(x\in C_p\cap C_q\).  For a fixed unordered
+pair of centers, \(\noderef{UnitCirclesIntersectionsAtMostTwo}\) gives at most
+two common points of the two circles, and at any one such point there is at
+most one representative arc from each of the two circles passing through it.
+Consequently the local pairs counted by \(N\) inject into the set of pairs
+consisting of an unordered pair of centers from \(P\) and one of the at most
+two intersection points of their unit circles.  Hence
+\[
+  N\le 2\binom n2 .
+\]
+For every natural number \(n\), \(2\binom n2=n(n-1)\).  After coercing to real
+numbers, \(n\ge0\) and \(n-1\le n\), so
+\[
+  2\binom n2=n(n-1)\le n^2\le 2n^2 .
+\]
+Combining the two displayed inequalities gives \(N\le2n^2\), completing the
+construction of \(G\) and \(D\).
+\end{proof}
