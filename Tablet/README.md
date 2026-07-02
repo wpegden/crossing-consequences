@@ -87,7 +87,7 @@
 | UnitCircleCyclicSuccessorArcs | proof | - | open |
 | UnitCircleIncidenceCount | definition | - | closed |
 | UnitCircleIncidenceDoubleCount | proof | - | closed |
-| UnitCircleRetainedArcDrawingAssembly | proof | - | open |
+| UnitCircleRetainedArcDrawingAssembly | proof | - | closed |
 | UnitCircleRetainedArcEndpointQuotient | proof | - | open |
 | UnitCircleRetainedArcQuotientDrawing | proof | - | closed |
 | UnitCircleRetainedIncidenceLowerBound | proof | - | closed |
@@ -97,4 +97,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 40/92 closed
+**Summary:** 41/92 closed

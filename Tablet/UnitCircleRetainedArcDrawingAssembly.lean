@@ -401,4 +401,179 @@ lemma UnitCircleRetainedArcDrawingAssembly
       localPairCount_eq := by
         rfl }
   refine ⟨D, ?_⟩
-  sorry
+  let incident : EuclideanSpace ℝ (Fin 2) → Finset G.edgeFinset := fun p =>
+    (Finset.univ : Finset G.edgeFinset).filter
+      (fun e => p ∈ arcInterior (rep e))
+  have edge_eq_of_same_center_of_mem :
+      ∀ {e₁ e₂ : G.edgeFinset} {p : EuclideanSpace ℝ (Fin 2)},
+        center (rep e₁) = center (rep e₂) →
+          p ∈ arcInterior (rep e₁) →
+            p ∈ arcInterior (rep e₂) → e₁ = e₂ := by
+    intro e₁ e₂ p hc hp₁ hp₂
+    by_contra he
+    have hdisj := h_same_center_disjoint (rep e₁) (rep_mem e₁)
+      (rep e₂) (rep_mem e₂) hc (rep_ne_of_edge_ne he)
+    have hpBoth : p ∈ arcInterior (rep e₁) ∩ arcInterior (rep e₂) :=
+      ⟨hp₁, hp₂⟩
+    simpa [hdisj] using hpBoth
+  have centers_distinct_of_local_pair :
+      ∀ {e₁ e₂ : G.edgeFinset} {p : EuclideanSpace ℝ (Fin 2)},
+        e₁ ≠ e₂ →
+          p ∈ arcInterior (rep e₁) →
+            p ∈ arcInterior (rep e₂) →
+              (center (rep e₁) : EuclideanSpace ℝ (Fin 2)) ≠
+                (center (rep e₂) : EuclideanSpace ℝ (Fin 2)) := by
+    intro e₁ e₂ p he hp₁ hp₂ hcenters
+    apply he
+    exact edge_eq_of_same_center_of_mem
+      (Subtype.ext hcenters) hp₁ hp₂
+  let localOrdered :
+      Finset (Sigma fun _p : EuclideanSpace ℝ (Fin 2) =>
+        G.edgeFinset × G.edgeFinset) :=
+    allIntersectionPoints.sigma (fun p => (incident p).offDiag)
+  let centerIntersectionFinset : P × P →
+      Finset (EuclideanSpace ℝ (Fin 2)) := fun cp =>
+    if h : cp.1 = cp.2 then
+      ∅
+    else
+      ((UnitCirclesIntersectionsAtMostTwo
+        (cp.1 : EuclideanSpace ℝ (Fin 2))
+        (cp.2 : EuclideanSpace ℝ (Fin 2))
+        (by
+          intro hval
+          exact h (Subtype.ext hval))).1).toFinset
+  let centerPointFinset :
+      Finset (Sigma fun _cp : P × P => EuclideanSpace ℝ (Fin 2)) :=
+    (Finset.univ : Finset (P × P)).sigma centerIntersectionFinset
+  let centerPoint :
+      (Sigma fun _p : EuclideanSpace ℝ (Fin 2) =>
+        G.edgeFinset × G.edgeFinset) →
+        (Sigma fun _cp : P × P => EuclideanSpace ℝ (Fin 2)) := fun x =>
+    ⟨(center (rep x.2.1), center (rep x.2.2)), x.1⟩
+  have choose_le_offDiag_card :
+      ∀ s : Finset G.edgeFinset, Nat.choose s.card 2 ≤ s.offDiag.card := by
+    intro s
+    have hcard :
+        s.card * s.card - s.card = s.card * (s.card - 1) := by
+      rw [Nat.mul_sub_left_distrib, mul_one]
+    rw [Finset.offDiag_card, hcard, Nat.choose_two_right]
+    exact Nat.div_le_self _ _
+  have h_local_le_ordered : D.localPairCount ≤ localOrdered.card := by
+    rw [D.localPairCount_eq]
+    change
+      allIntersectionPoints.sum (fun p =>
+        Nat.choose (incident p).card 2) ≤ localOrdered.card
+    rw [Finset.card_sigma]
+    exact Finset.sum_le_sum (by
+      intro p hp
+      exact choose_le_offDiag_card (incident p))
+  have h_centerPoint_maps :
+      Set.MapsTo centerPoint (localOrdered : Set
+        (Sigma fun _p : EuclideanSpace ℝ (Fin 2) =>
+          G.edgeFinset × G.edgeFinset)) centerPointFinset := by
+    intro x hx
+    have hx' := (Finset.mem_sigma.mp hx).2
+    have hxedges := (Finset.mem_offDiag.mp hx')
+    have hp₁ : x.1 ∈ arcInterior (rep x.2.1) := by
+      simpa [incident] using hxedges.1
+    have hp₂ : x.1 ∈ arcInterior (rep x.2.2) := by
+      simpa [incident] using hxedges.2.1
+    have hcenters :
+        (center (rep x.2.1) : EuclideanSpace ℝ (Fin 2)) ≠
+          (center (rep x.2.2) : EuclideanSpace ℝ (Fin 2)) :=
+      centers_distinct_of_local_pair hxedges.2.2 hp₁ hp₂
+    have hcentersSubtype :
+        center (rep x.2.1) ≠ center (rep x.2.2) := by
+      intro h
+      exact hcenters (congrArg Subtype.val h)
+    have hpCircle :
+        x.1 ∈ UnitCircle
+            (center (rep x.2.1) : EuclideanSpace ℝ (Fin 2)) ∧
+          x.1 ∈ UnitCircle
+            (center (rep x.2.2) : EuclideanSpace ℝ (Fin 2)) :=
+      ⟨interior_circle (rep x.2.1) (rep_mem x.2.1) hp₁,
+        interior_circle (rep x.2.2) (rep_mem x.2.2) hp₂⟩
+    have hpFinset :
+        x.1 ∈ ((UnitCirclesIntersectionsAtMostTwo
+          (center (rep x.2.1) : EuclideanSpace ℝ (Fin 2))
+          (center (rep x.2.2) : EuclideanSpace ℝ (Fin 2))
+          hcenters).1).toFinset :=
+      (Set.Finite.mem_toFinset
+        ((UnitCirclesIntersectionsAtMostTwo
+          (center (rep x.2.1) : EuclideanSpace ℝ (Fin 2))
+          (center (rep x.2.2) : EuclideanSpace ℝ (Fin 2))
+          hcenters).1)).mpr hpCircle
+    simpa [centerPointFinset, centerPoint, centerIntersectionFinset,
+      hcentersSubtype] using hpFinset
+  have h_centerPoint_inj :
+      Set.InjOn centerPoint (localOrdered : Set
+        (Sigma fun _p : EuclideanSpace ℝ (Fin 2) =>
+          G.edgeFinset × G.edgeFinset)) := by
+    intro x hx y hy hxy
+    have hxedges := Finset.mem_offDiag.mp (Finset.mem_sigma.mp hx).2
+    have hyedges := Finset.mem_offDiag.mp (Finset.mem_sigma.mp hy).2
+    have hx₁ : x.1 ∈ arcInterior (rep x.2.1) := by
+      simpa [incident] using hxedges.1
+    have hx₂ : x.1 ∈ arcInterior (rep x.2.2) := by
+      simpa [incident] using hxedges.2.1
+    have hy₁ : y.1 ∈ arcInterior (rep y.2.1) := by
+      simpa [incident] using hyedges.1
+    have hy₂ : y.1 ∈ arcInterior (rep y.2.2) := by
+      simpa [incident] using hyedges.2.1
+    have hxy_parts := Sigma.ext_iff.mp hxy
+    have hcenters₁ :
+        center (rep x.2.1) = center (rep y.2.1) := by
+      exact congrArg Prod.fst hxy_parts.1
+    have hcenters₂ :
+        center (rep x.2.2) = center (rep y.2.2) := by
+      exact congrArg Prod.snd hxy_parts.1
+    have hp : x.1 = y.1 := eq_of_heq hxy_parts.2
+    have he₁ : x.2.1 = y.2.1 := by
+      exact edge_eq_of_same_center_of_mem hcenters₁ hx₁ (by
+        simpa [← hp] using hy₁)
+    have he₂ : x.2.2 = y.2.2 := by
+      exact edge_eq_of_same_center_of_mem hcenters₂ hx₂ (by
+        simpa [← hp] using hy₂)
+    exact Sigma.ext hp (heq_of_eq (Prod.ext he₁ he₂))
+  have h_ordered_le_center :
+      localOrdered.card ≤ centerPointFinset.card :=
+    Finset.card_le_card_of_injOn centerPoint h_centerPoint_maps
+      h_centerPoint_inj
+  have h_center_card : centerPointFinset.card ≤ 2 * P.card ^ 2 := by
+    rw [Finset.card_sigma]
+    calc
+      (∑ cp ∈ (Finset.univ : Finset (P × P)),
+          (centerIntersectionFinset cp).card)
+          ≤ ∑ _cp ∈ (Finset.univ : Finset (P × P)), 2 := by
+            exact Finset.sum_le_sum (by
+              intro cp hcp
+              by_cases h : cp.1 = cp.2
+              · simp [centerIntersectionFinset, h]
+              · have hval :
+                    (cp.1 : EuclideanSpace ℝ (Fin 2)) ≠
+                      (cp.2 : EuclideanSpace ℝ (Fin 2)) := by
+                  intro hval
+                  exact h (Subtype.ext hval)
+                let S : Set (EuclideanSpace ℝ (Fin 2)) :=
+                  {x | x ∈ UnitCircle
+                      (cp.1 : EuclideanSpace ℝ (Fin 2)) ∧
+                    x ∈ UnitCircle
+                      (cp.2 : EuclideanSpace ℝ (Fin 2))}
+                have hSfin : S.Finite :=
+                  (UnitCirclesIntersectionsAtMostTwo
+                    (cp.1 : EuclideanSpace ℝ (Fin 2))
+                    (cp.2 : EuclideanSpace ℝ (Fin 2)) hval).1
+                have hSncard : S.ncard ≤ 2 :=
+                  (UnitCirclesIntersectionsAtMostTwo
+                    (cp.1 : EuclideanSpace ℝ (Fin 2))
+                    (cp.2 : EuclideanSpace ℝ (Fin 2)) hval).2
+                have hScard : hSfin.toFinset.card ≤ 2 := by
+                  rw [← Set.ncard_eq_toFinset_card S hSfin]
+                  exact hSncard
+                simpa [centerIntersectionFinset, h, S] using hScard)
+      _ = 2 * P.card ^ 2 := by
+        simp [Fintype.card_prod, Fintype.card_coe, pow_two]
+        omega
+  have h_nat : D.localPairCount ≤ 2 * P.card ^ 2 :=
+    h_local_le_ordered.trans (h_ordered_le_center.trans h_center_card)
+  exact_mod_cast h_nat

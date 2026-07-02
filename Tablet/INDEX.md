@@ -86,7 +86,7 @@
 | UnitCircleCyclicSuccessorArcs | helper | proof | open | - | - | UnitCircle |
 | UnitCircleIncidenceCount | definition | definition | closed | - | - | UnitCircle |
 | UnitCircleIncidenceDoubleCount | lemma | proof | closed | - | - | UnitCircle, UnitCircleIncidenceCount, unitDist |
-| UnitCircleRetainedArcDrawingAssembly | helper | proof | open | - | - | GeometricArcDrawing, UnitCircle, UnitCirclesIntersectionsAtMostTwo |
+| UnitCircleRetainedArcDrawingAssembly | helper | proof | closed | - | - | GeometricArcDrawing, UnitCircle, UnitCirclesIntersectionsAtMostTwo |
 | UnitCircleRetainedArcEndpointQuotient | helper | proof | open | - | - | UnitCircle, UnitCircleCyclicSuccessorArcs, UnitCirclesIntersectionsAtMostTwo |
 | UnitCircleRetainedArcQuotientDrawing | helper | proof | closed | - | - | GeometricArcDrawing, UnitCircle, UnitCircleRetainedArcDrawingAssembly, UnitCircleRetainedArcEndpointQuotient, UnitCirclesIntersectionsAtMostTwo |
 | UnitCircleRetainedIncidenceLowerBound | helper | proof | closed | - | - | UnitCircle, UnitCircleIncidenceCount, UnitCircleIncidenceDoubleCount, unitDist |
@@ -96,4 +96,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 92 nodes | **Closed:** 40 | **Open:** 52
+**Total:** 92 nodes | **Closed:** 41 | **Open:** 51
