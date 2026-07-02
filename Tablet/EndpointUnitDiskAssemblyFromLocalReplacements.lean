@@ -1,4 +1,5 @@
 import Tablet.EndpointUnitChordMultiplePointControl
+import Tablet.EndpointUnitDiskChordEndpointParameters
 import Tablet.EndpointUnitDiskChordCenterParameterList
 import Tablet.EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord
 import Tablet.EndpointUnitDiskLocalPiecesSameCenter
@@ -155,4 +156,147 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
     @EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord ι _ a b T r hmiss
   have hlocalSameCenter :=
     @EndpointUnitDiskLocalPiecesSameCenter T r hdisjoint
+  choose centerParams hcenterParams using hcenterParameterList
+  have hcenterParams_nodup : ∀ i, (centerParams i).Nodup := by
+    intro i
+    exact (hcenterParams i).1
+  have hcenterParams_sorted : ∀ i, (centerParams i).SortedLT := by
+    intro i
+    exact (hcenterParams i).2.1
+  have hcenterParams_mem :
+      ∀ i t,
+        t ∈ centerParams i ↔
+          0 < t ∧ t < 1 ∧ AffineMap.lineMap (a i) (b i) t ∈ T := by
+    intro i
+    exact (hcenterParams i).2.2.1
+  have hcenterParams_open :
+      ∀ i t,
+        t ∈ centerParams i →
+          AffineMap.lineMap (a i) (b i) t ∈ openSegment ℝ (a i) (b i) := by
+    intro i
+    exact (hcenterParams i).2.2.2
+  let centerOfParam :
+      ∀ i, {t : ℝ // t ∈ centerParams i} → EuclideanSpace ℝ (Fin 2) :=
+    fun i t => AffineMap.lineMap (a i) (b i) t.1
+  have hcenterOfParam_T :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}), centerOfParam i t ∈ T := by
+    intro i t
+    exact ((hcenterParams_mem i t.1).1 t.2).2.2
+  have hcenterOfParam_bounds :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}), 0 < t.1 ∧ t.1 < 1 := by
+    intro i t
+    have ht := (hcenterParams_mem i t.1).1 t.2
+    exact ⟨ht.1, ht.2.1⟩
+  have hcenterOfParam_open :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}),
+        centerOfParam i t ∈ openSegment ℝ (a i) (b i) := by
+    intro i t
+    exact hcenterParams_open i t.1 t.2
+  have hlocalAtParam :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}),
+        ∃ u v :
+            {j : ι // centerOfParam i t ∈ openSegment ℝ (a j) (b j)} →
+              EuclideanSpace ℝ (Fin 2),
+          ∃ Ξ :
+              {j : ι // centerOfParam i t ∈ openSegment ℝ (a j) (b j)} →
+                PolygonalArc,
+            (∀ j : {j : ι // centerOfParam i t ∈ openSegment ℝ (a j) (b j)},
+              u j ∈ Metric.sphere (centerOfParam i t) (r (centerOfParam i t)) ∧
+                v j ∈ Metric.sphere (centerOfParam i t) (r (centerOfParam i t)) ∧
+                  u j ∈ openSegment ℝ (a j.1) (centerOfParam i t) ∧
+                    v j ∈ openSegment ℝ (centerOfParam i t) (b j.1) ∧
+                      Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) ∩
+                          segment ℝ (a j.1) (b j.1) =
+                        segment ℝ (u j) (v j)) ∧
+              (∀ j : {j : ι // centerOfParam i t ∈ openSegment ℝ (a j) (b j)},
+                (Ξ j).source = u j ∧
+                  (Ξ j).target = v j ∧
+                    (Ξ j).carrier ⊆
+                      Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) ∧
+                      (Ξ j).relativeInterior ⊆
+                        Metric.ball (centerOfParam i t) (r (centerOfParam i t))) := by
+    intro i t
+    rcases hlocal (centerOfParam i t) (hcenterOfParam_T i t) with
+      ⟨u, v, Ξ, hboundary, harc, _hfamily⟩
+    exact ⟨u, v, Ξ, hboundary, harc⟩
+  choose localU localV localXi hlocalAtParam_spec using hlocalAtParam
+  let incidentAtParam :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}),
+        {j : ι // centerOfParam i t ∈ openSegment ℝ (a j) (b j)} :=
+    fun i t => ⟨i, hcenterOfParam_open i t⟩
+  let entryPoint :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}), EuclideanSpace ℝ (Fin 2) :=
+    fun i t => localU i t (incidentAtParam i t)
+  let exitPoint :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}), EuclideanSpace ℝ (Fin 2) :=
+    fun i t => localV i t (incidentAtParam i t)
+  let localArcAtParam :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}), PolygonalArc :=
+    fun i t => localXi i t (incidentAtParam i t)
+  have hentry_exit_local :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}),
+        entryPoint i t ∈ Metric.sphere (centerOfParam i t) (r (centerOfParam i t)) ∧
+          exitPoint i t ∈ Metric.sphere (centerOfParam i t) (r (centerOfParam i t)) ∧
+            entryPoint i t ∈ openSegment ℝ (a i) (centerOfParam i t) ∧
+              exitPoint i t ∈ openSegment ℝ (centerOfParam i t) (b i) ∧
+                Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) ∩
+                    segment ℝ (a i) (b i) =
+                  segment ℝ (entryPoint i t) (exitPoint i t) := by
+    intro i t
+    simpa [entryPoint, exitPoint, incidentAtParam] using
+      (hlocalAtParam_spec i t).1 (incidentAtParam i t)
+  have hlocalArcAtParam_props :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}),
+        (localArcAtParam i t).source = entryPoint i t ∧
+          (localArcAtParam i t).target = exitPoint i t ∧
+            (localArcAtParam i t).carrier ⊆
+              Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) ∧
+              (localArcAtParam i t).relativeInterior ⊆
+                Metric.ball (centerOfParam i t) (r (centerOfParam i t)) := by
+    intro i t
+    simpa [localArcAtParam, entryPoint, exitPoint, incidentAtParam] using
+      (hlocalAtParam_spec i t).2 (incidentAtParam i t)
+  have hentryExitParameters :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}),
+        (∃ s : ℝ, 0 < s ∧ s < t.1 ∧
+          entryPoint i t = AffineMap.lineMap (a i) (b i) s) ∧
+          (∃ s : ℝ, t.1 < s ∧ s < 1 ∧
+            exitPoint i t = AffineMap.lineMap (a i) (b i) s) := by
+    intro i t
+    have hbounds := hcenterOfParam_bounds i t
+    have hends := hentry_exit_local i t
+    exact EndpointUnitDiskChordEndpointParameters
+      (A := a i) (B := b i) (z := centerOfParam i t)
+      (u := entryPoint i t) (v := exitPoint i t) (t := t.1)
+      (by rfl) hbounds.1 hbounds.2 hends.2.2.1 hends.2.2.2.1
+  let orderedLocalArcs : ∀ i, List PolygonalArc :=
+    fun i => (centerParams i).attach.map (fun t => localArcAtParam i t)
+  have horderedLocalArcs_length :
+      ∀ i, (orderedLocalArcs i).length = (centerParams i).length := by
+    intro i
+    simp [orderedLocalArcs]
+  have horderedLocalArcs_mem :
+      ∀ i Γ, Γ ∈ orderedLocalArcs i →
+        ∃ t : {t : ℝ // t ∈ centerParams i},
+          localArcAtParam i t = Γ ∧
+            Γ.source = entryPoint i t ∧
+              Γ.target = exitPoint i t ∧
+                Γ.carrier ⊆
+                  Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) ∧
+                  Γ.relativeInterior ⊆
+                    Metric.ball (centerOfParam i t) (r (centerOfParam i t)) := by
+    intro i Γ hΓ
+    rcases List.mem_map.mp hΓ with ⟨t, _ht, htΓ⟩
+    refine ⟨t, htΓ, ?_⟩
+    rw [← htΓ]
+    exact hlocalArcAtParam_props i t
+  let orderedLocalVertexBlocks :
+      ∀ i, List (List (EuclideanSpace ℝ (Fin 2))) :=
+    fun i => (centerParams i).attach.map (fun t => (localArcAtParam i t).vertices)
+  have horderedLocalVertexBlocks_nontrivial :
+      ∀ i V, V ∈ orderedLocalVertexBlocks i → 2 ≤ V.length := by
+    intro i V hV
+    rcases List.mem_map.mp hV with ⟨t, _ht, htV⟩
+    rw [← htV]
+    exact (localArcAtParam i t).length_ge_two
   sorry

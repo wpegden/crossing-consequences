@@ -1,0 +1,34 @@
+\begin{helper}[Chord parameters for local disk endpoints]
+Let \(A,B\in\mathbb R^2\), let \(0<t<1\), and put
+\(z=(1-t)A+tB\).  If \(u\) lies in the open segment from \(A\) to
+\(z\), and \(v\) lies in the open segment from \(z\) to \(B\), then there
+are parameters \(s_u,s_v\) on the original chord \(AB\) such that
+\[
+  0<s_u<t,\qquad u=(1-s_u)A+s_uB,
+\]
+and
+\[
+  t<s_v<1,\qquad v=(1-s_v)A+s_vB.
+\]
+\end{helper}
+\begin{proof}
+Since \(u\in (A,z)\), there is a number \(\theta\) with
+\(0<\theta<1\) and \(u=(1-\theta)A+\theta z\).  Substituting
+\(z=(1-t)A+tB\) gives
+\[
+u=(1-\theta)A+\theta((1-t)A+tB)
+  =(1-\theta t)A+(\theta t)B.
+\]
+Because \(0<\theta<1\) and \(0<t\), the parameter
+\(s_u=\theta t\) satisfies \(0<s_u<t\).
+
+Similarly, since \(v\in (z,B)\), there is \(0<\theta<1\) with
+\(v=(1-\theta)z+\theta B\).  Substituting \(z=(1-t)A+tB\) gives
+\[
+v=(1-\theta)((1-t)A+tB)+\theta B
+  =(1-(t+\theta(1-t)))A+(t+\theta(1-t))B.
+\]
+As \(t<1\) and \(0<\theta<1\), the parameter
+\(s_v=t+\theta(1-t)\) satisfies \(t<s_v<1\).  These are the required
+parameters on the original chord.
+\end{proof}
