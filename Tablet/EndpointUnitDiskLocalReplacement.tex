@@ -26,39 +26,114 @@ points, one on \((a_i,z)\) and one on \((z,b_i)\); call them \(u_i\) and
 \(v_i\).  Convexity of the closed ball gives
 \(\overline B(z,r)\cap[a_i,b_i]=[u_i,v_i]\).
 
-Translate \(z\) to the origin and rotate coordinates.  Because \(K_z\) is
-finite and no two different chords through \(z\) have the same supporting
-line, we may choose the rotation so that none of those lines is vertical.
-The assertion that two such supporting lines cannot coincide follows from
-the unit-circle hypotheses and the labelled endpoint injectivity: a line
-meets the unit circle in at most two points, so two chords on the same line
-with \(z\) in their interiors would have the same two boundary endpoints.
+Choose an affine isometric coordinate system sending \(z\) to the origin.
+Because \(K_z\) is finite and no two different chords through \(z\) have the
+same supporting line, we may rotate the coordinates so that none of those
+finitely many supporting lines is vertical.  The assertion that two such
+supporting lines cannot coincide follows from the unit-circle hypotheses and
+the labelled endpoint injectivity: a line meets the unit circle in at most two
+points, so two chords on the same line with \(z\) in their interiors would
+have the same two boundary endpoints, in one order or the other, contradicting
+the injectivity of the labelled endpoint map unless the indices are equal.
 
-Choose a small rectangle
+In these coordinates, each branch line has an equation \(y=m_i x\), with the
+slopes \(m_i\) pairwise distinct.  Choose a constant \(C>0\) with
+\(|m_i|<C\) for every \(i\in K_z\), and then choose \(\epsilon>0\) so small
+that, with \(H=C\epsilon\), the closed rectangle
 \[
-  Q=[-\epsilon,\epsilon]\times[-H,H]\subset B(z,r)
+  Q=[-\epsilon,\epsilon]\times[-H,H]
 \]
-around \(z\), in the rotated coordinates, so that every segment
-\([u_i,v_i]\) enters \(Q\) through the left side and exits through the right
-side.  The left and right boundary points have opposite vertical order,
-because the original straight branches pass through the center \(z\).  Thus
-the hypotheses of \(\noderef{EndpointRectangularWireReplacement}\) apply to
-these side points.  It supplies, inside \(Q\), two-segment wires with the same
-left and right side endpoints, no common nondegenerate segment, no triple
-relative-interior point, transverse pairwise intersections, and at most one
-relative-interior intersection for each pair.
+is contained in the open ball \(B(z,r)\).  Then
+\(|m_i|\epsilon<H\) for every \(i\in K_z\), so the chord \([u_i,v_i]\) meets
+the left side of \(Q\) in the point
+\[
+  L_i=(-\epsilon,-m_i\epsilon)
+\]
+and the right side in the point
+\[
+  R_i=(\epsilon,m_i\epsilon).
+\]
+These are geometric left and right side points; they are not yet oriented
+source and target points.  The portion of the chord inside \(Q\) is exactly
+\([L_i,R_i]\), and \(L_i,R_i\) both lie in the relative interior of
+\([u_i,v_i]\).  The \(L_i\)'s are distinct, the \(R_i\)'s are distinct, and
+their vertical orders are opposite: indeed
+\[
+  (L_i)_2 < (L_j)_2
+  \quad\Longleftrightarrow\quad
+  -m_i\epsilon < -m_j\epsilon
+  \quad\Longleftrightarrow\quad
+  m_j\epsilon < m_i\epsilon
+  \quad\Longleftrightarrow\quad
+  (R_j)_2 < (R_i)_2 .
+\]
+Thus the hypotheses of \(\noderef{EndpointRectangularWireReplacement}\) apply
+to the finite family of side pairs \(L_i,R_i\).  It supplies, inside \(Q\),
+two-segment polygonal wires \(\Gamma_i\) from \(L_i\) to \(R_i\), with carrier
+in \(Q\), relative interior in the open rectangle, no common nondegenerate
+segment, no triple relative-interior point, transverse pairwise intersections,
+and at most one relative-interior intersection for each pair.
 
-Define \(\Xi_i\) by following the original diameter segment from \(u_i\) to
-the left side of \(Q\), then the rectangular wire through \(Q\), and finally
-the original diameter segment from the right side of \(Q\) to \(v_i\).  Each
-piece lies in \(\overline B(z,r)\), and all non-endpoint pieces lie in
-\(B(z,r)\).  Outside \(Q\), distinct diameter branches through \(z\) are
-disjoint, because their only common point is \(z\), and \(z\) lies inside
-\(Q\).  Hence all intersections between distinct \(\Xi_i\) occur inside
-\(Q\), where they have exactly the properties supplied by
-\(\noderef{EndpointRectangularWireReplacement}\).  Adjacent pieces of each
-\(\Xi_i\) meet only at their shared endpoints, and nonadjacent pieces are
-disjoint by the same outside-\(Q\) disjointness and the simplicity of the
-rectangular wire, so each \(\Xi_i\) is a polygonal arc in the sense of
-\(\noderef{PolygonalArc}\).
+Now orient the final replacement according to the prescribed boundary
+endpoints \(u_i\) and \(v_i\).  If \(u_i\) lies on the left side of \(z\) in
+the chosen coordinates, define \(\Xi_i\) by following the chord segment from
+\(u_i\) to \(L_i\), then the rectangular wire \(\Gamma_i\) from \(L_i\) to
+\(R_i\), and finally the chord segment from \(R_i\) to \(v_i\).  If \(u_i\)
+lies on the right side of \(z\), define \(\Xi_i\) by following the chord
+segment from \(u_i\) to \(R_i\), then the same rectangular wire traversed in
+reverse from \(R_i\) to \(L_i\), and finally the chord segment from \(L_i\) to
+\(v_i\).  In both cases \(\Xi_i\) has source \(u_i\) and target \(v_i\).
+Reversing the middle wire does not change its carrier or its relative
+interior.
+
+Each \(\Xi_i\) is a polygonal arc in the sense of \(\noderef{PolygonalArc}\).
+The rectangular part is a polygonal arc by
+\(\noderef{EndpointRectangularWireReplacement}\).  The two added chord
+segments meet the rectangular carrier only at the appropriate side endpoints,
+because the rectangular relative interior is contained in the open rectangle
+and the added chord pieces lie outside \(Q\) except for those endpoints.
+The two added chord pieces lie on opposite sides of \(Q\), and the rectangular
+wire itself is simple, so no nonadjacent pieces of the concatenated broken
+line meet.  The listed vertices are distinct: \(u_i,v_i\) lie on
+\(\partial B(z,r)\), while \(L_i,R_i\) and the middle rectangular vertex lie
+inside \(B(z,r)\), and \(L_i\), the middle vertex, and \(R_i\) have distinct
+x-coordinates.  Thus the carrier and relative interior of \(\Xi_i\) are the
+ones described by \(\noderef{PolygonalArc}\).
+
+The carrier of \(\Xi_i\) is contained in \(\overline B(z,r)\).  The added
+chord pieces are subsegments of \([u_i,v_i]\), which equals
+\(\overline B(z,r)\cap[a_i,b_i]\) along the original branch, and the
+rectangular part lies in \(Q\subset B(z,r)\).  Moreover the relative interior
+of \(\Xi_i\) is contained in \(B(z,r)\): on each added chord piece the only
+point on the sphere \(\partial B(z,r)\) is the global endpoint \(u_i\) or
+\(v_i\), while the rest of the piece and the whole rectangular relative
+interior lie in the open ball.
+
+It remains to compare different indices.  Distinct chord supporting lines
+through \(z\) meet only at \(z\), and \(z\) lies in the interior of \(Q\).
+Hence the parts of two different \(\Xi_i\)'s outside \(Q\) are disjoint.
+They also cannot meet the rectangular relative interior of another wire,
+because that relative interior lies in the open rectangle; the only possible
+contacts with \(Q\)'s boundary are the side points \(L_i,R_i\), and these side
+points are all distinct on each side.  Therefore every common
+relative-interior point of two distinct \(\Xi_i,\Xi_j\) lies in the open
+rectangle and is exactly a common relative-interior point of the corresponding
+rectangular wires, with either or both wires possibly traversed in reverse.
+
+The no-common-nondegenerate-segment, no-triple-point, and at-most-one
+intersection conclusions now follow directly from
+\(\noderef{EndpointRectangularWireReplacement}\), because reversing a wire
+does not change its geometric carrier or relative interior and the preceding
+paragraph shows that no additional intersections occur outside the rectangle.
+For transversality, the rectangular lemma gives intersecting constituent
+segments whose direction vectors are not scalar multiples.  Passing to the
+final \(\Xi_i\)'s only shifts the segment indices and, in the reversed cases,
+multiplies one or both of those direction vectors by \(-1\).  This preserves
+the non-scalar-multiple condition: if, for example, \(-e=t d\), then
+\(e=(-t)d\), and similarly for negating \(d\) or both vectors.  Finally, the
+initial translation and rotation and the inverse coordinate change preserve
+segments, relative interiors, incidences, nondegenerate overlaps, and the
+non-scalar-multiple transversality condition, since the linear part is
+invertible.  Transporting the constructed arcs back to the original disk gives
+the required family \(\Xi_i\).
 \end{proof}
