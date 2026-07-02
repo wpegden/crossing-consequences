@@ -1,0 +1,108 @@
+\begin{helper}
+Let \(P\subset\mathbb{R}^2\) be finite.  For each retained center
+\[
+  p\in R=\{p\in P: |P\cap \operatorname{UnitCircle}(p)|\ge3\},
+\]
+choose the cyclic-successor circular arcs on the unit circle centered at \(p\)
+whose relative interiors contain no point of \(P\cap\operatorname{UnitCircle}(p)\).
+Then there are a finite index set \(A\) for these arcs and an endpoint map
+\(\epsilon:A\to\operatorname{Sym}^2(P)\) such that
+\[
+  |A|=\sum_{p\in R}|P\cap\operatorname{UnitCircle}(p)|,
+\]
+no endpoint pair \(\epsilon(a)\) is diagonal, and every endpoint pair in the
+image of \(\epsilon\) has at most two preimages in \(A\).  Moreover, for any
+simple graph \(G\) on \(P\) whose edge set is exactly \(\epsilon(A)\), there is
+a finite geometric-arc drawing \(D\) of \(G\), in the sense of
+\(\noderef{GeometricArcDrawing}\), with
+\[
+  D.\operatorname{localPairCount}\le 2|P|^2 .
+\]
+\end{helper}
+\begin{proof}
+For each \(p\in R\), the set
+\[
+  S_p=P\cap \operatorname{UnitCircle}(p)
+\]
+is finite and has cardinality at least \(3\).  Choose a cyclic order of
+\(S_p\) around the Euclidean circle \(\operatorname{UnitCircle}(p)\).  For each
+point \(x\in S_p\), let \(s_p(x)\) be its cyclic successor, and take the closed
+circular arc on \(\operatorname{UnitCircle}(p)\) from \(x\) to \(s_p(x)\) whose
+relative interior contains no point of \(S_p\).  Let \(A\) be the disjoint union
+of the sets \(S_p\), indexed by retained centers \(p\in R\).  The index
+\((p,x)\in A\) represents the successor arc from \(x\) to \(s_p(x)\).  Thus
+each retained center \(p\) contributes exactly \(|S_p|\) indices, so
+\[
+  |A|=\sum_{p\in R}|S_p|
+    =\sum_{p\in R}|P\cap\operatorname{UnitCircle}(p)|.
+\]
+
+Define \(\epsilon(p,x)\) to be the unordered pair of the two vertices
+\(x,s_p(x)\) of \(P\).  Since \(|S_p|\ge3\), a point is not equal to its cyclic
+successor, so this unordered pair is not diagonal.  Now fix an unordered
+non-diagonal pair \(\{a,b\}\subset P\).  If a selected arc has endpoints
+\(\{a,b\}\) and is centered at \(p\), then both \(a\) and \(b\) lie on
+\(\operatorname{UnitCircle}(p)\).  Equivalently,
+\[
+  p\in \operatorname{UnitCircle}(a)\cap\operatorname{UnitCircle}(b).
+\]
+Because \(a\ne b\), \(\noderef{UnitCirclesIntersectionsAtMostTwo}\) says that
+there are at most two possible centers \(p\).  For a fixed center \(p\), the
+cyclic-successor construction contributes at most one arc with the unordered
+endpoint pair \(\{a,b\}\): two adjacent vertices in a cyclic list determine a
+single successor edge between them.  Hence every endpoint pair in the image of
+\(\epsilon\) has at most two preimages in \(A\).
+
+Let \(G\) be any simple graph on \(P\) whose edge set is \(\epsilon(A)\).  For
+each edge \(e\) of \(G\), choose one representative index \(a_e\in A\) with
+\(\epsilon(a_e)=e\).  Draw the vertices by their underlying points in
+\(\mathbb{R}^2\).  The vertex placement is injective because the vertices are
+the elements of the subtype \(P\).  Draw the edge \(e\) by the selected
+circular arc represented by \(a_e\), with source and target the two endpoint
+vertices of \(\epsilon(a_e)\).  This gives the endpoint field of
+\(\noderef{GeometricArcDrawing}\).  Each selected edge carrier is a simple
+circular arc on a unit circle, parametrized monotonically along that circular
+subarc; its relative interior is the image of the open parameter interval.
+By construction this relative interior contains no point of
+\(P\cap\operatorname{UnitCircle}(p)\), and all placed vertices lie in \(P\), so
+no placed vertex lies in any edge interior.
+
+Two selected arcs on the same unit circle have disjoint relative interiors,
+because they are the successor arcs in the same cyclic decomposition of that
+circle after the points of \(S_p\) are removed.  Two selected arcs on distinct
+unit circles cannot share a nondegenerate subarc: such a common subarc would
+contain infinitely many common points of the two circles, contradicting
+\(\noderef{UnitCirclesIntersectionsAtMostTwo}\), which gives at most two common
+points for two distinct centers.  The interior intersection set is finite
+because every interior intersection of two representative arcs with distinct
+centers lies in the intersection of the two corresponding unit circles, and
+there are only finitely many unordered pairs of centers in \(P\).  Taking this
+finite set as the recorded intersection set and defining the local pair-count
+by the formula in \(\noderef{GeometricArcDrawing}\) gives a finite
+geometric-arc drawing \(D\) of \(G\).
+
+It remains to bound the local pair-count.  Fix an interior intersection point
+\(y\), and suppose \(r_y\) representative edge interiors contain \(y\).  No two
+of those arcs have the same center, since arcs with one center have disjoint
+relative interiors.  Therefore each unordered pair among the \(r_y\) arcs gives
+an unordered pair of distinct centers \(\{p,q\}\subset P\) with
+\[
+  y\in \operatorname{UnitCircle}(p)\cap\operatorname{UnitCircle}(q).
+\]
+Conversely, for a fixed unordered pair of centers \(\{p,q\}\), the node
+\(\noderef{UnitCirclesIntersectionsAtMostTwo}\) gives at most two intersection
+points of their unit circles, and at any one such point there is at most one
+representative arc from the \(p\)-circle and at most one representative arc
+from the \(q\)-circle.  Hence the local pairs counted in
+\[
+  \sum_y \binom{r_y}{2}
+\]
+inject into the set of pairs consisting of an unordered pair of centers from
+\(P\) and one of the at most two intersection points of the corresponding unit
+circles.  Thus
+\[
+  D.\operatorname{localPairCount}\le 2\binom{|P|}{2}.
+\]
+Since \(2\binom{|P|}{2}=|P|(|P|-1)\le |P|^2\le 2|P|^2\), the claimed weaker
+bound \(D.\operatorname{localPairCount}\le2|P|^2\) follows.
+\end{proof}
