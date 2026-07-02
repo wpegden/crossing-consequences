@@ -1,0 +1,81 @@
+\begin{helper}
+Let \(P\subset\mathbb{R}^2\) be finite, and put
+\[
+  R=\{p\in P: |P\cap\operatorname{UnitCircle}(p)|\ge 3\}.
+\]
+There are a finite index type \(\iota\), a finite set \(A\subseteq\iota\), and
+an endpoint map \(\epsilon:\iota\to\operatorname{Sym}^2(P)\) such that
+\[
+  |A|=\sum_{p\in R}|P\cap\operatorname{UnitCircle}(p)|,
+\]
+every endpoint pair \(\epsilon(a)\) with \(a\in A\) is non-diagonal, and every
+endpoint pair in \(\epsilon(A)\) has at most two preimages in \(A\).
+\end{helper}
+\begin{proof}
+For each retained center \(p\in R\), let
+\[
+  S_p=P\cap\operatorname{UnitCircle}(p).
+\]
+By \(\noderef{UnitCircle}\), this is the set of points of \(P\) lying on the
+Euclidean unit circle centered at \(p\), and by the definition of \(R\) it has
+cardinality at least \(3\).  Apply
+\(\noderef{UnitCircleCyclicSuccessorArcs}\) to \(p\) and \(S_p\).  We obtain a
+successor map \(\sigma_p:S_p\to S_p\) such that every \(x\in S_p\) is distinct
+from \(\sigma_p(x)\), and such that within this fixed center the unordered
+pair \(\{x,\sigma_p(x)\}\) determines \(x\).
+
+Let \(A\) be the disjoint union of all the finite sets \(S_p\), indexed by
+\(p\in R\).  Equivalently, an element of \(A\) is a pair \((p,x)\) with
+\(p\in R\) and \(x\in S_p\).  This is a finite index set because \(R\) and
+each \(S_p\) are finite.  For every retained center \(p\), the fiber of the
+projection \(A\to R\) over \(p\) is exactly \(S_p\).  Therefore summing the
+fiber cardinalities gives
+\[
+  |A|=\sum_{p\in R}|S_p|
+      =\sum_{p\in R}|P\cap\operatorname{UnitCircle}(p)|.
+\]
+
+Define the endpoint map by
+\[
+  \epsilon(p,x)=\{x,\sigma_p(x)\}\in\operatorname{Sym}^2(P).
+\]
+Both entries lie in \(P\), because \(S_p\subseteq P\).  The pair is
+non-diagonal since \(\noderef{UnitCircleCyclicSuccessorArcs}\) gives
+\(x\ne\sigma_p(x)\).
+
+It remains to prove the multiplicity bound.  Fix an endpoint pair
+\(e\in\epsilon(A)\).  Choose one index \((p_0,x_0)\in A\) with
+\(\epsilon(p_0,x_0)=e\).  The non-diagonal property just proved gives two
+distinct vertices \(a,b\in P\) representing \(e\).  Now let \((p,x)\in A\) be
+any index with \(\epsilon(p,x)=e=\{a,b\}\).  Since \(x\) and
+\(\sigma_p(x)\) both belong to \(S_p=P\cap\operatorname{UnitCircle}(p)\), the
+two vertices \(a\) and \(b\) both lie on \(\operatorname{UnitCircle}(p)\).
+Using \(\noderef{UnitCircle}\), this means
+\[
+  \operatorname{dist}(a,p)=1
+  \quad\text{and}\quad
+  \operatorname{dist}(b,p)=1.
+\]
+By symmetry of Euclidean distance this is equivalent to
+\[
+  p\in\operatorname{UnitCircle}(a)\cap\operatorname{UnitCircle}(b),
+\]
+again using \(\noderef{UnitCircle}\).
+
+Because \(a\ne b\), \(\noderef{UnitCirclesIntersectionsAtMostTwo}\) says that
+there are at most two possible centers \(p\) with this property.  For any one
+fixed center \(p\), there is at most one possible \(x\in S_p\): if both
+\((p,x)\) and \((p,y)\) have endpoint pair \(e\), then
+\[
+  \{x,\sigma_p(x)\}=\{y,\sigma_p(y)\},
+\]
+and the same-center endpoint uniqueness supplied by
+\(\noderef{UnitCircleCyclicSuccessorArcs}\) gives \(x=y\).  Thus the map from
+the preimage \(\epsilon^{-1}(e)\cap A\) to its center \(p\) is injective, and
+its image is contained in a set of at most two centers.  Hence
+\[
+  |\epsilon^{-1}(e)\cap A|\le 2.
+\]
+This proves the claimed fiber bound for every endpoint pair in
+\(\epsilon(A)\).
+\end{proof}
