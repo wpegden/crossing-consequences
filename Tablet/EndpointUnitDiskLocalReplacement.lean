@@ -159,7 +159,8 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
                         u ∈ openSegment ℝ A z ∧
                           v ∈ openSegment ℝ z B ∧
                             Metric.closedBall z ρ ∩ segment ℝ A B =
-                              segment ℝ u v := by
+                              segment ℝ u v ∧
+                              openSegment ℝ u v ⊆ Metric.ball z ρ := by
     intro A B z ρ hAB hzopen hρpos hρA hρB
     rw [openSegment_eq_image_lineMap] at hzopen
     rcases hzopen with ⟨t, ht, hzt⟩
@@ -310,7 +311,32 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
           ring
       · intro y hy
         exact ⟨hsub_uv_ball hy, hsub_uv_seg hy⟩
-    exact ⟨u, v, hu_sphere, hv_sphere, hu_open, hv_open, hinter⟩
+    have hopen_uv_ball :
+        openSegment ℝ u v ⊆ Metric.ball (AffineMap.lineMap A B t) ρ := by
+      intro y hy
+      rw [openSegment_eq_image_lineMap] at hy
+      rcases hy with ⟨s, hs, rfl⟩
+      have hline :
+          AffineMap.lineMap u v s =
+            AffineMap.lineMap A B (t - ε + s * (2 * ε)) := by
+        apply PiLp.ext
+        intro k
+        simp [u, v, AffineMap.lineMap_apply_module]
+        ring
+      rw [Metric.mem_ball, hline, dist_lineMap_lineMap_local]
+      have hdist_param : dist (t - ε + s * (2 * ε)) t < ε := by
+        rw [Real.dist_eq]
+        have hdiff : t - ε + s * (2 * ε) - t = ε * (2 * s - 1) := by ring
+        rw [hdiff, abs_mul, abs_of_pos hεpos]
+        have habs : |2 * s - 1| < 1 := by
+          rw [abs_lt]
+          constructor <;> linarith [hs.1, hs.2]
+        nlinarith [hεpos, abs_nonneg (2 * s - 1), habs]
+      have hdist_scaled :
+          dist (t - ε + s * (2 * ε)) t * dist A B < ε * d :=
+        mul_lt_mul_of_pos_right hdist_param hd_pos
+      simpa [d, hε_mul_d] using hdist_scaled
+    exact ⟨u, v, hu_sphere, hv_sphere, hu_open, hv_open, hinter, hopen_uv_ball⟩
   have hdiameter :
       ∀ i : κ,
         ∃ u v : EuclideanSpace ℝ (Fin 2),
@@ -319,12 +345,96 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
               u ∈ openSegment ℝ (a i.1) z ∧
                 v ∈ openSegment ℝ z (b i.1) ∧
                   Metric.closedBall z r ∩ segment ℝ (a i.1) (b i.1) =
-                    segment ℝ u v := by
+                    segment ℝ u v ∧
+                    openSegment ℝ u v ⊆ Metric.ball z r := by
     intro i
     exact chord_diameter_oriented (hendpoint_ne i.1) i.2 hr
       (ha_outside i.1) (hb_outside i.1)
   choose u v huv using hdiameter
   refine ⟨u, v, ?_⟩
+  have huv_u_sphere : ∀ i : κ, u i ∈ Metric.sphere z r := fun i => (huv i).1
+  have huv_v_sphere : ∀ i : κ, v i ∈ Metric.sphere z r := fun i => (huv i).2.1
+  have huv_left_open : ∀ i : κ, u i ∈ openSegment ℝ (a i.1) z :=
+    fun i => (huv i).2.2.1
+  have huv_right_open : ∀ i : κ, v i ∈ openSegment ℝ z (b i.1) :=
+    fun i => (huv i).2.2.2.1
+  have huv_inter :
+      ∀ i : κ,
+        Metric.closedBall z r ∩ segment ℝ (a i.1) (b i.1) =
+          segment ℝ (u i) (v i) :=
+    fun i => (huv i).2.2.2.2.1
+  have huv_open_ball : ∀ i : κ, openSegment ℝ (u i) (v i) ⊆ Metric.ball z r :=
+    fun i => (huv i).2.2.2.2.2
+  have huv_boundary :
+      ∀ i : κ,
+        u i ∈ Metric.sphere z r ∧
+          v i ∈ Metric.sphere z r ∧
+            u i ∈ openSegment ℝ (a i.1) z ∧
+              v i ∈ openSegment ℝ z (b i.1) ∧
+                Metric.closedBall z r ∩ segment ℝ (a i.1) (b i.1) =
+                  segment ℝ (u i) (v i) := by
+    intro i
+    exact ⟨huv_u_sphere i, huv_v_sphere i, huv_left_open i,
+      huv_right_open i, huv_inter i⟩
+  have hu_closed : ∀ i : κ, u i ∈ Metric.closedBall z r := by
+    intro i
+    rw [Metric.mem_closedBall]
+    exact le_of_eq (by simpa [Metric.mem_sphere] using huv_u_sphere i)
+  have hv_closed : ∀ i : κ, v i ∈ Metric.closedBall z r := by
+    intro i
+    rw [Metric.mem_closedBall]
+    exact le_of_eq (by simpa [Metric.mem_sphere] using huv_v_sphere i)
+  have huv_ne : ∀ i : κ, u i ≠ v i := by
+    intro i hsame
+    have hz_inter : z ∈ Metric.closedBall z r ∩ segment ℝ (a i.1) (b i.1) := by
+      constructor
+      · exact Metric.mem_closedBall_self hr.le
+      · exact openSegment_subset_segment ℝ (a i.1) (b i.1) i.2
+    have hz_uv : z ∈ segment ℝ (u i) (v i) := by
+      simpa [huv_inter i] using hz_inter
+    have hzu : z = u i := by
+      simpa [hsame] using hz_uv
+    have hdist : dist (u i) z = r := by
+      simpa [Metric.mem_sphere] using huv_u_sphere i
+    have hdist0 : dist (u i) z = 0 := by
+      simp [← hzu]
+    linarith
+  by_cases hκsmall : Fintype.card κ ≤ 1
+  · haveI : Subsingleton κ := Fintype.card_le_one_iff_subsingleton.mp hκsmall
+    have hstraight :
+        ∀ i : κ,
+          ∃ Γ : PolygonalArc,
+            Γ.source = u i ∧
+              Γ.target = v i ∧
+                Γ.carrier = segment ℝ (u i) (v i) ∧
+                  Γ.relativeInterior = openSegment ℝ (u i) (v i) := by
+      intro i
+      exact StraightSegmentPolygonalArc (u i) (v i) (huv_ne i)
+    choose Ξ hΞ using hstraight
+    refine ⟨Ξ, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · exact huv_boundary
+    · intro i
+      rcases hΞ i with ⟨hsource, htarget, hcarrier, hinterior⟩
+      refine ⟨hsource, htarget, ?_, ?_⟩
+      · intro p hp
+        have hpseg : p ∈ segment ℝ (u i) (v i) := by
+          simpa [hcarrier] using hp
+        have hp_inter : p ∈ Metric.closedBall z r ∩ segment ℝ (a i.1) (b i.1) := by
+          simpa [huv_inter i] using hpseg
+        exact hp_inter.1
+      · intro p hp
+        have hpopen : p ∈ openSegment ℝ (u i) (v i) := by
+          simpa [hinterior] using hp
+        exact huv_open_ball i hpopen
+    · intro i j hij
+      exfalso
+      exact hij (Subsingleton.elim i j)
+    · intro i j k p hij _ _ _ _ _
+      exact (hij (Subsingleton.elim i j)).elim
+    · intro i j p hij _ _
+      exact (hij (Subsingleton.elim i j)).elim
+    · intro i j p q hij _ _ _ _
+      exact (hij (Subsingleton.elim i j)).elim
   -- The remaining work is the rectangular replacement and the oriented
   -- polygonal-arc splice between the already constructed boundary points.
   sorry
