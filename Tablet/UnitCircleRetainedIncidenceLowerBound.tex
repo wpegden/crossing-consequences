@@ -1,0 +1,60 @@
+\begin{helper}
+Let \(P\subset\mathbb{R}^2\) be finite.  For \(p\in P\), put
+\[
+  r_p=\bigl|P\cap \operatorname{UnitCircle}(p)\bigr|
+\]
+where \(\operatorname{UnitCircle}\) is as in \(\noderef{UnitCircle}\), and let
+\[
+  R=\{p\in P: r_p\ge 3\}.
+\]
+Then, as an inequality of real numbers,
+\[
+  2\operatorname{unitDist}(P)-2|P|
+    \le \sum_{p\in R} r_p .
+\]
+\end{helper}
+\begin{proof}
+Let
+\[
+  S=\{(p,q)\in P\times P:q\in \operatorname{UnitCircle}(p)\}.
+\]
+By \(\noderef{UnitCircleIncidenceCount}\), \(|S|\) is
+\(\operatorname{UnitCircleIncidenceCount}(P)\).  Partition \(S\) according to
+the first coordinate.  The fiber over a point \(p\in P\) is exactly
+\[
+  \{q\in P:q\in \operatorname{UnitCircle}(p)\},
+\]
+so it has cardinality \(r_p\).  Therefore
+\[
+  \operatorname{UnitCircleIncidenceCount}(P)=|S|=\sum_{p\in P} r_p .
+\]
+By \(\noderef{UnitCircleIncidenceDoubleCount}\), the same incidence count is
+\[
+  \operatorname{UnitCircleIncidenceCount}(P)
+    =2\operatorname{unitDist}(P).
+\]
+Hence
+\[
+  \sum_{p\in P} r_p=2\operatorname{unitDist}(P).
+\]
+
+Now decompose \(P\) into the retained set \(R=\{p\in P:r_p\ge3\}\) and its
+complement \(B=P\setminus R\).  If \(p\in B\), then \(r_p<3\), and since
+\(r_p\) is a natural number this gives \(r_p\le2\).  Thus
+\[
+  \sum_{p\in B} r_p\le 2|B|\le 2|P|.
+\]
+Using the disjoint decomposition \(P=R\sqcup B\), we get
+\[
+  2\operatorname{unitDist}(P)
+    =\sum_{p\in P}r_p
+    =\sum_{p\in R}r_p+\sum_{p\in B}r_p
+    \le \sum_{p\in R}r_p+2|P|.
+\]
+After moving \(2|P|\) to the left-hand side in the real numbers, this is
+exactly
+\[
+  2\operatorname{unitDist}(P)-2|P|
+    \le \sum_{p\in R}r_p .
+\]
+\end{proof}

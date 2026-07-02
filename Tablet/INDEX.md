@@ -84,10 +84,11 @@
 | UnitCircle | definition | definition | closed | - | - | Preamble |
 | UnitCircleIncidenceCount | definition | definition | closed | - | - | UnitCircle |
 | UnitCircleIncidenceDoubleCount | lemma | proof | closed | - | - | UnitCircle, UnitCircleIncidenceCount, unitDist |
+| UnitCircleRetainedIncidenceLowerBound | helper | proof | closed | - | - | UnitCircle, UnitCircleIncidenceCount, UnitCircleIncidenceDoubleCount, unitDist |
 | UnitCirclesIntersectionsAtMostTwo | lemma | proof | closed | - | - | UnitCircle |
 | UnitDistanceArcGraph | lemma | proof | closed | - | - | CrossingNumber, PolygonalReplacementForGeometricArcs, UnitCircle, UnitCircleIncidenceCount, UnitCircleIncidenceDoubleCount, UnitCirclesIntersectionsAtMostTwo, UnitDistanceArcSelectionDrawing, unitDist |
-| UnitDistanceArcSelectionDrawing | helper | proof | open | - | - | GeometricArcDrawing, UnitCircle, UnitCircleIncidenceCount, UnitCircleIncidenceDoubleCount, UnitCirclesIntersectionsAtMostTwo, unitDist |
+| UnitDistanceArcSelectionDrawing | helper | proof | open | - | - | GeometricArcDrawing, UnitCircle, UnitCircleIncidenceCount, UnitCircleIncidenceDoubleCount, UnitCircleRetainedIncidenceLowerBound, UnitCirclesIntersectionsAtMostTwo, unitDist |
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 86 nodes | **Closed:** 36 | **Open:** 50
+**Total:** 87 nodes | **Closed:** 37 | **Open:** 50
