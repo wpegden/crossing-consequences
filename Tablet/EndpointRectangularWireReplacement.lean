@@ -66,4 +66,146 @@ lemma EndpointRectangularWireReplacement {ι : Type*} [Fintype ι]
                                 q ∈ (Γ j).relativeInterior →
                                   p = q) := by
 -- BODY
-  sorry
+  let M : ι → EuclideanSpace ℝ (Fin 2) :=
+    fun i => WithLp.toLp 2 (fun k : Fin 2 => if k = 0 then 0 else (L i) 1)
+  let Γ : ι → PolygonalArc := fun i =>
+    { vertices := [L i, M i, R i]
+      length_ge_two := by norm_num
+      source := L i
+      target := R i
+      source_eq_head := by simp
+      target_eq_last := by simp
+      carrier :=
+        {p | ∃ n : ℕ, ∃ hn : n + 1 < [L i, M i, R i].length,
+          p ∈ segment ℝ [L i, M i, R i][n] [L i, M i, R i][n + 1]}
+      relativeInterior :=
+        {p | ∃ n : ℕ, ∃ hn : n + 1 < [L i, M i, R i].length,
+          p ∈ segment ℝ [L i, M i, R i][n] [L i, M i, R i][n + 1]} \
+          ({L i, R i} : Set (EuclideanSpace ℝ (Fin 2)))
+      carrier_eq := by rfl
+      relativeInterior_eq := by rfl
+      simple_vertices := by
+        have hLM : L i ≠ M i := by
+          intro h
+          have hx : (L i) 0 = (M i) 0 :=
+            congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) h
+          have hM0 : (M i) 0 = 0 := by simp [M]
+          linarith [hLx i, hM0, hx]
+        have hLR : L i ≠ R i := by
+          intro h
+          have hx : (L i) 0 = (R i) 0 :=
+            congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) h
+          linarith [hLx i, hRx i, hx]
+        have hMR : M i ≠ R i := by
+          intro h
+          have hx : (M i) 0 = (R i) 0 :=
+            congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) h
+          have hM0 : (M i) 0 = 0 := by simp [M]
+          linarith [hRx i, hM0, hx]
+        simp [hLM, hLR, hMR]
+      segment_intersections := by
+        intro m n hm hn hmn
+        sorry
+      vertices_avoid_nonincident_interiors := by
+        intro m n hm hn hnm hnmsucc
+        sorry }
+  have hM_inj : Function.Injective M := by
+    intro i j hij
+    apply hLinj
+    ext k
+    fin_cases k
+    · simp [hLx]
+    · have hcoord : (M i) 1 = (M j) 1 :=
+        congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 1) hij
+      simpa [M] using hcoord
+  have hM_coord : ∀ i, (M i) 0 = 0 ∧ |(M i) 1| < H := by
+    intro i
+    constructor
+    · simp [M]
+    · simpa [M] using hLy i
+  have hM_order : ∀ i j, (M i) 1 < (M j) 1 ↔ (L i) 1 < (L j) 1 := by
+    intro i j
+    simp [M]
+  have hclosedRect_convex :
+      Convex ℝ
+        {p : EuclideanSpace ℝ (Fin 2) |
+          -ε ≤ p 0 ∧ p 0 ≤ ε ∧ -H ≤ p 1 ∧ p 1 ≤ H} := by
+    convert
+      ((convex_Icc (𝕜 := ℝ) (-ε) ε).linear_preimage
+          (EuclideanSpace.projₗ (𝕜 := ℝ) (ι := Fin 2) 0)).inter
+        ((convex_Icc (𝕜 := ℝ) (-H) H).linear_preimage
+          (EuclideanSpace.projₗ (𝕜 := ℝ) (ι := Fin 2) 1))
+      using 1
+    ext p
+    simp [Set.preimage, Set.Icc, and_assoc]
+  have hΓ_basic :
+      ∀ i,
+        (Γ i).vertices = [L i, M i, R i] ∧
+          (Γ i).source = L i ∧
+            (Γ i).target = R i ∧
+              (Γ i).carrier ⊆
+                {p : EuclideanSpace ℝ (Fin 2) |
+                  -ε ≤ p 0 ∧ p 0 ≤ ε ∧ -H ≤ p 1 ∧ p 1 ≤ H} ∧
+                (Γ i).relativeInterior ⊆
+                  {p : EuclideanSpace ℝ (Fin 2) |
+                    -ε < p 0 ∧ p 0 < ε ∧ -H < p 1 ∧ p 1 < H} := by
+    intro i
+    refine ⟨rfl, rfl, rfl, ?_, ?_⟩
+    · intro p hp
+      have hLQ :
+          L i ∈
+            {p : EuclideanSpace ℝ (Fin 2) |
+              -ε ≤ p 0 ∧ p 0 ≤ ε ∧ -H ≤ p 1 ∧ p 1 ≤ H} := by
+        have hy := abs_lt.mp (hLy i)
+        simp only [Set.mem_setOf_eq]
+        constructor
+        · linarith [hLx i]
+        constructor
+        · linarith [hLx i, hε]
+        constructor <;> linarith
+      have hMQ :
+          M i ∈
+            {p : EuclideanSpace ℝ (Fin 2) |
+              -ε ≤ p 0 ∧ p 0 ≤ ε ∧ -H ≤ p 1 ∧ p 1 ≤ H} := by
+        have hy := abs_lt.mp (hLy i)
+        simp only [Set.mem_setOf_eq]
+        constructor
+        · simp [M]
+          linarith [hε]
+        constructor
+        · simp [M]
+          linarith [hε]
+        constructor
+        · simp [M]
+          linarith
+        · simp [M]
+          linarith
+      have hRQ :
+          R i ∈
+            {p : EuclideanSpace ℝ (Fin 2) |
+              -ε ≤ p 0 ∧ p 0 ≤ ε ∧ -H ≤ p 1 ∧ p 1 ≤ H} := by
+        have hy := abs_lt.mp (hRy i)
+        simp only [Set.mem_setOf_eq]
+        constructor
+        · linarith [hRx i, hε]
+        constructor
+        · linarith [hRx i]
+        constructor <;> linarith
+      simp [Γ] at hp
+      rcases hp with ⟨n, hn, hpseg⟩
+      have hn_cases : n = 0 ∨ n = 1 := by
+        have hn' : n + 1 < 3 := by simpa using hn
+        omega
+      rcases hn_cases with rfl | rfl
+      · exact hclosedRect_convex.segment_subset hLQ hMQ (by simpa using hpseg)
+      · exact hclosedRect_convex.segment_subset hMQ hRQ (by simpa using hpseg)
+    · sorry
+  refine ⟨M, Γ, hM_inj, hM_coord, hM_order, hΓ_basic, ?_, ?_, ?_, ?_⟩
+  · intro i j hij
+    sorry
+  · intro i j k p hij hik hjk hpi hpj hpk
+    sorry
+  · intro i j p hij hpi hpj
+    sorry
+  · intro i j p q hij hpi hpj hqi hqj
+    sorry
