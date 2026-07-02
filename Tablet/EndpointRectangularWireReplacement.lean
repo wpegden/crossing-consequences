@@ -418,9 +418,93 @@ lemma EndpointRectangularWireReplacement {ι : Type*} [Fintype ι]
       rcases hn_cases with rfl | rfl
       · exact hLeftOpen (by simpa using hpseg) hpneL
       · exact hRightOpen (by simpa using hpseg) hpneR
+  have segment_subset_line :
+      ∀ x y : EuclideanSpace ℝ (Fin 2), segment ℝ x y ⊆ line[ℝ, x, y] := by
+    intro x y z hz
+    rw [segment_eq_image_lineMap] at hz
+    rcases hz with ⟨t, _ht, hzt⟩
+    rw [← hzt]
+    exact AffineMap.lineMap_mem_affineSpan_pair t x y
   refine ⟨M, Γ, hM_inj, hM_coord, hM_order, hΓ_basic, ?_, ?_, ?_, ?_⟩
   · intro i j hij
-    sorry
+    intro hbad
+    rcases hbad with ⟨m, n, hm, hn, p, q, hpq, hsub⟩
+    have hm_cases : m = 0 ∨ m = 1 := by
+      have hm' : m + 1 < 3 := by simpa [Γ] using hm
+      omega
+    have hn_cases : n = 0 ∨ n = 1 := by
+      have hn' : n + 1 < 3 := by simpa [Γ] using hn
+      omega
+    rcases hη_supportLines hij with ⟨hLL, hLR, hRL, hRR⟩
+    rcases hm_cases with rfl | rfl <;> rcases hn_cases with rfl | rfl
+    · have hp_i_seg : p ∈ segment ℝ (L i) (M i) := by
+        simpa [Γ] using (hsub (left_mem_segment ℝ p q)).1
+      have hq_i_seg : q ∈ segment ℝ (L i) (M i) := by
+        simpa [Γ] using (hsub (right_mem_segment ℝ p q)).1
+      have hp_j_seg : p ∈ segment ℝ (L j) (M j) := by
+        simpa [Γ] using (hsub (left_mem_segment ℝ p q)).2
+      have hq_j_seg : q ∈ segment ℝ (L j) (M j) := by
+        simpa [Γ] using (hsub (right_mem_segment ℝ p q)).2
+      have hline_i : line[ℝ, p, q] = line[ℝ, L i, M i] :=
+        affineSpan_pair_eq_of_mem_of_mem_of_ne
+          (segment_subset_line (L i) (M i) hp_i_seg)
+          (segment_subset_line (L i) (M i) hq_i_seg) hpq
+      have hline_j : line[ℝ, p, q] = line[ℝ, L j, M j] :=
+        affineSpan_pair_eq_of_mem_of_mem_of_ne
+          (segment_subset_line (L j) (M j) hp_j_seg)
+          (segment_subset_line (L j) (M j) hq_j_seg) hpq
+      exact hLL (by simpa [M] using hline_i.symm.trans hline_j)
+    · have hp_i_seg : p ∈ segment ℝ (L i) (M i) := by
+        simpa [Γ] using (hsub (left_mem_segment ℝ p q)).1
+      have hq_i_seg : q ∈ segment ℝ (L i) (M i) := by
+        simpa [Γ] using (hsub (right_mem_segment ℝ p q)).1
+      have hp_j_seg : p ∈ segment ℝ (M j) (R j) := by
+        simpa [Γ] using (hsub (left_mem_segment ℝ p q)).2
+      have hq_j_seg : q ∈ segment ℝ (M j) (R j) := by
+        simpa [Γ] using (hsub (right_mem_segment ℝ p q)).2
+      have hline_i : line[ℝ, p, q] = line[ℝ, L i, M i] :=
+        affineSpan_pair_eq_of_mem_of_mem_of_ne
+          (segment_subset_line (L i) (M i) hp_i_seg)
+          (segment_subset_line (L i) (M i) hq_i_seg) hpq
+      have hline_j : line[ℝ, p, q] = line[ℝ, M j, R j] :=
+        affineSpan_pair_eq_of_mem_of_mem_of_ne
+          (segment_subset_line (M j) (R j) hp_j_seg)
+          (segment_subset_line (M j) (R j) hq_j_seg) hpq
+      exact hLR (by simpa [M] using hline_i.symm.trans hline_j)
+    · have hp_i_seg : p ∈ segment ℝ (M i) (R i) := by
+        simpa [Γ] using (hsub (left_mem_segment ℝ p q)).1
+      have hq_i_seg : q ∈ segment ℝ (M i) (R i) := by
+        simpa [Γ] using (hsub (right_mem_segment ℝ p q)).1
+      have hp_j_seg : p ∈ segment ℝ (L j) (M j) := by
+        simpa [Γ] using (hsub (left_mem_segment ℝ p q)).2
+      have hq_j_seg : q ∈ segment ℝ (L j) (M j) := by
+        simpa [Γ] using (hsub (right_mem_segment ℝ p q)).2
+      have hline_i : line[ℝ, p, q] = line[ℝ, M i, R i] :=
+        affineSpan_pair_eq_of_mem_of_mem_of_ne
+          (segment_subset_line (M i) (R i) hp_i_seg)
+          (segment_subset_line (M i) (R i) hq_i_seg) hpq
+      have hline_j : line[ℝ, p, q] = line[ℝ, L j, M j] :=
+        affineSpan_pair_eq_of_mem_of_mem_of_ne
+          (segment_subset_line (L j) (M j) hp_j_seg)
+          (segment_subset_line (L j) (M j) hq_j_seg) hpq
+      exact hRL (by simpa [M] using hline_i.symm.trans hline_j)
+    · have hp_i_seg : p ∈ segment ℝ (M i) (R i) := by
+        simpa [Γ] using (hsub (left_mem_segment ℝ p q)).1
+      have hq_i_seg : q ∈ segment ℝ (M i) (R i) := by
+        simpa [Γ] using (hsub (right_mem_segment ℝ p q)).1
+      have hp_j_seg : p ∈ segment ℝ (M j) (R j) := by
+        simpa [Γ] using (hsub (left_mem_segment ℝ p q)).2
+      have hq_j_seg : q ∈ segment ℝ (M j) (R j) := by
+        simpa [Γ] using (hsub (right_mem_segment ℝ p q)).2
+      have hline_i : line[ℝ, p, q] = line[ℝ, M i, R i] :=
+        affineSpan_pair_eq_of_mem_of_mem_of_ne
+          (segment_subset_line (M i) (R i) hp_i_seg)
+          (segment_subset_line (M i) (R i) hq_i_seg) hpq
+      have hline_j : line[ℝ, p, q] = line[ℝ, M j, R j] :=
+        affineSpan_pair_eq_of_mem_of_mem_of_ne
+          (segment_subset_line (M j) (R j) hp_j_seg)
+          (segment_subset_line (M j) (R j) hq_j_seg) hpq
+      exact hRR (by simpa [M] using hline_i.symm.trans hline_j)
   · intro i j k p hij hik hjk hpi hpj hpk
     sorry
   · intro i j p hij hpi hpj
