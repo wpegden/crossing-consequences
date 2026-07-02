@@ -93,7 +93,7 @@
 | UnitCircleIncidenceCount | definition | - | closed |
 | UnitCircleIncidenceDoubleCount | proof | - | closed |
 | UnitCircleRetainedArcDrawingAssembly | proof | - | closed |
-| UnitCircleRetainedArcEndpointQuotient | proof | - | open |
+| UnitCircleRetainedArcEndpointQuotient | proof | - | closed |
 | UnitCircleRetainedArcQuotientDrawing | proof | - | closed |
 | UnitCircleRetainedIncidenceLowerBound | proof | - | closed |
 | UnitCirclesIntersectionsAtMostTwo | proof | - | closed |
@@ -102,4 +102,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 47/97 closed
+**Summary:** 48/97 closed
