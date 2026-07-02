@@ -30,7 +30,9 @@
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | ComplementComponent, FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
-| EndpointUnitDiskAssemblyFromLocalReplacements | helper | proof | open | - | Finite assembly from local multiple-point replacements | EndpointUnitChordMultiplePointControl, EndpointUnitDiskChordCenterParameterList, EndpointUnitDiskChordEndpointParameters, EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord, EndpointUnitDiskLocalPiecesSameCenter, EndpointUnitDiskTriplePointInChosenDisk, EndpointUnitMultiplePointDisks |
+| EndpointUnitDiskAlternatingVertexList | definition | definition | closed | - | - | Preamble |
+| EndpointUnitDiskAlternatingVertexListArc | helper | proof | closed | - | Alternating vertex list gives a polygonal arc | EndpointUnitDiskAlternatingVertexList, PolygonalArc |
+| EndpointUnitDiskAssemblyFromLocalReplacements | helper | proof | open | - | Finite assembly from local multiple-point replacements | EndpointUnitChordMultiplePointControl, EndpointUnitDiskAlternatingVertexListArc, EndpointUnitDiskChordCenterParameterList, EndpointUnitDiskChordEndpointParameters, EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord, EndpointUnitDiskLocalPiecesSameCenter, EndpointUnitDiskTriplePointInChosenDisk, EndpointUnitMultiplePointDisks |
 | EndpointUnitDiskChordCenterParameterList | helper | proof | closed | - | Ordered parameters for disk centers on a chord | Preamble |
 | EndpointUnitDiskChordEndpointParameters | helper | proof | closed | - | Chord parameters for local disk endpoints | Preamble |
 | EndpointUnitDiskLocalChordFrame | helper | proof | closed | - | Local chord frame for a multiple-point disk | Preamble |
@@ -123,4 +125,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 119 nodes | **Closed:** 69 | **Open:** 50
+**Total:** 121 nodes | **Closed:** 71 | **Open:** 50

@@ -1,0 +1,28 @@
+\begin{helper}[Alternating vertex list gives a polygonal arc]
+Let \(A,B\) be endpoints and let \(W_1,\ldots,W_m\) be ordered local
+replacement vertex blocks.  Put
+\(V=\operatorname{AltList}(A,B;W_1,\ldots,W_m)\) as in
+\(\noderef{EndpointUnitDiskAlternatingVertexList}\), and let \(E(V)\) be the
+union of the closed segments between consecutive vertices of \(V\).  Suppose
+that \(V\) has no repeated vertices, that consecutive-edge intersections have
+exactly the pattern required in the definition of a polygonal arc, that no
+vertex lies in the relative interior of a nonincident edge, that every edge of
+\(V\) is contained in a set \(C\), and that every point of \(E(V)\) other than
+\(A\) and \(B\) lies in a set \(U\).  Then there is a polygonal arc \(\Gamma\)
+whose vertex list is \(V\), whose source is \(A\), whose target is \(B\), whose
+carrier is \(E(V)\), whose relative interior is \(E(V)\setminus\{A,B\}\), and
+whose carrier and relative interior are respectively contained in \(C\) and
+\(U\).
+\end{helper}
+\begin{proof}
+By the definition of \(\operatorname{AltList}\), the list \(V\) begins with
+\(A\), ends with \(B\), and has length at least two.  Define the carrier to be
+the union \(E(V)\) of the consecutive closed edge segments and define the
+relative interior to be \(E(V)\setminus\{A,B\}\).  The no-repeated-vertices,
+edge-intersection, and nonincident-vertex hypotheses are exactly the remaining
+structural fields required by \(\noderef{PolygonalArc}\).  Thus these data form
+a polygonal arc with source \(A\) and target \(B\).  The carrier containment in
+\(C\) follows edge by edge from the assumed containment of every consecutive
+segment, and the relative-interior containment in \(U\) follows from the
+assumption on all points of \(E(V)\) other than the two endpoints.
+\end{proof}

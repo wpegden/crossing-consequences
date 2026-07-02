@@ -1,6 +1,7 @@
 import Tablet.EndpointUnitChordMultiplePointControl
 import Tablet.EndpointUnitDiskChordEndpointParameters
 import Tablet.EndpointUnitDiskChordCenterParameterList
+import Tablet.EndpointUnitDiskAlternatingVertexListArc
 import Tablet.EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord
 import Tablet.EndpointUnitDiskLocalPiecesSameCenter
 import Tablet.EndpointUnitDiskTriplePointInChosenDisk
@@ -299,4 +300,51 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
     rcases List.mem_map.mp hV with ⟨t, _ht, htV⟩
     rw [← htV]
     exact (localArcAtParam i t).length_ge_two
+  let assembledVertices : ∀ i, List (EuclideanSpace ℝ (Fin 2)) :=
+    fun i => EndpointUnitDiskAlternatingVertexList
+      (a i) (b i) (orderedLocalVertexBlocks i)
+  let assembledEdgeSet : ∀ i, Set (EuclideanSpace ℝ (Fin 2)) := fun i =>
+    {p | ∃ m : ℕ, ∃ hm : m + 1 < (assembledVertices i).length,
+      p ∈ segment ℝ (assembledVertices i)[m] (assembledVertices i)[m + 1]}
+  have hfixedChordArcConstruction :
+      ∀ i,
+        (assembledVertices i).Nodup →
+        (∀ ⦃m n : ℕ⦄,
+          (hm : m + 1 < (assembledVertices i).length) →
+          (hn : n + 1 < (assembledVertices i).length) →
+          m < n →
+          (segment ℝ (assembledVertices i)[m] (assembledVertices i)[m + 1] ∩
+              segment ℝ (assembledVertices i)[n] (assembledVertices i)[n + 1]) =
+            if n = m + 1 then {(assembledVertices i)[n]} else ∅) →
+        (∀ ⦃m k : ℕ⦄,
+          (hm : m + 1 < (assembledVertices i).length) →
+          (hk : k < (assembledVertices i).length) →
+          k ≠ m →
+          k ≠ m + 1 →
+          (assembledVertices i)[k] ∉
+            openSegment ℝ (assembledVertices i)[m] (assembledVertices i)[m + 1]) →
+        (∀ ⦃m : ℕ⦄,
+          (hm : m + 1 < (assembledVertices i).length) →
+          segment ℝ (assembledVertices i)[m] (assembledVertices i)[m + 1] ⊆
+            Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) →
+        (∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+          p ∈ assembledEdgeSet i → p ≠ a i → p ≠ b i →
+            p ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1) →
+        ∃ Γi : PolygonalArc,
+          Γi.vertices = assembledVertices i ∧
+            Γi.source = a i ∧
+              Γi.target = b i ∧
+                Γi.carrier = assembledEdgeSet i ∧
+                  Γi.relativeInterior =
+                    assembledEdgeSet i \ ({a i, b i} : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                    Γi.carrier ⊆ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ∧
+                      Γi.relativeInterior ⊆
+                        Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
+    intro i hnodup hsegments havoid hcarrier hrelative
+    simpa [assembledVertices, assembledEdgeSet] using
+      EndpointUnitDiskAlternatingVertexListArc
+        (A := a i) (B := b i) (blocks := orderedLocalVertexBlocks i)
+        (C := Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1)
+        (U := Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)
+        hnodup hsegments havoid hcarrier hrelative
   sorry
