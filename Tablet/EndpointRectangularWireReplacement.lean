@@ -4,6 +4,8 @@ import Tablet.StraightSegmentPolygonalArc
 open Classical
 noncomputable section
 
+set_option maxHeartbeats 800000
+
 -- [TABLET NODE: EndpointRectangularWireReplacement]
 lemma EndpointRectangularWireReplacement {ι : Type*} [Fintype ι]
     (ε H : ℝ) (L R : ι → EuclideanSpace ℝ (Fin 2))
@@ -425,9 +427,18 @@ lemma EndpointRectangularWireReplacement {ι : Type*} [Fintype ι]
     rcases hz with ⟨t, _ht, hzt⟩
     rw [← hzt]
     exact AffineMap.lineMap_mem_affineSpan_pair t x y
-  refine ⟨M, Γ, hM_inj, hM_coord, hM_order, hΓ_basic, ?_, ?_, ?_, ?_⟩
-  · intro i j hij
-    intro hbad
+  have hNoSharedSegments :
+      ∀ ⦃i j : ι⦄,
+        i ≠ j →
+          ¬ ∃ m n : ℕ,
+            ∃ (hm : m + 1 < (Γ i).vertices.length)
+              (hn : n + 1 < (Γ j).vertices.length),
+              ∃ p q : EuclideanSpace ℝ (Fin 2),
+                p ≠ q ∧
+                  segment ℝ p q ⊆
+                    segment ℝ (Γ i).vertices[m] (Γ i).vertices[m + 1] ∩
+                      segment ℝ (Γ j).vertices[n] (Γ j).vertices[n + 1] := by
+    intro i j hij hbad
     rcases hbad with ⟨m, n, hm, hn, p, q, hpq, hsub⟩
     have hm_cases : m = 0 ∨ m = 1 := by
       have hm' : m + 1 < 3 := by simpa [Γ] using hm
@@ -505,9 +516,230 @@ lemma EndpointRectangularWireReplacement {ι : Type*} [Fintype ι]
           (segment_subset_line (M j) (R j) hp_j_seg)
           (segment_subset_line (M j) (R j) hq_j_seg) hpq
       exact hRR (by simpa [M] using hline_i.symm.trans hline_j)
+  have hleft_x_zero :
+      ∀ ⦃i : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        p ∈ segment ℝ (L i) (M i) → p 0 = 0 → p = M i := by
+    intro i p hp hp0
+    rcases hp with ⟨a, b, ha, hb, hab, hcomb⟩
+    have hx : a * (-ε) + b * 0 = p 0 := by
+      have hx' := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 0) hcomb
+      simpa [hLx i, M, middleFromHeights, pointOnMidline] using hx'
+    have ha0 : a = 0 := by nlinarith [ha, hε, hx, hp0]
+    have hb1 : b = 1 := by nlinarith
+    subst a
+    subst b
+    simpa using hcomb.symm
+  have hright_x_zero :
+      ∀ ⦃i : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        p ∈ segment ℝ (M i) (R i) → p 0 = 0 → p = M i := by
+    intro i p hp hp0
+    rcases hp with ⟨a, b, ha, hb, hab, hcomb⟩
+    have hx : a * 0 + b * ε = p 0 := by
+      have hx' := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 0) hcomb
+      simpa [hRx i, M, middleFromHeights, pointOnMidline] using hx'
+    have hb0 : b = 0 := by nlinarith [hb, hε, hx, hp0]
+    have ha1 : a = 1 := by nlinarith
+    subst a
+    subst b
+    simpa using hcomb.symm
+  have hleft_x_nonpos :
+      ∀ ⦃i : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        p ∈ segment ℝ (L i) (M i) → p 0 ≤ 0 := by
+    intro i p hp
+    rcases hp with ⟨a, b, ha, _hb, _hab, hcomb⟩
+    have hx : a * (-ε) + b * 0 = p 0 := by
+      have hx' := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 0) hcomb
+      simpa [hLx i, M, middleFromHeights, pointOnMidline] using hx'
+    nlinarith [ha, hε, hx]
+  have hright_x_nonneg :
+      ∀ ⦃i : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        p ∈ segment ℝ (M i) (R i) → 0 ≤ p 0 := by
+    intro i p hp
+    rcases hp with ⟨_a, b, _ha, hb, _hab, hcomb⟩
+    have hx : _a * 0 + b * ε = p 0 := by
+      have hx' := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 0) hcomb
+      simpa [hRx i, M, middleFromHeights, pointOnMidline] using hx'
+    nlinarith [hb, hε, hx]
+  have hleft_left_disjoint :
+      ∀ ⦃i j : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        i ≠ j → p ∈ segment ℝ (L i) (M i) →
+          p ∈ segment ℝ (L j) (M j) → False := by
+    intro i j p hij hpi hpj
+    rcases hpi with ⟨a, b, ha, hb, hab, hcomb_i⟩
+    rcases hpj with ⟨c, d, hc, hd, hcd, hcomb_j⟩
+    have hx_i : a * (-ε) + b * 0 = p 0 := by
+      have hx' := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 0) hcomb_i
+      simpa [hLx i, M, middleFromHeights, pointOnMidline] using hx'
+    have hx_j : c * (-ε) + d * 0 = p 0 := by
+      have hx' := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 0) hcomb_j
+      simpa [hLx j, M, middleFromHeights, pointOnMidline] using hx'
+    have hac : a = c := by nlinarith [hε, hx_i, hx_j]
+    have hbd : b = d := by nlinarith [hab, hcd, hac]
+    have hy_i : a * (L i) 1 + b * η i = p 1 := by
+      have hy' := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 1) hcomb_i
+      simpa [M, middleFromHeights, pointOnMidline] using hy'
+    have hy_j : c * (L j) 1 + d * η j = p 1 := by
+      have hy' := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q 1) hcomb_j
+      simpa [M, middleFromHeights, pointOnMidline] using hy'
+    have hLy_ne : (L i) 1 ≠ (L j) 1 := by
+      intro hy
+      apply hij
+      apply hLinj
+      ext k
+      fin_cases k
+      · simpa using (hLx i).trans (hLx j).symm
+      · exact hy
+    rcases lt_or_gt_of_ne hLy_ne with hlt | hgt
+    · have hηlt : η i < η j := (hη_order i j).2 hlt
+      have hy_lt : a * (L i) 1 + b * η i < a * (L j) 1 + b * η j := by
+        by_cases ha0 : a = 0
+        · have hb1 : b = 1 := by linarith [ha0, hab]
+          simpa [ha0, hb1] using hηlt
+        · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
+          have h₁ : 0 < a * ((L j) 1 - (L i) 1) :=
+            mul_pos ha_pos (sub_pos.mpr hlt)
+          have h₂ : 0 ≤ b * (η j - η i) :=
+            mul_nonneg hb (sub_nonneg.mpr (le_of_lt hηlt))
+          have hsum : 0 < a * ((L j) 1 - (L i) 1) + b * (η j - η i) :=
+            add_pos_of_pos_of_nonneg h₁ h₂
+          have hdiff :
+              a * (L j) 1 + b * η j - (a * (L i) 1 + b * η i) =
+                a * ((L j) 1 - (L i) 1) + b * (η j - η i) := by
+            ring
+          linarith [hsum, hdiff]
+      have hy_j' : a * (L j) 1 + b * η j = p 1 := by
+        simpa [← hac, ← hbd] using hy_j
+      rw [hy_i, hy_j'] at hy_lt
+      exact (lt_irrefl (p 1)) hy_lt
+    · have hηlt : η j < η i := (hη_order j i).2 hgt
+      have hy_lt : c * (L j) 1 + d * η j < c * (L i) 1 + d * η i := by
+        by_cases hc0 : c = 0
+        · have hd1 : d = 1 := by linarith [hc0, hcd]
+          simpa [hc0, hd1] using hηlt
+        · have hc_pos : 0 < c := lt_of_le_of_ne hc (Ne.symm hc0)
+          have h₁ : 0 < c * ((L i) 1 - (L j) 1) :=
+            mul_pos hc_pos (sub_pos.mpr hgt)
+          have h₂ : 0 ≤ d * (η i - η j) :=
+            mul_nonneg hd (sub_nonneg.mpr (le_of_lt hηlt))
+          have hsum : 0 < c * ((L i) 1 - (L j) 1) + d * (η i - η j) :=
+            add_pos_of_pos_of_nonneg h₁ h₂
+          have hdiff :
+              c * (L i) 1 + d * η i - (c * (L j) 1 + d * η j) =
+                c * ((L i) 1 - (L j) 1) + d * (η i - η j) := by
+            ring
+          linarith [hsum, hdiff]
+      have hy_i' : c * (L i) 1 + d * η i = p 1 := by
+        simpa [hac, hbd] using hy_i
+      rw [hy_j, hy_i'] at hy_lt
+      exact (lt_irrefl (p 1)) hy_lt
+  have hleft_right_disjoint :
+      ∀ ⦃i j : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        i ≠ j → p ∈ segment ℝ (L i) (M i) →
+          p ∈ segment ℝ (M j) (R j) → False := by
+    intro i j p hij hpL hpR
+    have hp0 : p 0 = 0 :=
+      le_antisymm (hleft_x_nonpos hpL) (hright_x_nonneg hpR)
+    have hpMi : p = M i := hleft_x_zero hpL hp0
+    have hpMj : p = M j := hright_x_zero hpR hp0
+    exact hij (hM_inj (hpMi.symm.trans hpMj))
+  have hright_left_disjoint :
+      ∀ ⦃i j : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        i ≠ j → p ∈ segment ℝ (M i) (R i) →
+          p ∈ segment ℝ (L j) (M j) → False := by
+    intro i j p hij hpR hpL
+    exact hleft_right_disjoint (i := j) (j := i) (p := p) (Ne.symm hij) hpL hpR
+  have hcommon_right :
+      ∀ ⦃i j : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        i ≠ j →
+          p ∈ (Γ i).relativeInterior →
+            p ∈ (Γ j).relativeInterior →
+              p ∈ openSegment ℝ (M i) (R i) ∧
+                p ∈ openSegment ℝ (M j) (R j) := by
+    intro i j p hij hpi hpj
+    simp [Γ] at hpi hpj
+    rcases hpi with ⟨hpi_carrier, hpneLi, hpneRi⟩
+    rcases hpj with ⟨hpj_carrier, hpneLj, hpneRj⟩
+    rcases hpi_carrier with ⟨m, hm, hp_i_seg⟩
+    rcases hpj_carrier with ⟨n, hn, hp_j_seg⟩
+    have hm_cases : m = 0 ∨ m = 1 := by
+      have hm' : m + 1 < 3 := by simpa using hm
+      omega
+    have hn_cases : n = 0 ∨ n = 1 := by
+      have hn' : n + 1 < 3 := by simpa using hn
+      omega
+    rcases hm_cases with rfl | rfl <;> rcases hn_cases with rfl | rfl
+    · have hp_i_left : p ∈ segment ℝ (L i) (M i) := by simpa using hp_i_seg
+      have hp_j_left : p ∈ segment ℝ (L j) (M j) := by simpa using hp_j_seg
+      exact (hleft_left_disjoint hij hp_i_left hp_j_left).elim
+    · have hp_i_left : p ∈ segment ℝ (L i) (M i) := by simpa using hp_i_seg
+      have hp_j_right : p ∈ segment ℝ (M j) (R j) := by simpa using hp_j_seg
+      exact (hleft_right_disjoint hij hp_i_left hp_j_right).elim
+    · have hp_i_right : p ∈ segment ℝ (M i) (R i) := by simpa using hp_i_seg
+      have hp_j_left : p ∈ segment ℝ (L j) (M j) := by simpa using hp_j_seg
+      exact (hright_left_disjoint hij hp_i_right hp_j_left).elim
+    · have hp_i_right : p ∈ segment ℝ (M i) (R i) := by simpa using hp_i_seg
+      have hp_j_right : p ∈ segment ℝ (M j) (R j) := by simpa using hp_j_seg
+      have hMi_ne_p : M i ≠ p := by
+        intro hMip
+        have hp0 : p 0 = 0 := by
+          rw [← hMip]
+          simp [M, middleFromHeights, pointOnMidline]
+        have hpMj : p = M j := hright_x_zero hp_j_right hp0
+        exact hij (hM_inj (hMip.trans hpMj))
+      have hRi_ne_p : R i ≠ p := Ne.symm hpneRi
+      have hMj_ne_p : M j ≠ p := by
+        intro hMjp
+        have hp0 : p 0 = 0 := by
+          rw [← hMjp]
+          simp [M, middleFromHeights, pointOnMidline]
+        have hpMi : p = M i := hright_x_zero hp_i_right hp0
+        exact hij (Eq.symm (hM_inj (hMjp.trans hpMi)))
+      have hRj_ne_p : R j ≠ p := Ne.symm hpneRj
+      exact
+        ⟨mem_openSegment_of_ne_left_right hMi_ne_p hRi_ne_p hp_i_right,
+          mem_openSegment_of_ne_left_right hMj_ne_p hRj_ne_p hp_j_right⟩
+  refine ⟨M, Γ, hM_inj, hM_coord, hM_order, hΓ_basic, hNoSharedSegments, ?_, ?_, ?_⟩
   · intro i j k p hij hik hjk hpi hpj hpk
-    sorry
+    have hipj_right := hcommon_right hij hpi hpj
+    have hik_right := hcommon_right hik hpi hpk
+    exact hη_noRightTriple hij hik hjk hipj_right.1 hipj_right.2 hik_right.2
   · intro i j p hij hpi hpj
-    sorry
+    have hp_right := hcommon_right hij hpi hpj
+    refine ⟨1, 1, ?_, ?_, ?_, ?_, ?_⟩
+    · norm_num [Γ]
+    · norm_num [Γ]
+    · exact openSegment_subset_segment ℝ (M i) (R i) hp_right.1
+    · exact openSegment_subset_segment ℝ (M j) (R j) hp_right.2
+    · simpa [Γ, M] using hη_rightNonparallel hij
   · intro i j p q hij hpi hpj hqi hqj
-    sorry
+    by_contra hpq
+    have hp_right := hcommon_right hij hpi hpj
+    have hq_right := hcommon_right hij hqi hqj
+    have hp_i_line : p ∈ line[ℝ, M i, R i] :=
+      segment_subset_line (M i) (R i)
+        (openSegment_subset_segment ℝ (M i) (R i) hp_right.1)
+    have hq_i_line : q ∈ line[ℝ, M i, R i] :=
+      segment_subset_line (M i) (R i)
+        (openSegment_subset_segment ℝ (M i) (R i) hq_right.1)
+    have hp_j_line : p ∈ line[ℝ, M j, R j] :=
+      segment_subset_line (M j) (R j)
+        (openSegment_subset_segment ℝ (M j) (R j) hp_right.2)
+    have hq_j_line : q ∈ line[ℝ, M j, R j] :=
+      segment_subset_line (M j) (R j)
+        (openSegment_subset_segment ℝ (M j) (R j) hq_right.2)
+    have hline_i : line[ℝ, p, q] = line[ℝ, M i, R i] :=
+      affineSpan_pair_eq_of_mem_of_mem_of_ne hp_i_line hq_i_line hpq
+    have hline_j : line[ℝ, p, q] = line[ℝ, M j, R j] :=
+      affineSpan_pair_eq_of_mem_of_mem_of_ne hp_j_line hq_j_line hpq
+    have hline_eq : line[ℝ, M j, R j] = line[ℝ, M i, R i] :=
+      hline_j.symm.trans hline_i
+    have hdir_le :
+        (line[ℝ, M j, R j]).direction ≤ (line[ℝ, M i, R i]).direction := by
+      rw [hline_eq]
+    have hparallel :
+        ∃ t : ℝ, t • (R i -ᵥ M i) = R j -ᵥ M j := by
+      exact
+        (AffineSubspace.direction_affineSpan_pair_le_iff_exists_smul
+          (k := ℝ) (p₁ := M j) (q₁ := R j) (p₂ := M i) (q₂ := R i)).1 hdir_le
+    rcases hparallel with ⟨t, ht⟩
+    exact (hη_rightNonparallel hij) ⟨t, by simpa [M] using ht.symm⟩
