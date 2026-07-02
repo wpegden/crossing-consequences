@@ -88,6 +88,7 @@
 | UnitCircleCyclicAngleData | definition | - | closed |
 | UnitCircleCyclicAngleOrder | proof | - | open |
 | UnitCircleCyclicSuccessorArcs | proof | - | closed |
+| UnitCircleFundamentalAngles | proof | - | closed |
 | UnitCircleIncidenceCount | definition | - | closed |
 | UnitCircleIncidenceDoubleCount | proof | - | closed |
 | UnitCircleRetainedArcDrawingAssembly | proof | - | closed |
@@ -100,4 +101,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 44/95 closed
+**Summary:** 45/96 closed

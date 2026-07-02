@@ -85,8 +85,9 @@
 | UnitCircle | definition | definition | closed | - | - | Preamble |
 | UnitCircleCyclicAngleArcRealization | helper | proof | closed | - | - | UnitCircle, UnitCircleCyclicAngleData |
 | UnitCircleCyclicAngleData | definition | definition | closed | - | - | UnitCircle |
-| UnitCircleCyclicAngleOrder | helper | proof | open | - | - | UnitCircle, UnitCircleCyclicAngleData |
+| UnitCircleCyclicAngleOrder | helper | proof | open | - | - | UnitCircle, UnitCircleCyclicAngleData, UnitCircleFundamentalAngles |
 | UnitCircleCyclicSuccessorArcs | helper | proof | closed | - | - | UnitCircle, UnitCircleCyclicAngleArcRealization, UnitCircleCyclicAngleOrder |
+| UnitCircleFundamentalAngles | helper | proof | closed | - | - | UnitCircle |
 | UnitCircleIncidenceCount | definition | definition | closed | - | - | UnitCircle |
 | UnitCircleIncidenceDoubleCount | lemma | proof | closed | - | - | UnitCircle, UnitCircleIncidenceCount, unitDist |
 | UnitCircleRetainedArcDrawingAssembly | helper | proof | closed | - | - | GeometricArcDrawing, UnitCircle, UnitCirclesIntersectionsAtMostTwo |
@@ -99,4 +100,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 95 nodes | **Closed:** 44 | **Open:** 51
+**Total:** 96 nodes | **Closed:** 45 | **Open:** 51

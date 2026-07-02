@@ -1,0 +1,32 @@
+\begin{helper}
+Let \(p\in\mathbb R^2\), and let \(S\) be a finite set such that
+\(S\subseteq \operatorname{UnitCircle}(p)\).  Then there is a function
+\[
+  \theta:S\to[0,2\pi)
+\]
+such that every \(x\in S\) satisfies
+\[
+  x=p+(\cos\theta(x),\sin\theta(x)),
+\]
+and this function \(\theta\) is injective.
+\end{helper}
+\begin{proof}
+By \(\noderef{UnitCircle}\), each \(x\in S\) has distance \(1\) from \(p\).
+Write \(v=x-p=(a,b)\).  Then \(\sqrt{a^2+b^2}=1\), so the corresponding
+complex number \(z=a+bi\) has norm \(1\).  Let \(\arg(z)\in(-\pi,\pi]\) be the
+usual complex argument.  The standard argument identities give
+\[
+  \cos(\arg z)=a,\qquad \sin(\arg z)=b,
+\]
+because \(\|z\|=1\).  Replace \(\arg(z)\) by its unique representative
+\(\theta(x)\in[0,2\pi)\) modulo \(2\pi\).  Cosine and sine are unchanged by
+this replacement, hence \(x=p+(\cos\theta(x),\sin\theta(x))\).
+
+It remains to prove injectivity.  If \(\theta(x)=\theta(y)\), then the displayed
+coordinate formula gives
+\[
+  x=p+(\cos\theta(x),\sin\theta(x))
+   =p+(\cos\theta(y),\sin\theta(y))=y.
+\]
+Thus distinct points of \(S\) cannot have the same chosen fundamental angle.
+\end{proof}

@@ -1,5 +1,6 @@
 import Tablet.UnitCircle
 import Tablet.UnitCircleCyclicAngleData
+import Tablet.UnitCircleFundamentalAngles
 
 open Classical
 noncomputable section
@@ -12,4 +13,5 @@ lemma UnitCircleCyclicAngleOrder
     (hcard : 3 ≤ S.card) :
     Nonempty (UnitCircleCyclicAngleData p S) := by
 -- BODY
+  rcases UnitCircleFundamentalAngles p S hS with ⟨θ, hθ_mem, hθ_point, hθ_inj⟩
   sorry
