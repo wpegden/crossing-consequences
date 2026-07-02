@@ -28,7 +28,7 @@
 | EndpointRectangularWireReplacement | lemma | proof | open | - | Two-segment wires in a rectangle | PolygonalArc, StraightSegmentPolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | ComplementComponent, FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
-| EndpointUnitChordMultiplePointControl | lemma | proof | open | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
+| EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
 | EndpointUnitDiskWireConstruction | lemma | proof | open | - | Endpoint-fixed polygonal filling of the unit disk | EndpointRectangularWireReplacement, EndpointUnitMultiplePointDisks |
 | EndpointUnitMultiplePointDisks | lemma | proof | open | - | Isolating the multiple chord-intersection points | EndpointUnitChordMultiplePointControl |
 | EveryFaceIncidentDart | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
@@ -107,4 +107,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 103 nodes | **Closed:** 50 | **Open:** 53
+**Total:** 103 nodes | **Closed:** 51 | **Open:** 52

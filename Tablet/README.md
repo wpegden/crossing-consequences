@@ -30,7 +30,7 @@
 | EndpointRectangularWireReplacement | proof | Two-segment wires in a rectangle | open |
 | EndpointSidePrefixAttachment | definition | - | closed |
 | EndpointSidePrefixConstruction | proof | Ordered endpoint side-prefix construction | open |
-| EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | open |
+| EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskWireConstruction | proof | Endpoint-fixed polygonal filling of the unit disk | open |
 | EndpointUnitMultiplePointDisks | proof | Isolating the multiple chord-intersection points | open |
 | EveryFaceIncidentDart | proof | - | open |
@@ -108,4 +108,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 50/103 closed
+**Summary:** 51/103 closed
