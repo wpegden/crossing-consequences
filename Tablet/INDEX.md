@@ -32,7 +32,7 @@
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
 | EndpointUnitDiskAlternatingVertexList | definition | definition | closed | - | - | Preamble |
 | EndpointUnitDiskAlternatingVertexListArc | helper | proof | closed | - | Alternating vertex list gives a polygonal arc | EndpointUnitDiskAlternatingVertexList, PolygonalArc |
-| EndpointUnitDiskAssemblyFromLocalReplacements | helper | proof | open | - | Finite assembly from local multiple-point replacements | EndpointUnitChordMultiplePointControl, EndpointUnitDiskAlternatingVertexListArc, EndpointUnitDiskChordCenterParameterList, EndpointUnitDiskChordEndpointParameters, EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord, EndpointUnitDiskLocalPiecesSameCenter, EndpointUnitDiskTriplePointInChosenDisk, EndpointUnitMultiplePointDisks |
+| EndpointUnitDiskAssemblyFromLocalReplacements | helper | proof | open | - | Finite assembly from local multiple-point replacements | EndpointUnitChordMultiplePointControl, EndpointUnitDiskAlternatingVertexListArc, EndpointUnitDiskChordCenterParameterList, EndpointUnitDiskChordEndpointParameters, EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord, EndpointUnitDiskLocalPiecesSameCenter, EndpointUnitDiskOrderedCutSeparation, EndpointUnitDiskTriplePointInChosenDisk, EndpointUnitMultiplePointDisks |
 | EndpointUnitDiskChordCenterParameterList | helper | proof | closed | - | Ordered parameters for disk centers on a chord | Preamble |
 | EndpointUnitDiskChordEndpointParameters | helper | proof | closed | - | Chord parameters for local disk endpoints | Preamble |
 | EndpointUnitDiskLocalChordFrame | helper | proof | closed | - | Local chord frame for a multiple-point disk | Preamble |
@@ -46,6 +46,7 @@
 | EndpointUnitDiskLocalSpliceTransverse | helper | proof | closed | - | Transversality after adjoining separated connectors | PolygonalArc |
 | EndpointUnitDiskLocalTransportArc | helper | proof | closed | - | Transporting a polygonal arc through the local frame | PolygonalArc |
 | EndpointUnitDiskLocalTransportWireFamily | helper | proof | closed | - | Transporting the rectangular wire family | EndpointUnitDiskLocalTransportArc |
+| EndpointUnitDiskOrderedCutSeparation | helper | proof | closed | - | Ordered separation of two disk cuts on one chord | Preamble |
 | EndpointUnitDiskTriplePointInChosenDisk | helper | proof | closed | - | Triple chord points lie in their selected disk | Preamble |
 | EndpointUnitDiskWireConstruction | lemma | proof | closed | - | Endpoint-fixed polygonal filling of the unit disk | EndpointRectangularWireReplacement, EndpointUnitDiskAssemblyFromLocalReplacements, EndpointUnitDiskLocalReplacement, EndpointUnitMultiplePointDisks |
 | EndpointUnitMultiplePointDisks | lemma | proof | closed | - | Isolating the multiple chord-intersection points | EndpointUnitChordMultiplePointControl |
@@ -125,4 +126,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 121 nodes | **Closed:** 71 | **Open:** 50
+**Total:** 122 nodes | **Closed:** 72 | **Open:** 50

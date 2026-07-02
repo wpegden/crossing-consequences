@@ -6,6 +6,7 @@ import Tablet.EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord
 import Tablet.EndpointUnitDiskLocalPiecesSameCenter
 import Tablet.EndpointUnitDiskTriplePointInChosenDisk
 import Tablet.EndpointUnitMultiplePointDisks
+import Tablet.EndpointUnitDiskOrderedCutSeparation
 
 set_option maxHeartbeats 800000
 
@@ -361,6 +362,49 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
       (A := a i) (B := b i) (z := centerOfParam i t)
       (u := entryPoint i t) (v := exitPoint i t) (t := t.1)
       (by rfl) hbounds.1 hbounds.2 hends.2.2.1 hends.2.2.2.1
+  have horderedCutSeparation :
+      ∀ i (t1 t2 : {t : ℝ // t ∈ centerParams i}),
+        t1.1 < t2.1 →
+          ∃ sExit sEntry : ℝ,
+            t1.1 < sExit ∧
+              sExit < sEntry ∧
+                sEntry < t2.1 ∧
+                  exitPoint i t1 = AffineMap.lineMap (a i) (b i) sExit ∧
+                    entryPoint i t2 = AffineMap.lineMap (a i) (b i) sEntry := by
+    intro i t1 t2 ht12
+    rcases hentryExitParameters i t1 with
+      ⟨⟨e1, _he1_pos, he1_lt_t1, hentry1⟩,
+        ⟨x1, ht1_lt_x1, _hx1_lt_one, hexit1⟩⟩
+    rcases hentryExitParameters i t2 with
+      ⟨⟨e2, _he2_pos, he2_lt_t2, hentry2⟩,
+        ⟨x2, ht2_lt_x2, _hx2_lt_one, hexit2⟩⟩
+    have hcenter_ne : centerOfParam i t1 ≠ centerOfParam i t2 := by
+      intro hsame
+      have hparam_eq : t1.1 = t2.1 := by
+        have hinj := AffineMap.lineMap_injective (k := ℝ) (hendpoint_ne i)
+        exact hinj (by simpa [centerOfParam] using hsame)
+      linarith
+    have hballs_disjoint :
+        Disjoint
+          (Metric.closedBall (centerOfParam i t1) (r (centerOfParam i t1)))
+          (Metric.closedBall (centerOfParam i t2) (r (centerOfParam i t2))) :=
+      hdisjoint (hcenterOfParam_T i t1) (hcenterOfParam_T i t2) hcenter_ne
+    have hx1_lt_e2 :
+        x1 < e2 :=
+      EndpointUnitDiskOrderedCutSeparation
+        (A := a i) (B := b i)
+        (z1 := centerOfParam i t1) (z2 := centerOfParam i t2)
+        (u1 := entryPoint i t1) (v1 := exitPoint i t1)
+        (u2 := entryPoint i t2) (v2 := exitPoint i t2)
+        (rho1 := r (centerOfParam i t1)) (rho2 := r (centerOfParam i t2))
+        (t1 := t1.1) (t2 := t2.1)
+        (e1 := e1) (x1 := x1) (e2 := e2) (x2 := x2)
+        hballs_disjoint
+        (hentry_exit_local i t1).2.2.2.2
+        (hentry_exit_local i t2).2.2.2.2
+        hentry1 hexit1 hentry2 hexit2
+        he1_lt_t1 ht1_lt_x1 ht12 he2_lt_t2 ht2_lt_x2
+    exact ⟨x1, e2, ht1_lt_x1, hx1_lt_e2, he2_lt_t2, hexit1, hentry2⟩
   let orderedLocalArcs : ∀ i, List PolygonalArc :=
     fun i => (centerParams i).attach.map (fun t => localArcAtParam i t)
   have horderedLocalArcs_length :
