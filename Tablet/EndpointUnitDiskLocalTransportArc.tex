@@ -1,0 +1,55 @@
+\begin{helper}[Transporting a polygonal arc through the local frame]
+Let \(T:\mathbb R^2\to\mathbb R^2\) be an injective map which sends every
+closed segment \([x,y]\) onto the closed segment \([T(x),T(y)]\), and sends
+every open segment \((x,y)\) onto \((T(x),T(y))\).  If \(\gamma\) is a
+polygonal arc, then there is a polygonal arc \(T\gamma\) whose vertex list is
+obtained by applying \(T\) to the vertex list of \(\gamma\), whose source and
+target are \(T(\gamma_{\mathrm{source}})\) and \(T(\gamma_{\mathrm{target}})\),
+and whose carrier and relative interior are respectively the images under
+\(T\) of the carrier and relative interior of \(\gamma\).
+\end{helper}
+\begin{proof}
+Use the definition of a polygonal arc from \(\noderef{PolygonalArc}\).  Define
+the new vertex list to be the old vertex list with \(T\) applied entrywise,
+define the new source and target to be the images of the old source and target,
+and define the new carrier and relative interior to be the images of the old
+carrier and relative interior.
+
+The list still has length at least two, because applying a function entrywise
+does not change list length.  The head and last vertex identities follow by
+applying \(T\) to the corresponding identities for \(\gamma\).  The mapped
+vertex list has no repetitions: if two mapped vertices are equal, injectivity
+of \(T\) makes the original vertices equal, and the original vertex list was
+nodup.
+
+For the carrier identity, a point in the image of the old carrier is the image
+of a point lying on one of the old consecutive closed segments.  By the segment
+image hypothesis, its image lies on the corresponding new consecutive closed
+segment.  Conversely, any point on a new consecutive closed segment lies in
+the image of the corresponding old segment, again by the same segment image
+hypothesis, hence is in the image of the old carrier.
+
+For the relative interior identity, use
+\(\gamma^\circ=|\gamma|\setminus\{\gamma_{\mathrm{source}},
+\gamma_{\mathrm{target}}\}\).  Injectivity of \(T\) says that a point in the
+image of the carrier is one of the two new endpoints exactly when its unique
+preimage in the old carrier is the corresponding old endpoint.  Thus the image
+of the old relative interior is precisely the new carrier with the two new
+endpoints removed.
+
+It remains to check the two local simplicity conditions in
+\(\noderef{PolygonalArc}\).  For two nonidentical segment indices, injectivity
+of \(T\) gives
+\[
+T(A\cap B)=T(A)\cap T(B)
+\]
+for the two old closed segments \(A\) and \(B\).  The segment image hypothesis
+turns this into the intersection of the two new closed segments.  The old arc's
+intersection axiom is therefore transported verbatim: adjacent segments meet
+only in the common mapped vertex, and nonadjacent segments are disjoint.  For
+the vertex-avoidance axiom, if a mapped vertex lay in the open segment between
+two consecutive mapped vertices, the open-segment image hypothesis and
+injectivity of \(T\) would put the original vertex in the corresponding old
+open segment, contradicting the old vertex-avoidance axiom.  These checks give
+the required transported polygonal arc.
+\end{proof}

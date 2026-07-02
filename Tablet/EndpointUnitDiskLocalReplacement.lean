@@ -1,6 +1,7 @@
 import Tablet.EndpointRectangularWireReplacement
 import Tablet.EndpointUnitChordMultiplePointControl
 import Tablet.EndpointUnitDiskLocalChordFrame
+import Tablet.EndpointUnitDiskLocalTransportWireFamily
 
 open Classical
 noncomputable section
@@ -849,6 +850,28 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
       exact hrect_ball0
         ⟨le_of_lt hopen.1, le_of_lt hopen.2.1,
           le_of_lt hopen.2.2.1, le_of_lt hopen.2.2.2⟩
+    have hΓ_basic_ball :
+        ∀ i : κ,
+          (Γ i).source = L i ∧
+            (Γ i).target = R i ∧
+              (Γ i).carrier ⊆
+                  Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) r ∧
+                (Γ i).relativeInterior ⊆
+                  Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r := by
+      intro i
+      refine ⟨(hΓ_basic i).2.1, (hΓ_basic i).2.2.1, ?_, hΓ_relative_ball0 i⟩
+      intro p hp
+      have hp_ball : p ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r :=
+        hΓ_carrier_ball0 i hp
+      rw [Metric.mem_closedBall]
+      rw [Metric.mem_ball] at hp_ball
+      exact le_of_lt hp_ball
+    obtain ⟨Ω, hΩ_transported, hΩ_noShared, hΩ_noTriple, hΩ_transverse,
+      hΩ_unique⟩ :=
+        EndpointUnitDiskLocalTransportWireFamily toWorld z r L R Γ htoWorld_inj
+          hframe_closedBall hframe_ball hframe_segment hframe_openSegment
+          hframe_reflect hΓ_basic_ball hΓ_noShared hΓ_noTriple hΓ_transverse
+          hΓ_unique
     have chord_dependent_rectangular_splice :
       ∃ Ξ : κ → PolygonalArc,
         (∀ i : κ,

@@ -32,7 +32,9 @@
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
 | EndpointUnitDiskAssemblyFromLocalReplacements | helper | proof | open | - | Finite assembly from local multiple-point replacements | EndpointUnitChordMultiplePointControl, EndpointUnitMultiplePointDisks |
 | EndpointUnitDiskLocalChordFrame | helper | proof | closed | - | Local chord frame for a multiple-point disk | Preamble |
-| EndpointUnitDiskLocalReplacement | helper | proof | open | - | Local replacement inside one multiple-point disk | EndpointRectangularWireReplacement, EndpointUnitChordMultiplePointControl, EndpointUnitDiskLocalChordFrame |
+| EndpointUnitDiskLocalReplacement | helper | proof | open | - | Local replacement inside one multiple-point disk | EndpointRectangularWireReplacement, EndpointUnitChordMultiplePointControl, EndpointUnitDiskLocalChordFrame, EndpointUnitDiskLocalTransportWireFamily |
+| EndpointUnitDiskLocalTransportArc | helper | proof | closed | - | Transporting a polygonal arc through the local frame | PolygonalArc |
+| EndpointUnitDiskLocalTransportWireFamily | helper | proof | closed | - | Transporting the rectangular wire family | EndpointUnitDiskLocalTransportArc |
 | EndpointUnitDiskWireConstruction | lemma | proof | closed | - | Endpoint-fixed polygonal filling of the unit disk | EndpointRectangularWireReplacement, EndpointUnitDiskAssemblyFromLocalReplacements, EndpointUnitDiskLocalReplacement, EndpointUnitMultiplePointDisks |
 | EndpointUnitMultiplePointDisks | lemma | proof | closed | - | Isolating the multiple chord-intersection points | EndpointUnitChordMultiplePointControl |
 | EveryFaceIncidentDart | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
@@ -111,4 +113,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 107 nodes | **Closed:** 56 | **Open:** 51
+**Total:** 109 nodes | **Closed:** 58 | **Open:** 51

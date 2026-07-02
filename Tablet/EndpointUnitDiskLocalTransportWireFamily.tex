@@ -1,0 +1,63 @@
+\begin{helper}[Transporting the rectangular wire family]
+Let \(T:\mathbb R^2\to\mathbb R^2\) be the local frame map.  Assume \(T\) is
+injective, sends every closed segment to the corresponding closed segment,
+sends every open segment to the corresponding open segment, sends the standard
+closed and open \(r\)-balls into the closed and open \(r\)-balls centered at
+\(z\), and reflects scalar dependence of segment directions.  Let
+\(\{\Gamma_i\}_{i\in I}\) be a finite family of polygonal arcs with sources
+\(L_i\), targets \(R_i\), carriers in the standard closed ball, and relative
+interiors in the standard open ball.  Suppose also that the family has no
+common nondegenerate segment, no triple relative-interior point, transverse
+pairwise relative-interior intersections, and unique pairwise
+relative-interior intersections.  Then the transported family
+\(\Omega_i=T(\Gamma_i)\) is a family of polygonal arcs with source \(T(L_i)\),
+target \(T(R_i)\), carrier \(T(|\Gamma_i|)\), relative interior
+\(T(\Gamma_i^\circ)\), carrier in the closed ball centered at \(z\), relative
+interior in the open ball centered at \(z\), and with the same four
+intersection-control properties.
+\end{helper}
+\begin{proof}
+First apply \(\noderef{EndpointUnitDiskLocalTransportArc}\) to each individual
+arc \(\Gamma_i\).  This gives a polygonal arc \(\Omega_i\) whose vertex list is
+the image of the vertex list of \(\Gamma_i\), whose source and target are the
+images of the old source and target, and whose carrier and relative interior
+are the images of the old carrier and relative interior.  The source and target
+therefore become \(T(L_i)\) and \(T(R_i)\).  The closed-ball and open-ball
+containments follow directly from the assumed ball-containment properties of
+\(T\).
+
+We now transport the four family properties.  For the no-common-segment
+property, suppose two transported arcs \(\Omega_i,\Omega_j\) shared a
+nondegenerate segment \([p,q]\) inside a pair of their listed edge segments.
+Since each transported edge segment is the image under \(T\) of the
+corresponding old edge segment, \(p\) and \(q\) have preimages \(p_0,q_0\) on
+one old edge segment of \(\Gamma_i\).  Injectivity gives \(p_0\ne q_0\).  If
+\(x\in[p_0,q_0]\), then \(T(x)\in[p,q]\); the assumed containment of
+\([p,q]\) in the two transported edge segments, together with the segment-image
+identity and injectivity, implies \(x\) lies on both corresponding old edge
+segments.  Thus the old arcs \(\Gamma_i\) and \(\Gamma_j\) share the
+nondegenerate segment \([p_0,q_0]\), contradicting the old no-common-segment
+hypothesis.
+
+For the no-triple property, if a point \(p\) lies in the relative interiors of
+three transported arcs, write \(p=T(p_i)=T(p_j)=T(p_k)\) with
+\(p_i,p_j,p_k\) in the corresponding old relative interiors.  Injectivity of
+\(T\) makes these three preimages equal, producing a triple
+relative-interior point for the old family, impossible by hypothesis.
+
+For transversality, take a common relative-interior point of two transported
+arcs and pull it back, as above, to a common relative-interior point of the two
+old arcs.  The old transversality hypothesis supplies edge indices \(m,n\)
+containing the old point and says the two old edge directions are not scalar
+multiples.  Segment-image preservation places the transported point on the
+corresponding transported edge segments.  If the transported edge directions
+were scalar multiples, the scalar-dependence reflection hypothesis for \(T\)
+would make the old edge directions scalar multiples, contradicting the old
+transversality conclusion.
+
+Finally, for uniqueness of a pairwise relative-interior intersection, pull back
+two transported common relative-interior points \(p\) and \(q\) to old common
+relative-interior points \(p_0\) and \(q_0\).  The old uniqueness hypothesis
+gives \(p_0=q_0\), and applying \(T\) gives \(p=q\).  Hence all stated
+properties are preserved by the local frame transport.
+\end{proof}

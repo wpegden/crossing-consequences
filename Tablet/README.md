@@ -35,6 +35,8 @@
 | EndpointUnitDiskAssemblyFromLocalReplacements | proof | Finite assembly from local multiple-point replacements | open |
 | EndpointUnitDiskLocalChordFrame | proof | Local chord frame for a multiple-point disk | closed |
 | EndpointUnitDiskLocalReplacement | proof | Local replacement inside one multiple-point disk | open |
+| EndpointUnitDiskLocalTransportArc | proof | Transporting a polygonal arc through the local frame | closed |
+| EndpointUnitDiskLocalTransportWireFamily | proof | Transporting the rectangular wire family | closed |
 | EndpointUnitDiskWireConstruction | proof | Endpoint-fixed polygonal filling of the unit disk | closed |
 | EndpointUnitMultiplePointDisks | proof | Isolating the multiple chord-intersection points | closed |
 | EveryFaceIncidentDart | proof | - | open |
@@ -112,4 +114,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 56/107 closed
+**Summary:** 58/109 closed
