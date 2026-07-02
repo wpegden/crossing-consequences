@@ -455,6 +455,184 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
     -- the orientation determined by `u i` and `v i`.  The previous arbitrary
     -- finite-real model is intentionally not used here; its side points need not
     -- lie on the incident chord.
+    let point : ℝ → ℝ → EuclideanSpace ℝ (Fin 2) :=
+      fun x y => WithLp.toLp 2 (fun k : Fin 2 => if k = 0 then x else y)
+    have slope_rectangular_side_data :
+        ∀ (m : κ → ℝ), Function.Injective m →
+          ∃ ε H : ℝ,
+            ∃ L R : κ → EuclideanSpace ℝ (Fin 2),
+              0 < ε ∧
+                0 < H ∧
+                  (∀ i, (L i) 0 = -ε) ∧
+                    (∀ i, (R i) 0 = ε) ∧
+                      (∀ i, |(L i) 1| < H) ∧
+                        (∀ i, |(R i) 1| < H) ∧
+                          Function.Injective L ∧
+                            Function.Injective R ∧
+                              (∀ i j,
+                                (L i) 1 < (L j) 1 ↔ (R j) 1 < (R i) 1) ∧
+                                ({p : EuclideanSpace ℝ (Fin 2) |
+                                  -ε ≤ p 0 ∧ p 0 ≤ ε ∧ -H ≤ p 1 ∧ p 1 ≤ H} ⊆
+                                    Metric.ball
+                                      (0 : EuclideanSpace ℝ (Fin 2)) r) := by
+      intro m hm
+      let C : ℝ := (∑ i : κ, |m i|) + 1
+      have hCpos : 0 < C := by
+        have hsum_nonneg : 0 ≤ ∑ i : κ, |m i| := by
+          exact Finset.sum_nonneg (fun i _ => abs_nonneg (m i))
+        dsimp [C]
+        linarith
+      have hCge1 : 1 ≤ C := by
+        have hsum_nonneg : 0 ≤ ∑ i : κ, |m i| := by
+          exact Finset.sum_nonneg (fun i _ => abs_nonneg (m i))
+        dsimp [C]
+        linarith
+      have hm_bound : ∀ i, |m i| < C := by
+        intro i
+        have hle_sum : |m i| ≤ ∑ j : κ, |m j| := by
+          exact Finset.single_le_sum (fun j _ => abs_nonneg (m j)) (by simp)
+        dsimp [C]
+        linarith
+      let ε : ℝ := r / (2 * (C + 1))
+      let H : ℝ := C * ε
+      have hden_pos : 0 < 2 * (C + 1) := by positivity
+      have hεpos : 0 < ε := by
+        dsimp [ε]
+        exact div_pos hr hden_pos
+      have hHpos : 0 < H := by
+        dsimp [H]
+        positivity
+      let L : κ → EuclideanSpace ℝ (Fin 2) := fun i => point (-ε) (-(m i * ε))
+      let R : κ → EuclideanSpace ℝ (Fin 2) := fun i => point ε (m i * ε)
+      refine ⟨ε, H, L, R, hεpos, hHpos, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+      · intro i
+        simp [L, point]
+      · intro i
+        simp [R, point]
+      · intro i
+        have hmul : |m i * ε| < C * ε := by
+          rw [abs_mul, abs_of_pos hεpos]
+          exact mul_lt_mul_of_pos_right (hm_bound i) hεpos
+        simpa [L, H, point, abs_neg] using hmul
+      · intro i
+        have hmul : |m i * ε| < C * ε := by
+          rw [abs_mul, abs_of_pos hεpos]
+          exact mul_lt_mul_of_pos_right (hm_bound i) hεpos
+        simpa [R, H, point] using hmul
+      · intro i j hij
+        apply hm
+        have hy := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 1) hij
+        have hy' : -(m i * ε) = -(m j * ε) := by
+          simpa [L, point] using hy
+        have hmul : m i * ε = m j * ε := by linarith
+        exact mul_right_cancel₀ hεpos.ne' hmul
+      · intro i j hij
+        apply hm
+        have hy := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 1) hij
+        have hmul : m i * ε = m j * ε := by
+          simpa [R, point] using hy
+        exact mul_right_cancel₀ hεpos.ne' hmul
+      · intro i j
+        simp [L, R, point]
+      · intro p hp
+        rcases hp with ⟨hx_low, hx_high, hy_low, hy_high⟩
+        rw [Metric.mem_ball, dist_zero_right]
+        have hx_abs : |p 0| ≤ ε := by
+          exact abs_le.mpr ⟨by linarith, by linarith⟩
+        have hy_abs : |p 1| ≤ H := by
+          exact abs_le.mpr ⟨by linarith, by linarith⟩
+        have hx_sq : (p 0) ^ 2 ≤ ε ^ 2 := by
+          exact sq_le_sq.mpr (by simpa [abs_of_nonneg hεpos.le] using hx_abs)
+        have hy_sq : (p 1) ^ 2 ≤ H ^ 2 := by
+          exact sq_le_sq.mpr (by simpa [abs_of_nonneg hHpos.le] using hy_abs)
+        have hnormsq := PiLp.norm_sq_eq_of_L2 (fun _ : Fin 2 => ℝ) p
+        have hnormsq' : ‖p‖ ^ 2 = (p 0) ^ 2 + (p 1) ^ 2 := by
+          simpa [EuclideanSpace, Fin.sum_univ_two, sq, Real.norm_eq_abs] using hnormsq
+        have hCeps : (C + 1) * ε = r / 2 := by
+          dsimp [ε]
+          field_simp [ne_of_gt hden_pos]
+        have hsum_bound : ε ^ 2 + H ^ 2 ≤ ((C + 1) * ε) ^ 2 := by
+          have hCnonneg : 0 ≤ C := le_of_lt hCpos
+          dsimp [H]
+          nlinarith [hCnonneg, hεpos]
+        have hnorm_sq_le : ‖p‖ ^ 2 ≤ ((C + 1) * ε) ^ 2 := by
+          rw [hnormsq']
+          nlinarith
+        have hr_sq_pos : 0 < r ^ 2 := sq_pos_of_pos hr
+        have hhalf_sq_lt : ((C + 1) * ε) ^ 2 < r ^ 2 := by
+          rw [hCeps]
+          nlinarith [hr_sq_pos]
+        have hnorm_sq_lt : ‖p‖ ^ 2 < r ^ 2 := lt_of_le_of_lt hnorm_sq_le hhalf_sq_lt
+        have habs : |‖p‖| < |r| := sq_lt_sq.mp hnorm_sq_lt
+        simpa [abs_of_nonneg (norm_nonneg p), abs_of_pos hr] using habs
+    have chord_slope_frame :
+        ∃ toWorld : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2),
+          ∃ m : κ → ℝ,
+            Function.Injective m ∧
+              toWorld (0 : EuclideanSpace ℝ (Fin 2)) = z ∧
+                (∀ p : EuclideanSpace ℝ (Fin 2),
+                  p ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r →
+                    toWorld p ∈ Metric.ball z r) ∧
+                  (∀ p : EuclideanSpace ℝ (Fin 2),
+                    p ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) r →
+                      toWorld p ∈ Metric.closedBall z r) ∧
+                    (∀ x y : EuclideanSpace ℝ (Fin 2),
+                      toWorld '' segment ℝ x y =
+                        segment ℝ (toWorld x) (toWorld y)) ∧
+                      (∀ x y : EuclideanSpace ℝ (Fin 2),
+                        toWorld '' openSegment ℝ x y =
+                          openSegment ℝ (toWorld x) (toWorld y)) ∧
+                        (∀ i : κ,
+                          ∃ α β : ℝ,
+                            0 < α ∧
+                              0 < β ∧
+                                u i = toWorld (point (-α) (-(m i * α))) ∧
+                                  v i = toWorld (point β (m i * β))) := by
+      sorry
+    obtain ⟨toWorld, m, hm_inj, hframe_zero, hframe_ball, hframe_closedBall,
+      hframe_segment, hframe_openSegment, hframe_chords⟩ := chord_slope_frame
+    obtain ⟨ε, H, L, R, hε, hH, hLx, hRx, hLy, hRy, hLinj, hRinj, horder,
+      hrect_ball0⟩ := slope_rectangular_side_data m hm_inj
+    have hL_rect :
+        ∀ i : κ,
+          L i ∈
+            {p : EuclideanSpace ℝ (Fin 2) |
+              -ε ≤ p 0 ∧ p 0 ≤ ε ∧ -H ≤ p 1 ∧ p 1 ≤ H} := by
+      intro i
+      have hy := abs_lt.mp (hLy i)
+      exact ⟨by linarith [hLx i], by linarith [hLx i, hε], by linarith, by linarith⟩
+    have hR_rect :
+        ∀ i : κ,
+          R i ∈
+            {p : EuclideanSpace ℝ (Fin 2) |
+              -ε ≤ p 0 ∧ p 0 ≤ ε ∧ -H ≤ p 1 ∧ p 1 ≤ H} := by
+      intro i
+      have hy := abs_lt.mp (hRy i)
+      exact ⟨by linarith [hRx i, hε], by linarith [hRx i], by linarith, by linarith⟩
+    have hL_ball0 : ∀ i : κ, L i ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r :=
+      fun i => hrect_ball0 (hL_rect i)
+    have hR_ball0 : ∀ i : κ, R i ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r :=
+      fun i => hrect_ball0 (hR_rect i)
+    have hL_world_ball : ∀ i : κ, toWorld (L i) ∈ Metric.ball z r :=
+      fun i => hframe_ball (L i) (hL_ball0 i)
+    have hR_world_ball : ∀ i : κ, toWorld (R i) ∈ Metric.ball z r :=
+      fun i => hframe_ball (R i) (hR_ball0 i)
+    obtain ⟨M, Γ, hM_inj, hM_coord, hM_order, hΓ_basic, hΓ_noShared,
+      hΓ_noTriple, hΓ_transverse, hΓ_unique⟩ :=
+        EndpointRectangularWireReplacement ε H L R hε hH hLx hRx hLy hRy
+          hLinj hRinj horder
+    have hΓ_carrier_ball0 :
+        ∀ i : κ, (Γ i).carrier ⊆ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r := by
+      intro i p hp
+      exact hrect_ball0 ((hΓ_basic i).2.2.2.1 hp)
+    have hΓ_relative_ball0 :
+        ∀ i : κ, (Γ i).relativeInterior ⊆
+          Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r := by
+      intro i p hp
+      have hopen := (hΓ_basic i).2.2.2.2 hp
+      exact hrect_ball0
+        ⟨le_of_lt hopen.1, le_of_lt hopen.2.1,
+          le_of_lt hopen.2.2.1, le_of_lt hopen.2.2.2⟩
     have chord_dependent_rectangular_splice :
       ∃ Ξ : κ → PolygonalArc,
         (∀ i : κ,
