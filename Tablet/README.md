@@ -34,6 +34,7 @@
 | FinitePolygonalSetComplementComponents | proof | - | open |
 | FinitePolygonalSetCyclicCurvePresentation | proof | - | open |
 | GeometricArcDrawing | definition | - | closed |
+| InducedSubdrawingBridge | proof | Induced vertex subdrawings | open |
 | IsAffineLine | definition | - | closed |
 | IsolatedBranchComponentBypass | proof | Same-component isolated-branch bypass | open |
 | JordanComponentFrontiers | proof | - | open |
@@ -89,4 +90,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 30/84 closed
+**Summary:** 30/85 closed

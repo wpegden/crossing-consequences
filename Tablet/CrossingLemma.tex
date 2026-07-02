@@ -9,26 +9,65 @@ Let \(G\) be a finite simple graph with \(n\ge1\) vertices and \(e\) edges.  If
 Choose, by \(\noderef{NoAdjacentMinimalDrawing}\), a crossing-minimal ordinary
 polygonal drawing \(D\) of \(G\) with no adjacent-edge crossings.  Write
 \(C=\operatorname{cr}(G)\) for its crossing count.  Since adjacent edges do not
-cross in \(D\), every crossing of \(D\) is between two edges with four distinct
-endpoints.
+cross in \(D\), the final assertion of \(\noderef{InducedSubdrawingBridge}\)
+applied to \(D\) shows that every crossing of \(D\) is between two edges with
+four distinct endpoints.
 
 Put \(p=4n/e\).  The assumptions \(n\ge1\) and \(e\ge4n\) imply
-\(0<p\le1\).  Choose a random vertex subset \(X\subseteq V(G)\) by retaining
-each vertex independently with probability \(p\).  Let \(G_X\) be the induced
-subgraph on \(X\), and let \(D_X\) be the drawing inherited from \(D\).  Denote
-by \(v_X\), \(e_X\), and \(c_X\) the number of vertices, edges, and crossings in
-\(D_X\), respectively.
+\(0<p\le1\).  Use the finite product probability space in which each vertex
+of \(G\) is retained independently with probability \(p\).  For an outcome
+\(X\subseteq V(G)\), let \(G_X=G[X]\).  Apply
+\(\noderef{InducedSubdrawingBridge}\) to the vertex set \(X\) and the drawing
+\(D\), and let \(D_X\) be the resulting ordinary polygonal drawing of \(G_X\).
+Write \(v_X=|X|\), \(e_X=|E(G_X)|\), and
+\(c_X=|D_X.\operatorname{crossingSet}|\).
 
-Linearity of expectation gives
+We compute the three expectations by finite indicator sums.  For each vertex
+\(u\), let \(I_u(X)\) be \(1\) if \(u\in X\) and \(0\) otherwise.  Then
 \[
-  \mathbb{E}[v_X]=pn,\qquad \mathbb{E}[e_X]=p^2e,
+  v_X=\sum_{u\in V(G)} I_u(X).
 \]
-because each vertex survives with probability \(p\), and each edge survives
-exactly when its two endpoints are retained.  Each crossing of \(D\) survives
-exactly when the four distinct endpoints of the two crossing edges are
-retained independently, so
+Since \(\mathbb E[I_u]=p\) for every \(u\), finite linearity of expectation
+gives
 \[
-  \mathbb{E}[c_X]=p^4C.
+  \mathbb E[v_X]=\sum_{u\in V(G)}p=pn.
+\]
+For each edge \(a=uv\) of \(G\), let \(J_a(X)\) be \(1\) if both endpoints
+\(u\) and \(v\) lie in \(X\), and \(0\) otherwise.  The graph is simple, so
+\(u\ne v\), and the two vertex-retention events are independent.  Hence
+\(\mathbb E[J_a]=p^2\).  The induced graph \(G_X\) contains exactly those old
+edges whose two endpoints are retained, so
+\[
+  e_X=\sum_{a\in E(G)} J_a(X),
+  \qquad
+  \mathbb E[e_X]=\sum_{a\in E(G)}p^2=p^2e .
+\]
+
+Now index crossings by their crossing point in \(D.\operatorname{crossingSet}\).
+For \(q\in D.\operatorname{crossingSet}\), the specification of an ordinary
+drawing in \(\noderef{OrdinaryPolygonalDrawing}\) gives two distinct old edges
+whose relative interiors contain \(q\).  The no-three-interiors condition in
+\(\noderef{OrdinaryPolygonalDrawing}\) makes this pair unique up to order,
+because a third edge through the same interior point would produce three edge
+interiors meeting at \(q\).  Since \(D\) has zero adjacent-edge crossings,
+\(\noderef{InducedSubdrawingBridge}\) says that these two edges have no common
+endpoint; as \(G\) is simple, their endpoints are four distinct vertices.
+Let \(K_q(X)\) be \(1\) if all four of these vertices are retained and \(0\)
+otherwise.  Independence gives \(\mathbb E[K_q]=p^4\).
+
+The crossing-set equivalence in \(\noderef{InducedSubdrawingBridge}\) says
+that a point \(q\) of the old crossing set lies in
+\(D_X.\operatorname{crossingSet}\) exactly when the two old edges through
+\(q\) are retained, which is exactly the event \(K_q(X)=1\).  It also says
+that any point of \(D_X.\operatorname{crossingSet}\) comes from two old edge
+interiors; by the crossing-set specification in
+\(\noderef{OrdinaryPolygonalDrawing}\), no point outside
+\(D.\operatorname{crossingSet}\) can therefore appear in \(D_X\).
+Therefore
+\[
+  c_X=\sum_{q\in D.\operatorname{crossingSet}} K_q(X),
+  \qquad
+  \mathbb E[c_X]=\sum_{q\in D.\operatorname{crossingSet}}p^4=p^4C .
 \]
 
 For every outcome \(X\), \(\noderef{LinearCrossingInequality}\) applied to the
@@ -36,13 +75,14 @@ induced graph \(G_X\) gives
 \[
   e_X-3v_X\le \operatorname{cr}(G_X).
 \]
-The drawing \(D_X\) is one ordinary polygonal drawing of \(G_X\), so the
-minimum crossing number of \(G_X\) is at most its number \(c_X\) of crossings:
+The same bridge supplies \(D_X\) as an ordinary polygonal drawing of \(G_X\).
+Therefore the minimum property in \(\noderef{CrossingNumberAttained}\),
+applied to \(G_X\) and then to this particular drawing \(D_X\), gives
 \[
-  \operatorname{cr}(G_X)\le c_X.
+  \operatorname{cr}(G_X)\le |D_X.\operatorname{crossingSet}|=c_X.
 \]
-Thus \(e_X-3v_X\le c_X\) for every outcome.  Taking expectations and using the
-three displayed expectation identities gives
+Thus \(e_X-3v_X\le c_X\) for every outcome.  Taking expectations over the
+finite sample space and using the three expectation identities gives
 \[
   p^2e-3pn\le p^4\operatorname{cr}(G).
 \]

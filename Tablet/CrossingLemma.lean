@@ -1,4 +1,6 @@
 import Tablet.LinearCrossingInequality
+import Tablet.CrossingNumberAttained
+import Tablet.InducedSubdrawingBridge
 import Tablet.NoAdjacentMinimalDrawing
 
 open Classical

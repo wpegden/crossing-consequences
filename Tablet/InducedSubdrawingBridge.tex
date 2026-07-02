@@ -1,0 +1,94 @@
+\begin{lemma}[Induced vertex subdrawings]
+Let \(G\) be a finite simple graph, let \(D\) be an ordinary polygonal drawing
+of \(G\), and let \(S\subseteq V(G)\).  Write \(G[S]\) for the induced
+subgraph on \(S\).  There is an ordinary polygonal drawing \(D_S\) of \(G[S]\)
+with the following properties.
+
+First, the vertex placement of \(D_S\) is the restriction of the vertex
+placement of \(D\) to \(S\).  Second, every edge of \(G[S]\) is drawn by the
+same polygonal arc as the corresponding edge of \(G\).  Third, for every point
+\(p\in\mathbb R^2\),
+\[
+  p\in D_S.\operatorname{crossingSet}
+  \quad\Longleftrightarrow\quad
+  \text{\(p\) lies in the relative interiors of two distinct edges of \(D\)
+  whose endpoints all lie in \(S\).}
+\]
+Finally, if \(D\) has no adjacent-edge crossings, then any two distinct edges
+of \(G\) whose relative interiors meet in \(D\) have no common endpoint; in
+particular each crossing point of \(D\) is supported by four distinct
+endpoints.
+\end{lemma}
+\begin{proof}
+Define \(D_S\) by restriction.  A vertex of \(G[S]\) is a vertex \(v\in V(G)\)
+together with the membership condition \(v\in S\), and we place it at the
+same point \(D(v)\).  If two vertices of \(S\) have the same image in
+\(D_S\), then the same two vertices have the same image in \(D\); the
+injectivity field in \(\noderef{OrdinaryPolygonalDrawing}\) for \(D\) forces
+the two original vertices, and hence the two subtype vertices, to be equal.
+Thus the restricted vertex placement is injective.
+
+An edge \(a\) of \(G[S]\) is exactly an edge \(uv\) of \(G\) with both
+endpoints \(u,v\in S\).  Let \(e\) be the corresponding edge of \(G\), with
+the same unordered pair of endpoints, and set \(D_S(a)=D(e)\).  The endpoint
+field of \(D\) says that \(D(e)\) starts and ends at the placed points of
+\(u\) and \(v\), in one of the two possible orders.  Since \(D_S\) uses the
+same placed points for the subtype vertices \(u,v\in S\), this is exactly the
+endpoint condition required for \(a\) in the induced graph.  This also proves
+the stated comparison between the edge arcs of \(D_S\) and \(D\).
+
+We now check the ordinary-drawing conditions.  Let \(a\) be an edge of
+\(G[S]\), and let \(e\) be its corresponding edge of \(G\).  If a vertex
+\(v\in S\) lay in the relative interior of \(D_S(a)=D(e)\), then the original
+vertex \(v\in V(G)\) would lie in the relative interior of the old edge arc
+\(D(e)\), contradicting the no-vertex-in-edge-interior field of
+\(\noderef{OrdinaryPolygonalDrawing}\) for \(D\).
+
+Suppose three distinct edge interiors of \(D_S\) met at a point \(p\).  The
+three induced edges correspond to three old edges of \(G\).  These old edges
+are distinct: if two of the old unordered endpoint pairs were equal, then the
+two induced edges with the same subtype endpoints would also be equal.  The
+same point \(p\) would therefore lie in the relative interiors of three
+distinct old edge arcs of \(D\), contradicting the no-three-edge-interiors
+field of \(\noderef{OrdinaryPolygonalDrawing}\).  The same reduction proves
+transversality for every two-edge interior intersection in \(D_S\), because
+the two local segments are literally the old local segments from \(D\).  It
+also proves the no-shared-nondegenerate-subarc condition: a shared
+nondegenerate segment between two retained arcs would be the same shared
+nondegenerate segment between the corresponding two old arcs of \(D\).
+
+Define the crossing set of \(D_S\) to be precisely the finite subset of
+\(D.\operatorname{crossingSet}\) consisting of points witnessed by two old
+edges whose endpoints all lie in \(S\).  This set is finite because
+\(D.\operatorname{crossingSet}\) is finite.  We verify its specification.
+If \(p\) belongs to this restricted crossing set, then by definition there
+are distinct old retained edges \(e_1,e_2\) whose relative interiors contain
+\(p\).  The corresponding induced edges \(a_1,a_2\) are distinct and have the
+same arcs in \(D_S\), so \(p\) lies in the relative interiors of two distinct
+edge arcs of \(D_S\).  Conversely, if \(p\) lies in the relative interiors of
+two distinct edge arcs of \(D_S\), those induced edges correspond to two
+distinct old edges of \(G\), all of whose endpoints lie in \(S\), and the
+same point \(p\) lies in the relative interiors of the corresponding old arcs.
+The crossing-set specification in \(\noderef{OrdinaryPolygonalDrawing}\) for
+\(D\) then puts \(p\) in \(D.\operatorname{crossingSet}\), so \(p\) lies in
+the restricted crossing set.  This is exactly the displayed equivalence, and
+it also shows that no new crossing point appears after restriction.
+
+It remains to justify the final no-adjacent conclusion.  Assume
+\(D.\operatorname{adjacentEdgeCrossingCount}=0\), and suppose two distinct
+old edges \(e_1,e_2\) have relative interiors meeting at \(p\).  By the
+crossing-set specification for \(D\), the point \(p\) belongs to
+\(D.\operatorname{crossingSet}\).  If \(e_1\) and \(e_2\) had a common
+endpoint \(v\), then \(p\) would lie in the subset of
+\(D.\operatorname{crossingSet}\) counted by
+\(D.\operatorname{adjacentEdgeCrossingCount}\): it is a crossing point
+witnessed by two distinct edges sharing the vertex \(v\).  The defining
+equality for the adjacent-edge crossing count in
+\(\noderef{OrdinaryPolygonalDrawing}\) identifies this count with the
+cardinality of that subset, and a finite set of cardinality \(0\) has no
+elements.  This contradiction proves that \(e_1\) and \(e_2\) have no common
+endpoint.  Since the graph is simple, each edge has two distinct endpoints;
+two disjoint two-point endpoint sets therefore contain four distinct
+vertices.  Hence every crossing in a drawing with zero adjacent-edge
+crossings is supported by four distinct endpoints.
+\end{proof}
