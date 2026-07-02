@@ -436,5 +436,124 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
     · intro i j p q hij _ _ _ _
       exact (hij (Subsingleton.elim i j)).elim
   -- The remaining work is the rectangular replacement and the oriented
-  -- polygonal-arc splice between the already constructed boundary points.
+  -- polygonal-arc splice between the already constructed boundary points.  The
+  -- next block isolates the standard slope-to-rectangle package used after
+  -- translating/rotating coordinates so that the incident chord slopes are
+  -- finite and distinct.
+  have rectangular_side_data :
+      ∀ (m : κ → ℝ), Function.Injective m →
+        ∃ ε H : ℝ, ∃ L R : κ → EuclideanSpace ℝ (Fin 2),
+          0 < ε ∧ 0 < H ∧
+            (∀ i, (L i) 0 = -ε) ∧
+              (∀ i, (R i) 0 = ε) ∧
+                (∀ i, |(L i) 1| < H) ∧
+                  (∀ i, |(R i) 1| < H) ∧
+                    Function.Injective L ∧
+                      Function.Injective R ∧
+                        (∀ i j, (L i) 1 < (L j) 1 ↔ (R j) 1 < (R i) 1) ∧
+                          ({p : EuclideanSpace ℝ (Fin 2) |
+                            -ε ≤ p 0 ∧ p 0 ≤ ε ∧ -H ≤ p 1 ∧ p 1 ≤ H} ⊆
+                              Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r) := by
+    intro m hm
+    let pointOf : ℝ → ℝ → EuclideanSpace ℝ (Fin 2) :=
+      fun x y => WithLp.toLp 2 (fun k : Fin 2 => if k = 0 then x else y)
+    let C : ℝ := (∑ i : κ, |m i|) + 1
+    have hCpos : 0 < C := by
+      have hsum_nonneg : 0 ≤ ∑ i : κ, |m i| :=
+        Finset.sum_nonneg fun i _ => abs_nonneg (m i)
+      dsimp [C]
+      linarith
+    have hC_bound : ∀ i : κ, |m i| < C := by
+      intro i
+      have hle : |m i| ≤ ∑ j : κ, |m j| := by
+        classical
+        exact Finset.single_le_sum (fun j _ => abs_nonneg (m j)) (Finset.mem_univ i)
+      dsimp [C]
+      linarith
+    let H : ℝ := r / 4
+    let ε : ℝ := H / (C + 1)
+    have hH : 0 < H := by
+      dsimp [H]
+      linarith
+    have hC1pos : 0 < C + 1 := by linarith
+    have hε : 0 < ε := by
+      dsimp [ε]
+      exact div_pos hH hC1pos
+    have hε_le_H : ε ≤ H := by
+      dsimp [ε]
+      rw [div_le_iff₀ hC1pos]
+      nlinarith [hH, hCpos]
+    have htwoHsq_lt_rsq : 2 * H ^ 2 < r ^ 2 := by
+      dsimp [H]
+      nlinarith [hr]
+    let L : κ → EuclideanSpace ℝ (Fin 2) :=
+      fun i => pointOf (-ε) (-(m i * ε))
+    let R : κ → EuclideanSpace ℝ (Fin 2) :=
+      fun i => pointOf ε (m i * ε)
+    refine ⟨ε, H, L, R, hε, hH, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · intro i
+      simp [L, pointOf]
+    · intro i
+      simp [R, pointOf]
+    · intro i
+      have hmul : |m i| * ε < H := by
+        have hlt : |m i| < C + 1 := by linarith [hC_bound i]
+        calc
+          |m i| * ε < (C + 1) * ε := mul_lt_mul_of_pos_right hlt hε
+          _ = H := by
+            dsimp [ε]
+            field_simp [hC1pos.ne']
+      simpa [L, pointOf, abs_mul, abs_of_pos hε] using hmul
+    · intro i
+      have hmul : |m i| * ε < H := by
+        have hlt : |m i| < C + 1 := by linarith [hC_bound i]
+        calc
+          |m i| * ε < (C + 1) * ε := mul_lt_mul_of_pos_right hlt hε
+          _ = H := by
+            dsimp [ε]
+            field_simp [hC1pos.ne']
+      simpa [R, pointOf, abs_mul, abs_of_pos hε] using hmul
+    · intro i j hij
+      apply hm
+      have hy := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 1) hij
+      have hy' : -(m i * ε) = -(m j * ε) := by
+        simpa [L, pointOf] using hy
+      have hmul : m i * ε = m j * ε := by linarith
+      exact mul_right_cancel₀ hε.ne' hmul
+    · intro i j hij
+      apply hm
+      have hy := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 1) hij
+      have hy' : m i * ε = m j * ε := by
+        simpa [R, pointOf] using hy
+      exact mul_right_cancel₀ hε.ne' hy'
+    · intro i j
+      constructor
+      · intro h
+        have h' : -(m i * ε) < -(m j * ε) := by
+          simpa [L, pointOf] using h
+        have hmul : m j * ε < m i * ε := by linarith
+        simpa [R, pointOf] using hmul
+      · intro h
+        have h' : m j * ε < m i * ε := by
+          simpa [R, pointOf] using h
+        have hmul : -(m i * ε) < -(m j * ε) := by linarith
+        simpa [L, pointOf] using hmul
+    · intro p hp
+      have hp0_abs_le_ε : |p 0| ≤ ε := abs_le.mpr ⟨hp.1, hp.2.1⟩
+      have hp0_abs : |p 0| ≤ H := hp0_abs_le_ε.trans hε_le_H
+      have hp1_abs : |p 1| ≤ H := abs_le.mpr ⟨hp.2.2.1, hp.2.2.2⟩
+      have hp0_sq : (p 0) ^ 2 ≤ H ^ 2 := by
+        rw [sq_le_sq]
+        simpa [abs_of_nonneg hH.le] using hp0_abs
+      have hp1_sq : (p 1) ^ 2 ≤ H ^ 2 := by
+        rw [sq_le_sq]
+        simpa [abs_of_nonneg hH.le] using hp1_abs
+      have hnorm_sq_le : ‖p‖ ^ 2 ≤ 2 * H ^ 2 := by
+        rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]
+        nlinarith
+      have hnorm_sq_lt : ‖p‖ ^ 2 < r ^ 2 :=
+        lt_of_le_of_lt hnorm_sq_le htwoHsq_lt_rsq
+      have hnorm_lt : ‖p‖ < r :=
+        (sq_lt_sq₀ (norm_nonneg p) hr.le).mp hnorm_sq_lt
+      simpa [Metric.mem_ball, dist_eq_norm] using hnorm_lt
   sorry
