@@ -1,3 +1,5 @@
+import Tablet.EndpointDiskAffineReduction
+import Tablet.EndpointUnitDiskWireConstruction
 import Tablet.PolygonalArc
 
 open Classical
@@ -52,4 +54,6 @@ lemma EndpointFixedPolygonalDiskFilling {ι : Type*} [Fintype ι]
                 q ∈ (Γ j).relativeInterior →
                   p = q) := by
 -- BODY
-  sorry
+  exact EndpointDiskAffineReduction c ρ a b hρ ha hb hdistinct
+    (fun a₀ b₀ ha₀ hb₀ hdistinct₀ =>
+      EndpointUnitDiskWireConstruction a₀ b₀ ha₀ hb₀ hdistinct₀)

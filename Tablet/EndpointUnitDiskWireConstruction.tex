@@ -1,0 +1,94 @@
+\begin{lemma}[Endpoint-fixed polygonal filling of the unit disk]
+Let \(I\) be finite.  For each \(i\in I\), let \(a_i,b_i\) lie on the unit
+circle, and suppose all \(2|I|\) endpoint labels \(a_i,b_i\) are distinct.
+Then there are polygonal arcs \(\Gamma_i\), in the sense of
+\(\noderef{PolygonalArc}\), with source \(a_i\) and target \(b_i\), carrier in
+\(\overline B(0,1)\), relative interior in \(B(0,1)\), no shared
+nondegenerate polygonal subarc between distinct branches, no triple
+relative-interior point, transverse pairwise relative-interior intersections,
+and at most one relative-interior intersection for each pair of distinct
+branches.
+\end{lemma}
+\begin{proof}
+Start with the straight chords \(C_i=[a_i,b_i]\).  By
+\(\noderef{EndpointUnitChordMultiplePointControl}\), the endpoints of every
+chord are distinct, the set \(T\) of interior points lying on at least three
+open chords is finite, two distinct chords share no nondegenerate segment,
+two distinct open chords have at most one common point, and any common point
+of two open chords is transverse.  The initial chord \(C_i\) is a
+one-segment polygonal arc by \(\noderef{StraightSegmentPolygonalArc}\).  Since
+the closed unit disk is convex, \(C_i\subset\overline B(0,1)\); since the
+open unit disk is strictly convex and the endpoints are distinct boundary
+points, \((a_i,b_i)\subset B(0,1)\).
+
+Apply \(\noderef{EndpointUnitMultiplePointDisks}\).  We get positive radii
+\(r_z\), \(z\in T\), such that the closed disks
+\(U_z=\overline B(z,r_z)\) are pairwise disjoint, lie in \(B(0,1)\), are
+missed by every chord not passing through their center, contain no pairwise
+chord-intersection point other than their center, and cut every chord through
+\(z\) in a diameter segment whose endpoints lie on \(\partial U_z\).
+
+Fix \(z\in T\).  The chords through \(z\) give finitely many diameter
+segments in \(U_z\).  Choose orthonormal coordinates centered at \(z\) and
+rotate them slightly if necessary so that none of these finitely many chord
+directions is vertical.  In these coordinates the chord lines have distinct
+slopes.  Choose a small rectangle
+\[
+  Q=[-\epsilon,\epsilon]\times[-H,H]\subset U_z
+\]
+so that every chord through \(z\) enters \(Q\) through the left side and exits
+through the right side.  The left-side vertical order of the entering points
+is the reverse of the right-side vertical order, because the lines pass
+through the center.  Therefore the hypotheses of
+\(\noderef{EndpointRectangularWireReplacement}\) hold for these boundary
+points, and that node supplies two-segment wires inside \(Q\) with the same
+left and right side endpoints, no common nondegenerate segment, no triple
+intersection, transverse pairwise crossings, and at most one crossing per
+pair.
+
+Inside \(U_z\), replace each diameter branch through \(z\) by the following
+polygonal path: keep the diameter from its boundary point on \(\partial U_z\)
+to the left side of \(Q\), follow the two-segment rectangular wire through
+\(Q\), and then keep the diameter from the right side of \(Q\) to the other
+boundary point of \(\partial U_z\).  Distinct original diameters in \(U_z\)
+meet only at \(z\), and \(z\) lies inside \(Q\), so the pieces outside \(Q\)
+are disjoint from one another.  The rectangular replacement gives all
+intersections inside \(Q\), and those intersections are exactly the permitted
+pairwise transverse ones, with no triple point and no shared nondegenerate
+segment.  The replacement has the same two boundary endpoints on
+\(\partial U_z\) as the original chord branch.
+
+Perform this replacement independently for every \(z\in T\).  The disks
+\(U_z\) are disjoint, and a chord not passing through \(z\) avoids \(U_z\), so
+changing the branches in one disk cannot create an intersection involving a
+branch that was not originally incident with that multiple point.  Outside all
+the disks the branches are unchanged chord pieces.  If two original chords
+met at a point not in \(T\), that point lies outside every \(U_z\) and remains
+the unique intersection of that pair.  If two original chords met at a point
+of \(T\), then inside the corresponding disk the rectangular replacement gives
+exactly one transverse meeting for that pair.  Hence every pair of final
+relative interiors has at most one common point, every such meeting is
+transverse, and no three final relative interiors meet.
+
+For a fixed branch \(i\), list the points encountered from \(a_i\) to \(b_i\):
+the endpoint \(a_i\), then, in their order along the original chord, all disk
+boundary points, rectangle side points, and middle wire points introduced in
+the disks met by \(C_i\), and finally \(b_i\).  Consecutive listed points are
+joined by precisely the straight pieces described above.  There are only
+finitely many listed points because \(T\) is finite.  Adjacent pieces meet at
+their shared listed endpoint, and nonadjacent pieces are disjoint: outside the
+replacement disks this follows from the chord being a segment, inside a disk
+from the local construction, and between different disks from pairwise
+disjointness of the disks.  Thus the list defines a polygonal arc
+\(\Gamma_i\) in the sense of \(\noderef{PolygonalArc}\).
+
+Every piece of \(\Gamma_i\) lies either on the original chord in the closed
+unit disk or inside one of the disks \(U_z\subset B(0,1)\).  Hence the carrier
+is contained in \(\overline B(0,1)\).  The only points of the carrier on the
+unit circle are the original endpoints \(a_i,b_i\), because chord interiors
+and all replacement disks lie in \(B(0,1)\).  Therefore
+\(\Gamma_i^\circ\subset B(0,1)\).  The previous paragraphs prove the
+remaining pairwise and triple-intersection conclusions for the family
+\((\Gamma_i)_{i\in I}\).
+\end{proof}
+

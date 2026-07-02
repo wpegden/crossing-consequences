@@ -1,0 +1,51 @@
+\begin{lemma}[Affine reduction from a disk to the unit disk]
+Let \(I\) be finite, let \(\overline B(c,\rho)\subset\mathbb R^2\) with
+\(\rho>0\), and let \(a_i,b_i\in\partial B(c,\rho)\) be distinct endpoint
+labels.  Suppose that the endpoint-fixed polygonal filling conclusion is
+available for every finite endpoint family on the unit circle.  Then the same
+endpoint-fixed polygonal filling conclusion holds for the disk
+\(\overline B(c,\rho)\) and the endpoint pairs \(a_i,b_i\).
+\end{lemma}
+\begin{proof}
+Define the affine similarity
+\[
+  \Phi(x)=\rho^{-1}(x-c).
+\]
+Because \(\rho>0\), this map is bijective, with inverse
+\(\Psi(y)=c+\rho y\).  The hypotheses \(\operatorname{dist}(a_i,c)=\rho\) and
+\(\operatorname{dist}(b_i,c)=\rho\) say exactly that
+\(\Phi(a_i)\) and \(\Phi(b_i)\) lie on the unit circle.  Since \(\Phi\) is
+injective, the distinctness of the original endpoint labels implies
+distinctness of the normalized endpoint labels.
+
+Apply the assumed unit-disk filling theorem to the normalized endpoint pairs
+\(\Phi(a_i),\Phi(b_i)\).  We obtain polygonal arcs \(\Gamma_i^0\) in
+\(\overline B(0,1)\), with relative interiors in \(B(0,1)\), sources
+\(\Phi(a_i)\), targets \(\Phi(b_i)\), and with the no-overlap, no-triple,
+transversality, and at-most-one-pairwise-intersection properties.
+
+For each \(i\), apply \(\Psi\) to every vertex of \(\Gamma_i^0\), and let
+\(\Gamma_i\) be the resulting broken line.  A positive affine similarity maps
+straight segments to straight segments and preserves the order of the vertex
+list.  Therefore the source of \(\Gamma_i\) is
+\(\Psi(\Phi(a_i))=a_i\), the target is \(b_i\), its carrier is the image under
+\(\Psi\) of the carrier of \(\Gamma_i^0\), and its relative interior is the
+image under \(\Psi\) of the relative interior of \(\Gamma_i^0\).  Since
+\(\Psi(\overline B(0,1))=\overline B(c,\rho)\) and
+\(\Psi(B(0,1))=B(c,\rho)\), the required disk-containment conclusions follow.
+
+The same affine similarity preserves all incidence properties needed in the
+statement.  It is injective, so a triple relative-interior point for the
+images would pull back to a triple relative-interior point for the normalized
+arcs.  A nondegenerate shared subsegment of two image segments pulls back to a
+nondegenerate shared subsegment of the corresponding normalized segments.
+If two image relative interiors met in two distinct points, their preimages
+would be two distinct common points of the corresponding normalized relative
+interiors.  Finally, the direction vector of an image segment is \(\rho\)
+times the direction vector of the normalized segment.  Since \(\rho\ne0\),
+linear dependence or independence of two direction vectors is preserved.
+Thus transverse intersections remain transverse.  Consequently the arcs
+\(\Gamma_i\) satisfy exactly the endpoint-fixed disk filling conclusion in
+\(\overline B(c,\rho)\).
+\end{proof}
+

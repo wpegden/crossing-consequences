@@ -22,10 +22,15 @@
 | DeleteNonbridgeMergesFaces | lemma | proof | open | - | - | DeleteEdgeInheritedFaceData, DeleteEdgeOldFaceMap, DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArcCollar, PolygonalJordanSeparation |
 | DeletedEdgeComplementComponents | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalArcCollar, PolygonalSideStrips |
 | DrawingFaceComponent | definition | definition | closed | - | - | ComplementComponent, OrdinaryDrawingImage |
-| EndpointFixedPolygonalDiskFilling | lemma | proof | open | - | Endpoint-fixed polygonal filling of a disk | PolygonalArc |
+| EndpointDiskAffineReduction | lemma | proof | open | - | Affine reduction from a disk to the unit disk | PolygonalArc |
+| EndpointFixedPolygonalDiskFilling | lemma | proof | closed | - | Endpoint-fixed polygonal filling of a disk | EndpointDiskAffineReduction, EndpointUnitDiskWireConstruction, PolygonalArc |
 | EndpointPairMultiplicitySimpleGraph | helper | proof | closed | - | - | Preamble |
+| EndpointRectangularWireReplacement | lemma | proof | open | - | Two-segment wires in a rectangle | PolygonalArc, StraightSegmentPolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | ComplementComponent, FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
+| EndpointUnitChordMultiplePointControl | lemma | proof | open | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
+| EndpointUnitDiskWireConstruction | lemma | proof | open | - | Endpoint-fixed polygonal filling of the unit disk | EndpointRectangularWireReplacement, EndpointUnitMultiplePointDisks |
+| EndpointUnitMultiplePointDisks | lemma | proof | open | - | Isolating the multiple chord-intersection points | EndpointUnitChordMultiplePointControl |
 | EveryFaceIncidentDart | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
 | FinitePolygonalPerturbation | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
@@ -77,6 +82,7 @@
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
 | SimpleClosedPolygonalCurveComplementOpen | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
+| StraightSegmentPolygonalArc | lemma | proof | closed | - | A nondegenerate segment is a polygonal arc | PolygonalArc |
 | SumFaceDegrees | lemma | proof | closed | - | - | PlaneFaceData |
 | SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences, PolygonalReplacementForGeometricArcs |
 | TerminalSectorAccess | definition | definition | closed | - | - | PolygonalArc |
@@ -101,4 +107,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 97 nodes | **Closed:** 48 | **Open:** 49
+**Total:** 103 nodes | **Closed:** 50 | **Open:** 53

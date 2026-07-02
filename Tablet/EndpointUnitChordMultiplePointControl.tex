@@ -1,0 +1,54 @@
+\begin{lemma}[Initial chord family in the unit disk]
+Let \(I\) be finite.  For each \(i\in I\), let \(a_i,b_i\) lie on the unit
+circle in \(\mathbb R^2\), and suppose all points \(a_i,b_i\) are distinct.
+For each \(i\), put \(C_i=[a_i,b_i]\).  Define
+\[
+  T=\{p\in B(0,1): p\in (a_i,b_i)\cap(a_j,b_j)\cap(a_k,b_k)
+      \text{ for three distinct }i,j,k\}.
+\]
+Then \(T\) is finite, each chord has distinct endpoints, no two distinct
+chords share a nondegenerate segment, two distinct open chords have at most
+one common point, and whenever two distinct open chords meet their direction
+vectors are not scalar multiples.
+\end{lemma}
+\begin{proof}
+The distinctness hypothesis immediately gives \(a_i\ne b_i\): otherwise the
+two elements \(\operatorname{inl}(i)\) and \(\operatorname{inr}(i)\) in the
+disjoint union of endpoint labels would have the same image.  Thus
+\(\noderef{StraightSegmentPolygonalArc}\) applies to each pair \(a_i,b_i\),
+so the initial chord \(C_i\) is a legitimate one-segment polygonal arc.
+
+A straight line meets the unit circle in at most two points.  Indeed, after an
+orthonormal coordinate change the line has equation \(x=\lambda\) or
+\(y=mx+\lambda\); substituting into \(x^2+y^2=1\) gives a quadratic equation.
+Thus the intersection has at most two points unless the quadratic is
+identically zero, which is impossible for a line in the plane.
+
+Suppose two distinct chords \(C_i\) and \(C_j\) shared a nondegenerate
+segment.  Then their supporting lines would be the same line.  That one line
+would contain the four boundary points \(a_i,b_i,a_j,b_j\).  The preceding
+paragraph permits at most two unit-circle points on a line, while the endpoint
+labels are all distinct, a contradiction.  Hence distinct chords share no
+nondegenerate segment.
+
+If two distinct open chords had two distinct common points \(p\ne q\), their
+supporting lines would both be the line through \(p\) and \(q\).  This again
+would force the four distinct endpoints \(a_i,b_i,a_j,b_j\) to lie on one line
+and hence contradict the at-most-two intersection with the unit circle.
+Therefore two distinct open chords have at most one common point.
+
+If \(p\in (a_i,b_i)\cap(a_j,b_j)\) and \(b_j-a_j=t(b_i-a_i)\) for some real
+\(t\), then the two supporting lines are parallel.  Since both pass through
+\(p\), they are the same line.  As above this is impossible for distinct
+chords with four distinct unit-circle endpoints.  Thus the direction vectors
+are not scalar multiples at any common interior point.
+
+Finally consider the set \(T\).  For each ordered triple of distinct indices
+\((i,j,k)\), any point in
+\((a_i,b_i)\cap(a_j,b_j)\cap(a_k,b_k)\) is in particular a common point of
+the two open chords \((a_i,b_i)\) and \((a_j,b_j)\), so there is at most one
+such point.  There are only finitely many ordered triples because \(I\) is
+finite.  Therefore \(T\), a subset of the finite union of these singleton-or-
+empty triple intersections, is finite.
+\end{proof}
+

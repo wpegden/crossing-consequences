@@ -1,0 +1,63 @@
+\begin{lemma}[Isolating the multiple chord-intersection points]
+In the setting of \(\noderef{EndpointUnitChordMultiplePointControl}\), there
+are a finite set \(T\) and positive radii \(r_z\), \(z\in T\), such that:
+\[
+  z\in T
+  \quad\Longleftrightarrow\quad
+  z\in B(0,1)\text{ and }z\text{ lies in three distinct open chords};
+\]
+each closed disk \(\overline B(z,r_z)\) is contained in \(B(0,1)\); these
+closed disks are pairwise disjoint; if a chord \(C_i=[a_i,b_i]\) does not
+contain \(z\), then \(\overline B(z,r_z)\cap C_i=\varnothing\); every point of
+\(\overline B(z,r_z)\) lying on two distinct chords is equal to \(z\); and, if
+\(z\in (a_i,b_i)\), then the intersection
+\(\overline B(z,r_z)\cap [a_i,b_i]\) is a diameter segment \([u,v]\) with
+\(u,v\in\partial B(z,r_z)\), \(u,v\in [a_i,b_i]\), and \(z\in(u,v)\).
+\end{lemma}
+\begin{proof}
+Let \(T\) be the finite set supplied by
+\(\noderef{EndpointUnitChordMultiplePointControl}\).  Its defining equivalence
+is exactly the displayed condition: the points of \(T\) are precisely the
+points in the open unit disk lying in the relative interiors of three
+distinct initial chords.
+
+Fix \(z\in T\).  Since \(z\in B(0,1)\), the distance from \(z\) to the unit
+circle is positive.  We shall choose \(r_z\) smaller than this distance, so
+\(\overline B(z,r_z)\subset B(0,1)\).  Since \(T\) is finite, for every
+\(w\in T\setminus\{z\}\) the distance \(\|z-w\|\) is positive; choosing
+\(r_z\) less than half the minimum of these distances, for all \(z\), makes
+the closed disks pairwise disjoint.
+
+For a chord \(C_i\) not containing \(z\), the compact set \(C_i\) is disjoint
+from \(z\), hence has positive distance from \(z\).  There are only finitely
+many chords, so \(r_z\) may also be chosen smaller than all these positive
+distances.  Then every chord not passing through \(z\) avoids
+\(\overline B(z,r_z)\).
+
+Next consider chord-intersection points different from \(z\).  By
+\(\noderef{EndpointUnitChordMultiplePointControl}\), any two distinct chords
+have at most one common point.  There are finitely many unordered pairs of
+chords, so the set of all pairwise chord-intersection points is finite.  After
+removing \(z\), every remaining such point has positive distance from \(z\).
+Shrink \(r_z\) below the minimum of these distances.  Then any point of
+\(\overline B(z,r_z)\) that lies on two distinct chords cannot be one of those
+other pairwise intersections, and therefore must be \(z\).
+
+It remains to record the diameter property for a chord through \(z\).  If
+\(z\in(a_i,b_i)\), then \(z\) has positive distance, measured along the line
+of the chord, from both endpoints \(a_i\) and \(b_i\).  Shrink \(r_z\) once
+more below these two endpoint distances for every chord through \(z\).  Let
+\(e\) be the unit direction vector of the supporting line of \(C_i\), oriented
+arbitrarily, and put \(u=z-r_z e\), \(v=z+r_z e\).  These two points lie on
+\(\partial B(z,r_z)\), lie on the chord segment \(C_i\), and contain \(z\) in
+their open segment.  A point of \(C_i\) is on the same line as \(u,z,v\), so
+its distance from \(z\) is at most \(r_z\) exactly when it lies between
+\(u\) and \(v\).  Hence
+\(\overline B(z,r_z)\cap C_i=[u,v]\).
+
+All inequalities imposed above are finite in number for a fixed \(z\), and
+each has a positive bound.  Choosing \(r_z>0\) smaller than their minimum gives
+all required properties.  Doing this independently for each \(z\in T\)
+completes the construction.
+\end{proof}
+

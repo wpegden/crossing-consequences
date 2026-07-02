@@ -24,10 +24,15 @@
 | DeleteNonbridgeMergesFaces | proof | - | open |
 | DeletedEdgeComplementComponents | proof | - | open |
 | DrawingFaceComponent | definition | - | closed |
-| EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | open |
+| EndpointDiskAffineReduction | proof | Affine reduction from a disk to the unit disk | open |
+| EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | closed |
 | EndpointPairMultiplicitySimpleGraph | proof | - | closed |
+| EndpointRectangularWireReplacement | proof | Two-segment wires in a rectangle | open |
 | EndpointSidePrefixAttachment | definition | - | closed |
 | EndpointSidePrefixConstruction | proof | Ordered endpoint side-prefix construction | open |
+| EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | open |
+| EndpointUnitDiskWireConstruction | proof | Endpoint-fixed polygonal filling of the unit disk | open |
+| EndpointUnitMultiplePointDisks | proof | Isolating the multiple chord-intersection points | open |
 | EveryFaceIncidentDart | proof | - | open |
 | FaceDegreeLowerBound | proof | - | open |
 | FinitePolygonalPerturbation | proof | - | open |
@@ -78,6 +83,7 @@
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | open |
+| StraightSegmentPolygonalArc | proof | A nondegenerate segment is a polygonal arc | closed |
 | SumFaceDegrees | proof | - | closed |
 | SzemerediTrotter | proof | - | open |
 | TerminalSectorAccess | definition | - | closed |
@@ -102,4 +108,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 48/97 closed
+**Summary:** 50/103 closed

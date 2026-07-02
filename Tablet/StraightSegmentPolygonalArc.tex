@@ -1,0 +1,28 @@
+\begin{lemma}[A nondegenerate segment is a polygonal arc]
+Let \(a,b\in\mathbb R^2\) with \(a\ne b\).  Then there is a polygonal arc
+\(\Gamma\), in the sense of \(\noderef{PolygonalArc}\), such that
+\[
+  \operatorname{source}(\Gamma)=a,\qquad
+  \operatorname{target}(\Gamma)=b,\qquad
+  |\Gamma|=[a,b],\qquad
+  \Gamma^\circ=(a,b).
+\]
+\end{lemma}
+\begin{proof}
+Take the vertex list \((a,b)\).  Its length is \(2\), its first vertex is
+\(a\), and its last vertex is \(b\).  Since \(a\ne b\), the list has no
+repeated vertex.  The carrier specified by \(\noderef{PolygonalArc}\) is the
+union over consecutive pairs in the list; there is only one consecutive pair,
+so this carrier is exactly the closed segment \([a,b]\).  The relative
+interior field of \(\noderef{PolygonalArc}\) is the carrier with the two
+endpoints removed, and for distinct endpoints this is the open segment
+\((a,b)\).
+
+It remains only to check the simplicity clauses in
+\(\noderef{PolygonalArc}\).  There is only one constituent segment, so there
+are no two distinct constituent segments whose intersection must be checked.
+Likewise, each listed vertex is incident with the unique segment, so no listed
+vertex is a nonincident vertex.  Therefore the two-point list defines the
+required polygonal arc.
+\end{proof}
+

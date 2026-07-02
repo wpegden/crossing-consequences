@@ -1,0 +1,78 @@
+\begin{lemma}[Two-segment wires in a rectangle]
+Let \(I\) be finite, let \(\epsilon,H>0\), and let \(L_i,R_i\in\mathbb R^2\)
+be boundary points of the rectangle
+\[
+  Q=[-\epsilon,\epsilon]\times[-H,H].
+\]
+Assume \(L_i\) lies on the left side \(x=-\epsilon\), \(R_i\) lies on the
+right side \(x=\epsilon\), all \(L_i\)'s are distinct, all \(R_i\)'s are
+distinct, all these side points have vertical coordinate in \((-H,H)\), and
+the vertical order of the \(R_i\)'s is the reverse of the vertical order of
+the \(L_i\)'s.  Then there are middle points \(M_i\) on the line \(x=0\) and
+polygonal arcs \(\Gamma_i\), each with vertex list \(L_i,M_i,R_i\), such that
+the \(M_i\)'s are distinct, have the same vertical order as the \(L_i\)'s, lie
+in the interior of \(Q\), each \(\Gamma_i\) has carrier in \(Q\) and relative
+interior in \(\operatorname{int}Q\), no two \(\Gamma_i,\Gamma_j\) share a
+nondegenerate segment, no three relative interiors meet, every pairwise
+relative-interior meeting is transverse, and any two relative interiors have
+at most one common point.
+\end{lemma}
+\begin{proof}
+Choose for each \(i\) a small open interval \(J_i\subset(-H,H)\) so that the
+intervals are pairwise disjoint and their vertical order is the same as the
+vertical order of the \(L_i\)'s.  This is possible because the set \(I\) is
+finite and the \(L_i\)'s have distinct vertical coordinates on the same
+vertical line.  We shall choose \(\eta_i\in J_i\) and set
+\(M_i=(0,\eta_i)\).
+
+There are only finitely many triples of distinct indices.  For a fixed triple
+\((i,j,k)\), the condition that the three right-hand segments
+\([M_i,R_i]\), \([M_j,R_j]\), and \([M_k,R_k]\) have a common point is a
+nontrivial algebraic equation in \(\eta_i,\eta_j,\eta_k\): writing the
+intersection of two nonparallel segments by solving two linear equations and
+substituting into the third supporting line gives a polynomial relation.  It
+is nontrivial because, after fixing the other two heights, moving one
+\(\eta\)-value changes the corresponding line.  Thus, inside each product of
+intervals, the forbidden choices for a new \(\eta_i\) form a finite set.
+Choosing the \(\eta_i\)'s successively, we avoid all these finitely many
+forbidden concurrence equations while preserving \(\eta_i\in J_i\).  The
+resulting \(M_i\)'s are distinct, lie on \(x=0\), and have the same vertical
+order as the \(L_i\)'s.
+
+For each \(i\), the two segments \([L_i,M_i]\) and \([M_i,R_i]\) lie in the
+rectangle \(Q\) by convexity.  Since \(L_i\) and \(R_i\) lie on the vertical
+boundary but \(M_i\) lies strictly inside, the relative interiors of both
+segments lie in \(\operatorname{int}Q\).  By
+\(\noderef{StraightSegmentPolygonalArc}\), each nondegenerate segment is a
+one-segment polygonal arc; joining the two adjacent noncollinear or collinear
+pieces at the common endpoint \(M_i\), with the vertex list
+\((L_i,M_i,R_i)\), gives the required polygonal arc in the sense of
+\(\noderef{PolygonalArc}\).  The first and last listed vertices are \(L_i\)
+and \(R_i\), so the source and target are as claimed.
+
+The first halves \([L_i,M_i]\) are pairwise disjoint.  Indeed, their endpoints
+on the two vertical lines \(x=-\epsilon\) and \(x=0\) have the same vertical
+order, so two such straight segments cannot cross without reversing order.
+The second halves \([M_i,R_i]\) have opposite endpoint orders on \(x=0\) and
+\(x=\epsilon\).  Hence every pair of second halves meets exactly once, and
+that meeting lies in the interiors of both segments.  A first half lies in
+the half-plane \(x\le0\) and a second half lies in \(x\ge0\); two such halves
+from distinct wires could meet only on \(x=0\), but the middle points are
+distinct.  Thus all pairwise meetings between distinct wires are exactly the
+single meetings of their right-hand halves.
+
+The finite avoidance of the concurrence equations makes all these pairwise
+meetings distinct, so no three relative interiors meet.  Each pairwise
+meeting is transverse: if two right-hand halves were parallel, the reversal of
+the endpoint order would be impossible; and two nonparallel straight segments
+meet transversely.  No two constituent segments overlap in a nondegenerate
+segment.  Such an overlap would force the two constituent segments to have the
+same supporting line.  On the left side this would identify two distinct
+\(L_i\)'s or two distinct \(M_i\)'s; on the right side it would identify two
+distinct \(M_i\)'s or two distinct \(R_i\)'s; and across the middle line it
+would require a first half and a right half to share more than the line
+\(x=0\), which is impossible because their \(x\)-ranges lie on opposite sides
+except at the middle line.  Therefore the wires satisfy the no-overlap,
+no-triple, transversality, and at-most-one-intersection conclusions.
+\end{proof}
+
