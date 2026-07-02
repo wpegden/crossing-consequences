@@ -32,9 +32,10 @@
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
 | EndpointUnitDiskAlternatingVertexList | definition | definition | closed | - | - | Preamble |
 | EndpointUnitDiskAlternatingVertexListArc | helper | proof | closed | - | Alternating vertex list gives a polygonal arc | EndpointUnitDiskAlternatingVertexList, PolygonalArc |
-| EndpointUnitDiskAssemblyFromLocalReplacements | helper | proof | open | - | Finite assembly from local multiple-point replacements | EndpointUnitChordMultiplePointControl, EndpointUnitDiskAlternatingVertexListArc, EndpointUnitDiskChordCenterParameterList, EndpointUnitDiskChordEndpointParameters, EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord, EndpointUnitDiskLocalPiecesSameCenter, EndpointUnitDiskOrderedCutSeparation, EndpointUnitDiskTriplePointInChosenDisk, EndpointUnitMultiplePointDisks |
+| EndpointUnitDiskAssemblyFromLocalReplacements | helper | proof | open | - | Finite assembly from local multiple-point replacements | EndpointUnitChordMultiplePointControl, EndpointUnitDiskAlternatingVertexListArc, EndpointUnitDiskChordCenterParameterList, EndpointUnitDiskChordEndpointParameters, EndpointUnitDiskChordSubsegmentUnitContainment, EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord, EndpointUnitDiskLocalPiecesSameCenter, EndpointUnitDiskOrderedCutSeparation, EndpointUnitDiskTriplePointInChosenDisk, EndpointUnitMultiplePointDisks |
 | EndpointUnitDiskChordCenterParameterList | helper | proof | closed | - | Ordered parameters for disk centers on a chord | Preamble |
 | EndpointUnitDiskChordEndpointParameters | helper | proof | closed | - | Chord parameters for local disk endpoints | Preamble |
+| EndpointUnitDiskChordSubsegmentUnitContainment | helper | proof | closed | - | Unit-disk containment for chord subsegments | Preamble |
 | EndpointUnitDiskLocalChordFrame | helper | proof | closed | - | Local chord frame for a multiple-point disk | Preamble |
 | EndpointUnitDiskLocalConnectorSeparation | helper | proof | closed | - | Connector pieces are separated from each other and from the middle wires | Preamble |
 | EndpointUnitDiskLocalFivePointVerticesAvoid | helper | proof | closed | - | Five monotone splice vertices avoid nonincident interiors | Preamble |
@@ -126,4 +127,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 122 nodes | **Closed:** 72 | **Open:** 50
+**Total:** 123 nodes | **Closed:** 73 | **Open:** 50

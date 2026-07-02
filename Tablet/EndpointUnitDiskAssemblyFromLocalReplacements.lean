@@ -7,6 +7,7 @@ import Tablet.EndpointUnitDiskLocalPiecesSameCenter
 import Tablet.EndpointUnitDiskTriplePointInChosenDisk
 import Tablet.EndpointUnitMultiplePointDisks
 import Tablet.EndpointUnitDiskOrderedCutSeparation
+import Tablet.EndpointUnitDiskChordSubsegmentUnitContainment
 
 set_option maxHeartbeats 800000
 
@@ -405,6 +406,68 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
         hentry1 hexit1 hentry2 hexit2
         he1_lt_t1 ht1_lt_x1 ht12 he2_lt_t2 ht2_lt_x2
     exact ⟨x1, e2, ht1_lt_x1, hx1_lt_e2, he2_lt_t2, hexit1, hentry2⟩
+  have hchordSubsegmentUnitContainment :
+      ∀ i {X Y : EuclideanSpace ℝ (Fin 2)},
+        X ∈ segment ℝ (a i) (b i) →
+          Y ∈ segment ℝ (a i) (b i) →
+            segment ℝ X Y ⊆
+                Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ∧
+              ∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                p ∈ segment ℝ X Y → p ≠ a i → p ≠ b i →
+                  p ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
+    intro i X Y hX hY
+    exact EndpointUnitDiskChordSubsegmentUnitContainment
+      (hA := ha i) (hB := hb i) (hAB := hendpoint_ne i) hX hY
+  have horderedOutsideGapUnitContainment :
+      ∀ i (t1 t2 : {t : ℝ // t ∈ centerParams i}),
+        t1.1 < t2.1 →
+          segment ℝ (exitPoint i t1) (entryPoint i t2) ⊆
+              Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ∧
+            ∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+              p ∈ segment ℝ (exitPoint i t1) (entryPoint i t2) →
+                p ≠ a i → p ≠ b i →
+                  p ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
+    intro i t1 t2 ht12
+    rcases horderedCutSeparation i t1 t2 ht12 with
+      ⟨sExit, sEntry, ht1sExit, hsExitEntry, hsEntryt2, hexit, hentry⟩
+    have ht1_bounds := hcenterOfParam_bounds i t1
+    have ht2_bounds := hcenterOfParam_bounds i t2
+    have hsExit_open :
+        AffineMap.lineMap (a i) (b i) sExit ∈
+          openSegment ℝ (a i) (b i) := by
+      exact lineMap_mem_openSegment (𝕜 := ℝ) (a i) (b i)
+        ⟨by linarith, by linarith⟩
+    have hsEntry_open :
+        AffineMap.lineMap (a i) (b i) sEntry ∈
+          openSegment ℝ (a i) (b i) := by
+      exact lineMap_mem_openSegment (𝕜 := ℝ) (a i) (b i)
+        ⟨by linarith, by linarith⟩
+    have hexit_segment :
+        exitPoint i t1 ∈ segment ℝ (a i) (b i) := by
+      rw [hexit]
+      exact openSegment_subset_segment ℝ (a i) (b i) hsExit_open
+    have hentry_segment :
+        entryPoint i t2 ∈ segment ℝ (a i) (b i) := by
+      rw [hentry]
+      exact openSegment_subset_segment ℝ (a i) (b i) hsEntry_open
+    exact hchordSubsegmentUnitContainment i hexit_segment hentry_segment
+  have hlocalArcUnitContainment :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}),
+        (localArcAtParam i t).carrier ⊆
+            Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ∧
+          (localArcAtParam i t).relativeInterior ⊆
+            Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
+    intro i t
+    constructor
+    · intro p hp
+      have hp_unit_ball :
+          p ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
+        hclosed (centerOfParam i t) (hcenterOfParam_T i t)
+          ((hlocalArcAtParam_props i t).2.2.1 hp)
+      exact Metric.ball_subset_closedBall hp_unit_ball
+    · intro p hp
+      exact hclosed (centerOfParam i t) (hcenterOfParam_T i t)
+        (Metric.ball_subset_closedBall ((hlocalArcAtParam_props i t).2.2.2 hp))
   let orderedLocalArcs : ∀ i, List PolygonalArc :=
     fun i => (centerParams i).attach.map (fun t => localArcAtParam i t)
   have horderedLocalArcs_length :

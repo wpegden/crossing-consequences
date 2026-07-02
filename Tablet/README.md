@@ -37,6 +37,7 @@
 | EndpointUnitDiskAssemblyFromLocalReplacements | proof | Finite assembly from local multiple-point replacements | open |
 | EndpointUnitDiskChordCenterParameterList | proof | Ordered parameters for disk centers on a chord | closed |
 | EndpointUnitDiskChordEndpointParameters | proof | Chord parameters for local disk endpoints | closed |
+| EndpointUnitDiskChordSubsegmentUnitContainment | proof | Unit-disk containment for chord subsegments | closed |
 | EndpointUnitDiskLocalChordFrame | proof | Local chord frame for a multiple-point disk | closed |
 | EndpointUnitDiskLocalConnectorSeparation | proof | Connector pieces are separated from each other and from the middle wires | closed |
 | EndpointUnitDiskLocalFivePointVerticesAvoid | proof | Five monotone splice vertices avoid nonincident interiors | closed |
@@ -127,4 +128,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 72/122 closed
+**Summary:** 73/123 closed

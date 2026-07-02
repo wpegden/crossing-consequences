@@ -1,0 +1,21 @@
+\begin{helper}[Unit-disk containment for chord subsegments]
+Let \(A\) and \(B\) be distinct points of \(\mathbb R^2\) on the unit
+circle centered at the origin.  If \(X,Y\in[A,B]\), then the whole segment
+\([X,Y]\) is contained in the closed unit disk.  Moreover, any point of
+\([X,Y]\) which is neither \(A\) nor \(B\) lies in the open unit disk.
+\end{helper}
+\begin{proof}
+Both \(A\) and \(B\) lie in the closed unit disk.  The closed unit disk is
+convex, so every point of the chord segment \([A,B]\) lies in the closed
+unit disk.  Since \(X,Y\in[A,B]\), the points \(X\) and \(Y\) therefore lie
+in the closed unit disk, and a second application of convexity shows that
+\([X,Y]\) is contained in the closed unit disk.
+
+Now let \(p\in[X,Y]\), with \(p\ne A\) and \(p\ne B\).  The segment
+\([A,B]\) is convex, and \(X,Y\in[A,B]\), so \(p\in[A,B]\).  Because \(p\)
+is not either endpoint of the nondegenerate chord \([A,B]\), it lies in
+the open segment \((A,B)\).  Closed Euclidean balls in an inner-product
+space are strictly convex, so the open segment between two distinct
+boundary points of the unit disk is contained in the open unit disk.  Hence
+\(p\) lies in the open unit disk.
+\end{proof}
