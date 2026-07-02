@@ -88,6 +88,6 @@
 | UnitCirclesIntersectionsAtMostTwo | proof | - | closed |
 | UnitDistanceArcGraph | proof | - | open |
 | unitDist | definition | - | closed |
-| unit_distance_upper_bound | proof | - | open |
+| unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 34/85 closed
+**Summary:** 35/85 closed
