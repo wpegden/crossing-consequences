@@ -85,9 +85,9 @@
 | UnitCircle | definition | - | closed |
 | UnitCircleIncidenceCount | definition | - | closed |
 | UnitCircleIncidenceDoubleCount | proof | - | closed |
-| UnitCirclesIntersectionsAtMostTwo | proof | - | open |
+| UnitCirclesIntersectionsAtMostTwo | proof | - | closed |
 | UnitDistanceArcGraph | proof | - | open |
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 33/85 closed
+**Summary:** 34/85 closed
