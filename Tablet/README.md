@@ -33,6 +33,7 @@
 | EndpointSidePrefixConstruction | proof | Ordered endpoint side-prefix construction | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAssemblyFromLocalReplacements | proof | Finite assembly from local multiple-point replacements | open |
+| EndpointUnitDiskChordCenterParameterList | proof | Ordered parameters for disk centers on a chord | closed |
 | EndpointUnitDiskLocalChordFrame | proof | Local chord frame for a multiple-point disk | closed |
 | EndpointUnitDiskLocalConnectorSeparation | proof | Connector pieces are separated from each other and from the middle wires | closed |
 | EndpointUnitDiskLocalFivePointVerticesAvoid | proof | Five monotone splice vertices avoid nonincident interiors | closed |
@@ -122,4 +123,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 67/117 closed
+**Summary:** 68/118 closed

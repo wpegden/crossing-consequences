@@ -1,0 +1,39 @@
+\begin{helper}[Ordered parameters for disk centers on a chord]
+Let \(A\ne B\) be two points in the Euclidean plane, and let \(T\) be a
+finite set of points.  There is a finite list \(L\) of real numbers such that
+\(L\) has no repetitions, is strictly increasing, and for every real number
+\(t\),
+\[
+  t\in L
+  \quad\Longleftrightarrow\quad
+  0<t<1\ \text{ and }\ \operatorname{lineMap}(A,B;t)\in T.
+\]
+Moreover every \(t\in L\) gives a point
+\(\operatorname{lineMap}(A,B;t)\) in the relative interior of the segment
+\([A,B]\).
+\end{helper}
+\begin{proof}
+For every point \(z\) in the open segment \((A,B)\), choose a parameter
+\(\tau(z)\in(0,1)\) with
+\(z=\operatorname{lineMap}(A,B;\tau(z))\).  This is possible because the open
+segment is exactly the image of the interval \((0,1)\) under the affine line
+map from \(A\) to \(B\).
+
+Let \(C\) be the finite subset of \(T\) consisting of those points of \(T\)
+which lie in \((A,B)\), and let \(P=\{\tau(z):z\in C\}\).  Since \(C\) is a
+finite subset of \(T\), \(P\) is a finite set of real numbers.  Let \(L\) be
+the increasing sorted list of \(P\).  Sorting a finite set of real numbers
+gives a list with no repetitions, and because the real order is linear, this
+list is strictly increasing.
+
+It remains to identify its entries.  If \(t\in L\), then \(t=\tau(z)\) for
+some \(z\in C\).  By the choice of \(\tau(z)\), \(0<t<1\) and
+\(\operatorname{lineMap}(A,B;t)=z\in T\).  Conversely, if \(0<t<1\) and
+\(\operatorname{lineMap}(A,B;t)\in T\), then
+\(\operatorname{lineMap}(A,B;t)\in(A,B)\), so this point lies in \(C\).  The
+chosen parameter for this point is \(t\), because \(A\ne B\) makes the affine
+line map \(t\mapsto\operatorname{lineMap}(A,B;t)\) injective.  Hence
+\(t\in P\), and therefore \(t\in L\).  The final assertion follows directly
+from \(0<t<1\), which places \(\operatorname{lineMap}(A,B;t)\) in the open
+segment \((A,B)\).
+\end{proof}

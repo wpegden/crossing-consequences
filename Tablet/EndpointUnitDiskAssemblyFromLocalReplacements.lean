@@ -1,4 +1,5 @@
 import Tablet.EndpointUnitChordMultiplePointControl
+import Tablet.EndpointUnitDiskChordCenterParameterList
 import Tablet.EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord
 import Tablet.EndpointUnitDiskLocalPiecesSameCenter
 import Tablet.EndpointUnitDiskTriplePointInChosenDisk
@@ -133,6 +134,21 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
                 q ∈ (Γ j).relativeInterior →
                   p = q) := by
 -- BODY
+  have hchordControl :=
+    @EndpointUnitChordMultiplePointControl ι _ a b ha hb hdistinct
+  have hendpoint_ne : ∀ i, a i ≠ b i := hchordControl.2.1
+  have hcenterParameterList :
+      ∀ i,
+        ∃ L : List ℝ,
+          L.Nodup ∧
+            L.SortedLT ∧
+              (∀ t : ℝ,
+                t ∈ L ↔
+                  0 < t ∧ t < 1 ∧ AffineMap.lineMap (a i) (b i) t ∈ T) ∧
+                (∀ t ∈ L,
+                  AffineMap.lineMap (a i) (b i) t ∈ openSegment ℝ (a i) (b i)) := by
+    intro i
+    exact EndpointUnitDiskChordCenterParameterList (a i) (b i) (hendpoint_ne i) T
   have htripleCovered :=
     @EndpointUnitDiskTriplePointInChosenDisk ι _ a b T r hT hrpos
   have hlocalForeignMiss :=
