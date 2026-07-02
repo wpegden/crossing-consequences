@@ -556,4 +556,36 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
       have hnorm_lt : ‖p‖ < r :=
         (sq_lt_sq₀ (norm_nonneg p) hr.le).mp hnorm_sq_lt
       simpa [Metric.mem_ball, dist_eq_norm] using hnorm_lt
+  have finite_real_injection : ∃ m : κ → ℝ, Function.Injective m := by
+    let e := Fintype.equivFin κ
+    let m : κ → ℝ := fun i => (e i : ℕ)
+    refine ⟨m, ?_⟩
+    intro i j hij
+    apply e.injective
+    apply Fin.ext
+    have hn : ((e i : ℕ) : ℝ) = ((e j : ℕ) : ℝ) := by
+      simpa [m] using hij
+    exact_mod_cast hn
+  obtain ⟨m, hm⟩ := finite_real_injection
+  obtain ⟨ε, H, L, R, hε, hH, hLx, hRx, hLy, hRy, hLinj, hRinj,
+      horder, hrect_ball0⟩ := rectangular_side_data m hm
+  obtain ⟨M, Γ, hMinj, hMcoord, hMorder, hΓbasic, hΓnoShared, hΓnoTriple,
+      hΓtransverse, hΓunique⟩ :=
+    EndpointRectangularWireReplacement ε H L R hε hH hLx hRx hLy hRy hLinj hRinj
+      horder
+  have hΓ_carrier_ball0 :
+      ∀ i : κ, (Γ i).carrier ⊆ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r := by
+    intro i p hp
+    exact hrect_ball0 ((hΓbasic i).2.2.2.1 hp)
+  have hΓ_relative_ball0 :
+      ∀ i : κ, (Γ i).relativeInterior ⊆
+        Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r := by
+    intro i p hp
+    have hrect_closed :
+        p ∈ {p : EuclideanSpace ℝ (Fin 2) |
+          -ε ≤ p 0 ∧ p 0 ≤ ε ∧ -H ≤ p 1 ∧ p 1 ≤ H} := by
+      have hopen := (hΓbasic i).2.2.2.2 hp
+      exact ⟨le_of_lt hopen.1, le_of_lt hopen.2.1, le_of_lt hopen.2.2.1,
+        le_of_lt hopen.2.2.2⟩
+    exact hrect_ball0 hrect_closed
   sorry
