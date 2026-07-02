@@ -1,25 +1,47 @@
 \begin{lemma}[Isolating the multiple chord-intersection points]
-In the setting of \(\noderef{EndpointUnitChordMultiplePointControl}\), there
-are a finite set \(T\) and positive radii \(r_z\), \(z\in T\), such that:
+Let \(I\) be a finite index type, and let
+\(a,b:I\to\mathbb R^2\).  Assume that every \(a_i\) and every \(b_i\) lies on
+the unit circle, and assume that the endpoint-label map
+\[
+  I\sqcup I\longrightarrow \mathbb R^2,\qquad
+  \operatorname{inl}(i)\longmapsto a_i,\quad
+  \operatorname{inr}(i)\longmapsto b_i
+\]
+is injective.  For \(i\in I\), write \(C_i=[a_i,b_i]\) and
+\(C_i^\circ=(a_i,b_i)\).  Define
+\[
+  T=\{z\in B(0,1):\exists i,j,k\in I,\ i\ne j,\ i\ne k,\ j\ne k,\ 
+        z\in C_i^\circ\cap C_j^\circ\cap C_k^\circ\}.
+\]
+Then \(T\) is finite, and there is a function
+\(r:\mathbb R^2\to\mathbb R\), written \(z\mapsto r_z\), such that the
+following hold:
+\[
+  r_z>0\qquad\text{for every }z\in T,
+\]
 \[
   z\in T
   \quad\Longleftrightarrow\quad
-  z\in B(0,1)\text{ and }z\text{ lies in three distinct open chords};
+  z\in B(0,1)\text{ and there exist pairwise distinct }i,j,k\in I
+  \text{ with }z\in C_i^\circ\cap C_j^\circ\cap C_k^\circ;
 \]
-each closed disk \(\overline B(z,r_z)\) is contained in \(B(0,1)\); these
-closed disks are pairwise disjoint; if a chord \(C_i=[a_i,b_i]\) does not
-contain \(z\), then \(\overline B(z,r_z)\cap C_i=\varnothing\); every point of
-\(\overline B(z,r_z)\) lying on two distinct chords is equal to \(z\); and, if
-\(z\in (a_i,b_i)\), then the intersection
-\(\overline B(z,r_z)\cap [a_i,b_i]\) is a diameter segment \([u,v]\) with
-\(u,v\in\partial B(z,r_z)\), \(u,v\in [a_i,b_i]\), and \(z\in(u,v)\).
+for every \(z\in T\), the closed disk \(\overline B(z,r_z)\) is contained in
+\(B(0,1)\); for distinct \(z,w\in T\), the closed disks
+\(\overline B(z,r_z)\) and \(\overline B(w,r_w)\) are disjoint; if
+\(z\in T\), \(i\in I\), and \(z\notin C_i\), then
+\(\overline B(z,r_z)\cap C_i=\varnothing\); if \(z\in T\) and
+\(y\in\overline B(z,r_z)\) lies on two distinct chords \(C_i,C_j\), then
+\(y=z\); and, if \(z\in T\), \(i\in I\), and \(z\in C_i^\circ\), then there
+exist \(u,v\in\mathbb R^2\) such that \(u,v\in\partial B(z,r_z)\),
+\(u,v\in C_i\), \(z\in(u,v)\), and
+\(\overline B(z,r_z)\cap C_i=[u,v]\).
 \end{lemma}
 \begin{proof}
-Let \(T\) be the finite set supplied by
-\(\noderef{EndpointUnitChordMultiplePointControl}\).  Its defining equivalence
-is exactly the displayed condition: the points of \(T\) are precisely the
-points in the open unit disk lying in the relative interiors of three
-distinct initial chords.
+The set \(T\) is the triple-point set from the statement.  By
+\(\noderef{EndpointUnitChordMultiplePointControl}\), this set is finite, and
+the same node supplies the chord-control facts used below: distinct chords
+share no nondegenerate segment, two distinct open chords have at most one
+common point, and common open-chord directions are not scalar multiples.
 
 Fix \(z\in T\).  Since \(z\in B(0,1)\), the distance from \(z\) to the unit
 circle is positive.  We shall choose \(r_z\) smaller than this distance, so
@@ -60,4 +82,3 @@ each has a positive bound.  Choosing \(r_z>0\) smaller than their minimum gives
 all required properties.  Doing this independently for each \(z\in T\)
 completes the construction.
 \end{proof}
-
