@@ -1,0 +1,18 @@
+\begin{lemma}[Vertices lie in the carrier of a polygonal arc]
+Let \(\Gamma\) be a polygonal arc.  Every vertex in the vertex list of
+\(\Gamma\) belongs to the carrier of \(\Gamma\).
+\end{lemma}
+\begin{proof}
+By \(\noderef{PolygonalArc}\), the carrier of \(\Gamma\) is the union of the
+closed line segments between consecutive vertices, and the vertex list has
+length at least two.  Let \(p\) be a vertex of \(\Gamma\).  Choose an index
+\(k\) for this occurrence of \(p\) in the vertex list.
+
+If \(k\) is not the last index, then \(p\) is the left endpoint of the
+consecutive segment from vertex \(k\) to vertex \(k+1\).  Closed segments
+contain their endpoints, so \(p\) belongs to the carrier.  If \(k\) is the
+last index, then the length-at-least-two condition implies \(k>0\), so
+\(p\) is the right endpoint of the consecutive segment from vertex \(k-1\)
+to vertex \(k\).  Again the endpoint belongs to that closed segment, hence
+to the carrier.
+\end{proof}

@@ -89,6 +89,7 @@
 | PlaneTreeOneFace | proof | - | open |
 | PolygonalArc | definition | - | closed |
 | PolygonalArcCollar | proof | - | open |
+| PolygonalArcVertexMemCarrier | proof | Vertices lie in the carrier of a polygonal arc | closed |
 | PolygonalJordanSeparation | proof | - | open |
 | PolygonalPath | definition | - | closed |
 | PolygonalPathInGeneralPosition | definition | - | closed |
@@ -128,4 +129,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 73/123 closed
+**Summary:** 74/124 closed

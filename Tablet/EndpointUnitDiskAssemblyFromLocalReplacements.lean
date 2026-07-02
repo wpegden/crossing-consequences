@@ -8,6 +8,7 @@ import Tablet.EndpointUnitDiskTriplePointInChosenDisk
 import Tablet.EndpointUnitMultiplePointDisks
 import Tablet.EndpointUnitDiskOrderedCutSeparation
 import Tablet.EndpointUnitDiskChordSubsegmentUnitContainment
+import Tablet.PolygonalArcVertexMemCarrier
 
 set_option maxHeartbeats 800000
 
@@ -504,6 +505,43 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
   let assembledEdgeSet : ∀ i, Set (EuclideanSpace ℝ (Fin 2)) := fun i =>
     {p | ∃ m : ℕ, ∃ hm : m + 1 < (assembledVertices i).length,
       p ∈ segment ℝ (assembledVertices i)[m] (assembledVertices i)[m + 1]}
+  have hassembledVertices_mem_closed :
+      ∀ i ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        p ∈ assembledVertices i →
+          p ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
+    intro i p hp
+    simp [assembledVertices, EndpointUnitDiskAlternatingVertexList] at hp
+    rcases hp with hpA | hp
+    · rw [hpA]
+      simp [Metric.mem_closedBall, ha i]
+    · rcases hp with hpflat | hpB
+      · rcases hpflat with ⟨V, hV, hpV⟩
+        rcases List.mem_map.mp hV with ⟨t, _ht, htV⟩
+        rw [← htV] at hpV
+        exact (hlocalArcUnitContainment i t).1
+          (PolygonalArcVertexMemCarrier (localArcAtParam i t) hpV)
+      · rw [hpB]
+        simp [Metric.mem_closedBall, hb i]
+  have hassembledEdgeUnitContainment :
+      ∀ i ⦃m : ℕ⦄,
+        (hm : m + 1 < (assembledVertices i).length) →
+          segment ℝ (assembledVertices i)[m] (assembledVertices i)[m + 1] ⊆
+            Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
+    intro i m hm
+    have hm_left : m < (assembledVertices i).length :=
+      Nat.lt_trans (Nat.lt_succ_self m) hm
+    have hleft :
+        (assembledVertices i)[m] ∈
+          Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
+      hassembledVertices_mem_closed i
+        (List.getElem_mem (l := assembledVertices i) hm_left)
+    have hright :
+        (assembledVertices i)[m + 1] ∈
+          Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
+      hassembledVertices_mem_closed i
+        (List.getElem_mem (l := assembledVertices i) hm)
+    exact (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1).segment_subset
+      hleft hright
   have hfixedChordArcConstruction :
       ∀ i,
         (assembledVertices i).Nodup →
