@@ -12,6 +12,7 @@ import Tablet.PolygonalArcVertexMemCarrier
 import Tablet.EndpointUnitDiskAlternatingVertexListEdgeRoles
 import Tablet.EndpointUnitDiskAlternatingVertexListNodup
 import Tablet.EndpointUnitDiskOrderedGapDiskIntersections
+import Tablet.EndpointUnitDiskChordGapCutDiskIntersections
 
 set_option maxHeartbeats 800000
 
@@ -524,6 +525,84 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
     · intro p hp_gap hp_carrier
       exact (horderedOutsideGapMeetsNeighboringDisksOnly i t1 t2 ht12).2
         hp_gap ((hlocalArcAtParam_props i t2).2.2.1 hp_carrier)
+  have hchordGapLocalCarrierPosition :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}) {α β e x : ℝ},
+        entryPoint i t = AffineMap.lineMap (a i) (b i) e →
+          exitPoint i t = AffineMap.lineMap (a i) (b i) x →
+            0 ≤ α → α ≤ β → β ≤ 1 → e < x →
+              (∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) α)
+                    (AffineMap.lineMap (a i) (b i) β) →
+                  p ∈ (localArcAtParam i t).carrier →
+                    β < e → False) ∧
+                (∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                  p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) α)
+                      (AffineMap.lineMap (a i) (b i) β) →
+                    p ∈ (localArcAtParam i t).carrier →
+                      β = e → p = entryPoint i t) ∧
+                  (∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                    p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) α)
+                        (AffineMap.lineMap (a i) (b i) β) →
+                      p ∈ (localArcAtParam i t).carrier →
+                        x < α → False) ∧
+                    (∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                      p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) α)
+                          (AffineMap.lineMap (a i) (b i) β) →
+                        p ∈ (localArcAtParam i t).carrier →
+                          x = α → p = exitPoint i t) := by
+    intro i t α β e x hentry hexit hα0 hαβ hβ1 hex
+    have hgap :=
+      EndpointUnitDiskChordGapCutDiskIntersections
+        (A := a i) (B := b i) (z := centerOfParam i t)
+        (u := entryPoint i t) (v := exitPoint i t)
+        (rho := r (centerOfParam i t)) (α := α) (β := β) (e := e) (x := x)
+        (hendpoint_ne i) (hentry_exit_local i t).2.2.2.2 hentry hexit
+        hα0 hαβ hβ1 hex
+    constructor
+    · intro p hp_gap hp_carrier hβe
+      exact hgap.1 hp_gap ((hlocalArcAtParam_props i t).2.2.1 hp_carrier) hβe
+    constructor
+    · intro p hp_gap hp_carrier hβe
+      exact hgap.2.1 hp_gap ((hlocalArcAtParam_props i t).2.2.1 hp_carrier) hβe
+    constructor
+    · intro p hp_gap hp_carrier hxα
+      exact hgap.2.2.1 hp_gap ((hlocalArcAtParam_props i t).2.2.1 hp_carrier) hxα
+    · intro p hp_gap hp_carrier hxα
+      exact hgap.2.2.2 hp_gap ((hlocalArcAtParam_props i t).2.2.1 hp_carrier) hxα
+  have hinitialGapMeetsLocalCarrierOnly :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i})
+        ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        p ∈ segment ℝ (a i) (entryPoint i t) →
+          p ∈ (localArcAtParam i t).carrier →
+            p = entryPoint i t := by
+    intro i t p hp_gap hp_carrier
+    rcases hentryExitParameters i t with
+      ⟨⟨e, he_pos, he_lt_t, hentry⟩, ⟨x, ht_lt_x, hx_lt_one, hexit⟩⟩
+    have hp_gap' :
+        p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) (0 : ℝ))
+            (AffineMap.lineMap (a i) (b i) e) := by
+      simpa [hentry] using hp_gap
+    exact (hchordGapLocalCarrierPosition i t
+      (α := (0 : ℝ)) (β := e) (e := e) (x := x) hentry hexit
+      (by norm_num) (le_of_lt he_pos) (by linarith) (by linarith)).2.1
+        hp_gap' hp_carrier rfl
+  have hterminalGapMeetsLocalCarrierOnly :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i})
+        ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        p ∈ segment ℝ (exitPoint i t) (b i) →
+          p ∈ (localArcAtParam i t).carrier →
+            p = exitPoint i t := by
+    intro i t p hp_gap hp_carrier
+    rcases hentryExitParameters i t with
+      ⟨⟨e, he_pos, he_lt_t, hentry⟩, ⟨x, ht_lt_x, hx_lt_one, hexit⟩⟩
+    have hp_gap' :
+        p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) x)
+            (AffineMap.lineMap (a i) (b i) (1 : ℝ)) := by
+      simpa [hexit] using hp_gap
+    exact (hchordGapLocalCarrierPosition i t
+      (α := x) (β := (1 : ℝ)) (e := e) (x := x) hentry hexit
+      (by linarith) (le_of_lt hx_lt_one) (by norm_num) (by linarith)).2.2.2
+        hp_gap' hp_carrier rfl
   let orderedLocalArcs : ∀ i, List PolygonalArc :=
     fun i => (centerParams i).attach.map (fun t => localArcAtParam i t)
   have horderedLocalArcs_length :

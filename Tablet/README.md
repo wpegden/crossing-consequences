@@ -39,6 +39,7 @@
 | EndpointUnitDiskAssemblyFromLocalReplacements | proof | Finite assembly from local multiple-point replacements | open |
 | EndpointUnitDiskChordCenterParameterList | proof | Ordered parameters for disk centers on a chord | closed |
 | EndpointUnitDiskChordEndpointParameters | proof | Chord parameters for local disk endpoints | closed |
+| EndpointUnitDiskChordGapCutDiskIntersections | proof | A chord gap meets a cut disk only at the permitted endpoint | closed |
 | EndpointUnitDiskChordSubsegmentUnitContainment | proof | Unit-disk containment for chord subsegments | closed |
 | EndpointUnitDiskLocalChordFrame | proof | Local chord frame for a multiple-point disk | closed |
 | EndpointUnitDiskLocalConnectorSeparation | proof | Connector pieces are separated from each other and from the middle wires | closed |
@@ -132,4 +133,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 77/127 closed
+**Summary:** 78/128 closed

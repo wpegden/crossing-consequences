@@ -1,0 +1,32 @@
+\begin{lemma}[A chord gap meets a cut disk only at the permitted endpoint]
+Let \(A\ne B\), and write \(f(t)=(1-t)A+tB\) for the affine parameterization
+of the chord \([A,B]\).  Suppose a closed disk centered at \(z\) cuts this
+chord in exactly the subsegment \([u,v]\), where \(u=f(e)\), \(v=f(x)\), and
+\(e<x\).  Let \([\alpha,\beta]\subseteq[0,1]\) with \(\alpha\le\beta\).
+
+If \(\beta<e\), then the gap segment \([f(\alpha),f(\beta)]\) is disjoint
+from the closed disk.  If \(\beta=e\), then any point of this gap segment
+which lies in the closed disk is \(u\).  Similarly, if \(x<\alpha\), the gap
+segment is disjoint from the closed disk, and if \(x=\alpha\), any point of
+the gap segment which lies in the closed disk is \(v\).
+\end{lemma}
+\begin{proof}
+Let \(p\) be a point of the gap segment and of the closed disk.  Since
+\(\alpha\le\beta\), the segment \([f(\alpha),f(\beta)]\) is the image under
+the injective affine map \(f\) of the real interval \([\alpha,\beta]\).  Thus
+there is \(s\in[\alpha,\beta]\) with \(p=f(s)\).  The hypotheses
+\(0\le\alpha\) and \(\beta\le1\) imply \(p\in[A,B]\).
+
+Because \(p\) is also in the closed disk, the cut equality gives
+\[
+  p\in \overline B(z,\rho)\cap[A,B]=[u,v].
+\]
+Since \(u=f(e)\), \(v=f(x)\), and \(e<x\), this segment is the image under
+the same injective affine map \(f\) of the real interval \([e,x]\).  Hence
+there is \(t\in[e,x]\) with \(p=f(t)\).  Injectivity of \(f\) gives \(s=t\).
+
+If \(\beta<e\), then \(s\le\beta<e\le t=s\), impossible.  If \(\beta=e\),
+then \(e\le t=s\le\beta=e\), so \(t=e\) and \(p=f(e)=u\).  The right-hand
+cases are identical: if \(x<\alpha\), then \(t=s\ge\alpha>x\ge t\), impossible;
+if \(x=\alpha\), then \(\alpha=x\le t=s\le x\), so \(t=x\) and \(p=f(x)=v\).
+\end{proof}
