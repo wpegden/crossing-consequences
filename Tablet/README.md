@@ -84,10 +84,10 @@
 | TriangleBoundaryEvenIntersections | proof | - | open |
 | UnitCircle | definition | - | closed |
 | UnitCircleIncidenceCount | definition | - | closed |
-| UnitCircleIncidenceDoubleCount | proof | - | open |
+| UnitCircleIncidenceDoubleCount | proof | - | closed |
 | UnitCirclesIntersectionsAtMostTwo | proof | - | open |
 | UnitDistanceArcGraph | proof | - | open |
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 32/85 closed
+**Summary:** 33/85 closed

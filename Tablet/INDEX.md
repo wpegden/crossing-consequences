@@ -83,10 +83,10 @@
 | TriangleBoundaryEvenIntersections | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicPresentationTriangleGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity |
 | UnitCircle | definition | definition | closed | - | - | Preamble |
 | UnitCircleIncidenceCount | definition | definition | closed | - | - | UnitCircle |
-| UnitCircleIncidenceDoubleCount | lemma | proof | open | - | - | UnitCircle, UnitCircleIncidenceCount, unitDist |
+| UnitCircleIncidenceDoubleCount | lemma | proof | closed | - | - | UnitCircle, UnitCircleIncidenceCount, unitDist |
 | UnitCirclesIntersectionsAtMostTwo | lemma | proof | open | - | - | UnitCircle |
 | UnitDistanceArcGraph | lemma | proof | open | - | - | CrossingNumber, PolygonalReplacementForGeometricArcs, UnitCircle, UnitCircleIncidenceCount, UnitCircleIncidenceDoubleCount, UnitCirclesIntersectionsAtMostTwo, unitDist |
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 85 nodes | **Closed:** 32 | **Open:** 53
+**Total:** 85 nodes | **Closed:** 33 | **Open:** 52
