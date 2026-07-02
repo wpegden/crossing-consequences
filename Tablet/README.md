@@ -84,6 +84,7 @@
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | - | closed |
 | TriangleBoundaryEvenIntersections | proof | - | open |
 | UnitCircle | definition | - | closed |
+| UnitCircleCyclicSuccessorArcs | proof | - | open |
 | UnitCircleIncidenceCount | definition | - | closed |
 | UnitCircleIncidenceDoubleCount | proof | - | closed |
 | UnitCircleRetainedArcQuotientDrawing | proof | - | open |
@@ -94,4 +95,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 39/89 closed
+**Summary:** 39/90 closed

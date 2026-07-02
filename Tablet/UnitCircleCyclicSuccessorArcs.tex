@@ -1,0 +1,96 @@
+\begin{helper}
+Let \(p\in\mathbb R^2\), and let \(S\) be a finite set of points with
+\[
+  S\subseteq \operatorname{UnitCircle}(p)
+  \qquad\text{and}\qquad
+  |S|\ge 3 .
+\]
+There are a successor map \(\sigma:S\to S\), carrier sets \(C_x\subseteq
+\mathbb R^2\), relative-interior sets \(I_x\subseteq\mathbb R^2\), and
+parametrizations \(\gamma_x:[0,1]\to\mathbb R^2\), indexed by \(x\in S\), such
+that:
+\[
+  \sigma \text{ is bijective},\qquad x\ne\sigma(x)\quad\text{for every }x\in S;
+\]
+for every \(x\in S\), the map \(\gamma_x\) is continuous and injective, all
+points of \(\gamma_x([0,1])\) lie in \(\operatorname{UnitCircle}(p)\),
+\[
+  \gamma_x(0)=x,\qquad \gamma_x(1)=\sigma(x),\qquad
+  C_x=\gamma_x([0,1]),\qquad I_x=\gamma_x((0,1));
+\]
+no point of \(S\) lies in any \(I_x\); distinct indices have disjoint interiors,
+\[
+  x\ne y\Longrightarrow I_x\cap I_y=\varnothing;
+\]
+and the unordered endpoint pair determines the index,
+\[
+  \{x,\sigma(x)\}=\{y,\sigma(y)\}\Longrightarrow x=y .
+\]
+\end{helper}
+\begin{proof}
+By \(\noderef{UnitCircle}\), the hypothesis
+\(S\subseteq\operatorname{UnitCircle}(p)\) says that every point of \(S\) lies
+on the Euclidean circle of radius \(1\) centered at \(p\).  Choose an oriented
+orthonormal coordinate system centered at \(p\).  In these coordinates every
+point of \(\operatorname{UnitCircle}(p)\) has the form
+\[
+  p+(\cos\theta,\sin\theta)
+\]
+for a unique angle \(\theta\in[0,2\pi)\).  Since \(S\) is finite, write its
+distinct angles in increasing order as
+\[
+  0\le \theta_0<\theta_1<\cdots<\theta_{m-1}<2\pi,
+  \qquad m=|S|\ge3,
+\]
+and let \(x_i=p+(\cos\theta_i,\sin\theta_i)\).  Thus
+\(S=\{x_0,\ldots,x_{m-1}\}\), with indices read modulo \(m\).
+
+Define \(\sigma(x_i)=x_{i+1}\), where \(i+1\) is taken modulo \(m\).  This is a
+cyclic permutation of the finite set \(S\), hence is bijective.  Because
+\(m\ge3\), the successor of \(x_i\) is never \(x_i\) itself.  The unordered
+endpoint pair also determines the index: if
+\(\{x_i,x_{i+1}\}=\{x_j,x_{j+1}\}\), then either \(x_i=x_j\), giving \(i=j\),
+or \(x_i=x_{j+1}\) and \(x_{i+1}=x_j\).  In the second case the cyclic indices
+would satisfy \(i=j+1\) and \(i+1=j\) modulo \(m\), so \(2\equiv0\pmod m\),
+impossible for \(m\ge3\).  Hence \(i=j\).
+
+For \(0\le i<m-1\), let the lifted terminal angle be
+\(\Theta_i=\theta_{i+1}\); for \(i=m-1\), let
+\(\Theta_{m-1}=\theta_0+2\pi\).  In every case
+\[
+  0<\Theta_i-\theta_i<2\pi.
+\]
+Define
+\[
+  \gamma_{x_i}(t)
+    =p+\bigl(\cos((1-t)\theta_i+t\Theta_i),
+             \sin((1-t)\theta_i+t\Theta_i)\bigr),
+  \qquad 0\le t\le1.
+\]
+The sine and cosine functions are continuous, so \(\gamma_{x_i}\) is
+continuous.  The angle \((1-t)\theta_i+t\Theta_i\) runs strictly monotonically
+through an interval of length \(<2\pi\); on such an interval the unit-circle
+parametrization by angle is injective.  Therefore \(\gamma_{x_i}\) is
+injective.  By the trigonometric identity \(\cos^2+\sin^2=1\), every point
+\(\gamma_{x_i}(t)\) has distance \(1\) from \(p\), and hence lies in
+\(\operatorname{UnitCircle}(p)\) by \(\noderef{UnitCircle}\).  At \(t=0\) the
+map gives \(x_i\), and at \(t=1\) it gives \(x_{i+1}\); in the final case
+\(\Theta_{m-1}=\theta_0+2\pi\), so this endpoint is \(x_0\).
+
+Set \(C_{x_i}=\gamma_{x_i}([0,1])\) and
+\(I_{x_i}=\gamma_{x_i}((0,1))\).  These are exactly the closed circular arc
+from \(x_i\) to its cyclic successor and its relative interior.  No point of
+\(S\) lies in \(I_{x_i}\): a point \(x_k\in S\) would have angle
+\(\theta_k\in[0,2\pi)\), while a point of \(I_{x_i}\) has an angle, modulo
+\(2\pi\), lying strictly between two consecutive listed angles
+\(\theta_i\) and \(\theta_{i+1}\), with the evident wrap-around interval for
+\(i=m-1\).  By construction there is no listed angle strictly inside any such
+gap.
+
+Finally, if \(i\ne j\), the open angular gaps defining \(I_{x_i}\) and
+\(I_{x_j}\) are disjoint modulo \(2\pi\).  The angle parametrization is
+injective on each lifted gap and represents each point of the unit circle by a
+unique angle modulo \(2\pi\), so no point can belong to both relative
+interiors.  Hence \(I_{x_i}\cap I_{x_j}=\varnothing\) for distinct indices.
+All the required data and properties have now been constructed.
+\end{proof}

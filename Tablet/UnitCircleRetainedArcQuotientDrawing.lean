@@ -1,5 +1,6 @@
 import Tablet.GeometricArcDrawing
 import Tablet.UnitCircle
+import Tablet.UnitCircleCyclicSuccessorArcs
 import Tablet.UnitCirclesIntersectionsAtMostTwo
 
 open Classical
@@ -24,4 +25,5 @@ lemma UnitCircleRetainedArcQuotientDrawing
                 ∃ D : GeometricArcDrawing G,
                   (D.localPairCount : ℝ) ≤ 2 * (P.card : ℝ) ^ 2) := by
 -- BODY
+  have h_oneCircle := UnitCircleCyclicSuccessorArcs
   sorry

@@ -83,9 +83,10 @@
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | definition | closed | - | - | CyclicCurvePresentation |
 | TriangleBoundaryEvenIntersections | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicPresentationTriangleGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity |
 | UnitCircle | definition | definition | closed | - | - | Preamble |
+| UnitCircleCyclicSuccessorArcs | helper | proof | open | - | - | UnitCircle |
 | UnitCircleIncidenceCount | definition | definition | closed | - | - | UnitCircle |
 | UnitCircleIncidenceDoubleCount | lemma | proof | closed | - | - | UnitCircle, UnitCircleIncidenceCount, unitDist |
-| UnitCircleRetainedArcQuotientDrawing | helper | proof | open | - | - | GeometricArcDrawing, UnitCircle, UnitCirclesIntersectionsAtMostTwo |
+| UnitCircleRetainedArcQuotientDrawing | helper | proof | open | - | - | GeometricArcDrawing, UnitCircle, UnitCircleCyclicSuccessorArcs, UnitCirclesIntersectionsAtMostTwo |
 | UnitCircleRetainedIncidenceLowerBound | helper | proof | closed | - | - | UnitCircle, UnitCircleIncidenceCount, UnitCircleIncidenceDoubleCount, unitDist |
 | UnitCirclesIntersectionsAtMostTwo | lemma | proof | closed | - | - | UnitCircle |
 | UnitDistanceArcGraph | lemma | proof | closed | - | - | CrossingNumber, PolygonalReplacementForGeometricArcs, UnitCircle, UnitCircleIncidenceCount, UnitCircleIncidenceDoubleCount, UnitCirclesIntersectionsAtMostTwo, UnitDistanceArcSelectionDrawing, unitDist |
@@ -93,4 +94,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 89 nodes | **Closed:** 39 | **Open:** 50
+**Total:** 90 nodes | **Closed:** 39 | **Open:** 51
