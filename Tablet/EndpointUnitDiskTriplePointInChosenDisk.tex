@@ -1,0 +1,15 @@
+\begin{helper}[Triple chord points lie in their selected disk]
+Let \(I\) be finite, let \(a_i,b_i\) be labelled endpoints, and let \(T\) be
+the selected finite set of points in the open unit disk which lie on the
+relative interiors of three distinct chords \([a_i,b_i]\).  Suppose each
+\(z\in T\) has a positive radius \(r_z\).  If a point \(p\in B(0,1)\) lies in
+the relative interiors of three chords with distinct labels \(i,j,k\), then
+there is a point \(z\in T\) such that \(p\in \overline B(z,r_z)\).
+\end{helper}
+\begin{proof}
+By the defining property of \(T\), the hypotheses \(p\in B(0,1)\) and
+\(p\in (a_i,b_i)\cap(a_j,b_j)\cap(a_k,b_k)\) with \(i,j,k\) pairwise distinct
+imply \(p\in T\).  Take \(z=p\).  Since \(r_p>0\), the distance from \(p\) to
+the center \(z=p\) is \(0\le r_p\), so \(p\in \overline B(p,r_p)\).  Thus
+\(z=p\) is the required selected disk center.
+\end{proof}

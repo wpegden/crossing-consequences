@@ -1,0 +1,15 @@
+\begin{helper}[Intersecting local pieces come from the same disk]
+Let \(T\) be a finite set of disk centers with radii \(r_z\), and suppose the
+closed disks \(\overline B(z,r_z)\), \(z\in T\), are pairwise disjoint.  If
+one polygonal arc has carrier contained in \(\overline B(z,r_z)\), another
+has carrier contained in \(\overline B(w,r_w)\), and their relative interiors
+have a common point, then \(z=w\).
+\end{helper}
+\begin{proof}
+Let \(p\) be a common relative-interior point of the two polygonal arcs.  By
+\noderef{PolygonalArc}, each relative interior is contained in the
+corresponding carrier.  The carrier-containment hypotheses therefore put
+\(p\) in both \(\overline B(z,r_z)\) and \(\overline B(w,r_w)\).  If
+\(z\ne w\), pairwise disjointness says these two closed disks are disjoint,
+contradicting the existence of \(p\) in their intersection.  Hence \(z=w\).
+\end{proof}

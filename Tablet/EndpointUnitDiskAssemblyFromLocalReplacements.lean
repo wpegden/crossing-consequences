@@ -1,4 +1,7 @@
 import Tablet.EndpointUnitChordMultiplePointControl
+import Tablet.EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord
+import Tablet.EndpointUnitDiskLocalPiecesSameCenter
+import Tablet.EndpointUnitDiskTriplePointInChosenDisk
 import Tablet.EndpointUnitMultiplePointDisks
 
 open Classical
@@ -130,4 +133,10 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
                 q ∈ (Γ j).relativeInterior →
                   p = q) := by
 -- BODY
+  have htripleCovered :=
+    @EndpointUnitDiskTriplePointInChosenDisk ι _ a b T r hT hrpos
+  have hlocalForeignMiss :=
+    @EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord ι _ a b T r hmiss
+  have hlocalSameCenter :=
+    @EndpointUnitDiskLocalPiecesSameCenter T r hdisjoint
   sorry

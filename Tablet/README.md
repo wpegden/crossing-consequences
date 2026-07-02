@@ -36,12 +36,15 @@
 | EndpointUnitDiskLocalChordFrame | proof | Local chord frame for a multiple-point disk | closed |
 | EndpointUnitDiskLocalConnectorSeparation | proof | Connector pieces are separated from each other and from the middle wires | closed |
 | EndpointUnitDiskLocalFivePointVerticesAvoid | proof | Five monotone splice vertices avoid nonincident interiors | closed |
+| EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord | proof | A local replacement piece meets only incident chords | closed |
+| EndpointUnitDiskLocalPiecesSameCenter | proof | Intersecting local pieces come from the same disk | closed |
 | EndpointUnitDiskLocalReplacement | proof | Local replacement inside one multiple-point disk | closed |
 | EndpointUnitDiskLocalSpliceNoShared | proof | No shared segment after adjoining separated connectors | closed |
 | EndpointUnitDiskLocalSpliceNoTripleUnique | proof | No triple points and unique pair intersections after adjoining separated connectors | closed |
 | EndpointUnitDiskLocalSpliceTransverse | proof | Transversality after adjoining separated connectors | closed |
 | EndpointUnitDiskLocalTransportArc | proof | Transporting a polygonal arc through the local frame | closed |
 | EndpointUnitDiskLocalTransportWireFamily | proof | Transporting the rectangular wire family | closed |
+| EndpointUnitDiskTriplePointInChosenDisk | proof | Triple chord points lie in their selected disk | closed |
 | EndpointUnitDiskWireConstruction | proof | Endpoint-fixed polygonal filling of the unit disk | closed |
 | EndpointUnitMultiplePointDisks | proof | Isolating the multiple chord-intersection points | closed |
 | EveryFaceIncidentDart | proof | - | open |
@@ -119,4 +122,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 64/114 closed
+**Summary:** 67/117 closed
