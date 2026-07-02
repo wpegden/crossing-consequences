@@ -7,6 +7,8 @@ import Tablet.EndpointUnitDiskLocalPiecesSameCenter
 import Tablet.EndpointUnitDiskTriplePointInChosenDisk
 import Tablet.EndpointUnitMultiplePointDisks
 
+set_option maxHeartbeats 800000
+
 open Classical
 noncomputable section
 
@@ -193,47 +195,135 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
         centerOfParam i t ∈ openSegment ℝ (a i) (b i) := by
     intro i t
     exact hcenterParams_open i t.1 t.2
-  have hlocalAtParam :
-      ∀ i (t : {t : ℝ // t ∈ centerParams i}),
-        ∃ u v :
-            {j : ι // centerOfParam i t ∈ openSegment ℝ (a j) (b j)} →
-              EuclideanSpace ℝ (Fin 2),
-          ∃ Ξ :
-              {j : ι // centerOfParam i t ∈ openSegment ℝ (a j) (b j)} →
-                PolygonalArc,
-            (∀ j : {j : ι // centerOfParam i t ∈ openSegment ℝ (a j) (b j)},
-              u j ∈ Metric.sphere (centerOfParam i t) (r (centerOfParam i t)) ∧
-                v j ∈ Metric.sphere (centerOfParam i t) (r (centerOfParam i t)) ∧
-                  u j ∈ openSegment ℝ (a j.1) (centerOfParam i t) ∧
-                    v j ∈ openSegment ℝ (centerOfParam i t) (b j.1) ∧
-                      Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) ∩
+  let Center := {z : EuclideanSpace ℝ (Fin 2) // z ∈ T}
+  let Incident (z : EuclideanSpace ℝ (Fin 2)) :=
+    {j : ι // z ∈ openSegment ℝ (a j) (b j)}
+  have hlocalAtCenter :
+      ∀ z : Center,
+        ∃ u v : Incident z.1 → EuclideanSpace ℝ (Fin 2),
+          ∃ Ξ : Incident z.1 → PolygonalArc,
+            (∀ j : Incident z.1,
+              u j ∈ Metric.sphere z.1 (r z.1) ∧
+                v j ∈ Metric.sphere z.1 (r z.1) ∧
+                  u j ∈ openSegment ℝ (a j.1) z.1 ∧
+                    v j ∈ openSegment ℝ z.1 (b j.1) ∧
+                      Metric.closedBall z.1 (r z.1) ∩
                           segment ℝ (a j.1) (b j.1) =
                         segment ℝ (u j) (v j)) ∧
-              (∀ j : {j : ι // centerOfParam i t ∈ openSegment ℝ (a j) (b j)},
+              (∀ j : Incident z.1,
                 (Ξ j).source = u j ∧
                   (Ξ j).target = v j ∧
-                    (Ξ j).carrier ⊆
-                      Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) ∧
-                      (Ξ j).relativeInterior ⊆
-                        Metric.ball (centerOfParam i t) (r (centerOfParam i t))) := by
-    intro i t
-    rcases hlocal (centerOfParam i t) (hcenterOfParam_T i t) with
-      ⟨u, v, Ξ, hboundary, harc, _hfamily⟩
-    exact ⟨u, v, Ξ, hboundary, harc⟩
-  choose localU localV localXi hlocalAtParam_spec using hlocalAtParam
+                    (Ξ j).carrier ⊆ Metric.closedBall z.1 (r z.1) ∧
+                      (Ξ j).relativeInterior ⊆ Metric.ball z.1 (r z.1)) ∧
+                (∀ ⦃j k : Incident z.1⦄,
+                  j ≠ k →
+                    ¬ ∃ m n : ℕ,
+                      ∃ (hm : m + 1 < (Ξ j).vertices.length)
+                        (hn : n + 1 < (Ξ k).vertices.length),
+                        ∃ p q : EuclideanSpace ℝ (Fin 2),
+                          p ≠ q ∧
+                            segment ℝ p q ⊆
+                              segment ℝ (Ξ j).vertices[m] (Ξ j).vertices[m + 1] ∩
+                                segment ℝ (Ξ k).vertices[n] (Ξ k).vertices[n + 1]) ∧
+                  (∀ ⦃j k l : Incident z.1⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                    j ≠ k → j ≠ l → k ≠ l →
+                      p ∈ (Ξ j).relativeInterior →
+                        p ∈ (Ξ k).relativeInterior →
+                          p ∈ (Ξ l).relativeInterior → False) ∧
+                    (∀ ⦃j k : Incident z.1⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                      j ≠ k →
+                        p ∈ (Ξ j).relativeInterior →
+                          p ∈ (Ξ k).relativeInterior →
+                            ∃ m n : ℕ,
+                              ∃ (hm : m + 1 < (Ξ j).vertices.length)
+                                (hn : n + 1 < (Ξ k).vertices.length),
+                                p ∈ segment ℝ (Ξ j).vertices[m] (Ξ j).vertices[m + 1] ∧
+                                  p ∈ segment ℝ (Ξ k).vertices[n] (Ξ k).vertices[n + 1] ∧
+                                    ¬ ∃ t : ℝ,
+                                      (Ξ k).vertices[n + 1] - (Ξ k).vertices[n] =
+                                        t • ((Ξ j).vertices[m + 1] -
+                                          (Ξ j).vertices[m])) ∧
+                      (∀ ⦃j k : Incident z.1⦄
+                          ⦃p q : EuclideanSpace ℝ (Fin 2)⦄,
+                        j ≠ k →
+                          p ∈ (Ξ j).relativeInterior →
+                            p ∈ (Ξ k).relativeInterior →
+                              q ∈ (Ξ j).relativeInterior →
+                                q ∈ (Ξ k).relativeInterior →
+                                  p = q) := by
+    intro z
+    simpa [Center, Incident] using hlocal z.1 z.2
+  choose localU localV localXi hlocalAtCenter_spec using hlocalAtCenter
+  let centerAtParam :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}), Center :=
+    fun i t => ⟨centerOfParam i t, hcenterOfParam_T i t⟩
   let incidentAtParam :
       ∀ i (t : {t : ℝ // t ∈ centerParams i}),
-        {j : ι // centerOfParam i t ∈ openSegment ℝ (a j) (b j)} :=
+        Incident (centerOfParam i t) :=
     fun i t => ⟨i, hcenterOfParam_open i t⟩
   let entryPoint :
       ∀ i (t : {t : ℝ // t ∈ centerParams i}), EuclideanSpace ℝ (Fin 2) :=
-    fun i t => localU i t (incidentAtParam i t)
+    fun i t => localU (centerAtParam i t) (incidentAtParam i t)
   let exitPoint :
       ∀ i (t : {t : ℝ // t ∈ centerParams i}), EuclideanSpace ℝ (Fin 2) :=
-    fun i t => localV i t (incidentAtParam i t)
+    fun i t => localV (centerAtParam i t) (incidentAtParam i t)
   let localArcAtParam :
       ∀ i (t : {t : ℝ // t ∈ centerParams i}), PolygonalArc :=
-    fun i t => localXi i t (incidentAtParam i t)
+    fun i t => localXi (centerAtParam i t) (incidentAtParam i t)
+  have hlocalNoSharedAtCenter :
+      ∀ (z : Center) ⦃j k : Incident z.1⦄,
+        j ≠ k →
+          ¬ ∃ m n : ℕ,
+            ∃ (hm : m + 1 < (localXi z j).vertices.length)
+              (hn : n + 1 < (localXi z k).vertices.length),
+              ∃ p q : EuclideanSpace ℝ (Fin 2),
+                p ≠ q ∧
+                  segment ℝ p q ⊆
+                    segment ℝ (localXi z j).vertices[m]
+                        (localXi z j).vertices[m + 1] ∩
+                      segment ℝ (localXi z k).vertices[n]
+                        (localXi z k).vertices[n + 1] := by
+    intro z j k hjk
+    exact (hlocalAtCenter_spec z).2.2.1 hjk
+  have hlocalNoTripleAtCenter :
+      ∀ (z : Center) ⦃j k l : Incident z.1⦄
+          ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        j ≠ k → j ≠ l → k ≠ l →
+          p ∈ (localXi z j).relativeInterior →
+            p ∈ (localXi z k).relativeInterior →
+              p ∈ (localXi z l).relativeInterior → False := by
+    intro z j k l p hjk hjl hkl hpj hpk hpl
+    exact (hlocalAtCenter_spec z).2.2.2.1 hjk hjl hkl hpj hpk hpl
+  have hlocalTransverseAtCenter :
+      ∀ (z : Center) ⦃j k : Incident z.1⦄
+          ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        j ≠ k →
+          p ∈ (localXi z j).relativeInterior →
+            p ∈ (localXi z k).relativeInterior →
+              ∃ m n : ℕ,
+                ∃ (hm : m + 1 < (localXi z j).vertices.length)
+                  (hn : n + 1 < (localXi z k).vertices.length),
+                  p ∈ segment ℝ (localXi z j).vertices[m]
+                      (localXi z j).vertices[m + 1] ∧
+                    p ∈ segment ℝ (localXi z k).vertices[n]
+                        (localXi z k).vertices[n + 1] ∧
+                      ¬ ∃ t : ℝ,
+                        (localXi z k).vertices[n + 1] - (localXi z k).vertices[n] =
+                          t • ((localXi z j).vertices[m + 1] -
+                            (localXi z j).vertices[m]) := by
+    intro z j k p hjk hpj hpk
+    exact (hlocalAtCenter_spec z).2.2.2.2.1 hjk hpj hpk
+  have hlocalUniqueAtCenter :
+      ∀ (z : Center) ⦃j k : Incident z.1⦄
+          ⦃p q : EuclideanSpace ℝ (Fin 2)⦄,
+        j ≠ k →
+          p ∈ (localXi z j).relativeInterior →
+            p ∈ (localXi z k).relativeInterior →
+              q ∈ (localXi z j).relativeInterior →
+                q ∈ (localXi z k).relativeInterior →
+                  p = q := by
+    intro z j k p q hjk hpj hpk hqj hqk
+    exact (hlocalAtCenter_spec z).2.2.2.2.2 hjk hpj hpk hqj hqk
   have hentry_exit_local :
       ∀ i (t : {t : ℝ // t ∈ centerParams i}),
         entryPoint i t ∈ Metric.sphere (centerOfParam i t) (r (centerOfParam i t)) ∧
@@ -244,8 +334,8 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
                     segment ℝ (a i) (b i) =
                   segment ℝ (entryPoint i t) (exitPoint i t) := by
     intro i t
-    simpa [entryPoint, exitPoint, incidentAtParam] using
-      (hlocalAtParam_spec i t).1 (incidentAtParam i t)
+    simpa [entryPoint, exitPoint, centerAtParam, incidentAtParam, Incident] using
+      (hlocalAtCenter_spec (centerAtParam i t)).1 (incidentAtParam i t)
   have hlocalArcAtParam_props :
       ∀ i (t : {t : ℝ // t ∈ centerParams i}),
         (localArcAtParam i t).source = entryPoint i t ∧
@@ -255,8 +345,9 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
               (localArcAtParam i t).relativeInterior ⊆
                 Metric.ball (centerOfParam i t) (r (centerOfParam i t)) := by
     intro i t
-    simpa [localArcAtParam, entryPoint, exitPoint, incidentAtParam] using
-      (hlocalAtParam_spec i t).2 (incidentAtParam i t)
+    simpa [localArcAtParam, entryPoint, exitPoint, centerAtParam, incidentAtParam,
+        Incident] using
+      (hlocalAtCenter_spec (centerAtParam i t)).2.1 (incidentAtParam i t)
   have hentryExitParameters :
       ∀ i (t : {t : ℝ // t ∈ centerParams i}),
         (∃ s : ℝ, 0 < s ∧ s < t.1 ∧
