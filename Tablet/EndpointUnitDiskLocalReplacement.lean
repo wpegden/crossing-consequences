@@ -6,7 +6,7 @@ import Tablet.EndpointUnitDiskLocalTransportWireFamily
 open Classical
 noncomputable section
 
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 3200000
 
 -- [TABLET NODE: EndpointUnitDiskLocalReplacement]
 lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
@@ -954,6 +954,131 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
         have hpcoord := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q k) hsp
         simp [AffineMap.lineMap_apply_module] at hCcoord hpcoord ⊢
         nlinarith
+    have mem_segment_preimage :
+        ∀ {A B p : EuclideanSpace ℝ (Fin 2)},
+          p ∈ segment ℝ (toWorld A) (toWorld B) →
+            ∃ q : EuclideanSpace ℝ (Fin 2),
+              q ∈ segment ℝ A B ∧ toWorld q = p := by
+      intro A B p hp
+      have hp' : p ∈ toWorld '' segment ℝ A B := by
+        simpa [hframe_segment A B] using hp
+      exact hp'
+    have segment_coord_le :
+        ∀ {A B q : EuclideanSpace ℝ (Fin 2)} {t : ℝ},
+          A 0 ≤ t →
+            B 0 ≤ t →
+              q ∈ segment ℝ A B →
+                q 0 ≤ t := by
+      intro A B q t hA hB hq
+      rcases hq with ⟨a, b, ha, hb, hab, hcomb⟩
+      have hx : a * A 0 + b * B 0 = q 0 := by
+        have hx' := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) hcomb
+        simpa using hx'
+      have hA' : a * A 0 ≤ a * t := mul_le_mul_of_nonneg_left hA ha
+      have hB' : b * B 0 ≤ b * t := mul_le_mul_of_nonneg_left hB hb
+      calc
+        q 0 = a * A 0 + b * B 0 := hx.symm
+        _ ≤ a * t + b * t := add_le_add hA' hB'
+        _ = t := by rw [← add_mul, hab, one_mul]
+    have segment_coord_ge :
+        ∀ {A B q : EuclideanSpace ℝ (Fin 2)} {t : ℝ},
+          t ≤ A 0 →
+            t ≤ B 0 →
+              q ∈ segment ℝ A B →
+                t ≤ q 0 := by
+      intro A B q t hA hB hq
+      rcases hq with ⟨a, b, ha, hb, hab, hcomb⟩
+      have hx : a * A 0 + b * B 0 = q 0 := by
+        have hx' := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) hcomb
+        simpa using hx'
+      have hA' : a * t ≤ a * A 0 := mul_le_mul_of_nonneg_left hA ha
+      have hB' : b * t ≤ b * B 0 := mul_le_mul_of_nonneg_left hB hb
+      calc
+        t = a * t + b * t := by rw [← add_mul, hab, one_mul]
+        _ ≤ a * A 0 + b * B 0 := add_le_add hA' hB'
+        _ = q 0 := hx
+    have eq_right_of_mem_segment_coord :
+        ∀ {A B q : EuclideanSpace ℝ (Fin 2)},
+          A 0 < B 0 →
+            q ∈ segment ℝ A B →
+              q 0 = B 0 →
+                q = B := by
+      intro A B q hAB hq hq0
+      rcases hq with ⟨a, b, ha, hb, hab, hcomb⟩
+      have hxq : a * A 0 + b * B 0 = q 0 := by
+        have hx' := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) hcomb
+        simpa using hx'
+      have hx : a * A 0 + b * B 0 = B 0 := by
+        rw [hxq, hq0]
+      have ha0 : a = 0 := by
+        by_contra ha_ne
+        have ha_pos : 0 < a := by
+          exact lt_of_le_of_ne ha (fun h0a => ha_ne h0a.symm)
+        have hlt_left : a * A 0 < a * B 0 :=
+          mul_lt_mul_of_pos_left hAB ha_pos
+        have hlt_sum : a * A 0 + b * B 0 < a * B 0 + b * B 0 := by
+          nlinarith [hlt_left]
+        have hright : a * B 0 + b * B 0 = B 0 := by
+          rw [← add_mul, hab, one_mul]
+        rw [hx, hright] at hlt_sum
+        exact (lt_irrefl (B 0)) hlt_sum
+      have hb1 : b = 1 := by linarith
+      have hBq : B = q := by
+        simpa [ha0, hb1] using hcomb
+      exact hBq.symm
+    have transported_adjacent_inter :
+        ∀ {A B C : EuclideanSpace ℝ (Fin 2)},
+          A 0 < B 0 →
+            B 0 < C 0 →
+              segment ℝ (toWorld A) (toWorld B) ∩
+                  segment ℝ (toWorld B) (toWorld C) =
+                {toWorld B} := by
+      intro A B C hAB hBC
+      ext p
+      constructor
+      · intro hp
+        rcases mem_segment_preimage hp.1 with ⟨q₁, hq₁, hq₁eq⟩
+        rcases mem_segment_preimage hp.2 with ⟨q₂, hq₂, hq₂eq⟩
+        have hq₂_eq_q₁ : q₂ = q₁ := htoWorld_inj (by rw [hq₂eq, hq₁eq])
+        have hq₁_right : q₁ ∈ segment ℝ B C := by
+          simpa [hq₂_eq_q₁] using hq₂
+        have hle : q₁ 0 ≤ B 0 :=
+          segment_coord_le (le_of_lt hAB) (le_refl (B 0)) hq₁
+        have hge : B 0 ≤ q₁ 0 :=
+          segment_coord_ge (le_refl (B 0)) (le_of_lt hBC) hq₁_right
+        have hq0 : q₁ 0 = B 0 := le_antisymm hle hge
+        have hqB : q₁ = B := eq_right_of_mem_segment_coord hAB hq₁ hq0
+        rw [Set.mem_singleton_iff]
+        rw [← hq₁eq, hqB]
+      · intro hp
+        rw [Set.mem_singleton_iff] at hp
+        subst p
+        exact ⟨right_mem_segment ℝ (toWorld A) (toWorld B),
+          left_mem_segment ℝ (toWorld B) (toWorld C)⟩
+    have transported_disjoint_of_x_gap :
+        ∀ {A B C D : EuclideanSpace ℝ (Fin 2)} {s t : ℝ},
+          A 0 ≤ s →
+            B 0 ≤ s →
+              t ≤ C 0 →
+                t ≤ D 0 →
+                  s < t →
+                    segment ℝ (toWorld A) (toWorld B) ∩
+                        segment ℝ (toWorld C) (toWorld D) =
+                      ∅ := by
+      intro A B C D s t hAs hBs htC htD hst
+      ext p
+      constructor
+      · intro hp
+        rcases mem_segment_preimage hp.1 with ⟨q₁, hq₁, hq₁eq⟩
+        rcases mem_segment_preimage hp.2 with ⟨q₂, hq₂, hq₂eq⟩
+        have hq₂_eq_q₁ : q₂ = q₁ := htoWorld_inj (by rw [hq₂eq, hq₁eq])
+        have hq₁_right : q₁ ∈ segment ℝ C D := by
+          simpa [hq₂_eq_q₁] using hq₂
+        have hle : q₁ 0 ≤ s := segment_coord_le hAs hBs hq₁
+        have hge : t ≤ q₁ 0 := segment_coord_ge htC htD hq₁_right
+        exact (hst.not_ge (hge.trans hle)).elim
+      · intro hp
+        cases hp
     let Ξ : κ → PolygonalArc := fun i =>
       if hforward :
           u i = toWorld (point (-(α i)) (-(m i * α i))) ∧
@@ -982,9 +1107,149 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
           carrier_eq := by rfl
           relativeInterior_eq := by rfl
           simple_vertices := by
-            sorry
+            have huL : u i ≠ toWorld (L i) := by
+              intro h
+              have hu_dist : dist (u i) z = r := by
+                simpa [Metric.mem_sphere] using huv_u_sphere i
+              have hL_dist : dist (toWorld (L i)) z < r := by
+                simpa [Metric.mem_ball] using hL_world_ball i
+              rw [h] at hu_dist
+              linarith
+            have huM : u i ≠ toWorld (M i) := by
+              intro h
+              have hu_dist : dist (u i) z = r := by
+                simpa [Metric.mem_sphere] using huv_u_sphere i
+              have hM_dist : dist (toWorld (M i)) z < r := by
+                simpa [Metric.mem_ball] using hM_world_ball i
+              rw [h] at hu_dist
+              linarith
+            have huR : u i ≠ toWorld (R i) := by
+              intro h
+              have hu_dist : dist (u i) z = r := by
+                simpa [Metric.mem_sphere] using huv_u_sphere i
+              have hR_dist : dist (toWorld (R i)) z < r := by
+                simpa [Metric.mem_ball] using hR_world_ball i
+              rw [h] at hu_dist
+              linarith
+            have huV : u i ≠ v i := huv_ne i
+            have hLM : toWorld (L i) ≠ toWorld (M i) := by
+              intro h
+              have hpre : L i = M i := htoWorld_inj h
+              have hx := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) hpre
+              linarith [hLx i, (hM_coord i).1, hε]
+            have hLR : toWorld (L i) ≠ toWorld (R i) := by
+              intro h
+              have hpre : L i = R i := htoWorld_inj h
+              have hx := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) hpre
+              linarith [hLx i, hRx i, hε]
+            have hLv : toWorld (L i) ≠ v i := by
+              intro h
+              have hL_dist : dist (toWorld (L i)) z < r := by
+                simpa [Metric.mem_ball] using hL_world_ball i
+              have hv_dist : dist (v i) z = r := by
+                simpa [Metric.mem_sphere] using huv_v_sphere i
+              rw [h] at hL_dist
+              linarith
+            have hMR : toWorld (M i) ≠ toWorld (R i) := by
+              intro h
+              have hpre : M i = R i := htoWorld_inj h
+              have hx := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) hpre
+              linarith [(hM_coord i).1, hRx i, hε]
+            have hMv : toWorld (M i) ≠ v i := by
+              intro h
+              have hM_dist : dist (toWorld (M i)) z < r := by
+                simpa [Metric.mem_ball] using hM_world_ball i
+              have hv_dist : dist (v i) z = r := by
+                simpa [Metric.mem_sphere] using huv_v_sphere i
+              rw [h] at hM_dist
+              linarith
+            have hRv : toWorld (R i) ≠ v i := by
+              intro h
+              have hR_dist : dist (toWorld (R i)) z < r := by
+                simpa [Metric.mem_ball] using hR_world_ball i
+              have hv_dist : dist (v i) z = r := by
+                simpa [Metric.mem_sphere] using huv_v_sphere i
+              rw [h] at hR_dist
+              linarith
+            simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil,
+              List.nodup_nil, not_false_eq_true, true_and, false_or, huL, huM,
+              huR, huV, hLM, hLR, hLv, hMR, hMv, hRv]
           segment_intersections := by
-            sorry
+            intro n k hn hk hnk
+            let Aleft : EuclideanSpace ℝ (Fin 2) :=
+              point (-(α i)) (-(m i * α i))
+            let Bright : EuclideanSpace ℝ (Fin 2) :=
+              point (β i) (m i * β i)
+            have hεα : ε < α i := lt_trans hεδ (hδlt i).1
+            have hεβ : ε < β i := lt_trans hεδ (hδlt i).2
+            have hA0 : Aleft 0 = -α i := by simp [Aleft, point]
+            have hB0 : Bright 0 = β i := by simp [Bright, point]
+            have hA_L : Aleft 0 < (L i) 0 := by
+              linarith [hA0, hLx i, hεα]
+            have hL_M : (L i) 0 < (M i) 0 := by
+              linarith [hLx i, (hM_coord i).1, hε]
+            have hM_R : (M i) 0 < (R i) 0 := by
+              linarith [(hM_coord i).1, hRx i, hε]
+            have hR_B : (R i) 0 < Bright 0 := by
+              linarith [hRx i, hB0, hεβ]
+            have h01 :
+                segment ℝ (toWorld Aleft) (toWorld (L i)) ∩
+                    segment ℝ (toWorld (L i)) (toWorld (M i)) =
+                  {toWorld (L i)} :=
+              transported_adjacent_inter hA_L hL_M
+            have h12 :
+                segment ℝ (toWorld (L i)) (toWorld (M i)) ∩
+                    segment ℝ (toWorld (M i)) (toWorld (R i)) =
+                  {toWorld (M i)} :=
+              transported_adjacent_inter hL_M hM_R
+            have h23 :
+                segment ℝ (toWorld (M i)) (toWorld (R i)) ∩
+                    segment ℝ (toWorld (R i)) (toWorld Bright) =
+                  {toWorld (R i)} :=
+              transported_adjacent_inter hM_R hR_B
+            have h02 :
+                segment ℝ (toWorld Aleft) (toWorld (L i)) ∩
+                    segment ℝ (toWorld (M i)) (toWorld (R i)) =
+                  ∅ :=
+              transported_disjoint_of_x_gap (A := Aleft) (B := L i)
+                (C := M i) (D := R i) (s := -ε) (t := 0)
+                (by linarith [hA0, hεα]) (by linarith [hLx i])
+                (by linarith [(hM_coord i).1]) (by linarith [hRx i, hε])
+                (by linarith [hε])
+            have h03 :
+                segment ℝ (toWorld Aleft) (toWorld (L i)) ∩
+                    segment ℝ (toWorld (R i)) (toWorld Bright) =
+                  ∅ :=
+              transported_disjoint_of_x_gap (A := Aleft) (B := L i)
+                (C := R i) (D := Bright) (s := -ε) (t := ε)
+                (by linarith [hA0, hεα]) (by linarith [hLx i])
+                (by linarith [hRx i]) (by linarith [hB0, hεβ])
+                (by linarith [hε])
+            have h13 :
+                segment ℝ (toWorld (L i)) (toWorld (M i)) ∩
+                    segment ℝ (toWorld (R i)) (toWorld Bright) =
+                  ∅ :=
+              transported_disjoint_of_x_gap (A := L i) (B := M i)
+                (C := R i) (D := Bright) (s := 0) (t := ε)
+                (by linarith [hLx i, hε]) (by linarith [(hM_coord i).1])
+                (by linarith [hRx i]) (by linarith [hB0, hεβ])
+                (by linarith [hε])
+            have hpair :
+                (n = 0 ∧ k = 1) ∨ (n = 0 ∧ k = 2) ∨
+                  (n = 0 ∧ k = 3) ∨ (n = 1 ∧ k = 2) ∨
+                    (n = 1 ∧ k = 3) ∨ (n = 2 ∧ k = 3) := by
+              have hn' : n + 1 < 5 := by simpa using hn
+              have hk' : k + 1 < 5 := by simpa using hk
+              omega
+            rcases hpair with
+              ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+              ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+            · simpa [Aleft, hforward.1] using h01
+            · simpa [Aleft, hforward.1] using h02
+            · simpa [Aleft, Bright, hforward.1, hforward.2] using h03
+            · simpa using h12
+            · simpa [Bright, hforward.2] using h13
+            · simpa [Bright, hforward.2] using h23
           vertices_avoid_nonincident_interiors := by
             sorry }
       else
@@ -1012,9 +1277,154 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
           carrier_eq := by rfl
           relativeInterior_eq := by rfl
           simple_vertices := by
-            sorry
+            have huR : u i ≠ toWorld (R i) := by
+              intro h
+              have hu_dist : dist (u i) z = r := by
+                simpa [Metric.mem_sphere] using huv_u_sphere i
+              have hR_dist : dist (toWorld (R i)) z < r := by
+                simpa [Metric.mem_ball] using hR_world_ball i
+              rw [h] at hu_dist
+              linarith
+            have huM : u i ≠ toWorld (M i) := by
+              intro h
+              have hu_dist : dist (u i) z = r := by
+                simpa [Metric.mem_sphere] using huv_u_sphere i
+              have hM_dist : dist (toWorld (M i)) z < r := by
+                simpa [Metric.mem_ball] using hM_world_ball i
+              rw [h] at hu_dist
+              linarith
+            have huL : u i ≠ toWorld (L i) := by
+              intro h
+              have hu_dist : dist (u i) z = r := by
+                simpa [Metric.mem_sphere] using huv_u_sphere i
+              have hL_dist : dist (toWorld (L i)) z < r := by
+                simpa [Metric.mem_ball] using hL_world_ball i
+              rw [h] at hu_dist
+              linarith
+            have huV : u i ≠ v i := huv_ne i
+            have hRM : toWorld (R i) ≠ toWorld (M i) := by
+              intro h
+              have hpre : R i = M i := htoWorld_inj h
+              have hx := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) hpre
+              linarith [hRx i, (hM_coord i).1, hε]
+            have hRL : toWorld (R i) ≠ toWorld (L i) := by
+              intro h
+              have hpre : R i = L i := htoWorld_inj h
+              have hx := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) hpre
+              linarith [hRx i, hLx i, hε]
+            have hRv : toWorld (R i) ≠ v i := by
+              intro h
+              have hR_dist : dist (toWorld (R i)) z < r := by
+                simpa [Metric.mem_ball] using hR_world_ball i
+              have hv_dist : dist (v i) z = r := by
+                simpa [Metric.mem_sphere] using huv_v_sphere i
+              rw [h] at hR_dist
+              linarith
+            have hML : toWorld (M i) ≠ toWorld (L i) := by
+              intro h
+              have hpre : M i = L i := htoWorld_inj h
+              have hx := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) hpre
+              linarith [(hM_coord i).1, hLx i, hε]
+            have hMv : toWorld (M i) ≠ v i := by
+              intro h
+              have hM_dist : dist (toWorld (M i)) z < r := by
+                simpa [Metric.mem_ball] using hM_world_ball i
+              have hv_dist : dist (v i) z = r := by
+                simpa [Metric.mem_sphere] using huv_v_sphere i
+              rw [h] at hM_dist
+              linarith
+            have hLv : toWorld (L i) ≠ v i := by
+              intro h
+              have hL_dist : dist (toWorld (L i)) z < r := by
+                simpa [Metric.mem_ball] using hL_world_ball i
+              have hv_dist : dist (v i) z = r := by
+                simpa [Metric.mem_sphere] using huv_v_sphere i
+              rw [h] at hL_dist
+              linarith
+            simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil,
+              List.nodup_nil, not_false_eq_true, true_and, false_or, huR, huM,
+              huL, huV, hRM, hRL, hRv, hML, hMv, hLv]
           segment_intersections := by
-            sorry
+            intro n k hn hk hnk
+            let Aleft : EuclideanSpace ℝ (Fin 2) :=
+              point (-(α i)) (-(m i * α i))
+            let Bright : EuclideanSpace ℝ (Fin 2) :=
+              point (β i) (m i * β i)
+            have hreverse : u i = toWorld Bright ∧ v i = toWorld Aleft := by
+              rcases hframe_orient i with horient | horient
+              · exact False.elim (hforward horient)
+              · simpa [Aleft, Bright] using horient
+            have hεα : ε < α i := lt_trans hεδ (hδlt i).1
+            have hεβ : ε < β i := lt_trans hεδ (hδlt i).2
+            have hA0 : Aleft 0 = -α i := by simp [Aleft, point]
+            have hB0 : Bright 0 = β i := by simp [Bright, point]
+            have hA_L : Aleft 0 < (L i) 0 := by
+              linarith [hA0, hLx i, hεα]
+            have hL_M : (L i) 0 < (M i) 0 := by
+              linarith [hLx i, (hM_coord i).1, hε]
+            have hM_R : (M i) 0 < (R i) 0 := by
+              linarith [(hM_coord i).1, hRx i, hε]
+            have hR_B : (R i) 0 < Bright 0 := by
+              linarith [hRx i, hB0, hεβ]
+            have h01 :
+                segment ℝ (toWorld Aleft) (toWorld (L i)) ∩
+                    segment ℝ (toWorld (L i)) (toWorld (M i)) =
+                  {toWorld (L i)} :=
+              transported_adjacent_inter hA_L hL_M
+            have h12 :
+                segment ℝ (toWorld (L i)) (toWorld (M i)) ∩
+                    segment ℝ (toWorld (M i)) (toWorld (R i)) =
+                  {toWorld (M i)} :=
+              transported_adjacent_inter hL_M hM_R
+            have h23 :
+                segment ℝ (toWorld (M i)) (toWorld (R i)) ∩
+                    segment ℝ (toWorld (R i)) (toWorld Bright) =
+                  {toWorld (R i)} :=
+              transported_adjacent_inter hM_R hR_B
+            have h02 :
+                segment ℝ (toWorld Aleft) (toWorld (L i)) ∩
+                    segment ℝ (toWorld (M i)) (toWorld (R i)) =
+                  ∅ :=
+              transported_disjoint_of_x_gap (A := Aleft) (B := L i)
+                (C := M i) (D := R i) (s := -ε) (t := 0)
+                (by linarith [hA0, hεα]) (by linarith [hLx i])
+                (by linarith [(hM_coord i).1]) (by linarith [hRx i, hε])
+                (by linarith [hε])
+            have h03 :
+                segment ℝ (toWorld Aleft) (toWorld (L i)) ∩
+                    segment ℝ (toWorld (R i)) (toWorld Bright) =
+                  ∅ :=
+              transported_disjoint_of_x_gap (A := Aleft) (B := L i)
+                (C := R i) (D := Bright) (s := -ε) (t := ε)
+                (by linarith [hA0, hεα]) (by linarith [hLx i])
+                (by linarith [hRx i]) (by linarith [hB0, hεβ])
+                (by linarith [hε])
+            have h13 :
+                segment ℝ (toWorld (L i)) (toWorld (M i)) ∩
+                    segment ℝ (toWorld (R i)) (toWorld Bright) =
+                  ∅ :=
+              transported_disjoint_of_x_gap (A := L i) (B := M i)
+                (C := R i) (D := Bright) (s := 0) (t := ε)
+                (by linarith [hLx i, hε]) (by linarith [(hM_coord i).1])
+                (by linarith [hRx i]) (by linarith [hB0, hεβ])
+                (by linarith [hε])
+            have hpair :
+                (n = 0 ∧ k = 1) ∨ (n = 0 ∧ k = 2) ∨
+                  (n = 0 ∧ k = 3) ∨ (n = 1 ∧ k = 2) ∨
+                    (n = 1 ∧ k = 3) ∨ (n = 2 ∧ k = 3) := by
+              have hn' : n + 1 < 5 := by simpa using hn
+              have hk' : k + 1 < 5 := by simpa using hk
+              omega
+            rcases hpair with
+              ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+              ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+            · simpa [Bright, hreverse.1, segment_symm, Set.inter_comm] using h23
+            · simpa [Bright, hreverse.1, segment_symm, Set.inter_comm] using h13
+            · simpa [Aleft, Bright, hreverse.1, hreverse.2, segment_symm,
+                Set.inter_comm] using h03
+            · simpa [segment_symm, Set.inter_comm] using h12
+            · simpa [Aleft, hreverse.2, segment_symm, Set.inter_comm] using h02
+            · simpa [Aleft, hreverse.2, segment_symm, Set.inter_comm] using h01
           vertices_avoid_nonincident_interiors := by
             sorry }
     have hΞbasic :
