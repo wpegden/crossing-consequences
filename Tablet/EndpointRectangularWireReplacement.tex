@@ -18,61 +18,125 @@ relative-interior meeting is transverse, and any two relative interiors have
 at most one common point.
 \end{lemma}
 \begin{proof}
+Write
+\[
+  \lambda_i=(L_i)_2,\qquad \rho_i=(R_i)_2
+\]
+for the vertical coordinates.  Since all \(L_i\)'s lie on the same vertical
+line \(x=-\epsilon\) and \(L\) is injective, the numbers \(\lambda_i\) are
+distinct.  Similarly the numbers \(\rho_i\) are distinct.  The order
+hypothesis says that whenever \(\lambda_i<\lambda_j\), one has
+\(\rho_j<\rho_i\).
+
 Choose for each \(i\) a small open interval \(J_i\subset(-H,H)\) so that the
-intervals are pairwise disjoint and their vertical order is the same as the
-vertical order of the \(L_i\)'s.  This is possible because the set \(I\) is
-finite and the \(L_i\)'s have distinct vertical coordinates on the same
-vertical line.  We shall choose \(\eta_i\in J_i\) and set
-\(M_i=(0,\eta_i)\).
+intervals are pairwise disjoint and ordered like the \(\lambda_i\)'s: if
+\(\lambda_i<\lambda_j\), then every point of \(J_i\) is below every point of
+\(J_j\).  This is possible because \(I\) is finite and all
+\(\lambda_i\)'s are distinct points of the open interval \((-H,H)\).
 
-There are only finitely many triples of distinct indices.  For a fixed triple
-\((i,j,k)\), the condition that the three right-hand segments
-\([M_i,R_i]\), \([M_j,R_j]\), and \([M_k,R_k]\) have a common point is a
-nontrivial algebraic equation in \(\eta_i,\eta_j,\eta_k\): writing the
-intersection of two nonparallel segments by solving two linear equations and
-substituting into the third supporting line gives a polynomial relation.  It
-is nontrivial because, after fixing the other two heights, moving one
-\(\eta\)-value changes the corresponding line.  Thus, inside each product of
-intervals, the forbidden choices for a new \(\eta_i\) form a finite set.
-Choosing the \(\eta_i\)'s successively, we avoid all these finitely many
-forbidden concurrence equations while preserving \(\eta_i\in J_i\).  The
-resulting \(M_i\)'s are distinct, lie on \(x=0\), and have the same vertical
-order as the \(L_i\)'s.
+We now choose \(\eta_i\in J_i\) one index at a time and set
+\(M_i=(0,\eta_i)\).  Fix an ordering of the finite set \(I\).  Suppose that
+\(\eta_j\) has already been chosen for the earlier indices \(j\).  For the
+next index \(i\), only finitely many values of \(\eta_i\) are forbidden.
+First, for each earlier \(j\), the condition that the new right-hand segment
+\([M_i,R_i]\) be parallel to \([M_j,R_j]\) is one linear equation in
+\(\eta_i\), hence forbids at most one value.  The condition that the new
+right-hand supporting line coincide with the old right-hand supporting line
+also determines at most one value of \(\eta_i\), because a nonvertical line
+meets the line \(x=0\) in a unique point.  The same argument applies to
+coincidence of the new left-hand supporting line with an old left-hand
+supporting line, and to the possible mixed coincidences between a left-hand
+supporting line and a right-hand supporting line: after the old line and the
+fixed endpoint \(L_i\) or \(R_i\) are specified, the required intersection
+with \(x=0\) is unique if it exists.
 
-For each \(i\), the two segments \([L_i,M_i]\) and \([M_i,R_i]\) lie in the
-rectangle \(Q\) by convexity.  Since \(L_i\) and \(R_i\) lie on the vertical
-boundary but \(M_i\) lies strictly inside, the relative interiors of both
-segments lie in \(\operatorname{int}Q\).  By
-\(\noderef{StraightSegmentPolygonalArc}\), each nondegenerate segment is a
-one-segment polygonal arc; joining the two adjacent noncollinear or collinear
-pieces at the common endpoint \(M_i\), with the vertex list
-\((L_i,M_i,R_i)\), gives the required polygonal arc in the sense of
-\(\noderef{PolygonalArc}\).  The first and last listed vertices are \(L_i\)
-and \(R_i\), so the source and target are as claimed.
+Second, for each pair of earlier indices \(j,k\), there is at most one value
+of \(\eta_i\) for which the three right-hand segments
+\([M_i,R_i]\), \([M_j,R_j]\), and \([M_k,R_k]\) have a common relative-interior
+point.  Indeed, the two old segments have at most one common point unless
+their supporting lines coincide, and supporting-line coincidences were already
+forbidden when the later of \(j,k\) was chosen.  If that old common point
+exists, requiring the new line through \(R_i\) and \(M_i\) to pass through it
+forces \(M_i\) to be the unique intersection of the line through that point
+and \(R_i\) with \(x=0\), if such an intersection exists.  Thus each earlier
+pair forbids at most one additional value.
 
-The first halves \([L_i,M_i]\) are pairwise disjoint.  Indeed, their endpoints
-on the two vertical lines \(x=-\epsilon\) and \(x=0\) have the same vertical
-order, so two such straight segments cannot cross without reversing order.
-The second halves \([M_i,R_i]\) have opposite endpoint orders on \(x=0\) and
-\(x=\epsilon\).  Hence every pair of second halves meets exactly once, and
-that meeting lies in the interiors of both segments.  A first half lies in
-the half-plane \(x\le0\) and a second half lies in \(x\ge0\); two such halves
-from distinct wires could meet only on \(x=0\), but the middle points are
-distinct.  Thus all pairwise meetings between distinct wires are exactly the
-single meetings of their right-hand halves.
+The earlier indices and earlier pairs are finite, so the total forbidden set
+inside \(J_i\) is finite.  A nonempty open interval in \(\mathbb R\) is not
+finite, so there remains a point \(\eta_i\in J_i\) outside the forbidden set.
+Continuing through the finite ordering chooses all \(\eta_i\)'s.  The
+intervals \(J_i\) are disjoint and ordered like the \(\lambda_i\)'s, so the
+points \(M_i=(0,\eta_i)\) are distinct, lie on \(x=0\), satisfy
+\(|\eta_i|<H\), and have the same vertical order as the \(L_i\)'s.
 
-The finite avoidance of the concurrence equations makes all these pairwise
-meetings distinct, so no three relative interiors meet.  Each pairwise
-meeting is transverse: if two right-hand halves were parallel, the reversal of
-the endpoint order would be impossible; and two nonparallel straight segments
-meet transversely.  No two constituent segments overlap in a nondegenerate
-segment.  Such an overlap would force the two constituent segments to have the
-same supporting line.  On the left side this would identify two distinct
-\(L_i\)'s or two distinct \(M_i\)'s; on the right side it would identify two
-distinct \(M_i\)'s or two distinct \(R_i\)'s; and across the middle line it
-would require a first half and a right half to share more than the line
-\(x=0\), which is impossible because their \(x\)-ranges lie on opposite sides
-except at the middle line.  Therefore the wires satisfy the no-overlap,
-no-triple, transversality, and at-most-one-intersection conclusions.
+For each \(i\), define \(\Gamma_i\) by the three-vertex list
+\((L_i,M_i,R_i)\).  We verify directly that this is a polygonal arc in the
+sense of \(\noderef{PolygonalArc}\).  The list has length \(3\), first vertex
+\(L_i\), and last vertex \(R_i\).  Its vertices are distinct: \(L_i\) has
+x-coordinate \(-\epsilon\), \(M_i\) has x-coordinate \(0\), and \(R_i\) has
+x-coordinate \(\epsilon\), with \(\epsilon>0\).  The carrier prescribed by
+\(\noderef{PolygonalArc}\) is exactly
+\[
+  [L_i,M_i]\cup[M_i,R_i],
+\]
+and the relative interior is this carrier with \(L_i\) and \(R_i\) removed.
+The two constituent segments meet exactly at \(M_i\), because
+\([L_i,M_i]\) lies in the strip \(-\epsilon\le x\le0\) and
+\([M_i,R_i]\) lies in the strip \(0\le x\le\epsilon\), and each segment meets
+the line \(x=0\) only at \(M_i\).  There are no nonadjacent constituent
+segments in a three-vertex list.  The only nonincident vertex checks are that
+\(R_i\) is not in the open segment \((L_i,M_i)\) and \(L_i\) is not in the
+open segment \((M_i,R_i)\), and these follow from their x-coordinates.  Thus
+\(\Gamma_i\) satisfies all internal fields of \(\noderef{PolygonalArc}\), with
+source \(L_i\) and target \(R_i\).
+
+The containment in the rectangle is immediate from convexity of the rectangle
+\[
+  Q=[-\epsilon,\epsilon]\times[-H,H].
+\]
+Both endpoints of \([L_i,M_i]\) lie in \(Q\), and both endpoints of
+\([M_i,R_i]\) lie in \(Q\); hence the two segments, and therefore the carrier
+of \(\Gamma_i\), lie in \(Q\).  For relative interiors, the y-coordinates are
+strictly between \(-H\) and \(H\) along both segments because both endpoint
+y-coordinates are strictly between \(-H\) and \(H\).  On \([L_i,M_i]\), every
+point other than \(L_i\) has x-coordinate strictly larger than \(-\epsilon\)
+and at most \(0<\epsilon\).  On \([M_i,R_i]\), every point other than \(R_i\)
+has x-coordinate at least \(0>-\epsilon\) and strictly smaller than
+\(\epsilon\).  Since the relative interior of \(\Gamma_i\) removes only
+\(L_i\) and \(R_i\), it is contained in the open rectangle.
+
+It remains to check intersections between distinct wires.  Consider first two
+left halves \([L_i,M_i]\) and \([L_j,M_j]\).  If
+\(\lambda_i<\lambda_j\), then the construction of the intervals gives
+\(\eta_i<\eta_j\).  At each fixed x-coordinate between \(-\epsilon\) and
+\(0\), the vertical coordinate on \([L_i,M_i]\) is the same affine
+interpolation between \(\lambda_i\) and \(\eta_i\) as the vertical coordinate
+on \([L_j,M_j]\) is between \(\lambda_j\) and \(\eta_j\); both endpoint
+inequalities are strict, so the first height is always strictly smaller.
+Thus left halves of distinct wires are disjoint.  A left half and a right
+half from distinct wires can meet only on the line \(x=0\), and there they
+would have to meet at both \(M_i\) and \(M_j\); these are distinct.  Hence
+mixed left-right intersections between distinct wires do not occur.
+
+Now take two right halves.  If \(\lambda_i<\lambda_j\), then
+\(\eta_i<\eta_j\), while the order hypothesis gives \(\rho_j<\rho_i\).  The
+difference between the two affine height functions on the interval
+\([0,\epsilon]\) is negative at \(x=0\) and positive at \(x=\epsilon\), so it
+has a unique zero.  Hence \([M_i,R_i]\) and \([M_j,R_j]\) meet in exactly one
+point, and that point has \(0<x<\epsilon\), so it lies in the relative
+interiors of both right halves.  The finite avoidance step also made these
+right-hand supporting lines nonparallel, so this unique pairwise meeting is
+transverse.
+
+The preceding two paragraphs show that every pairwise intersection between
+distinct \(\Gamma_i\)'s is exactly the single intersection of the two
+right-hand halves.  The finite avoidance of right-hand triple concurrence
+therefore implies that no three relative interiors meet.  The finite
+avoidance of supporting-line coincidences, together with the x-range
+separation of left and right halves, implies that no constituent segment of
+one wire overlaps a constituent segment of another wire in a nondegenerate
+segment.  Since each pair of distinct wires has only the one right-hand
+intersection just described, any two relative interiors have at most one
+common point.  Thus the family satisfies the no-overlap, no-triple,
+transversality, and at-most-one-intersection conclusions.
 \end{proof}
-

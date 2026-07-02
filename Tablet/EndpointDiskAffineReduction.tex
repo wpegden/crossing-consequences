@@ -12,7 +12,15 @@ Define the affine similarity
   \Phi(x)=\rho^{-1}(x-c).
 \]
 Because \(\rho>0\), this map is bijective, with inverse
-\(\Psi(y)=c+\rho y\).  The hypotheses \(\operatorname{dist}(a_i,c)=\rho\) and
+\(\Psi(y)=c+\rho y\).  We have
+\(\Psi(\Phi(x))=x\) and \(\Phi(\Psi(y))=y\) for all points.  The distance
+identity
+\[
+  \operatorname{dist}(\Psi(y),c)=\rho\,\operatorname{dist}(y,0)
+\]
+follows because translation by \(c\) does not change distances from \(c\) and
+scaling by the positive factor \(\rho\) scales Euclidean norms by \(\rho\).
+Thus the hypotheses \(\operatorname{dist}(a_i,c)=\rho\) and
 \(\operatorname{dist}(b_i,c)=\rho\) say exactly that
 \(\Phi(a_i)\) and \(\Phi(b_i)\) lie on the unit circle.  Since \(\Phi\) is
 injective, the distinctness of the original endpoint labels implies
@@ -24,28 +32,90 @@ Apply the assumed unit-disk filling theorem to the normalized endpoint pairs
 \(\Phi(a_i)\), targets \(\Phi(b_i)\), and with the no-overlap, no-triple,
 transversality, and at-most-one-pairwise-intersection properties.
 
-For each \(i\), apply \(\Psi\) to every vertex of \(\Gamma_i^0\), and let
-\(\Gamma_i\) be the resulting broken line.  A positive affine similarity maps
-straight segments to straight segments and preserves the order of the vertex
-list.  Therefore the source of \(\Gamma_i\) is
-\(\Psi(\Phi(a_i))=a_i\), the target is \(b_i\), its carrier is the image under
-\(\Psi\) of the carrier of \(\Gamma_i^0\), and its relative interior is the
-image under \(\Psi\) of the relative interior of \(\Gamma_i^0\).  Since
-\(\Psi(\overline B(0,1))=\overline B(c,\rho)\) and
-\(\Psi(B(0,1))=B(c,\rho)\), the required disk-containment conclusions follow.
+For each \(i\), write the vertex list of \(\Gamma_i^0\) as
+\((v_{i,0},\ldots,v_{i,n_i})\).  Define \(\Gamma_i\) to have vertex list
+\[
+  (\Psi(v_{i,0}),\ldots,\Psi(v_{i,n_i})).
+\]
+This is a valid vertex list in the sense of \(\noderef{PolygonalArc}\).  Its
+length is unchanged, so it is still at least two.  Its first and last vertices
+are
+\[
+  \Psi(\Phi(a_i))=a_i,\qquad \Psi(\Phi(b_i))=b_i,
+\]
+because the source and target fields of \(\Gamma_i^0\) are
+\(\Phi(a_i)\) and \(\Phi(b_i)\).  The original list has no repeated vertices
+by \(\noderef{PolygonalArc}\), and \(\Psi\) is injective, so the image list
+also has no repeated vertices.
 
-The same affine similarity preserves all incidence properties needed in the
-statement.  It is injective, so a triple relative-interior point for the
-images would pull back to a triple relative-interior point for the normalized
-arcs.  A nondegenerate shared subsegment of two image segments pulls back to a
-nondegenerate shared subsegment of the corresponding normalized segments.
-If two image relative interiors met in two distinct points, their preimages
-would be two distinct common points of the corresponding normalized relative
-interiors.  Finally, the direction vector of an image segment is \(\rho\)
-times the direction vector of the normalized segment.  Since \(\rho\ne0\),
-linear dependence or independence of two direction vectors is preserved.
-Thus transverse intersections remain transverse.  Consequently the arcs
-\(\Gamma_i\) satisfy exactly the endpoint-fixed disk filling conclusion in
-\(\overline B(c,\rho)\).
+For any two points \(u,v\),
+\[
+  \Psi((1-t)u+t v)=(1-t)\Psi(u)+t\Psi(v)\qquad(0\le t\le 1),
+\]
+and the same identity holds with \(0<t<1\).  Hence
+\[
+  \Psi([u,v])=[\Psi(u),\Psi(v)],
+  \qquad
+  \Psi((u,v))=(\Psi(u),\Psi(v)).
+\]
+Therefore each consecutive segment of \(\Gamma_i\) is exactly the image under
+\(\Psi\) of the corresponding consecutive segment of \(\Gamma_i^0\).  Taking
+the union over all consecutive pairs gives
+\[
+  |\Gamma_i|=\Psi(|\Gamma_i^0|).
+\]
+Because \(\Psi\) is injective and carries the two endpoints
+\(\Phi(a_i),\Phi(b_i)\) to \(a_i,b_i\), subtracting the endpoint set commutes
+with this image, so
+\[
+  \Gamma_i^\circ=\Psi((\Gamma_i^0)^\circ).
+\]
+These are precisely the carrier and relative-interior equations required by
+\(\noderef{PolygonalArc}\).
+
+The remaining internal simplicity clauses of \(\noderef{PolygonalArc}\) also
+transfer.  If two adjacent image segments of \(\Gamma_i\) meet, applying
+\(\Phi\) identifies their intersection with the corresponding adjacent
+intersection in \(\Gamma_i^0\), hence the intersection is the single shared
+image vertex.  If two nonadjacent image segments met, applying \(\Phi\) would
+give an intersection of the corresponding nonadjacent segments of
+\(\Gamma_i^0\), which is impossible.  If an image vertex lay in the relative
+interior of a nonincident image segment, applying \(\Phi\) and using the
+open-segment identity above would put the original vertex in the relative
+interior of the corresponding nonincident segment of \(\Gamma_i^0\), again
+contradicting \(\noderef{PolygonalArc}\).  Thus each \(\Gamma_i\) is a
+polygonal arc with source \(a_i\) and target \(b_i\).
+
+The containment statements follow from the distance identity.  If
+\(p=\Psi(y)\in |\Gamma_i|\) with \(y\in|\Gamma_i^0|\subset\overline B(0,1)\),
+then
+\[
+  \operatorname{dist}(p,c)
+    =\rho\,\operatorname{dist}(y,0)\le \rho.
+\]
+The same calculation with the strict inequality
+\(\operatorname{dist}(y,0)<1\) shows
+\(\Gamma_i^\circ\subset B(c,\rho)\).
+
+It remains to transfer the family incidence properties.  A nondegenerate
+shared subsegment of two image constituent segments pulls back under \(\Phi\)
+to a nondegenerate shared subsegment of the corresponding normalized
+constituent segments, because \(\Phi\) is injective and maps segments to
+segments.  This contradicts the no-overlap property of the normalized family.
+A point of three image relative interiors pulls back, using
+\(\Gamma_i^\circ=\Psi((\Gamma_i^0)^\circ)\), to a point of three normalized
+relative interiors, contradicting the no-triple property.  If two image
+relative interiors meet at \(p\), the normalized transversality statement at
+\(\Phi(p)\) supplies constituent segments of the two normalized arcs whose
+direction vectors are not scalar multiples.  The corresponding image direction
+vectors are \(\rho\) times those normalized direction vectors.  Since
+\(\rho\ne0\), a scalar-multiple relation between the image direction vectors
+would divide by \(\rho\) and give a scalar-multiple relation between the
+normalized direction vectors, a contradiction.  Finally, if \(p\) and \(q\)
+were two common points of the same two image relative interiors, then
+\(\Phi(p)\) and \(\Phi(q)\) would be two common points of the corresponding
+normalized relative interiors; the normalized at-most-one-intersection
+property gives \(\Phi(p)=\Phi(q)\), and injectivity of \(\Phi\) gives
+\(p=q\).  Consequently the arcs \(\Gamma_i\) satisfy exactly the
+endpoint-fixed disk filling conclusion in \(\overline B(c,\rho)\).
 \end{proof}
-
