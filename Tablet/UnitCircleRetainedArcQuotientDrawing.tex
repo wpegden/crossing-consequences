@@ -24,14 +24,17 @@ For each \(p\in R\), the set
 \[
   S_p=P\cap \operatorname{UnitCircle}(p)
 \]
-is finite and has cardinality at least \(3\).  Choose a cyclic order of
-\(S_p\) around the Euclidean circle \(\operatorname{UnitCircle}(p)\).  For each
-point \(x\in S_p\), let \(s_p(x)\) be its cyclic successor, and take the closed
-circular arc on \(\operatorname{UnitCircle}(p)\) from \(x\) to \(s_p(x)\) whose
-relative interior contains no point of \(S_p\).  Let \(A\) be the disjoint union
-of the sets \(S_p\), indexed by retained centers \(p\in R\).  The index
-\((p,x)\in A\) represents the successor arc from \(x\) to \(s_p(x)\).  Thus
-each retained center \(p\) contributes exactly \(|S_p|\) indices, so
+is finite and has cardinality at least \(3\).  By \(\noderef{UnitCircle}\),
+\(\operatorname{UnitCircle}(p)\) is the Euclidean circle centered at \(p\),
+namely the set of points at distance \(1\) from \(p\); hence this \(S_p\) is
+exactly the paper's \(P\cap C_p\).  Choose a cyclic order of \(S_p\) around
+that Euclidean circle.  For each point \(x\in S_p\), let \(s_p(x)\) be its
+cyclic successor, and take the closed circular arc on
+\(\operatorname{UnitCircle}(p)\) from \(x\) to \(s_p(x)\) whose relative
+interior contains no point of \(S_p\).  Let \(A\) be the disjoint union of the
+sets \(S_p\), indexed by retained centers \(p\in R\).  The index \((p,x)\in A\)
+represents the successor arc from \(x\) to \(s_p(x)\).  Thus each retained
+center \(p\) contributes exactly \(|S_p|\) indices, so
 \[
   |A|=\sum_{p\in R}|S_p|
     =\sum_{p\in R}|P\cap\operatorname{UnitCircle}(p)|.
@@ -42,7 +45,12 @@ Define \(\epsilon(p,x)\) to be the unordered pair of the two vertices
 successor, so this unordered pair is not diagonal.  Now fix an unordered
 non-diagonal pair \(\{a,b\}\subset P\).  If a selected arc has endpoints
 \(\{a,b\}\) and is centered at \(p\), then both \(a\) and \(b\) lie on
-\(\operatorname{UnitCircle}(p)\).  Equivalently,
+\(\operatorname{UnitCircle}(p)\).  By the definition in
+\(\noderef{UnitCircle}\), this means \(\operatorname{dist}(a,p)=1\) and
+\(\operatorname{dist}(b,p)=1\); by symmetry of Euclidean distance this is
+equivalent to \(\operatorname{dist}(p,a)=1\) and
+\(\operatorname{dist}(p,b)=1\), which again by \(\noderef{UnitCircle}\) is
+equivalent to
 \[
   p\in \operatorname{UnitCircle}(a)\cap\operatorname{UnitCircle}(b).
 \]
@@ -60,14 +68,18 @@ each edge \(e\) of \(G\), choose one representative index \(a_e\in A\) with
 the elements of the subtype \(P\).  Draw the edge \(e\) by the selected
 circular arc represented by \(a_e\), with source and target the two endpoint
 vertices of \(\epsilon(a_e)\).  This gives the endpoint field of
-\(\noderef{GeometricArcDrawing}\).  Each selected edge carrier is a simple
-circular arc on a unit circle, parametrized monotonically along that circular
-subarc; its relative interior is the image of the open parameter interval.
+\(\noderef{GeometricArcDrawing}\).  Writing \(a_e=(p,x)\), the carrier is the
+chosen subarc of \(\operatorname{UnitCircle}(p)\); by
+\(\noderef{UnitCircle}\), this is a simple circular arc on the Euclidean unit
+circle centered at \(p\), parametrized monotonically along that circular
+subarc, and its relative interior is the image of the open parameter interval.
 By construction this relative interior contains no point of
 \(P\cap\operatorname{UnitCircle}(p)\), and all placed vertices lie in \(P\), so
 no placed vertex lies in any edge interior.
 
-Two selected arcs on the same unit circle have disjoint relative interiors,
+By \(\noderef{UnitCircle}\), each selected circular arc lies on the Euclidean
+unit circle centered at its retained center.  Two selected arcs on the same
+unit circle have disjoint relative interiors,
 because they are the successor arcs in the same cyclic decomposition of that
 circle after the points of \(S_p\) are removed.  Two selected arcs on distinct
 unit circles cannot share a nondegenerate subarc: such a common subarc would
@@ -85,15 +97,18 @@ It remains to bound the local pair-count.  Fix an interior intersection point
 \(y\), and suppose \(r_y\) representative edge interiors contain \(y\).  No two
 of those arcs have the same center, since arcs with one center have disjoint
 relative interiors.  Therefore each unordered pair among the \(r_y\) arcs gives
-an unordered pair of distinct centers \(\{p,q\}\subset P\) with
+an unordered pair of distinct centers \(\{p,q\}\subset P\) with, using
+\(\noderef{UnitCircle}\) to identify membership in the two center circles,
 \[
   y\in \operatorname{UnitCircle}(p)\cap\operatorname{UnitCircle}(q).
 \]
 Conversely, for a fixed unordered pair of centers \(\{p,q\}\), the node
-\(\noderef{UnitCirclesIntersectionsAtMostTwo}\) gives at most two intersection
-points of their unit circles, and at any one such point there is at most one
-representative arc from the \(p\)-circle and at most one representative arc
-from the \(q\)-circle.  Hence the local pairs counted in
+\(\noderef{UnitCircle}\) identifies \(\operatorname{UnitCircle}(p)\) and
+\(\operatorname{UnitCircle}(q)\) as the Euclidean unit circles centered at
+\(p\) and \(q\), and \(\noderef{UnitCirclesIntersectionsAtMostTwo}\) gives at
+most two intersection points of those two unit circles.  At any one such point
+there is at most one representative arc from the \(p\)-circle and at most one
+representative arc from the \(q\)-circle.  Hence the local pairs counted in
 \[
   \sum_y \binom{r_y}{2}
 \]
