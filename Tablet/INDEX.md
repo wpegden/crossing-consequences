@@ -25,7 +25,8 @@
 | EndpointDiskAffineReduction | lemma | proof | open | - | Affine reduction from a disk to the unit disk | PolygonalArc |
 | EndpointFixedPolygonalDiskFilling | lemma | proof | closed | - | Endpoint-fixed polygonal filling of a disk | EndpointDiskAffineReduction, EndpointUnitDiskWireConstruction, PolygonalArc |
 | EndpointPairMultiplicitySimpleGraph | helper | proof | closed | - | - | Preamble |
-| EndpointRectangularWireReplacement | lemma | proof | open | - | Two-segment wires in a rectangle | PolygonalArc, StraightSegmentPolygonalArc |
+| EndpointRectangularGoodHeights | helper | proof | closed | - | Generic middle heights for rectangular wires | PolygonalArc |
+| EndpointRectangularWireReplacement | lemma | proof | closed | - | Two-segment wires in a rectangle | EndpointRectangularGoodHeights, PolygonalArc, StraightSegmentPolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | ComplementComponent, FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
@@ -107,4 +108,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 103 nodes | **Closed:** 52 | **Open:** 51
+**Total:** 104 nodes | **Closed:** 54 | **Open:** 50

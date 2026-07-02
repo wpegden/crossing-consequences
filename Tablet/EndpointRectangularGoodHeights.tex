@@ -1,0 +1,107 @@
+\begin{helper}[Generic middle heights for rectangular wires]
+Let \(I\) be finite.  Let \(\epsilon,H>0\), and let
+\(L_i,R_i\in\mathbb R^2\) for \(i\in I\).  Assume that
+\((L_i)_1=-\epsilon\), \((R_i)_1=\epsilon\),
+\(|(L_i)_2|<H\), and \(|(R_i)_2|<H\) for every \(i\); that the maps
+\(i\mapsto L_i\) and \(i\mapsto R_i\) are injective; and that the vertical
+orders are reversed:
+\[
+  (L_i)_2<(L_j)_2 \quad\Longleftrightarrow\quad (R_j)_2<(R_i)_2 .
+\]
+Then there are heights \(\eta_i\in(-H,H)\), with middle points
+\(M_i=(0,\eta_i)\), such that
+\[
+  \eta_i<\eta_j \quad\Longleftrightarrow\quad (L_i)_2<(L_j)_2 .
+\]
+Moreover, for distinct \(i,j\), none of the four supporting lines of the
+halves \(L_iM_i\), \(M_iR_i\), \(L_jM_j\), and \(M_jR_j\) that belong to
+different wires coincide; the right-half direction vectors \(R_i-M_i\) and
+\(R_j-M_j\) are not scalar multiples; and no three right open segments
+\((M_i,R_i)\), \((M_j,R_j)\), \((M_k,R_k)\) with distinct indices have a
+common point.
+\end{helper}
+\begin{proof}
+Write \(\lambda_i=(L_i)_2\) and \(\rho_i=(R_i)_2\).  The hypotheses that all
+left endpoints lie on \(x=-\epsilon\) and that \(L\) is injective imply that
+the \(\lambda_i\)'s are distinct; similarly the \(\rho_i\)'s are distinct.
+Put
+\[
+  \phi_i=H^2-\lambda_i^2 .
+\]
+Since \(|\lambda_i|<H\), each \(\phi_i\) is positive.
+
+For a real parameter \(c\), define
+\[
+  \eta_i(c)=\lambda_i+c\phi_i,\qquad M_i(c)=(0,\eta_i(c)).
+\]
+If \(|c|<1/(4H)\), then \(\eta_i(c)\in(-H,H)\) for every \(i\): indeed
+\[
+  |\eta_i(c)-\lambda_i|
+    = |c|\,(H^2-\lambda_i^2)
+    = |c|\,(H-|\lambda_i|)(H+|\lambda_i|)
+    < H-|\lambda_i|.
+\]
+The same bound also preserves order.  For two indices,
+\[
+  \eta_j(c)-\eta_i(c)
+    =(\lambda_j-\lambda_i)\bigl(1-c(\lambda_i+\lambda_j)\bigr),
+\]
+and \(|c(\lambda_i+\lambda_j)|<1\), so the second factor is positive.
+Thus \(\eta_i(c)<\eta_j(c)\) exactly when \(\lambda_i<\lambda_j\).
+
+It remains to avoid finitely many values of \(c\).  For a left--right mixed
+supporting-line coincidence, say the line \(L_iM_i(c)\) equals the line
+\(M_j(c)R_j\), the point \(R_j\) lies on the nonvertical line \(L_iM_i(c)\).
+Evaluating that line at \(x=\epsilon\) gives
+\[
+  \rho_j=\lambda_i+2c\phi_i,
+\]
+so at most one value of \(c\) can cause this coincidence.  The other mixed
+coincidence gives the analogous single forbidden value.  Two left supporting
+lines cannot coincide, because a nonvertical line through \(L_i\) and
+\(M_i(c)\) meets \(x=-\epsilon\) only at \(L_i\), and the \(L_i\)'s are
+distinct.  Two right supporting lines cannot coincide for the same reason on
+the line \(x=\epsilon\), using the distinctness of the \(R_i\)'s.
+
+For two right halves to be parallel, their direction vectors must be scalar
+multiples.  Their \(x\)-components are both \(\epsilon\), so the scalar is
+forced to be \(1\).  Hence parallelism is equivalent to
+\[
+  \rho_j-\eta_j(c)=\rho_i-\eta_i(c),
+\]
+which is a linear equation in \(c\).  If its coefficient is zero, then the
+equation would force
+\(\rho_j-\rho_i=\lambda_j-\lambda_i\), contradicting the reversed strict order
+of the right endpoints.  Otherwise it forbids exactly one value of \(c\).
+
+Finally fix three distinct indices \(i,j,k\).  If the three right supporting
+lines meet at a common point, then for some common interpolation parameter
+\(t\) their vertical coordinates agree:
+\[
+ (1-t)\eta_i(c)+t\rho_i
+ =(1-t)\eta_j(c)+t\rho_j
+ =(1-t)\eta_k(c)+t\rho_k .
+\]
+Eliminating \(t\) gives
+\[
+  (\eta_j(c)-\eta_i(c))(\rho_k-\rho_i)
+  =(\eta_k(c)-\eta_i(c))(\rho_j-\rho_i).
+\]
+After substituting \(\eta_\ell(c)=\lambda_\ell+c\phi_\ell\), this is a linear
+equation in \(c\).  It is not identically zero: if both its constant and
+linear coefficients vanished, then the three points
+\((\lambda_i,\rho_i),(\lambda_j,\rho_j),(\lambda_k,\rho_k)\) would lie on both
+a line in \(\lambda\) and a line in \(\lambda^2\); since the three
+\(\lambda\)'s are distinct, this would force \(\rho_j=\rho_i\), contrary to
+the injectivity of \(R\).  Hence each triple forbids at most one value of
+\(c\).
+
+There are only finitely many pairs and triples of indices, so the union of all
+forbidden parameter values is finite.  The interval
+\((-1/(4H),1/(4H))\) is infinite, so choose \(c\) in this interval and outside
+that finite forbidden set.  The heights \(\eta_i=\eta_i(c)\) then satisfy the
+height bounds and the left-endpoint order, avoid all supporting-line
+coincidences, make every pair of right halves nonparallel, and exclude every
+triple common relative-interior point of right halves.  These are exactly the
+claimed generic middle-height properties.
+\end{proof}

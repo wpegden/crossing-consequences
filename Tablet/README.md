@@ -27,7 +27,8 @@
 | EndpointDiskAffineReduction | proof | Affine reduction from a disk to the unit disk | open |
 | EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | closed |
 | EndpointPairMultiplicitySimpleGraph | proof | - | closed |
-| EndpointRectangularWireReplacement | proof | Two-segment wires in a rectangle | open |
+| EndpointRectangularGoodHeights | proof | Generic middle heights for rectangular wires | closed |
+| EndpointRectangularWireReplacement | proof | Two-segment wires in a rectangle | closed |
 | EndpointSidePrefixAttachment | definition | - | closed |
 | EndpointSidePrefixConstruction | proof | Ordered endpoint side-prefix construction | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
@@ -108,4 +109,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 52/103 closed
+**Summary:** 54/104 closed

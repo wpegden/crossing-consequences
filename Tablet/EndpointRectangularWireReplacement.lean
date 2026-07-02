@@ -1,3 +1,4 @@
+import Tablet.EndpointRectangularGoodHeights
 import Tablet.PolygonalArc
 import Tablet.StraightSegmentPolygonalArc
 
@@ -94,10 +95,8 @@ lemma EndpointRectangularWireReplacement {ι : Type*} [Fintype ι]
                   p ∈ openSegment ℝ (middleFromHeights η j) (R j) →
                     p ∈ openSegment ℝ (middleFromHeights η k) (R k) → False)
   have hη_exists : ∃ η : ι → ℝ, goodHeights η := by
-    -- This is the finite height-avoidance construction from the TeX proof:
-    -- choose η_i in small ordered intervals and avoid the finitely many
-    -- supporting-line, parallelism, and triple-concurrence bad values.
-    sorry
+    simpa [goodHeights, middleFromHeights, pointOnMidline] using
+      EndpointRectangularGoodHeights ε H L R hε hH hLx hRx hLy hRy hLinj hRinj horder
   obtain ⟨η, hη_good⟩ := hη_exists
   rcases hη_good with
     ⟨hη_bound, hη_order, hη_supportLines, hη_rightNonparallel, hη_noRightTriple⟩
