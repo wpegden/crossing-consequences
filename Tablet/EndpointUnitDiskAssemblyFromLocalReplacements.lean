@@ -10,6 +10,7 @@ import Tablet.EndpointUnitDiskOrderedCutSeparation
 import Tablet.EndpointUnitDiskChordSubsegmentUnitContainment
 import Tablet.PolygonalArcVertexMemCarrier
 import Tablet.EndpointUnitDiskAlternatingVertexListEdgeRoles
+import Tablet.EndpointUnitDiskAlternatingVertexListNodup
 
 set_option maxHeartbeats 800000
 
@@ -671,6 +672,78 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
       exact (hchordSubsegmentUnitContainment i hexit_segment
         (right_mem_segment ℝ (a i) (b i))).2
           (by simpa [hX] using hpXB) hpA hpB
+  have hassembledVertices_nodup :
+      ∀ i, (assembledVertices i).Nodup := by
+    intro i
+    have hblocks_nodup :
+        ∀ t ∈ (centerParams i).attach,
+          ((localArcAtParam i t).vertices).Nodup := by
+      intro t _ht
+      exact (localArcAtParam i t).simple_vertices
+    have hblocks_pairwise :
+        (((centerParams i).attach).map
+            (fun t => (localArcAtParam i t).vertices)).Pairwise List.Disjoint := by
+      have hattach_pairwise_lt :
+          (centerParams i).attach.Pairwise
+            (fun t1 t2 : {t : ℝ // t ∈ centerParams i} => t1.1 < t2.1) := by
+        have hmap :
+            ((centerParams i).attach.map
+                (fun t : {t : ℝ // t ∈ centerParams i} => t.1)).Pairwise
+              (fun x y : ℝ => x < y) := by
+          simpa [List.attach_map_subtype_val] using
+            (List.sortedLT_iff_pairwise.mp (hcenterParams_sorted i))
+        rw [List.pairwise_map] at hmap
+        exact hmap
+      rw [List.pairwise_map]
+      exact hattach_pairwise_lt.imp (by
+        intro t1 t2 ht12
+        rw [List.disjoint_left]
+        intro p hp1 hp2
+        have hcenter_ne : centerOfParam i t1 ≠ centerOfParam i t2 := by
+          intro hsame
+          have hparam_eq : t1.1 = t2.1 := by
+            have hinj := AffineMap.lineMap_injective (k := ℝ) (hendpoint_ne i)
+            exact hinj (by simpa [centerOfParam] using hsame)
+          linarith
+        have hp1_closed :
+            p ∈ Metric.closedBall (centerOfParam i t1) (r (centerOfParam i t1)) :=
+          (hlocalArcAtParam_props i t1).2.2.1
+            (PolygonalArcVertexMemCarrier (localArcAtParam i t1) hp1)
+        have hp2_closed :
+            p ∈ Metric.closedBall (centerOfParam i t2) (r (centerOfParam i t2)) :=
+          (hlocalArcAtParam_props i t2).2.2.1
+            (PolygonalArcVertexMemCarrier (localArcAtParam i t2) hp2)
+        exact (Set.disjoint_left.mp
+          (hdisjoint (hcenterOfParam_T i t1) (hcenterOfParam_T i t2) hcenter_ne))
+          hp1_closed hp2_closed)
+    have hA_blocks :
+        ∀ t ∈ (centerParams i).attach, a i ∉ (localArcAtParam i t).vertices := by
+      intro t _ht hp
+      have hp_ball :
+          a i ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
+        hclosed (centerOfParam i t) (hcenterOfParam_T i t)
+          ((hlocalArcAtParam_props i t).2.2.1
+            (PolygonalArcVertexMemCarrier (localArcAtParam i t) hp))
+      have hp_dist : dist (a i) (0 : EuclideanSpace ℝ (Fin 2)) < 1 := by
+        simpa [Metric.mem_ball] using hp_ball
+      linarith [ha i]
+    have hB_blocks :
+        ∀ t ∈ (centerParams i).attach, b i ∉ (localArcAtParam i t).vertices := by
+      intro t _ht hp
+      have hp_ball :
+          b i ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
+        hclosed (centerOfParam i t) (hcenterOfParam_T i t)
+          ((hlocalArcAtParam_props i t).2.2.1
+            (PolygonalArcVertexMemCarrier (localArcAtParam i t) hp))
+      have hp_dist : dist (b i) (0 : EuclideanSpace ℝ (Fin 2)) < 1 := by
+        simpa [Metric.mem_ball] using hp_ball
+      linarith [hb i]
+    simpa [assembledVertices, orderedLocalVertexBlocks] using
+      EndpointUnitDiskAlternatingVertexListNodup
+        (A := a i) (B := b i)
+        (items := (centerParams i).attach)
+        (block := fun t => (localArcAtParam i t).vertices)
+        (hendpoint_ne i) hblocks_nodup hblocks_pairwise hA_blocks hB_blocks
   have hfixedChordArcConstruction :
       ∀ i,
         (assembledVertices i).Nodup →

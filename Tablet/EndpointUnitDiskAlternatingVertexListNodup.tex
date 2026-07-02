@@ -1,0 +1,24 @@
+\begin{helper}[No repeated vertices in an alternating block list]
+Let \(A\) and \(B\) be distinct points, let \(J\) be a finite ordered list of
+items, and let each item \(x\in J\) carry a finite vertex block \(V_x\).
+Suppose every \(V_x\) has no repeated vertex, distinct listed blocks are
+disjoint as lists of vertices, and neither \(A\) nor \(B\) occurs in any
+listed block.  Then the alternating vertex list from
+\(\noderef{EndpointUnitDiskAlternatingVertexList}\),
+\[
+  A,\quad V_{x_1},\quad V_{x_2},\quad\ldots,\quad V_{x_m},\quad B,
+\]
+has no repeated vertex.
+\end{helper}
+\begin{proof}
+Let \(F\) be the concatenation of all listed blocks.  Since each block is
+itself duplicate-free and any two distinct listed blocks are disjoint, no
+vertex can occur twice in \(F\): a duplicate would either occur twice in one
+block or once in each of two different blocks.  The hypotheses also say that
+\(B\notin F\), so appending the singleton list \([B]\) preserves the
+duplicate-free property.  Finally, \(A\notin F\) and \(A\ne B\), hence
+\(A\notin F\cup\{B\}\).  Adding \(A\) at the front therefore preserves
+duplicate-freeness.  This is exactly the list defined by
+\(\noderef{EndpointUnitDiskAlternatingVertexList}\), so the alternating
+vertex list has no repeated vertex.
+\end{proof}
