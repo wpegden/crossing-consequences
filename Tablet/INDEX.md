@@ -34,8 +34,9 @@
 | EndpointUnitDiskLocalChordFrame | helper | proof | closed | - | Local chord frame for a multiple-point disk | Preamble |
 | EndpointUnitDiskLocalConnectorSeparation | helper | proof | closed | - | Connector pieces are separated from each other and from the middle wires | Preamble |
 | EndpointUnitDiskLocalFivePointVerticesAvoid | helper | proof | closed | - | Five monotone splice vertices avoid nonincident interiors | Preamble |
-| EndpointUnitDiskLocalReplacement | helper | proof | open | - | Local replacement inside one multiple-point disk | EndpointRectangularWireReplacement, EndpointUnitChordMultiplePointControl, EndpointUnitDiskLocalChordFrame, EndpointUnitDiskLocalConnectorSeparation, EndpointUnitDiskLocalFivePointVerticesAvoid, EndpointUnitDiskLocalSpliceNoShared, EndpointUnitDiskLocalTransportWireFamily |
+| EndpointUnitDiskLocalReplacement | helper | proof | open | - | Local replacement inside one multiple-point disk | EndpointRectangularWireReplacement, EndpointUnitChordMultiplePointControl, EndpointUnitDiskLocalChordFrame, EndpointUnitDiskLocalConnectorSeparation, EndpointUnitDiskLocalFivePointVerticesAvoid, EndpointUnitDiskLocalSpliceNoShared, EndpointUnitDiskLocalSpliceNoTripleUnique, EndpointUnitDiskLocalTransportWireFamily |
 | EndpointUnitDiskLocalSpliceNoShared | helper | proof | closed | - | No shared segment after adjoining separated connectors | PolygonalArc |
+| EndpointUnitDiskLocalSpliceNoTripleUnique | helper | proof | closed | - | No triple points and unique pair intersections after adjoining separated connectors | PolygonalArc |
 | EndpointUnitDiskLocalTransportArc | helper | proof | closed | - | Transporting a polygonal arc through the local frame | PolygonalArc |
 | EndpointUnitDiskLocalTransportWireFamily | helper | proof | closed | - | Transporting the rectangular wire family | EndpointUnitDiskLocalTransportArc |
 | EndpointUnitDiskWireConstruction | lemma | proof | closed | - | Endpoint-fixed polygonal filling of the unit disk | EndpointRectangularWireReplacement, EndpointUnitDiskAssemblyFromLocalReplacements, EndpointUnitDiskLocalReplacement, EndpointUnitMultiplePointDisks |
@@ -116,4 +117,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 112 nodes | **Closed:** 61 | **Open:** 51
+**Total:** 113 nodes | **Closed:** 62 | **Open:** 51

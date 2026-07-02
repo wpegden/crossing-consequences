@@ -1,0 +1,51 @@
+\begin{helper}[No triple points and unique pair intersections after adjoining separated connectors]
+Let \(\Omega_i\) be polygonal middle wires with vertices
+\((L_i,M_i,R_i)\), source \(L_i\), and target \(R_i\).  Let \(\Xi_i\) be
+obtained from \(\Omega_i\) by adjoining the two connector segments
+\([A_i,L_i]\) and \([R_i,B_i]\), in either orientation:
+\[
+  \Xi_i=(u_i,L_i,M_i,R_i,v_i),\qquad u_i=A_i,\quad v_i=B_i,
+\]
+or
+\[
+  \Xi_i=(u_i,R_i,M_i,L_i,v_i),\qquad u_i=B_i,\quad v_i=A_i.
+\]
+Assume the following connector-separation hypotheses: left connectors for
+distinct indices are disjoint, right connectors for distinct indices are
+disjoint, every left connector is disjoint from every right connector,
+\([A_i,L_i]\cap[L_j,M_j]\) and \([R_i,B_i]\cap[M_j,R_j]\) are empty for
+distinct \(i,j\), and the two remaining connector--middle side combinations
+\([A_i,L_i]\cap[M_j,R_j]\) and \([R_i,B_i]\cap[L_j,M_j]\) are empty for all
+indices.  If the middle family \(\Omega\) has no three-way
+relative-interior intersection among distinct indices and has at most one
+relative-interior intersection point for each distinct pair, then the
+spliced family \(\Xi\) has the same two properties.
+\end{helper}
+\begin{proof}
+Fix distinct indices \(i\) and \(j\), and let \(p\) be a point lying in the
+relative interiors of both \(\Xi_i\) and \(\Xi_j\).  Each edge of \(\Xi_i\)
+is either the left connector \([A_i,L_i]\), the right connector
+\([R_i,B_i]\), or one of the two middle edges of \(\Omega_i\); the reverse
+orientation changes only the order and orientation of these same geometric
+segments.  If the edge of \(\Xi_i\) containing \(p\) is a connector, then
+the edge of \(\Xi_j\) containing \(p\) is impossible by the connector
+separation hypotheses.  Thus \(p\) must lie on a middle edge of
+\(\Omega_i\).  Moreover \(p\) cannot be the endpoint \(L_i\), because
+\(L_i\) also lies on the left connector \([A_i,L_i]\), and that connector
+is disjoint from every possible edge of \(\Xi_j\).  Similarly \(p\) cannot
+be \(R_i\).  Hence \(p\in\Omega_i^{\circ}\).  Reversing the roles of
+\(i\) and \(j\) gives \(p\in\Omega_j^{\circ}\).
+
+Now suppose \(p\) lies in the relative interiors of three spliced arcs
+\(\Xi_i,\Xi_j,\Xi_k\) with \(i,j,k\) pairwise distinct.  Applying the
+previous paragraph to the pairs \((i,j)\) and \((i,k)\), the point \(p\)
+lies in the relative interiors of \(\Omega_i,\Omega_j,\Omega_k\).  This
+contradicts the no-three-way-intersection hypothesis for the middle family.
+
+Finally suppose \(p\) and \(q\) both lie in the relative interiors of
+\(\Xi_i\) and \(\Xi_j\) for \(i\ne j\).  The same reduction puts both
+points in the relative interiors of \(\Omega_i\) and \(\Omega_j\).  The
+middle-family uniqueness hypothesis therefore gives \(p=q\).  These two
+arguments prove the desired no-triple and uniqueness properties for the
+spliced family.
+\end{proof}

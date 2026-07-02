@@ -4,6 +4,7 @@ import Tablet.EndpointUnitDiskLocalChordFrame
 import Tablet.EndpointUnitDiskLocalConnectorSeparation
 import Tablet.EndpointUnitDiskLocalFivePointVerticesAvoid
 import Tablet.EndpointUnitDiskLocalSpliceNoShared
+import Tablet.EndpointUnitDiskLocalSpliceNoTripleUnique
 import Tablet.EndpointUnitDiskLocalTransportWireFamily
 
 open Classical
@@ -1664,6 +1665,32 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
                 (by simpa using hpseg)
                 (by simpa using hpnot.2)
             exact huv_open_ball i hpopen
+    have hΞ_orient :
+        ∀ i : κ,
+          ((Ξ i).vertices =
+              [u i, toWorld (L i), toWorld (M i), toWorld (R i), v i] ∧
+              u i = toWorld (point (-(α i)) (-(m i * α i))) ∧
+                v i = toWorld (point (β i) (m i * β i))) ∨
+            ((Ξ i).vertices =
+              [u i, toWorld (R i), toWorld (M i), toWorld (L i), v i] ∧
+              u i = toWorld (point (β i) (m i * β i)) ∧
+                v i = toWorld (point (-(α i)) (-(m i * α i)))) := by
+      intro i
+      by_cases hforward :
+          u i = toWorld (point (-(α i)) (-(m i * α i))) ∧
+            v i = toWorld (point (β i) (m i * β i))
+      · left
+        refine ⟨?_, hforward.1, hforward.2⟩
+        simp [Ξ, hforward]
+      · right
+        have hreverse :
+            u i = toWorld (point (β i) (m i * β i)) ∧
+              v i = toWorld (point (-(α i)) (-(m i * α i))) := by
+          rcases hframe_orient i with horient | horient
+          · exact False.elim (hforward horient)
+          · exact horient
+        refine ⟨?_, hreverse.1, hreverse.2⟩
+        simp [Ξ, hforward]
     have hΞnoShared :
         ∀ ⦃i j : κ⦄,
           i ≠ j →
@@ -1675,32 +1702,6 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
                     segment ℝ p q ⊆
                       segment ℝ (Ξ i).vertices[m] (Ξ i).vertices[m + 1] ∩
                         segment ℝ (Ξ j).vertices[n] (Ξ j).vertices[n + 1] := by
-      have hΞ_orient :
-          ∀ i : κ,
-            ((Ξ i).vertices =
-                [u i, toWorld (L i), toWorld (M i), toWorld (R i), v i] ∧
-                u i = toWorld (point (-(α i)) (-(m i * α i))) ∧
-                  v i = toWorld (point (β i) (m i * β i))) ∨
-              ((Ξ i).vertices =
-                [u i, toWorld (R i), toWorld (M i), toWorld (L i), v i] ∧
-                u i = toWorld (point (β i) (m i * β i)) ∧
-                  v i = toWorld (point (-(α i)) (-(m i * α i)))) := by
-        intro i
-        by_cases hforward :
-            u i = toWorld (point (-(α i)) (-(m i * α i))) ∧
-              v i = toWorld (point (β i) (m i * β i))
-        · left
-          refine ⟨?_, hforward.1, hforward.2⟩
-          simp [Ξ, hforward]
-        · right
-          have hreverse :
-              u i = toWorld (point (β i) (m i * β i)) ∧
-                v i = toWorld (point (-(α i)) (-(m i * α i))) := by
-            rcases hframe_orient i with horient | horient
-            · exact False.elim (hforward horient)
-            · exact horient
-          refine ⟨?_, hreverse.1, hreverse.2⟩
-          simp [Ξ, hforward]
       exact
         EndpointUnitDiskLocalSpliceNoShared
           (fun i : κ => toWorld (point (-(α i)) (-(m i * α i))))
@@ -1710,13 +1711,37 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
           (fun i : κ => toWorld (point (β i) (m i * β i)))
           u v Ω Ξ hΞ_orient hΩ_vertices hsep_LL hsep_LR hsep_RR
           hsep_L_LM hsep_L_MR hsep_R_LM hsep_R_MR hΩ_noShared
+    have hΞ_noTriple_unique :
+        (∀ ⦃i j k : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+          i ≠ j → i ≠ k → j ≠ k →
+            p ∈ (Ξ i).relativeInterior →
+              p ∈ (Ξ j).relativeInterior →
+                p ∈ (Ξ k).relativeInterior → False) ∧
+          (∀ ⦃i j : κ⦄ ⦃p q : EuclideanSpace ℝ (Fin 2)⦄,
+            i ≠ j →
+              p ∈ (Ξ i).relativeInterior →
+                p ∈ (Ξ j).relativeInterior →
+                  q ∈ (Ξ i).relativeInterior →
+                    q ∈ (Ξ j).relativeInterior →
+                      p = q) :=
+      EndpointUnitDiskLocalSpliceNoTripleUnique
+        (fun i : κ => toWorld (point (-(α i)) (-(m i * α i))))
+        (fun i : κ => toWorld (L i))
+        (fun i : κ => toWorld (M i))
+        (fun i : κ => toWorld (R i))
+        (fun i : κ => toWorld (point (β i) (m i * β i)))
+        u v Ω Ξ hΞ_orient hΩ_vertices
+        (fun i : κ => (hΩ_transported i).2.1)
+        (fun i : κ => (hΩ_transported i).2.2.1)
+        hsep_LL hsep_LR hsep_RR hsep_L_LM hsep_L_MR hsep_R_LM hsep_R_MR
+        hΩ_noTriple hΩ_unique
     have hΞnoTriple :
         ∀ ⦃i j k : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
           i ≠ j → i ≠ k → j ≠ k →
             p ∈ (Ξ i).relativeInterior →
               p ∈ (Ξ j).relativeInterior →
                 p ∈ (Ξ k).relativeInterior → False := by
-      sorry
+      exact hΞ_noTriple_unique.1
     have hΞtransverse :
         ∀ ⦃i j : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
           i ≠ j →
@@ -1739,5 +1764,5 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
                 q ∈ (Ξ i).relativeInterior →
                   q ∈ (Ξ j).relativeInterior →
                     p = q := by
-      sorry
+      exact hΞ_noTriple_unique.2
     exact ⟨Ξ, huv_boundary, hΞbasic, hΞnoShared, hΞnoTriple, hΞtransverse, hΞunique⟩
