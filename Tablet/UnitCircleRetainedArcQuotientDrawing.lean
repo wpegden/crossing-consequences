@@ -1,5 +1,6 @@
 import Tablet.GeometricArcDrawing
 import Tablet.UnitCircle
+import Tablet.UnitCircleRetainedArcDrawingAssembly
 import Tablet.UnitCircleRetainedArcEndpointQuotient
 import Tablet.UnitCirclesIntersectionsAtMostTwo
 
@@ -32,8 +33,6 @@ lemma UnitCircleRetainedArcQuotientDrawing
       h_carrier_circle, h_no_vertex_in_interior, h_same_center_disjoint,
       h_same_center_endpoint_unique⟩
   refine ⟨ι, instF, instD, A, endpoint, h_card, h_nondiag, h_multiplicity, ?_⟩
-  have h_actual_endpoints := h_endpoint_eq
-  have h_actual_arcs := h_arc_param
-  have h_actual_centers := h_retained
-  have h_actual_same_center := h_same_center_disjoint
-  sorry
+  exact UnitCircleRetainedArcDrawingAssembly P A endpoint center arcStart arcEnd
+    carrier arcInterior γ h_endpoint_eq h_endpoints_distinct h_endpoints_on_circle
+    h_arc_param h_carrier_circle h_no_vertex_in_interior h_same_center_disjoint

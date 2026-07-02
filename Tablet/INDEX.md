@@ -86,8 +86,9 @@
 | UnitCircleCyclicSuccessorArcs | helper | proof | open | - | - | UnitCircle |
 | UnitCircleIncidenceCount | definition | definition | closed | - | - | UnitCircle |
 | UnitCircleIncidenceDoubleCount | lemma | proof | closed | - | - | UnitCircle, UnitCircleIncidenceCount, unitDist |
+| UnitCircleRetainedArcDrawingAssembly | helper | proof | open | - | - | GeometricArcDrawing, UnitCircle, UnitCirclesIntersectionsAtMostTwo |
 | UnitCircleRetainedArcEndpointQuotient | helper | proof | open | - | - | UnitCircle, UnitCircleCyclicSuccessorArcs, UnitCirclesIntersectionsAtMostTwo |
-| UnitCircleRetainedArcQuotientDrawing | helper | proof | open | - | - | GeometricArcDrawing, UnitCircle, UnitCircleRetainedArcEndpointQuotient, UnitCirclesIntersectionsAtMostTwo |
+| UnitCircleRetainedArcQuotientDrawing | helper | proof | closed | - | - | GeometricArcDrawing, UnitCircle, UnitCircleRetainedArcDrawingAssembly, UnitCircleRetainedArcEndpointQuotient, UnitCirclesIntersectionsAtMostTwo |
 | UnitCircleRetainedIncidenceLowerBound | helper | proof | closed | - | - | UnitCircle, UnitCircleIncidenceCount, UnitCircleIncidenceDoubleCount, unitDist |
 | UnitCirclesIntersectionsAtMostTwo | lemma | proof | closed | - | - | UnitCircle |
 | UnitDistanceArcGraph | lemma | proof | closed | - | - | CrossingNumber, PolygonalReplacementForGeometricArcs, UnitCircle, UnitCircleIncidenceCount, UnitCircleIncidenceDoubleCount, UnitCirclesIntersectionsAtMostTwo, UnitDistanceArcSelectionDrawing, unitDist |
@@ -95,4 +96,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 91 nodes | **Closed:** 39 | **Open:** 52
+**Total:** 92 nodes | **Closed:** 40 | **Open:** 52

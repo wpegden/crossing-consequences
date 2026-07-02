@@ -1,0 +1,102 @@
+\begin{helper}
+Let \(P\subset\mathbb R^2\) be finite.  Let \(A\) be a finite set of arc
+indices, let \(\epsilon:A\to\operatorname{Sym}^2(P)\) be an endpoint map, and
+suppose that each index \(i\in A\) is equipped with a center
+\(c_i\in P\), endpoint vertices \(x_i,y_i\in P\), a carrier \(C_i\), a
+relative interior \(I_i\), and a parametrization
+\(\gamma_i:[0,1]\to\mathbb R^2\).  Assume that
+\[
+  \epsilon(i)=\{x_i,y_i\},\qquad x_i\ne y_i,
+\]
+that \(x_i\) and \(y_i\) lie on \(\operatorname{UnitCircle}(c_i)\), and that
+\(\gamma_i\) is a continuous injective parametrization lying on
+\(\operatorname{UnitCircle}(c_i)\), starting at \(x_i\), ending at \(y_i\), with
+\[
+  C_i=\gamma_i([0,1]),\qquad I_i=\gamma_i((0,1)),\qquad
+  C_i\subseteq\operatorname{UnitCircle}(c_i).
+\]
+Assume also that no vertex of \(P\) lies in any \(I_i\), and that whenever
+two distinct indices of \(A\) have the same center their relative interiors
+are disjoint.
+
+Then, for every finite simple graph \(G\) on vertex set \(P\) whose edge set is
+exactly \(\epsilon(A)\), there is a finite geometric-arc drawing \(D\) of \(G\)
+in the sense of \(\noderef{GeometricArcDrawing}\) such that
+\[
+  D.\operatorname{localPairCount}\le 2|P|^2 .
+\]
+\end{helper}
+\begin{proof}
+Let \(G\) be a finite simple graph on \(P\) with edge set \(\epsilon(A)\).  For
+each edge \(e\) of \(G\), choose one representative index \(i_e\in A\) with
+\(\epsilon(i_e)=e\).  This is possible exactly because the edge set is
+\(\epsilon(A)\).  Place each vertex \(v\in P\) at the corresponding point of
+\(\mathbb R^2\); this placement is injective because the vertices are subtype
+elements of the finite set \(P\).
+
+Draw the edge \(e\) using the selected data attached to \(i_e\): its source is
+\(x_{i_e}\), its target is \(y_{i_e}\), its carrier is \(C_{i_e}\), and its
+relative interior is \(I_{i_e}\).  Since
+\(\epsilon(i_e)=e=\{x_{i_e},y_{i_e}\}\), the two endpoints of the drawn arc are
+exactly the two vertices incident to \(e\), in one of the two possible orders.
+The parametrization \(\gamma_{i_e}\) is continuous and injective, starts at
+the chosen source, ends at the chosen target, has image \(C_{i_e}\), has open
+interval image \(I_{i_e}\), and lies on the unit circle centered at
+\(c_{i_e}\).  By the definition \(\noderef{UnitCircle}\), this supplies the
+circular-arc alternative in \(\noderef{GeometricArcDrawing}\) with radius
+\(1\).  The hypothesis that no point of \(P\) lies in any \(I_i\) gives the
+no-vertex-in-interior field.
+
+No two distinct drawn edges share a nondegenerate subarc.  If their chosen
+representatives have the same center, the representatives are distinct:
+otherwise their common representative would give the same endpoint pair and
+hence the same graph edge.  The same-center hypothesis then gives disjoint
+relative interiors.  A nonconstant injective interval arc contained in both
+carriers would contain a point coming from an open parameter for each of the
+two selected parametrizations, contradicting this disjointness.  If their
+centers are distinct, then any common nondegenerate subarc contains at least
+three distinct points, while all of its points lie on both corresponding unit
+circles.  This contradicts
+\(\noderef{UnitCirclesIntersectionsAtMostTwo}\), which says that two distinct
+unit circles have at most two common points.
+
+The set of interior intersection points is finite.  For two drawn edges with
+the same center, the relative interiors are disjoint by the preceding
+same-center hypothesis.  For two drawn edges with distinct centers, every
+common interior point belongs to the intersection of the two corresponding
+unit circles, which is finite by
+\(\noderef{UnitCirclesIntersectionsAtMostTwo}\).  There are only finitely many
+edges, so the union over all unordered pairs of edges is finite.  Taking this
+finite union as the recorded intersection set gives exactly the
+intersection-points field required by \(\noderef{GeometricArcDrawing}\), and
+defining the local pair-count by the displayed finite sum gives its
+local-pair-count field.
+
+It remains to bound this count.  Fix an interior intersection point \(z\).
+If two selected arcs through \(z\) had the same center, their relative
+interiors would intersect, contrary to same-center disjointness.  Thus the
+arcs through \(z\) have pairwise distinct centers in \(P\), and each unordered
+pair of arcs through \(z\) determines an unordered pair of distinct centers.
+For a fixed unordered pair of centers \(p,q\in P\), the possible points \(z\)
+lie in
+\(\operatorname{UnitCircle}(p)\cap\operatorname{UnitCircle}(q)\), which has at
+most two points by \(\noderef{UnitCirclesIntersectionsAtMostTwo}\).  Moreover,
+for such a fixed pair of centers and fixed point \(z\), same-center
+disjointness gives at most one selected arc centered at \(p\) through \(z\)
+and at most one selected arc centered at \(q\) through \(z\).  Hence the local
+pairs counted by
+\[
+  \sum_z \binom{r_z}{2}
+\]
+inject into the set of pairs consisting of an unordered pair of centers from
+\(P\) and one of the at most two intersection points of the corresponding
+unit circles.  Therefore
+\[
+  D.\operatorname{localPairCount}\le 2\binom{|P|}{2}.
+\]
+Since \(\binom{|P|}{2}\le |P|^2\) for every finite cardinality, this gives
+\[
+  D.\operatorname{localPairCount}\le 2|P|^2,
+\]
+as required.
+\end{proof}
