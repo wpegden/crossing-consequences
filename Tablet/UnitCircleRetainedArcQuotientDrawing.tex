@@ -1,25 +1,25 @@
 \begin{helper}
-Let \(P\subset\mathbb{R}^2\) be finite.  For each retained center
+Let \(P\subset\mathbb{R}^2\) be finite, and let
 \[
-  p\in R=\{p\in P: |P\cap \operatorname{UnitCircle}(p)|\ge3\},
+  R=\{p\in P: |P\cap \operatorname{UnitCircle}(p)|\ge3\}.
 \]
-choose the cyclic-successor circular arcs on the unit circle centered at \(p\)
-whose relative interiors contain no point of \(P\cap\operatorname{UnitCircle}(p)\).
-Then there are a finite index set \(A\) for these arcs and an endpoint map
-\(\epsilon:A\to\operatorname{Sym}^2(P)\) such that
+There are a finite type \(\iota\), a finite set \(A\subseteq\iota\), and an
+endpoint map \(\epsilon:\iota\to\operatorname{Sym}^2(P)\) such that
 \[
   |A|=\sum_{p\in R}|P\cap\operatorname{UnitCircle}(p)|,
 \]
-no endpoint pair \(\epsilon(a)\) is diagonal, and every endpoint pair in the
-image of \(\epsilon\) has at most two preimages in \(A\).  Moreover, for any
-simple graph \(G\) on \(P\) whose edge set is exactly \(\epsilon(A)\), there is
-a finite geometric-arc drawing \(D\) of \(G\), in the sense of
+for every \(a\in A\) the unordered endpoint pair \(\epsilon(a)\) is not
+diagonal, and every endpoint pair in the image \(\epsilon(A)\) has at most two
+preimages in \(A\).  Moreover, for every finite simple graph \(G\) on vertex
+set \(P\) whose edge set is exactly \(\epsilon(A)\), there is a finite
+geometric-arc drawing \(D\) of \(G\), in the sense of
 \(\noderef{GeometricArcDrawing}\), with
 \[
   D.\operatorname{localPairCount}\le 2|P|^2 .
 \]
 \end{helper}
 \begin{proof}
+We construct the witnesses from the cyclic-successor arcs used in the paper.
 For each \(p\in R\), the set
 \[
   S_p=P\cap \operatorname{UnitCircle}(p)
