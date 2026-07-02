@@ -18,7 +18,21 @@ and
 \[
   \theta_x<\Theta_x<\theta_x+2\pi
 \]
-for every \(x\in S\).
+for every \(x\in S\).  Moreover the open angular gap from
+\(\theta_x\) to \(\Theta_x\) contains no point of \(S\): for all
+\(x,y\in S\) and \(0<t<1\),
+\[
+  y\ne p+\bigl(\cos((1-t)\theta_x+t\Theta_x),
+               \sin((1-t)\theta_x+t\Theta_x)\bigr),
+\]
+and distinct open gaps are disjoint: if \(x\ne y\) and \(0<s,t<1\), then
+\[
+  p+\bigl(\cos((1-s)\theta_x+s\Theta_x),
+          \sin((1-s)\theta_x+s\Theta_x)\bigr)
+  \ne
+  p+\bigl(\cos((1-t)\theta_y+t\Theta_y),
+          \sin((1-t)\theta_y+t\Theta_y)\bigr).
+\]
 \end{helper}
 \begin{proof}
 Order the finite set \(S\) by the assigned real angle \(\theta_x\).  The
@@ -50,6 +64,67 @@ The inequalities are immediate from the sorted list.  If \(i<m-1\), then
 \(\Theta_{x_i}<\theta_{x_i}+2\pi\), while
 \(\theta_{x_i}<\Theta_{x_i}\) follows from
 \(\theta_{x_i}<2\pi\) and \(\theta_{x_0}\ge0\).
+
+We next prove the two open-gap assertions.  First fix a gap from
+\(x_i\) to \(\sigma(x_i)\) and a parameter \(0<t<1\), and put
+\[
+  \alpha=(1-t)\theta_{x_i}+t\Theta_{x_i}.
+\]
+The strict inequalities just proved imply
+\(\theta_{x_i}<\alpha<\Theta_{x_i}\).  If \(i<m-1\), then
+\(\Theta_{x_i}=\theta_{x_{i+1}}\), so \(\alpha\) lies strictly between two
+consecutive angles in the sorted list.  No listed angle
+\(\theta_{x_j}\) can lie there: if \(j\le i\) then
+\(\theta_{x_j}\le\theta_{x_i}\), while if \(j>i\) then
+\(\theta_{x_{i+1}}\le\theta_{x_j}\).  If \(i=m-1\), then
+\(\theta_{x_{m-1}}<\alpha<\theta_{x_0}+2\pi\).  Reducing \(\alpha\)
+modulo \(2\pi\), the representative in \([0,2\pi)\) is either still
+larger than \(\theta_{x_{m-1}}\) or is smaller than \(\theta_{x_0}\);
+again it cannot equal any listed angle.
+
+Now suppose, toward a contradiction, that for some \(y=x_j\in S\),
+\[
+  y=p+(\cos\alpha,\sin\alpha).
+\]
+The assumed coordinate formula for \(y\) gives
+\[
+  p+(\cos\theta_{x_j},\sin\theta_{x_j})
+  =p+(\cos\alpha,\sin\alpha).
+\]
+After cancelling \(p\), equality of the two coordinates gives equality of
+cosines and sines, hence the two real angles are equal modulo \(2\pi\).
+Since \(\theta_{x_j}\) is the representative in \([0,2\pi)\), it must be
+the reduction of \(\alpha\) modulo \(2\pi\), contradicting the preceding
+paragraph.  Thus no point of \(S\) lies in any open gap.
+
+For disjointness, take two distinct gaps, indexed by \(i\ne j\), and
+parameters \(0<s,t<1\).  Let
+\[
+  \alpha=(1-s)\theta_{x_i}+s\Theta_{x_i},\qquad
+  \beta=(1-t)\theta_{x_j}+t\Theta_{x_j}.
+\]
+As above, the reduction of \(\alpha\) modulo \(2\pi\) lies in the open
+circular interval from \(\theta_{x_i}\) to the next listed angle, and the
+reduction of \(\beta\) lies in the corresponding interval for \(j\).  These
+open circular intervals are pairwise disjoint.  Indeed, for two non-wrapping
+gaps, if \(i<j\), then
+\(\theta_{x_{i+1}}\le\theta_{x_j}\), so a number cannot be both between
+\(\theta_{x_i}\) and \(\theta_{x_{i+1}}\) and between
+\(\theta_{x_j}\) and \(\theta_{x_{j+1}}\); the case \(j<i\) is symmetric.
+If one gap is the wrapping gap, its reduced interior is the union of the
+part above \(\theta_{x_{m-1}}\) and the part below \(\theta_{x_0}\), while
+every non-wrapping gap lies between two listed angles
+\(\theta_{x_k}<\theta_{x_{k+1}}\) with
+\(\theta_{x_0}\le\theta_{x_k}<\theta_{x_{k+1}}\le\theta_{x_{m-1}}\).
+Two distinct gaps cannot both be the wrapping gap.  Therefore the reductions
+of \(\alpha\) and \(\beta\) modulo \(2\pi\) are distinct.
+
+If the two displayed open-gap points were equal, then cancelling \(p\) and
+comparing coordinates would again give equality of cosine and sine, hence
+\(\alpha\equiv\beta\pmod{2\pi}\).  Their representatives in
+\([0,2\pi)\) would then be equal, contradicting the disjointness of the
+reduced open circular intervals.  The open-gap images are therefore
+pairwise disjoint.
 
 Finally suppose
 \(\{x_i,\sigma(x_i)\}=\{x_j,\sigma(x_j)\}\) as unordered pairs.  Either

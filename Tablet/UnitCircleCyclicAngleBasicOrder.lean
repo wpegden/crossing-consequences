@@ -47,7 +47,30 @@ lemma UnitCircleCyclicAngleBasicOrder
       (∀ x, endAngle x = startAngle (succ x) ∨
         endAngle x = startAngle (succ x) + 2 * Real.pi) ∧
       (∀ x, startAngle x < endAngle x) ∧
-      (∀ x, endAngle x < startAngle x + 2 * Real.pi) := by
+      (∀ x, endAngle x < startAngle x + 2 * Real.pi) ∧
+      (∀ (x y : {x : EuclideanSpace ℝ (Fin 2) // x ∈ S}) (t : ℝ),
+        0 < t → t < 1 →
+          y.1 ≠
+            p + WithLp.toLp 2
+              (fun i : Fin 2 =>
+                if i = 0 then
+                  Real.cos ((1 - t) * startAngle x + t * endAngle x)
+                else
+                  Real.sin ((1 - t) * startAngle x + t * endAngle x))) ∧
+      (∀ (x y : {x : EuclideanSpace ℝ (Fin 2) // x ∈ S}) (s t : ℝ),
+        x ≠ y → 0 < s → s < 1 → 0 < t → t < 1 →
+          p + WithLp.toLp 2
+              (fun i : Fin 2 =>
+                if i = 0 then
+                  Real.cos ((1 - s) * startAngle x + s * endAngle x)
+                else
+                  Real.sin ((1 - s) * startAngle x + s * endAngle x)) ≠
+            p + WithLp.toLp 2
+              (fun i : Fin 2 =>
+                if i = 0 then
+                  Real.cos ((1 - t) * startAngle y + t * endAngle y)
+                else
+                  Real.sin ((1 - t) * startAngle y + t * endAngle y))) := by
 -- BODY
   let A := {x : EuclideanSpace ℝ (Fin 2) // x ∈ S}
   let n := Fintype.card A
@@ -119,6 +142,41 @@ lemma UnitCircleCyclicAngleBasicOrder
         simp
       exact hne' hzero
     simp [hshift_apply, Fin.lt_def, Fin.val_add_one_of_lt' hlt]
+  have hshift_val_of_ne_zero :
+      ∀ i : Fin n, shift i ≠ 0 → (shift i).val = i.val + 1 := by
+    intro i hne
+    have hne' : i + 1 ≠ 0 := by simpa [hshift_apply] using hne
+    have hlt : i.val + 1 < n := by
+      by_contra hnot
+      have hle : i.val + 1 ≤ n := Nat.succ_le_of_lt i.isLt
+      have heq : i.val + 1 = n := le_antisymm hle (le_of_not_gt hnot)
+      have hzero : i + 1 = 0 := by
+        have hone : ((1 : Fin n) : ℕ) = 1 := by
+          change 1 % n = 1
+          exact Nat.mod_eq_of_lt (by omega)
+        ext
+        rw [Fin.val_add_eq_ite]
+        rw [hone, heq]
+        simp
+      exact hne' hzero
+    simpa [hshift_apply] using Fin.val_add_one_of_lt' hlt
+  have hshift_le_of_lt :
+      ∀ {i j : Fin n}, shift i ≠ 0 → i < j → shift i ≤ j := by
+    intro i j hne hij
+    rw [Fin.le_def, hshift_val_of_ne_zero i hne]
+    exact Nat.succ_le_of_lt (Fin.lt_def.mp hij)
+  have hwrap_max : ∀ {i j : Fin n}, shift i = 0 → j ≤ i := by
+    intro i j hwrap
+    refine le_of_not_gt ?_
+    intro hij
+    have hlt : i.val + 1 < n := by
+      have hijv : i.val < j.val := Fin.lt_def.mp hij
+      omega
+    have hval : ((i + 1 : Fin n) : ℕ) = i.val + 1 :=
+      Fin.val_add_one_of_lt' hlt
+    have hzero : ((i + 1 : Fin n) : ℕ) = 0 := by
+      simpa [hshift_apply] using congrArg Fin.val hwrap
+    omega
   have hsucc_bijective : Function.Bijective succ := by
     constructor
     · intro x y hxy
@@ -216,5 +274,326 @@ lemma UnitCircleCyclicAngleBasicOrder
       have hmem_end := hθ_mem (succ x)
       simp [startAngle, endAngle, hwrap]
       linarith
+  have hθ_mono : Monotone (fun i : Fin n => θ (e i)) := hθ_strict.monotone
+  haveI : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩
+  have hangle_open :
+      ∀ (x : A) (t : ℝ), 0 < t → t < 1 →
+        startAngle x < (1 - t) * startAngle x + t * endAngle x ∧
+          (1 - t) * startAngle x + t * endAngle x < endAngle x := by
+    intro x t ht0 ht1
+    have hgap : startAngle x < endAngle x := hgap_pos x
+    have hdiff_pos : 0 < endAngle x - startAngle x := sub_pos.mpr hgap
+    have hrewrite :
+        (1 - t) * startAngle x + t * endAngle x =
+          startAngle x + t * (endAngle x - startAngle x) := by
+      ring
+    rw [hrewrite]
+    constructor
+    · have hmul : 0 < t * (endAngle x - startAngle x) :=
+        mul_pos ht0 hdiff_pos
+      linarith
+    · have hmul :
+        t * (endAngle x - startAngle x) <
+          1 * (endAngle x - startAngle x) :=
+        mul_lt_mul_of_pos_right ht1 hdiff_pos
+      linarith
+  have hmod_between_nonwrap :
+      ∀ (i : Fin n) (t : ℝ), shift i ≠ 0 → 0 < t → t < 1 →
+        θ (e i) <
+            toIcoMod Real.two_pi_pos 0
+              ((1 - t) * θ (e i) + t * θ (e (shift i))) ∧
+          toIcoMod Real.two_pi_pos 0
+              ((1 - t) * θ (e i) + t * θ (e (shift i))) <
+            θ (e (shift i)) := by
+    intro i t hnonwrap ht0 ht1
+    have hopen := hangle_open (e i) t ht0 ht1
+    have hαIco :
+        ((1 - t) * θ (e i) + t * θ (e (shift i))) ∈
+          Set.Ico (0 : ℝ) (0 + 2 * Real.pi) := by
+      constructor
+      · have hmem := hθ_mem (e i)
+        have hleft :
+            θ (e i) <
+              (1 - t) * θ (e i) + t * θ (e (shift i)) := by
+          simpa [startAngle, endAngle, succ, hnonwrap] using hopen.1
+        linarith
+      · have hmem := hθ_mem (e (shift i))
+        have hright :
+            (1 - t) * θ (e i) + t * θ (e (shift i)) <
+              θ (e (shift i)) := by
+          simpa [startAngle, endAngle, succ, hnonwrap] using hopen.2
+        simpa [zero_add] using lt_trans hright hmem.2
+    have hmod :
+        toIcoMod Real.two_pi_pos 0
+            ((1 - t) * θ (e i) + t * θ (e (shift i))) =
+          ((1 - t) * θ (e i) + t * θ (e (shift i))) :=
+      (toIcoMod_eq_self Real.two_pi_pos).mpr hαIco
+    have hleft :
+        θ (e i) <
+          (1 - t) * θ (e i) + t * θ (e (shift i)) := by
+      simpa [startAngle, endAngle, succ, hnonwrap] using hopen.1
+    have hright :
+        (1 - t) * θ (e i) + t * θ (e (shift i)) <
+          θ (e (shift i)) := by
+      simpa [startAngle, endAngle, succ, hnonwrap] using hopen.2
+    constructor <;> linarith
+  have hmod_wrap :
+      ∀ (i : Fin n) (t : ℝ), shift i = 0 → 0 < t → t < 1 →
+        θ (e i) <
+            toIcoMod Real.two_pi_pos 0
+              ((1 - t) * θ (e i) + t * (θ (e 0) + 2 * Real.pi)) ∨
+          toIcoMod Real.two_pi_pos 0
+              ((1 - t) * θ (e i) + t * (θ (e 0) + 2 * Real.pi)) <
+            θ (e 0) := by
+    intro i t hwrap ht0 ht1
+    have hopen := hangle_open (e i) t ht0 ht1
+    have hleft :
+        θ (e i) <
+          (1 - t) * θ (e i) + t * (θ (e 0) + 2 * Real.pi) := by
+      simpa [startAngle, endAngle, succ, hwrap] using hopen.1
+    have hright :
+        (1 - t) * θ (e i) + t * (θ (e 0) + 2 * Real.pi) <
+          θ (e 0) + 2 * Real.pi := by
+      simpa [startAngle, endAngle, succ, hwrap] using hopen.2
+    by_cases hlt :
+        (1 - t) * θ (e i) + t * (θ (e 0) + 2 * Real.pi) <
+          2 * Real.pi
+    · left
+      have hαIco :
+          ((1 - t) * θ (e i) + t * (θ (e 0) + 2 * Real.pi)) ∈
+            Set.Ico (0 : ℝ) (0 + 2 * Real.pi) := by
+        constructor
+        · have hmem := hθ_mem (e i)
+          linarith
+        · simpa [zero_add] using hlt
+      have hmod :
+          toIcoMod Real.two_pi_pos 0
+              ((1 - t) * θ (e i) + t * (θ (e 0) + 2 * Real.pi)) =
+            ((1 - t) * θ (e i) + t * (θ (e 0) + 2 * Real.pi)) :=
+        (toIcoMod_eq_self Real.two_pi_pos).mpr hαIco
+      linarith
+    · right
+      have hge :
+          2 * Real.pi ≤
+            (1 - t) * θ (e i) + t * (θ (e 0) + 2 * Real.pi) :=
+        le_of_not_gt hlt
+      have hsubIco :
+          ((1 - t) * θ (e i) + t * (θ (e 0) + 2 * Real.pi) -
+              2 * Real.pi) ∈
+            Set.Ico (0 : ℝ) (0 + 2 * Real.pi) := by
+        constructor
+        · linarith
+        · have hmem0 := hθ_mem (e 0)
+          linarith
+      have hmod :
+          toIcoMod Real.two_pi_pos 0
+              ((1 - t) * θ (e i) + t * (θ (e 0) + 2 * Real.pi)) =
+            ((1 - t) * θ (e i) + t * (θ (e 0) + 2 * Real.pi) -
+              2 * Real.pi) := by
+        rw [toIcoMod_eq_iff Real.two_pi_pos]
+        constructor
+        · exact hsubIco
+        · refine ⟨(1 : ℤ), ?_⟩
+          simp
+      linarith
+  have hno_mod_angle_in_gap :
+      ∀ (x y : A) (t : ℝ), 0 < t → t < 1 →
+        toIcoMod Real.two_pi_pos 0
+            ((1 - t) * startAngle x + t * endAngle x) ≠
+          θ y := by
+    intro x y t ht0 ht1 hmod
+    let i : Fin n := e.symm x
+    let j : Fin n := e.symm y
+    have hxe : e i = x := by simp [i]
+    have hye : e j = y := by simp [j]
+    by_cases hwrap : shift i = 0
+    · have hloc := hmod_wrap i t hwrap ht0 ht1
+      have hmod' :
+          toIcoMod Real.two_pi_pos 0
+              ((1 - t) * θ (e i) + t * (θ (e 0) + 2 * Real.pi)) =
+            θ (e j) := by
+        simpa [i, j, startAngle, endAngle, succ, hwrap] using hmod
+      have hj_le_i : j ≤ i := hwrap_max hwrap
+      have hθji : θ (e j) ≤ θ (e i) := hθ_mono hj_le_i
+      have hθ0j : θ (e 0) ≤ θ (e j) := hθ_mono (Fin.zero_le j)
+      rcases hloc with hgt | hlt0
+      · linarith
+      · linarith
+    · have hloc := hmod_between_nonwrap i t hwrap ht0 ht1
+      have hmod' :
+          toIcoMod Real.two_pi_pos 0
+              ((1 - t) * θ (e i) + t * θ (e (shift i))) =
+            θ (e j) := by
+        simpa [i, j, startAngle, endAngle, succ, hwrap] using hmod
+      have htotal : j ≤ i ∨ i < j := le_or_gt j i
+      rcases htotal with hji | hij
+      · have hθji : θ (e j) ≤ θ (e i) := hθ_mono hji
+        linarith
+      · have hsj : shift i ≤ j := hshift_le_of_lt hwrap hij
+        have hθsj : θ (e (shift i)) ≤ θ (e j) := hθ_mono hsj
+        linarith
+  have hangle_eq_of_circle_eq :
+      ∀ {α β : ℝ},
+        p + WithLp.toLp 2
+            (fun i : Fin 2 => if i = 0 then Real.cos α else Real.sin α) =
+          p + WithLp.toLp 2
+            (fun i : Fin 2 => if i = 0 then Real.cos β else Real.sin β) →
+        (α : Real.Angle) = (β : Real.Angle) := by
+    intro α β h
+    have hcos_coord :
+        p (0 : Fin 2) + Real.cos α = p (0 : Fin 2) + Real.cos β := by
+      simpa using congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z (0 : Fin 2)) h
+    have hsin_coord :
+        p (1 : Fin 2) + Real.sin α = p (1 : Fin 2) + Real.sin β := by
+      simpa using congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z (1 : Fin 2)) h
+    have hcos : Real.cos α = Real.cos β := add_left_cancel hcos_coord
+    have hsin : Real.sin α = Real.sin β := add_left_cancel hsin_coord
+    exact Real.Angle.cos_sin_inj hcos hsin
+  have hmod_eq_of_angle_eq :
+      ∀ {α β : ℝ}, 0 ≤ β → β < 2 * Real.pi →
+        (α : Real.Angle) = (β : Real.Angle) →
+          toIcoMod Real.two_pi_pos 0 α = β := by
+    intro α β hβ0 hβ2 hangle
+    have hβIco : β ∈ Set.Ico (0 : ℝ) (0 + 2 * Real.pi) := by
+      exact ⟨hβ0, by simpa [zero_add] using hβ2⟩
+    have hmodIco :
+        toIcoMod Real.two_pi_pos 0 α ∈ Set.Ico (0 : ℝ) (0 + 2 * Real.pi) :=
+      toIcoMod_mem_Ico Real.two_pi_pos 0 α
+    exact (AddCircle.coe_eq_coe_iff_of_mem_Ico hmodIco hβIco).mp
+      ((Real.Angle.coe_toIcoMod α 0).trans hangle)
+  have hno_S_in_open_gap :
+      ∀ (x y : A) (t : ℝ), 0 < t → t < 1 →
+        y.1 ≠
+          p + WithLp.toLp 2
+            (fun i : Fin 2 =>
+              if i = 0 then
+                Real.cos ((1 - t) * startAngle x + t * endAngle x)
+              else
+                Real.sin ((1 - t) * startAngle x + t * endAngle x)) := by
+    intro x y t ht0 ht1 hpoint
+    let α := (1 - t) * startAngle x + t * endAngle x
+    have hcircle :
+        p + WithLp.toLp 2
+            (fun i : Fin 2 => if i = 0 then Real.cos (θ y) else Real.sin (θ y)) =
+          p + WithLp.toLp 2
+            (fun i : Fin 2 => if i = 0 then Real.cos α else Real.sin α) := by
+      calc
+        p + WithLp.toLp 2
+            (fun i : Fin 2 => if i = 0 then Real.cos (θ y) else Real.sin (θ y)) =
+            y.1 := (hθ_point y).symm
+        _ = p + WithLp.toLp 2
+            (fun i : Fin 2 => if i = 0 then Real.cos α else Real.sin α) := by
+          simpa [α] using hpoint
+    have hangle : (α : Real.Angle) = (θ y : Real.Angle) :=
+      (hangle_eq_of_circle_eq hcircle).symm
+    have hmod :
+        toIcoMod Real.two_pi_pos 0 α = θ y :=
+      hmod_eq_of_angle_eq (hθ_mem y).1 (hθ_mem y).2 hangle
+    exact hno_mod_angle_in_gap x y t ht0 ht1 (by simpa [α] using hmod)
+  have hmod_gaps_disjoint :
+      ∀ (x y : A) (s t : ℝ), x ≠ y → 0 < s → s < 1 → 0 < t → t < 1 →
+        toIcoMod Real.two_pi_pos 0
+            ((1 - s) * startAngle x + s * endAngle x) ≠
+          toIcoMod Real.two_pi_pos 0
+            ((1 - t) * startAngle y + t * endAngle y) := by
+    intro x y s t hxy hs0 hs1 ht0 ht1 hmod
+    let i : Fin n := e.symm x
+    let j : Fin n := e.symm y
+    have hij_ne : i ≠ j := by
+      intro hij
+      apply hxy
+      calc
+        x = e i := by simp [i]
+        _ = e j := by rw [hij]
+        _ = y := by simp [j]
+    by_cases hwrap_i : shift i = 0
+    · by_cases hwrap_j : shift j = 0
+      · exact hij_ne (shift.injective (hwrap_i.trans hwrap_j.symm))
+      · have hloc_i := hmod_wrap i s hwrap_i hs0 hs1
+        have hloc_j := hmod_between_nonwrap j t hwrap_j ht0 ht1
+        have hmod' :
+            toIcoMod Real.two_pi_pos 0
+                ((1 - s) * θ (e i) + s * (θ (e 0) + 2 * Real.pi)) =
+              toIcoMod Real.two_pi_pos 0
+                ((1 - t) * θ (e j) + t * θ (e (shift j))) := by
+          simpa [i, j, startAngle, endAngle, succ, hwrap_i, hwrap_j] using hmod
+        have hji : j < i := by
+          have hle : j ≤ i := hwrap_max hwrap_i
+          exact lt_of_le_of_ne hle (Ne.symm hij_ne)
+        have hsj_i : shift j ≤ i := hshift_le_of_lt hwrap_j hji
+        have hθsj_i : θ (e (shift j)) ≤ θ (e i) := hθ_mono hsj_i
+        have hθ0j : θ (e 0) ≤ θ (e j) := hθ_mono (Fin.zero_le j)
+        rcases hloc_i with hi_gt | hi_lt0
+        · linarith
+        · linarith
+    · by_cases hwrap_j : shift j = 0
+      · have hloc_i := hmod_between_nonwrap i s hwrap_i hs0 hs1
+        have hloc_j := hmod_wrap j t hwrap_j ht0 ht1
+        have hmod' :
+            toIcoMod Real.two_pi_pos 0
+                ((1 - s) * θ (e i) + s * θ (e (shift i))) =
+              toIcoMod Real.two_pi_pos 0
+                ((1 - t) * θ (e j) + t * (θ (e 0) + 2 * Real.pi)) := by
+          simpa [i, j, startAngle, endAngle, succ, hwrap_i, hwrap_j] using hmod
+        have hij_lt : i < j := by
+          have hle : i ≤ j := hwrap_max hwrap_j
+          exact lt_of_le_of_ne hle hij_ne
+        have hsi_j : shift i ≤ j := hshift_le_of_lt hwrap_i hij_lt
+        have hθsi_j : θ (e (shift i)) ≤ θ (e j) := hθ_mono hsi_j
+        have hθ0i : θ (e 0) ≤ θ (e i) := hθ_mono (Fin.zero_le i)
+        rcases hloc_j with hj_gt | hj_lt0
+        · linarith
+        · linarith
+      · have hloc_i := hmod_between_nonwrap i s hwrap_i hs0 hs1
+        have hloc_j := hmod_between_nonwrap j t hwrap_j ht0 ht1
+        have hmod' :
+            toIcoMod Real.two_pi_pos 0
+                ((1 - s) * θ (e i) + s * θ (e (shift i))) =
+              toIcoMod Real.two_pi_pos 0
+                ((1 - t) * θ (e j) + t * θ (e (shift j))) := by
+          simpa [i, j, startAngle, endAngle, succ, hwrap_i, hwrap_j] using hmod
+        have htotal : i < j ∨ j < i := lt_or_gt_of_ne hij_ne
+        rcases htotal with hij | hji
+        · have hsi_j : shift i ≤ j := hshift_le_of_lt hwrap_i hij
+          have hθsi_j : θ (e (shift i)) ≤ θ (e j) := hθ_mono hsi_j
+          linarith
+        · have hsj_i : shift j ≤ i := hshift_le_of_lt hwrap_j hji
+          have hθsj_i : θ (e (shift j)) ≤ θ (e i) := hθ_mono hsj_i
+          linarith
+  have hopen_gaps_disjoint :
+      ∀ (x y : A) (s t : ℝ),
+        x ≠ y → 0 < s → s < 1 → 0 < t → t < 1 →
+          p + WithLp.toLp 2
+              (fun i : Fin 2 =>
+                if i = 0 then
+                  Real.cos ((1 - s) * startAngle x + s * endAngle x)
+                else
+                  Real.sin ((1 - s) * startAngle x + s * endAngle x)) ≠
+            p + WithLp.toLp 2
+              (fun i : Fin 2 =>
+                if i = 0 then
+                  Real.cos ((1 - t) * startAngle y + t * endAngle y)
+                else
+                  Real.sin ((1 - t) * startAngle y + t * endAngle y)) := by
+    intro x y s t hxy hs0 hs1 ht0 ht1 hpoint
+    let α := (1 - s) * startAngle x + s * endAngle x
+    let β := (1 - t) * startAngle y + t * endAngle y
+    have hangle : (α : Real.Angle) = (β : Real.Angle) := by
+      apply hangle_eq_of_circle_eq
+      simpa [α, β] using hpoint
+    have hmod :
+        toIcoMod Real.two_pi_pos 0 α =
+          toIcoMod Real.two_pi_pos 0 β := by
+      have hαIco :
+          toIcoMod Real.two_pi_pos 0 α ∈ Set.Ico (0 : ℝ) (0 + 2 * Real.pi) :=
+        toIcoMod_mem_Ico Real.two_pi_pos 0 α
+      have hβIco :
+          toIcoMod Real.two_pi_pos 0 β ∈ Set.Ico (0 : ℝ) (0 + 2 * Real.pi) :=
+        toIcoMod_mem_Ico Real.two_pi_pos 0 β
+      exact (AddCircle.coe_eq_coe_iff_of_mem_Ico hαIco hβIco).mp
+        ((Real.Angle.coe_toIcoMod α 0).trans
+          (hangle.trans (Real.Angle.coe_toIcoMod β 0).symm))
+    exact hmod_gaps_disjoint x y s t hxy hs0 hs1 ht0 ht1 (by simpa [α, β] using hmod)
   exact ⟨succ, startAngle, endAngle, hsucc_bijective, hsucc_ne, hendpoint_unique,
-    hθ_mem, hθ_point, hend_point, hend_lift, hgap_pos, hgap_short⟩
+    hθ_mem, hθ_point, hend_point, hend_lift, hgap_pos, hgap_short,
+    hno_S_in_open_gap, hopen_gaps_disjoint⟩

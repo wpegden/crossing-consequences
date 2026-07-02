@@ -17,7 +17,8 @@ lemma UnitCircleCyclicAngleOrder
   rcases UnitCircleFundamentalAngles p S hS with ⟨θ, hθ_mem, hθ_point, hθ_inj⟩
   rcases UnitCircleCyclicAngleBasicOrder p S θ hθ_mem hθ_point hθ_inj hcard with
     ⟨succ, startAngle, endAngle, hsucc_bijective, hsucc_ne, hendpoint_unique,
-      hstart_mem, hstart_point, hend_point, hend_lift, hgap_pos, hgap_short⟩
+      hstart_mem, hstart_point, hend_point, hend_lift, hgap_pos, hgap_short,
+      hno_S_in_open_gap, hopen_gaps_disjoint⟩
   refine ⟨
     { succ := succ
       startAngle := startAngle
@@ -31,7 +32,5 @@ lemma UnitCircleCyclicAngleOrder
       end_lift := hend_lift
       gap_pos := hgap_pos
       gap_short := hgap_short
-      no_S_in_open_gap := ?_
-      open_gaps_disjoint := ?_ }⟩
-  · sorry
-  · sorry
+      no_S_in_open_gap := hno_S_in_open_gap
+      open_gaps_disjoint := hopen_gaps_disjoint }⟩
