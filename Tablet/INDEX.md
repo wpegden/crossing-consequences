@@ -76,7 +76,7 @@
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
 | SimpleClosedPolygonalCurveComplementOpen | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
-| SumFaceDegrees | lemma | proof | open | - | - | PlaneFaceData |
+| SumFaceDegrees | lemma | proof | closed | - | - | PlaneFaceData |
 | SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences, PolygonalReplacementForGeometricArcs |
 | TerminalSectorAccess | definition | definition | closed | - | - | PolygonalArc |
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | definition | closed | - | - | CyclicCurvePresentation |
@@ -89,4 +89,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 85 nodes | **Closed:** 31 | **Open:** 54
+**Total:** 85 nodes | **Closed:** 32 | **Open:** 53

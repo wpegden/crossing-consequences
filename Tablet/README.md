@@ -77,7 +77,7 @@
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | open |
-| SumFaceDegrees | proof | - | open |
+| SumFaceDegrees | proof | - | closed |
 | SzemerediTrotter | proof | - | open |
 | TerminalSectorAccess | definition | - | closed |
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | - | closed |
@@ -90,4 +90,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 31/85 closed
+**Summary:** 32/85 closed
