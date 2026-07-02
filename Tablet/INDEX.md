@@ -70,7 +70,7 @@
 | PolygonalReplacementForGeometricArcs | lemma | proof | open | - | Polygonal replacement for finite geometric-arc drawings | CrossingNumber, EndpointFixedPolygonalDiskFilling, GeometricArcDrawing |
 | PolygonalSideStrips | definition | definition | closed | - | - | PolygonalArc |
 | PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
-| PositiveSeparation | lemma | proof | open | - | - | Preamble |
+| PositiveSeparation | lemma | proof | closed | - | - | Preamble |
 | Preamble | preamble | preamble | closed | - | - | - |
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
@@ -89,4 +89,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | open | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 85 nodes | **Closed:** 30 | **Open:** 55
+**Total:** 85 nodes | **Closed:** 31 | **Open:** 54

@@ -72,7 +72,7 @@
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | open |
 | PolygonalSideStrips | definition | - | closed |
 | PolygonallyPathConnected | definition | - | closed |
-| PositiveSeparation | proof | - | open |
+| PositiveSeparation | proof | - | closed |
 | RichLinesBound | proof | - | open |
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
@@ -90,4 +90,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | open |
 
-**Summary:** 30/85 closed
+**Summary:** 31/85 closed
