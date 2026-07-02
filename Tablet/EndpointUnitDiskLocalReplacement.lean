@@ -588,4 +588,113 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
       exact ⟨le_of_lt hopen.1, le_of_lt hopen.2.1, le_of_lt hopen.2.2.1,
         le_of_lt hopen.2.2.2⟩
     exact hrect_ball0 hrect_closed
-  sorry
+  let τ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) := fun p => z + p
+  have hτ_closed_of_ball0 :
+      ∀ {p : EuclideanSpace ℝ (Fin 2)},
+        p ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r →
+          τ p ∈ Metric.closedBall z r := by
+    intro p hp
+    rw [Metric.mem_ball] at hp
+    rw [Metric.mem_closedBall]
+    have hdist : dist (z + p) z = ‖p‖ := by
+      rw [dist_eq_norm]
+      congr 1
+      abel
+    rw [hdist]
+    simpa [dist_eq_norm] using le_of_lt hp
+  have hL_ball0 : ∀ i : κ, L i ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r := by
+    intro i
+    apply hrect_ball0
+    have hy := abs_lt.mp (hLy i)
+    constructor
+    · rw [hLx i]
+    · constructor
+      · rw [hLx i]
+        linarith [hε]
+      · exact ⟨le_of_lt hy.1, le_of_lt hy.2⟩
+  have hM_ball0 : ∀ i : κ, M i ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r := by
+    intro i
+    apply hrect_ball0
+    have hy := abs_lt.mp (hMcoord i).2
+    constructor
+    · rw [(hMcoord i).1]
+      linarith [hε]
+    · constructor
+      · rw [(hMcoord i).1]
+        linarith [hε]
+      · exact ⟨le_of_lt hy.1, le_of_lt hy.2⟩
+  have hR_ball0 : ∀ i : κ, R i ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r := by
+    intro i
+    apply hrect_ball0
+    have hy := abs_lt.mp (hRy i)
+    constructor
+    · rw [hRx i]
+      linarith [hε]
+    · constructor
+      · rw [hRx i]
+      · exact ⟨le_of_lt hy.1, le_of_lt hy.2⟩
+  have hτL_closed : ∀ i : κ, τ (L i) ∈ Metric.closedBall z r := fun i =>
+    hτ_closed_of_ball0 (hL_ball0 i)
+  have hτM_closed : ∀ i : κ, τ (M i) ∈ Metric.closedBall z r := fun i =>
+    hτ_closed_of_ball0 (hM_ball0 i)
+  have hτR_closed : ∀ i : κ, τ (R i) ∈ Metric.closedBall z r := fun i =>
+    hτ_closed_of_ball0 (hR_ball0 i)
+  let Ξ : κ → PolygonalArc := fun i =>
+    { vertices := [u i, τ (L i), τ (M i), τ (R i), v i]
+      length_ge_two := by norm_num
+      source := u i
+      target := v i
+      source_eq_head := by simp
+      target_eq_last := by simp
+      carrier :=
+        {p | ∃ n : ℕ,
+          ∃ hn : n + 1 < [u i, τ (L i), τ (M i), τ (R i), v i].length,
+            p ∈ segment ℝ
+              [u i, τ (L i), τ (M i), τ (R i), v i][n]
+              [u i, τ (L i), τ (M i), τ (R i), v i][n + 1]}
+      relativeInterior :=
+        {p | ∃ n : ℕ,
+          ∃ hn : n + 1 < [u i, τ (L i), τ (M i), τ (R i), v i].length,
+            p ∈ segment ℝ
+              [u i, τ (L i), τ (M i), τ (R i), v i][n]
+              [u i, τ (L i), τ (M i), τ (R i), v i][n + 1]} \
+          ({u i, v i} : Set (EuclideanSpace ℝ (Fin 2)))
+      carrier_eq := by rfl
+      relativeInterior_eq := by rfl
+      simple_vertices := by
+        sorry
+      segment_intersections := by
+        sorry
+      vertices_avoid_nonincident_interiors := by
+        sorry }
+  have hΞ_carrier_closed : ∀ i : κ, (Ξ i).carrier ⊆ Metric.closedBall z r := by
+    intro i p hp
+    rw [(Ξ i).carrier_eq] at hp
+    rcases hp with ⟨n, hn, hpseg⟩
+    have hn_cases : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 := by
+      have hn' : n + 1 < 5 := by
+        simpa [Ξ] using hn
+      omega
+    rcases hn_cases with rfl | rfl | rfl | rfl
+    · have hpseg' : p ∈ segment ℝ (u i) (τ (L i)) := by
+        simpa [Ξ] using hpseg
+      exact (convex_closedBall z r).segment_subset (hu_closed i) (hτL_closed i) hpseg'
+    · have hpseg' : p ∈ segment ℝ (τ (L i)) (τ (M i)) := by
+        simpa [Ξ] using hpseg
+      exact (convex_closedBall z r).segment_subset (hτL_closed i) (hτM_closed i) hpseg'
+    · have hpseg' : p ∈ segment ℝ (τ (M i)) (τ (R i)) := by
+        simpa [Ξ] using hpseg
+      exact (convex_closedBall z r).segment_subset (hτM_closed i) (hτR_closed i) hpseg'
+    · have hpseg' : p ∈ segment ℝ (τ (R i)) (v i) := by
+        simpa [Ξ] using hpseg
+      exact (convex_closedBall z r).segment_subset (hτR_closed i) (hv_closed i) hpseg'
+  refine ⟨Ξ, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact huv_boundary
+  · intro i
+    refine ⟨rfl, rfl, hΞ_carrier_closed i, ?_⟩
+    intro p hp
+    sorry
+  · sorry
+  · sorry
+  · sorry
+  · sorry
