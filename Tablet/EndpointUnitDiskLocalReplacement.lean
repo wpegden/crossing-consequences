@@ -3,6 +3,8 @@ import Tablet.EndpointRectangularWireReplacement
 open Classical
 noncomputable section
 
+set_option maxHeartbeats 800000
+
 -- [TABLET NODE: EndpointUnitDiskLocalReplacement]
 lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
     (a b : ι → EuclideanSpace ℝ (Fin 2))
@@ -458,24 +460,27 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
     let point : ℝ → ℝ → EuclideanSpace ℝ (Fin 2) :=
       fun x y => WithLp.toLp 2 (fun k : Fin 2 => if k = 0 then x else y)
     have slope_rectangular_side_data :
-        ∀ (m : κ → ℝ), Function.Injective m →
+        ∀ (m : κ → ℝ) (δ : ℝ), Function.Injective m → 0 < δ →
           ∃ ε H : ℝ,
             ∃ L R : κ → EuclideanSpace ℝ (Fin 2),
               0 < ε ∧
-                0 < H ∧
-                  (∀ i, (L i) 0 = -ε) ∧
-                    (∀ i, (R i) 0 = ε) ∧
-                      (∀ i, |(L i) 1| < H) ∧
-                        (∀ i, |(R i) 1| < H) ∧
-                          Function.Injective L ∧
-                            Function.Injective R ∧
-                              (∀ i j,
-                                (L i) 1 < (L j) 1 ↔ (R j) 1 < (R i) 1) ∧
-                                ({p : EuclideanSpace ℝ (Fin 2) |
-                                  -ε ≤ p 0 ∧ p 0 ≤ ε ∧ -H ≤ p 1 ∧ p 1 ≤ H} ⊆
-                                    Metric.ball
-                                      (0 : EuclideanSpace ℝ (Fin 2)) r) := by
-      intro m hm
+                ε < δ ∧
+                  0 < H ∧
+                    (∀ i, (L i) 0 = -ε) ∧
+                      (∀ i, (R i) 0 = ε) ∧
+                        (∀ i, (L i) 1 = -(m i * ε)) ∧
+                          (∀ i, (R i) 1 = m i * ε) ∧
+                            (∀ i, |(L i) 1| < H) ∧
+                              (∀ i, |(R i) 1| < H) ∧
+                                Function.Injective L ∧
+                                  Function.Injective R ∧
+                                    (∀ i j,
+                                      (L i) 1 < (L j) 1 ↔ (R j) 1 < (R i) 1) ∧
+                                      ({p : EuclideanSpace ℝ (Fin 2) |
+                                        -ε ≤ p 0 ∧ p 0 ≤ ε ∧ -H ≤ p 1 ∧ p 1 ≤ H} ⊆
+                                          Metric.ball
+                                            (0 : EuclideanSpace ℝ (Fin 2)) r) := by
+      intro m δ hm hδ
       let C : ℝ := (∑ i : κ, |m i|) + 1
       have hCpos : 0 < C := by
         have hsum_nonneg : 0 ≤ ∑ i : κ, |m i| := by
@@ -493,18 +498,34 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
           exact Finset.single_le_sum (fun j _ => abs_nonneg (m j)) (by simp)
         dsimp [C]
         linarith
-      let ε : ℝ := r / (2 * (C + 1))
+      let ε₀ : ℝ := r / (2 * (C + 1))
+      let ε : ℝ := min ε₀ (δ / 2)
       let H : ℝ := C * ε
       have hden_pos : 0 < 2 * (C + 1) := by positivity
+      have hε₀pos : 0 < ε₀ := by
+        dsimp [ε₀]
+        exact div_pos hr hden_pos
       have hεpos : 0 < ε := by
         dsimp [ε]
-        exact div_pos hr hden_pos
+        exact lt_min hε₀pos (by linarith)
+      have hε_le_base : ε ≤ ε₀ := by
+        dsimp [ε]
+        exact min_le_left _ _
+      have hε_ltδ : ε < δ := by
+        have hε_le_half : ε ≤ δ / 2 := by
+          dsimp [ε]
+          exact min_le_right _ _
+        linarith
       have hHpos : 0 < H := by
         dsimp [H]
         positivity
       let L : κ → EuclideanSpace ℝ (Fin 2) := fun i => point (-ε) (-(m i * ε))
       let R : κ → EuclideanSpace ℝ (Fin 2) := fun i => point ε (m i * ε)
-      refine ⟨ε, H, L, R, hεpos, hHpos, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+      refine ⟨ε, H, L, R, hεpos, hε_ltδ, hHpos, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+      · intro i
+        simp [L, point]
+      · intro i
+        simp [R, point]
       · intro i
         simp [L, point]
       · intro i
@@ -548,9 +569,14 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
         have hnormsq := PiLp.norm_sq_eq_of_L2 (fun _ : Fin 2 => ℝ) p
         have hnormsq' : ‖p‖ ^ 2 = (p 0) ^ 2 + (p 1) ^ 2 := by
           simpa [EuclideanSpace, Fin.sum_univ_two, sq, Real.norm_eq_abs] using hnormsq
-        have hCeps : (C + 1) * ε = r / 2 := by
-          dsimp [ε]
-          field_simp [ne_of_gt hden_pos]
+        have hCeps_le : (C + 1) * ε ≤ r / 2 := by
+          have hC1_nonneg : 0 ≤ C + 1 := by linarith [hCpos]
+          calc
+            (C + 1) * ε ≤ (C + 1) * ε₀ := by
+              exact mul_le_mul_of_nonneg_left hε_le_base hC1_nonneg
+            _ = r / 2 := by
+              dsimp [ε₀]
+              field_simp [ne_of_gt hden_pos]
         have hsum_bound : ε ^ 2 + H ^ 2 ≤ ((C + 1) * ε) ^ 2 := by
           have hCnonneg : 0 ≤ C := le_of_lt hCpos
           dsimp [H]
@@ -560,8 +586,10 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
           nlinarith
         have hr_sq_pos : 0 < r ^ 2 := sq_pos_of_pos hr
         have hhalf_sq_lt : ((C + 1) * ε) ^ 2 < r ^ 2 := by
-          rw [hCeps]
-          nlinarith [hr_sq_pos]
+          have hCeps_nonneg : 0 ≤ (C + 1) * ε := by positivity
+          have hCeps_lt_r : (C + 1) * ε < r := by
+            linarith [hCeps_le, hr]
+          nlinarith [hCeps_nonneg, hCeps_lt_r, hr]
         have hnorm_sq_lt : ‖p‖ ^ 2 < r ^ 2 := lt_of_le_of_lt hnorm_sq_le hhalf_sq_lt
         have habs : |‖p‖| < |r| := sq_lt_sq.mp hnorm_sq_lt
         simpa [abs_of_nonneg (norm_nonneg p), abs_of_pos hr] using habs
@@ -586,13 +614,56 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
                           ∃ α β : ℝ,
                             0 < α ∧
                               0 < β ∧
-                                u i = toWorld (point (-α) (-(m i * α))) ∧
-                                  v i = toWorld (point β (m i * β))) := by
+                                ((u i = toWorld (point (-α) (-(m i * α))) ∧
+                                    v i = toWorld (point β (m i * β))) ∨
+                                  (u i = toWorld (point β (m i * β)) ∧
+                                    v i = toWorld (point (-α) (-(m i * α)))))) := by
       sorry
     obtain ⟨toWorld, m, hm_inj, hframe_zero, hframe_ball, hframe_closedBall,
       hframe_segment, hframe_openSegment, hframe_chords⟩ := chord_slope_frame
-    obtain ⟨ε, H, L, R, hε, hH, hLx, hRx, hLy, hRy, hLinj, hRinj, horder,
-      hrect_ball0⟩ := slope_rectangular_side_data m hm_inj
+    choose α β hαβ using hframe_chords
+    have hα_pos : ∀ i : κ, 0 < α i := fun i => (hαβ i).1
+    have hβ_pos : ∀ i : κ, 0 < β i := fun i => (hαβ i).2.1
+    have hframe_orient :
+        ∀ i : κ,
+          (u i = toWorld (point (-(α i)) (-(m i * α i))) ∧
+              v i = toWorld (point (β i) (m i * β i))) ∨
+            (u i = toWorld (point (β i) (m i * β i)) ∧
+              v i = toWorld (point (-(α i)) (-(m i * α i)))) :=
+      fun i => (hαβ i).2.2
+    have hκ_nonempty : Nonempty κ := by
+      rw [← Fintype.card_pos_iff]
+      by_contra hnot
+      have hle0 : Fintype.card κ ≤ 0 := Nat.le_of_not_gt hnot
+      exact hκsmall (hle0.trans (Nat.zero_le 1))
+    letI : Nonempty κ := hκ_nonempty
+    let margin : κ → ℝ := fun i => min (α i) (β i)
+    have hmargin_pos : ∀ i : κ, 0 < margin i := by
+      intro i
+      exact lt_min (hα_pos i) (hβ_pos i)
+    have huniv_nonempty : (Finset.univ : Finset κ).Nonempty := Finset.univ_nonempty
+    have hinf_margin_pos : 0 < Finset.univ.inf' huniv_nonempty margin := by
+      rw [Finset.lt_inf'_iff]
+      intro i _
+      exact hmargin_pos i
+    let δ : ℝ := (Finset.univ.inf' huniv_nonempty margin) / 2
+    have hδpos : 0 < δ := by
+      dsimp [δ]
+      linarith
+    have hδlt_margin : ∀ i : κ, δ < margin i := by
+      intro i
+      have hhalf_lt_inf : δ < Finset.univ.inf' huniv_nonempty margin := by
+        dsimp [δ]
+        linarith
+      exact lt_of_lt_of_le hhalf_lt_inf (Finset.inf'_le margin (by simp))
+    have hδlt : ∀ i : κ, δ < α i ∧ δ < β i := by
+      intro i
+      have hlt := hδlt_margin i
+      exact ⟨lt_of_lt_of_le hlt (min_le_left _ _),
+        lt_of_lt_of_le hlt (min_le_right _ _)⟩
+    obtain ⟨ε, H, L, R, hε, hεδ, hH, hLx, hRx, hLy_eq, hRy_eq,
+      hLy, hRy, hLinj, hRinj, horder, hrect_ball0⟩ :=
+        slope_rectangular_side_data m δ hm_inj hδpos
     have hL_rect :
         ∀ i : κ,
           L i ∈
@@ -617,6 +688,117 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
       fun i => hframe_ball (L i) (hL_ball0 i)
     have hR_world_ball : ∀ i : κ, toWorld (R i) ∈ Metric.ball z r :=
       fun i => hframe_ball (R i) (hR_ball0 i)
+    have point_on_slope_open :
+        ∀ {m α β τ : ℝ},
+          0 < α →
+            0 < β →
+              -α < τ →
+                τ < β →
+                  point τ (m * τ) ∈
+                    openSegment ℝ (point (-α) (m * (-α))) (point β (m * β)) := by
+      intro m α β τ hα hβ hleft hright
+      rw [openSegment_eq_image_lineMap]
+      refine ⟨(τ + α) / (α + β), ?_, ?_⟩
+      · have hden : 0 < α + β := by linarith
+        constructor
+        · exact div_pos (by linarith) hden
+        · rw [div_lt_one hden]
+          linarith
+      · apply PiLp.ext
+        intro k
+        fin_cases k
+        · simp [point, AffineMap.lineMap_apply_module]
+          field_simp [ne_of_gt (by linarith : 0 < α + β)]
+          ring
+        · simp [point, AffineMap.lineMap_apply_module]
+          field_simp [ne_of_gt (by linarith : 0 < α + β)]
+          ring
+    have hside_open_standard :
+        ∀ i : κ,
+          L i ∈
+              openSegment ℝ (point (-(α i)) (-(m i * α i)))
+                (point (β i) (m i * β i)) ∧
+            R i ∈
+              openSegment ℝ (point (-(α i)) (-(m i * α i)))
+                (point (β i) (m i * β i)) := by
+      intro i
+      have hε_lt_α : ε < α i := lt_trans hεδ (hδlt i).1
+      have hε_lt_β : ε < β i := lt_trans hεδ (hδlt i).2
+      constructor
+      · have h :=
+          point_on_slope_open (m := m i) (α := α i) (β := β i) (τ := -ε)
+            (hα_pos i) (hβ_pos i) (by linarith) (by linarith [hβ_pos i, hε])
+        have hLeq : L i = point (-ε) (-(m i * ε)) := by
+          apply PiLp.ext
+          intro k
+          fin_cases k
+          · simpa [point] using hLx i
+          · simpa [point] using hLy_eq i
+        simpa [hLeq, mul_neg] using h
+      · have h :=
+          point_on_slope_open (m := m i) (α := α i) (β := β i) (τ := ε)
+            (hα_pos i) (hβ_pos i) (by linarith [hα_pos i, hε]) (by linarith)
+        have hReq : R i = point ε (m i * ε) := by
+          apply PiLp.ext
+          intro k
+          fin_cases k
+          · simpa [point] using hRx i
+          · simpa [point] using hRy_eq i
+        simpa [hReq] using h
+    have hside_world_open :
+        ∀ i : κ,
+          toWorld (L i) ∈ openSegment ℝ (u i) (v i) ∧
+            toWorld (R i) ∈ openSegment ℝ (u i) (v i) := by
+      intro i
+      rcases hframe_orient i with hforward | hreverse
+      · rcases hforward with ⟨hu, hv⟩
+        constructor
+        · have himage :
+              toWorld (L i) ∈
+                toWorld ''
+                  openSegment ℝ (point (-(α i)) (-(m i * α i)))
+                    (point (β i) (m i * β i)) := by
+            exact ⟨L i, (hside_open_standard i).1, rfl⟩
+          rw [hframe_openSegment] at himage
+          simpa [hu, hv] using himage
+        · have himage :
+              toWorld (R i) ∈
+                toWorld ''
+                  openSegment ℝ (point (-(α i)) (-(m i * α i)))
+                    (point (β i) (m i * β i)) := by
+            exact ⟨R i, (hside_open_standard i).2, rfl⟩
+          rw [hframe_openSegment] at himage
+          simpa [hu, hv] using himage
+      · rcases hreverse with ⟨hu, hv⟩
+        constructor
+        · have himage :
+              toWorld (L i) ∈
+                toWorld ''
+                  openSegment ℝ (point (-(α i)) (-(m i * α i)))
+                    (point (β i) (m i * β i)) := by
+            exact ⟨L i, (hside_open_standard i).1, rfl⟩
+          rw [hframe_openSegment] at himage
+          simpa [hu, hv, openSegment_symm] using himage
+        · have himage :
+              toWorld (R i) ∈
+                toWorld ''
+                  openSegment ℝ (point (-(α i)) (-(m i * α i)))
+                    (point (β i) (m i * β i)) := by
+            exact ⟨R i, (hside_open_standard i).2, rfl⟩
+          rw [hframe_openSegment] at himage
+          simpa [hu, hv, openSegment_symm] using himage
+    have hside_world_chord :
+        ∀ i : κ,
+          toWorld (L i) ∈
+              Metric.closedBall z r ∩ segment ℝ (a i.1) (b i.1) ∧
+            toWorld (R i) ∈
+              Metric.closedBall z r ∩ segment ℝ (a i.1) (b i.1) := by
+      intro i
+      constructor
+      · rw [huv_inter i]
+        exact openSegment_subset_segment ℝ (u i) (v i) (hside_world_open i).1
+      · rw [huv_inter i]
+        exact openSegment_subset_segment ℝ (u i) (v i) (hside_world_open i).2
     obtain ⟨M, Γ, hM_inj, hM_coord, hM_order, hΓ_basic, hΓ_noShared,
       hΓ_noTriple, hΓ_transverse, hΓ_unique⟩ :=
         EndpointRectangularWireReplacement ε H L R hε hH hLx hRx hLy hRy
