@@ -838,6 +838,20 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
       hΓ_noTriple, hΓ_transverse, hΓ_unique⟩ :=
         EndpointRectangularWireReplacement ε H L R hε hH hLx hRx hLy hRy
           hLinj hRinj horder
+    have hM_rect :
+        ∀ i : κ,
+          M i ∈
+            {p : EuclideanSpace ℝ (Fin 2) |
+              -ε ≤ p 0 ∧ p 0 ≤ ε ∧ -H ≤ p 1 ∧ p 1 ≤ H} := by
+      intro i
+      have hx := (hM_coord i).1
+      have hy := abs_lt.mp (hM_coord i).2
+      exact ⟨by linarith [hx, hε], by linarith [hx, hε],
+        by linarith, by linarith⟩
+    have hM_ball0 : ∀ i : κ, M i ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r :=
+      fun i => hrect_ball0 (hM_rect i)
+    have hM_world_ball : ∀ i : κ, toWorld (M i) ∈ Metric.ball z r :=
+      fun i => hframe_ball (M i) (hM_ball0 i)
     have hΓ_carrier_ball0 :
         ∀ i : κ, (Γ i).carrier ⊆ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r := by
       intro i p hp
@@ -872,48 +886,297 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
           hframe_closedBall hframe_ball hframe_segment hframe_openSegment
           hframe_reflect hΓ_basic_ball hΓ_noShared hΓ_noTriple hΓ_transverse
           hΓ_unique
-    have chord_dependent_rectangular_splice :
-      ∃ Ξ : κ → PolygonalArc,
-        (∀ i : κ,
+    have hΩ_vertices :
+        ∀ i : κ,
+          (Ω i).vertices = [toWorld (L i), toWorld (M i), toWorld (R i)] := by
+      intro i
+      calc
+        (Ω i).vertices = (Γ i).vertices.map toWorld := (hΩ_transported i).1
+        _ = [toWorld (L i), toWorld (M i), toWorld (R i)] := by
+          simp [(hΓ_basic i).1]
+    have hΩ_carrier_ball :
+        ∀ i : κ, (Ω i).carrier ⊆ Metric.ball z r := by
+      intro i p hp
+      have hp_image : p ∈ toWorld '' (Γ i).carrier := by
+        simpa [(hΩ_transported i).2.2.2.1] using hp
+      rcases hp_image with ⟨q, hq, rfl⟩
+      exact hframe_ball q (hΓ_carrier_ball0 i hq)
+    have segment_left_subsegment_open :
+        ∀ {A B C p : EuclideanSpace ℝ (Fin 2)},
+          C ∈ openSegment ℝ A B →
+            p ∈ segment ℝ A C →
+              p ≠ A →
+                p ∈ openSegment ℝ A B := by
+      intro A B C p hC hp hp_ne
+      rw [openSegment_eq_image_lineMap] at hC
+      rcases hC with ⟨t, ht, htC⟩
+      rw [segment_eq_image_lineMap] at hp
+      rcases hp with ⟨s, hs, hsp⟩
+      have hs_pos : 0 < s := by
+        refine lt_of_le_of_ne hs.1 ?_
+        intro hs_zero
+        apply hp_ne
+        rw [← hs_zero] at hsp
+        simpa using hsp.symm
+      rw [openSegment_eq_image_lineMap]
+      refine ⟨s * t, ⟨mul_pos hs_pos ht.1, ?_⟩, ?_⟩
+      · nlinarith [hs.2, ht.1, ht.2]
+      · apply PiLp.ext
+        intro k
+        have hCcoord := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q k) htC
+        have hpcoord := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q k) hsp
+        simp [AffineMap.lineMap_apply_module] at hCcoord hpcoord ⊢
+        nlinarith
+    have segment_right_subsegment_open :
+        ∀ {A B C p : EuclideanSpace ℝ (Fin 2)},
+          C ∈ openSegment ℝ A B →
+            p ∈ segment ℝ C B →
+              p ≠ B →
+                p ∈ openSegment ℝ A B := by
+      intro A B C p hC hp hp_ne
+      rw [openSegment_eq_image_lineMap] at hC
+      rcases hC with ⟨t, ht, htC⟩
+      rw [segment_eq_image_lineMap] at hp
+      rcases hp with ⟨s, hs, hsp⟩
+      have hs_lt_one : s < 1 := by
+        refine lt_of_le_of_ne hs.2 ?_
+        intro hs_one
+        apply hp_ne
+        rw [hs_one] at hsp
+        simpa using hsp.symm
+      rw [openSegment_eq_image_lineMap]
+      refine ⟨t + s * (1 - t), ⟨?_, ?_⟩, ?_⟩
+      · nlinarith [hs.1, ht.1, ht.2]
+      · nlinarith [hs.1, hs_lt_one, ht.1, ht.2]
+      · apply PiLp.ext
+        intro k
+        have hCcoord := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q k) htC
+        have hpcoord := congrArg (fun q : EuclideanSpace ℝ (Fin 2) => q k) hsp
+        simp [AffineMap.lineMap_apply_module] at hCcoord hpcoord ⊢
+        nlinarith
+    let Ξ : κ → PolygonalArc := fun i =>
+      if hforward :
+          u i = toWorld (point (-(α i)) (-(m i * α i))) ∧
+            v i = toWorld (point (β i) (m i * β i)) then
+        { vertices := [u i, toWorld (L i), toWorld (M i), toWorld (R i), v i]
+          length_ge_two := by norm_num
+          source := u i
+          target := v i
+          source_eq_head := by simp
+          target_eq_last := by simp
+          carrier :=
+            {p | ∃ n : ℕ,
+              ∃ hn :
+                n + 1 < [u i, toWorld (L i), toWorld (M i), toWorld (R i), v i].length,
+                p ∈ segment ℝ
+                  [u i, toWorld (L i), toWorld (M i), toWorld (R i), v i][n]
+                  [u i, toWorld (L i), toWorld (M i), toWorld (R i), v i][n + 1]}
+          relativeInterior :=
+            {p | ∃ n : ℕ,
+              ∃ hn :
+                n + 1 < [u i, toWorld (L i), toWorld (M i), toWorld (R i), v i].length,
+                p ∈ segment ℝ
+                  [u i, toWorld (L i), toWorld (M i), toWorld (R i), v i][n]
+                  [u i, toWorld (L i), toWorld (M i), toWorld (R i), v i][n + 1]} \
+              ({u i, v i} : Set (EuclideanSpace ℝ (Fin 2)))
+          carrier_eq := by rfl
+          relativeInterior_eq := by rfl
+          simple_vertices := by
+            sorry
+          segment_intersections := by
+            sorry
+          vertices_avoid_nonincident_interiors := by
+            sorry }
+      else
+        { vertices := [u i, toWorld (R i), toWorld (M i), toWorld (L i), v i]
+          length_ge_two := by norm_num
+          source := u i
+          target := v i
+          source_eq_head := by simp
+          target_eq_last := by simp
+          carrier :=
+            {p | ∃ n : ℕ,
+              ∃ hn :
+                n + 1 < [u i, toWorld (R i), toWorld (M i), toWorld (L i), v i].length,
+                p ∈ segment ℝ
+                  [u i, toWorld (R i), toWorld (M i), toWorld (L i), v i][n]
+                  [u i, toWorld (R i), toWorld (M i), toWorld (L i), v i][n + 1]}
+          relativeInterior :=
+            {p | ∃ n : ℕ,
+              ∃ hn :
+                n + 1 < [u i, toWorld (R i), toWorld (M i), toWorld (L i), v i].length,
+                p ∈ segment ℝ
+                  [u i, toWorld (R i), toWorld (M i), toWorld (L i), v i][n]
+                  [u i, toWorld (R i), toWorld (M i), toWorld (L i), v i][n + 1]} \
+              ({u i, v i} : Set (EuclideanSpace ℝ (Fin 2)))
+          carrier_eq := by rfl
+          relativeInterior_eq := by rfl
+          simple_vertices := by
+            sorry
+          segment_intersections := by
+            sorry
+          vertices_avoid_nonincident_interiors := by
+            sorry }
+    have hΞbasic :
+        ∀ i : κ,
           (Ξ i).source = u i ∧
             (Ξ i).target = v i ∧
               (Ξ i).carrier ⊆ Metric.closedBall z r ∧
-                (Ξ i).relativeInterior ⊆ Metric.ball z r) ∧
-          (∀ ⦃i j : κ⦄,
-            i ≠ j →
-              ¬ ∃ m n : ℕ,
-                ∃ (hm : m + 1 < (Ξ i).vertices.length)
-                  (hn : n + 1 < (Ξ j).vertices.length),
-                  ∃ p q : EuclideanSpace ℝ (Fin 2),
-                    p ≠ q ∧
-                      segment ℝ p q ⊆
-                        segment ℝ (Ξ i).vertices[m] (Ξ i).vertices[m + 1] ∩
-                          segment ℝ (Ξ j).vertices[n] (Ξ j).vertices[n + 1]) ∧
-            (∀ ⦃i j k : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
-              i ≠ j → i ≠ k → j ≠ k →
-                p ∈ (Ξ i).relativeInterior →
-                  p ∈ (Ξ j).relativeInterior →
-                    p ∈ (Ξ k).relativeInterior → False) ∧
-              (∀ ⦃i j : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
-                i ≠ j →
-                  p ∈ (Ξ i).relativeInterior →
-                    p ∈ (Ξ j).relativeInterior →
-                      ∃ m n : ℕ,
-                        ∃ (hm : m + 1 < (Ξ i).vertices.length)
-                          (hn : n + 1 < (Ξ j).vertices.length),
-                          p ∈ segment ℝ (Ξ i).vertices[m] (Ξ i).vertices[m + 1] ∧
-                            p ∈ segment ℝ (Ξ j).vertices[n] (Ξ j).vertices[n + 1] ∧
-                              ¬ ∃ t : ℝ,
-                                (Ξ j).vertices[n + 1] - (Ξ j).vertices[n] =
-                                  t • ((Ξ i).vertices[m + 1] - (Ξ i).vertices[m])) ∧
-                (∀ ⦃i j : κ⦄ ⦃p q : EuclideanSpace ℝ (Fin 2)⦄,
-                  i ≠ j →
-                    p ∈ (Ξ i).relativeInterior →
-                      p ∈ (Ξ j).relativeInterior →
-                        q ∈ (Ξ i).relativeInterior →
-                          q ∈ (Ξ j).relativeInterior →
-                            p = q) := by
+                (Ξ i).relativeInterior ⊆ Metric.ball z r := by
+      intro i
+      by_cases hforward :
+          u i = toWorld (point (-(α i)) (-(m i * α i))) ∧
+            v i = toWorld (point (β i) (m i * β i))
+      · refine ⟨by simp [Ξ, hforward], by simp [Ξ, hforward], ?_, ?_⟩
+        · intro p hp
+          simp [Ξ, hforward] at hp
+          rcases hp with ⟨n, hn, hpseg⟩
+          have hn_cases : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 := by
+            omega
+          have hL_closed : toWorld (L i) ∈ Metric.closedBall z r := by
+            rw [Metric.mem_closedBall]
+            exact le_of_lt (by simpa [Metric.mem_ball] using hL_world_ball i)
+          have hM_closed : toWorld (M i) ∈ Metric.closedBall z r := by
+            rw [Metric.mem_closedBall]
+            exact le_of_lt (by simpa [Metric.mem_ball] using hM_world_ball i)
+          have hR_closed : toWorld (R i) ∈ Metric.closedBall z r := by
+            rw [Metric.mem_closedBall]
+            exact le_of_lt (by simpa [Metric.mem_ball] using hR_world_ball i)
+          rcases hn_cases with rfl | rfl | rfl | rfl
+          · exact (convex_closedBall z r).segment_subset (hu_closed i) hL_closed
+              (by simpa [hforward.1] using hpseg)
+          · exact (convex_closedBall z r).segment_subset hL_closed hM_closed
+              (by simpa using hpseg)
+          · exact (convex_closedBall z r).segment_subset hM_closed hR_closed
+              (by simpa using hpseg)
+          · exact (convex_closedBall z r).segment_subset hR_closed (hv_closed i)
+              (by simpa [hforward.2] using hpseg)
+        · intro p hp
+          simp [Ξ, hforward] at hp
+          rcases hp with ⟨⟨n, hn, hpseg⟩, hpnot⟩
+          have hn_cases : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 := by
+            omega
+          rcases hn_cases with rfl | rfl | rfl | rfl
+          · have hpopen :
+                p ∈ openSegment ℝ (u i) (v i) :=
+              segment_left_subsegment_open (hside_world_open i).1
+                (by simpa [hforward.1] using hpseg)
+                (by simpa [hforward.1] using hpnot.1)
+            exact huv_open_ball i hpopen
+          · have hpΩ : p ∈ (Ω i).carrier := by
+              rw [(Ω i).carrier_eq]
+              refine ⟨0, ?_, ?_⟩
+              · simpa [hΩ_vertices i]
+              · simpa [hΩ_vertices i] using hpseg
+            exact hΩ_carrier_ball i hpΩ
+          · have hpΩ : p ∈ (Ω i).carrier := by
+              rw [(Ω i).carrier_eq]
+              refine ⟨1, ?_, ?_⟩
+              · simpa [hΩ_vertices i]
+              · simpa [hΩ_vertices i] using hpseg
+            exact hΩ_carrier_ball i hpΩ
+          · have hpopen :
+                p ∈ openSegment ℝ (u i) (v i) :=
+              segment_right_subsegment_open (hside_world_open i).2
+                (by simpa [hforward.2] using hpseg)
+                (by simpa [hforward.2] using hpnot.2)
+            exact huv_open_ball i hpopen
+      · refine ⟨by simp [Ξ, hforward], by simp [Ξ, hforward], ?_, ?_⟩
+        · intro p hp
+          simp [Ξ, hforward] at hp
+          rcases hp with ⟨n, hn, hpseg⟩
+          have hn_cases : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 := by
+            omega
+          have hL_closed : toWorld (L i) ∈ Metric.closedBall z r := by
+            rw [Metric.mem_closedBall]
+            exact le_of_lt (by simpa [Metric.mem_ball] using hL_world_ball i)
+          have hM_closed : toWorld (M i) ∈ Metric.closedBall z r := by
+            rw [Metric.mem_closedBall]
+            exact le_of_lt (by simpa [Metric.mem_ball] using hM_world_ball i)
+          have hR_closed : toWorld (R i) ∈ Metric.closedBall z r := by
+            rw [Metric.mem_closedBall]
+            exact le_of_lt (by simpa [Metric.mem_ball] using hR_world_ball i)
+          rcases hn_cases with rfl | rfl | rfl | rfl
+          · exact (convex_closedBall z r).segment_subset (hu_closed i) hR_closed
+              (by simpa using hpseg)
+          · exact (convex_closedBall z r).segment_subset hR_closed hM_closed
+              (by simpa using hpseg)
+          · exact (convex_closedBall z r).segment_subset hM_closed hL_closed
+              (by simpa using hpseg)
+          · exact (convex_closedBall z r).segment_subset hL_closed (hv_closed i)
+              (by simpa using hpseg)
+        · intro p hp
+          simp [Ξ, hforward] at hp
+          rcases hp with ⟨⟨n, hn, hpseg⟩, hpnot⟩
+          have hn_cases : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 := by
+            omega
+          rcases hn_cases with rfl | rfl | rfl | rfl
+          · have hpopen :
+                p ∈ openSegment ℝ (u i) (v i) :=
+              segment_left_subsegment_open (hside_world_open i).2
+                (by simpa using hpseg)
+                (by simpa using hpnot.1)
+            exact huv_open_ball i hpopen
+          · have hpΩ : p ∈ (Ω i).carrier := by
+              rw [(Ω i).carrier_eq]
+              refine ⟨1, ?_, ?_⟩
+              · simpa [hΩ_vertices i]
+              · rw [segment_symm]
+                simpa [hΩ_vertices i] using hpseg
+            exact hΩ_carrier_ball i hpΩ
+          · have hpΩ : p ∈ (Ω i).carrier := by
+              rw [(Ω i).carrier_eq]
+              refine ⟨0, ?_, ?_⟩
+              · simpa [hΩ_vertices i]
+              · rw [segment_symm]
+                simpa [hΩ_vertices i] using hpseg
+            exact hΩ_carrier_ball i hpΩ
+          · have hpopen :
+                p ∈ openSegment ℝ (u i) (v i) :=
+              segment_right_subsegment_open (hside_world_open i).1
+                (by simpa using hpseg)
+                (by simpa using hpnot.2)
+            exact huv_open_ball i hpopen
+    have hΞnoShared :
+        ∀ ⦃i j : κ⦄,
+          i ≠ j →
+            ¬ ∃ m n : ℕ,
+              ∃ (hm : m + 1 < (Ξ i).vertices.length)
+                (hn : n + 1 < (Ξ j).vertices.length),
+                ∃ p q : EuclideanSpace ℝ (Fin 2),
+                  p ≠ q ∧
+                    segment ℝ p q ⊆
+                      segment ℝ (Ξ i).vertices[m] (Ξ i).vertices[m + 1] ∩
+                        segment ℝ (Ξ j).vertices[n] (Ξ j).vertices[n + 1] := by
       sorry
-    rcases chord_dependent_rectangular_splice with
-      ⟨Ξ, hΞbasic, hΞnoShared, hΞnoTriple, hΞtransverse, hΞunique⟩
+    have hΞnoTriple :
+        ∀ ⦃i j k : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+          i ≠ j → i ≠ k → j ≠ k →
+            p ∈ (Ξ i).relativeInterior →
+              p ∈ (Ξ j).relativeInterior →
+                p ∈ (Ξ k).relativeInterior → False := by
+      sorry
+    have hΞtransverse :
+        ∀ ⦃i j : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+          i ≠ j →
+            p ∈ (Ξ i).relativeInterior →
+              p ∈ (Ξ j).relativeInterior →
+                ∃ m n : ℕ,
+                  ∃ (hm : m + 1 < (Ξ i).vertices.length)
+                    (hn : n + 1 < (Ξ j).vertices.length),
+                    p ∈ segment ℝ (Ξ i).vertices[m] (Ξ i).vertices[m + 1] ∧
+                      p ∈ segment ℝ (Ξ j).vertices[n] (Ξ j).vertices[n + 1] ∧
+                        ¬ ∃ t : ℝ,
+                          (Ξ j).vertices[n + 1] - (Ξ j).vertices[n] =
+                            t • ((Ξ i).vertices[m + 1] - (Ξ i).vertices[m]) := by
+      sorry
+    have hΞunique :
+        ∀ ⦃i j : κ⦄ ⦃p q : EuclideanSpace ℝ (Fin 2)⦄,
+          i ≠ j →
+            p ∈ (Ξ i).relativeInterior →
+              p ∈ (Ξ j).relativeInterior →
+                q ∈ (Ξ i).relativeInterior →
+                  q ∈ (Ξ j).relativeInterior →
+                    p = q := by
+      sorry
     exact ⟨Ξ, huv_boundary, hΞbasic, hΞnoShared, hΞnoTriple, hΞtransverse, hΞunique⟩
