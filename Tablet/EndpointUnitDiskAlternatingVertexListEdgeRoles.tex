@@ -1,0 +1,45 @@
+\begin{helper}[Edge roles in an alternating vertex list]
+Let \(A,B\in\mathbb R^2\).  Let \(J\) be a finite list of labels, and
+let each label \(x\in J\) carry a nonempty finite vertex block \(W_x\).
+Form the alternating list
+\[
+  V=A :: \bigl(\operatorname{flatten}(W_x:x\in J)\mathbin{++}[B]\bigr),
+\]
+as in \(\noderef{EndpointUnitDiskAlternatingVertexList}\).  If \(p\)
+lies on the edge from \(V_m\) to \(V_{m+1}\), then one of the following
+list-position descriptions is available: \(J\) is empty and
+\(p\in[A,B]\); \(p\) lies on the initial edge from \(A\) to the first
+point of the first block; \(p\) lies on a consecutive edge inside one
+block; \(p\) lies on the bridge from the last point of one block to the
+first point of the next block; or \(p\) lies on the terminal edge from the
+last point of the last block to \(B\).
+\end{helper}
+\begin{proof}
+Unfold the alternating list from
+\(\noderef{EndpointUnitDiskAlternatingVertexList}\).  It is the point
+\(A\), followed by the flattened block list, followed by \(B\).  We prove
+the corresponding classification by induction on the label list \(J\).
+
+First classify edges in the tail
+\(\operatorname{flatten}(W_x:x\in J)\mathbin{++}[B]\).  If \(J\) is
+empty, this tail is the one-point list \([B]\), so it has no edge.  If
+\(J=x::J'\), write \(W_x\) for the first nonempty block.  An edge of the
+tail either has both endpoints before the end of \(W_x\), in which case
+it is a consecutive edge inside \(W_x\); or its first endpoint is the last
+point of \(W_x\).  In the latter case, if \(J'\) is empty then the second
+endpoint is \(B\), giving the terminal role.  If \(J'=y::J''\), then the
+second endpoint is the first point of \(W_y\), giving the bridge role from
+\(W_x\) to \(W_y\).  The only remaining case is that the edge begins after
+\(W_x\); subtracting \(|W_x|\) from both indices turns it into an edge of
+the tail built from \(J'\), so the induction hypothesis applies.  Prefixing
+the discarded label \(x\) to the list prefix in the resulting role gives
+the same role for the original list.
+
+Now return to the full alternating list.  If \(J\) is empty, the full list
+is \([A,B]\), so its only edge is \([A,B]\).  If \(J=x::J'\), the edge
+with \(m=0\) joins \(A\) to the first point of the nonempty block \(W_x\),
+so it has the initial role.  Every edge with \(m>0\) is an edge of the
+tail after deleting the leading \(A\); the tail classification just proved
+therefore gives respectively the inside-block, bridge, or terminal role.
+These are the alternatives in the statement.
+\end{proof}

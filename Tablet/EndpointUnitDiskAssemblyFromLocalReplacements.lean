@@ -9,6 +9,7 @@ import Tablet.EndpointUnitMultiplePointDisks
 import Tablet.EndpointUnitDiskOrderedCutSeparation
 import Tablet.EndpointUnitDiskChordSubsegmentUnitContainment
 import Tablet.PolygonalArcVertexMemCarrier
+import Tablet.EndpointUnitDiskAlternatingVertexListEdgeRoles
 
 set_option maxHeartbeats 800000
 
@@ -542,6 +543,134 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
         (List.getElem_mem (l := assembledVertices i) hm)
     exact (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1).segment_subset
       hleft hright
+  have hassembledEdgeUnitOpenContainment :
+      ∀ i ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        p ∈ assembledEdgeSet i → p ≠ a i → p ≠ b i →
+          p ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
+    intro i p hp hpA hpB
+    rcases hp with ⟨m, hm, hpm⟩
+    have hblock_nonempty :
+        ∀ t ∈ (centerParams i).attach,
+          0 < ((localArcAtParam i t).vertices).length := by
+      intro t _ht
+      have hlen := (localArcAtParam i t).length_ge_two
+      omega
+    have hroles :=
+      EndpointUnitDiskAlternatingVertexListEdgeRoles
+        (A := a i) (B := b i)
+        (items := (centerParams i).attach)
+        (block := fun t => (localArcAtParam i t).vertices)
+        hblock_nonempty
+        (m := m)
+        (hm := by simpa [assembledVertices, orderedLocalVertexBlocks] using hm)
+        (p := p)
+        (hp := by simpa [assembledVertices, orderedLocalVertexBlocks] using hpm)
+    rcases hroles with hnodisks | hroles
+    · rcases hnodisks with ⟨_hitems, hpAB⟩
+      exact (hchordSubsegmentUnitContainment i
+        (left_mem_segment ℝ (a i) (b i))
+        (right_mem_segment ℝ (a i) (b i))).2 hpAB hpA hpB
+    rcases hroles with hinitial | hroles
+    · rcases hinitial with ⟨t, _ts, X, _hitems, hhead, hpAX⟩
+      have hsource_entry :
+          (localArcAtParam i t).vertices.head? = some (entryPoint i t) := by
+        have hsource := (localArcAtParam i t).source_eq_head
+        rw [(hlocalArcAtParam_props i t).1] at hsource
+        exact hsource
+      have hX : X = entryPoint i t := by
+        exact (Option.some.inj (hsource_entry.symm.trans hhead)).symm
+      have hentry_segment :
+          entryPoint i t ∈ segment ℝ (a i) (b i) := by
+        have hmem :
+            entryPoint i t ∈
+              Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) ∩
+                segment ℝ (a i) (b i) := by
+          rw [(hentry_exit_local i t).2.2.2.2]
+          exact left_mem_segment ℝ (entryPoint i t) (exitPoint i t)
+        exact hmem.2
+      exact (hchordSubsegmentUnitContainment i
+        (left_mem_segment ℝ (a i) (b i)) hentry_segment).2
+          (by simpa [hX] using hpAX) hpA hpB
+    rcases hroles with hlocal | hroles
+    · rcases hlocal with ⟨_pre, t, _post, k, hk, _hitems, hplocal⟩
+      have hp_carrier : p ∈ (localArcAtParam i t).carrier := by
+        rw [(localArcAtParam i t).carrier_eq]
+        exact ⟨k, hk, hplocal⟩
+      exact hclosed (centerOfParam i t) (hcenterOfParam_T i t)
+        ((hlocalArcAtParam_props i t).2.2.1 hp_carrier)
+    rcases hroles with hbridge | hterminal
+    · rcases hbridge with ⟨pre, t1, t2, post, X, Y, hitems, hlast, hhead, hpXY⟩
+      have hlast_exit :
+          (localArcAtParam i t1).vertices.getLast? = some (exitPoint i t1) := by
+        have htarget := (localArcAtParam i t1).target_eq_last
+        rw [(hlocalArcAtParam_props i t1).2.1] at htarget
+        exact htarget
+      have hX : X = exitPoint i t1 := by
+        exact (Option.some.inj (hlast_exit.symm.trans hlast)).symm
+      have hhead_entry :
+          (localArcAtParam i t2).vertices.head? = some (entryPoint i t2) := by
+        have hsource := (localArcAtParam i t2).source_eq_head
+        rw [(hlocalArcAtParam_props i t2).1] at hsource
+        exact hsource
+      have hY : Y = entryPoint i t2 := by
+        exact (Option.some.inj (hhead_entry.symm.trans hhead)).symm
+      have ht12 : t1.1 < t2.1 := by
+        have hmap :=
+          congrArg
+            (List.map (fun t : {t : ℝ // t ∈ centerParams i} => t.1)) hitems
+        have hlist_eq : centerParams i =
+            pre.map (fun t : {t : ℝ // t ∈ centerParams i} => t.1) ++
+              t1.1 :: t2.1 ::
+                post.map (fun t : {t : ℝ // t ∈ centerParams i} => t.1) := by
+          simpa using hmap
+        let n := (pre.map (fun t : {t : ℝ // t ∈ centerParams i} => t.1)).length
+        let v1 : ℝ := t1.1
+        let v2 : ℝ := t2.1
+        have hn1 : n < (centerParams i).length := by
+          rw [hlist_eq]
+          simp [n]
+        have hn2 : n + 1 < (centerParams i).length := by
+          rw [hlist_eq]
+          simp [n]
+        have hget1_opt : (centerParams i)[n]? = some v1 := by
+          rw [hlist_eq]
+          simp [n, v1]
+        have hget2_opt : (centerParams i)[n + 1]? = some v2 := by
+          rw [hlist_eq]
+          simp [n, v2]
+        have hget1 : (centerParams i).get ⟨n, hn1⟩ = t1.1 := by
+          have hsome := List.getElem?_eq_getElem hn1
+          exact Option.some.inj (hsome.symm.trans (by simpa [v1] using hget1_opt))
+        have hget2 : (centerParams i).get ⟨n + 1, hn2⟩ = t2.1 := by
+          have hsome := List.getElem?_eq_getElem hn2
+          exact Option.some.inj (hsome.symm.trans (by simpa [v2] using hget2_opt))
+        have hlt :=
+          hcenterParams_sorted i
+            (show (⟨n, hn1⟩ : Fin (centerParams i).length) < ⟨n + 1, hn2⟩ by
+              simp)
+        rwa [hget1, hget2] at hlt
+      exact (horderedOutsideGapUnitContainment i t1 t2 ht12).2
+        (by simpa [hX, hY] using hpXY) hpA hpB
+    · rcases hterminal with ⟨_pre, t, X, _hitems, hlast, hpXB⟩
+      have hlast_exit :
+          (localArcAtParam i t).vertices.getLast? = some (exitPoint i t) := by
+        have htarget := (localArcAtParam i t).target_eq_last
+        rw [(hlocalArcAtParam_props i t).2.1] at htarget
+        exact htarget
+      have hX : X = exitPoint i t := by
+        exact (Option.some.inj (hlast_exit.symm.trans hlast)).symm
+      have hexit_segment :
+          exitPoint i t ∈ segment ℝ (a i) (b i) := by
+        have hmem :
+            exitPoint i t ∈
+              Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) ∩
+                segment ℝ (a i) (b i) := by
+          rw [(hentry_exit_local i t).2.2.2.2]
+          exact right_mem_segment ℝ (entryPoint i t) (exitPoint i t)
+        exact hmem.2
+      exact (hchordSubsegmentUnitContainment i hexit_segment
+        (right_mem_segment ℝ (a i) (b i))).2
+          (by simpa [hX] using hpXB) hpA hpB
   have hfixedChordArcConstruction :
       ∀ i,
         (assembledVertices i).Nodup →

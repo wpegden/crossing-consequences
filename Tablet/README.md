@@ -34,6 +34,7 @@
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |
 | EndpointUnitDiskAlternatingVertexListArc | proof | Alternating vertex list gives a polygonal arc | closed |
+| EndpointUnitDiskAlternatingVertexListEdgeRoles | proof | Edge roles in an alternating vertex list | closed |
 | EndpointUnitDiskAssemblyFromLocalReplacements | proof | Finite assembly from local multiple-point replacements | open |
 | EndpointUnitDiskChordCenterParameterList | proof | Ordered parameters for disk centers on a chord | closed |
 | EndpointUnitDiskChordEndpointParameters | proof | Chord parameters for local disk endpoints | closed |
@@ -129,4 +130,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 74/124 closed
+**Summary:** 75/125 closed
