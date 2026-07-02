@@ -1,0 +1,46 @@
+\begin{helper}[No shared segment after adjoining separated connectors]
+Let \(\Omega_i\) be polygonal middle wires with vertices
+\((L_i,M_i,R_i)\), and let \(\Xi_i\) be obtained by adjoining two connector
+segments to \(\Omega_i\).  For each \(i\), assume either
+\[
+  \Xi_i=(u_i,L_i,M_i,R_i,v_i),\qquad u_i=A_i,\quad v_i=B_i,
+\]
+or
+\[
+  \Xi_i=(u_i,R_i,M_i,L_i,v_i),\qquad u_i=B_i,\quad v_i=A_i.
+\]
+Assume that, for distinct indices, the left connectors \([A_i,L_i]\) share
+no point with each other, the right connectors \([R_i,B_i]\) share no point
+with each other, every left connector is disjoint from every right connector,
+and connector--middle intersections are empty except for the same-index
+adjacent side endpoint.  More precisely, for \(i\ne j\),
+\([A_i,L_i]\cap[L_j,M_j]\), \([R_i,B_i]\cap[M_j,R_j]\), the left-left
+connector intersection, and the right-right connector intersection are empty,
+while \([A_i,L_i]\cap[M_j,R_j]\), \([R_i,B_i]\cap[L_j,M_j]\), and
+\([A_i,L_i]\cap[R_j,B_j]\) are empty for all indices.  If the middle family
+\(\Omega_i\) has no common nondegenerate polygonal segment between distinct
+indices, then the spliced family \(\Xi_i\) also has no common nondegenerate
+polygonal segment between distinct indices.
+\end{helper}
+\begin{proof}
+Fix distinct indices \(i,j\), and suppose for contradiction that one edge of
+\(\Xi_i\) and one edge of \(\Xi_j\) contain a common nondegenerate segment.
+Each edge of a spliced five-vertex arc is of exactly one of three types.  In
+the forward orientation, the four edges are the left connector
+\([A_i,L_i]\), the two middle edges \([L_i,M_i]\) and \([M_i,R_i]\), and the
+right connector \([R_i,B_i]\).  In the reverse orientation, the same geometric
+connector and middle edges occur in the opposite order; reversing an edge does
+not change its underlying segment.
+
+If at least one of the two chosen edges is a connector, then the assumed
+connector-separation hypotheses make the relevant intersection empty.  Thus
+no point, and hence no nondegenerate segment, can lie in that pair of edges.
+The only remaining case is that both chosen edges are middle edges.  Then,
+after possibly reindexing the two middle edges according to the orientation,
+the supposed common nondegenerate segment is a common nondegenerate segment
+of an edge of \(\Omega_i\) and an edge of \(\Omega_j\).  This contradicts the
+no-common-segment property assumed for the middle family \(\Omega\).
+
+All possible edge choices have now been covered, so no two distinct spliced
+arcs \(\Xi_i,\Xi_j\) share a nondegenerate polygonal segment.
+\end{proof}

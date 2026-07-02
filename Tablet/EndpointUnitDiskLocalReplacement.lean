@@ -1,7 +1,9 @@
 import Tablet.EndpointRectangularWireReplacement
 import Tablet.EndpointUnitChordMultiplePointControl
 import Tablet.EndpointUnitDiskLocalChordFrame
+import Tablet.EndpointUnitDiskLocalConnectorSeparation
 import Tablet.EndpointUnitDiskLocalFivePointVerticesAvoid
+import Tablet.EndpointUnitDiskLocalSpliceNoShared
 import Tablet.EndpointUnitDiskLocalTransportWireFamily
 
 open Classical
@@ -902,6 +904,13 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
         simpa [(hΩ_transported i).2.2.2.1] using hp
       rcases hp_image with ⟨q, hq, rfl⟩
       exact hframe_ball q (hΓ_carrier_ball0 i hq)
+    have hεα : ∀ i : κ, ε < α i := fun i => lt_trans hεδ (hδlt i).1
+    have hεβ : ∀ i : κ, ε < β i := fun i => lt_trans hεδ (hδlt i).2
+    obtain ⟨hsep_LL, hsep_LR, hsep_RR, hsep_L_LM, hsep_L_MR,
+      hsep_R_LM, hsep_R_MR⟩ :=
+        EndpointUnitDiskLocalConnectorSeparation toWorld m α β ε L R M
+          htoWorld_inj hframe_segment hm_inj hε hεα hεβ hLx hLy_eq hRx hRy_eq
+          (fun i => (hM_coord i).1) hLinj hRinj
     have segment_left_subsegment_open :
         ∀ {A B C p : EuclideanSpace ℝ (Fin 2)},
           C ∈ openSegment ℝ A B →
@@ -1666,7 +1675,41 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
                     segment ℝ p q ⊆
                       segment ℝ (Ξ i).vertices[m] (Ξ i).vertices[m + 1] ∩
                         segment ℝ (Ξ j).vertices[n] (Ξ j).vertices[n + 1] := by
-      sorry
+      have hΞ_orient :
+          ∀ i : κ,
+            ((Ξ i).vertices =
+                [u i, toWorld (L i), toWorld (M i), toWorld (R i), v i] ∧
+                u i = toWorld (point (-(α i)) (-(m i * α i))) ∧
+                  v i = toWorld (point (β i) (m i * β i))) ∨
+              ((Ξ i).vertices =
+                [u i, toWorld (R i), toWorld (M i), toWorld (L i), v i] ∧
+                u i = toWorld (point (β i) (m i * β i)) ∧
+                  v i = toWorld (point (-(α i)) (-(m i * α i)))) := by
+        intro i
+        by_cases hforward :
+            u i = toWorld (point (-(α i)) (-(m i * α i))) ∧
+              v i = toWorld (point (β i) (m i * β i))
+        · left
+          refine ⟨?_, hforward.1, hforward.2⟩
+          simp [Ξ, hforward]
+        · right
+          have hreverse :
+              u i = toWorld (point (β i) (m i * β i)) ∧
+                v i = toWorld (point (-(α i)) (-(m i * α i))) := by
+            rcases hframe_orient i with horient | horient
+            · exact False.elim (hforward horient)
+            · exact horient
+          refine ⟨?_, hreverse.1, hreverse.2⟩
+          simp [Ξ, hforward]
+      exact
+        EndpointUnitDiskLocalSpliceNoShared
+          (fun i : κ => toWorld (point (-(α i)) (-(m i * α i))))
+          (fun i : κ => toWorld (L i))
+          (fun i : κ => toWorld (M i))
+          (fun i : κ => toWorld (R i))
+          (fun i : κ => toWorld (point (β i) (m i * β i)))
+          u v Ω Ξ hΞ_orient hΩ_vertices hsep_LL hsep_LR hsep_RR
+          hsep_L_LM hsep_L_MR hsep_R_LM hsep_R_MR hΩ_noShared
     have hΞnoTriple :
         ∀ ⦃i j k : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
           i ≠ j → i ≠ k → j ≠ k →

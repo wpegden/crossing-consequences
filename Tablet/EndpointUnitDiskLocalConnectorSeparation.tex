@@ -1,0 +1,68 @@
+\begin{helper}[Connector pieces are separated from each other and from the middle wires]
+Work in the standard coordinates used inside one endpoint disk.  For each
+index \(i\), let the branch line have slope \(m_i\), with the slopes
+pairwise distinct.  Let \(\epsilon>0\), let
+\[
+  A_i=(-\alpha_i,-m_i\alpha_i),\qquad
+  L_i=(-\epsilon,-m_i\epsilon),\qquad
+  R_i=(\epsilon,m_i\epsilon),\qquad
+  B_i=(\beta_i,m_i\beta_i),
+\]
+where \(\epsilon<\alpha_i,\beta_i\).  Let \(M_i\) be a middle point with
+x-coordinate \(0\).  Assume the left side points \(L_i\) are pairwise
+distinct and the right side points \(R_i\) are pairwise distinct.  If
+\(T\) is an injective coordinate transport which sends each standard segment
+to the segment between its transported endpoints, then the transported left
+connectors \(T[A_i,L_i]\) for distinct indices are disjoint, the transported
+right connectors \(T[R_i,B_i]\) for distinct indices are disjoint, every
+transported left connector is disjoint from every transported right connector,
+and a transported connector for index \(i\) is disjoint from the transported
+middle edges \([T(L_j),T(M_j)]\) and \([T(M_j),T(R_j)]\) except for the
+same-index adjacent side endpoint.  In particular, for \(i\ne j\),
+\[
+  T[A_i,L_i]\cap [T(L_j),T(M_j)]=\emptyset,\qquad
+  T[R_i,B_i]\cap [T(M_j),T(R_j)]=\emptyset,
+\]
+and the two remaining connector--middle side combinations are empty for all
+indices.
+\end{helper}
+\begin{proof}
+It is enough to prove the assertions before applying \(T\), because \(T\) is
+injective and carries every standard segment onto the corresponding
+transported segment.  Indeed, if a transported point lay in two transported
+segments, the segment-image property would give two preimages in the two
+standard segments, and injectivity of \(T\) would make those preimages equal.
+
+On the left connector \([A_i,L_i]\), every point has x-coordinate at most
+\(-\epsilon\) and satisfies the line equation \(y=m_i x\).  The x-bound is
+preserved by convexity of the x-coordinate along a segment, and the line
+equation follows because both endpoints \(A_i\) and \(L_i\) satisfy it.  Thus
+if a point lay on both left connectors for distinct \(i,j\), its
+x-coordinate would be nonzero and
+\[
+  m_i x = y = m_j x,
+\]
+forcing \(m_i=m_j\), contrary to injectivity of the slope map.  The same
+argument applies to two right connectors, where every point has
+x-coordinate at least \(\epsilon\).  A left connector and a right connector
+cannot meet because their x-coordinate ranges are separated by the positive
+gap \((-\epsilon,\epsilon)\).
+
+Next compare connectors with middle edges.  A point of \([L_j,M_j]\) has
+x-coordinate at least \(-\epsilon\), while a point of \([A_i,L_i]\) has
+x-coordinate at most \(-\epsilon\).  If such a point is common, its
+x-coordinate is exactly \(-\epsilon\).  On \([A_i,L_i]\) that endpoint value
+forces the point to be \(L_i\), and on \([L_j,M_j]\) it forces the point to
+be \(L_j\).  For \(i\ne j\) this contradicts the injectivity of the left side
+points.  Similarly \([A_i,L_i]\) is disjoint from \([M_j,R_j]\), because the
+former has x-coordinate at most \(-\epsilon\) and the latter has
+x-coordinate at least \(0\).  The right-side statements are symmetric:
+\([R_i,B_i]\) is disjoint from \([L_j,M_j]\) by the ranges
+\([\epsilon,\infty)\) and \((-\infty,0]\), while a common point of
+\([R_i,B_i]\) and \([M_j,R_j]\) would have x-coordinate \(\epsilon\), hence
+would be both \(R_i\) and \(R_j\), impossible for \(i\ne j\) by injectivity
+of the right side points.
+
+Transporting these empty-intersection statements through \(T\) gives exactly
+the transported connector-separation conclusions.
+\end{proof}

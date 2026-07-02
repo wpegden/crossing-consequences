@@ -34,8 +34,10 @@
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAssemblyFromLocalReplacements | proof | Finite assembly from local multiple-point replacements | open |
 | EndpointUnitDiskLocalChordFrame | proof | Local chord frame for a multiple-point disk | closed |
+| EndpointUnitDiskLocalConnectorSeparation | proof | Connector pieces are separated from each other and from the middle wires | closed |
 | EndpointUnitDiskLocalFivePointVerticesAvoid | proof | Five monotone splice vertices avoid nonincident interiors | closed |
 | EndpointUnitDiskLocalReplacement | proof | Local replacement inside one multiple-point disk | open |
+| EndpointUnitDiskLocalSpliceNoShared | proof | No shared segment after adjoining separated connectors | closed |
 | EndpointUnitDiskLocalTransportArc | proof | Transporting a polygonal arc through the local frame | closed |
 | EndpointUnitDiskLocalTransportWireFamily | proof | Transporting the rectangular wire family | closed |
 | EndpointUnitDiskWireConstruction | proof | Endpoint-fixed polygonal filling of the unit disk | closed |
@@ -115,4 +117,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 59/110 closed
+**Summary:** 61/112 closed
