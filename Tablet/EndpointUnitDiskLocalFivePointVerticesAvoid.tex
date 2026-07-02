@@ -1,0 +1,42 @@
+\begin{helper}[Five monotone splice vertices avoid nonincident interiors]
+Let \(T:\mathbb R^2\to\mathbb R^2\) be a coordinate transport, let
+\(\lambda:\mathbb R^2\to\mathbb R\) be a coordinate function, and let
+\(P_0,P_1,P_2,P_3,P_4\in\mathbb R^2\).  Assume that whenever
+\(T(C)\in (T(A),T(B))\) and \(\lambda(A)<\lambda(B)\), one has
+\[
+  \lambda(A)<\lambda(C)<\lambda(B).
+\]
+If
+\[
+  \lambda(P_0)<\lambda(P_1)<\lambda(P_2)<\lambda(P_3)<\lambda(P_4),
+\]
+then in the five-vertex chain
+\[
+  T(P_0),T(P_1),T(P_2),T(P_3),T(P_4)
+\]
+no vertex lies in the open segment spanned by a nonincident edge of the chain.
+\end{helper}
+\begin{proof}
+Write the four edges of the chain as
+\([T(P_0),T(P_1)]\), \([T(P_1),T(P_2)]\),
+\([T(P_2),T(P_3)]\), and \([T(P_3),T(P_4)]\).
+It is enough to check a vertex \(T(P_k)\) against an edge
+\([T(P_i),T(P_{i+1})]\) with \(k\ne i\) and \(k\ne i+1\).
+
+Suppose for contradiction that
+\[
+  T(P_k)\in (T(P_i),T(P_{i+1})).
+\]
+Since the coordinates are strictly increasing along the chain, we have
+\(\lambda(P_i)<\lambda(P_{i+1})\).  The transport hypothesis applied with
+\(A=P_i\), \(B=P_{i+1}\), and \(C=P_k\) gives
+\[
+  \lambda(P_i)<\lambda(P_k)<\lambda(P_{i+1}).
+\]
+But \(k\) is not \(i\) or \(i+1\).  If \(k<i\), then strict monotonicity of
+the five listed coordinates gives \(\lambda(P_k)<\lambda(P_i)\), contradicting
+\(\lambda(P_i)<\lambda(P_k)\).  If \(k>i+1\), the same monotonicity gives
+\(\lambda(P_{i+1})<\lambda(P_k)\), contradicting
+\(\lambda(P_k)<\lambda(P_{i+1})\).  These are the only nonincident cases for a
+five-vertex chain, so no such vertex can lie in such an open segment.
+\end{proof}

@@ -1,12 +1,13 @@
 import Tablet.EndpointRectangularWireReplacement
 import Tablet.EndpointUnitChordMultiplePointControl
 import Tablet.EndpointUnitDiskLocalChordFrame
+import Tablet.EndpointUnitDiskLocalFivePointVerticesAvoid
 import Tablet.EndpointUnitDiskLocalTransportWireFamily
 
 open Classical
 noncomputable section
 
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 6400000
 
 -- [TABLET NODE: EndpointUnitDiskLocalReplacement]
 lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
@@ -1079,6 +1080,43 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
         exact (hst.not_ge (hge.trans hle)).elim
       · intro hp
         cases hp
+    have openSegment_coord_between :
+        ∀ {A B C : EuclideanSpace ℝ (Fin 2)},
+          C ∈ openSegment ℝ A B →
+            A 0 < B 0 →
+              A 0 < C 0 ∧ C 0 < B 0 := by
+      intro A B C hC hAB
+      rw [openSegment_eq_image_lineMap] at hC
+      rcases hC with ⟨t, ht, htC⟩
+      have hcoord := congrArg (fun p : EuclideanSpace ℝ (Fin 2) => p 0) htC
+      simp [AffineMap.lineMap_apply_module] at hcoord
+      constructor <;> nlinarith [ht.1, ht.2, hAB, hcoord]
+    have transported_coord_between :
+        ∀ {A B C : EuclideanSpace ℝ (Fin 2)},
+          toWorld C ∈ openSegment ℝ (toWorld A) (toWorld B) →
+            A 0 < B 0 →
+              A 0 < C 0 ∧ C 0 < B 0 := by
+      intro A B C hC hAB
+      have himage : toWorld C ∈ toWorld '' openSegment ℝ A B := by
+        simpa [hframe_openSegment A B] using hC
+      rcases himage with ⟨q, hq, hqeq⟩
+      have hqC : q = C := htoWorld_inj hqeq
+      simpa [hqC] using openSegment_coord_between hq hAB
+    have transported_neg_coord_between :
+        ∀ {A B C : EuclideanSpace ℝ (Fin 2)},
+          toWorld C ∈ openSegment ℝ (toWorld A) (toWorld B) →
+            (fun p : EuclideanSpace ℝ (Fin 2) => -p 0) A <
+              (fun p : EuclideanSpace ℝ (Fin 2) => -p 0) B →
+                (fun p : EuclideanSpace ℝ (Fin 2) => -p 0) A <
+                  (fun p : EuclideanSpace ℝ (Fin 2) => -p 0) C ∧
+                  (fun p : EuclideanSpace ℝ (Fin 2) => -p 0) C <
+                    (fun p : EuclideanSpace ℝ (Fin 2) => -p 0) B := by
+      intro A B C hC hAB
+      have hBA : B 0 < A 0 := by linarith
+      have hC' : toWorld C ∈ openSegment ℝ (toWorld B) (toWorld A) := by
+        simpa [openSegment_symm] using hC
+      have hbetween := transported_coord_between hC' hBA
+      constructor <;> linarith
     let Ξ : κ → PolygonalArc := fun i =>
       if hforward :
           u i = toWorld (point (-(α i)) (-(m i * α i))) ∧
@@ -1251,7 +1289,37 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
             · simpa [Bright, hforward.2] using h13
             · simpa [Bright, hforward.2] using h23
           vertices_avoid_nonincident_interiors := by
-            sorry }
+            let Aleft : EuclideanSpace ℝ (Fin 2) :=
+              point (-(α i)) (-(m i * α i))
+            let Bright : EuclideanSpace ℝ (Fin 2) :=
+              point (β i) (m i * β i)
+            have hεα : ε < α i := lt_trans hεδ (hδlt i).1
+            have hεβ : ε < β i := lt_trans hεδ (hδlt i).2
+            have hA0 : Aleft 0 = -α i := by simp [Aleft, point]
+            have hB0 : Bright 0 = β i := by simp [Bright, point]
+            have hA_L : Aleft 0 < (L i) 0 := by
+              linarith [hA0, hLx i, hεα]
+            have hL_M : (L i) 0 < (M i) 0 := by
+              linarith [hLx i, (hM_coord i).1, hε]
+            have hM_R : (M i) 0 < (R i) 0 := by
+              linarith [(hM_coord i).1, hRx i, hε]
+            have hR_B : (R i) 0 < Bright 0 := by
+              linarith [hRx i, hB0, hεβ]
+            have hstrict :
+                (fun p : EuclideanSpace ℝ (Fin 2) => p 0) Aleft <
+                    (fun p : EuclideanSpace ℝ (Fin 2) => p 0) (L i) ∧
+                  (fun p : EuclideanSpace ℝ (Fin 2) => p 0) (L i) <
+                    (fun p : EuclideanSpace ℝ (Fin 2) => p 0) (M i) ∧
+                    (fun p : EuclideanSpace ℝ (Fin 2) => p 0) (M i) <
+                      (fun p : EuclideanSpace ℝ (Fin 2) => p 0) (R i) ∧
+                      (fun p : EuclideanSpace ℝ (Fin 2) => p 0) (R i) <
+                        (fun p : EuclideanSpace ℝ (Fin 2) => p 0) Bright :=
+              ⟨hA_L, hL_M, hM_R, hR_B⟩
+            simpa [Aleft, Bright, hforward.1, hforward.2] using
+              EndpointUnitDiskLocalFivePointVerticesAvoid toWorld
+                (fun p : EuclideanSpace ℝ (Fin 2) => p 0)
+                Aleft (L i) (M i) (R i) Bright transported_coord_between
+                hstrict }
       else
         { vertices := [u i, toWorld (R i), toWorld (M i), toWorld (L i), v i]
           length_ge_two := by norm_num
@@ -1426,7 +1494,47 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
             · simpa [Aleft, hreverse.2, segment_symm, Set.inter_comm] using h02
             · simpa [Aleft, hreverse.2, segment_symm, Set.inter_comm] using h01
           vertices_avoid_nonincident_interiors := by
-            sorry }
+            let Aleft : EuclideanSpace ℝ (Fin 2) :=
+              point (-(α i)) (-(m i * α i))
+            let Bright : EuclideanSpace ℝ (Fin 2) :=
+              point (β i) (m i * β i)
+            have hreverse : u i = toWorld Bright ∧ v i = toWorld Aleft := by
+              rcases hframe_orient i with horient | horient
+              · exact False.elim (hforward horient)
+              · simpa [Aleft, Bright] using horient
+            have hεα : ε < α i := lt_trans hεδ (hδlt i).1
+            have hεβ : ε < β i := lt_trans hεδ (hδlt i).2
+            have hA0 : Aleft 0 = -α i := by simp [Aleft, point]
+            have hB0 : Bright 0 = β i := by simp [Bright, point]
+            have hA_L : Aleft 0 < (L i) 0 := by
+              linarith [hA0, hLx i, hεα]
+            have hL_M : (L i) 0 < (M i) 0 := by
+              linarith [hLx i, (hM_coord i).1, hε]
+            have hM_R : (M i) 0 < (R i) 0 := by
+              linarith [(hM_coord i).1, hRx i, hε]
+            have hR_B : (R i) 0 < Bright 0 := by
+              linarith [hRx i, hB0, hεβ]
+            have hstrict :
+                (fun p : EuclideanSpace ℝ (Fin 2) => -p 0) Bright <
+                    (fun p : EuclideanSpace ℝ (Fin 2) => -p 0) (R i) ∧
+                  (fun p : EuclideanSpace ℝ (Fin 2) => -p 0) (R i) <
+                    (fun p : EuclideanSpace ℝ (Fin 2) => -p 0) (M i) ∧
+                    (fun p : EuclideanSpace ℝ (Fin 2) => -p 0) (M i) <
+                      (fun p : EuclideanSpace ℝ (Fin 2) => -p 0) (L i) ∧
+                      (fun p : EuclideanSpace ℝ (Fin 2) => -p 0) (L i) <
+                        (fun p : EuclideanSpace ℝ (Fin 2) => -p 0) Aleft := by
+              constructor
+              · linarith [hR_B]
+              constructor
+              · linarith [hM_R]
+              constructor
+              · linarith [hL_M]
+              · linarith [hA_L]
+            simpa [Aleft, Bright, hreverse.1, hreverse.2] using
+              EndpointUnitDiskLocalFivePointVerticesAvoid toWorld
+                (fun p : EuclideanSpace ℝ (Fin 2) => -p 0)
+                Bright (R i) (M i) (L i) Aleft transported_neg_coord_between
+                hstrict }
     have hΞbasic :
         ∀ i : κ,
           (Ξ i).source = u i ∧
