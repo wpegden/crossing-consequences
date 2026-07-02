@@ -84,8 +84,9 @@
 | TriangleBoundaryEvenIntersections | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicPresentationTriangleGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity |
 | UnitCircle | definition | definition | closed | - | - | Preamble |
 | UnitCircleCyclicAngleArcRealization | helper | proof | closed | - | - | UnitCircle, UnitCircleCyclicAngleData |
+| UnitCircleCyclicAngleBasicOrder | helper | proof | closed | - | - | UnitCircleCyclicAngleData |
 | UnitCircleCyclicAngleData | definition | definition | closed | - | - | UnitCircle |
-| UnitCircleCyclicAngleOrder | helper | proof | open | - | - | UnitCircle, UnitCircleCyclicAngleData, UnitCircleFundamentalAngles |
+| UnitCircleCyclicAngleOrder | helper | proof | open | - | - | UnitCircle, UnitCircleCyclicAngleBasicOrder, UnitCircleCyclicAngleData, UnitCircleFundamentalAngles |
 | UnitCircleCyclicSuccessorArcs | helper | proof | closed | - | - | UnitCircle, UnitCircleCyclicAngleArcRealization, UnitCircleCyclicAngleOrder |
 | UnitCircleFundamentalAngles | helper | proof | closed | - | - | UnitCircle |
 | UnitCircleIncidenceCount | definition | definition | closed | - | - | UnitCircle |
@@ -100,4 +101,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 96 nodes | **Closed:** 45 | **Open:** 51
+**Total:** 97 nodes | **Closed:** 46 | **Open:** 51

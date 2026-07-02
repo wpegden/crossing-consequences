@@ -1,4 +1,5 @@
 import Tablet.UnitCircle
+import Tablet.UnitCircleCyclicAngleBasicOrder
 import Tablet.UnitCircleCyclicAngleData
 import Tablet.UnitCircleFundamentalAngles
 
@@ -14,4 +15,23 @@ lemma UnitCircleCyclicAngleOrder
     Nonempty (UnitCircleCyclicAngleData p S) := by
 -- BODY
   rcases UnitCircleFundamentalAngles p S hS with ⟨θ, hθ_mem, hθ_point, hθ_inj⟩
-  sorry
+  rcases UnitCircleCyclicAngleBasicOrder p S θ hθ_mem hθ_point hθ_inj hcard with
+    ⟨succ, startAngle, endAngle, hsucc_bijective, hsucc_ne, hendpoint_unique,
+      hstart_mem, hstart_point, hend_point, hend_lift, hgap_pos, hgap_short⟩
+  refine ⟨
+    { succ := succ
+      startAngle := startAngle
+      endAngle := endAngle
+      succ_bijective := hsucc_bijective
+      succ_ne := hsucc_ne
+      endpoint_unique := hendpoint_unique
+      start_mem_fundamental := hstart_mem
+      start_point := hstart_point
+      end_point := hend_point
+      end_lift := hend_lift
+      gap_pos := hgap_pos
+      gap_short := hgap_short
+      no_S_in_open_gap := ?_
+      open_gaps_disjoint := ?_ }⟩
+  · sorry
+  · sorry

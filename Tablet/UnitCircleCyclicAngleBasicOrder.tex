@@ -1,0 +1,60 @@
+\begin{helper}
+Let \(p\in\mathbb R^2\), let \(S\) be a finite set, and suppose
+\(|S|\ge 3\).  Assume that each
+\(x\in S\) has been assigned an angle \(\theta_x\in[0,2\pi)\) such that
+\[
+  x=p+(\cos\theta_x,\sin\theta_x),
+\]
+and that the map \(x\mapsto\theta_x\) is injective.  Then the elements of
+\(S\) admit a cyclic successor map \(\sigma\) and lifted endpoint angles
+\(\Theta_x\) with the following properties: \(\sigma\) is bijective,
+\(\sigma(x)\ne x\), unordered consecutive endpoint pairs determine \(x\),
+\(\Theta_x\) is either \(\theta_{\sigma(x)}\) or
+\(\theta_{\sigma(x)}+2\pi\),
+\[
+  \sigma(x)=p+(\cos\Theta_x,\sin\Theta_x),
+\]
+and
+\[
+  \theta_x<\Theta_x<\theta_x+2\pi
+\]
+for every \(x\in S\).
+\end{helper}
+\begin{proof}
+Order the finite set \(S\) by the assigned real angle \(\theta_x\).  The
+angle map is injective, so this pulled-back order is a linear order, and its
+increasing enumeration is
+\[
+  x_0,x_1,\ldots,x_{m-1},
+  \qquad
+  0\le \theta_{x_0}<\theta_{x_1}<\cdots<\theta_{x_{m-1}}<2\pi,
+\]
+where \(m=|S|\ge3\).  Define
+\(\sigma(x_i)=x_{i+1}\) for \(i<m-1\) and
+\(\sigma(x_{m-1})=x_0\).  This is the cyclic permutation of the ordered list,
+so it is bijective.  Since \(m\ge3\), adding one modulo \(m\) fixes no index;
+therefore \(\sigma(x)\ne x\) for all \(x\).
+
+Set \(\Theta_{x_i}=\theta_{x_{i+1}}\) for \(i<m-1\), and set
+\(\Theta_{x_{m-1}}=\theta_{x_0}+2\pi\).  Thus \(\Theta_x\) is exactly the
+successor's fundamental angle except in the wrap-around case, where it is that
+angle plus \(2\pi\).  The displayed coordinate equation for \(\sigma(x)\)
+follows from the assumed coordinate equation for the successor, using the
+\(2\pi\)-periodicity of sine and cosine in the wrap-around case.
+
+The inequalities are immediate from the sorted list.  If \(i<m-1\), then
+\(\theta_{x_i}<\Theta_{x_i}=\theta_{x_{i+1}}\), and
+\(\Theta_{x_i}<2\pi\le\theta_{x_i}+2\pi\).  If \(i=m-1\), then
+\(\Theta_{x_i}=\theta_{x_0}+2\pi\); since
+\(\theta_{x_0}<\theta_{x_{m-1}}\), this gives
+\(\Theta_{x_i}<\theta_{x_i}+2\pi\), while
+\(\theta_{x_i}<\Theta_{x_i}\) follows from
+\(\theta_{x_i}<2\pi\) and \(\theta_{x_0}\ge0\).
+
+Finally suppose
+\(\{x_i,\sigma(x_i)\}=\{x_j,\sigma(x_j)\}\) as unordered pairs.  Either
+\(x_i=x_j\), which gives \(i=j\), or the two ordered pairs are reversed.  In
+the reversed case, adding one twice modulo \(m\) fixes \(j\), so \(m\mid2\),
+contradicting \(m\ge3\).  Hence \(i=j\), proving unordered endpoint
+uniqueness.
+\end{proof}
