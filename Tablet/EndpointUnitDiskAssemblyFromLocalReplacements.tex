@@ -25,6 +25,12 @@ relative interior contains a point \(z\in T\) meets the local disk
 local data; a chord not passing through \(z\) misses that closed disk by
 hypothesis.  Since the disks are pairwise disjoint, the finitely many disks
 met by \(C_i\) occur in a well-defined linear order from \(a_i\) to \(b_i\).
+More explicitly, if two selected centers occur on \(C_i\) with chord
+parameters \(t_1<t_2\), then
+\(\noderef{EndpointUnitDiskOrderedCutSeparation}\) says that the exit
+parameter from the first disk is strictly smaller than the entry parameter
+into the second.  Thus the cut intervals on the chord are disjoint and
+ordered.
 
 Construct \(\Gamma_i\) by listing \(a_i\), then, in that order, the entry
 boundary point of each met disk, all vertices of the corresponding local
@@ -50,32 +56,83 @@ Every local replacement piece lies in some
 \(\overline B(z,r_z)\subset B(0,1)\).  Hence each carrier is contained in
 \(\overline B(0,1)\) and each relative interior is contained in \(B(0,1)\).
 
-It remains to compare two or three different final arcs.  Outside the local
-disks, the final arcs are unchanged chord subsegments.  By
+We shall use the following classification of points of a final relative
+interior.  Let \(p\in \Gamma_i^\circ\).  Since
+\(\noderef{PolygonalArc}\) removes only the two global endpoints of
+\(\Gamma_i\), a local entry or exit point is still a point of
+\(\Gamma_i^\circ\).  Thus \(p\) has exactly one of the following roles:
+
+\begin{itemize}
+\item \(p\) is an ordinary outside point, meaning that it lies in the
+relative interior of one of the unchanged chord-gap subsegments.  Then
+\(p\in (a_i,b_i)\) and \(p\) lies outside every selected closed disk.  This
+uses the disk-miss hypothesis for centers not on \(C_i\), the equality
+\(\overline B(z,r_z)\cap C_i=[u_{z,i},v_{z,i}]\) for centers on \(C_i\),
+and the ordered separation of the cut intervals above.
+\item \(p\) is a local interior point, meaning
+\(p\in \Xi_{z,i}^{\circ}\) for the unique selected center \(z\) whose
+local replacement arc is being traversed.  Then
+\(p\in B(z,r_z)\) by the local replacement hypotheses.
+\item \(p\) is a splice endpoint, namely one of the corresponding
+entry or exit points \(u_{z,i},v_{z,i}\).  Then
+\(p\in \partial B(z,r_z)\), \(p\in (a_i,b_i)\), and \(p\ne z\), because
+\(r_z>0\).
+\end{itemize}
+
+The third case is the only point at which one must be careful.  Suppose
+\(p\) is a splice endpoint for \(\Gamma_i\) at the disk centered at \(z\).
+If another arc has \(p\) as a local interior point in the same disk, then
+\(p\) is simultaneously on the sphere \(\partial B(z,r_z)\) and in the open
+ball \(B(z,r_z)\), impossible.  If the other local interior point lies in a
+different disk, then \(p\) belongs to two distinct selected closed disks,
+contradicting their pairwise disjointness; if the center is the same, then
+sphere versus open ball gives the contradiction.  If the other arc
+contributes an outside point or another splice endpoint, then
+\(p\) lies on a second chord.  When \(z\) is not on that chord, the disk-miss
+hypothesis directly forbids a point of \(\overline B(z,r_z)\) on the chord.
+When the second chord is also incident with \(z\), the pair-only hypothesis
+applies to the two distinct chords through \(p\) inside
+\(\overline B(z,r_z)\) and forces \(p=z\), again contradicting
+\(p\in\partial B(z,r_z)\) and \(r_z>0\).  Hence a splice endpoint of
+\(\Gamma_i\) is not a relative-interior point of any distinct \(\Gamma_j\).
+The only outside/local contact at such a point is the intended adjacent-piece
+contact within the single arc \(\Gamma_i\) itself.
+
+It remains to compare two or three different final arcs away from splice
+endpoints.  For two distinct arcs, a common relative-interior point is now
+either outside/outside or local/local.  In the outside/outside case the point
+lies on the two original open chords and outside all selected disks; by
 \(\noderef{EndpointUnitChordMultiplePointControl}\), distinct unit-circle
 chords share no nondegenerate segment, a pair of open chords has at most one
-common point, and any common point of two open chords is transverse.  If an
-outside chord piece met a local piece inside \(\overline B(z,r_z)\), then the
-local piece lies in that disk; the chord either is not incident with \(z\), in
-which case it misses the disk, or is incident with \(z\), in which case the
-disk-intersection part of that chord was removed and replaced by its own local
-arc.  Thus no new mixed intersection is created.
+common point, and any common point of two open chords is transverse.  In the
+local/local case, the two local relative-interior points lie in selected
+closed disks; \(\noderef{EndpointUnitDiskLocalPiecesSameCenter}\) reduces
+them to one disk, and then the coherent local family hypotheses at that
+center give no shared nondegenerate local segment, transversality of any
+pairwise relative-interior intersection, and uniqueness of such an
+intersection for that incident pair.  Moreover, a fixed pair of original
+open chords has at most one common point by
+\(\noderef{EndpointUnitChordMultiplePointControl}\).  Therefore, if the
+pair uses a common selected disk \(z\), there is no additional outside
+chord-intersection point for the same pair; and if it does not use such a
+disk, the outside/outside case supplies at most one point.  Since a mixed
+outside/local point would be both outside every selected closed disk and
+inside one selected disk, it cannot occur.  Therefore each pair of final
+relative interiors has at most one common point and every such point is
+transverse, and no two final arcs share a nondegenerate polygonal segment:
+an interior point of a shared nondegenerate segment would fall into one of
+the two cases just handled.
 
-For a fixed pair \(i\ne j\), the original open chords have at most one common
-point.  If that point is not in \(T\), it lies outside every local disk and is
-left unchanged.  If it is \(z\in T\), then both branches use the local data in
-the single disk centered at \(z\), and the hypotheses give at most one
-relative-interior intersection there, transverse and with no shared
-nondegenerate segment.  Pairwise disjointness of the disks prevents the same
-pair from acquiring intersections in any other disk.  Therefore each pair of
-final relative interiors has at most one common point and every such point is
-transverse.
-
-Finally, any triple relative-interior point would either lie outside all
-local disks, contradicting the definition of \(T\) as containing every
-triple open-chord point, or lie in one local disk.  In the latter case, any
-arc not incident with that disk center misses the disk, while the incident
-arcs are governed by the local no-triple hypothesis.  Hence no three final
-relative interiors meet.  The same case division proves that no two final
-arcs share a nondegenerate polygonal segment.
+Finally consider three distinct final arcs.  A triple point cannot involve a
+splice endpoint by the preceding paragraph.  If all three occurrences are
+ordinary outside points, then the point lies in the open unit disk on the
+relative interiors of three distinct original chords.  By
+\(\noderef{EndpointUnitDiskTriplePointInChosenDisk}\) it must lie in one of
+the selected closed disks, contradicting the outside classification.  If at
+least one occurrence is local and at least one is outside, the outside
+classification says the point is outside every selected closed disk, while
+the local classification puts it in one.  If all three occurrences are local,
+\(\noderef{EndpointUnitDiskLocalPiecesSameCenter}\) first puts the relevant
+local pieces in one disk, and the local no-triple hypothesis at that center
+applies.  Hence no three final relative interiors meet.
 \end{proof}
