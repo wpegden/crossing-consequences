@@ -52,6 +52,7 @@
 | EndpointUnitDiskLocalTransportArc | proof | Transporting a polygonal arc through the local frame | closed |
 | EndpointUnitDiskLocalTransportWireFamily | proof | Transporting the rectangular wire family | closed |
 | EndpointUnitDiskOrderedCutSeparation | proof | Ordered separation of two disk cuts on one chord | closed |
+| EndpointUnitDiskOrderedGapDiskIntersections | proof | Ordered outside gap meets neighboring disks only at splice endpoints | closed |
 | EndpointUnitDiskTriplePointInChosenDisk | proof | Triple chord points lie in their selected disk | closed |
 | EndpointUnitDiskWireConstruction | proof | Endpoint-fixed polygonal filling of the unit disk | closed |
 | EndpointUnitMultiplePointDisks | proof | Isolating the multiple chord-intersection points | closed |
@@ -131,4 +132,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 76/126 closed
+**Summary:** 77/127 closed

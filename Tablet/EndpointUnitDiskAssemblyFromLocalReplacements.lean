@@ -11,6 +11,7 @@ import Tablet.EndpointUnitDiskChordSubsegmentUnitContainment
 import Tablet.PolygonalArcVertexMemCarrier
 import Tablet.EndpointUnitDiskAlternatingVertexListEdgeRoles
 import Tablet.EndpointUnitDiskAlternatingVertexListNodup
+import Tablet.EndpointUnitDiskOrderedGapDiskIntersections
 
 set_option maxHeartbeats 800000
 
@@ -454,6 +455,39 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
       rw [hentry]
       exact openSegment_subset_segment ℝ (a i) (b i) hsEntry_open
     exact hchordSubsegmentUnitContainment i hexit_segment hentry_segment
+  have horderedOutsideGapMeetsNeighboringDisksOnly :
+      ∀ i (t1 t2 : {t : ℝ // t ∈ centerParams i}),
+        t1.1 < t2.1 →
+          (∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+            p ∈ segment ℝ (exitPoint i t1) (entryPoint i t2) →
+              p ∈ Metric.closedBall (centerOfParam i t1) (r (centerOfParam i t1)) →
+                p = exitPoint i t1) ∧
+            (∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+              p ∈ segment ℝ (exitPoint i t1) (entryPoint i t2) →
+                p ∈ Metric.closedBall (centerOfParam i t2) (r (centerOfParam i t2)) →
+                  p = entryPoint i t2) := by
+    intro i t1 t2 ht12
+    rcases horderedCutSeparation i t1 t2 ht12 with
+      ⟨sExit, sEntry, ht1sExit, hsExitEntry, hsEntryt2, hexit, hentry⟩
+    rcases hentryExitParameters i t1 with
+      ⟨⟨e1, _he1_pos, he1_lt_t1, hentry1⟩, _⟩
+    rcases hentryExitParameters i t2 with
+      ⟨_, ⟨x2, ht2_lt_x2, _hx2_lt_one, hexit2⟩⟩
+    have ht1_bounds := hcenterOfParam_bounds i t1
+    have ht2_bounds := hcenterOfParam_bounds i t2
+    exact EndpointUnitDiskOrderedGapDiskIntersections
+      (A := a i) (B := b i)
+      (z1 := centerOfParam i t1) (z2 := centerOfParam i t2)
+      (u1 := entryPoint i t1) (v1 := exitPoint i t1)
+      (u2 := entryPoint i t2) (v2 := exitPoint i t2)
+      (rho1 := r (centerOfParam i t1)) (rho2 := r (centerOfParam i t2))
+      (e1 := e1) (x1 := sExit) (e2 := sEntry) (x2 := x2)
+      (hendpoint_ne i)
+      (hentry_exit_local i t1).2.2.2.2
+      (hentry_exit_local i t2).2.2.2.2
+      hentry1 hexit hentry hexit2
+      (by linarith) (by linarith)
+      (by linarith) hsExitEntry (by linarith)
   have hlocalArcUnitContainment :
       ∀ i (t : {t : ℝ // t ∈ centerParams i}),
         (localArcAtParam i t).carrier ⊆
@@ -471,6 +505,25 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
     · intro p hp
       exact hclosed (centerOfParam i t) (hcenterOfParam_T i t)
         (Metric.ball_subset_closedBall ((hlocalArcAtParam_props i t).2.2.2 hp))
+  have horderedOutsideGapMeetsNeighboringLocalCarriersOnly :
+      ∀ i (t1 t2 : {t : ℝ // t ∈ centerParams i}),
+        t1.1 < t2.1 →
+          (∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+            p ∈ segment ℝ (exitPoint i t1) (entryPoint i t2) →
+              p ∈ (localArcAtParam i t1).carrier →
+                p = exitPoint i t1) ∧
+            (∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+              p ∈ segment ℝ (exitPoint i t1) (entryPoint i t2) →
+                p ∈ (localArcAtParam i t2).carrier →
+                  p = entryPoint i t2) := by
+    intro i t1 t2 ht12
+    constructor
+    · intro p hp_gap hp_carrier
+      exact (horderedOutsideGapMeetsNeighboringDisksOnly i t1 t2 ht12).1
+        hp_gap ((hlocalArcAtParam_props i t1).2.2.1 hp_carrier)
+    · intro p hp_gap hp_carrier
+      exact (horderedOutsideGapMeetsNeighboringDisksOnly i t1 t2 ht12).2
+        hp_gap ((hlocalArcAtParam_props i t2).2.2.1 hp_carrier)
   let orderedLocalArcs : ∀ i, List PolygonalArc :=
     fun i => (centerParams i).attach.map (fun t => localArcAtParam i t)
   have horderedLocalArcs_length :

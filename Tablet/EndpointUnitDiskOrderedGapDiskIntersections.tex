@@ -1,0 +1,57 @@
+\begin{helper}[Ordered outside gap meets neighboring disks only at splice endpoints]
+Let \(A\ne B\), and write points on the chord \(AB\) by the affine parameter
+\(\ell(t)\).  Suppose two disk cuts along this chord are
+\[
+  \overline B(z_1,\rho_1)\cap [A,B]=[u_1,v_1],
+  \qquad
+  \overline B(z_2,\rho_2)\cap [A,B]=[u_2,v_2],
+\]
+with
+\[
+  u_1=\ell(e_1),\quad v_1=\ell(x_1),\quad
+  u_2=\ell(e_2),\quad v_2=\ell(x_2),
+\]
+where \(0\le x_1\le e_2\le 1\) and
+\[
+  e_1<x_1<e_2<x_2.
+\]
+Then every point of the outside gap \([v_1,u_2]\) lying in
+\(\overline B(z_1,\rho_1)\) is equal to \(v_1\), and every point of
+\([v_1,u_2]\) lying in \(\overline B(z_2,\rho_2)\) is equal to \(u_2\).
+\end{helper}
+\begin{proof}
+Because \(A\ne B\), the affine parametrization
+\(\ell(t)=\operatorname{lineMap}(A,B,t)\) is injective.  Therefore it
+identifies intersections of chord subsegments with intersections of the
+corresponding real parameter intervals.  For ordered parameters
+\(\alpha<\beta<\gamma\), the real intervals
+\([\alpha,\beta]\) and \([\beta,\gamma]\) meet exactly in \(\{\beta\}\).
+Applying the injective affine map \(\ell\), we get
+\[
+  [\ell(\alpha),\ell(\beta)]\cap[\ell(\beta),\ell(\gamma)]
+    =\{\ell(\beta)\}.
+\]
+
+Apply this first with \((\alpha,\beta,\gamma)=(e_1,x_1,e_2)\).  Since
+\([u_1,v_1]=[\ell(e_1),\ell(x_1)]\) and
+\([v_1,u_2]=[\ell(x_1),\ell(e_2)]\), their intersection is exactly
+\(\{v_1\}\).  Now let \(p\in [v_1,u_2]\cap \overline B(z_1,\rho_1)\).
+The assumptions \(0\le x_1\le e_2\le 1\) put both \(v_1\) and \(u_2\) on
+the chord segment \([A,B]\), hence the whole segment \([v_1,u_2]\) is
+contained in \([A,B]\) by convexity of a segment.  Thus
+\[
+  p\in \overline B(z_1,\rho_1)\cap [A,B]=[u_1,v_1].
+\]
+Together with \(p\in[v_1,u_2]\), the preceding intersection computation
+forces \(p=v_1\).
+
+The proof for the second disk is identical, using
+\((\alpha,\beta,\gamma)=(x_1,e_2,x_2)\).  It gives
+\([v_1,u_2]\cap[u_2,v_2]=\{u_2\}\).  If
+\(p\in[v_1,u_2]\cap\overline B(z_2,\rho_2)\), then again
+\([v_1,u_2]\subseteq[A,B]\), so
+\[
+  p\in \overline B(z_2,\rho_2)\cap[A,B]=[u_2,v_2],
+\]
+and therefore \(p=u_2\).
+\end{proof}
