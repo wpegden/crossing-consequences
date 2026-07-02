@@ -10,6 +10,7 @@ import Tablet.EndpointUnitDiskOrderedCutSeparation
 import Tablet.EndpointUnitDiskChordSubsegmentUnitContainment
 import Tablet.PolygonalArcVertexMemCarrier
 import Tablet.EndpointUnitDiskAlternatingVertexListEdgeRoles
+import Tablet.EndpointUnitDiskAlternatingVertexListEdgeEndpointRoles
 import Tablet.EndpointUnitDiskAlternatingVertexListNodup
 import Tablet.EndpointUnitDiskOrderedGapDiskIntersections
 import Tablet.EndpointUnitDiskChordGapCutDiskIntersections
@@ -963,6 +964,84 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
         have hB_dist : dist (b i) (0 : EuclideanSpace ℝ (Fin 2)) < 1 := by
           simpa [Metric.mem_ball] using hB_ball
         linarith [hb i]
+  have hassembledEdgeEndpointRoles :
+      ∀ i ⦃m : ℕ⦄,
+        (hm : m + 1 < (assembledVertices i).length) →
+          ((centerParams i).attach = [] ∧
+              (assembledVertices i)[m] = a i ∧
+                (assembledVertices i)[m + 1] = b i) ∨
+            (∃ t ts X,
+              (centerParams i).attach = t :: ts ∧
+                (localArcAtParam i t).vertices.head? = some X ∧
+                  (assembledVertices i)[m] = a i ∧
+                    (assembledVertices i)[m + 1] = X) ∨
+            (∃ (pre : List {t : ℝ // t ∈ centerParams i})
+                (t : {t : ℝ // t ∈ centerParams i})
+                (post : List {t : ℝ // t ∈ centerParams i}) (q : ℕ),
+              ∃ hq : q + 1 < (localArcAtParam i t).vertices.length,
+                (centerParams i).attach = pre ++ t :: post ∧
+                  (assembledVertices i)[m] = (localArcAtParam i t).vertices[q] ∧
+                    (assembledVertices i)[m + 1] =
+                      (localArcAtParam i t).vertices[q + 1]) ∨
+            (∃ (pre : List {t : ℝ // t ∈ centerParams i})
+                (t1 : {t : ℝ // t ∈ centerParams i})
+                (t2 : {t : ℝ // t ∈ centerParams i})
+                (post : List {t : ℝ // t ∈ centerParams i})
+                (X Y : EuclideanSpace ℝ (Fin 2)),
+              (centerParams i).attach = pre ++ t1 :: t2 :: post ∧
+                (localArcAtParam i t1).vertices.getLast? = some X ∧
+                  (localArcAtParam i t2).vertices.head? = some Y ∧
+                    (assembledVertices i)[m] = X ∧
+                      (assembledVertices i)[m + 1] = Y) ∨
+            (∃ (pre : List {t : ℝ // t ∈ centerParams i})
+                (t : {t : ℝ // t ∈ centerParams i})
+                (X : EuclideanSpace ℝ (Fin 2)),
+              (centerParams i).attach = pre ++ [t] ∧
+                (localArcAtParam i t).vertices.getLast? = some X ∧
+                  (assembledVertices i)[m] = X ∧
+                    (assembledVertices i)[m + 1] = b i) := by
+    intro i m hm
+    have hblock_nonempty :
+        ∀ t ∈ (centerParams i).attach,
+          0 < ((localArcAtParam i t).vertices).length := by
+      intro t _ht
+      have hlen := (localArcAtParam i t).length_ge_two
+      omega
+    simpa [assembledVertices, orderedLocalVertexBlocks] using
+      EndpointUnitDiskAlternatingVertexListEdgeEndpointRoles
+        (A := a i) (B := b i)
+        (items := (centerParams i).attach)
+        (block := fun t => (localArcAtParam i t).vertices)
+        hblock_nonempty
+        (m := m)
+        (hm := by simpa [assembledVertices, orderedLocalVertexBlocks] using hm)
+  have hassembledVertices_localEdgeAvoid :
+      ∀ i ⦃m k : ℕ⦄,
+        (hm : m + 1 < (assembledVertices i).length) →
+          (hk : k < (assembledVertices i).length) →
+            k ≠ m →
+              k ≠ m + 1 →
+                (∃ (pre : List {t : ℝ // t ∈ centerParams i})
+                    (t : {t : ℝ // t ∈ centerParams i})
+                    (post : List {t : ℝ // t ∈ centerParams i}) (q : ℕ),
+                  ∃ hq : q + 1 < (localArcAtParam i t).vertices.length,
+                    (centerParams i).attach = pre ++ t :: post ∧
+                      (assembledVertices i)[m] = (localArcAtParam i t).vertices[q] ∧
+                        (assembledVertices i)[m + 1] =
+                          (localArcAtParam i t).vertices[q + 1]) →
+                  (assembledVertices i)[k] ∉
+                    openSegment ℝ
+                      (assembledVertices i)[m]
+                      (assembledVertices i)[m + 1] := by
+    intro i m k hm hk _hkm _hkm1 hlocal hpopen
+    rcases hlocal with ⟨_pre, t, _post, q, hq, _hitems, hleft, hright⟩
+    have hpopen_local :
+        (assembledVertices i)[k] ∈
+          openSegment ℝ
+            (localArcAtParam i t).vertices[q]
+            (localArcAtParam i t).vertices[q + 1] := by
+      simpa [hleft, hright] using hpopen
+    exact hlocalEdgeAvoidsAssembledVertices i t hq hk hpopen_local
   have hfixedChordArcConstruction :
       ∀ i,
         (assembledVertices i).Nodup →

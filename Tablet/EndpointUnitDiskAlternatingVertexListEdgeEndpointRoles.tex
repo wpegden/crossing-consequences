@@ -1,0 +1,38 @@
+\begin{helper}[Endpoint roles in the alternating vertex list]
+Let \(A,B\) be points, let \(x\mapsto V_x\) assign a nonempty finite vertex
+list to every item \(x\) in a finite ordered item list, and form the
+alternating list
+\[
+  A,\quad V_{x_1},\quad V_{x_2},\quad \ldots,\quad V_{x_s},\quad B .
+\]
+For every edge between consecutive entries of this alternating list, one of
+the following five endpoint descriptions applies:
+there are no items and the edge is \(A B\); the edge is the initial gap from
+\(A\) to the head of the first block; the edge is an internal edge between
+two consecutive vertices of one block; the edge is the bridge from the last
+vertex of one block to the head of the next block; or the edge is the terminal
+gap from the last vertex of the last block to \(B\).
+\end{helper}
+\begin{proof}
+Unfold the alternating list as \(A :: ((\operatorname{map} V\,\mathrm{items})
+\operatorname{.flatten} ++ [B])\).  If the item list is empty, the alternating
+list is exactly \([A,B]\), so the unique edge has endpoints \(A\) and \(B\).
+
+Otherwise write the item list as \(x::xs\).  The edge of index \(0\) starts at
+the initial \(A\).  Since \(V_x\) is nonempty, its head is its zeroth element,
+and the endpoint computation gives the initial-gap case from \(A\) to
+\(\operatorname{head}(V_x)\).
+
+For an edge with positive index, subtract the initial \(A\) and work in the
+tail \((\operatorname{map} V\,\mathrm{items})\operatorname{.flatten}++[B]\).
+Induct on the item list in this tail.  For the first block \(V_x\), either the
+next edge index still lies strictly inside \(V_x\), in which case the two
+endpoints are consecutive entries of that one block; or the left endpoint is
+the last entry of \(V_x\).  In the latter case, if no later block remains, the
+right endpoint is \(B\), giving the terminal case.  If a later block \(V_y\)
+remains, the right endpoint is the head of \(V_y\), giving the bridge case.
+If the edge index is beyond the first block, subtract the length of \(V_x\) and
+apply the induction hypothesis to the remaining blocks, then reattach the
+discarded first item to the prefix appearing in the resulting case.  These
+case splits are exhaustive and preserve the computed endpoint equalities.
+\end{proof}

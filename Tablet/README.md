@@ -34,6 +34,7 @@
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |
 | EndpointUnitDiskAlternatingVertexListArc | proof | Alternating vertex list gives a polygonal arc | closed |
+| EndpointUnitDiskAlternatingVertexListEdgeEndpointRoles | proof | Endpoint roles in the alternating vertex list | closed |
 | EndpointUnitDiskAlternatingVertexListEdgeRoles | proof | Edge roles in an alternating vertex list | closed |
 | EndpointUnitDiskAlternatingVertexListNodup | proof | No repeated vertices in an alternating block list | closed |
 | EndpointUnitDiskAssemblyFromLocalReplacements | proof | Finite assembly from local multiple-point replacements | open |
@@ -133,4 +134,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 78/128 closed
+**Summary:** 79/129 closed
