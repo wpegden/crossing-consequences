@@ -3,13 +3,31 @@ Let \(P\subset\mathbb{R}^2\) be finite, and put
 \[
   R=\{p\in P: |P\cap\operatorname{UnitCircle}(p)|\ge 3\}.
 \]
-There are a finite index type \(\iota\), a finite set \(A\subseteq\iota\), and
-an endpoint map \(\epsilon:\iota\to\operatorname{Sym}^2(P)\) such that
+There are a finite index type \(\iota\), a finite set \(A\subseteq\iota\), an
+endpoint map \(\epsilon:\iota\to\operatorname{Sym}^2(P)\), and, for every
+index \(i\), data
+\[
+  c_i,x_i,y_i\in P,\qquad
+  C_i,I_i\subseteq\mathbb R^2,\qquad
+  \gamma_i:[0,1]\to\mathbb R^2,
+\]
+with the following properties.  First,
 \[
   |A|=\sum_{p\in R}|P\cap\operatorname{UnitCircle}(p)|,
 \]
-every endpoint pair \(\epsilon(a)\) with \(a\in A\) is non-diagonal, and every
-endpoint pair in \(\epsilon(A)\) has at most two preimages in \(A\).
+every endpoint pair \(\epsilon(i)\), \(i\in A\), is non-diagonal, and every
+endpoint pair in \(\epsilon(A)\) has at most two preimages in \(A\).  Second,
+for every \(i\in A\), the center \(c_i\) is retained, \(\epsilon(i)=\{x_i,y_i\}\),
+\(x_i\ne y_i\), and \(x_i,y_i\in P\cap\operatorname{UnitCircle}(c_i)\).  The
+map \(\gamma_i\) is continuous and injective, lies on
+\(\operatorname{UnitCircle}(c_i)\), starts at \(x_i\), ends at \(y_i\), and
+\[
+  C_i=\gamma_i([0,1]),\qquad I_i=\gamma_i((0,1)),\qquad
+  C_i\subseteq\operatorname{UnitCircle}(c_i).
+\]
+No vertex of \(P\) lies in any \(I_i\).  If \(i,j\in A\) have the same center
+and \(i\ne j\), then \(I_i\cap I_j=\varnothing\).  If \(i,j\in A\) have the
+same center and \(\epsilon(i)=\epsilon(j)\), then \(i=j\).
 \end{helper}
 \begin{proof}
 For each retained center \(p\in R\), let
@@ -20,62 +38,79 @@ By \(\noderef{UnitCircle}\), this is the set of points of \(P\) lying on the
 Euclidean unit circle centered at \(p\), and by the definition of \(R\) it has
 cardinality at least \(3\).  Apply
 \(\noderef{UnitCircleCyclicSuccessorArcs}\) to \(p\) and \(S_p\).  We obtain a
-successor map \(\sigma_p:S_p\to S_p\) such that every \(x\in S_p\) is distinct
-from \(\sigma_p(x)\), and such that within this fixed center the unordered
-pair \(\{x,\sigma_p(x)\}\) determines \(x\).
+successor map \(\sigma_p:S_p\to S_p\), carrier sets \(C_{p,x}\), relative
+interior sets \(I_{p,x}\), and parametrizations \(\gamma_{p,x}\) for
+\(x\in S_p\).  The cited node gives all one-circle properties: the successor is
+bijective, \(x\ne\sigma_p(x)\), the parametrization is a simple circular arc on
+\(\operatorname{UnitCircle}(p)\) from \(x\) to \(\sigma_p(x)\), its relative
+interior contains no point of \(S_p\), distinct successor arcs for the same
+center have disjoint relative interiors, and the unordered endpoint pair
+\(\{x,\sigma_p(x)\}\) determines \(x\).
 
-Let \(A\) be the disjoint union of all the finite sets \(S_p\), indexed by
-\(p\in R\).  Equivalently, an element of \(A\) is a pair \((p,x)\) with
-\(p\in R\) and \(x\in S_p\).  This is a finite index set because \(R\) and
-each \(S_p\) are finite.  For every retained center \(p\), the fiber of the
-projection \(A\to R\) over \(p\) is exactly \(S_p\).  Therefore summing the
-fiber cardinalities gives
+Let \(A\) be the disjoint union of the finite sets \(S_p\), indexed by
+\(p\in R\).  Thus an element of \(A\) is a pair \((p,x)\) with \(p\in R\) and
+\(x\in S_p\).  Define
+\[
+  c_{(p,x)}=p,\qquad
+  x_{(p,x)}=x,\qquad
+  y_{(p,x)}=\sigma_p(x),
+\]
+and set
+\[
+  C_{(p,x)}=C_{p,x},\qquad
+  I_{(p,x)}=I_{p,x},\qquad
+  \gamma_{(p,x)}=\gamma_{p,x},\qquad
+  \epsilon(p,x)=\{x,\sigma_p(x)\}.
+\]
+Both endpoints lie in \(P\), because \(S_p\subseteq P\).  The center
+\(c_{(p,x)}=p\) is retained by construction, and the two endpoints lie in
+\(\operatorname{UnitCircle}(p)\) because \(x,\sigma_p(x)\in S_p\).
+
+The cardinality identity is the finite disjoint-union count:
 \[
   |A|=\sum_{p\in R}|S_p|
       =\sum_{p\in R}|P\cap\operatorname{UnitCircle}(p)|.
 \]
+For \(i=(p,x)\), the endpoint pair is non-diagonal because
+\(\noderef{UnitCircleCyclicSuccessorArcs}\) gives \(x\ne\sigma_p(x)\).
+The asserted parametrization, carrier, relative-interior, and carrier
+membership properties are exactly the corresponding one-circle properties
+transported from the index \(x\in S_p\).
 
-Define the endpoint map by
+No vertex of \(P\) lies in \(I_{(p,x)}\).  Indeed, if \(v\in P\) lay in
+\(I_{(p,x)}\), then the parametrization description and
+\(\noderef{UnitCircleCyclicSuccessorArcs}\) would put \(v\) on
+\(\operatorname{UnitCircle}(p)\).  Hence \(v\in S_p\), contradicting the
+one-circle assertion that \(I_{p,x}\) contains no point of \(S_p\).
+
+For the same-center disjointness claim, suppose
+\((p,x),(p',x')\in A\), \(p=p'\), and the two indices are distinct.  After
+identifying the two centers, distinctness of the indices gives \(x\ne x'\) in
+the same finite set \(S_p\).  The same-center disjointness supplied by
+\(\noderef{UnitCircleCyclicSuccessorArcs}\) gives
 \[
-  \epsilon(p,x)=\{x,\sigma_p(x)\}\in\operatorname{Sym}^2(P).
+  I_{(p,x)}\cap I_{(p,x')}=\varnothing.
 \]
-Both entries lie in \(P\), because \(S_p\subseteq P\).  The pair is
-non-diagonal since \(\noderef{UnitCircleCyclicSuccessorArcs}\) gives
-\(x\ne\sigma_p(x)\).
+Similarly, if the two indices have the same center and the same unordered
+endpoint pair, then the one-circle endpoint-uniqueness property gives
+\(x=x'\), and hence the two disjoint-union indices are equal.
 
-It remains to prove the multiplicity bound.  Fix an endpoint pair
-\(e\in\epsilon(A)\).  Choose one index \((p_0,x_0)\in A\) with
-\(\epsilon(p_0,x_0)=e\).  The non-diagonal property just proved gives two
-distinct vertices \(a,b\in P\) representing \(e\).  Now let \((p,x)\in A\) be
-any index with \(\epsilon(p,x)=e=\{a,b\}\).  Since \(x\) and
-\(\sigma_p(x)\) both belong to \(S_p=P\cap\operatorname{UnitCircle}(p)\), the
-two vertices \(a\) and \(b\) both lie on \(\operatorname{UnitCircle}(p)\).
-Using \(\noderef{UnitCircle}\), this means
+It remains to prove the global endpoint multiplicity bound.  Fix an endpoint
+pair \(e\in\epsilon(A)\).  Choose one index mapping to \(e\); the non-diagonal
+property just proved gives two distinct vertices \(a,b\in P\) representing
+\(e\).  Let \((p,x)\in A\) be any index with \(\epsilon(p,x)=e=\{a,b\}\).
+Both endpoints \(x\) and \(\sigma_p(x)\) belong to
+\(S_p=P\cap\operatorname{UnitCircle}(p)\), so \(a\) and \(b\) both lie on
+\(\operatorname{UnitCircle}(p)\).  By \(\noderef{UnitCircle}\), this means
 \[
   \operatorname{dist}(a,p)=1
   \quad\text{and}\quad
-  \operatorname{dist}(b,p)=1.
+  \operatorname{dist}(b,p)=1,
 \]
-By symmetry of Euclidean distance this is equivalent to
-\[
-  p\in\operatorname{UnitCircle}(a)\cap\operatorname{UnitCircle}(b),
-\]
-again using \(\noderef{UnitCircle}\).
-
-Because \(a\ne b\), \(\noderef{UnitCirclesIntersectionsAtMostTwo}\) says that
-there are at most two possible centers \(p\) with this property.  For any one
-fixed center \(p\), there is at most one possible \(x\in S_p\): if both
-\((p,x)\) and \((p,y)\) have endpoint pair \(e\), then
-\[
-  \{x,\sigma_p(x)\}=\{y,\sigma_p(y)\},
-\]
-and the same-center endpoint uniqueness supplied by
-\(\noderef{UnitCircleCyclicSuccessorArcs}\) gives \(x=y\).  Thus the map from
-the preimage \(\epsilon^{-1}(e)\cap A\) to its center \(p\) is injective, and
-its image is contained in a set of at most two centers.  Hence
-\[
-  |\epsilon^{-1}(e)\cap A|\le 2.
-\]
-This proves the claimed fiber bound for every endpoint pair in
-\(\epsilon(A)\).
+or equivalently \(p\in\operatorname{UnitCircle}(a)\cap
+\operatorname{UnitCircle}(b)\).  Since \(a\ne b\),
+\(\noderef{UnitCirclesIntersectionsAtMostTwo}\) gives at most two possible
+centers \(p\).  For each fixed center, the same-center endpoint-uniqueness
+proved above gives at most one index with endpoint pair \(e\).  Therefore the
+fiber of \(e\) in \(A\) has cardinality at most \(2\).
 \end{proof}

@@ -19,98 +19,76 @@ geometric-arc drawing \(D\) of \(G\), in the sense of
 \]
 \end{helper}
 \begin{proof}
-We construct the witnesses from the cyclic-successor arcs used in the paper.
-For each \(p\in R\), the set
+Apply \(\noderef{UnitCircleRetainedArcEndpointQuotient}\) to \(P\).  It gives
+the finite type \(\iota\), the finite set \(A\), and the endpoint map
+\(\epsilon\), together with retained centers \(c_i\), endpoint vertices
+\(x_i,y_i\), carrier sets \(C_i\), relative-interior sets \(I_i\), and
+parametrizations \(\gamma_i\) for the actual selected cyclic-successor arcs.
+The first three conclusions of that node are precisely
 \[
-  S_p=P\cap \operatorname{UnitCircle}(p)
+  |A|=\sum_{p\in R}|P\cap\operatorname{UnitCircle}(p)|,
 \]
-is finite and has cardinality at least \(3\).  By \(\noderef{UnitCircle}\),
-\(\operatorname{UnitCircle}(p)\) is the Euclidean circle centered at \(p\),
-namely the set of points at distance \(1\) from \(p\); hence this \(S_p\) is
-exactly the paper's \(P\cap C_p\).  Choose a cyclic order of \(S_p\) around
-that Euclidean circle.  For each point \(x\in S_p\), let \(s_p(x)\) be its
-cyclic successor, and take the closed circular arc on
-\(\operatorname{UnitCircle}(p)\) from \(x\) to \(s_p(x)\) whose relative
-interior contains no point of \(S_p\).  Let \(A\) be the disjoint union of the
-sets \(S_p\), indexed by retained centers \(p\in R\).  The index \((p,x)\in A\)
-represents the successor arc from \(x\) to \(s_p(x)\).  Thus each retained
-center \(p\) contributes exactly \(|S_p|\) indices, so
-\[
-  |A|=\sum_{p\in R}|S_p|
-    =\sum_{p\in R}|P\cap\operatorname{UnitCircle}(p)|.
-\]
+the non-diagonal endpoint property, and the multiplicity bound of at most two
+preimages for every endpoint pair in \(\epsilon(A)\).  We use this same
+\(A\) and the same endpoint map \(\epsilon\) as the witnesses for the present
+node.
 
-Define \(\epsilon(p,x)\) to be the unordered pair of the two vertices
-\(x,s_p(x)\) of \(P\).  Since \(|S_p|\ge3\), a point is not equal to its cyclic
-successor, so this unordered pair is not diagonal.  Now fix an unordered
-non-diagonal pair \(\{a,b\}\subset P\).  If a selected arc has endpoints
-\(\{a,b\}\) and is centered at \(p\), then both \(a\) and \(b\) lie on
-\(\operatorname{UnitCircle}(p)\).  By the definition in
-\(\noderef{UnitCircle}\), this means \(\operatorname{dist}(a,p)=1\) and
-\(\operatorname{dist}(b,p)=1\); by symmetry of Euclidean distance this is
-equivalent to \(\operatorname{dist}(p,a)=1\) and
-\(\operatorname{dist}(p,b)=1\), which again by \(\noderef{UnitCircle}\) is
-equivalent to
-\[
-  p\in \operatorname{UnitCircle}(a)\cap\operatorname{UnitCircle}(b).
-\]
-Because \(a\ne b\), \(\noderef{UnitCirclesIntersectionsAtMostTwo}\) says that
-there are at most two possible centers \(p\).  For a fixed center \(p\), the
-cyclic-successor construction contributes at most one arc with the unordered
-endpoint pair \(\{a,b\}\): two adjacent vertices in a cyclic list determine a
-single successor edge between them.  Hence every endpoint pair in the image of
-\(\epsilon\) has at most two preimages in \(A\).
+Let \(G\) be a finite simple graph on \(P\) with edge set \(\epsilon(A)\).  For
+each edge \(e\) of \(G\), choose an index \(i_e\in A\) with
+\(\epsilon(i_e)=e\).  Such a representative exists because the edge set is
+exactly \(\epsilon(A)\).  Place each vertex \(v\in P\) at its underlying point
+of \(\mathbb R^2\); this placement is injective because vertices are the
+subtype elements of \(P\).  Draw the edge \(e\) using the selected arc data
+attached to \(i_e\): its source and target are \(x_{i_e}\) and \(y_{i_e}\), its
+carrier is \(C_{i_e}\), and its relative interior is \(I_{i_e}\).  Since
+\(\epsilon(i_e)=e=\{x_{i_e},y_{i_e}\}\), the endpoints of the drawn arc are
+exactly the endpoints of the graph edge, in one of the two possible orders.
 
-Let \(G\) be any simple graph on \(P\) whose edge set is \(\epsilon(A)\).  For
-each edge \(e\) of \(G\), choose one representative index \(a_e\in A\) with
-\(\epsilon(a_e)=e\).  Draw the vertices by their underlying points in
-\(\mathbb{R}^2\).  The vertex placement is injective because the vertices are
-the elements of the subtype \(P\).  Draw the edge \(e\) by the selected
-circular arc represented by \(a_e\), with source and target the two endpoint
-vertices of \(\epsilon(a_e)\).  This gives the endpoint field of
-\(\noderef{GeometricArcDrawing}\).  Writing \(a_e=(p,x)\), the carrier is the
-chosen subarc of \(\operatorname{UnitCircle}(p)\); by
-\(\noderef{UnitCircle}\), this is a simple circular arc on the Euclidean unit
-circle centered at \(p\), parametrized monotonically along that circular
-subarc, and its relative interior is the image of the open parameter interval.
-By construction this relative interior contains no point of
-\(P\cap\operatorname{UnitCircle}(p)\), and all placed vertices lie in \(P\), so
-no placed vertex lies in any edge interior.
+The cited endpoint-quotient node supplies the geometric fields needed for
+\(\noderef{GeometricArcDrawing}\).  For each representative \(i_e\), the map
+\(\gamma_{i_e}\) is continuous and injective, starts at \(x_{i_e}\), ends at
+\(y_{i_e}\), has carrier \(C_{i_e}\), has relative interior \(I_{i_e}\), and is
+contained in \(\operatorname{UnitCircle}(c_{i_e})\).  By
+\(\noderef{UnitCircle}\), this is a simple circular arc of radius \(1\) around
+the retained center \(c_{i_e}\).  The no-vertex-in-interior field of
+\(\noderef{GeometricArcDrawing}\) follows directly from the endpoint-quotient
+node's assertion that no point of \(P\) lies in any selected \(I_i\).
 
-By \(\noderef{UnitCircle}\), each selected circular arc lies on the Euclidean
-unit circle centered at its retained center.  Two selected arcs on the same
-unit circle have disjoint relative interiors,
-because they are the successor arcs in the same cyclic decomposition of that
-circle after the points of \(S_p\) are removed.  Two selected arcs on distinct
-unit circles cannot share a nondegenerate subarc: such a common subarc would
-contain infinitely many common points of the two circles, contradicting
-\(\noderef{UnitCirclesIntersectionsAtMostTwo}\), which gives at most two common
-points for two distinct centers.  The interior intersection set is finite
-because every interior intersection of two representative arcs with distinct
-centers lies in the intersection of the two corresponding unit circles, and
-there are only finitely many unordered pairs of centers in \(P\).  Taking this
-finite set as the recorded intersection set and defining the local pair-count
-by the formula in \(\noderef{GeometricArcDrawing}\) gives a finite
+No two distinct drawn edges share a nondegenerate subarc.  If their chosen
+representatives have the same center, then the endpoint-quotient node says
+that distinct same-center selected arcs have disjoint relative interiors; two
+closed successor arcs on one circle can meet only at endpoints, so they cannot
+contain a common nonconstant interval arc.  If their centers are distinct, then
+any common subarc would contain infinitely many common points of the two unit
+circles.  This contradicts
+\(\noderef{UnitCirclesIntersectionsAtMostTwo}\), which gives at most two
+intersection points for two distinct unit circles.
+
+The set of interior intersection points is finite.  Indeed, same-center
+representative arcs have disjoint interiors, and every interior intersection
+between distinct-center representative arcs lies in the intersection of the
+two corresponding unit circles.  There are only finitely many chosen edge
+representatives and hence finitely many unordered pairs of their centers; by
+\(\noderef{UnitCirclesIntersectionsAtMostTwo}\), each distinct-center pair of
+unit circles contributes at most two points.  Taking exactly these interior
+intersection points as the recorded finite set, together with the local
+pair-count formula from \(\noderef{GeometricArcDrawing}\), gives a finite
 geometric-arc drawing \(D\) of \(G\).
 
-It remains to bound the local pair-count.  Fix an interior intersection point
-\(y\), and suppose \(r_y\) representative edge interiors contain \(y\).  No two
-of those arcs have the same center, since arcs with one center have disjoint
-relative interiors.  Therefore each unordered pair among the \(r_y\) arcs gives
-an unordered pair of distinct centers \(\{p,q\}\subset P\) with, using
-\(\noderef{UnitCircle}\) to identify membership in the two center circles,
+It remains to bound \(D.\operatorname{localPairCount}\).  Fix a recorded
+interior intersection point \(z\), and suppose \(r_z\) drawn edge interiors
+contain \(z\).  No two of those representative arcs have the same center, by
+same-center interior disjointness.  Hence each unordered pair among the
+\(r_z\) arcs determines an unordered pair of distinct centers
+\(\{p,q\}\subset P\), and \(z\) belongs to
+\(\operatorname{UnitCircle}(p)\cap\operatorname{UnitCircle}(q)\) by
+\(\noderef{UnitCircle}\).  Conversely, for a fixed unordered pair of centers,
+\(\noderef{UnitCirclesIntersectionsAtMostTwo}\) supplies at most two possible
+points \(z\), and same-center interior disjointness gives at most one selected
+arc from each of the two centers through such a point.  Therefore the local
+pairs counted by
 \[
-  y\in \operatorname{UnitCircle}(p)\cap\operatorname{UnitCircle}(q).
-\]
-Conversely, for a fixed unordered pair of centers \(\{p,q\}\), the node
-\(\noderef{UnitCircle}\) identifies \(\operatorname{UnitCircle}(p)\) and
-\(\operatorname{UnitCircle}(q)\) as the Euclidean unit circles centered at
-\(p\) and \(q\), and \(\noderef{UnitCirclesIntersectionsAtMostTwo}\) gives at
-most two intersection points of those two unit circles.  At any one such point
-there is at most one representative arc from the \(p\)-circle and at most one
-representative arc from the \(q\)-circle.  Hence the local pairs counted in
-\[
-  \sum_y \binom{r_y}{2}
+  \sum_z \binom{r_z}{2}
 \]
 inject into the set of pairs consisting of an unordered pair of centers from
 \(P\) and one of the at most two intersection points of the corresponding unit
