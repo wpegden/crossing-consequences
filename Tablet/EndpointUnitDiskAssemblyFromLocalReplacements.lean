@@ -1517,4 +1517,217 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
         (C := Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1)
         (U := Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)
         hnodup hsegments havoid hcarrier hrelative
-  sorry
+  have hlineSegmentInterAdjacent :
+      ∀ i {α β γ : ℝ}, α < β → β < γ →
+        segment ℝ (AffineMap.lineMap (a i) (b i) α)
+            (AffineMap.lineMap (a i) (b i) β) ∩
+          segment ℝ (AffineMap.lineMap (a i) (b i) β)
+            (AffineMap.lineMap (a i) (b i) γ) =
+        {AffineMap.lineMap (a i) (b i) β} := by
+    intro i α β γ hαβ hβγ
+    let f : ℝ →ᵃ[ℝ] EuclideanSpace ℝ (Fin 2) :=
+      AffineMap.lineMap (a i) (b i)
+    have hf : Function.Injective f :=
+      AffineMap.lineMap_injective (k := ℝ) (hendpoint_ne i)
+    have hseg_left : segment ℝ (f α) (f β) = f '' segment ℝ α β := by
+      simp [f]
+    have hseg_right : segment ℝ (f β) (f γ) = f '' segment ℝ β γ := by
+      simp [f]
+    rw [hseg_left, hseg_right, ← Set.image_inter hf]
+    have hinter : segment ℝ α β ∩ segment ℝ β γ = ({β} : Set ℝ) := by
+      rw [segment_eq_Icc hαβ.le, segment_eq_Icc hβγ.le]
+      ext x
+      constructor
+      · intro hx
+        exact Set.mem_singleton_iff.mpr (le_antisymm hx.1.2 hx.2.1)
+      · intro hx
+        rw [Set.mem_singleton_iff] at hx
+        subst x
+        exact ⟨⟨hαβ.le, le_rfl⟩, ⟨le_rfl, hβγ.le⟩⟩
+    rw [hinter]
+    simp [f]
+  have hlineSegmentInterSeparated :
+      ∀ i {α β γ δ : ℝ}, α ≤ β → γ ≤ δ → β < γ →
+        segment ℝ (AffineMap.lineMap (a i) (b i) α)
+            (AffineMap.lineMap (a i) (b i) β) ∩
+          segment ℝ (AffineMap.lineMap (a i) (b i) γ)
+            (AffineMap.lineMap (a i) (b i) δ) =
+        (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+    intro i α β γ δ hαβ hγδ hβγ
+    let f : ℝ →ᵃ[ℝ] EuclideanSpace ℝ (Fin 2) :=
+      AffineMap.lineMap (a i) (b i)
+    have hf : Function.Injective f :=
+      AffineMap.lineMap_injective (k := ℝ) (hendpoint_ne i)
+    have hseg_left : segment ℝ (f α) (f β) = f '' segment ℝ α β := by
+      simp [f]
+    have hseg_right : segment ℝ (f γ) (f δ) = f '' segment ℝ γ δ := by
+      simp [f]
+    rw [hseg_left, hseg_right, ← Set.image_inter hf]
+    have hinter : segment ℝ α β ∩ segment ℝ γ δ = (∅ : Set ℝ) := by
+      rw [segment_eq_Icc hαβ, segment_eq_Icc hγδ]
+      ext x
+      constructor
+      · intro hx
+        exfalso
+        exact (not_lt_of_ge (le_trans hx.2.1 hx.1.2)) hβγ
+      · intro hx
+        exact False.elim hx
+    rw [hinter]
+    simp [f]
+  have hsegments :
+      ∀ i ⦃m n : ℕ⦄,
+        (hm : m + 1 < (assembledVertices i).length) →
+        (hn : n + 1 < (assembledVertices i).length) →
+        m < n →
+        (segment ℝ (assembledVertices i)[m] (assembledVertices i)[m + 1] ∩
+            segment ℝ (assembledVertices i)[n] (assembledVertices i)[n + 1]) =
+          if n = m + 1 then {(assembledVertices i)[n]} else ∅ := by
+    intro i m n hm hn hmn
+    have hinitialIndexZero :
+        ∀ ⦃k : ℕ⦄,
+          (hk : k + 1 < (assembledVertices i).length) →
+          (∃ t ts X,
+            (centerParams i).attach = t :: ts ∧
+              (localArcAtParam i t).vertices.head? = some X ∧
+                (assembledVertices i)[k] = a i ∧
+                  (assembledVertices i)[k + 1] = X) →
+            k = 0 := by
+      intro k hk hinit
+      rcases hinit with ⟨t, ts, X, _hitems, _hhead, hleft, _hright⟩
+      have hk_lt : k < (assembledVertices i).length :=
+        Nat.lt_trans (Nat.lt_succ_self k) hk
+      have hzero_lt : 0 < (assembledVertices i).length := by omega
+      have hzero : (assembledVertices i)[0] = a i := by
+        simp [assembledVertices, EndpointUnitDiskAlternatingVertexList]
+      have hval : (assembledVertices i)[k] = (assembledVertices i)[0] := by
+        rw [hleft, hzero]
+      exact ((hassembledVertices_nodup i).getElem_inj_iff).1 hval
+    have hterminalNoLater :
+        ∀ ⦃k l : ℕ⦄,
+          (hk : k + 1 < (assembledVertices i).length) →
+          (hl : l + 1 < (assembledVertices i).length) →
+          k < l →
+          (∃ pre t X,
+            (centerParams i).attach = pre ++ [t] ∧
+              (localArcAtParam i t).vertices.getLast? = some X ∧
+                (assembledVertices i)[k] = X ∧
+                  (assembledVertices i)[k + 1] = b i) →
+          False := by
+      intro k l hk hl hkl hterminal
+      rcases hterminal with ⟨pre, t, X, _hitems, _hlast, _hleft, hright⟩
+      have hlast : (assembledVertices i).getLast? = some (b i) := by
+        rw [show assembledVertices i =
+            [a i] ++ ((orderedLocalVertexBlocks i).flatten ++ [b i]) by
+          simp [assembledVertices, EndpointUnitDiskAlternatingVertexList]]
+        rw [List.getLast?_append_of_ne_nil [a i] (by simp :
+          (orderedLocalVertexBlocks i).flatten ++ [b i] ≠ [])]
+        simp
+      have hlast_index :
+          (assembledVertices i).length - 1 < (assembledVertices i).length := by
+        omega
+      have hlast_get :
+          (assembledVertices i).getLast? =
+            some ((assembledVertices i)[(assembledVertices i).length - 1]) := by
+        rw [List.getLast?_eq_getElem?]
+        rw [List.getElem?_eq_getElem hlast_index]
+      have hlast_value :
+          (assembledVertices i)[(assembledVertices i).length - 1] = b i :=
+        Option.some.inj (hlast_get.symm.trans hlast)
+      have hk1_last : k + 1 = (assembledVertices i).length - 1 := by
+        have hval :
+            (assembledVertices i)[k + 1] =
+              (assembledVertices i)[(assembledVertices i).length - 1] := by
+          rw [hright, hlast_value]
+        exact ((hassembledVertices_nodup i).getElem_inj_iff).1 hval
+      omega
+    rcases hassembledEdgeEndpointRoles i hm with hnodisks | hroles
+    · rcases hnodisks with ⟨hitems, _hleft, _hright⟩
+      have hn_impossible : False := by
+        have hn' : n + 1 < 2 := by
+          simpa [assembledVertices, EndpointUnitDiskAlternatingVertexList,
+            orderedLocalVertexBlocks, hitems] using hn
+        omega
+      exact False.elim hn_impossible
+    rcases hassembledEdgeEndpointRoles i hn with hnodisks_n | hroles_n
+    · rcases hnodisks_n with ⟨hitems_n, _hleft_n, _hright_n⟩
+      rcases hroles with hinitial | hroles
+      · rcases hinitial with ⟨t, ts, X, hitems_m, _hhead_m, _hleft_m, _hright_m⟩
+        simp [hitems_n] at hitems_m
+      · rcases hroles with hlocal | hroles
+        · rcases hlocal with
+            ⟨pre, t, post, q, hq, hitems_m, _hleft_m, _hright_m⟩
+          simp [hitems_n] at hitems_m
+        · rcases hroles with hbridge | hterminal
+          · rcases hbridge with
+              ⟨pre, t1, t2, post, X, Y, hitems_m, _hlast_m,
+                _hhead_m, _hleft_m, _hright_m⟩
+            simp [hitems_n] at hitems_m
+          · rcases hterminal with
+              ⟨pre, t, X, hitems_m, _hlast_m, _hleft_m, _hright_m⟩
+            simp [hitems_n] at hitems_m
+    rcases hroles with hinitial_m | hroles_m
+    · rcases hroles_n with hinitial_n | hroles_n
+      · rcases hinitial_m with
+          ⟨t_m, ts_m, X_m, _hitems_m, _hhead_m, hleft_m, _hright_m⟩
+        rcases hinitial_n with
+          ⟨t_n, ts_n, X_n, _hitems_n, _hhead_n, hleft_n, _hright_n⟩
+        have hm_lt : m < (assembledVertices i).length :=
+          Nat.lt_trans (Nat.lt_succ_self m) hm
+        have hn_lt : n < (assembledVertices i).length :=
+          Nat.lt_trans (Nat.lt_succ_self n) hn
+        have hmn_eq : m = n := by
+          have hval : (assembledVertices i)[m] = (assembledVertices i)[n] := by
+            rw [hleft_m, hleft_n]
+          exact ((hassembledVertices_nodup i).getElem_inj_iff).1 hval
+        exact False.elim (by omega)
+      · rcases hroles_n with hlocal_n | hroles_n
+        · sorry
+        · rcases hroles_n with hbridge_n | hterminal_n
+          · sorry
+          · sorry
+    · rcases hroles_m with hlocal_m | hroles_m
+      · rcases hroles_n with hinitial_n | hroles_n
+        · exact False.elim (by
+            have hn0 : n = 0 := hinitialIndexZero hn hinitial_n
+            omega)
+        · rcases hroles_n with hlocal_n | hroles_n
+          · sorry
+          · rcases hroles_n with hbridge_n | hterminal_n
+            · sorry
+            · sorry
+      · rcases hroles_m with hbridge_m | hterminal_m
+        · rcases hroles_n with hinitial_n | hroles_n
+          · exact False.elim (by
+              have hn0 : n = 0 := hinitialIndexZero hn hinitial_n
+              omega)
+          · rcases hroles_n with hlocal_n | hroles_n
+            · sorry
+            · rcases hroles_n with hbridge_n | hterminal_n
+              · sorry
+              · sorry
+        · exact False.elim (hterminalNoLater hm hn hmn hterminal_m)
+  have hfixedChordArcs :
+      ∀ i,
+        ∃ Γi : PolygonalArc,
+          Γi.vertices = assembledVertices i ∧
+            Γi.source = a i ∧
+              Γi.target = b i ∧
+                Γi.carrier = assembledEdgeSet i ∧
+                  Γi.relativeInterior =
+                    assembledEdgeSet i \ ({a i, b i} : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                    Γi.carrier ⊆ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ∧
+                      Γi.relativeInterior ⊆
+                        Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
+    intro i
+    exact hfixedChordArcConstruction i (hassembledVertices_nodup i)
+      (hsegments i) (hassembledVertices_avoid i)
+      (hassembledEdgeUnitContainment i)
+      (hassembledEdgeUnitOpenContainment i)
+  choose Gamma hGamma_spec using hfixedChordArcs
+  refine ⟨Gamma, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i
+    exact ⟨(hGamma_spec i).2.1,
+      (hGamma_spec i).2.2.1,
+      (hGamma_spec i).2.2.2.2.2.1,
+      (hGamma_spec i).2.2.2.2.2.2⟩
+  all_goals sorry
