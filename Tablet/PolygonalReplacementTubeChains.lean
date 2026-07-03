@@ -2,7 +2,7 @@ import Tablet.PolygonalReplacementTubeChainData
 import Tablet.PolygonalReplacementBoundaryPointDataExists
 import Tablet.PolygonalReplacementEdgeBoundaryEndpointDataExists
 import Tablet.PolygonalReplacementResidualPieceData
-import Tablet.GeometricArcDrawingEdgeCarrierCompact
+import Tablet.GeometricArcCarrierCompact
 import Tablet.PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint
 
 open Classical
@@ -17,7 +17,7 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
   have edgeCarrier_compact :
       ∀ e : G.edgeFinset, IsCompact (D.edgeCarrier e) := by
     intro e
-    exact GeometricArcDrawingEdgeCarrierCompact G D e
+    exact (GeometricArcCarrierCompact D e).1
   have distinct_edge_carriers_disjoint_outside :
       ∀ ⦃e₁ e₂ : G.edgeFinset⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
         e₁ ≠ e₂ →

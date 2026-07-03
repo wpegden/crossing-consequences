@@ -70,7 +70,6 @@
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
 | GeometricArcDrawing | definition | - | closed |
-| GeometricArcDrawingEdgeCarrierCompact | proof | Compactness of geometric edge carriers | closed |
 | InducedSubdrawingBridge | proof | Induced vertex subdrawings | open |
 | IsAffineLine | definition | - | closed |
 | IsolatedBranchComponentBypass | proof | Same-component isolated-branch bypass | open |
@@ -170,4 +169,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 116/165 closed
+**Summary:** 115/164 closed
