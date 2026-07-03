@@ -8,6 +8,21 @@ owner edge \(e_i\) for every \(i\in I\), a compact original piece
 tube \(T_i\), and a polygonal arc \(\Gamma_i\) in the sense of
 \(\noderef{PolygonalArc}\), with the following properties.
 
+The datum also records the orientation inherited from each original edge arc.
+For every edge \(e\), it specifies the source endpoint vertex and target
+endpoint vertex whose placements are \(D.\mathrm{edgeSource}(e)\) and
+\(D.\mathrm{edgeTarget}(e)\).  It gives a nonempty ordered list of precisely
+the tube pieces owned by \(e\), with no repetition.  The first piece starts at
+the boundary point where the oriented edge leaves the source vertex disk, the
+last piece ends at the boundary point where the oriented edge enters the
+target vertex disk, and each consecutive pair in the list has the preceding
+target and following source on the same recorded intersection-control circle
+for a point in the relative interior of \(e\), with these two boundary points
+distinct.  Conversely, every recorded intersection point lying on the relative
+interior of \(e\) appears in this way between two consecutive tube pieces in
+the ordered list.  Thus the list is the residual-subarc itinerary of the
+original oriented arc after the open control disks are deleted.
+
 Each endpoint \(a_i\) and \(b_i\) lies on the boundary circle of one of the
 control disks met by the owner edge \(e_i\): either on the vertex disk of an
 endpoint vertex incident with \(e_i\), or on the intersection disk of a
@@ -22,8 +37,11 @@ The pieces \(K_i\) avoid all open control disks, are pairwise disjoint, and are
 contained in their corresponding open tubes \(T_i\).  The polygonal arc
 \(\Gamma_i\) has source \(a_i\) and target \(b_i\), its carrier is contained in
 \(T_i\), and its relative interior avoids the open interiors of all control
-disks.  The tubes \(T_i\) are pairwise disjoint, and the carriers of distinct
-\(\Gamma_i\)'s are pairwise disjoint.  Thus the tube chains have the same
-control-boundary endpoints as the remaining original pieces and introduce no
-crossings among themselves.
+disks.  More strongly, if the carrier of \(\Gamma_i\) meets the closed disk of
+any vertex or recorded intersection point, then the meeting point is one of
+the two endpoints \(a_i\) or \(b_i\), and that endpoint lies on the
+corresponding boundary circle.  The tubes \(T_i\) are pairwise disjoint, and
+the carriers of distinct \(\Gamma_i\)'s are pairwise disjoint.  Thus the tube
+chains have the same control-boundary endpoints as the remaining original
+pieces and introduce no crossings among themselves.
 \end{definition}

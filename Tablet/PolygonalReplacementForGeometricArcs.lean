@@ -3,6 +3,7 @@ import Tablet.PolygonalReplacementControlDisks
 import Tablet.PolygonalReplacementTubeChains
 import Tablet.EndpointFixedPolygonalDiskFilling
 import Tablet.PolygonalReplacementLocalDiskFillings
+import Tablet.PolygonalReplacementEdgeAssemblies
 import Tablet.CrossingInjectionIntoBranchPairs
 import Tablet.PolygonalReplacementCrossingNumberFromLocalSum
 
@@ -36,6 +37,28 @@ lemma PolygonalReplacementForGeometricArcs {V : Type*} [Fintype V]
       tubeChains.chain_carriers_pairwise_disjoint
     obtain ⟨localDiskFillings⟩ :=
       PolygonalReplacementLocalDiskFillings G D controlDisks tubeChains
+    obtain ⟨edgeAssemblies⟩ :=
+      PolygonalReplacementEdgeAssemblies G D controlDisks tubeChains
+        localDiskFillings
+    have hAssembledEdgeSource :
+        ∀ e, (edgeAssemblies.edgeArc e).source = D.edgeSource e :=
+      edgeAssemblies.edgeArc_source
+    have hAssembledEdgeTarget :
+        ∀ e, (edgeAssemblies.edgeArc e).target = D.edgeTarget e :=
+      edgeAssemblies.edgeArc_target
+    have hAssembledEdgeLocalization :
+        ∀ ⦃e : G.edgeFinset⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+          p ∈ (edgeAssemblies.edgeArc e).relativeInterior →
+            (∃ (v : V) (hve : v ∈ e.1),
+              p ∈
+                (localDiskFillings.vertex_spoke v ⟨e, hve⟩).carrier) ∨
+            (∃ i : tubeChains.pieceIndex,
+              tubeChains.owner i = e ∧ p ∈ (tubeChains.chain i).carrier) ∨
+            (∃ (x : {q // q ∈ D.intersectionPoints})
+                (hxe : x.1 ∈ D.edgeRelativeInterior e),
+              p ∈
+                (localDiskFillings.intersection_chain x ⟨e, hxe⟩).carrier) :=
+      edgeAssemblies.edgeArc_relativeInterior_localized
     have hVertexSpokeNoCrossings :=
       localDiskFillings.vertex_spokes_same_vertex_disjoint
     have hIntersectionDiskPairBound :=

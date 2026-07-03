@@ -17,6 +17,57 @@ structure PolygonalReplacementTubeChainData {V : Type*} [Fintype V]
   target : pieceIndex → EuclideanSpace ℝ (Fin 2)
   tube : pieceIndex → Set (EuclideanSpace ℝ (Fin 2))
   chain : pieceIndex → PolygonalArc
+  edgeSourceVertex : G.edgeFinset → V
+  edgeTargetVertex : G.edgeFinset → V
+  edgeSourceVertex_mem : ∀ e, edgeSourceVertex e ∈ e.1
+  edgeTargetVertex_mem : ∀ e, edgeTargetVertex e ∈ e.1
+  edgeSource_eq_vertexPlacement :
+    ∀ e, D.edgeSource e = D.vertexPlacement (edgeSourceVertex e)
+  edgeTarget_eq_vertexPlacement :
+    ∀ e, D.edgeTarget e = D.vertexPlacement (edgeTargetVertex e)
+  edgePieceOrder : G.edgeFinset → List pieceIndex
+  edgePieceOrder_nonempty : ∀ e, (edgePieceOrder e).length ≠ 0
+  edgePieceOrder_nodup : ∀ e, (edgePieceOrder e).Nodup
+  edgePieceOrder_owner_iff :
+    ∀ e i, i ∈ edgePieceOrder e ↔ owner i = e
+  edgePieceOrder_first_source_boundary :
+    ∀ e i,
+      (edgePieceOrder e).head? = some i →
+        source i ∈
+            Metric.sphere (D.vertexPlacement (edgeSourceVertex e))
+              (controlDisks.vertexRadius (edgeSourceVertex e)) ∧
+          source i ∈ D.edgeCarrier e
+  edgePieceOrder_last_target_boundary :
+    ∀ e i,
+      (edgePieceOrder e).getLast? = some i →
+        target i ∈
+            Metric.sphere (D.vertexPlacement (edgeTargetVertex e))
+              (controlDisks.vertexRadius (edgeTargetVertex e)) ∧
+          target i ∈ D.edgeCarrier e
+  edgePieceOrder_consecutive_intersection :
+    ∀ e n (hn : n + 1 < (edgePieceOrder e).length),
+      ∃ x : {p // p ∈ D.intersectionPoints},
+        x.1 ∈ D.edgeRelativeInterior e ∧
+          target ((edgePieceOrder e)[n]) ∈
+              Metric.sphere x.1 (controlDisks.intersectionRadius x) ∧
+            target ((edgePieceOrder e)[n]) ∈ D.edgeCarrier e ∧
+              source ((edgePieceOrder e)[n + 1]) ∈
+                  Metric.sphere x.1 (controlDisks.intersectionRadius x) ∧
+                source ((edgePieceOrder e)[n + 1]) ∈ D.edgeCarrier e ∧
+                  target ((edgePieceOrder e)[n]) ≠
+                    source ((edgePieceOrder e)[n + 1])
+  edgePieceOrder_intersection_between :
+    ∀ (x : {p // p ∈ D.intersectionPoints}) (e : G.edgeFinset),
+      x.1 ∈ D.edgeRelativeInterior e →
+        ∃ n, ∃ hn : n + 1 < (edgePieceOrder e).length,
+          target ((edgePieceOrder e)[n]) ∈
+              Metric.sphere x.1 (controlDisks.intersectionRadius x) ∧
+            target ((edgePieceOrder e)[n]) ∈ D.edgeCarrier e ∧
+              source ((edgePieceOrder e)[n + 1]) ∈
+                  Metric.sphere x.1 (controlDisks.intersectionRadius x) ∧
+                source ((edgePieceOrder e)[n + 1]) ∈ D.edgeCarrier e ∧
+                  target ((edgePieceOrder e)[n]) ≠
+                    source ((edgePieceOrder e)[n + 1])
   originalPiece_compact : ∀ i, IsCompact (originalPiece i)
   originalPiece_subset_owner : ∀ i, originalPiece i ⊆ D.edgeCarrier (owner i)
   source_mem_originalPiece : ∀ i, source i ∈ originalPiece i
@@ -86,6 +137,29 @@ structure PolygonalReplacementTubeChainData {V : Type*} [Fintype V]
     ∀ i (x : {p // p ∈ D.intersectionPoints}),
       Disjoint (chain i).relativeInterior
         (Metric.ball x.1 (controlDisks.intersectionRadius x))
+  chain_carrier_meets_vertex_closedBall_only_endpoint :
+    ∀ i v p,
+      p ∈ (chain i).carrier →
+        p ∈ Metric.closedBall (D.vertexPlacement v)
+            (controlDisks.vertexRadius v) →
+          (p = source i ∧
+              source i ∈
+                Metric.sphere (D.vertexPlacement v)
+                  (controlDisks.vertexRadius v)) ∨
+            (p = target i ∧
+              target i ∈
+                Metric.sphere (D.vertexPlacement v)
+                  (controlDisks.vertexRadius v))
+  chain_carrier_meets_intersection_closedBall_only_endpoint :
+    ∀ i (x : {p // p ∈ D.intersectionPoints}) p,
+      p ∈ (chain i).carrier →
+        p ∈ Metric.closedBall x.1 (controlDisks.intersectionRadius x) →
+          (p = source i ∧
+              source i ∈ Metric.sphere x.1
+                (controlDisks.intersectionRadius x)) ∨
+            (p = target i ∧
+              target i ∈ Metric.sphere x.1
+                (controlDisks.intersectionRadius x))
   tubes_pairwise_disjoint :
     ∀ ⦃i j⦄, i ≠ j → Disjoint (tube i) (tube j)
   chain_carriers_pairwise_disjoint :

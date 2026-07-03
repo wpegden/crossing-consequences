@@ -1,0 +1,128 @@
+\begin{helper}[Ordered edge assemblies]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), let \(C\) be a control-disk datum for \(D\), let \(T\) be a tube-chain
+datum for \((D,C)\), and let \(L\) be a local disk-filling datum for
+\((D,C,T)\).  Then there exists an ordered edge assembly datum in the sense of
+\(\noderef{PolygonalReplacementEdgeAssemblyData}\).
+\end{helper}
+\begin{proof}
+Fix an edge \(e\).  By
+\(\noderef{PolygonalReplacementTubeChainData}\), the tube-chain datum records
+an oriented nonempty list
+\[
+  i_0,i_1,\ldots,i_m
+\]
+of exactly the tube pieces owned by \(e\).  The source endpoint vertex
+\(u_e\) and target endpoint vertex \(v_e\) recorded there satisfy
+\[
+  D.\mathrm{edgeSource}(e)=D.\mathrm{vertexPlacement}(u_e),
+  \qquad
+  D.\mathrm{edgeTarget}(e)=D.\mathrm{vertexPlacement}(v_e).
+\]
+The first tube-chain source lies on the vertex control circle at \(u_e\), and
+the last tube-chain target lies on the vertex control circle at \(v_e\).
+
+The local disk-filling datum supplies the vertex spoke from
+\(D.\mathrm{vertexPlacement}(u_e)\) to the unique boundary point of the source
+vertex disk on \(e\).  By the vertex-boundary covering field of
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\), that boundary point is
+exactly \(T.\mathrm{source}(i_0)\).  Thus the source spoke ends where the
+first tube chain begins.  Similarly, the target vertex spoke for \(v_e\) has
+target equal to \(T.\mathrm{target}(i_m)\).  We use this spoke with reversed
+orientation, so it begins at \(T.\mathrm{target}(i_m)\) and ends at
+\(D.\mathrm{vertexPlacement}(v_e)=D.\mathrm{edgeTarget}(e)\).
+
+Now consider a consecutive pair \(i_j,i_{j+1}\) in the ordered tube list.  The
+itinerary field of \(\noderef{PolygonalReplacementTubeChainData}\) gives a
+recorded intersection point \(x\in D.\mathrm{edgeRelativeInterior}(e)\) such
+that \(T.\mathrm{target}(i_j)\) and \(T.\mathrm{source}(i_{j+1})\) are the two
+distinct boundary points where the oriented edge passes through the
+intersection-control circle centered at \(x\).  The
+intersection-boundary-covering field of
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\) says that the
+intersection chain \(L.\mathrm{intersection\_chain}(x,e)\) has precisely these
+two boundary points as its endpoints, in one order or the other.  If its
+source is \(T.\mathrm{target}(i_j)\), insert this chain as it stands; otherwise
+insert its reversal.  In either case the inserted polygonal arc has carrier
+and relative interior equal to those of the local intersection chain and has
+source \(T.\mathrm{target}(i_j)\) and target \(T.\mathrm{source}(i_{j+1})\).
+
+For the edge \(e\), define the ordered local-piece list to be
+\[
+  \text{source spoke},\;
+  T.\mathrm{chain}(i_0),\;
+  \text{connector at the gap }(i_0,i_1),\;
+  T.\mathrm{chain}(i_1),\ldots,\;
+  T.\mathrm{chain}(i_m),\;
+  \text{reversed target spoke}.
+\]
+If \(m=0\), the connector entries are absent.  The preceding paragraphs show
+that this is a nonempty finite list whose first source is
+\(D.\mathrm{edgeSource}(e)\), whose last target is
+\(D.\mathrm{edgeTarget}(e)\), and whose consecutive target-source pairs match.
+Every tube chain owned by \(e\) appears exactly once because the tube itinerary
+has exactly those owned pieces and has no repetitions.  The two vertex spokes
+for the endpoint vertices appear by construction.  Conversely, every recorded
+intersection point \(x\in D.\mathrm{edgeRelativeInterior}(e)\) occurs as a
+consecutive gap in the tube itinerary by
+\(\noderef{PolygonalReplacementTubeChainData}\); hence its intersection-disk
+chain appears as the connector for that gap.  Thus the membership and
+local-piece clauses in
+\(\noderef{PolygonalReplacementEdgeAssemblyData}\) hold.
+
+It remains to turn this matching list into one polygonal arc.  First note that
+reversing a polygonal arc is legitimate in the sense of \(\noderef{PolygonalArc}\):
+reverse its vertex list.  The first and last vertices are interchanged, the
+carrier and relative interior are unchanged because Euclidean segments are
+symmetric in their two endpoints, the no-duplicate condition is preserved by
+list reversal, and the adjacent/non-adjacent segment-intersection and
+nonincident-vertex conditions are exactly the same conditions with the segment
+indices read in the opposite order.
+
+For the matching finite list above, concatenate the vertex lists by deleting,
+from each piece after the first, the first vertex that repeats the preceding
+piece's last vertex.  The first vertex of the resulting list is
+\(D.\mathrm{edgeSource}(e)\), and the last is \(D.\mathrm{edgeTarget}(e)\).
+Each segment in the concatenated list is a segment from one of the local
+pieces, so the carrier of the concatenation is the union of the carriers of
+the listed pieces.  Its relative interior is this union with only the two
+global endpoints removed: the intermediate matching endpoints are not removed,
+because they are no longer endpoints of the full concatenated arc.
+
+The concatenated polygonal arc is simple.  Within a single local piece this is
+part of \(\noderef{PolygonalArc}\).  Successive local pieces meet only at their
+common endpoint: for a tube/spoke or tube/intersection junction this is the
+unique control-boundary point attached to the relevant tube endpoint; the
+closed-disk endpoint-incidence fields of
+\(\noderef{PolygonalReplacementTubeChainData}\) rule out any additional
+meeting of a tube chain with a control disk.  For the two local pieces inside
+a disk, the local filling datum fixes distinct boundary endpoints and keeps
+relative interiors in the disk interior.  Pieces that are not successive lie
+in disjoint control disks or disjoint tubes.  This uses the closed-disk
+disjointness fields of \(\noderef{PolygonalReplacementControlDiskData}\), the
+disjoint tube-carrier field of
+\(\noderef{PolygonalReplacementTubeChainData}\), the fact that tube-chain
+relative interiors avoid all open control disks and meet closed control disks
+only at assigned endpoints, the vertex-spoke containment and disjointness
+fields of
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\), and the corresponding
+intersection-chain containment and no-shared-subarc fields.  Therefore no
+nonadjacent segments of the concatenated list meet, and no vertex lies in a
+nonincident segment interior.  The concatenated list satisfies exactly the
+fields in \(\noderef{PolygonalArc}\); call the resulting arc \(\Gamma_e\).
+
+Doing this independently for each edge gives the family \(e\mapsto\Gamma_e\).
+The source and target equations for \(\Gamma_e\), the carrier equation, and
+the relative-interior equation were proved in the construction.  Since each
+listed local piece is literally a vertex spoke, tube chain, or
+intersection-disk chain, possibly reversed, its carrier is contained in the
+carrier of \(\Gamma_e\), and its relative interior is contained in the
+relative interior of \(\Gamma_e\) unless it is one of the two global endpoints,
+which are not in any local relative interior.  Finally, every point in
+\(\Gamma_e^\circ\) lies on the carrier of one of the listed local pieces by
+the carrier equation, and the local-piece classification of the list places it
+on an incident vertex spoke, on a tube chain owned by \(e\), or on an
+intersection-disk chain for a recorded point in
+\(D.\mathrm{edgeRelativeInterior}(e)\).  These are precisely the fields of an
+ordered edge assembly datum, so such a datum exists.
+\end{proof}

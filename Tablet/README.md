@@ -105,6 +105,8 @@
 | PolygonalReplacementControlDiskData | definition | Control disks for a geometric-arc drawing | closed |
 | PolygonalReplacementControlDisks | proof | Existence of control disks for geometric-arc replacement | open |
 | PolygonalReplacementCrossingNumberFromLocalSum | proof | Crossing-number bound from the local replacement sum | closed |
+| PolygonalReplacementEdgeAssemblies | proof | Ordered edge assemblies | open |
+| PolygonalReplacementEdgeAssemblyData | definition | Ordered edge assembly data | closed |
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | open |
 | PolygonalReplacementLocalDiskFillingData | definition | Local disk filling data for polygonal replacement | closed |
 | PolygonalReplacementLocalDiskFillings | proof | Local fillings inside the control disks | open |
@@ -142,4 +144,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 86/137 closed
+**Summary:** 87/139 closed

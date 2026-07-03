@@ -81,6 +81,37 @@ boundary points where \(e_i\) crosses an intersection disk.  This gives the
 two endpoint-boundary fields required in
 \(\noderef{PolygonalReplacementTubeChainData}\).
 
+For each edge \(e\), record the source and target vertices supplied by the
+endpoint condition in \(\noderef{GeometricArcDrawing}\), choosing the ordering
+so that their placements are \(D.\mathrm{edgeSource}(e)\) and
+\(D.\mathrm{edgeTarget}(e)\).  Order the retained intervals for this fixed
+edge by their left endpoint in the parameter interval \([0,1]\).  Because the
+retained intervals are pairwise disjoint closed intervals and none is
+degenerate, this gives a finite list with no repetitions, and every retained
+piece owned by \(e\) occurs in the list exactly once.  The first retained
+interval starts immediately after the deleted interval inside the source
+vertex disk, so its source endpoint is the unique boundary point where
+\(A_e\) leaves that disk.  The last retained interval ends immediately before
+the deleted interval inside the target vertex disk, so its target endpoint is
+the unique boundary point where \(A_e\) enters that disk.  If two retained
+intervals are consecutive in the ordered list, the open parameter interval
+between them is one deleted component of \(U_e\).  It cannot be a vertex-disk
+component, since the only vertex-disk components for the edge occur at the two
+ends of the parameter interval.  Hence it is the deleted component around a
+recorded interior intersection point \(x\in
+D.\mathrm{edgeRelativeInterior}(e)\), and the preceding target and following
+source lie on the same intersection-control circle centered at \(x\).  The
+two points are distinct because the control-disk datum says that a passing
+edge meets such a boundary circle in exactly two points.  Conversely, if
+\(x\in D.\mathrm{edgeRelativeInterior}(e)\) is a recorded intersection point,
+then the deleted component of \(U_e\) containing the parameter of \(x\) is
+bounded by two boundary parameters on the intersection-control circle of
+\(x\); the retained intervals immediately before and after it are consecutive
+in the ordered list for \(e\).  Hence every recorded intersection on \(e\)
+appears as one of these consecutive gaps.  These ordered lists and endpoint
+vertices are precisely the additional itinerary fields in the tube-chain
+datum.
+
 The same construction gives the coverage and attachment fields.  If
 \(p\in D.\mathrm{edgeCarrier}(e)\) avoids every open vertex and intersection
 control disk, choose the unique parameter \(t\) with \(\gamma_e(t)=p\).
@@ -172,7 +203,7 @@ no control-boundary point left on it, and all control disks are finite in
 number.
 Cover the endpoint neighborhoods by the convex one-sided neighborhoods just
 chosen, and cover the middle subarc by finitely many convex open balls whose
-closures are contained in \(T_i\) and disjoint from all open control disks.
+closures are contained in \(T_i\) and disjoint from all closed control disks.
 By uniform continuity of \(\gamma\) on the compact interval \(J_i\), choose a
 partition
 \[
@@ -200,12 +231,26 @@ requirements in \(\noderef{PolygonalArc}\).  This polygonal arc has source
 \(a_i\), target \(b_i\), carrier contained in \(T_i\), and relative interior
 disjoint from every open control disk.
 
+The same endpoint-neighborhood choices also give the closed-disk endpoint
+incidence fields.  Each tube \(T_i\) was chosen to meet the family of control
+disks only in the two boundary neighborhoods assigned to \(a_i\) and \(b_i\).
+In those neighborhoods the first and last chords were chosen on the retained
+side of the relevant boundary circle; the supporting half-plane argument above
+shows that such a chord meets the corresponding closed disk only at the
+endpoint.  All middle chords lie in convex balls whose closures are disjoint
+from every closed control disk, and the endpoint chords were also chosen
+disjoint from all non-assigned closed control disks.  Hence if
+\(\Gamma_i.\mathrm{carrier}\) meets any closed vertex or intersection control
+disk, the meeting point is \(a_i\) or \(b_i\), and that endpoint lies on the
+boundary circle of that disk.
+
 Finally, the tubes \(T_i\) are pairwise disjoint, and each
 \(\Gamma_i.\mathrm{carrier}\) is contained in its own \(T_i\).  Therefore the
 carriers of distinct chains are pairwise disjoint.  Collecting the finite
 index type \(I\), the owner edge \(e_i\), the compact piece \(K_i\), the two
-endpoints \(a_i,b_i\), the tube \(T_i\), and the polygonal arc
-\(\Gamma_i\), together with the field checks proved in the preceding
-paragraphs, gives exactly a datum of the kind defined in
+endpoints \(a_i,b_i\), the tube \(T_i\), the polygonal arc
+\(\Gamma_i\), the source and target endpoint vertices, and the ordered
+residual-piece list for each edge, together with the field checks proved in
+the preceding paragraphs, gives exactly a datum of the kind defined in
 \(\noderef{PolygonalReplacementTubeChainData}\).
 \end{proof}

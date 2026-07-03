@@ -1,0 +1,44 @@
+\begin{definition}[Ordered edge assembly data]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), let \(C\) be a control-disk datum for \(D\), let \(T\) be a
+tube-chain datum for \((D,C)\), and let \(L\) be a local disk-filling datum
+for \((D,C,T)\), in the senses of
+\(\noderef{GeometricArcDrawing}\),
+\(\noderef{PolygonalReplacementControlDiskData}\),
+\(\noderef{PolygonalReplacementTubeChainData}\), and
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\).  An
+\emph{ordered edge assembly datum} consists of the following information.
+
+For every edge \(e\), it gives a finite nonempty ordered list of polygonal
+arcs.  The first arc in the list has source \(D.\mathrm{edgeSource}(e)\), the
+last arc has target \(D.\mathrm{edgeTarget}(e)\), consecutive arcs have
+matching target and source, and non-consecutive arcs in the list have disjoint
+carriers.  Every listed arc is one of the local pieces constructed earlier,
+up to reversal of orientation: a vertex spoke for a vertex incident with
+\(e\), a tube chain whose owner is \(e\), or an intersection-disk chain for a
+recorded point lying in \(D.\mathrm{edgeRelativeInterior}(e)\).  Conversely,
+both vertex spokes incident with \(e\), every tube chain owned by \(e\), and
+every intersection-disk chain belonging to \(e\) occur in this ordered list,
+again allowing reversal of orientation but not changing carrier or relative
+interior.
+
+The datum also gives, for every edge \(e\), a polygonal arc
+\(\Gamma_e\).  Its source is \(D.\mathrm{edgeSource}(e)\), its target is
+\(D.\mathrm{edgeTarget}(e)\), its carrier is exactly the union of the
+carriers of the ordered local pieces for \(e\), and its relative interior is
+that union with only the two global endpoints
+\(D.\mathrm{edgeSource}(e)\) and \(D.\mathrm{edgeTarget}(e)\) removed.
+Thus an internal junction point between two consecutive local pieces is a
+relative-interior point of \(\Gamma_e\), as it should be for the concatenated
+edge arc.
+
+Finally, the datum records the localization needed for the later drawing
+checks.  The carrier of each ordered local piece is contained in the carrier
+of \(\Gamma_e\).  The relative interiors of the vertex spokes, tube chains,
+and intersection-disk chains are contained in the relative interiors of the
+corresponding assembled edge arcs.  Every relative-interior point of
+\(\Gamma_e\) is located on the carrier of one of the three allowed kinds of
+local pieces: an incident vertex spoke, a tube chain owned by \(e\), or an
+intersection-disk chain for a recorded point on the relative interior of
+\(e\).
+\end{definition}
