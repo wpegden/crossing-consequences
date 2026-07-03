@@ -578,6 +578,9 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
         (last_target := by
           intro Γ hlast
           exact orderedPieces_last_target e Γ hlast)
+        (successive_attach := by
+          intro n hn
+          sorry)
         (simple_vertices := by
           sorry)
         (segment_intersections := by
@@ -586,16 +589,8 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
         (vertices_avoid_nonincident_interiors := by
           intro i k hi hk hki hkine
           sorry)
-        (carrier_eq_pieces := by
-          sorry)
-        (piece_relativeInterior_subset := by
-          intro piece hpiece p hp
-          sorry)
-        (piece_segment_lift := by
-          intro piece hpiece m hm
-          sorry)
-        (segment_localized := by
-          intro i hi
+        (piece_relativeInterior_avoids_endpoints := by
+          intro piece hpiece
           sorry) with
       ⟨Γ, _hvertices, hsource, htarget, hcarrier, hrelativeInterior,
         hpiece_subset, hpiece_lift, hsegment_localized⟩

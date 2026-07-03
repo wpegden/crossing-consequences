@@ -1,0 +1,41 @@
+\begin{helper}[Segment transfer for endpoint-glued pieces]
+Let \(P\) be a finite ordered list of polygonal arcs.  Suppose consecutive
+pieces match endpoints: whenever \(n+1<|P|\), the target of \(P_n\) is the
+source of \(P_{n+1}\).  Let
+\[
+  W=\mathrm{PolygonalArcEndpointGluedVertices}(P).
+\]
+Then every segment of every piece of \(P\) appears as a consecutive segment
+of \(W\), up to orientation.  Conversely, every consecutive segment of \(W\)
+comes from a consecutive segment of one of the pieces of \(P\), again up to
+orientation.
+\end{helper}
+\begin{proof}
+We prove both assertions by induction on the ordered list \(P\).
+
+First consider the piece-to-global direction.  If \(P\) is empty there is no
+piece to consider.  If \(P=\Delta::R\), a segment of the head piece \(\Delta\)
+appears at the same index in \(W\), because the definition of
+\(\noderef{PolygonalArcEndpointGluedVertices}\) begins with the full vertex
+list of \(\Delta\).  A segment belonging to a piece in the tail \(R\) appears
+in \(\mathrm{PolygonalArcEndpointGluedVertices}(R)\) by the induction
+hypothesis applied to the inherited consecutive-matching condition on \(R\).
+The original matching condition also says that the target of \(\Delta\)
+equals the source of the first piece of \(R\), if such a piece exists.  Hence
+\(\noderef{PolygonalArcEndpointGluedTailSegmentLift}\) lifts that tail segment
+to the glued list for \(\Delta::R\).  This proves the first assertion.
+
+For the global-to-piece direction, again write \(P=\Delta::R\).  A segment of
+the glued list whose two vertices both lie inside the retained vertex list of
+\(\Delta\) is a segment of \(\Delta\).  If the segment starts at the last
+retained vertex of \(\Delta\), then the next vertex is the first retained
+tail vertex.  By the endpoint-matching hypothesis, this is exactly the first
+segment of \(\mathrm{PolygonalArcEndpointGluedVertices}(R)\), so the induction
+hypothesis on \(R\) identifies it with a segment of a piece in \(R\).  Finally,
+if the segment starts strictly inside the appended tail, deleting the first
+vertex of the tail merely shifts its index by one; the induction hypothesis
+again identifies the corresponding segment of
+\(\mathrm{PolygonalArcEndpointGluedVertices}(R)\) with a segment of a tail
+piece.  These cases cover every consecutive segment of \(W\), proving the
+converse assertion.
+\end{proof}

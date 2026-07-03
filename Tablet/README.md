@@ -95,6 +95,8 @@
 | PlaneTreeOneFace | proof | - | open |
 | PolygonalArc | definition | - | closed |
 | PolygonalArcCollar | proof | - | open |
+| PolygonalArcEndpointGluedSegmentTransfer | proof | Segment transfer for endpoint-glued pieces | closed |
+| PolygonalArcEndpointGluedTailSegmentLift | proof | Tail segments lift through an endpoint-glued head | closed |
 | PolygonalArcEndpointGluedVertices | definition | - | closed |
 | PolygonalArcEndpointGluedVerticesBasic | proof | - | closed |
 | PolygonalArcFromConcatenatedPieces | proof | Concatenating checked polygonal pieces | closed |
@@ -151,4 +153,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 95/146 closed
+**Summary:** 97/148 closed

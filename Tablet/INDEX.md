@@ -93,10 +93,12 @@
 | PlaneTreeOneFace | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PendantArcComplementConnected, PlaneFaceData, PolygonalArc, PolygonallyPathConnected |
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
 | PolygonalArcCollar | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalSideStrips, PositiveSeparation |
+| PolygonalArcEndpointGluedSegmentTransfer | helper | proof | closed | - | Segment transfer for endpoint-glued pieces | PolygonalArcEndpointGluedTailSegmentLift |
+| PolygonalArcEndpointGluedTailSegmentLift | helper | proof | closed | - | Tail segments lift through an endpoint-glued head | PolygonalArcEndpointGluedVertices |
 | PolygonalArcEndpointGluedVertices | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcEndpointGluedVerticesBasic | lemma | proof | closed | - | - | PolygonalArcEndpointGluedVertices |
 | PolygonalArcFromConcatenatedPieces | helper | proof | closed | - | Concatenating checked polygonal pieces | PolygonalArc |
-| PolygonalArcFromEndpointGluedPieces | helper | proof | closed | - | Endpoint-glued polygonal arc from certified pieces | PolygonalArcEndpointGluedVerticesBasic, PolygonalArcFromConcatenatedPieces |
+| PolygonalArcFromEndpointGluedPieces | helper | proof | closed | - | Endpoint-glued polygonal arc from certified pieces | PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcEndpointGluedVerticesBasic, PolygonalArcFromConcatenatedPieces |
 | PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcVertexMemCarrier | lemma | proof | closed | - | Vertices lie in the carrier of a polygonal arc | PolygonalArc |
 | PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
@@ -150,4 +152,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 146 nodes | **Closed:** 95 | **Open:** 51
+**Total:** 148 nodes | **Closed:** 97 | **Open:** 51

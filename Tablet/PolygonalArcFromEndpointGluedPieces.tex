@@ -6,17 +6,12 @@ Let \(P\) be a nonempty finite ordered list of polygonal arcs, and let
 be the vertex list obtained by taking the whole vertex list of the first
 piece and, for every later piece, appending its vertex list with the first
 endpoint removed.  Suppose the first piece has source \(s\), the last piece
-has target \(t\), the list \(W\) has no repeated vertices, the usual
+has target \(t\), and consecutive pieces match endpoints.  Suppose the list
+\(W\) has no repeated vertices, the usual
 polygonal-arc segment-intersection and nonincident-vertex conditions hold for
-the consecutive segments of \(W\), and the segment carrier
-\[
-  \{p:\exists i,\; p\in [W_i,W_{i+1}]\}
-\]
-is exactly the union of the carriers of the pieces.  Suppose also that every
-piece relative interior is contained in this segment carrier with only
-\(\{s,t\}\) removed, every segment of every piece appears as a segment of
-\(W\) up to orientation, and every segment of \(W\) comes from a segment of one
-of the pieces up to orientation.  Then there is a polygonal arc \(\Gamma\)
+the consecutive segments of \(W\), and each piece relative interior is
+disjoint from the two global endpoints \(\{s,t\}\).  Then there is a
+polygonal arc \(\Gamma\)
 whose vertex list is \(W\), whose source is \(s\), whose target is \(t\), whose
 carrier is the union of the piece carriers, whose relative interior is this
 union with \(\{s,t\}\) removed, and which satisfies the same piece-to-global
@@ -34,11 +29,26 @@ Now apply the constructor certificate
 \(\noderef{PolygonalArcFromConcatenatedPieces}\) to the list of pieces \(P\),
 the vertex list \(W\), the endpoints \(s,t\), and the segment carrier of
 \(W\).  Its length, first-vertex, and last-vertex hypotheses are exactly the
-facts just obtained.  Its simplicity, segment-intersection, nonincident-vertex,
-carrier-union, relative-interior-containment, piece-segment-lift, and
-segment-localization hypotheses are precisely the remaining assumptions of
-this helper.  The certificate therefore produces a polygonal arc with vertex
-list \(W\), source \(s\), target \(t\), carrier equal to the union of the
-piece carriers, relative interior equal to that union with \(\{s,t\}\)
-removed, and the two asserted segment-transfer properties.
+facts just obtained.  Its simplicity, segment-intersection, and
+nonincident-vertex hypotheses are the corresponding assumptions on \(W\).
+
+It remains to supply the carrier and segment-transfer hypotheses required by
+that constructor certificate.  By
+\(\noderef{PolygonalArcEndpointGluedSegmentTransfer}\), the consecutive
+endpoint matching implies that every segment of every listed piece appears as
+a segment of \(W\), up to orientation, and every segment of \(W\) comes from a
+listed piece, again up to orientation.  Using the carrier formula in
+\(\noderef{PolygonalArc}\) for each piece, these two transfer directions show
+that the segment carrier of \(W\) is exactly the union of the piece carriers.
+The same transfer theorem supplies the two segment-transfer conclusions.
+
+Finally, if \(p\) is in the relative interior of a listed piece, then
+\(\noderef{PolygonalArc}\) puts \(p\) in that piece's carrier, hence in the
+segment carrier of \(W\) by the carrier-union equality just proved.  The
+assumed disjointness from \(\{s,t\}\) shows that \(p\) remains after removing
+the two global endpoints.  Thus each listed piece's relative interior is
+contained in the candidate relative interior.  All hypotheses of
+\(\noderef{PolygonalArcFromConcatenatedPieces}\) are therefore satisfied, and
+it produces the claimed polygonal arc with the asserted carrier,
+relative-interior, and segment-transfer properties.
 \end{proof}

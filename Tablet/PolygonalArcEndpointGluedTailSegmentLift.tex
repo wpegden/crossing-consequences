@@ -1,0 +1,32 @@
+\begin{helper}[Tail segments lift through an endpoint-glued head]
+Let \(\Delta\) be a polygonal arc and let \(R\) be an ordered list of
+polygonal arcs.  Suppose that, whenever \(R\) has first piece \(\Gamma\), the
+target of \(\Delta\) is the source of \(\Gamma\).  If a consecutive segment
+occurs in the endpoint-glued vertex list
+\(\mathrm{PolygonalArcEndpointGluedVertices}(R)\), then the same oriented
+consecutive segment occurs in
+\(\mathrm{PolygonalArcEndpointGluedVertices}(\Delta::R)\).
+\end{helper}
+\begin{proof}
+Write \(W=\mathrm{PolygonalArcEndpointGluedVertices}(R)\).  By the definition
+of \(\noderef{PolygonalArcEndpointGluedVertices}\), the glued list for
+\(\Delta::R\) is obtained by taking the full vertex list of \(\Delta\) and
+then appending \(W\) with its first vertex removed.  Thus all segments of
+\(W\) except possibly its first segment are shifted forward by
+\(|\Delta.\mathrm{vertices}|-1\) positions in the larger glued list.
+
+It remains to check the first segment of \(W\).  If \(R\) is empty, then
+\(W\) has no segment, so there is nothing to prove.  Otherwise let \(\Gamma\)
+be the first piece of \(R\).  The first vertex of \(W\) is the source of
+\(\Gamma\), and the second vertex of \(W\) is the second vertex of
+\(\Gamma\).  The last vertex of \(\Delta\) is its target, and by the matching
+hypothesis this target is the source of \(\Gamma\).  Therefore the first
+segment of \(W\) appears in the larger glued list starting at the last vertex
+of \(\Delta\).
+
+For a segment of \(W\) whose initial index is positive, deleting the first
+vertex of \(W\) simply lowers its index by one in the appended tail.  Hence
+that segment appears in \(\Delta.\mathrm{vertices} ++ W.\mathrm{tail}\) at
+index \(|\Delta.\mathrm{vertices}|+i-1\).  These two cases cover every segment
+of \(W\), proving the claimed lift.
+\end{proof}
