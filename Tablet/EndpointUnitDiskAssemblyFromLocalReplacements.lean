@@ -3856,8 +3856,12 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
         i ≠ j →
           p ∈ (Gamma i).relativeInterior →
             p ∈ (Gamma j).relativeInterior →
-              (p ∈ openSegment ℝ (a i) (b i) ∧
-                  p ∈ openSegment ℝ (a j) (b j) ∧
+              ((p ∈ openSegment ℝ (a i) (b i) ∧
+                    ∀ z : EuclideanSpace ℝ (Fin 2),
+                      z ∈ T → p ∉ Metric.closedBall z (r z)) ∧
+                  (p ∈ openSegment ℝ (a j) (b j) ∧
+                    ∀ z : EuclideanSpace ℝ (Fin 2),
+                      z ∈ T → p ∉ Metric.closedBall z (r z)) ∧
                     ¬ ∃ t : ℝ, b j - a j = t • (b i - a i)) ∨
                 (∃ (z : Center) (ii jj : Incident z.1),
                   ii.1 = i ∧ jj.1 = j ∧
@@ -3877,7 +3881,7 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
                                       (localXi z ii).vertices[m])) := by
     intro i j p hij hpi hpj
     rcases hsharedPointRoles hij hpi hpj with houtside | hlocal
-    · exact Or.inl ⟨houtside.1.1, houtside.2.1,
+    · exact Or.inl ⟨houtside.1, houtside.2,
         hchordControl.2.2.2.2 hij houtside.1.1 houtside.2.1⟩
     · rcases hlocal with ⟨z, ii, jj, hii, hjj, hpii, hpjj⟩
       have hij_inc : ii ≠ jj := by
@@ -3954,6 +3958,282 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
           have hval : ip.1 = jp.1 := congrArg Subtype.val hipj
           rwa [hip, hjp] at hval
         exact hlocalUniqueAtCenter zp hij_inc hpip hpjp hqiq hqjq
+  have hlineMapVecLeft :
+      ∀ (A B : EuclideanSpace ℝ (Fin 2)) (e : ℝ),
+        AffineMap.lineMap A B e - A = e • (B - A) := by
+    intro A B e
+    simp [AffineMap.lineMap_apply_module]
+    module
+  have hlineMapVecBetween :
+      ∀ (A B : EuclideanSpace ℝ (Fin 2)) (x y : ℝ),
+        AffineMap.lineMap A B y - AffineMap.lineMap A B x =
+          (y - x) • (B - A) := by
+    intro A B x y
+    simp [AffineMap.lineMap_apply_module, sub_smul]
+    module
+  have hlineMapVecRight :
+      ∀ (A B : EuclideanSpace ℝ (Fin 2)) (x : ℝ),
+        B - AffineMap.lineMap A B x = (1 - x) • (B - A) := by
+    intro A B x
+    simp [AffineMap.lineMap_apply_module, sub_smul]
+    module
+  have hscalarTransfer :
+      ∀ {vi vj ei ej : EuclideanSpace ℝ (Fin 2)} {ci cj t : ℝ},
+        cj ≠ 0 →
+          ei = ci • vi →
+            ej = cj • vj →
+              ej = t • ei →
+                vj = (cj⁻¹ * t * ci) • vi := by
+    intro vi vj ei ej ci cj t hcj hi hj h
+    rw [hj, hi] at h
+    have hscaled := congrArg (fun x : EuclideanSpace ℝ (Fin 2) => cj⁻¹ • x) h
+    simpa [smul_smul, mul_assoc, mul_left_comm, mul_comm, hcj] using hscaled
+  have hblockEdgeInAlternating :
+      ∀ {β : Type}
+        (A B : EuclideanSpace ℝ (Fin 2))
+        (items pre post : List β)
+        (block : β → List (EuclideanSpace ℝ (Fin 2)))
+        (x : β) (q : ℕ),
+        (hitems : items = pre ++ x :: post) →
+          (hq : q + 1 < (block x).length) →
+            ∃ m : ℕ,
+              ∃ hm : m + 1 <
+                (EndpointUnitDiskAlternatingVertexList A B (items.map block)).length,
+                (EndpointUnitDiskAlternatingVertexList A B (items.map block))[m] =
+                    (block x)[q]'(Nat.lt_trans (Nat.lt_succ_self q) hq) ∧
+                  (EndpointUnitDiskAlternatingVertexList A B
+                      (items.map block))[m + 1] =
+                    (block x)[q + 1]'hq := by
+    intro β A B items pre post block x q hitems hq
+    subst items
+    let l := (pre.map block).flatten.length
+    refine ⟨l + q + 1, ?_, ?_, ?_⟩
+    · simp [EndpointUnitDiskAlternatingVertexList, List.map_append,
+        List.flatten_append, l]
+      omega
+    · simp only [EndpointUnitDiskAlternatingVertexList, List.map_append,
+        List.map_cons, List.flatten_append, List.flatten_cons, List.append_assoc,
+        List.singleton_append, List.cons_append, List.getElem_cons_succ]
+      have hidx :
+          l + q <
+            ((pre.map block).flatten ++ (block x ++ ((post.map block).flatten ++ [B]))).length := by
+        simp [l]
+        omega
+      change (((pre.map block).flatten ++
+          (block x ++ ((post.map block).flatten ++ [B]))))[l + q]'hidx =
+        (block x)[q]'(Nat.lt_trans (Nat.lt_succ_self q) hq)
+      rw [List.getElem_append_right (by simp [l])]
+      have hsub_sum :
+          l + q - (List.map (List.length ∘ block) pre).sum = q := by
+        simp [l]
+      have hq_left : q < (block x).length :=
+        Nat.lt_trans (Nat.lt_succ_self q) hq
+      have hq_app :
+          q < (block x ++ ((post.map block).flatten ++ [B])).length := by
+        simp
+        omega
+      have hget :
+          (block x ++ ((post.map block).flatten ++ [B]))[q]'hq_app =
+            (block x)[q]'hq_left :=
+        List.getElem_append_left (as := block x)
+          (bs := (post.map block).flatten ++ [B]) (i := q) hq_left
+      simpa [hsub_sum] using hget
+    · simp only [EndpointUnitDiskAlternatingVertexList, List.map_append,
+        List.map_cons, List.flatten_append, List.flatten_cons, List.append_assoc,
+        List.singleton_append, List.cons_append, List.getElem_cons_succ]
+      have hidx :
+          l + (q + 1) <
+            ((pre.map block).flatten ++ (block x ++ ((post.map block).flatten ++ [B]))).length := by
+        simp [l]
+        omega
+      change (((pre.map block).flatten ++
+          (block x ++ ((post.map block).flatten ++ [B]))))[l + (q + 1)]'hidx =
+        (block x)[q + 1]'hq
+      rw [List.getElem_append_right (by simp [l])]
+      have hsub_sum :
+          l + (q + 1) - (List.map (List.length ∘ block) pre).sum = q + 1 := by
+        simp [l]
+      have hq_app :
+          q + 1 < (block x ++ ((post.map block).flatten ++ [B])).length := by
+        simp
+        omega
+      have hget :
+          (block x ++ ((post.map block).flatten ++ [B]))[q + 1]'hq_app =
+            (block x)[q + 1]'hq :=
+        List.getElem_append_left (as := block x)
+          (bs := (post.map block).flatten ++ [B]) (i := q + 1) hq
+      simpa [hsub_sum] using hget
+  have hlocalEdgeInAssembled :
+      ∀ i (pre : List {t : ℝ // t ∈ centerParams i})
+          (t : {t : ℝ // t ∈ centerParams i})
+          (post : List {t : ℝ // t ∈ centerParams i}) (q : ℕ),
+        (centerParams i).attach = pre ++ t :: post →
+          (hq : q + 1 < (localArcAtParam i t).vertices.length) →
+            ∃ m : ℕ,
+              ∃ hm : m + 1 < (assembledVertices i).length,
+                (assembledVertices i)[m] =
+                    (localArcAtParam i t).vertices[q]'(Nat.lt_trans (Nat.lt_succ_self q) hq) ∧
+                  (assembledVertices i)[m + 1] =
+                    (localArcAtParam i t).vertices[q + 1]'hq := by
+    intro i pre t post q hitems hq
+    simpa [assembledVertices, orderedLocalVertexBlocks] using
+      hblockEdgeInAlternating (A := a i) (B := b i)
+        (items := (centerParams i).attach) (pre := pre) (post := post)
+        (block := fun t : {t : ℝ // t ∈ centerParams i} =>
+          (localArcAtParam i t).vertices)
+        (x := t) (q := q) hitems hq
+  have houtsideEdgeDirection :
+      ∀ i ⦃p : EuclideanSpace ℝ (Fin 2)⦄ ⦃m : ℕ⦄,
+        (hm : m + 1 < (assembledVertices i).length) →
+          p ∈ segment ℝ (assembledVertices i)[m] (assembledVertices i)[m + 1] →
+            (p ∈ openSegment ℝ (a i) (b i) ∧
+                ∀ z : EuclideanSpace ℝ (Fin 2),
+                  z ∈ T → p ∉ Metric.closedBall z (r z)) →
+              ∃ c : ℝ,
+                c ≠ 0 ∧
+                  (assembledVertices i)[m + 1] - (assembledVertices i)[m] =
+                    c • (b i - a i) := by
+    intro i p m hm hpseg hpoutside
+    rcases hassembledEdgeEndpointRoles i hm with hnodisks | hroles
+    · rcases hnodisks with ⟨_hitems, hleft, hright⟩
+      refine ⟨1, by norm_num, ?_⟩
+      simpa [hleft, hright]
+    rcases hroles with hinitial | hroles
+    · rcases hinitial with ⟨t, _ts, X, _hitems, hhead, hleft, hright⟩
+      have hsource_entry :
+          (localArcAtParam i t).vertices.head? = some (entryPoint i t) := by
+        have hsource := (localArcAtParam i t).source_eq_head
+        rw [(hlocalArcAtParam_props i t).1] at hsource
+        exact hsource
+      have hX : X = entryPoint i t := by
+        exact (Option.some.inj (hsource_entry.symm.trans hhead)).symm
+      rcases hentryExitParameters i t with
+        ⟨⟨e, he_pos, _he_lt_t, hentry⟩, _⟩
+      refine ⟨e, ne_of_gt he_pos, ?_⟩
+      calc
+        (assembledVertices i)[m + 1] - (assembledVertices i)[m]
+            = entryPoint i t - a i := by simp [hleft, hright, hX]
+        _ = e • (b i - a i) := by
+          simpa [hentry] using hlineMapVecLeft (a i) (b i) e
+    rcases hroles with hlocal | hroles
+    · rcases hlocal with ⟨_pre, t, _post, q, hq, _hitems, hleft, hright⟩
+      have hp_carrier : p ∈ (localArcAtParam i t).carrier := by
+        rw [(localArcAtParam i t).carrier_eq]
+        exact ⟨q, hq, by simpa [hleft, hright] using hpseg⟩
+      have hp_closed :
+          p ∈ Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) :=
+        (hlocalArcAtParam_props i t).2.2.1 hp_carrier
+      exact False.elim
+        (hpoutside.2 (centerOfParam i t) (hcenterOfParam_T i t) hp_closed)
+    rcases hroles with hbridge | hterminal
+    · rcases hbridge with ⟨pre, t1, t2, post, X, Y, hitems, hlast, hhead,
+        hleft, hright⟩
+      have hlast_exit :
+          (localArcAtParam i t1).vertices.getLast? = some (exitPoint i t1) := by
+        have htarget := (localArcAtParam i t1).target_eq_last
+        rw [(hlocalArcAtParam_props i t1).2.1] at htarget
+        exact htarget
+      have hX : X = exitPoint i t1 := by
+        exact (Option.some.inj (hlast_exit.symm.trans hlast)).symm
+      have hhead_entry :
+          (localArcAtParam i t2).vertices.head? = some (entryPoint i t2) := by
+        have hsource := (localArcAtParam i t2).source_eq_head
+        rw [(hlocalArcAtParam_props i t2).1] at hsource
+        exact hsource
+      have hY : Y = entryPoint i t2 := by
+        exact (Option.some.inj (hhead_entry.symm.trans hhead)).symm
+      have hpair_bridge := hattach_pairwise_lt_all i
+      rw [hitems] at hpair_bridge
+      have htail_pair :
+          (t1 :: t2 :: post).Pairwise
+            (fun u v : {t : ℝ // t ∈ centerParams i} => u.1 < v.1) :=
+        (List.pairwise_append.1 hpair_bridge).2.1
+      have ht12 : t1.1 < t2.1 :=
+        (List.pairwise_cons.1 htail_pair).1 t2 (by simp)
+      rcases hentryExitParameters i t1 with
+        ⟨_hentry1, ⟨x1, _ht1_lt_x1, _hx1_lt_one, hexit1⟩⟩
+      rcases hentryExitParameters i t2 with
+        ⟨⟨e2, _he2_pos, _he2_lt_t2, hentry2⟩, _hexit2⟩
+      rcases horderedCutSeparation i t1 t2 ht12 with
+        ⟨sExit, sEntry, _ht1_sExit, hsExitEntry, _hsEntry_t2,
+          hexit_order, hentry_order⟩
+      let f : ℝ →ᵃ[ℝ] EuclideanSpace ℝ (Fin 2) :=
+        AffineMap.lineMap (a i) (b i)
+      have hf : Function.Injective f :=
+        AffineMap.lineMap_injective (k := ℝ) (hendpoint_ne i)
+      have hx1_eq : x1 = sExit := by
+        exact hf (by rw [← hexit1, ← hexit_order])
+      have he2_eq : e2 = sEntry := by
+        exact hf (by rw [← hentry2, ← hentry_order])
+      have hx1_lt_e2 : x1 < e2 := by
+        linarith
+      refine ⟨e2 - x1, sub_ne_zero.mpr (ne_of_gt hx1_lt_e2), ?_⟩
+      calc
+        (assembledVertices i)[m + 1] - (assembledVertices i)[m]
+            = entryPoint i t2 - exitPoint i t1 := by simp [hleft, hright, hX, hY]
+        _ = (e2 - x1) • (b i - a i) := by
+          simpa [hexit1, hentry2] using
+            hlineMapVecBetween (a i) (b i) x1 e2
+    · rcases hterminal with ⟨_pre, t, X, _hitems, hlast, hleft, hright⟩
+      have hlast_exit :
+          (localArcAtParam i t).vertices.getLast? = some (exitPoint i t) := by
+        have htarget := (localArcAtParam i t).target_eq_last
+        rw [(hlocalArcAtParam_props i t).2.1] at htarget
+        exact htarget
+      have hX : X = exitPoint i t := by
+        exact (Option.some.inj (hlast_exit.symm.trans hlast)).symm
+      rcases hentryExitParameters i t with
+        ⟨_hentry, ⟨x, _ht_lt_x, hx_lt_one, hexit⟩⟩
+      refine ⟨1 - x, sub_ne_zero.mpr (by linarith), ?_⟩
+      calc
+        (assembledVertices i)[m + 1] - (assembledVertices i)[m]
+            = b i - exitPoint i t := by simp [hleft, hright, hX]
+        _ = (1 - x) • (b i - a i) := by
+          simpa [hexit] using hlineMapVecRight (a i) (b i) x
+  have hsharedPointTransverse :
+      ∀ ⦃i j : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        i ≠ j →
+          p ∈ (Gamma i).relativeInterior →
+            p ∈ (Gamma j).relativeInterior →
+              ∃ m n : ℕ,
+                ∃ (hm : m + 1 < (Gamma i).vertices.length)
+                  (hn : n + 1 < (Gamma j).vertices.length),
+                  p ∈ segment ℝ (Gamma i).vertices[m] (Gamma i).vertices[m + 1] ∧
+                    p ∈ segment ℝ (Gamma j).vertices[n] (Gamma j).vertices[n + 1] ∧
+                      ¬ ∃ t : ℝ,
+                        (Gamma j).vertices[n + 1] - (Gamma j).vertices[n] =
+                          t • ((Gamma i).vertices[m + 1] -
+                            (Gamma i).vertices[m]) := by
+    intro i j p hij hpi hpj
+    rcases hsharedPointTransverseRoles hij hpi hpj with houtside | hlocal
+    · have hpi_rel := hpi
+      have hpj_rel := hpj
+      rw [(hGamma_spec i).2.2.2.2.1] at hpi_rel
+      rw [(hGamma_spec j).2.2.2.2.1] at hpj_rel
+      rcases hpi_rel.1 with ⟨m, hm, hpm⟩
+      rcases hpj_rel.1 with ⟨n, hn, hpn⟩
+      rcases houtsideEdgeDirection i hm hpm houtside.1 with
+        ⟨ci, _hci_ne, hdir_i⟩
+      rcases houtsideEdgeDirection j hn hpn houtside.2.1 with
+        ⟨cj, hcj_ne, hdir_j⟩
+      have hmΓ : m + 1 < (Gamma i).vertices.length := by
+        simpa [(hGamma_spec i).1] using hm
+      have hnΓ : n + 1 < (Gamma j).vertices.length := by
+        simpa [(hGamma_spec j).1] using hn
+      refine ⟨m, n, hmΓ, hnΓ, ?_, ?_, ?_⟩
+      · simpa [(hGamma_spec i).1] using hpm
+      · simpa [(hGamma_spec j).1] using hpn
+      · intro hscalar
+        apply houtside.2.2
+        rcases hscalar with ⟨t, ht⟩
+        have ht_assembled :
+            (assembledVertices j)[n + 1] - (assembledVertices j)[n] =
+              t • ((assembledVertices i)[m + 1] - (assembledVertices i)[m]) := by
+          simpa [(hGamma_spec i).1, (hGamma_spec j).1] using ht
+        exact ⟨cj⁻¹ * t * ci,
+          hscalarTransfer (ci := ci) (cj := cj) (t := t) hcj_ne hdir_i hdir_j
+            ht_assembled⟩
+    · sorry
   refine ⟨Gamma, ?_, ?_, ?_, ?_, ?_⟩
   · intro i
     exact ⟨(hGamma_spec i).2.1,
@@ -3962,5 +4242,5 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
       (hGamma_spec i).2.2.2.2.2.2⟩
   · sorry
   · sorry
-  · sorry
+  · exact hsharedPointTransverse
   · exact hsharedPointUnique
