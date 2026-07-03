@@ -24,7 +24,7 @@
 | DeleteNonbridgeMergesFaces | proof | - | open |
 | DeletedEdgeComplementComponents | proof | - | open |
 | DrawingFaceComponent | definition | - | closed |
-| EndpointDiskAffineReduction | proof | Affine reduction from a disk to the unit disk | open |
+| EndpointDiskAffineReduction | proof | Affine reduction from a disk to the unit disk | closed |
 | EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | closed |
 | EndpointPairMultiplicitySimpleGraph | proof | - | closed |
 | EndpointRectangularGoodHeights | proof | Generic middle heights for rectangular wires | closed |
@@ -134,4 +134,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 80/129 closed
+**Summary:** 81/129 closed
