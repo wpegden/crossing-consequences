@@ -1,0 +1,37 @@
+\begin{helper}[Endpoint boundary points for every oriented edge]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), let \(C\) be a control-disk datum for \(D\), and let \(B\) be a
+boundary-point datum for \((D,C)\).  Then there exists an edge-boundary
+endpoint datum for \((D,C,B)\) in the sense of
+\(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\).
+\end{helper}
+\begin{proof}
+Fix an edge \(e\).  By \(\noderef{GeometricArcDrawing}\), there are vertices
+\(a,b\) with \(e=\{a,b\}\), and the oriented endpoints of the geometric edge
+are either
+\[
+  D.\mathrm{edgeSource}(e)=D.\mathrm{vertexPlacement}(a),\qquad
+  D.\mathrm{edgeTarget}(e)=D.\mathrm{vertexPlacement}(b),
+\]
+or the same two equalities with \(a\) and \(b\) interchanged.  In the first
+case choose \(s(e)=a\) and \(t(e)=b\); in the second choose \(s(e)=b\) and
+\(t(e)=a\).  Since \(e=\{a,b\}\), the chosen vertices both belong to \(e\),
+and by construction their placements are exactly the source and target
+endpoints of the oriented edge.
+
+Now apply the vertex-boundary-index fields of
+\(\noderef{PolygonalReplacementBoundaryPointData}\).  Because
+\(s(e)\in e\), the datum \(B\) provides an index \(b_s(e)\) owned by \(e\)
+whose point lies on the boundary sphere of the control disk centered at
+\(D.\mathrm{vertexPlacement}(s(e))\) and lies on the carrier of \(e\).  The
+same fields state that any point of the carrier of \(e\) on this boundary
+sphere is equal to the indexed point.  This gives the required source
+boundary point and its uniqueness.  Applying the same argument to
+\(t(e)\in e\) gives the target boundary index, target boundary point, owner
+identity, boundary membership, carrier membership, and uniqueness.
+
+All choices are made independently for each edge.  The edge set is finite, but
+only ordinary choice over the finite edge type is needed to assemble the
+chosen source vertices, target vertices, and boundary indices into the stated
+edge-boundary endpoint datum.
+\end{proof}

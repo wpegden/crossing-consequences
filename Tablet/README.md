@@ -123,11 +123,14 @@
 | PolygonalReplacementCrossingNumberFromLocalSum | proof | Crossing-number bound from the local replacement sum | closed |
 | PolygonalReplacementEdgeAssemblies | proof | Ordered edge assemblies | closed |
 | PolygonalReplacementEdgeAssemblyData | definition | Ordered edge assembly data | closed |
+| PolygonalReplacementEdgeBoundaryEndpointData | definition | - | closed |
+| PolygonalReplacementEdgeBoundaryEndpointDataExists | proof | Endpoint boundary points for every oriented edge | closed |
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | closed |
 | PolygonalReplacementLocalDiskFillingData | definition | Local disk filling data for polygonal replacement | closed |
 | PolygonalReplacementLocalDiskFillings | proof | Local fillings inside the control disks | open |
 | PolygonalReplacementLocalPieceLists | proof | Finite local replacement piece lists | closed |
 | PolygonalReplacementOrdinaryDrawingFromAssemblies | proof | Ordinary drawing from assembled replacement edges | closed |
+| PolygonalReplacementResidualPieceData | definition | Residual original pieces outside the control disks | closed |
 | PolygonalReplacementTubeChainData | definition | Tube-chain data outside the control disks | closed |
 | PolygonalReplacementTubeChains | proof | Polygonal tube chains outside the control disks | open |
 | PolygonalSideStrips | definition | - | closed |
@@ -165,4 +168,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 111/160 closed
+**Summary:** 114/163 closed

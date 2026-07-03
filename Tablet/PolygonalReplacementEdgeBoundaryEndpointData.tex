@@ -1,0 +1,21 @@
+\begin{definition}
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), let \(C\) be a control-disk datum for \(D\), and let \(B\) be a
+boundary-point datum for \((D,C)\).  An edge-boundary endpoint datum consists,
+for every edge \(e\), of a source endpoint vertex \(s(e)\in e\), a target
+endpoint vertex \(t(e)\in e\), a boundary index \(b_s(e)\) at the source end,
+and a boundary index \(b_t(e)\) at the target end, with associated points
+\(p_s(e)\) and \(p_t(e)\).
+
+The placements of the selected vertices are the oriented endpoints of the
+geometric edge:
+\[
+  D.\mathrm{edgeSource}(e)=D.\mathrm{vertexPlacement}(s(e)),\qquad
+  D.\mathrm{edgeTarget}(e)=D.\mathrm{vertexPlacement}(t(e)).
+\]
+The boundary indices are owned by \(e\).  The source point \(p_s(e)\) is the
+point indexed by \(b_s(e)\), lies on the boundary circle of the control disk
+around \(s(e)\), and lies on the carrier of \(e\); moreover it is the unique
+point of that carrier on that source boundary circle.  The analogous
+conditions hold for \(p_t(e)\), \(b_t(e)\), and the target vertex \(t(e)\).
+\end{definition}

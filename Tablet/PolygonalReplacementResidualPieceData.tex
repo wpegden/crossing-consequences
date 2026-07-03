@@ -1,0 +1,33 @@
+\begin{definition}[Residual original pieces outside the control disks]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), let \(C\) be a control-disk datum for \(D\), let \(B\) be a
+boundary-point datum for \((D,C)\), and let \(E\) be an edge-boundary endpoint
+datum for \((D,C,B)\).  A residual-piece datum consists of a finite index set
+\(I\).  Each \(i\in I\) has an owner edge \(e_i\), a compact original piece
+\(K_i\subseteq D.\mathrm{edgeCarrier}(e_i)\), and two distinct endpoints
+\(a_i,b_i\in K_i\).
+
+For each edge \(e\), the datum gives a nonempty duplicate-free ordered list of
+exactly the indices owned by \(e\).  The first piece in this list has source
+equal to the endpoint-boundary point where the oriented edge leaves its source
+vertex disk, and the last piece has target equal to the endpoint-boundary
+point where the oriented edge enters its target vertex disk.  Consecutive
+pieces in the list are separated by a recorded intersection disk: the target
+of the preceding piece and the source of the following piece lie on the same
+intersection-control boundary circle for some recorded point of
+\(D.\mathrm{edgeRelativeInterior}(e)\), and these two boundary points are
+distinct.  Conversely, every recorded intersection point lying in
+\(D.\mathrm{edgeRelativeInterior}(e)\) occurs as one such consecutive gap.
+
+Every endpoint \(a_i\) and \(b_i\) lies on a control-boundary circle met by
+the owner edge: either a vertex boundary circle of an endpoint vertex
+incident with \(e_i\), or an intersection boundary circle of a recorded point
+lying in \(D.\mathrm{edgeRelativeInterior}(e_i)\).  Every point of an edge
+carrier that avoids all open vertex and intersection control disks belongs to
+one of the residual pieces owned by that edge.  Each vertex-boundary point of
+an incident edge, and each intersection-boundary point of a passing edge, is
+attached to exactly one residual-piece endpoint owned by that edge.
+
+Finally, every residual piece is disjoint from the open interiors of all
+control disks, and distinct residual pieces are pairwise disjoint.
+\end{definition}

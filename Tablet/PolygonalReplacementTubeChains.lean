@@ -1,5 +1,7 @@
 import Tablet.PolygonalReplacementTubeChainData
 import Tablet.PolygonalReplacementBoundaryPointDataExists
+import Tablet.PolygonalReplacementEdgeBoundaryEndpointDataExists
+import Tablet.PolygonalReplacementResidualPieceData
 
 open Classical
 noncomputable section
@@ -12,4 +14,8 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
 -- BODY
   obtain ⟨boundaryPoints⟩ :=
     PolygonalReplacementBoundaryPointDataExists G D controlDisks
+  obtain ⟨edgeBoundaryEndpoints⟩ :=
+    PolygonalReplacementEdgeBoundaryEndpointDataExists G D controlDisks boundaryPoints
+  let ResidualPieceDataType :=
+    PolygonalReplacementResidualPieceData G D controlDisks boundaryPoints edgeBoundaryEndpoints
   sorry
