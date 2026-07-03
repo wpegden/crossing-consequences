@@ -1,0 +1,41 @@
+\begin{helper}[Concatenating checked polygonal pieces]
+Let \(\Pi_1,\ldots,\Pi_k\) be a finite ordered list of polygonal arcs, and
+let \(v_0,\ldots,v_N\) be a candidate concatenated vertex list with prescribed
+source \(s\) and target \(t\).  Suppose the candidate list has at least two
+vertices, has first vertex \(s\) and last vertex \(t\), has no repeated
+vertices, has the usual polygonal-arc intersection and nonincident-vertex
+avoidance properties, and let
+\[
+  E=\bigcup_{i=0}^{N-1}[v_i,v_{i+1}]
+\]
+be its segment carrier.  Suppose also that \(E\) is exactly the union of the
+carriers of the listed pieces, that each listed piece's relative interior is
+contained in \(E\setminus\{s,t\}\), that every segment of every listed piece is
+copied, up to reversal, as a segment of the candidate list, and that every
+segment of the candidate list comes, up to reversal, from a segment of one of
+the listed pieces.  Then there is a polygonal arc \(\Gamma\) with vertex list
+\((v_0,\ldots,v_N)\), source \(s\), target \(t\), carrier equal to the union of
+the listed piece carriers, and relative interior equal to that union with only
+\(s\) and \(t\) removed.  Moreover each listed piece's relative interior is
+contained in \(\Gamma^\circ\), every listed-piece segment lifts to a segment of
+\(\Gamma\), and every segment of \(\Gamma\) is localized on a listed piece.
+\end{helper}
+\begin{proof}
+Define \(\Gamma\) to have the candidate vertex list, source \(s\), target
+\(t\), carrier \(E\), and relative interior \(E\setminus\{s,t\}\).  The
+hypotheses that the candidate list has length at least two, first vertex
+\(s\), last vertex \(t\), no repeated vertices, the prescribed segment
+intersection pattern, and the prescribed nonincident-vertex avoidance are
+exactly the structure fields required in \(\noderef{PolygonalArc}\).  Hence
+these hypotheses make \(\Gamma\) a polygonal arc.
+
+The asserted carrier formula follows immediately from the assumed equality
+between \(E\) and the union of the listed piece carriers.  The relative
+interior formula follows by subtracting the same two endpoint set
+\(\{s,t\}\) from that equality, because \(\Gamma^\circ\) was defined to be
+\(E\setminus\{s,t\}\).  The inclusion of each listed piece's relative
+interior is one of the hypotheses, after identifying \(\Gamma^\circ\) with
+\(E\setminus\{s,t\}\).  Finally, the two segment-copy conclusions are exactly
+the two segment-copy hypotheses, rewritten using the definition of the vertex
+list of \(\Gamma\).  Thus all claimed properties hold.
+\end{proof}

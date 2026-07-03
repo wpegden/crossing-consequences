@@ -1,4 +1,5 @@
 import Tablet.PolygonalReplacementEdgeAssemblyData
+import Tablet.PolygonalArcFromConcatenatedPieces
 import Tablet.PolygonalReplacementLocalPieceLists
 
 open Classical
@@ -15,9 +16,255 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
       (PolygonalReplacementEdgeAssemblyData G D controlDisks tubeChains
         localDiskFillings) := by
 -- BODY
+  classical
   rcases PolygonalReplacementLocalPieceLists G D controlDisks tubeChains
       localDiskFillings with
     ⟨localPieces, localPieces_nonempty, localPiece_is_local,
       vertex_spoke_in_localPieces, tube_chain_in_localPieces,
       intersection_chain_in_localPieces⟩
-  sorry
+  let orderedPieces : G.edgeFinset → List PolygonalArc := localPieces
+  have orderedPieces_nonempty : ∀ e, (orderedPieces e).length ≠ 0 :=
+    localPieces_nonempty
+  have orderedPiece_is_local :
+      ∀ e Γ, Γ ∈ orderedPieces e →
+        (∃ (v : V) (hve : v ∈ e.1),
+          Γ.carrier =
+              (localDiskFillings.vertex_spoke v ⟨e, hve⟩).carrier ∧
+            Γ.relativeInterior =
+              (localDiskFillings.vertex_spoke v ⟨e, hve⟩).relativeInterior) ∨
+        (∃ i : tubeChains.pieceIndex,
+          tubeChains.owner i = e ∧
+            Γ.carrier = (tubeChains.chain i).carrier ∧
+              Γ.relativeInterior = (tubeChains.chain i).relativeInterior) ∨
+        (∃ (x : {p // p ∈ D.intersectionPoints})
+            (hxe : x.1 ∈ D.edgeRelativeInterior e),
+          Γ.carrier =
+              (localDiskFillings.intersection_chain x ⟨e, hxe⟩).carrier ∧
+            Γ.relativeInterior =
+              (localDiskFillings.intersection_chain x ⟨e, hxe⟩).relativeInterior) :=
+    localPiece_is_local
+  have vertex_spoke_in_orderedPieces :
+      ∀ e v (hve : v ∈ e.1),
+        ∃ Γ : PolygonalArc,
+          Γ ∈ orderedPieces e ∧
+            Γ.carrier =
+                (localDiskFillings.vertex_spoke v ⟨e, hve⟩).carrier ∧
+              Γ.relativeInterior =
+                (localDiskFillings.vertex_spoke v ⟨e, hve⟩).relativeInterior :=
+    vertex_spoke_in_localPieces
+  have tube_chain_in_orderedPieces :
+      ∀ i,
+        ∃ Γ : PolygonalArc,
+          Γ ∈ orderedPieces (tubeChains.owner i) ∧
+            Γ.carrier = (tubeChains.chain i).carrier ∧
+              Γ.relativeInterior = (tubeChains.chain i).relativeInterior :=
+    tube_chain_in_localPieces
+  have intersection_chain_in_orderedPieces :
+      ∀ x (e : {e : G.edgeFinset // x.1 ∈ D.edgeRelativeInterior e}),
+        ∃ Γ : PolygonalArc,
+          Γ ∈ orderedPieces e.1 ∧
+            Γ.carrier = (localDiskFillings.intersection_chain x e).carrier ∧
+              Γ.relativeInterior =
+                (localDiskFillings.intersection_chain x e).relativeInterior :=
+    intersection_chain_in_localPieces
+  let concatenatedVertices : G.edgeFinset → List (EuclideanSpace ℝ (Fin 2)) :=
+    fun e => ((orderedPieces e).map (fun Γ => Γ.vertices)).flatten
+  let concatenatedEdgeSet : G.edgeFinset → Set (EuclideanSpace ℝ (Fin 2)) :=
+    fun e =>
+      {p | ∃ i : ℕ, ∃ hi : i + 1 < (concatenatedVertices e).length,
+        p ∈ segment ℝ (concatenatedVertices e)[i]
+          (concatenatedVertices e)[i + 1]}
+  have assembled :
+      ∀ e, ∃ Γ : PolygonalArc,
+        Γ.source = D.edgeSource e ∧
+          Γ.target = D.edgeTarget e ∧
+            Γ.carrier =
+              {p | ∃ piece : PolygonalArc,
+                piece ∈ orderedPieces e ∧ p ∈ piece.carrier} ∧
+              Γ.relativeInterior =
+                {p | ∃ piece : PolygonalArc,
+                  piece ∈ orderedPieces e ∧ p ∈ piece.carrier} \
+                  ({D.edgeSource e, D.edgeTarget e} :
+                    Set (EuclideanSpace ℝ (Fin 2))) ∧
+                (∀ piece, piece ∈ orderedPieces e →
+                  piece.relativeInterior ⊆ Γ.relativeInterior) ∧
+                  (∀ piece, piece ∈ orderedPieces e →
+                    ∀ m (hm : m + 1 < piece.vertices.length),
+                      ∃ i : ℕ, ∃ hi : i + 1 < Γ.vertices.length,
+                        ((Γ.vertices[i] = piece.vertices[m] ∧
+                            Γ.vertices[i + 1] = piece.vertices[m + 1]) ∨
+                          (Γ.vertices[i] = piece.vertices[m + 1] ∧
+                            Γ.vertices[i + 1] = piece.vertices[m]))) ∧
+                    (∀ i (hi : i + 1 < Γ.vertices.length),
+                      ∃ piece : PolygonalArc, piece ∈ orderedPieces e ∧
+                        ∃ m : ℕ, ∃ hm : m + 1 < piece.vertices.length,
+                          ((Γ.vertices[i] = piece.vertices[m] ∧
+                              Γ.vertices[i + 1] = piece.vertices[m + 1]) ∨
+                            (Γ.vertices[i] = piece.vertices[m + 1] ∧
+                              Γ.vertices[i + 1] = piece.vertices[m]))) := by
+    intro e
+    rcases PolygonalArcFromConcatenatedPieces
+        (pieces := orderedPieces e)
+        (vertices := concatenatedVertices e)
+        (source := D.edgeSource e)
+        (target := D.edgeTarget e)
+        (edgeSet := concatenatedEdgeSet e)
+        (edgeSet_eq := by rfl)
+        (length_ge_two := by
+          sorry)
+        (source_eq_head := by
+          sorry)
+        (target_eq_last := by
+          sorry)
+        (simple_vertices := by
+          sorry)
+        (segment_intersections := by
+          intro i j hi hj hij
+          sorry)
+        (vertices_avoid_nonincident_interiors := by
+          intro i k hi hk hki hkine
+          sorry)
+        (carrier_eq_pieces := by
+          sorry)
+        (piece_relativeInterior_subset := by
+          intro piece hpiece p hp
+          sorry)
+        (piece_segment_lift := by
+          intro piece hpiece m hm
+          sorry)
+        (segment_localized := by
+          intro i hi
+          sorry) with
+      ⟨Γ, _hvertices, hsource, htarget, hcarrier, hrelativeInterior,
+        hpiece_subset, hpiece_lift, hsegment_localized⟩
+    exact ⟨Γ, hsource, htarget, hcarrier, hrelativeInterior,
+      hpiece_subset, hpiece_lift, hsegment_localized⟩
+  let edgeArc : G.edgeFinset → PolygonalArc := fun e =>
+    Classical.choose (assembled e)
+  have edgeArc_spec :
+      ∀ e,
+        (edgeArc e).source = D.edgeSource e ∧
+          (edgeArc e).target = D.edgeTarget e ∧
+            (edgeArc e).carrier =
+              {p | ∃ piece : PolygonalArc,
+                piece ∈ orderedPieces e ∧ p ∈ piece.carrier} ∧
+              (edgeArc e).relativeInterior =
+                {p | ∃ piece : PolygonalArc,
+                  piece ∈ orderedPieces e ∧ p ∈ piece.carrier} \
+                  ({D.edgeSource e, D.edgeTarget e} :
+                    Set (EuclideanSpace ℝ (Fin 2))) ∧
+                (∀ piece, piece ∈ orderedPieces e →
+                  piece.relativeInterior ⊆ (edgeArc e).relativeInterior) ∧
+                  (∀ piece, piece ∈ orderedPieces e →
+                    ∀ m (hm : m + 1 < piece.vertices.length),
+                      ∃ i : ℕ, ∃ hi : i + 1 < (edgeArc e).vertices.length,
+                        (((edgeArc e).vertices[i] = piece.vertices[m] ∧
+                            (edgeArc e).vertices[i + 1] =
+                              piece.vertices[m + 1]) ∨
+                          ((edgeArc e).vertices[i] = piece.vertices[m + 1] ∧
+                            (edgeArc e).vertices[i + 1] =
+                              piece.vertices[m]))) ∧
+                    (∀ i (hi : i + 1 < (edgeArc e).vertices.length),
+                      ∃ piece : PolygonalArc, piece ∈ orderedPieces e ∧
+                        ∃ m : ℕ, ∃ hm : m + 1 < piece.vertices.length,
+                          (((edgeArc e).vertices[i] = piece.vertices[m] ∧
+                              (edgeArc e).vertices[i + 1] =
+                                piece.vertices[m + 1]) ∨
+                            ((edgeArc e).vertices[i] = piece.vertices[m + 1] ∧
+                              (edgeArc e).vertices[i + 1] =
+                                piece.vertices[m]))) := by
+    intro e
+    exact Classical.choose_spec (assembled e)
+  refine ⟨
+    { orderedPieces := orderedPieces
+      orderedPieces_nonempty := orderedPieces_nonempty
+      orderedPieces_head_source := by
+        intro e Γ hhead
+        sorry
+      orderedPieces_last_target := by
+        intro e Γ hlast
+        sorry
+      orderedPieces_successive_attach := by
+        intro e n hn
+        sorry
+      orderedPieces_non_successive_disjoint := by
+        intro e m n hm hn hmn
+        sorry
+      orderedPiece_is_local := orderedPiece_is_local
+      vertex_spoke_in_orderedPieces := vertex_spoke_in_orderedPieces
+      tube_chain_in_orderedPieces := tube_chain_in_orderedPieces
+      intersection_chain_in_orderedPieces := intersection_chain_in_orderedPieces
+      edgeArc := edgeArc
+      edgeArc_source := fun e => (edgeArc_spec e).1
+      edgeArc_target := fun e => (edgeArc_spec e).2.1
+      edgeArc_carrier_eq := fun e => (edgeArc_spec e).2.2.1
+      edgeArc_relativeInterior_eq := by
+        intro e
+        rw [(edgeArc_spec e).2.2.2.1]
+        ext p
+        constructor
+        · intro hp
+          exact ⟨hp.1, by
+            constructor
+            · intro h
+              exact hp.2 (by simp [h])
+            · intro h
+              exact hp.2 (by simp [h])⟩
+        · intro hp
+          exact ⟨hp.1, by
+            simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+            intro h
+            rcases h with h | h
+            · exact hp.2.1 h
+            · exact hp.2.2 h⟩
+      orderedPiece_carrier_subset_edgeArc := by
+        intro e piece hpiece p hp
+        rw [(edgeArc_spec e).2.2.1]
+        exact ⟨piece, hpiece, hp⟩
+      vertex_spoke_relativeInterior_subset_edgeArc := by
+        intro e v hve p hp
+        rcases vertex_spoke_in_orderedPieces e v hve with
+          ⟨piece, hpiece, _hcarrier, hrelativeInterior⟩
+        have hp_piece : p ∈ piece.relativeInterior := by
+          simpa [hrelativeInterior] using hp
+        exact (edgeArc_spec e).2.2.2.2.1 piece hpiece hp_piece
+      tube_chain_relativeInterior_subset_edgeArc := by
+        intro i p hp
+        rcases tube_chain_in_orderedPieces i with
+          ⟨piece, hpiece, _hcarrier, hrelativeInterior⟩
+        have hp_piece : p ∈ piece.relativeInterior := by
+          simpa [hrelativeInterior] using hp
+        exact (edgeArc_spec (tubeChains.owner i)).2.2.2.2.1 piece hpiece
+          hp_piece
+      intersection_chain_relativeInterior_subset_edgeArc := by
+        intro x e p hp
+        rcases intersection_chain_in_orderedPieces x e with
+          ⟨piece, hpiece, _hcarrier, hrelativeInterior⟩
+        have hp_piece : p ∈ piece.relativeInterior := by
+          simpa [hrelativeInterior] using hp
+        exact (edgeArc_spec e.1).2.2.2.2.1 piece hpiece hp_piece
+      edgeArc_relativeInterior_localized := by
+        intro e p hp
+        rw [(edgeArc_spec e).2.2.2.1] at hp
+        rcases hp.1 with ⟨piece, hpiece, hp_piece⟩
+        rcases orderedPiece_is_local e piece hpiece with hvertex | htube | hintersection
+        · left
+          rcases hvertex with ⟨v, hve, hcarrier, _hrelativeInterior⟩
+          exact ⟨v, hve, by simpa [hcarrier] using hp_piece⟩
+        · right
+          left
+          rcases htube with ⟨i, howner, hcarrier, _hrelativeInterior⟩
+          exact ⟨i, howner, by simpa [hcarrier] using hp_piece⟩
+        · right
+          right
+          rcases hintersection with ⟨x, hxe, hcarrier, _hrelativeInterior⟩
+          exact ⟨x, hxe, by simpa [hcarrier] using hp_piece⟩
+      intersection_chain_segment_lift := by
+        intro x e m hm
+        sorry
+      edgeArc_segment_localized := by
+        intro e i hi
+        sorry
+      distinct_edge_relativeInteriors_localized := by
+        intro e f p hef hpe hpf
+        sorry }⟩
