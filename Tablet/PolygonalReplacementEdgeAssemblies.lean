@@ -2,7 +2,7 @@ import Tablet.PolygonalReplacementEdgeAssemblyData
 import Tablet.PolygonalArcReverse
 import Tablet.PolygonalArcEndpointGluedVertices
 import Tablet.PolygonalArcEndpointGluedVerticesBasic
-import Tablet.PolygonalArcFromConcatenatedPieces
+import Tablet.PolygonalArcFromEndpointGluedPieces
 import Tablet.PolygonalReplacementLocalPieceLists
 
 open Classical
@@ -72,11 +72,6 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
     intersection_chain_in_localPieces
   let concatenatedVertices : G.edgeFinset → List (EuclideanSpace ℝ (Fin 2)) :=
     fun e => PolygonalArcEndpointGluedVertices (orderedPieces e)
-  let concatenatedEdgeSet : G.edgeFinset → Set (EuclideanSpace ℝ (Fin 2)) :=
-    fun e =>
-      {p | ∃ i : ℕ, ∃ hi : i + 1 < (concatenatedVertices e).length,
-        p ∈ segment ℝ (concatenatedVertices e)[i]
-          (concatenatedVertices e)[i + 1]}
   have assembled :
       ∀ e, ∃ Γ : PolygonalArc,
         Γ.source = D.edgeSource e ∧
@@ -106,22 +101,20 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
                             (Γ.vertices[i] = piece.vertices[m + 1] ∧
                               Γ.vertices[i + 1] = piece.vertices[m]))) := by
     intro e
-    rcases PolygonalArcFromConcatenatedPieces
+    rcases PolygonalArcFromEndpointGluedPieces
         (pieces := orderedPieces e)
-        (vertices := concatenatedVertices e)
         (source := D.edgeSource e)
         (target := D.edgeTarget e)
-        (edgeSet := concatenatedEdgeSet e)
-        (edgeSet_eq := by rfl)
-        (length_ge_two := by
+        (hpieces := by
           have hnonempty : orderedPieces e ≠ [] := by
             intro hnil
             exact orderedPieces_nonempty e (by simp [hnil])
-          exact (PolygonalArcEndpointGluedVerticesBasic (orderedPieces e)
-            hnonempty).1)
-        (source_eq_head := by
+          exact hnonempty)
+        (first_source := by
+          intro Γ hhead
           sorry)
-        (target_eq_last := by
+        (last_target := by
+          intro Γ hlast
           sorry)
         (simple_vertices := by
           sorry)

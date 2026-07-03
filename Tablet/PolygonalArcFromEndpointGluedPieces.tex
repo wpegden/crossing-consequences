@@ -1,0 +1,44 @@
+\begin{helper}[Endpoint-glued polygonal arc from certified pieces]
+Let \(P\) be a nonempty finite ordered list of polygonal arcs, and let
+\[
+  W=\mathrm{PolygonalArcEndpointGluedVertices}(P)
+\]
+be the vertex list obtained by taking the whole vertex list of the first
+piece and, for every later piece, appending its vertex list with the first
+endpoint removed.  Suppose the first piece has source \(s\), the last piece
+has target \(t\), the list \(W\) has no repeated vertices, the usual
+polygonal-arc segment-intersection and nonincident-vertex conditions hold for
+the consecutive segments of \(W\), and the segment carrier
+\[
+  \{p:\exists i,\; p\in [W_i,W_{i+1}]\}
+\]
+is exactly the union of the carriers of the pieces.  Suppose also that every
+piece relative interior is contained in this segment carrier with only
+\(\{s,t\}\) removed, every segment of every piece appears as a segment of
+\(W\) up to orientation, and every segment of \(W\) comes from a segment of one
+of the pieces up to orientation.  Then there is a polygonal arc \(\Gamma\)
+whose vertex list is \(W\), whose source is \(s\), whose target is \(t\), whose
+carrier is the union of the piece carriers, whose relative interior is this
+union with \(\{s,t\}\) removed, and which satisfies the same piece-to-global
+and global-to-piece segment-transfer conclusions.
+\end{helper}
+\begin{proof}
+The node \(\noderef{PolygonalArcEndpointGluedVerticesBasic}\) gives three
+basic facts about \(W\) from the nonemptiness of \(P\): \(W\) has length at
+least two, its first vertex is the source of the first piece, and its last
+vertex is the target of the last piece.  Combining these with the hypotheses
+that the first piece has source \(s\) and the last piece has target \(t\)
+shows that \(W\) has first vertex \(s\) and last vertex \(t\).
+
+Now apply the constructor certificate
+\(\noderef{PolygonalArcFromConcatenatedPieces}\) to the list of pieces \(P\),
+the vertex list \(W\), the endpoints \(s,t\), and the segment carrier of
+\(W\).  Its length, first-vertex, and last-vertex hypotheses are exactly the
+facts just obtained.  Its simplicity, segment-intersection, nonincident-vertex,
+carrier-union, relative-interior-containment, piece-segment-lift, and
+segment-localization hypotheses are precisely the remaining assumptions of
+this helper.  The certificate therefore produces a polygonal arc with vertex
+list \(W\), source \(s\), target \(t\), carrier equal to the union of the
+piece carriers, relative interior equal to that union with \(\{s,t\}\)
+removed, and the two asserted segment-transfer properties.
+\end{proof}

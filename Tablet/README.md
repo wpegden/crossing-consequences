@@ -98,6 +98,7 @@
 | PolygonalArcEndpointGluedVertices | definition | - | closed |
 | PolygonalArcEndpointGluedVerticesBasic | proof | - | closed |
 | PolygonalArcFromConcatenatedPieces | proof | Concatenating checked polygonal pieces | closed |
+| PolygonalArcFromEndpointGluedPieces | proof | Endpoint-glued polygonal arc from certified pieces | closed |
 | PolygonalArcReverse | definition | - | closed |
 | PolygonalArcVertexMemCarrier | proof | Vertices lie in the carrier of a polygonal arc | closed |
 | PolygonalJordanSeparation | proof | - | open |
@@ -150,4 +151,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 94/145 closed
+**Summary:** 95/146 closed
