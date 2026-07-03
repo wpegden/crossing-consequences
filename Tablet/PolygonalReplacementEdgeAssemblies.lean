@@ -1,4 +1,7 @@
 import Tablet.PolygonalReplacementEdgeAssemblyData
+import Tablet.PolygonalArcReverse
+import Tablet.PolygonalArcEndpointGluedVertices
+import Tablet.PolygonalArcEndpointGluedVerticesBasic
 import Tablet.PolygonalArcFromConcatenatedPieces
 import Tablet.PolygonalReplacementLocalPieceLists
 
@@ -68,7 +71,7 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
                 (localDiskFillings.intersection_chain x e).relativeInterior :=
     intersection_chain_in_localPieces
   let concatenatedVertices : G.edgeFinset → List (EuclideanSpace ℝ (Fin 2)) :=
-    fun e => ((orderedPieces e).map (fun Γ => Γ.vertices)).flatten
+    fun e => PolygonalArcEndpointGluedVertices (orderedPieces e)
   let concatenatedEdgeSet : G.edgeFinset → Set (EuclideanSpace ℝ (Fin 2)) :=
     fun e =>
       {p | ∃ i : ℕ, ∃ hi : i + 1 < (concatenatedVertices e).length,
@@ -111,7 +114,11 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
         (edgeSet := concatenatedEdgeSet e)
         (edgeSet_eq := by rfl)
         (length_ge_two := by
-          sorry)
+          have hnonempty : orderedPieces e ≠ [] := by
+            intro hnil
+            exact orderedPieces_nonempty e (by simp [hnil])
+          exact (PolygonalArcEndpointGluedVerticesBasic (orderedPieces e)
+            hnonempty).1)
         (source_eq_head := by
           sorry)
         (target_eq_last := by

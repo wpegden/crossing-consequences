@@ -93,7 +93,10 @@
 | PlaneTreeOneFace | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PendantArcComplementConnected, PlaneFaceData, PolygonalArc, PolygonallyPathConnected |
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
 | PolygonalArcCollar | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalSideStrips, PositiveSeparation |
+| PolygonalArcEndpointGluedVertices | definition | definition | closed | - | - | PolygonalArc |
+| PolygonalArcEndpointGluedVerticesBasic | lemma | proof | closed | - | - | PolygonalArcEndpointGluedVertices |
 | PolygonalArcFromConcatenatedPieces | helper | proof | closed | - | Concatenating checked polygonal pieces | PolygonalArc |
+| PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcVertexMemCarrier | lemma | proof | closed | - | Vertices lie in the carrier of a polygonal arc | PolygonalArc |
 | PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
 | PolygonalPath | definition | definition | closed | - | - | Preamble |
@@ -104,7 +107,7 @@
 | PolygonalReplacementControlDiskData | definition | definition | closed | - | Control disks for a geometric-arc drawing | GeometricArcDrawing |
 | PolygonalReplacementControlDisks | helper | proof | open | - | Existence of control disks for geometric-arc replacement | PolygonalReplacementControlDiskData |
 | PolygonalReplacementCrossingNumberFromLocalSum | lemma | proof | closed | - | Crossing-number bound from the local replacement sum | CrossingNumber, GeometricArcDrawing |
-| PolygonalReplacementEdgeAssemblies | helper | proof | open | - | Ordered edge assemblies | PolygonalArcFromConcatenatedPieces, PolygonalReplacementEdgeAssemblyData, PolygonalReplacementLocalPieceLists |
+| PolygonalReplacementEdgeAssemblies | helper | proof | open | - | Ordered edge assemblies | PolygonalArcEndpointGluedVertices, PolygonalArcEndpointGluedVerticesBasic, PolygonalArcFromConcatenatedPieces, PolygonalArcReverse, PolygonalReplacementEdgeAssemblyData, PolygonalReplacementLocalPieceLists |
 | PolygonalReplacementEdgeAssemblyData | definition | definition | closed | - | Ordered edge assembly data | PolygonalReplacementLocalDiskFillingData |
 | PolygonalReplacementForGeometricArcs | lemma | proof | closed | - | Polygonal replacement for finite geometric-arc drawings | CrossingInjectionIntoBranchPairs, EndpointFixedPolygonalDiskFilling, GeometricArcDrawing, PolygonalReplacementControlDisks, PolygonalReplacementCrossingNumberFromLocalSum, PolygonalReplacementEdgeAssemblies, PolygonalReplacementLocalDiskFillings, PolygonalReplacementOrdinaryDrawingFromAssemblies, PolygonalReplacementTubeChains |
 | PolygonalReplacementLocalDiskFillingData | definition | definition | closed | - | Local disk filling data for polygonal replacement | PolygonalReplacementTubeChainData |
@@ -146,4 +149,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 142 nodes | **Closed:** 91 | **Open:** 51
+**Total:** 145 nodes | **Closed:** 94 | **Open:** 51

@@ -95,7 +95,10 @@
 | PlaneTreeOneFace | proof | - | open |
 | PolygonalArc | definition | - | closed |
 | PolygonalArcCollar | proof | - | open |
+| PolygonalArcEndpointGluedVertices | definition | - | closed |
+| PolygonalArcEndpointGluedVerticesBasic | proof | - | closed |
 | PolygonalArcFromConcatenatedPieces | proof | Concatenating checked polygonal pieces | closed |
+| PolygonalArcReverse | definition | - | closed |
 | PolygonalArcVertexMemCarrier | proof | Vertices lie in the carrier of a polygonal arc | closed |
 | PolygonalJordanSeparation | proof | - | open |
 | PolygonalPath | definition | - | closed |
@@ -147,4 +150,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 91/142 closed
+**Summary:** 94/145 closed

@@ -1,0 +1,32 @@
+\begin{lemma}
+Let \(\Gamma_0,\ldots,\Gamma_m\) be a nonempty ordered list of polygonal arcs,
+and form the endpoint-deleting concatenated vertex list of
+\(\noderef{PolygonalArcEndpointGluedVertices}\).  This concatenated list has
+length at least two.  Its first vertex is the source of the first arc in the
+ordered list, and its last vertex is the target of the last arc in the ordered
+list.
+\end{lemma}
+\begin{proof}
+Because the ordered list is nonempty, write it as
+\(\Gamma_0,\Gamma_1,\ldots,\Gamma_m\).  The endpoint-deleting construction
+keeps the entire vertex list of \(\Gamma_0\).  Since
+\(\Gamma_0\) is a polygonal arc in the sense of \(\noderef{PolygonalArc}\),
+its vertex list has length at least two, so the concatenated list also has
+length at least two.
+
+The first entry of the concatenated list is the first entry of the vertex list
+of \(\Gamma_0\), because a nonempty list followed by any appended list has the
+same head.  By the source field of \(\noderef{PolygonalArc}\), that first
+entry is \(\Gamma_0.\mathrm{source}\).
+
+For the last entry, if \(m=0\), no later tails are appended and the
+concatenated list is just the vertex list of \(\Gamma_0\); its last entry is
+\(\Gamma_0.\mathrm{target}\) by \(\noderef{PolygonalArc}\).  If \(m>0\), each
+later arc \(\Gamma_j\) contributes the tail of its vertex list.  This tail is
+nonempty because \(\Gamma_j\) has at least two vertices.  The last element of
+the flattening of these nonempty tails is therefore the last element of the
+tail of the last arc \(\Gamma_m\).  Removing the first element from a list of
+length at least two does not change its last element, so this last element is
+\(\Gamma_m.\mathrm{target}\), again by \(\noderef{PolygonalArc}\).  Hence the
+endpoint-deleting concatenated list has the claimed first and last vertices.
+\end{proof}
