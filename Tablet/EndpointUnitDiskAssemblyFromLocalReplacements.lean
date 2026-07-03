@@ -3162,6 +3162,551 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
       (hassembledEdgeUnitContainment i)
       (hassembledEdgeUnitOpenContainment i)
   choose Gamma hGamma_spec using hfixedChordArcs
+  have hentryPoint_open_chord :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}),
+        entryPoint i t ∈ openSegment ℝ (a i) (b i) := by
+    intro i t
+    rcases hentryExitParameters i t with
+      ⟨⟨e, he_pos, he_lt_t, hentry⟩, _⟩
+    have ht_bounds := hcenterOfParam_bounds i t
+    rw [hentry]
+    exact lineMap_mem_openSegment (𝕜 := ℝ) (a i) (b i)
+      ⟨he_pos, by linarith⟩
+  have hexitPoint_open_chord :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}),
+        exitPoint i t ∈ openSegment ℝ (a i) (b i) := by
+    intro i t
+    rcases hentryExitParameters i t with
+      ⟨_, ⟨x, ht_lt_x, hx_lt_one, hexit⟩⟩
+    have ht_bounds := hcenterOfParam_bounds i t
+    rw [hexit]
+    exact lineMap_mem_openSegment (𝕜 := ℝ) (a i) (b i)
+      ⟨by linarith, hx_lt_one⟩
+  have hchosenCenterOnChord_param :
+      ∀ i ⦃z : EuclideanSpace ℝ (Fin 2)⦄,
+        z ∈ T →
+          z ∈ segment ℝ (a i) (b i) →
+            ∃ t : {t : ℝ // t ∈ centerParams i}, centerOfParam i t = z := by
+    intro i z hzT hzseg
+    have hz_unit :
+        z ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
+      ((hT z).1 hzT).1
+    have hz_dist : dist z (0 : EuclideanSpace ℝ (Fin 2)) < 1 := by
+      simpa [Metric.mem_ball] using hz_unit
+    have hz_ne_a : z ≠ a i := by
+      intro hz_eq
+      subst z
+      linarith [ha i]
+    have hz_ne_b : z ≠ b i := by
+      intro hz_eq
+      subst z
+      linarith [hb i]
+    have hzopen : z ∈ openSegment ℝ (a i) (b i) :=
+      mem_openSegment_of_ne_left_right (𝕜 := ℝ)
+        hz_ne_a.symm hz_ne_b.symm hzseg
+    rw [openSegment_eq_image_lineMap] at hzopen
+    rcases hzopen with ⟨s, hs, hzs⟩
+    have hs_mem : s ∈ centerParams i := by
+      exact (hcenterParams_mem i s).2
+        ⟨hs.1, hs.2, by simpa [hzs] using hzT⟩
+    refine ⟨⟨s, hs_mem⟩, ?_⟩
+    simpa [centerOfParam] using hzs
+  have hattach_pairwise_lt_all :
+      ∀ i,
+        (centerParams i).attach.Pairwise
+          (fun t1 t2 : {t : ℝ // t ∈ centerParams i} => t1.1 < t2.1) := by
+    intro i
+    have hmap :
+        ((centerParams i).attach.map
+            (fun t : {t : ℝ // t ∈ centerParams i} => t.1)).Pairwise
+          (fun x y : ℝ => x < y) := by
+      simpa [List.attach_map_subtype_val] using
+        (List.sortedLT_iff_pairwise.mp (hcenterParams_sorted i))
+    rw [List.pairwise_map] at hmap
+    exact hmap
+  have hchordGapDiskPosition :
+      ∀ i (t : {t : ℝ // t ∈ centerParams i}) {α β e x : ℝ},
+        entryPoint i t = AffineMap.lineMap (a i) (b i) e →
+          exitPoint i t = AffineMap.lineMap (a i) (b i) x →
+            0 ≤ α → α ≤ β → β ≤ 1 → e < x →
+              (∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) α)
+                    (AffineMap.lineMap (a i) (b i) β) →
+                  p ∈ Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) →
+                    β < e → False) ∧
+                (∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                  p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) α)
+                      (AffineMap.lineMap (a i) (b i) β) →
+                    p ∈ Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) →
+                      β = e → p = entryPoint i t) ∧
+                  (∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                    p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) α)
+                        (AffineMap.lineMap (a i) (b i) β) →
+                      p ∈ Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) →
+                        x < α → False) ∧
+                    (∀ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                      p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) α)
+                          (AffineMap.lineMap (a i) (b i) β) →
+                        p ∈ Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) →
+                          x = α → p = exitPoint i t) := by
+    intro i t α β e x hentry hexit hα0 hαβ hβ1 hex
+    exact EndpointUnitDiskChordGapCutDiskIntersections
+      (A := a i) (B := b i) (z := centerOfParam i t)
+      (u := entryPoint i t) (v := exitPoint i t)
+      (rho := r (centerOfParam i t)) (α := α) (β := β) (e := e) (x := x)
+      (hendpoint_ne i) (hentry_exit_local i t).2.2.2.2 hentry hexit
+      hα0 hαβ hβ1 hex
+  have hfinalPointRoles :
+      ∀ i ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        p ∈ (Gamma i).relativeInterior →
+          (p ∈ openSegment ℝ (a i) (b i) ∧
+              ∀ z : EuclideanSpace ℝ (Fin 2),
+                z ∈ T → p ∉ Metric.closedBall z (r z)) ∨
+            (∃ t : {t : ℝ // t ∈ centerParams i},
+              p ∈ (localArcAtParam i t).relativeInterior ∧
+                p ∈ Metric.ball (centerOfParam i t) (r (centerOfParam i t))) ∨
+              (∃ t : {t : ℝ // t ∈ centerParams i},
+                (p = entryPoint i t ∧
+                    p ∈ Metric.sphere (centerOfParam i t) (r (centerOfParam i t)) ∧
+                      p ∈ openSegment ℝ (a i) (b i)) ∨
+                  (p = exitPoint i t ∧
+                    p ∈ Metric.sphere (centerOfParam i t) (r (centerOfParam i t)) ∧
+                      p ∈ openSegment ℝ (a i) (b i))) := by
+    intro i p hp
+    have hp_rel := hp
+    rw [(hGamma_spec i).2.2.2.2.1] at hp_rel
+    have hp_edge : p ∈ assembledEdgeSet i := hp_rel.1
+    have hp_ne_a : p ≠ a i := by
+      intro hp_eq
+      exact hp_rel.2 (by simp [hp_eq])
+    have hp_ne_b : p ≠ b i := by
+      intro hp_eq
+      exact hp_rel.2 (by simp [hp_eq])
+    rcases hp_edge with ⟨m, hm, hpseg⟩
+    rcases hassembledEdgeEndpointRoles i hm with hnodisks | hroles
+    · rcases hnodisks with ⟨hitems, hleft, hright⟩
+      left
+      have hpseg_chord : p ∈ segment ℝ (a i) (b i) := by
+        simpa [hleft, hright] using hpseg
+      refine ⟨mem_openSegment_of_ne_left_right (𝕜 := ℝ)
+        hp_ne_a.symm hp_ne_b.symm hpseg_chord, ?_⟩
+      intro z hzT hpz
+      by_cases hzseg : z ∈ segment ℝ (a i) (b i)
+      · have hz_unit :
+            z ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
+          ((hT z).1 hzT).1
+        have hz_dist : dist z (0 : EuclideanSpace ℝ (Fin 2)) < 1 := by
+          simpa [Metric.mem_ball] using hz_unit
+        have hz_ne_a : z ≠ a i := by
+          intro hz_eq
+          subst z
+          linarith [ha i]
+        have hz_ne_b : z ≠ b i := by
+          intro hz_eq
+          subst z
+          linarith [hb i]
+        have hzopen : z ∈ openSegment ℝ (a i) (b i) :=
+          mem_openSegment_of_ne_left_right (𝕜 := ℝ)
+            hz_ne_a.symm hz_ne_b.symm hzseg
+        rw [openSegment_eq_image_lineMap] at hzopen
+        rcases hzopen with ⟨s, hs, hzs⟩
+        have hs_mem : s ∈ centerParams i := by
+          exact (hcenterParams_mem i s).2
+            ⟨hs.1, hs.2, by simpa [hzs] using hzT⟩
+        have hs_attach : (⟨s, hs_mem⟩ : {t : ℝ // t ∈ centerParams i}) ∈
+            (centerParams i).attach := by
+          simp
+        simpa [hitems] using hs_attach
+      · have hdis :
+            Disjoint (Metric.closedBall z (r z)) (segment ℝ (a i) (b i)) :=
+          hmiss hzT i hzseg
+        exact (Set.disjoint_left.mp hdis) hpz hpseg_chord
+    rcases hroles with hinitial | hroles
+    · rcases hinitial with ⟨t, ts, X, hitems, hhead, hleft, hright⟩
+      have hsource_entry :
+          (localArcAtParam i t).vertices.head? = some (entryPoint i t) := by
+        have hsource := (localArcAtParam i t).source_eq_head
+        rw [(hlocalArcAtParam_props i t).1] at hsource
+        exact hsource
+      have hX : X = entryPoint i t := by
+        exact (Option.some.inj (hsource_entry.symm.trans hhead)).symm
+      have hpseg_gap : p ∈ segment ℝ (a i) (entryPoint i t) := by
+        simpa [hleft, hright, hX] using hpseg
+      by_cases hp_entry : p = entryPoint i t
+      · right
+        right
+        refine ⟨t, Or.inl ⟨hp_entry, ?_, ?_⟩⟩
+        · simpa [hp_entry] using (hentry_exit_local i t).1
+        · simpa [hp_entry] using hentryPoint_open_chord i t
+      · left
+        have hentry_chord :
+            entryPoint i t ∈ segment ℝ (a i) (b i) :=
+          openSegment_subset_segment ℝ (a i) (b i)
+            (hentryPoint_open_chord i t)
+        have hpseg_chord : p ∈ segment ℝ (a i) (b i) :=
+          (convex_segment (a i) (b i)).segment_subset
+            (left_mem_segment ℝ (a i) (b i)) hentry_chord hpseg_gap
+        refine ⟨mem_openSegment_of_ne_left_right (𝕜 := ℝ)
+          hp_ne_a.symm hp_ne_b.symm hpseg_chord, ?_⟩
+        intro z hzT hpz
+        by_cases hzseg : z ∈ segment ℝ (a i) (b i)
+        · rcases hchosenCenterOnChord_param i hzT hzseg with ⟨tz, htz_center⟩
+          have htz_attach : tz ∈ (centerParams i).attach := by
+            simp
+          have htz_cases : tz = t ∨ tz ∈ ts := by
+            simpa [hitems] using htz_attach
+          rcases hentryExitParameters i t with
+            ⟨⟨e, he_pos, he_lt_t, hentry⟩,
+              ⟨x, ht_lt_x, hx_lt_one, hexit⟩⟩
+          have hpseg_param :
+              p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) (0 : ℝ))
+                  (AffineMap.lineMap (a i) (b i) e) := by
+            simpa [hentry] using hpseg_gap
+          rcases htz_cases with htz_eq | htz_tail
+          · subst tz
+            have hpz_t :
+                p ∈ Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) := by
+              simpa [htz_center] using hpz
+            have hp_eq_entry :
+                p = entryPoint i t :=
+              (hchordGapDiskPosition i t
+                (α := (0 : ℝ)) (β := e) (e := e) (x := x)
+                hentry hexit (by norm_num) (le_of_lt he_pos)
+                (by linarith) (by linarith)).2.1
+                  hpseg_param hpz_t rfl
+            exact hp_entry hp_eq_entry
+          · have ht_lt_tz : t.1 < tz.1 := by
+              have hpair := hattach_pairwise_lt_all i
+              rw [hitems] at hpair
+              exact (List.pairwise_cons.1 hpair).1 tz htz_tail
+            rcases hentryExitParameters i tz with
+              ⟨⟨ez, hez_pos, hez_lt_tz, hentryz⟩,
+                ⟨xz, htz_lt_xz, hxz_lt_one, hexitz⟩⟩
+            rcases horderedCutSeparation i t tz ht_lt_tz with
+              ⟨sExit, sEntry, _ht_sExit, _hsExitEntry, _hsEntry_tz,
+                _hexit_order, hentry_order⟩
+            let f : ℝ →ᵃ[ℝ] EuclideanSpace ℝ (Fin 2) :=
+              AffineMap.lineMap (a i) (b i)
+            have hf : Function.Injective f :=
+              AffineMap.lineMap_injective (k := ℝ) (hendpoint_ne i)
+            have hez_eq : ez = sEntry := by
+              exact hf (by rw [← hentryz, ← hentry_order])
+            have he_lt_ez : e < ez := by
+              linarith
+            have hpz_tz :
+                p ∈ Metric.closedBall (centerOfParam i tz)
+                    (r (centerOfParam i tz)) := by
+              simpa [htz_center] using hpz
+            exact (hchordGapDiskPosition i tz
+              (α := (0 : ℝ)) (β := e) (e := ez) (x := xz)
+              hentryz hexitz (by norm_num) (le_of_lt he_pos)
+              (by linarith) (by linarith)).1
+                hpseg_param hpz_tz he_lt_ez
+        · have hdis :
+              Disjoint (Metric.closedBall z (r z)) (segment ℝ (a i) (b i)) :=
+            hmiss hzT i hzseg
+          exact (Set.disjoint_left.mp hdis) hpz hpseg_chord
+    rcases hroles with hlocal | hroles
+    · rcases hlocal with ⟨_pre, t, _post, q, hq, _hitems, hleft, hright⟩
+      have hpseg_local :
+          p ∈ segment ℝ (localArcAtParam i t).vertices[q]
+              (localArcAtParam i t).vertices[q + 1] := by
+        simpa [hleft, hright] using hpseg
+      have hp_carrier : p ∈ (localArcAtParam i t).carrier := by
+        rw [(localArcAtParam i t).carrier_eq]
+        exact ⟨q, hq, hpseg_local⟩
+      by_cases hp_entry : p = entryPoint i t
+      · right
+        right
+        refine ⟨t, Or.inl ⟨hp_entry, ?_, ?_⟩⟩
+        · simpa [hp_entry] using (hentry_exit_local i t).1
+        · simpa [hp_entry] using hentryPoint_open_chord i t
+      · by_cases hp_exit : p = exitPoint i t
+        · right
+          right
+          refine ⟨t, Or.inr ⟨hp_exit, ?_, ?_⟩⟩
+          · simpa [hp_exit] using (hentry_exit_local i t).2.1
+          · simpa [hp_exit] using hexitPoint_open_chord i t
+        · right
+          left
+          refine ⟨t, ?_, (hlocalArcAtParam_props i t).2.2.2 ?_⟩
+          · rw [(localArcAtParam i t).relativeInterior_eq]
+            refine ⟨hp_carrier, ?_⟩
+            intro hp_end
+            have hp_end' :
+                p = entryPoint i t ∨ p = exitPoint i t := by
+              simpa [(hlocalArcAtParam_props i t).1,
+                (hlocalArcAtParam_props i t).2.1] using hp_end
+            rcases hp_end' with hp_end_entry | hp_end_exit
+            · exact hp_entry hp_end_entry
+            · exact hp_exit hp_end_exit
+          · rw [(localArcAtParam i t).relativeInterior_eq]
+            refine ⟨hp_carrier, ?_⟩
+            intro hp_end
+            have hp_end' :
+                p = entryPoint i t ∨ p = exitPoint i t := by
+              simpa [(hlocalArcAtParam_props i t).1,
+                (hlocalArcAtParam_props i t).2.1] using hp_end
+            rcases hp_end' with hp_end_entry | hp_end_exit
+            · exact hp_entry hp_end_entry
+            · exact hp_exit hp_end_exit
+    rcases hroles with hbridge | hterminal
+    · rcases hbridge with ⟨pre, t1, t2, post, X, Y, hitems, hlast, hhead,
+        hleft, hright⟩
+      have hlast_exit :
+          (localArcAtParam i t1).vertices.getLast? = some (exitPoint i t1) := by
+        have htarget := (localArcAtParam i t1).target_eq_last
+        rw [(hlocalArcAtParam_props i t1).2.1] at htarget
+        exact htarget
+      have hX : X = exitPoint i t1 := by
+        exact (Option.some.inj (hlast_exit.symm.trans hlast)).symm
+      have hhead_entry :
+          (localArcAtParam i t2).vertices.head? = some (entryPoint i t2) := by
+        have hsource := (localArcAtParam i t2).source_eq_head
+        rw [(hlocalArcAtParam_props i t2).1] at hsource
+        exact hsource
+      have hY : Y = entryPoint i t2 := by
+        exact (Option.some.inj (hhead_entry.symm.trans hhead)).symm
+      have hpseg_gap : p ∈ segment ℝ (exitPoint i t1) (entryPoint i t2) := by
+        simpa [hleft, hright, hX, hY] using hpseg
+      by_cases hp_exit : p = exitPoint i t1
+      · right
+        right
+        refine ⟨t1, Or.inr ⟨hp_exit, ?_, ?_⟩⟩
+        · simpa [hp_exit] using (hentry_exit_local i t1).2.1
+        · simpa [hp_exit] using hexitPoint_open_chord i t1
+      · by_cases hp_entry : p = entryPoint i t2
+        · right
+          right
+          refine ⟨t2, Or.inl ⟨hp_entry, ?_, ?_⟩⟩
+          · simpa [hp_entry] using (hentry_exit_local i t2).1
+          · simpa [hp_entry] using hentryPoint_open_chord i t2
+        · left
+          have hexit_chord :
+              exitPoint i t1 ∈ segment ℝ (a i) (b i) :=
+            openSegment_subset_segment ℝ (a i) (b i)
+              (hexitPoint_open_chord i t1)
+          have hentry_chord :
+              entryPoint i t2 ∈ segment ℝ (a i) (b i) :=
+            openSegment_subset_segment ℝ (a i) (b i)
+              (hentryPoint_open_chord i t2)
+          have hpseg_chord : p ∈ segment ℝ (a i) (b i) :=
+            (convex_segment (a i) (b i)).segment_subset
+              hexit_chord hentry_chord hpseg_gap
+          refine ⟨mem_openSegment_of_ne_left_right (𝕜 := ℝ)
+            hp_ne_a.symm hp_ne_b.symm hpseg_chord, ?_⟩
+          intro z hzT hpz
+          by_cases hzseg : z ∈ segment ℝ (a i) (b i)
+          · rcases hchosenCenterOnChord_param i hzT hzseg with ⟨tz, htz_center⟩
+            have htz_attach : tz ∈ (centerParams i).attach := by
+              simp
+            have htz_decomp :
+                tz ∈ pre ∨ tz = t1 ∨ tz = t2 ∨ tz ∈ post := by
+              have hmem : tz ∈ pre ++ t1 :: t2 :: post := by
+                simpa [hitems] using htz_attach
+              simpa [List.mem_append, List.mem_cons] using hmem
+            have hpair_bridge := hattach_pairwise_lt_all i
+            rw [hitems] at hpair_bridge
+            have htail_pair :
+                (t1 :: t2 :: post).Pairwise
+                  (fun u v : {t : ℝ // t ∈ centerParams i} => u.1 < v.1) :=
+              (List.pairwise_append.1 hpair_bridge).2.1
+            have ht12 : t1.1 < t2.1 :=
+              (List.pairwise_cons.1 htail_pair).1 t2 (by simp)
+            rcases hentryExitParameters i t1 with
+              ⟨⟨e1, he1_pos, he1_lt_t1, hentry1⟩,
+                ⟨x1, ht1_lt_x1, hx1_lt_one, hexit1⟩⟩
+            rcases hentryExitParameters i t2 with
+              ⟨⟨e2, he2_pos, he2_lt_t2, hentry2⟩,
+                ⟨x2, ht2_lt_x2, hx2_lt_one, hexit2⟩⟩
+            rcases horderedCutSeparation i t1 t2 ht12 with
+              ⟨sExit, sEntry, _ht1_sExit, hsExitEntry, _hsEntry_t2,
+                hexit_order, hentry_order⟩
+            let f : ℝ →ᵃ[ℝ] EuclideanSpace ℝ (Fin 2) :=
+              AffineMap.lineMap (a i) (b i)
+            have hf : Function.Injective f :=
+              AffineMap.lineMap_injective (k := ℝ) (hendpoint_ne i)
+            have hx1_eq : x1 = sExit := by
+              exact hf (by rw [← hexit1, ← hexit_order])
+            have he2_eq : e2 = sEntry := by
+              exact hf (by rw [← hentry2, ← hentry_order])
+            have hx1_lt_e2 : x1 < e2 := by
+              linarith
+            have hpseg_param :
+                p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) x1)
+                    (AffineMap.lineMap (a i) (b i) e2) := by
+              simpa [hexit1, hentry2] using hpseg_gap
+            rcases htz_decomp with htz_pre | htz_decomp
+            · have htz_lt_t1 : tz.1 < t1.1 :=
+                (List.pairwise_append.1 hpair_bridge).2.2 tz htz_pre t1 (by simp)
+              rcases hentryExitParameters i tz with
+                ⟨⟨ez, hez_pos, hez_lt_tz, hentryz⟩,
+                  ⟨xz, htz_lt_xz, hxz_lt_one, hexitz⟩⟩
+              rcases horderedCutSeparation i tz t1 htz_lt_t1 with
+                ⟨sExit', sEntry', _htz_sExit', _hsExitEntry',
+                  _hsEntry_t1, hexit_order', hentry_order'⟩
+              have hxz_eq : xz = sExit' := by
+                exact hf (by rw [← hexitz, ← hexit_order'])
+              have he1_eq : e1 = sEntry' := by
+                exact hf (by rw [← hentry1, ← hentry_order'])
+              have hxz_lt_x1 : xz < x1 := by
+                linarith
+              have hpz_tz :
+                  p ∈ Metric.closedBall (centerOfParam i tz)
+                      (r (centerOfParam i tz)) := by
+                simpa [htz_center] using hpz
+              exact (hchordGapDiskPosition i tz
+                (α := x1) (β := e2) (e := ez) (x := xz)
+                hentryz hexitz (by linarith) (le_of_lt hx1_lt_e2)
+                (by linarith) (by linarith)).2.2.1
+                  hpseg_param hpz_tz hxz_lt_x1
+            rcases htz_decomp with htz_eq1 | htz_decomp
+            · subst tz
+              have hpz_t1 :
+                  p ∈ Metric.closedBall (centerOfParam i t1)
+                      (r (centerOfParam i t1)) := by
+                simpa [htz_center] using hpz
+              have hp_eq_exit :
+                  p = exitPoint i t1 :=
+                (hchordGapDiskPosition i t1
+                  (α := x1) (β := e2) (e := e1) (x := x1)
+                  hentry1 hexit1 (by linarith) (le_of_lt hx1_lt_e2)
+                  (by linarith) (by linarith)).2.2.2
+                    hpseg_param hpz_t1 rfl
+              exact hp_exit hp_eq_exit
+            rcases htz_decomp with htz_eq2 | htz_post
+            · subst tz
+              have hpz_t2 :
+                  p ∈ Metric.closedBall (centerOfParam i t2)
+                      (r (centerOfParam i t2)) := by
+                simpa [htz_center] using hpz
+              have hp_eq_entry :
+                  p = entryPoint i t2 :=
+                (hchordGapDiskPosition i t2
+                  (α := x1) (β := e2) (e := e2) (x := x2)
+                  hentry2 hexit2 (by linarith) (le_of_lt hx1_lt_e2)
+                  (by linarith) (by linarith)).2.1
+                    hpseg_param hpz_t2 rfl
+              exact hp_entry hp_eq_entry
+            · have hprefix_pair :
+                  ((pre ++ [t1, t2]) ++ post).Pairwise
+                    (fun u v : {t : ℝ // t ∈ centerParams i} => u.1 < v.1) := by
+                simpa [List.append_assoc] using hpair_bridge
+              have ht2_lt_tz : t2.1 < tz.1 :=
+                (List.pairwise_append.1 hprefix_pair).2.2 t2 (by simp) tz htz_post
+              rcases hentryExitParameters i tz with
+                ⟨⟨ez, hez_pos, hez_lt_tz, hentryz⟩,
+                  ⟨xz, htz_lt_xz, hxz_lt_one, hexitz⟩⟩
+              rcases horderedCutSeparation i t2 tz ht2_lt_tz with
+                ⟨sExit', sEntry', _ht2_sExit', _hsExitEntry',
+                  _hsEntry_tz, _hexit_order', hentry_order'⟩
+              have hez_eq : ez = sEntry' := by
+                exact hf (by rw [← hentryz, ← hentry_order'])
+              have he2_lt_ez : e2 < ez := by
+                linarith
+              have hpz_tz :
+                  p ∈ Metric.closedBall (centerOfParam i tz)
+                      (r (centerOfParam i tz)) := by
+                simpa [htz_center] using hpz
+              exact (hchordGapDiskPosition i tz
+                (α := x1) (β := e2) (e := ez) (x := xz)
+                hentryz hexitz (by linarith) (le_of_lt hx1_lt_e2)
+                (by linarith) (by linarith)).1
+                  hpseg_param hpz_tz he2_lt_ez
+          · have hdis :
+                Disjoint (Metric.closedBall z (r z)) (segment ℝ (a i) (b i)) :=
+              hmiss hzT i hzseg
+            exact (Set.disjoint_left.mp hdis) hpz hpseg_chord
+    · rcases hterminal with ⟨pre, t, X, hitems, hlast, hleft, hright⟩
+      have hlast_exit :
+          (localArcAtParam i t).vertices.getLast? = some (exitPoint i t) := by
+        have htarget := (localArcAtParam i t).target_eq_last
+        rw [(hlocalArcAtParam_props i t).2.1] at htarget
+        exact htarget
+      have hX : X = exitPoint i t := by
+        exact (Option.some.inj (hlast_exit.symm.trans hlast)).symm
+      have hpseg_gap : p ∈ segment ℝ (exitPoint i t) (b i) := by
+        simpa [hleft, hright, hX] using hpseg
+      by_cases hp_exit : p = exitPoint i t
+      · right
+        right
+        refine ⟨t, Or.inr ⟨hp_exit, ?_, ?_⟩⟩
+        · simpa [hp_exit] using (hentry_exit_local i t).2.1
+        · simpa [hp_exit] using hexitPoint_open_chord i t
+      · left
+        have hexit_chord :
+            exitPoint i t ∈ segment ℝ (a i) (b i) :=
+          openSegment_subset_segment ℝ (a i) (b i)
+            (hexitPoint_open_chord i t)
+        have hpseg_chord : p ∈ segment ℝ (a i) (b i) :=
+          (convex_segment (a i) (b i)).segment_subset
+            hexit_chord (right_mem_segment ℝ (a i) (b i)) hpseg_gap
+        refine ⟨mem_openSegment_of_ne_left_right (𝕜 := ℝ)
+          hp_ne_a.symm hp_ne_b.symm hpseg_chord, ?_⟩
+        intro z hzT hpz
+        by_cases hzseg : z ∈ segment ℝ (a i) (b i)
+        · rcases hchosenCenterOnChord_param i hzT hzseg with ⟨tz, htz_center⟩
+          have htz_attach : tz ∈ (centerParams i).attach := by
+            simp
+          have htz_cases : tz ∈ pre ∨ tz = t := by
+            have hmem : tz ∈ pre ∨ tz ∈ [t] := by
+              simpa [hitems, List.mem_append] using htz_attach
+            rcases hmem with hpre | htlast
+            · exact Or.inl hpre
+            · exact Or.inr (by simpa using htlast)
+          rcases hentryExitParameters i t with
+            ⟨⟨e, he_pos, he_lt_t, hentry⟩,
+              ⟨x, ht_lt_x, hx_lt_one, hexit⟩⟩
+          have hpseg_param :
+              p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) x)
+                  (AffineMap.lineMap (a i) (b i) (1 : ℝ)) := by
+            simpa [hexit] using hpseg_gap
+          rcases htz_cases with htz_pre | htz_eq
+          · have htz_lt_t : tz.1 < t.1 := by
+              have hpair := hattach_pairwise_lt_all i
+              rw [hitems] at hpair
+              exact (List.pairwise_append.1 hpair).2.2 tz htz_pre t (by simp)
+            rcases hentryExitParameters i tz with
+              ⟨⟨ez, hez_pos, hez_lt_tz, hentryz⟩,
+                ⟨xz, htz_lt_xz, hxz_lt_one, hexitz⟩⟩
+            rcases horderedCutSeparation i tz t htz_lt_t with
+              ⟨sExit, sEntry, _htz_sExit, _hsExitEntry, _hsEntry_t,
+                hexit_order, hentry_order⟩
+            let f : ℝ →ᵃ[ℝ] EuclideanSpace ℝ (Fin 2) :=
+              AffineMap.lineMap (a i) (b i)
+            have hf : Function.Injective f :=
+              AffineMap.lineMap_injective (k := ℝ) (hendpoint_ne i)
+            have hxz_eq : xz = sExit := by
+              exact hf (by rw [← hexitz, ← hexit_order])
+            have he_eq : e = sEntry := by
+              exact hf (by rw [← hentry, ← hentry_order])
+            have hxz_lt_x : xz < x := by
+              linarith
+            have hpz_tz :
+                p ∈ Metric.closedBall (centerOfParam i tz)
+                    (r (centerOfParam i tz)) := by
+              simpa [htz_center] using hpz
+            exact (hchordGapDiskPosition i tz
+              (α := x) (β := (1 : ℝ)) (e := ez) (x := xz)
+              hentryz hexitz (by linarith) (by linarith)
+              (by norm_num) (by linarith)).2.2.1
+                hpseg_param hpz_tz hxz_lt_x
+          · subst tz
+            have hpz_t :
+                p ∈ Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) := by
+              simpa [htz_center] using hpz
+            have hp_eq_exit :
+                p = exitPoint i t :=
+              (hchordGapDiskPosition i t
+                (α := x) (β := (1 : ℝ)) (e := e) (x := x)
+                hentry hexit (by linarith) (by linarith)
+                (by norm_num) (by linarith)).2.2.2
+                  hpseg_param hpz_t rfl
+            exact hp_exit hp_eq_exit
+        · have hdis :
+              Disjoint (Metric.closedBall z (r z)) (segment ℝ (a i) (b i)) :=
+            hmiss hzT i hzseg
+          exact (Set.disjoint_left.mp hdis) hpz hpseg_chord
   refine ⟨Gamma, ?_, ?_, ?_, ?_, ?_⟩
   · intro i
     exact ⟨(hGamma_spec i).2.1,
