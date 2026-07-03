@@ -1,0 +1,80 @@
+\begin{helper}[Occurrence index for endpoint-glued segments]
+Let \(P\) be a finite ordered list of polygonal arcs such that consecutive
+pieces attach endpoint-to-endpoint: whenever \(n+1<|P|\), the target of
+\(P_n\) is the source of \(P_{n+1}\).  Let
+\[
+  W=\mathrm{PolygonalArcEndpointGluedVertices}(P).
+\]
+If \(i+1<|W|\), then there are an occurrence index \(k<|P|\) and a local
+segment index \(m+1<|P_k.\mathrm{vertices}|\) such that
+\[
+  i=\sum_{r<k}\bigl(|P_r.\mathrm{vertices}|-1\bigr)+m,
+\]
+and the glued segment is exactly the forward local segment of the \(k\)-th
+occurrence:
+\[
+  W_i=(P_k.\mathrm{vertices})_m,\qquad
+  W_{i+1}=(P_k.\mathrm{vertices})_{m+1}.
+\]
+\end{helper}
+\begin{proof}
+We use induction on the ordered list \(P\).  The definition
+\(\noderef{PolygonalArcEndpointGluedVertices}\) says that the empty list gives
+the empty vertex list, and that for \(P=\Delta::R\) the glued vertex list is
+the full vertex list of \(\Delta\) followed by the tails of the later glued
+pieces.  Equivalently, for \(P=\Delta::R\),
+\[
+  \mathrm{PolygonalArcEndpointGluedVertices}(\Delta::R)
+  =\Delta.\mathrm{vertices}\,++\,
+    \mathrm{tail}(\mathrm{PolygonalArcEndpointGluedVertices}(R)).
+\]
+This equivalence follows by splitting \(R\) into the empty and nonempty cases
+and unfolding the definition.  We also use from \(\noderef{PolygonalArc}\) that
+each polygonal arc has at least two vertices, that its first vertex is its
+source, and that its last vertex is its target.
+
+If \(P\) is empty, then \(W\) is empty, so there is no \(i\) with
+\(i+1<|W|\).
+
+Now write \(P=\Delta::R\), and suppose \(i+1<|W|\).  If
+\(i+1<|\Delta.\mathrm{vertices}|\), then the two vertices \(W_i\) and
+\(W_{i+1}\) lie in the initial copy of \(\Delta.\mathrm{vertices}\).  We take
+\(k=0\) and \(m=i\).  The prefix sum over occurrences before \(0\) is \(0\),
+and the two displayed vertex equalities follow directly from the append-left
+part of the glued list.
+
+It remains to handle \(i+1\ge |\Delta.\mathrm{vertices}|\).  First suppose
+\(i<|\Delta.\mathrm{vertices}|\).  Then \(i+1=|\Delta.\mathrm{vertices}|\), so
+\(W_i\) is the last vertex of \(\Delta\).  The inequality \(i+1<|W|\) forces
+\(R\) to be nonempty; write \(R=E::R'\).  The matching hypothesis gives
+\(\Delta.\mathrm{target}=E.\mathrm{source}\).  Hence \(W_i=E_0\), because the
+last vertex of \(\Delta\) is its target and the first vertex of \(E\) is its
+source.  The next glued vertex \(W_{i+1}\) is the first element of the tail of
+\(\mathrm{PolygonalArcEndpointGluedVertices}(E::R')\), namely \(E_1\).  Thus
+we take \(k=1\) and \(m=0\).  The prefix sum before occurrence \(1\) is
+\(|\Delta.\mathrm{vertices}|-1\), which equals \(i\).
+
+Finally suppose \(i\ge |\Delta.\mathrm{vertices}|\).  Put
+\[
+  q=i-|\Delta.\mathrm{vertices}|,\qquad r=q+1.
+\]
+Because the appended part of \(W\) is the tail of the glued list for \(R\), the
+global segment \((W_i,W_{i+1})\) is the segment with index \(r\) in
+\(\mathrm{PolygonalArcEndpointGluedVertices}(R)\).  The induction hypothesis,
+applied to \(R\) with the inherited consecutive-attachment condition, gives an
+occurrence \(k<|R|\) and local index \(m\) such that
+\[
+  r=\sum_{s<k}\bigl(|R_s.\mathrm{vertices}|-1\bigr)+m
+\]
+and the two vertices of that tail segment are the forward local segment of
+\(R_k\).  In the original list \(\Delta::R\) this is occurrence \(k+1\).  The
+prefix sum before \(k+1\) is
+\[
+  |\Delta.\mathrm{vertices}|-1+
+  \sum_{s<k}\bigl(|R_s.\mathrm{vertices}|-1\bigr).
+\]
+Since \(r=i-|\Delta.\mathrm{vertices}|+1\), this prefix sum plus \(m\) is
+exactly \(i\).  The append-tail identity gives the two required vertex
+equalities in the original glued list.  These cases exhaust all possible
+positions of the global segment, completing the induction.
+\end{proof}

@@ -95,6 +95,7 @@
 | PlaneTreeOneFace | proof | - | open |
 | PolygonalArc | definition | - | closed |
 | PolygonalArcCollar | proof | - | open |
+| PolygonalArcEndpointGluedSegmentOccurrence | proof | Occurrence index for endpoint-glued segments | closed |
 | PolygonalArcEndpointGluedSegmentTransfer | proof | Segment transfer for endpoint-glued pieces | closed |
 | PolygonalArcEndpointGluedTailSegmentLift | proof | Tail segments lift through an endpoint-glued head | closed |
 | PolygonalArcEndpointGluedVertices | definition | - | closed |
@@ -153,4 +154,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 97/148 closed
+**Summary:** 98/149 closed

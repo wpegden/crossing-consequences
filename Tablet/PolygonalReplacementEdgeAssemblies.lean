@@ -2,6 +2,7 @@ import Tablet.PolygonalReplacementEdgeAssemblyData
 import Tablet.PolygonalArcReverse
 import Tablet.PolygonalArcEndpointGluedVertices
 import Tablet.PolygonalArcEndpointGluedVerticesBasic
+import Tablet.PolygonalArcEndpointGluedSegmentOccurrence
 import Tablet.PolygonalArcFromEndpointGluedPieces
 import Tablet.PolygonalReplacementLocalPieceLists
 
