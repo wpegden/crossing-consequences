@@ -1,0 +1,41 @@
+\begin{lemma}[Crossing-number bound from the local replacement sum]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\) in the sense of \(\noderef{GeometricArcDrawing}\), and let \(D'\) be an
+ordinary polygonal drawing of \(G\) in the sense of
+\(\noderef{OrdinaryPolygonalDrawing}\).  Suppose that
+\[
+  |D'.\mathrm{crossingSet}| \le
+  \sum_{x\in D.\mathrm{intersectionPoints}} \binom{r_x}{2},
+\]
+where \(r_x\) is the number of edges whose \(D\)-relative interiors contain
+\(x\).  Then
+\[
+  |D'.\mathrm{crossingSet}| \le D.\mathrm{localPairCount}
+  \quad\text{and}\quad
+  \operatorname{cr}(G)\le D.\mathrm{localPairCount}.
+\]
+\end{lemma}
+\begin{proof}
+The local-pair-count field in \(\noderef{GeometricArcDrawing}\) states exactly
+that
+\[
+  D.\mathrm{localPairCount} =
+  \sum_{x\in D.\mathrm{intersectionPoints}} \binom{r_x}{2},
+\]
+with \(r_x\) computed by filtering the finite edge set for the edges whose
+relative interiors contain \(x\).  Rewriting the assumed inequality by this
+identity gives
+\[
+  |D'.\mathrm{crossingSet}| \le D.\mathrm{localPairCount}.
+\]
+
+By \(\noderef{CrossingNumber}\), \(\operatorname{cr}(G)\) is the infimum, in
+\(\mathbb N\), of the crossing-set cardinalities of ordinary polygonal
+drawings of \(G\).  Since \(D'\) is one such drawing, this infimum is at most
+\(|D'.\mathrm{crossingSet}|\).  Combining this inequality with the bound just
+proved yields
+\[
+  \operatorname{cr}(G)\le D.\mathrm{localPairCount}.
+\]
+Thus both asserted inequalities hold.
+\end{proof}

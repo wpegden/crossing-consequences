@@ -101,6 +101,7 @@
 | PolygonalPathIntersectionMultiplicity | definition | - | closed |
 | PolygonalPathMultiplicityCyclicPresentation | proof | - | open |
 | PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | open |
+| PolygonalReplacementCrossingNumberFromLocalSum | proof | Crossing-number bound from the local replacement sum | closed |
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | open |
 | PolygonalSideStrips | definition | - | closed |
 | PolygonallyPathConnected | definition | - | closed |
@@ -134,4 +135,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 81/129 closed
+**Summary:** 82/130 closed
