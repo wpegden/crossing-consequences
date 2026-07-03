@@ -1,5 +1,6 @@
 import Tablet.PolygonalReplacementTubeChainData
 import Tablet.PolygonalReplacementBoundaryPointDataExists
+import Tablet.PolygonalReplacementBoundaryPointParametersExist
 import Tablet.PolygonalReplacementEdgeBoundaryEndpointDataExists
 import Tablet.PolygonalReplacementResidualPieceData
 import Tablet.GeometricArcCarrierCompact
@@ -31,8 +32,28 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
     PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint G D controlDisks
   obtain ⟨boundaryPoints⟩ :=
     PolygonalReplacementBoundaryPointDataExists G D controlDisks
+  obtain ⟨edgeParam, edgeParam_spec, boundaryPoint_parameter_unique⟩ :=
+    PolygonalReplacementBoundaryPointParametersExist G D controlDisks boundaryPoints
   obtain ⟨edgeBoundaryEndpoints⟩ :=
     PolygonalReplacementEdgeBoundaryEndpointDataExists G D controlDisks boundaryPoints
+  have sourceBoundary_parameter_unique :
+      ∀ e : G.edgeFinset,
+        ∃! t : Set.Icc (0 : ℝ) 1,
+          edgeParam e t = edgeBoundaryEndpoints.sourceBoundaryPoint e := by
+    intro e
+    have huniq := boundaryPoint_parameter_unique
+      (edgeBoundaryEndpoints.sourceBoundaryIndex e)
+    simpa [edgeBoundaryEndpoints.sourceBoundaryIndex_owner e,
+      ← edgeBoundaryEndpoints.sourceBoundaryPoint_eq e] using huniq
+  have targetBoundary_parameter_unique :
+      ∀ e : G.edgeFinset,
+        ∃! t : Set.Icc (0 : ℝ) 1,
+          edgeParam e t = edgeBoundaryEndpoints.targetBoundaryPoint e := by
+    intro e
+    have huniq := boundaryPoint_parameter_unique
+      (edgeBoundaryEndpoints.targetBoundaryIndex e)
+    simpa [edgeBoundaryEndpoints.targetBoundaryIndex_owner e,
+      ← edgeBoundaryEndpoints.targetBoundaryPoint_eq e] using huniq
   let ResidualPieceDataType :=
     PolygonalReplacementResidualPieceData G D controlDisks boundaryPoints edgeBoundaryEndpoints
   sorry

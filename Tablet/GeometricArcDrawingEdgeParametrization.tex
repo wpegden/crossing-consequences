@@ -1,0 +1,29 @@
+\begin{helper}[Uniform edge parametrization]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and let \(e\) be an edge of \(G\).  Then the carrier of \(e\) admits
+an oriented parametrization
+\[
+  \gamma_e:[0,1]\to\mathbb R^2
+\]
+which is continuous and injective, satisfies
+\(\gamma_e(0)=D.\mathrm{edgeSource}(e)\) and
+\(\gamma_e(1)=D.\mathrm{edgeTarget}(e)\), has image exactly
+\(D.\mathrm{edgeCarrier}(e)\), and sends the open interval \((0,1)\) onto
+\(D.\mathrm{edgeRelativeInterior}(e)\).
+\end{helper}
+\begin{proof}
+By \(\noderef{GeometricArcDrawing}\), the edge \(e\) is one of two types.
+If \(e\) is a nondegenerate straight segment, define \(\gamma_e(t)\) to be
+the affine point at parameter \(t\) on the segment from the source to the
+target.  The endpoints are distinct, so this affine line map is injective on
+\([0,1]\); it is continuous, it takes \(0\) and \(1\) to the source and target
+respectively, its image of \([0,1]\) is the closed segment, and its image of
+\((0,1)\) is the open segment.  These are exactly the carrier and relative
+interior specified for a straight edge in \(\noderef{GeometricArcDrawing}\).
+
+If \(e\) is a circular arc, \(\noderef{GeometricArcDrawing}\) already supplies
+a continuous injective parametrization \(\gamma:[0,1]\to\mathbb R^2\) with
+the stated source, target, carrier, and relative-interior image.  Taking this
+\(\gamma\) proves the claim in the circular case.  The two alternatives cover
+all edges.
+\end{proof}

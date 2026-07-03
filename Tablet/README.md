@@ -70,6 +70,7 @@
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
 | GeometricArcDrawing | definition | - | closed |
+| GeometricArcDrawingEdgeParametrization | proof | Uniform edge parametrization | closed |
 | InducedSubdrawingBridge | proof | Induced vertex subdrawings | open |
 | IsAffineLine | definition | - | closed |
 | IsolatedBranchComponentBypass | proof | Same-component isolated-branch bypass | open |
@@ -117,6 +118,7 @@
 | PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | open |
 | PolygonalReplacementBoundaryPointData | definition | - | closed |
 | PolygonalReplacementBoundaryPointDataExists | proof | Finite control-boundary points on the original arcs | closed |
+| PolygonalReplacementBoundaryPointParametersExist | proof | Boundary points have unique owner-edge parameters | closed |
 | PolygonalReplacementControlCenterDisks | proof | Pairwise disjoint disks around control centers | closed |
 | PolygonalReplacementControlDiskData | definition | Control disks for a geometric-arc drawing | closed |
 | PolygonalReplacementControlDisks | proof | Existence of control disks for geometric-arc replacement | closed |
@@ -169,4 +171,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 115/164 closed
+**Summary:** 117/166 closed
