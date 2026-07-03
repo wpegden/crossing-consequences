@@ -99,8 +99,10 @@
 | PolygonalPathIntersectionMultiplicity | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
 | PolygonalPathMultiplicityCyclicPresentation | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity |
 | PolygonalPathToPolygonalArc | lemma | proof | open | - | Simple subarc of a polygonal path | PolygonalArc, PolygonalPath |
+| PolygonalReplacementControlDiskData | definition | definition | closed | - | Control disks for a geometric-arc drawing | GeometricArcDrawing |
+| PolygonalReplacementControlDisks | helper | proof | open | - | Existence of control disks for geometric-arc replacement | PolygonalReplacementControlDiskData |
 | PolygonalReplacementCrossingNumberFromLocalSum | lemma | proof | closed | - | Crossing-number bound from the local replacement sum | CrossingNumber, GeometricArcDrawing |
-| PolygonalReplacementForGeometricArcs | lemma | proof | open | - | Polygonal replacement for finite geometric-arc drawings | EndpointFixedPolygonalDiskFilling, GeometricArcDrawing, PolygonalReplacementCrossingNumberFromLocalSum |
+| PolygonalReplacementForGeometricArcs | lemma | proof | open | - | Polygonal replacement for finite geometric-arc drawings | EndpointFixedPolygonalDiskFilling, GeometricArcDrawing, PolygonalReplacementControlDisks, PolygonalReplacementCrossingNumberFromLocalSum |
 | PolygonalSideStrips | definition | definition | closed | - | - | PolygonalArc |
 | PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
 | PositiveSeparation | lemma | proof | closed | - | - | Preamble |
@@ -134,4 +136,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 130 nodes | **Closed:** 82 | **Open:** 48
+**Total:** 132 nodes | **Closed:** 83 | **Open:** 49

@@ -1,0 +1,23 @@
+\begin{definition}[Control disks for a geometric-arc drawing]
+Let \(G\) be a finite simple graph and let \(D\) be a geometric-arc drawing of
+\(G\) in the sense of \(\noderef{GeometricArcDrawing}\).  A
+\emph{control-disk datum} for \(D\) consists of a positive radius
+\(\rho_v\) for each placed vertex \(D(v)\) and a positive radius \(\sigma_x\)
+for each recorded interior intersection point
+\(x\in D.\mathrm{intersectionPoints}\), subject to the following conditions.
+
+The closed vertex disks \(\overline B(D(v),\rho_v)\) are pairwise disjoint for
+distinct vertices, the closed intersection disks
+\(\overline B(x,\sigma_x)\) are pairwise disjoint for distinct recorded
+intersection points, and every vertex disk is disjoint from every intersection
+disk.  A vertex disk meets only edge arcs incident with its center vertex.  If
+\(e\) is incident with \(v\), then the carrier of \(e\) meets the boundary circle
+\(\partial B(D(v),\rho_v)\) in exactly one point, and no boundary point on this
+circle belongs to carriers of two different incident edges.
+
+An intersection disk centered at a recorded point \(x\) meets only edge arcs
+whose relative interiors contain \(x\).  If \(e\) is such an edge, then the
+carrier of \(e\) meets the boundary circle \(\partial B(x,\sigma_x)\) in
+exactly two distinct points \(a\) and \(b\).  Moreover no boundary point on
+this circle belongs to carriers of two different branches through \(x\).
+\end{definition}

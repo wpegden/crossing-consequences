@@ -1,0 +1,98 @@
+\begin{helper}[Existence of control disks for geometric-arc replacement]
+Let \(G\) be a finite simple graph and let \(D\) be a geometric-arc drawing of
+\(G\).  Then \(D\) admits a control-disk datum in the sense of
+\(\noderef{PolygonalReplacementControlDiskData}\).
+\end{helper}
+\begin{proof}
+Let \(A_e\) and \(A_e^\circ\) denote the carrier and relative interior of the
+edge arc indexed by \(e\).  By \(\noderef{GeometricArcDrawing}\), every
+\(A_e\) is either a nondegenerate straight segment or the image of an
+injectively parametrized circular arc, and no two distinct edge arcs share a
+nondegenerate subarc.  The vertex set, the edge-index set, and
+\(D.\mathrm{intersectionPoints}\) are finite, so every minimum taken below is
+over a finite nonempty set after adjoining any already chosen positive bound.
+
+First fix a placed vertex \(D(v)\).  If an edge arc \(A_e\) contains \(D(v)\)
+and \(e\) is not incident with \(v\), then \(D(v)\) is not an endpoint of
+\(A_e\), because the endpoints of \(A_e\) are the two placed endpoints of
+\(e\) and the vertex placement is injective.  It is also not in
+\(A_e^\circ\), by the no-vertex-in-edge-interior condition of
+\(\noderef{GeometricArcDrawing}\).  Hence \(D(v)\notin A_e\) for every
+nonincident edge \(e\), and compactness of \(A_e\) gives a positive distance
+from \(D(v)\) to \(A_e\).  Taking the minimum over the finitely many
+nonincident edges gives a positive radius below which no nonincident carrier
+is met.
+
+For an incident edge \(e\), the endpoint \(D(v)\) is one endpoint of the
+corresponding straight segment or circular arc.  In the segment case, a small
+closed disk around \(D(v)\) intersects the segment in exactly the initial
+subsegment from \(D(v)\) to one boundary point.  In the circular-arc case, use
+the injective parametrization of the arc near the endpoint corresponding to
+\(v\); continuity and injectivity imply that after restricting to a
+sufficiently small one-sided parameter interval, the image leaves every
+sufficiently small circle about \(D(v)\) exactly once before it can return.
+Thus for each incident \(e\) there is a positive radius for which
+\(\partial B(D(v),\rho)\cap A_e\) consists of exactly one point.  For two
+different incident edges \(e_1,e_2\), any common boundary point arbitrarily
+close to \(D(v)\) would yield another common point of \(A_{e_1}\) and
+\(A_{e_2}\) accumulating at \(D(v)\).  For line segments or circular arcs,
+infinitely many such common points near the endpoint force the two analytic
+arcs to share a nondegenerate subarc; this is excluded by
+\(\noderef{GeometricArcDrawing}\).  Therefore, after shrinking the radius
+again, boundary points belonging to incident edges at \(v\) are all assigned
+to a unique edge.  Combining these finitely many restrictions gives a
+positive preliminary vertex radius \(\rho_v^0\).
+
+Next fix a recorded interior intersection point
+\(x\in D.\mathrm{intersectionPoints}\).  By the specification of the recorded
+set in \(\noderef{GeometricArcDrawing}\), the edges whose relative interiors
+contain \(x\) are exactly the branches that should pass through the disk.
+If \(e\) is not one of those edges, then \(x\notin A_e^\circ\).  Also \(x\) is
+not an endpoint of \(e\): \(x\) lies in the relative interior of some other
+edge, and no placed vertex lies in any edge relative interior.  Hence
+\(x\notin A_e\), and compactness of \(A_e\) gives a positive distance from
+\(x\) to \(A_e\).  A radius smaller than the minimum of these distances avoids
+all nonpassing edges.
+
+For an edge \(e\) whose relative interior contains \(x\), the point \(x\) is
+an interior point of a straight segment or of an injectively parametrized
+circular arc.  In either case, after restricting to a sufficiently small
+two-sided neighborhood of the corresponding parameter value, the arc crosses a
+small circle about \(x\) exactly twice, once on each side of the parameter
+value.  Thus
+\(\partial B(x,\sigma)\cap A_e\) consists of exactly two distinct points for
+all sufficiently small positive \(\sigma\).  For two different passing edges,
+a shared boundary point arbitrarily close to \(x\), different from \(x\)
+itself, would again give infinitely many nearby common points.  For straight
+segments or circular arcs this forces a common nondegenerate subarc, contrary
+to the no-shared-subarc condition in \(\noderef{GeometricArcDrawing}\).
+Shrinking once more, every boundary point on \(\partial B(x,\sigma)\) belongs
+to at most one passing branch.  Taking the finite minimum of the resulting
+positive bounds gives a preliminary intersection radius \(\sigma_x^0>0\).
+
+We now make all disks pairwise disjoint.  The set of centers consisting of
+all placed vertices and all recorded intersection points is finite.  Distinct
+placed vertices are separated by a positive distance because the vertex
+placement is injective.  A recorded intersection point cannot equal a placed
+vertex, since it lies in an edge relative interior and no placed vertex lies in
+any such relative interior.  Distinct recorded intersection points are
+separated because they are distinct points in a finite set.  For each center,
+replace its preliminary radius by the minimum of that preliminary radius and
+one third of its distance to every other center, omitting the latter terms if
+there is no other center.  Each new radius is still positive.  The closed
+balls with these new radii are pairwise disjoint, because the sum of the two
+radii assigned to distinct centers is strictly smaller than the distance
+between those centers.
+
+Shrinking a radius preserves every local property already established: a
+smaller closed disk still avoids all carriers previously avoided, and the
+unique or two-point boundary behavior for a segment or circular branch holds
+throughout the interval of sufficiently small radii chosen above.  Therefore
+the final vertex radii and final intersection radii satisfy all fields of
+\(\noderef{PolygonalReplacementControlDiskData}\): positivity, disjointness of
+vertex and intersection disks, exclusion of nonincident or nonpassing edge
+arcs, one boundary point for each incident vertex branch with unique edge
+ownership, and two distinct boundary points for each branch through a recorded
+intersection point with unique branch ownership.  These radii are the desired
+control-disk datum.
+\end{proof}

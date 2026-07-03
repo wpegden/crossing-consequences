@@ -1,4 +1,5 @@
 import Tablet.GeometricArcDrawing
+import Tablet.PolygonalReplacementControlDisks
 import Tablet.EndpointFixedPolygonalDiskFilling
 import Tablet.PolygonalReplacementCrossingNumberFromLocalSum
 
@@ -18,5 +19,11 @@ lemma PolygonalReplacementForGeometricArcs {V : Type*} [Fintype V]
           D.intersectionPoints.sum (fun p =>
             Nat.choose (((Finset.univ : Finset G.edgeFinset).filter
               (fun e => p ∈ D.edgeRelativeInterior e)).card) 2) := by
+    obtain ⟨controlDisks⟩ := PolygonalReplacementControlDisks G D
+    have hVertexRadii : ∀ v, 0 < controlDisks.vertexRadius v :=
+      controlDisks.vertexRadius_pos
+    have hIntersectionRadii :
+        ∀ x, 0 < controlDisks.intersectionRadius x :=
+      controlDisks.intersectionRadius_pos
     sorry
   exact ⟨D', PolygonalReplacementCrossingNumberFromLocalSum G D D' hsum⟩
