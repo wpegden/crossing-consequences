@@ -31,15 +31,6 @@ lemma PolygonalArcFromEndpointGluedPieces
           if j = i + 1 then
             {(PolygonalArcEndpointGluedVertices pieces)[j]}
           else ∅)
-    (vertices_avoid_nonincident_interiors :
-      ∀ ⦃i k : ℕ⦄,
-        (hi : i + 1 < (PolygonalArcEndpointGluedVertices pieces).length) →
-        (hk : k < (PolygonalArcEndpointGluedVertices pieces).length) →
-        k ≠ i →
-        k ≠ i + 1 →
-        (PolygonalArcEndpointGluedVertices pieces)[k] ∉
-          openSegment ℝ (PolygonalArcEndpointGluedVertices pieces)[i]
-            (PolygonalArcEndpointGluedVertices pieces)[i + 1])
     (piece_relativeInterior_avoids_endpoints :
       ∀ Γ, Γ ∈ pieces →
         Disjoint Γ.relativeInterior
@@ -146,6 +137,94 @@ lemma PolygonalArcFromEndpointGluedPieces
       exact (Set.disjoint_left.mp
         (piece_relativeInterior_avoids_endpoints Γ hΓ) hp) hp_endpoint
     exact ⟨hp_edge, hp_not⟩
+  have avoid_from_segments :
+      ∀ (V : List (EuclideanSpace ℝ (Fin 2))),
+        V.Nodup →
+        (∀ ⦃m n : ℕ⦄,
+          (hm : m + 1 < V.length) →
+          (hn : n + 1 < V.length) →
+          m < n →
+          (segment ℝ V[m] V[m + 1] ∩
+              segment ℝ V[n] V[n + 1]) =
+            if n = m + 1 then {V[n]} else ∅) →
+        ∀ ⦃m k : ℕ⦄,
+          (hm : m + 1 < V.length) →
+          (hk : k < V.length) →
+          k ≠ m →
+          k ≠ m + 1 →
+          V[k] ∉ openSegment ℝ V[m] V[m + 1] := by
+    intro V hnodup hsegments m k hm hk hkm hkm1 hopen
+    have hseg_m : V[k] ∈ segment ℝ V[m] V[m + 1] :=
+      openSegment_subset_segment ℝ V[m] V[m + 1] hopen
+    rcases lt_or_gt_of_ne hkm with hkm_lt | hmk_lt
+    · have hk_edge : k + 1 < V.length := by omega
+      have hk_left : V[k] ∈ segment ℝ V[k] V[k + 1] :=
+        left_mem_segment ℝ V[k] V[k + 1]
+      have hinter :=
+        hsegments (m := k) (n := m) hk_edge hm hkm_lt
+      by_cases hm_adj : m = k + 1
+      · have hmem_singleton :
+            V[k] = V[m] := by
+          have hp_inter :
+              V[k] ∈ segment ℝ V[k] V[k + 1] ∩
+                  segment ℝ V[m] V[m + 1] := ⟨hk_left, hseg_m⟩
+          rw [hinter] at hp_inter
+          simpa [hm_adj] using hp_inter
+        have hk_lt_len : k < V.length := Nat.lt_trans (Nat.lt_succ_self k) hk_edge
+        exact (Nat.ne_of_lt hkm_lt)
+          ((hnodup.getElem_inj_iff (i := k) (j := m)
+            (hi := hk_lt_len) (hj := Nat.lt_trans (Nat.lt_succ_self m) hm)).1
+            hmem_singleton)
+      · have hmem_empty :
+            False := by
+          have hp_inter :
+              V[k] ∈ segment ℝ V[k] V[k + 1] ∩
+                  segment ℝ V[m] V[m + 1] := ⟨hk_left, hseg_m⟩
+          rw [hinter] at hp_inter
+          simpa [hm_adj] using hp_inter
+        exact hmem_empty
+    · have hk_pos : 0 < k := by omega
+      let j := k - 1
+      have hj_succ : j + 1 = k := by omega
+      have hj_edge : j + 1 < V.length := by simpa [hj_succ] using hk
+      have hmj : m < j := by omega
+      have hk_right : V[k] ∈ segment ℝ V[j] V[j + 1] := by
+        simpa [hj_succ] using right_mem_segment ℝ V[j] V[j + 1]
+      have hinter :=
+        hsegments (m := m) (n := j) hm hj_edge hmj
+      by_cases hj_adj : j = m + 1
+      · have hmem_singleton :
+            V[k] = V[j] := by
+          have hp_inter :
+              V[k] ∈ segment ℝ V[m] V[m + 1] ∩
+                  segment ℝ V[j] V[j + 1] := ⟨hseg_m, hk_right⟩
+          rw [hinter] at hp_inter
+          simpa [hj_adj] using hp_inter
+        have hj_lt_len : j < V.length := Nat.lt_trans (Nat.lt_succ_self j) hj_edge
+        exact (Nat.ne_of_gt (by omega : j < k))
+          ((hnodup.getElem_inj_iff (i := k) (j := j)
+            (hi := hk) (hj := hj_lt_len)).1 hmem_singleton)
+      · have hmem_empty :
+            False := by
+          have hp_inter :
+              V[k] ∈ segment ℝ V[m] V[m + 1] ∩
+                  segment ℝ V[j] V[j + 1] := ⟨hseg_m, hk_right⟩
+          rw [hinter] at hp_inter
+          simpa [hj_adj] using hp_inter
+        exact hmem_empty
+  have hvertices_avoid_nonincident_interiors :
+      ∀ ⦃i k : ℕ⦄,
+        (hi : i + 1 < (PolygonalArcEndpointGluedVertices pieces).length) →
+        (hk : k < (PolygonalArcEndpointGluedVertices pieces).length) →
+        k ≠ i →
+        k ≠ i + 1 →
+        (PolygonalArcEndpointGluedVertices pieces)[k] ∉
+          openSegment ℝ (PolygonalArcEndpointGluedVertices pieces)[i]
+            (PolygonalArcEndpointGluedVertices pieces)[i + 1] := by
+    exact avoid_from_segments (PolygonalArcEndpointGluedVertices pieces)
+      simple_vertices (by
+        intro m n hm hn hmn
+        exact segment_intersections hm hn hmn)
   rcases PolygonalArcFromConcatenatedPieces
       (pieces := pieces)
       (vertices := PolygonalArcEndpointGluedVertices pieces)
@@ -162,7 +241,7 @@ lemma PolygonalArcFromEndpointGluedPieces
         exact segment_intersections hi hj hij)
       (vertices_avoid_nonincident_interiors := by
         intro i k hi hk hki hkine
-        exact vertices_avoid_nonincident_interiors hi hk hki hkine)
+        exact hvertices_avoid_nonincident_interiors hi hk hki hkine)
       (carrier_eq_pieces := by
         exact hcarrier_eq_pieces)
       (piece_relativeInterior_subset := by

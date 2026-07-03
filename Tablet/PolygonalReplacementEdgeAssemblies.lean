@@ -5,6 +5,8 @@ import Tablet.PolygonalArcEndpointGluedVerticesBasic
 import Tablet.PolygonalArcFromEndpointGluedPieces
 import Tablet.PolygonalReplacementLocalPieceLists
 
+set_option maxHeartbeats 800000
+
 open Classical
 noncomputable section
 
@@ -532,6 +534,274 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
       _ = (targetSpokeReverse e).source := by
         dsimp [targetSpokeReverse, PolygonalArcReverse]
         exact hspoke.symm
+  have orderedPieces_successive_attach_local :
+      ∀ e n (hn : n + 1 < (orderedPieces e).length),
+        ((orderedPieces e)[n]).target = ((orderedPieces e)[n + 1]).source := by
+    intro e n hn
+    let R : PolygonalArc → PolygonalArc → Prop :=
+      fun Γ Δ => Γ.target = Δ.source
+    have finBlockChain :
+        ∀ (K : ℕ) (chain : Fin (K + 1) → PolygonalArc)
+          (gap : Fin K → PolygonalArc),
+          (∀ n : Fin K, R (chain (Fin.castSucc n)) (gap n)) →
+          (∀ n : Fin K, R (gap n) (chain n.succ)) →
+          List.IsChain R
+            (((List.finRange K).map
+              (fun n => [chain (Fin.castSucc n), gap n])).flatten ++
+              [chain (Fin.last K)]) := by
+      intro K chain gap hchain_gap hgap_chain
+      induction K with
+      | zero =>
+          simp
+      | succ K ih =>
+          rw [List.finRange_succ]
+          simp only [List.map_cons, List.flatten_cons, List.append_assoc]
+          change List.IsChain R
+            (chain (Fin.castSucc 0) :: gap 0 ::
+              ((List.map (fun n => [chain n.castSucc, gap n])
+                (List.map Fin.succ (List.finRange K))).flatten ++
+                [chain (Fin.last (K + 1))]))
+          rw [List.isChain_cons_cons]
+          constructor
+          · exact hchain_gap 0
+          · refine List.IsChain.cons ?_ ?_
+            · have ih' := ih (fun n => chain n.succ) (fun n => gap n.succ)
+                (by
+                  intro n
+                  simpa using hchain_gap n.succ)
+                (by
+                  intro n
+                  simpa using hgap_chain n.succ)
+              simpa [List.map_map, Function.comp_def, Fin.succ,
+                Fin.castSucc, List.append_assoc] using ih'
+            · intro y hy
+              have hy' : y = chain (Fin.succ 0) := by
+                cases K with
+                | zero =>
+                    symm
+                    simpa [Fin.succ, Fin.last] using hy
+                | succ K =>
+                    symm
+                    simpa [List.finRange_succ, List.map_map,
+                      Function.comp_def, Fin.succ, Fin.castSucc] using hy
+              subst y
+              exact hgap_chain 0
+    have finBlockHead_of_eq_zero :
+        ∀ (K : ℕ) (hK : K = 0)
+          (chain : Fin (K + 1) → PolygonalArc)
+          (gap : Fin K → PolygonalArc),
+          (((List.finRange K).map
+            (fun n => [chain (Fin.castSucc n), gap n])).flatten ++
+            [chain (Fin.last K)]).head? =
+              some (chain (Fin.last K)) := by
+      intro K hK chain gap
+      subst K
+      simp
+    have finBlockHead_of_pos :
+        ∀ (K : ℕ) (hK : 0 < K)
+          (chain : Fin (K + 1) → PolygonalArc)
+          (gap : Fin K → PolygonalArc),
+          (((List.finRange K).map
+            (fun n => [chain (Fin.castSucc n), gap n])).flatten ++
+            [chain (Fin.last K)]).head? =
+              some (chain 0) := by
+      intro K hK chain gap
+      cases K with
+      | zero => omega
+      | succ K =>
+          simp [List.finRange_succ]
+    let L := tubeChains.edgePieceOrder e
+    let K := L.length - 1
+    have hL_nonzero : L.length ≠ 0 := by
+      dsimp [L]
+      exact tubeChains.edgePieceOrder_nonempty e
+    have hK_last : K < L.length := by
+      dsimp [K]
+      omega
+    have hlast_get? : L[K]? = some (terminalTubeIndex e) := by
+      have hlast := terminalTubeIndex_getLast e
+      rw [List.getLast?_eq_getElem?] at hlast
+      simpa [L, K] using hlast
+    have hlast_eq : L.get ⟨K, hK_last⟩ = terminalTubeIndex e := by
+      have hget := hlast_get?
+      rw [List.getElem?_eq_getElem hK_last] at hget
+      exact Option.some.inj hget
+    let chainAt : Fin (K + 1) → PolygonalArc := fun q =>
+      tubeChains.chain (L.get ⟨q.1, by
+        have hq : q.1 < K + 1 := q.2
+        dsimp [K] at hq ⊢
+        omega⟩)
+    have hlast_chainAt :
+        chainAt (Fin.last K) =
+          tubeChains.chain (terminalTubeIndex e) := by
+      dsimp [chainAt]
+      simpa using congrArg tubeChains.chain hlast_eq
+    let blockList : List PolygonalArc :=
+      ((List.finRange K).map
+        (fun q => [chainAt (Fin.castSucc q), gapConnector e q])).flatten ++
+        [chainAt (Fin.last K)]
+    have hblocks : List.IsChain R blockList := by
+      exact
+        finBlockChain K chainAt (fun q : Fin K => gapConnector e q)
+          (by
+            intro q
+            dsimp [R, chainAt]
+            calc
+              (tubeChains.chain
+                  (L.get ⟨(Fin.castSucc q).1, by
+                    have hq : (Fin.castSucc q).1 < K + 1 :=
+                      (Fin.castSucc q).2
+                    dsimp [K] at hq ⊢
+                    omega⟩)).target =
+                  tubeChains.target
+                    (L.get ⟨(Fin.castSucc q).1, by
+                      have hq : (Fin.castSucc q).1 < K + 1 :=
+                        (Fin.castSucc q).2
+                      dsimp [K] at hq ⊢
+                      omega⟩) :=
+                (tubeChains.chain_endpoints
+                  (L.get ⟨(Fin.castSucc q).1, by
+                    have hq : (Fin.castSucc q).1 < K + 1 :=
+                      (Fin.castSucc q).2
+                    dsimp [K] at hq ⊢
+                    omega⟩)).2
+              _ = (gapConnector e q).source := by
+                simpa [L] using (gapConnector_source e q).symm)
+          (by
+            intro q
+            dsimp [R, chainAt]
+            calc
+              (gapConnector e q).target =
+                  tubeChains.source (L.get ⟨q.1 + 1, by
+                    have hq : q.1 < K := q.2
+                    dsimp [K] at hq ⊢
+                    omega⟩) := by
+                simpa [L] using gapConnector_target e q
+              _ =
+                  (tubeChains.chain
+                    (L.get ⟨(q.succ).1, by
+                      have hq : (q.succ).1 < K + 1 := q.succ.2
+                      dsimp [K] at hq ⊢
+                      omega⟩)).source := by
+                simpa using
+                  (tubeChains.chain_endpoints
+                    (L.get ⟨(q.succ).1, by
+                      have hq : (q.succ).1 < K + 1 := q.succ.2
+                      dsimp [K] at hq ⊢
+                      omega⟩)).1.symm)
+    have hsource_head :
+        ∀ y ∈ blockList.head?, R (sourceSpoke e) y := by
+      intro y hy
+      rcases Nat.eq_zero_or_pos K with hK0 | hKpos
+      · have hblock_head :
+            blockList.head? =
+              some (chainAt (Fin.last K)) := by
+          simpa [blockList] using
+            finBlockHead_of_eq_zero K hK0 chainAt
+              (fun q : Fin K => gapConnector e q)
+        have hy_chain : chainAt (Fin.last K) = y := by
+          rw [hblock_head] at hy
+          simpa using hy
+        rw [← hy_chain]
+        have h0 : 0 < L.length := by omega
+        have hhead0 : L.head? = some L[0] := by
+          rw [List.head?_eq_getElem?, List.getElem?_eq_getElem h0]
+        have hlast0 : L[0] = terminalTubeIndex e := by
+          have hidx : (0 : ℕ) = K := hK0.symm
+          simpa [hidx] using hlast_eq
+        have hterm_head : L.head? = some (terminalTubeIndex e) := by
+          simpa [hlast0] using hhead0
+        have hattach :=
+          sourceSpoke_attaches_first_tube e (terminalTubeIndex e)
+            hterm_head
+        simpa [R, hlast_chainAt] using hattach
+      · have hblock_head0 :
+            blockList.head? = some (chainAt 0) := by
+          simpa [blockList] using
+            finBlockHead_of_pos K hKpos chainAt
+              (fun q : Fin K => gapConnector e q)
+        have h0 : 0 < L.length := by omega
+        have hhead0 : L.head? = some L[0] := by
+          rw [List.head?_eq_getElem?, List.getElem?_eq_getElem h0]
+        have hchain0 : chainAt 0 = tubeChains.chain L[0] := by
+          dsimp [chainAt]
+          rfl
+        have hy_chain : chainAt 0 = y := by
+          rw [hblock_head0] at hy
+          simpa using hy
+        rw [← hy_chain]
+        have hattach := sourceSpoke_attaches_first_tube e L[0] hhead0
+        simpa [R, hchain0] using hattach
+    have hwithSource :
+        List.IsChain R (sourceSpoke e :: blockList) :=
+      hblocks.cons hsource_head
+    have htoTarget :
+        ∀ x ∈ (sourceSpoke e :: blockList).getLast?,
+          ∀ y ∈ [targetSpokeReverse e].head?, R x y := by
+      intro x hx y hy
+      have hy' : y = targetSpokeReverse e := by
+        simpa using hy.symm
+      have hx' : x = tubeChains.chain (terminalTubeIndex e) := by
+        have hblock_getLast :
+            blockList.getLast? = some (chainAt (Fin.last K)) := by
+          dsimp [blockList]
+          rw [List.getLast?_append_of_ne_nil
+            ((List.map (fun q => [chainAt q.castSucc, gapConnector e q])
+              (List.finRange K)).flatten) (by simp)]
+          simp
+        have hxlast :
+            (sourceSpoke e :: blockList).getLast? =
+              some (chainAt (Fin.last K)) := by
+          rw [List.getLast?_cons, hblock_getLast]
+          simp
+        rw [hxlast] at hx
+        have hx_chain : x = chainAt (Fin.last K) := Option.some.inj hx.symm
+        simpa [hlast_chainAt] using hx_chain
+      subst x
+      subst y
+      exact terminalTube_attaches_targetSpoke e
+    have hchain :
+        List.IsChain
+          (fun Γ Δ : PolygonalArc => Γ.target = Δ.source)
+          (orderedPieces e) := by
+      have hfull :=
+        hwithSource.append (List.IsChain.singleton (targetSpokeReverse e))
+          htoTarget
+      have hterminal_index :
+          ∀ h : L.length - 1 < L.length,
+            L.get ⟨L.length - 1, h⟩ = terminalTubeIndex e := by
+        intro h
+        have hfin :
+            (⟨L.length - 1, h⟩ : Fin L.length) =
+              ⟨K, hK_last⟩ := by
+          apply Fin.ext
+          simp [K]
+        simpa [hfin] using hlast_eq
+      have hterminal_chain :
+          ∀ h : L.length - 1 < L.length,
+            tubeChains.chain (L.get ⟨L.length - 1, h⟩) =
+              tubeChains.chain (terminalTubeIndex e) := by
+        intro h
+        exact congrArg tubeChains.chain (hterminal_index h)
+      have hblockList_eq :
+          blockList =
+            ((List.finRange
+                ((tubeChains.edgePieceOrder e).length - 1)).map
+              (fun n => tubeGapBlock e n)).flatten ++
+              [tubeChains.chain (terminalTubeIndex e)] := by
+        simp [blockList, tubeGapBlock, chainAt, L, K]
+        simpa [L] using
+          hterminal_chain (by simpa [L, K] using hK_last)
+      simpa [orderedPieces, hblockList_eq, R] using hfull
+    have hF := List.isChain_iff_forall₂.mp hchain
+    have hdrop : n < (orderedPieces e).dropLast.length := by
+      simp [List.length_dropLast]
+      omega
+    have htail : n < (orderedPieces e).tail.length := by
+      simp [List.length_tail]
+      omega
+    have hrel := hF.get hdrop htail
+    simpa [List.getElem_dropLast, List.getElem_tail] using hrel
   let concatenatedVertices : G.edgeFinset → List (EuclideanSpace ℝ (Fin 2)) :=
     fun e => PolygonalArcEndpointGluedVertices (orderedPieces e)
   have assembled :
@@ -580,14 +850,11 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
           exact orderedPieces_last_target e Γ hlast)
         (successive_attach := by
           intro n hn
-          sorry)
+          exact orderedPieces_successive_attach_local e n hn)
         (simple_vertices := by
           sorry)
         (segment_intersections := by
           intro i j hi hj hij
-          sorry)
-        (vertices_avoid_nonincident_interiors := by
-          intro i k hi hk hki hkine
           sorry)
         (piece_relativeInterior_avoids_endpoints := by
           intro piece hpiece
@@ -643,270 +910,7 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
         exact orderedPieces_last_target e Γ hlast
       orderedPieces_successive_attach := by
         intro e n hn
-        let R : PolygonalArc → PolygonalArc → Prop :=
-          fun Γ Δ => Γ.target = Δ.source
-        have finBlockChain :
-            ∀ (K : ℕ) (chain : Fin (K + 1) → PolygonalArc)
-              (gap : Fin K → PolygonalArc),
-              (∀ n : Fin K, R (chain (Fin.castSucc n)) (gap n)) →
-              (∀ n : Fin K, R (gap n) (chain n.succ)) →
-              List.IsChain R
-                (((List.finRange K).map
-                  (fun n => [chain (Fin.castSucc n), gap n])).flatten ++
-                  [chain (Fin.last K)]) := by
-          intro K chain gap hchain_gap hgap_chain
-          induction K with
-          | zero =>
-              simp
-          | succ K ih =>
-              rw [List.finRange_succ]
-              simp only [List.map_cons, List.flatten_cons, List.append_assoc]
-              change List.IsChain R
-                (chain (Fin.castSucc 0) :: gap 0 ::
-                  ((List.map (fun n => [chain n.castSucc, gap n])
-                    (List.map Fin.succ (List.finRange K))).flatten ++
-                    [chain (Fin.last (K + 1))]))
-              rw [List.isChain_cons_cons]
-              constructor
-              · exact hchain_gap 0
-              · refine List.IsChain.cons ?_ ?_
-                · have ih' := ih (fun n => chain n.succ) (fun n => gap n.succ)
-                    (by
-                      intro n
-                      simpa using hchain_gap n.succ)
-                    (by
-                      intro n
-                      simpa using hgap_chain n.succ)
-                  simpa [List.map_map, Function.comp_def, Fin.succ,
-                    Fin.castSucc, List.append_assoc] using ih'
-                · intro y hy
-                  have hy' : y = chain (Fin.succ 0) := by
-                    cases K with
-                    | zero =>
-                        symm
-                        simpa [Fin.succ, Fin.last] using hy
-                    | succ K =>
-                        symm
-                        simpa [List.finRange_succ, List.map_map,
-                          Function.comp_def, Fin.succ, Fin.castSucc] using hy
-                  subst y
-                  exact hgap_chain 0
-        have finBlockHead_of_eq_zero :
-            ∀ (K : ℕ) (hK : K = 0)
-              (chain : Fin (K + 1) → PolygonalArc)
-              (gap : Fin K → PolygonalArc),
-              (((List.finRange K).map
-                (fun n => [chain (Fin.castSucc n), gap n])).flatten ++
-                [chain (Fin.last K)]).head? =
-                  some (chain (Fin.last K)) := by
-          intro K hK chain gap
-          subst K
-          simp
-        have finBlockHead_of_pos :
-            ∀ (K : ℕ) (hK : 0 < K)
-              (chain : Fin (K + 1) → PolygonalArc)
-              (gap : Fin K → PolygonalArc),
-              (((List.finRange K).map
-                (fun n => [chain (Fin.castSucc n), gap n])).flatten ++
-                [chain (Fin.last K)]).head? =
-                  some (chain 0) := by
-          intro K hK chain gap
-          cases K with
-          | zero => omega
-          | succ K =>
-              simp [List.finRange_succ]
-        let L := tubeChains.edgePieceOrder e
-        let K := L.length - 1
-        have hL_nonzero : L.length ≠ 0 := by
-          dsimp [L]
-          exact tubeChains.edgePieceOrder_nonempty e
-        have hK_last : K < L.length := by
-          dsimp [K]
-          omega
-        have hlast_get? : L[K]? = some (terminalTubeIndex e) := by
-          have hlast := terminalTubeIndex_getLast e
-          rw [List.getLast?_eq_getElem?] at hlast
-          simpa [L, K] using hlast
-        have hlast_eq : L.get ⟨K, hK_last⟩ = terminalTubeIndex e := by
-          have hget := hlast_get?
-          rw [List.getElem?_eq_getElem hK_last] at hget
-          exact Option.some.inj hget
-        let chainAt : Fin (K + 1) → PolygonalArc := fun q =>
-          tubeChains.chain (L.get ⟨q.1, by
-            have hq : q.1 < K + 1 := q.2
-            dsimp [K] at hq ⊢
-            omega⟩)
-        have hlast_chainAt :
-            chainAt (Fin.last K) =
-              tubeChains.chain (terminalTubeIndex e) := by
-          dsimp [chainAt]
-          simpa using congrArg tubeChains.chain hlast_eq
-        let blockList : List PolygonalArc :=
-          ((List.finRange K).map
-            (fun q => [chainAt (Fin.castSucc q), gapConnector e q])).flatten ++
-            [chainAt (Fin.last K)]
-        have hblocks : List.IsChain R blockList := by
-          exact
-            finBlockChain K chainAt (fun q : Fin K => gapConnector e q)
-              (by
-                intro q
-                dsimp [R, chainAt]
-                calc
-                  (tubeChains.chain
-                      (L.get ⟨(Fin.castSucc q).1, by
-                        have hq : (Fin.castSucc q).1 < K + 1 :=
-                          (Fin.castSucc q).2
-                        dsimp [K] at hq ⊢
-                        omega⟩)).target =
-                      tubeChains.target
-                        (L.get ⟨(Fin.castSucc q).1, by
-                          have hq : (Fin.castSucc q).1 < K + 1 :=
-                            (Fin.castSucc q).2
-                          dsimp [K] at hq ⊢
-                          omega⟩) :=
-                    (tubeChains.chain_endpoints
-                      (L.get ⟨(Fin.castSucc q).1, by
-                        have hq : (Fin.castSucc q).1 < K + 1 :=
-                          (Fin.castSucc q).2
-                        dsimp [K] at hq ⊢
-                        omega⟩)).2
-                  _ = (gapConnector e q).source := by
-                    simpa [L] using (gapConnector_source e q).symm)
-              (by
-                intro q
-                dsimp [R, chainAt]
-                calc
-                  (gapConnector e q).target =
-                      tubeChains.source (L.get ⟨q.1 + 1, by
-                        have hq : q.1 < K := q.2
-                        dsimp [K] at hq ⊢
-                        omega⟩) := by
-                    simpa [L] using gapConnector_target e q
-                  _ =
-                      (tubeChains.chain
-                        (L.get ⟨(q.succ).1, by
-                          have hq : (q.succ).1 < K + 1 := q.succ.2
-                          dsimp [K] at hq ⊢
-                          omega⟩)).source := by
-                    simpa using
-                      (tubeChains.chain_endpoints
-                        (L.get ⟨(q.succ).1, by
-                          have hq : (q.succ).1 < K + 1 := q.succ.2
-                          dsimp [K] at hq ⊢
-                          omega⟩)).1.symm)
-        have hsource_head :
-            ∀ y ∈ blockList.head?, R (sourceSpoke e) y := by
-          intro y hy
-          rcases Nat.eq_zero_or_pos K with hK0 | hKpos
-          · have hblock_head :
-                blockList.head? =
-                  some (chainAt (Fin.last K)) := by
-              simpa [blockList] using
-                finBlockHead_of_eq_zero K hK0 chainAt
-                  (fun q : Fin K => gapConnector e q)
-            have hy_chain : chainAt (Fin.last K) = y := by
-              rw [hblock_head] at hy
-              simpa using hy
-            rw [← hy_chain]
-            have h0 : 0 < L.length := by omega
-            have hhead0 : L.head? = some L[0] := by
-              rw [List.head?_eq_getElem?, List.getElem?_eq_getElem h0]
-            have hlast0 : L[0] = terminalTubeIndex e := by
-              have hidx : (0 : ℕ) = K := hK0.symm
-              simpa [hidx] using hlast_eq
-            have hterm_head : L.head? = some (terminalTubeIndex e) := by
-              simpa [hlast0] using hhead0
-            have hattach :=
-              sourceSpoke_attaches_first_tube e (terminalTubeIndex e)
-                hterm_head
-            simpa [R, hlast_chainAt] using hattach
-          · have hblock_head0 :
-                blockList.head? = some (chainAt 0) := by
-              simpa [blockList] using
-                finBlockHead_of_pos K hKpos chainAt
-                  (fun q : Fin K => gapConnector e q)
-            have h0 : 0 < L.length := by omega
-            have hhead0 : L.head? = some L[0] := by
-              rw [List.head?_eq_getElem?, List.getElem?_eq_getElem h0]
-            have hchain0 : chainAt 0 = tubeChains.chain L[0] := by
-              dsimp [chainAt]
-              rfl
-            have hy_chain : chainAt 0 = y := by
-              rw [hblock_head0] at hy
-              simpa using hy
-            rw [← hy_chain]
-            have hattach := sourceSpoke_attaches_first_tube e L[0] hhead0
-            simpa [R, hchain0] using hattach
-        have hwithSource :
-            List.IsChain R (sourceSpoke e :: blockList) :=
-          hblocks.cons hsource_head
-        have htoTarget :
-            ∀ x ∈ (sourceSpoke e :: blockList).getLast?,
-              ∀ y ∈ [targetSpokeReverse e].head?, R x y := by
-          intro x hx y hy
-          have hy' : y = targetSpokeReverse e := by
-            simpa using hy.symm
-          have hx' : x = tubeChains.chain (terminalTubeIndex e) := by
-            have hblock_getLast :
-                blockList.getLast? = some (chainAt (Fin.last K)) := by
-              dsimp [blockList]
-              rw [List.getLast?_append_of_ne_nil
-                ((List.map (fun q => [chainAt q.castSucc, gapConnector e q])
-                  (List.finRange K)).flatten) (by simp)]
-              simp
-            have hxlast :
-                (sourceSpoke e :: blockList).getLast? =
-                  some (chainAt (Fin.last K)) := by
-              rw [List.getLast?_cons, hblock_getLast]
-              simp
-            rw [hxlast] at hx
-            have hx_chain : x = chainAt (Fin.last K) := Option.some.inj hx.symm
-            simpa [hlast_chainAt] using hx_chain
-          subst x
-          subst y
-          exact terminalTube_attaches_targetSpoke e
-        have hchain :
-            List.IsChain
-              (fun Γ Δ : PolygonalArc => Γ.target = Δ.source)
-              (orderedPieces e) := by
-          have hfull :=
-            hwithSource.append (List.IsChain.singleton (targetSpokeReverse e))
-              htoTarget
-          have hterminal_index :
-              ∀ h : L.length - 1 < L.length,
-                L.get ⟨L.length - 1, h⟩ = terminalTubeIndex e := by
-            intro h
-            have hfin :
-                (⟨L.length - 1, h⟩ : Fin L.length) =
-                  ⟨K, hK_last⟩ := by
-              apply Fin.ext
-              simp [K]
-            simpa [hfin] using hlast_eq
-          have hterminal_chain :
-              ∀ h : L.length - 1 < L.length,
-                tubeChains.chain (L.get ⟨L.length - 1, h⟩) =
-                  tubeChains.chain (terminalTubeIndex e) := by
-            intro h
-            exact congrArg tubeChains.chain (hterminal_index h)
-          have hblockList_eq :
-              blockList =
-                ((List.finRange
-                    ((tubeChains.edgePieceOrder e).length - 1)).map
-                  (fun n => tubeGapBlock e n)).flatten ++
-                  [tubeChains.chain (terminalTubeIndex e)] := by
-            simp [blockList, tubeGapBlock, chainAt, L, K]
-            simpa [L] using
-              hterminal_chain (by simpa [L, K] using hK_last)
-          simpa [orderedPieces, hblockList_eq, R] using hfull
-        have hF := List.isChain_iff_forall₂.mp hchain
-        have hdrop : n < (orderedPieces e).dropLast.length := by
-          simp [List.length_dropLast]
-          omega
-        have htail : n < (orderedPieces e).tail.length := by
-          simp [List.length_tail]
-          omega
-        have hrel := hF.get hdrop htail
-        simpa [List.getElem_dropLast, List.getElem_tail] using hrel
+        exact orderedPieces_successive_attach_local e n hn
       orderedPieces_non_successive_disjoint := by
         intro e m n hm hn hmn
         sorry
