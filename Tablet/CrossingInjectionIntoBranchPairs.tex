@@ -1,0 +1,27 @@
+\begin{helper}[Counting crossings by injected branch pairs]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\) as in \(\noderef{GeometricArcDrawing}\), and let \(x\) be one of the
+recorded intersection points of \(D\).  Let \(S\) be a finite set of points.
+Suppose every point of \(S\) is assigned an unordered pair of distinct edge
+branches through \(x\), and suppose this assignment is injective on \(S\).
+Then
+\[
+  |S| \le
+  \binom{\left|\{e\in G.\mathrm{edgeFinset}:x\in D.\mathrm{edgeRelativeInterior}(e)\}\right|}{2}.
+\]
+\end{helper}
+\begin{proof}
+By \(\noderef{GeometricArcDrawing}\), \(D.\mathrm{edgeRelativeInterior}(e)\)
+is the relative interior of the geometric arc assigned to the edge \(e\).
+Let \(B=\{e\in G.\mathrm{edgeFinset}:x\in
+D.\mathrm{edgeRelativeInterior}(e)\}\).  The unordered pairs of distinct
+branches through \(x\) are exactly the edges of the complete graph on the
+finite vertex set \(B\).  A complete graph on a finite set of cardinality
+\(|B|\) has precisely \(\binom{|B|}{2}\) edges, since its edges are the
+two-element subsets of \(B\).
+
+By hypothesis, the assignment sends \(S\) into this finite set of unordered
+branch pairs and is injective on \(S\).  Therefore the cardinality of \(S\) is
+at most the cardinality of the set of all unordered branch pairs through
+\(x\), which is \(\binom{|B|}{2}\).  This is exactly the displayed bound.
+\end{proof}

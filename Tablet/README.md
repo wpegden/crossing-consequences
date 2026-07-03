@@ -11,6 +11,7 @@
 | ComplementComponent | definition | - | closed |
 | ConnectedEulerFormula | proof | - | open |
 | ConnectedPlanarEdgeBound | proof | - | open |
+| CrossingInjectionIntoBranchPairs | proof | Counting crossings by injected branch pairs | closed |
 | CrossingLemma | proof | - | open |
 | CrossingNumber | definition | - | closed |
 | CrossingNumberAttained | proof | Attainment of the ordinary crossing number | open |
@@ -141,4 +142,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 85/136 closed
+**Summary:** 86/137 closed

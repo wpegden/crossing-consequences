@@ -3,6 +3,7 @@ import Tablet.PolygonalReplacementControlDisks
 import Tablet.PolygonalReplacementTubeChains
 import Tablet.EndpointFixedPolygonalDiskFilling
 import Tablet.PolygonalReplacementLocalDiskFillings
+import Tablet.CrossingInjectionIntoBranchPairs
 import Tablet.PolygonalReplacementCrossingNumberFromLocalSum
 
 open Classical
@@ -39,5 +40,18 @@ lemma PolygonalReplacementForGeometricArcs {V : Type*} [Fintype V]
       localDiskFillings.vertex_spokes_same_vertex_disjoint
     have hIntersectionDiskPairBound :=
       localDiskFillings.intersection_chains_pairwise_at_most_one
+    have hLocalBranchPairCounting :
+        ∀ (x : {p // p ∈ D.intersectionPoints})
+          (S : Finset (EuclideanSpace ℝ (Fin 2)))
+          (branchPair :
+            EuclideanSpace ℝ (Fin 2) →
+              (⊤ : SimpleGraph
+                {e : G.edgeFinset // x.1 ∈ D.edgeRelativeInterior e}).edgeFinset),
+          Set.InjOn branchPair (↑S : Set (EuclideanSpace ℝ (Fin 2))) →
+            S.card ≤
+              Nat.choose (((Finset.univ : Finset G.edgeFinset).filter
+                (fun e => x.1 ∈ D.edgeRelativeInterior e)).card) 2 := by
+      intro x S branchPair hinj
+      exact CrossingInjectionIntoBranchPairs G D x S branchPair hinj
     sorry
   exact ⟨D', PolygonalReplacementCrossingNumberFromLocalSum G D D' hsum⟩
