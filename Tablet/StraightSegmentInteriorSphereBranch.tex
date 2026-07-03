@@ -1,0 +1,54 @@
+\begin{helper}[Interior sphere cut of a straight segment]
+Let \(a,b,x\) be points in the Euclidean plane with
+\(x\in (a,b)\), the open straight segment from \(a\) to \(b\).  Let
+\(\rho>0\), and suppose
+\[
+  \rho < \operatorname{dist}(x,a)
+  \quad\text{and}\quad
+  \rho < \operatorname{dist}(x,b).
+\]
+Then the sphere of radius \(\rho\) centered at \(x\) meets the closed segment
+\([a,b]\) in exactly two points.
+\end{helper}
+\begin{proof}
+Parametrize the closed segment by the affine map
+\[
+  \ell(s)=(1-s)a+sb,\qquad 0\le s\le 1.
+\]
+Since \(x\in(a,b)\), there is a parameter \(t\) with \(0<t<1\) and
+\(x=\ell(t)\).  The distance hypotheses imply \(a\ne b\), so
+\(d=\operatorname{dist}(a,b)\) is positive.  For all real \(s\),
+\[
+  \operatorname{dist}(\ell(s),\ell(t))=|s-t|\,d,
+\]
+because the difference vector is \((s-t)(b-a)\).  In particular,
+\[
+  \operatorname{dist}(x,a)=t d,\qquad
+  \operatorname{dist}(x,b)=(1-t)d .
+\]
+
+Put \(\alpha=\rho/d\).  Since \(\rho>0\) and \(d>0\), \(\alpha>0\).  The two
+strict inequalities on \(\rho\) give \(\alpha<t\) and
+\(\alpha<1-t\), so both \(t-\alpha\) and \(t+\alpha\) lie in the interval
+\([0,1]\).  Hence
+\[
+  q_1=\ell(t-\alpha),\qquad q_2=\ell(t+\alpha)
+\]
+belong to the closed segment.  They are distinct because their parameters are
+distinct and the affine parametrization of a nondegenerate segment is
+injective.  The distance formula gives
+\[
+  \operatorname{dist}(q_1,x)=\operatorname{dist}(q_2,x)
+    =\alpha d=\rho,
+\]
+so both points lie on the sphere centered at \(x\).
+
+Conversely, let \(q\in [a,b]\) lie on that sphere.  Then \(q=\ell(s)\) for
+some \(s\in[0,1]\).  The distance formula and the sphere condition give
+\[
+  |s-t|d=\rho,
+\]
+and division by the positive number \(d\) yields \(|s-t|=\alpha\).  Thus
+\(s=t-\alpha\) or \(s=t+\alpha\).  Therefore \(q=q_1\) or \(q=q_2\), proving
+that these are exactly the two intersection points.
+\end{proof}

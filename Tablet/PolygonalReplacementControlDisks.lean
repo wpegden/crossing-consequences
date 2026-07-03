@@ -3,6 +3,7 @@ import Tablet.PolygonalReplacementControlCenterDisks
 import Tablet.GeometricArcCarrierEndpointOrInterior
 import Tablet.GeometricArcCarrierCompact
 import Tablet.StraightSegmentEndpointSphereBranch
+import Tablet.StraightSegmentInteriorSphereBranch
 
 open Classical
 noncomputable section
@@ -282,6 +283,24 @@ lemma PolygonalReplacementControlDisks {V : Type*} [Fintype V]
     have hlt : vertexRadius v < dist (D.vertexPlacement w) (D.vertexPlacement v) :=
       lt_of_not_ge hnot_le
     simpa [dist_comm] using hlt
+  have intersectionRadius_lt_vertex_dist :
+      ∀ (x : {p // p ∈ D.intersectionPoints}) (v : V),
+        intersectionRadius x < dist x.1 (D.vertexPlacement v) := by
+    intro x v
+    have hv_ball :
+        D.vertexPlacement v ∈ Metric.closedBall (D.vertexPlacement v) (vertexRadius v) := by
+      simpa [Metric.mem_closedBall] using (le_of_lt (hvertex_pos v))
+    have hv_not_ball :
+        D.vertexPlacement v ∉ Metric.closedBall x.1 (intersectionRadius x) := by
+      intro hvx_ball
+      have hdis := final_vertex_intersection_disjoint v x
+      exact (Set.disjoint_left.mp hdis) hv_ball hvx_ball
+    have hnot_le :
+        ¬ dist (D.vertexPlacement v) x.1 ≤ intersectionRadius x := by
+      simpa [Metric.mem_closedBall] using hv_not_ball
+    have hlt : intersectionRadius x < dist (D.vertexPlacement v) x.1 :=
+      lt_of_not_ge hnot_le
+    simpa [dist_comm] using hlt
   have vertex_boundary_carrier_relativeInterior :
       ∀ ⦃v : V⦄ ⦃e : G.edgeFinset⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
         p ∈ Metric.sphere (D.vertexPlacement v) (vertexRadius v) →
@@ -479,7 +498,25 @@ lemma PolygonalReplacementControlDisks {V : Type*} [Fintype V]
             (D.edgeCarrier e) :=
         Metric.disjoint_closedBall_of_lt_infDist (intersectionAvoidRadius_lt hxe)
       exact (Set.disjoint_left.mp hdis) hpavoid hpcarrier
-  · sorry
+  · intro x e hxe
+    rcases D.edge_is_simple_lineSegment_or_circularArc e with hline | harc
+    · rcases hline with ⟨_hne, hcarrier, hrel⟩
+      have hx_open :
+          x.1 ∈ openSegment ℝ (D.edgeSource e) (D.edgeTarget e) := by
+        simpa [hrel] using hxe
+      rcases edgeSource_vertex e with ⟨u, _hu_mem, hsource_u⟩
+      rcases edgeTarget_vertex e with ⟨v, _hv_mem, htarget_v⟩
+      have hρlt_source :
+          intersectionRadius x < dist x.1 (D.edgeSource e) := by
+        simpa [hsource_u] using intersectionRadius_lt_vertex_dist x u
+      have hρlt_target :
+          intersectionRadius x < dist x.1 (D.edgeTarget e) := by
+        simpa [htarget_v] using intersectionRadius_lt_vertex_dist x v
+      simpa [hcarrier] using
+        (StraightSegmentInteriorSphereBranch
+          (a := D.edgeSource e) (b := D.edgeTarget e) (x := x.1)
+          hx_open (hintersection_pos x) hρlt_source hρlt_target)
+    · sorry
   · intro x e₁ e₂ p _hx₁ _hx₂ hpSphere hpCarrier₁ hpCarrier₂
     by_cases heq : e₁ = e₂
     · exact heq
