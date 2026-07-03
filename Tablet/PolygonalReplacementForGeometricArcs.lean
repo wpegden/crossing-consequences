@@ -2,6 +2,7 @@ import Tablet.GeometricArcDrawing
 import Tablet.PolygonalReplacementControlDisks
 import Tablet.PolygonalReplacementTubeChains
 import Tablet.EndpointFixedPolygonalDiskFilling
+import Tablet.PolygonalReplacementLocalDiskFillings
 import Tablet.PolygonalReplacementCrossingNumberFromLocalSum
 
 open Classical
@@ -32,5 +33,11 @@ lemma PolygonalReplacementForGeometricArcs {V : Type*} [Fintype V]
         ∀ ⦃i j : tubeChains.pieceIndex⦄, i ≠ j →
           Disjoint (tubeChains.chain i).carrier (tubeChains.chain j).carrier :=
       tubeChains.chain_carriers_pairwise_disjoint
+    obtain ⟨localDiskFillings⟩ :=
+      PolygonalReplacementLocalDiskFillings G D controlDisks tubeChains
+    have hVertexSpokeNoCrossings :=
+      localDiskFillings.vertex_spokes_same_vertex_disjoint
+    have hIntersectionDiskPairBound :=
+      localDiskFillings.intersection_chains_pairwise_at_most_one
     sorry
   exact ⟨D', PolygonalReplacementCrossingNumberFromLocalSum G D D' hsum⟩

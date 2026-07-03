@@ -1,0 +1,88 @@
+\begin{helper}[Local fillings inside the control disks]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), let \(C\) be a control-disk datum for \(D\), and let \(T\) be a
+tube-chain datum for \((D,C)\).  Then there exists a local disk filling datum
+for \((D,C,T)\) in the sense of
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\).
+\end{helper}
+\begin{proof}
+We first fill the vertex disks.  Fix a vertex \(v\).  For an edge \(e\)
+incident with \(v\), the vertex-boundary uniqueness field of
+\(\noderef{PolygonalReplacementControlDiskData}\) gives a unique boundary
+point \(b_{v,e}\) of the circle
+\(\partial B(D(v),C.\rho_v)\) lying on the carrier of \(e\).  Since
+\(C.\rho_v>0\), this boundary point is not the center \(D(v)\).  Let
+\(S_{v,e}\) be the straight polygonal segment from \(D(v)\) to \(b_{v,e}\),
+viewed as a polygonal arc in the sense of \(\noderef{PolygonalArc}\).  Its
+carrier is contained in the closed disk and its relative interior is contained
+in the open disk because a Euclidean closed ball is convex and the segment
+from the center to a boundary point meets the boundary only at the endpoint.
+The target \(b_{v,e}\) is attached to exactly one tube-chain endpoint owned by
+\(e\) by the vertex-boundary attachment field of
+\(\noderef{PolygonalReplacementTubeChainData}\).  Conversely, if \(p\) is any
+boundary point of the vertex disk belonging to the carrier of the same
+incident edge \(e\), then the same uniqueness field of
+\(\noderef{PolygonalReplacementControlDiskData}\) gives \(p=b_{v,e}\), so
+the coverage condition for vertex-boundary points holds.
+
+For two different incident edges \(e\ne f\) at the same vertex, the boundary
+points \(b_{v,e}\) and \(b_{v,f}\) are distinct by the
+vertex-boundary-point edge-uniqueness field of
+\(\noderef{PolygonalReplacementControlDiskData}\).  Two radial segments from
+the same center to distinct boundary points of a disk meet only at the center:
+if a noncenter point lay on both, it would put the two boundary points on the
+same ray from \(D(v)\), and the ray meets the sphere of radius \(C.\rho_v\) in
+only one point.  The center is the source of both spokes and is not in their
+relative interiors.  Therefore the relative interiors of distinct spokes in
+the vertex disk are disjoint.
+
+Now fix a recorded interior intersection point \(x\).  Let
+\[
+  I_x=\{e:\ x\in D.\mathrm{edgeRelativeInterior}(e)\}
+\]
+be the finite set of branches through \(x\).  For each \(e\in I_x\), the
+intersection-boundary two-point field of
+\(\noderef{PolygonalReplacementControlDiskData}\) supplies two distinct
+points \(a_{x,e}\) and \(b_{x,e}\) on the circle
+\(\partial B(x,C.\sigma_x)\), both lying on the carrier of \(e\), and says
+that these are all boundary points of that branch in the disk.  The
+intersection-boundary-point edge-uniqueness field implies that the full list
+of boundary endpoints
+\(\{a_{x,e},b_{x,e}:e\in I_x\}\) is pairwise distinct: equality between
+endpoints belonging to different branches would force the two owner edges to
+be equal, while equality between \(a_{x,e}\) and \(b_{x,e}\) is excluded by
+the two-point field itself.
+
+Apply \(\noderef{EndpointFixedPolygonalDiskFilling}\) to the disk
+\(\overline B(x,C.\sigma_x)\), indexed by the finite branch set \(I_x\), with
+endpoint maps \(e\mapsto a_{x,e}\) and \(e\mapsto b_{x,e}\).  The radius is
+positive by \(\noderef{PolygonalReplacementControlDiskData}\), both endpoint
+maps land on the boundary sphere by construction, and the pairwise
+distinctness just proved is exactly the injectivity hypothesis for the
+combined endpoint map.  We obtain polygonal arcs \(\Gamma_{x,e}\) whose
+sources and targets are the chosen endpoints, whose carriers are contained in
+the closed disk, and whose relative interiors are contained in the open disk.
+The same theorem gives, for distinct branches through \(x\), no common
+nondegenerate polygonal subarc, no triple relative-interior meeting,
+transversality at every pairwise relative-interior meeting, and at most one
+relative-interior meeting for each unordered pair of branches.
+
+The source and target of each \(\Gamma_{x,e}\) are attached to tube endpoints
+by the intersection-boundary attachment field of
+\(\noderef{PolygonalReplacementTubeChainData}\), because they are boundary
+points of the intersection disk lying on the carrier of the owner edge \(e\).
+Conversely, if \(p\) is any boundary point of the intersection disk lying on
+the carrier of a branch \(e\) through \(x\), then the two-point boundary field
+of \(\noderef{PolygonalReplacementControlDiskData}\) says
+\(p=a_{x,e}\) or \(p=b_{x,e}\), hence \(p\) is respectively the source or the
+target of \(\Gamma_{x,e}\).  Therefore the intersection-chain endpoint
+coverage and attachment conditions hold.
+
+Performing the preceding construction independently for every vertex disk and
+every recorded intersection disk gives the required family of spokes and
+intersection-disk chains.  The control disks are already pairwise disjoint in
+\(\noderef{PolygonalReplacementControlDiskData}\), so no compatibility
+condition between different disks is needed at this local-filling stage.
+Collecting all the fields verified above gives a local disk filling datum in
+the sense of \(\noderef{PolygonalReplacementLocalDiskFillingData}\).
+\end{proof}

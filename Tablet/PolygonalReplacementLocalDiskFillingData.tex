@@ -1,0 +1,39 @@
+\begin{definition}[Local disk filling data for polygonal replacement]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), let \(C\) be a control-disk datum for \(D\) in the sense of
+\(\noderef{PolygonalReplacementControlDiskData}\), and let \(T\) be a
+tube-chain datum for \((D,C)\) in the sense of
+\(\noderef{PolygonalReplacementTubeChainData}\).  A
+\emph{local disk filling datum} consists of the following polygonal arcs.
+
+For every vertex \(v\) and every edge \(e\) incident with \(v\), it gives a
+polygonal spoke \(S_{v,e}\) in the sense of \(\noderef{PolygonalArc}\).  The
+source of \(S_{v,e}\) is the placed vertex \(D(v)\), the target is different
+from the source and is the unique point where the carrier of \(e\) meets the
+boundary circle of the vertex control disk
+\(\partial B(D(v),C.\rho_v)\), the carrier of \(S_{v,e}\) is contained in the
+closed vertex disk, and the relative interior of \(S_{v,e}\) is contained in
+the corresponding open vertex disk.  The target of \(S_{v,e}\) is attached to
+the unique tube-chain endpoint owned by \(e\) at that boundary point.  Every
+boundary point of a vertex control disk on an incident edge is the target of
+the corresponding spoke.  For fixed \(v\), the relative interiors of the
+spokes for two different incident edges are disjoint.
+
+For every recorded interior intersection point \(x\) and every edge \(e\) whose
+relative interior contains \(x\), it gives a polygonal chain
+\(\Gamma_{x,e}\).  The source and target of \(\Gamma_{x,e}\) are distinct
+points on the boundary circle \(\partial B(x,C.\sigma_x)\), both lie on the
+carrier of \(e\), and each is attached to the unique tube-chain endpoint owned
+by \(e\) at that boundary point.  Conversely, every boundary point of the
+intersection control disk belonging to the branch \(e\) through \(x\) is one
+of these two endpoints.  The carrier of \(\Gamma_{x,e}\) is contained in the
+closed intersection disk, and its relative interior is contained in the open
+intersection disk.
+
+For fixed \(x\), distinct branches \(e\ne f\) have no common nondegenerate
+polygonal subarc.  No three distinct branch chains through \(x\) have a common
+relative-interior point.  Whenever two distinct branch chains through \(x\)
+meet in their relative interiors, the meeting is a transverse intersection of
+one segment of each chain.  Finally, two distinct branch chains through \(x\)
+have at most one common relative-interior point.
+\end{definition}
