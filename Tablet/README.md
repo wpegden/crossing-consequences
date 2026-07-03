@@ -107,7 +107,7 @@
 | PolygonalReplacementCrossingNumberFromLocalSum | proof | Crossing-number bound from the local replacement sum | closed |
 | PolygonalReplacementEdgeAssemblies | proof | Ordered edge assemblies | open |
 | PolygonalReplacementEdgeAssemblyData | definition | Ordered edge assembly data | closed |
-| PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | open |
+| PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | closed |
 | PolygonalReplacementLocalDiskFillingData | definition | Local disk filling data for polygonal replacement | closed |
 | PolygonalReplacementLocalDiskFillings | proof | Local fillings inside the control disks | open |
 | PolygonalReplacementOrdinaryDrawingFromAssemblies | proof | Ordinary drawing from assembled replacement edges | open |
@@ -145,4 +145,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 87/140 closed
+**Summary:** 88/140 closed
