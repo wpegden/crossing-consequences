@@ -118,11 +118,76 @@ listed local piece is literally a vertex spoke, tube chain, or
 intersection-disk chain, possibly reversed, its carrier is contained in the
 carrier of \(\Gamma_e\), and its relative interior is contained in the
 relative interior of \(\Gamma_e\) unless it is one of the two global endpoints,
-which are not in any local relative interior.  Finally, every point in
+which are not in any local relative interior.  Every point in
 \(\Gamma_e^\circ\) lies on the carrier of one of the listed local pieces by
 the carrier equation, and the local-piece classification of the list places it
 on an incident vertex spoke, on a tube chain owned by \(e\), or on an
 intersection-disk chain for a recorded point in
-\(D.\mathrm{edgeRelativeInterior}(e)\).  These are precisely the fields of an
-ordered edge assembly datum, so such a datum exists.
+\(D.\mathrm{edgeRelativeInterior}(e)\).
+
+The segment-index fields follow from the way the vertex lists were
+concatenated.  Fix a local piece \(\Pi\) in the ordered list for \(e\).  If
+\(\Pi\) is used with its original orientation, every consecutive pair of
+vertices of \(\Pi\) appears as a consecutive pair in the concatenated list for
+\(\Gamma_e\).  When \(\Pi\) is not the first piece, the first vertex of
+\(\Pi\) is deleted only because it is equal to the preceding piece's last
+vertex; the first segment of \(\Pi\) is then represented by that retained
+junction vertex followed by the second vertex of \(\Pi\).  All later segments
+are copied unchanged.  If \(\Pi\) is used with reversed orientation, the same
+argument applies to the reversed vertex list, so the corresponding segment of
+\(\Gamma_e\) has the same two endpoints in the opposite order.  Applying this
+to an intersection-disk chain \(L.\mathrm{intersection\_chain}(x,e)\), which
+has already been shown to occur in the ordered list for \(e\), gives the
+field lifting every local intersection-chain segment to a segment of
+\(\Gamma_e\).  Conversely, the concatenation introduces no new segment
+joining two different local pieces: between successive pieces it identifies a
+common endpoint and then continues with the next piece's first genuine
+segment.  Therefore every segment of \(\Gamma_e\) is a segment of one of the
+listed local pieces, with either orientation.  The local-piece classification
+above gives exactly the stated vertex-spoke, tube-chain, or intersection-chain
+alternatives.
+
+It remains to justify the strict two-edge localization.  Let \(e\ne f\), and
+let \(p\in\Gamma_e^\circ\cap\Gamma_f^\circ\).  From the carrier localization
+for \(\Gamma_e\), \(p\) lies on a local piece for \(e\).  If \(p\) is an
+endpoint of that local piece, then \(p\) is a control-boundary junction, except
+for the center of an endpoint vertex spoke.  The center case is impossible
+because it is one of the two global endpoints removed from
+\(\Gamma_e^\circ\).  At a vertex-boundary junction, the boundary point lies on
+the original edge carrier of \(e\); by the vertex-boundary uniqueness and
+edge-uniqueness fields in
+\(\noderef{PolygonalReplacementControlDiskData}\), no distinct edge \(f\) can
+have a replacement piece through the same boundary point.  At an
+intersection-boundary junction the analogous intersection-boundary
+edge-uniqueness field gives the same conclusion.  Tube-chain endpoints are
+exactly such vertex- or intersection-boundary junctions by
+\(\noderef{PolygonalReplacementTubeChainData}\), and the attachment fields in
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\) identify the matching
+spoke or intersection-chain endpoint.  Thus, since \(p\) also lies on the
+distinct assembled edge \(\Gamma_f\), \(p\) cannot be a local endpoint for the
+\(e\)-piece; it lies in that local piece's relative interior.  The same
+argument applied to \(f\) shows that \(p\) lies in the relative interior of a
+local piece for \(f\).
+
+Now compare the possible kinds of the two local relative interiors.  Two tube
+chains cannot contain \(p\), because tube-chain carriers are pairwise disjoint
+in \(\noderef{PolygonalReplacementTubeChainData}\).  A tube-chain relative
+interior cannot meet a vertex or intersection disk piece, because tube-chain
+relative interiors avoid all open control disks, whereas vertex-spoke and
+intersection-chain relative interiors lie inside the appropriate open control
+disk by
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\).  Two different vertex
+disks, or a vertex disk and an intersection disk, are disjoint by
+\(\noderef{PolygonalReplacementControlDiskData}\); within one vertex disk,
+distinct spokes have disjoint relative interiors by the local filling datum,
+and if the spokes corresponded to the same edge then \(e=f\), contrary to the
+assumption.  Hence the only remaining possibility is that \(p\) lies in the
+relative interiors of two intersection-disk chains.  If their recorded centers
+were \(x\ne y\), the corresponding closed intersection disks would be disjoint
+by the control-disk datum, while both relative interiors lie in the open disks
+inside those closed disks.  Therefore the two centers are equal to a common
+recorded point \(x\).  This proves the strict two-edge localization field.
+
+All fields in \(\noderef{PolygonalReplacementEdgeAssemblyData}\) have now
+been constructed, so such a datum exists.
 \end{proof}

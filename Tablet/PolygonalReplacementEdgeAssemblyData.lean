@@ -100,3 +100,67 @@ structure PolygonalReplacementEdgeAssemblyData {V : Type*} [Fintype V]
         (∃ (x : {q // q ∈ D.intersectionPoints})
             (hxe : x.1 ∈ D.edgeRelativeInterior e),
           p ∈ (localDiskFillings.intersection_chain x ⟨e, hxe⟩).carrier)
+  intersection_chain_segment_lift :
+    ∀ (x : {q // q ∈ D.intersectionPoints})
+      (e : {e : G.edgeFinset // x.1 ∈ D.edgeRelativeInterior e}) m
+      (hm :
+        m + 1 <
+          (localDiskFillings.intersection_chain x e).vertices.length),
+      ∃ i : ℕ, ∃ hi : i + 1 < (edgeArc e.1).vertices.length,
+        (((edgeArc e.1).vertices[i] =
+              (localDiskFillings.intersection_chain x e).vertices[m] ∧
+            (edgeArc e.1).vertices[i + 1] =
+              (localDiskFillings.intersection_chain x e).vertices[m + 1]) ∨
+          ((edgeArc e.1).vertices[i] =
+              (localDiskFillings.intersection_chain x e).vertices[m + 1] ∧
+            (edgeArc e.1).vertices[i + 1] =
+              (localDiskFillings.intersection_chain x e).vertices[m]))
+  edgeArc_segment_localized :
+    ∀ e i (hi : i + 1 < (edgeArc e).vertices.length),
+      (∃ (v : V) (hve : v ∈ e.1) (m : ℕ)
+          (hm :
+            m + 1 <
+              (localDiskFillings.vertex_spoke v ⟨e, hve⟩).vertices.length),
+          (((edgeArc e).vertices[i] =
+                (localDiskFillings.vertex_spoke v ⟨e, hve⟩).vertices[m] ∧
+              (edgeArc e).vertices[i + 1] =
+                (localDiskFillings.vertex_spoke v ⟨e, hve⟩).vertices[m + 1]) ∨
+            ((edgeArc e).vertices[i] =
+                (localDiskFillings.vertex_spoke v ⟨e, hve⟩).vertices[m + 1] ∧
+              (edgeArc e).vertices[i + 1] =
+                (localDiskFillings.vertex_spoke v ⟨e, hve⟩).vertices[m]))) ∨
+      (∃ k : tubeChains.pieceIndex,
+        tubeChains.owner k = e ∧
+          ∃ (m : ℕ) (hm : m + 1 < (tubeChains.chain k).vertices.length),
+            (((edgeArc e).vertices[i] = (tubeChains.chain k).vertices[m] ∧
+                (edgeArc e).vertices[i + 1] =
+                  (tubeChains.chain k).vertices[m + 1]) ∨
+              ((edgeArc e).vertices[i] =
+                  (tubeChains.chain k).vertices[m + 1] ∧
+                (edgeArc e).vertices[i + 1] =
+                  (tubeChains.chain k).vertices[m]))) ∨
+      (∃ (x : {q // q ∈ D.intersectionPoints})
+          (hxe : x.1 ∈ D.edgeRelativeInterior e) (m : ℕ)
+          (hm :
+            m + 1 <
+              (localDiskFillings.intersection_chain x ⟨e, hxe⟩).vertices.length),
+          (((edgeArc e).vertices[i] =
+                (localDiskFillings.intersection_chain x ⟨e, hxe⟩).vertices[m] ∧
+              (edgeArc e).vertices[i + 1] =
+                (localDiskFillings.intersection_chain x ⟨e, hxe⟩).vertices[m + 1]) ∨
+            ((edgeArc e).vertices[i] =
+                (localDiskFillings.intersection_chain x ⟨e, hxe⟩).vertices[m + 1] ∧
+              (edgeArc e).vertices[i + 1] =
+                (localDiskFillings.intersection_chain x ⟨e, hxe⟩).vertices[m])))
+  distinct_edge_relativeInteriors_localized :
+    ∀ ⦃e f : G.edgeFinset⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+      e ≠ f →
+        p ∈ (edgeArc e).relativeInterior →
+          p ∈ (edgeArc f).relativeInterior →
+            ∃ (x : {q // q ∈ D.intersectionPoints})
+              (hxe : x.1 ∈ D.edgeRelativeInterior e)
+              (hxf : x.1 ∈ D.edgeRelativeInterior f),
+              p ∈
+                  (localDiskFillings.intersection_chain x ⟨e, hxe⟩).relativeInterior ∧
+                p ∈
+                  (localDiskFillings.intersection_chain x ⟨f, hxf⟩).relativeInterior

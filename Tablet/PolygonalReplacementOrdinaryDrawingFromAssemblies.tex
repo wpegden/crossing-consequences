@@ -65,57 +65,98 @@ These alternatives are impossible, so the no-vertex-in-edge-interior axiom
 holds.
 
 Now consider a point lying in the relative interiors of two distinct assembled
-edge arcs.  Apply the assembly localization to both incidences.  It cannot be
-in two tube chains, because distinct tube-chain carriers are disjoint by
-\(\noderef{PolygonalReplacementTubeChainData}\).  It cannot be in a tube and a
-vertex spoke or intersection chain: the tube-chain relative interior avoids
-the corresponding open disk, and any meeting with a closed control disk is an
-assigned boundary endpoint, while the spoke and intersection-chain relative
-interiors lie in the open disk.  It cannot be in two different vertex disks or
-in a vertex disk and an intersection disk, because the closed disks are
-disjoint by \(\noderef{PolygonalReplacementControlDiskData}\).  Inside a
-single vertex disk, distinct vertex spokes have disjoint relative interiors by
-\(\noderef{PolygonalReplacementLocalDiskFillingData}\), and the common center
-is a global endpoint, not an assembled relative-interior point.  Therefore
-every two-edge interior meeting of \(D'\) occurs inside a single intersection
-disk and on the relative interiors of two local intersection chains belonging
-to that disk.
+edge arcs.  The strict two-edge localization field of
+\(\noderef{PolygonalReplacementEdgeAssemblyData}\) applies directly: if
+\(e_1\ne e_2\), \(p\in A.\mathrm{edgeArc}(e_1)^\circ\), and
+\(p\in A.\mathrm{edgeArc}(e_2)^\circ\), then there is a recorded point
+\(x\in D.\mathrm{intersectionPoints}\), with
+\[
+  x\in D.\mathrm{edgeRelativeInterior}(e_1)
+  \quad\text{and}\quad
+  x\in D.\mathrm{edgeRelativeInterior}(e_2),
+\]
+such that \(p\) lies in the relative interiors of
+\[
+  L.\mathrm{intersection\_chain}(x,e_1)
+  \quad\text{and}\quad
+  L.\mathrm{intersection\_chain}(x,e_2).
+\]
+This field is exactly where the control-boundary junction cases have already
+been ruled out in the assembly datum: a point that is only a local endpoint on
+a control circle cannot lie in a second distinct assembled edge interior,
+because the relevant vertex- or intersection-boundary point determines the
+edge uniquely by
+\(\noderef{PolygonalReplacementControlDiskData}\) and the attachment fields of
+\(\noderef{PolygonalReplacementTubeChainData}\) and
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\).  Thus the conclusion
+is in local relative interiors, not merely on local carriers.  Since
+\(e_1\ne e_2\), the two subtyped branch indices through this common \(x\) are
+distinct.  This proves the localization assertion for every two-edge interior
+meeting.
 
-More precisely, if \(p\) is in the relative interiors of the assembled arcs
-for distinct edges \(e_1,e_2\), then the preceding exclusions leave recorded
-points \(x_1,x_2\) such that \(p\) lies in the relative interior of an
-intersection chain for \(x_1\) on \(e_1\) and of an intersection chain for
-\(x_2\) on \(e_2\).  Those relative interiors lie in the open disks centered
-at \(x_1\) and \(x_2\).  If \(x_1\ne x_2\), the corresponding closed disks are
-disjoint by \(\noderef{PolygonalReplacementControlDiskData}\), contradiction.
-Thus \(x_1=x_2\).  Since \(e_1\ne e_2\), the two subtyped branch indices
-through this common \(x\) are distinct.  This proves the asserted
-localization of every crossing point.
+The no-three-interior-meeting axiom follows from this strict localization.
+Suppose \(p\) lay in the relative interiors of three pairwise distinct
+assembled edges \(e_1,e_2,e_3\).  Applying the preceding paragraph to
+\((e_1,e_2)\) gives a recorded point \(x\) and puts \(p\) in the relative
+interiors of the local chains for branches \(e_1\) and \(e_2\) through \(x\).
+Applying it to \((e_1,e_3)\) gives a recorded point \(y\) and puts \(p\) in
+the relative interiors of the local chains for branches \(e_1\) and \(e_3\)
+through \(y\).  If \(x\ne y\), then \(p\) lies in two disjoint closed
+intersection disks, because local intersection-chain relative interiors lie in
+the corresponding open disks by
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\), and distinct
+intersection disks are disjoint by
+\(\noderef{PolygonalReplacementControlDiskData}\).  Hence \(x=y\).  Now \(p\)
+lies in the relative interiors of three distinct local intersection chains in
+the same disk, contradicting the no-triple-intersections field of
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\).
 
-The no-three-interior-meeting axiom follows from the same localization.  Any
-three-edge interior meeting would have to lie in one intersection disk and in
-the relative interiors of three distinct local intersection chains there.
-This contradicts the no-triple-intersections field of
-\(\noderef{PolygonalReplacementLocalDiskFillingData}\).  Similarly, every
-two-edge interior meeting is transverse, because after localization it is a
-meeting of two distinct local intersection chains in the same disk, and the
-transversality field of
-\(\noderef{PolygonalReplacementLocalDiskFillingData}\) supplies the required
-two polygonal segments and the non-parallel direction condition.  The segment
-indices for the local chains are also segment indices for the assembled edge
-arcs, since the assembled arcs are obtained by concatenating the ordered local
-pieces and deleting only repeated junction vertices.
+Every two-edge interior meeting is transverse.  Given
+\(e_1\ne e_2\) and \(p\in A.\mathrm{edgeArc}(e_1)^\circ\cap
+A.\mathrm{edgeArc}(e_2)^\circ\), strict localization gives a common recorded
+point \(x\) and membership of \(p\) in the relative interiors of the two local
+intersection chains.  The transversality field of
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\) supplies local segment
+indices \(m,n\) in those two chains, with \(p\) on both local segments and
+with non-parallel local direction vectors.  The segment-lift field of
+\(\noderef{PolygonalReplacementEdgeAssemblyData}\) then supplies segment
+indices \(i,j\) in \(A.\mathrm{edgeArc}(e_1)\) and
+\(A.\mathrm{edgeArc}(e_2)\) whose segment endpoints are the same two local
+endpoints, possibly in the opposite order.  Therefore the assembled segment
+directions are the corresponding local directions, possibly multiplied by
+\(-1\).  If the two assembled directions were scalar multiples, then after
+absorbing these signs the two local directions would also be scalar multiples,
+contradicting the local transversality conclusion.  Thus the
+transverse-intersection axiom of
+\(\noderef{OrdinaryPolygonalDrawing}\) holds.
 
-The no-shared-nondegenerate-subarc axiom is checked by the same region split.
-Two tube pieces cannot share a subarc because their carriers are disjoint.
-Tube pieces cannot share a nondegenerate subarc with disk pieces because they
-meet control disks only at assigned boundary endpoints.  Pieces in distinct
-control disks are disjoint.  In a vertex disk, distinct spokes meet only at
-the center, so no nondegenerate subarc is shared.  In an intersection disk,
-the local filling datum gives no shared nondegenerate subarc for distinct
-intersection chains.  Since each segment of an assembled edge arc belongs to
-one local piece, no two distinct assembled edge arcs share a nondegenerate
-polygonal subarc.
+The no-shared-nondegenerate-subarc axiom is checked with the assembled-segment
+localization field of
+\(\noderef{PolygonalReplacementEdgeAssemblyData}\).  Suppose distinct
+assembled edges \(e_1,e_2\) had segments with a common nondegenerate subsegment
+\([a,b]\), \(a\ne b\).  Choose a point \(r\) in the relative interior of
+\([a,b]\) that is not an endpoint of either assembled edge segment and is not
+one of the four global endpoints of the two assembled edge arcs; such a point
+exists because a nondegenerate Euclidean segment has infinitely many points
+and only finitely many listed endpoints are being excluded.  Then \(r\) lies
+in the relative interiors of the two assembled edge arcs, so the strict
+localization above puts \(r\) in the relative interiors of two local
+intersection chains for a common recorded point \(x\).  The
+assembled-segment localization field says that each of the two assembled
+segments is, up to orientation, a segment of a local vertex spoke, tube chain,
+or intersection chain.  The alternatives other than the intersection chains
+through \(x\) are impossible for the segment containing \(r\): tube-chain
+relative interiors avoid the open disk about \(x\), vertex-spoke relative
+interiors lie in vertex disks disjoint from the intersection disk, and
+intersection chains for a different recorded point lie in a disjoint
+intersection disk.  Hence the two assembled segments restrict to two local
+intersection-chain segments in the same disk \(x\).  The whole subsegment
+\([a,b]\), after possibly shrinking to the component around \(r\) inside those
+same local segments, is contained in the intersection of the two local
+segments.  This contradicts the no-shared-nondegenerate-subarc field for
+distinct intersection chains in
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\).  Therefore no two
+assembled edge arcs share a nondegenerate subarc.
 
 It remains only to define the crossing set of \(D'\).  For each unordered pair
 of distinct edges, the two assembled edge arcs are finite polygonal arcs.  By

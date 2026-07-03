@@ -41,4 +41,26 @@ corresponding assembled edge arcs.  Every relative-interior point of
 local pieces: an incident vertex spoke, a tube chain owned by \(e\), or an
 intersection-disk chain for a recorded point on the relative interior of
 \(e\).
+
+The datum also records the segment-level information produced by the same
+concatenation.  If \(x\) is a recorded intersection point and \(e\) is a
+branch through \(x\), then every line segment occurring in the local
+intersection chain \(L.\mathrm{intersection\_chain}(x,e)\) occurs as a line
+segment of the assembled arc \(\Gamma_e\), possibly with the opposite
+orientation.  Conversely, every line segment of \(\Gamma_e\) is a segment of
+one of the ordered local pieces for \(e\), again possibly with opposite
+orientation: either an incident vertex spoke, a tube chain owned by \(e\), or
+an intersection-disk chain for a recorded point on \(e\).
+
+Finally, the datum includes the strict two-edge localization obtained after
+discarding junction points.  If \(e\ne f\) and a point \(p\) lies in the
+relative interiors of both assembled arcs \(\Gamma_e\) and \(\Gamma_f\), then
+there is a recorded intersection point \(x\) lying in the original relative
+interiors of both \(e\) and \(f\) such that \(p\) lies in the relative
+interiors of the two local chains
+\[
+  L.\mathrm{intersection\_chain}(x,e)
+  \quad\text{and}\quad
+  L.\mathrm{intersection\_chain}(x,f).
+\]
 \end{definition}
