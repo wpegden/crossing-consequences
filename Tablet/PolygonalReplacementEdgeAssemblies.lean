@@ -20,14 +20,96 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
         localDiskFillings) := by
 -- BODY
   classical
-  rcases PolygonalReplacementLocalPieceLists G D controlDisks tubeChains
-      localDiskFillings with
-    ⟨localPieces, localPieces_nonempty, localPiece_is_local,
-      vertex_spoke_in_localPieces, tube_chain_in_localPieces,
-      intersection_chain_in_localPieces⟩
-  let orderedPieces : G.edgeFinset → List PolygonalArc := localPieces
-  have orderedPieces_nonempty : ∀ e, (orderedPieces e).length ≠ 0 :=
-    localPieces_nonempty
+  let sourceSpoke : G.edgeFinset → PolygonalArc := fun e =>
+    localDiskFillings.vertex_spoke (tubeChains.edgeSourceVertex e)
+      ⟨e, tubeChains.edgeSourceVertex_mem e⟩
+  let targetSpoke : G.edgeFinset → PolygonalArc := fun e =>
+    localDiskFillings.vertex_spoke (tubeChains.edgeTargetVertex e)
+      ⟨e, tubeChains.edgeTargetVertex_mem e⟩
+  let targetSpokeReverse : G.edgeFinset → PolygonalArc := fun e =>
+    PolygonalArcReverse (targetSpoke e)
+  let terminalTubeIndex : G.edgeFinset → tubeChains.pieceIndex := fun e =>
+    Classical.choose (show
+        ∃ i : tubeChains.pieceIndex,
+          (tubeChains.edgePieceOrder e).getLast? = some i from by
+      rcases List.eq_nil_or_concat (tubeChains.edgePieceOrder e) with hnil |
+          ⟨init, i, hconcat⟩
+      · have hlen : (tubeChains.edgePieceOrder e).length = 0 := by
+          simp [hnil]
+        exact False.elim (tubeChains.edgePieceOrder_nonempty e hlen)
+      · refine ⟨i, ?_⟩
+        simpa [hconcat] using (List.getLast?_concat init i))
+  let gapConnector :
+      (e : G.edgeFinset) →
+        Fin ((tubeChains.edgePieceOrder e).length - 1) → PolygonalArc :=
+    fun e n =>
+      have hn : n.1 + 1 < (tubeChains.edgePieceOrder e).length := by
+        have hnlt : n.1 < (tubeChains.edgePieceOrder e).length - 1 := n.2
+        omega
+      let gapData := tubeChains.edgePieceOrder_consecutive_intersection e n.1 hn
+      let x : {p // p ∈ D.intersectionPoints} := Classical.choose gapData
+      have hx_edge : x.1 ∈ D.edgeRelativeInterior e :=
+        (Classical.choose_spec gapData).1
+      let connector := localDiskFillings.intersection_chain x ⟨e, hx_edge⟩
+      if connector.source = tubeChains.target ((tubeChains.edgePieceOrder e)[n.1]) then
+        connector
+      else
+        PolygonalArcReverse connector
+  let tubeGapBlock :
+      (e : G.edgeFinset) →
+        Fin ((tubeChains.edgePieceOrder e).length - 1) → List PolygonalArc :=
+    fun e n =>
+      have hn : n.1 + 1 < (tubeChains.edgePieceOrder e).length := by
+        have hnlt : n.1 < (tubeChains.edgePieceOrder e).length - 1 := n.2
+        omega
+      [tubeChains.chain ((tubeChains.edgePieceOrder e)[n.1]), gapConnector e n]
+  let orderedPieces : G.edgeFinset → List PolygonalArc := fun e =>
+    ([sourceSpoke e] ++
+        ((List.finRange ((tubeChains.edgePieceOrder e).length - 1)).map
+          (fun n => tubeGapBlock e n)).flatten ++
+        [tubeChains.chain (terminalTubeIndex e)]) ++
+      [targetSpokeReverse e]
+  have sourceSpoke_source :
+      ∀ e, (sourceSpoke e).source = D.edgeSource e := by
+    intro e
+    dsimp [sourceSpoke]
+    rw [localDiskFillings.vertex_spoke_source]
+    exact (tubeChains.edgeSource_eq_vertexPlacement e).symm
+  have targetSpokeReverse_target :
+      ∀ e, (targetSpokeReverse e).target = D.edgeTarget e := by
+    intro e
+    dsimp [targetSpokeReverse, targetSpoke, PolygonalArcReverse]
+    rw [localDiskFillings.vertex_spoke_source]
+    exact (tubeChains.edgeTarget_eq_vertexPlacement e).symm
+  have orderedPieces_nonempty : ∀ e, (orderedPieces e).length ≠ 0 := by
+    intro e
+    simp [orderedPieces]
+  have orderedPieces_head_source :
+      ∀ e Γ, (orderedPieces e).head? = some Γ → Γ.source = D.edgeSource e := by
+    intro e Γ hhead
+    have hfirst : (orderedPieces e).head? = some (sourceSpoke e) := by
+      simp [orderedPieces]
+    rw [hfirst] at hhead
+    have hΓ : sourceSpoke e = Γ := Option.some.inj hhead
+    rw [← hΓ]
+    exact sourceSpoke_source e
+  have orderedPieces_last_target :
+      ∀ e Γ, (orderedPieces e).getLast? = some Γ →
+        Γ.target = D.edgeTarget e := by
+    intro e Γ hlast
+    have hlast' :
+        (orderedPieces e).getLast? = some (targetSpokeReverse e) := by
+      simpa [orderedPieces] using
+        (List.getLast?_append_of_ne_nil
+          ([sourceSpoke e] ++
+            ((List.finRange ((tubeChains.edgePieceOrder e).length - 1)).map
+              (fun n => tubeGapBlock e n)).flatten ++
+            [tubeChains.chain (terminalTubeIndex e)])
+          (l₂ := [targetSpokeReverse e]) (by simp))
+    rw [hlast'] at hlast
+    have hΓ : targetSpokeReverse e = Γ := Option.some.inj hlast
+    rw [← hΓ]
+    exact targetSpokeReverse_target e
   have orderedPiece_is_local :
       ∀ e Γ, Γ ∈ orderedPieces e →
         (∃ (v : V) (hve : v ∈ e.1),
@@ -44,8 +126,9 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
           Γ.carrier =
               (localDiskFillings.intersection_chain x ⟨e, hxe⟩).carrier ∧
             Γ.relativeInterior =
-              (localDiskFillings.intersection_chain x ⟨e, hxe⟩).relativeInterior) :=
-    localPiece_is_local
+              (localDiskFillings.intersection_chain x ⟨e, hxe⟩).relativeInterior) := by
+    intro e Γ hΓ
+    sorry
   have vertex_spoke_in_orderedPieces :
       ∀ e v (hve : v ∈ e.1),
         ∃ Γ : PolygonalArc,
@@ -53,23 +136,26 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
             Γ.carrier =
                 (localDiskFillings.vertex_spoke v ⟨e, hve⟩).carrier ∧
               Γ.relativeInterior =
-                (localDiskFillings.vertex_spoke v ⟨e, hve⟩).relativeInterior :=
-    vertex_spoke_in_localPieces
+                (localDiskFillings.vertex_spoke v ⟨e, hve⟩).relativeInterior := by
+    intro e v hve
+    sorry
   have tube_chain_in_orderedPieces :
       ∀ i,
         ∃ Γ : PolygonalArc,
           Γ ∈ orderedPieces (tubeChains.owner i) ∧
             Γ.carrier = (tubeChains.chain i).carrier ∧
-              Γ.relativeInterior = (tubeChains.chain i).relativeInterior :=
-    tube_chain_in_localPieces
+              Γ.relativeInterior = (tubeChains.chain i).relativeInterior := by
+    intro i
+    sorry
   have intersection_chain_in_orderedPieces :
       ∀ x (e : {e : G.edgeFinset // x.1 ∈ D.edgeRelativeInterior e}),
         ∃ Γ : PolygonalArc,
           Γ ∈ orderedPieces e.1 ∧
             Γ.carrier = (localDiskFillings.intersection_chain x e).carrier ∧
               Γ.relativeInterior =
-                (localDiskFillings.intersection_chain x e).relativeInterior :=
-    intersection_chain_in_localPieces
+                (localDiskFillings.intersection_chain x e).relativeInterior := by
+    intro x e
+    sorry
   let concatenatedVertices : G.edgeFinset → List (EuclideanSpace ℝ (Fin 2)) :=
     fun e => PolygonalArcEndpointGluedVertices (orderedPieces e)
   have assembled :
@@ -112,10 +198,10 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
           exact hnonempty)
         (first_source := by
           intro Γ hhead
-          sorry)
+          exact orderedPieces_head_source e Γ hhead)
         (last_target := by
           intro Γ hlast
-          sorry)
+          exact orderedPieces_last_target e Γ hlast)
         (simple_vertices := by
           sorry)
         (segment_intersections := by
@@ -180,10 +266,10 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
       orderedPieces_nonempty := orderedPieces_nonempty
       orderedPieces_head_source := by
         intro e Γ hhead
-        sorry
+        exact orderedPieces_head_source e Γ hhead
       orderedPieces_last_target := by
         intro e Γ hlast
-        sorry
+        exact orderedPieces_last_target e Γ hlast
       orderedPieces_successive_attach := by
         intro e n hn
         sorry
