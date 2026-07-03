@@ -70,6 +70,7 @@
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
 | GeometricArcDrawing | definition | - | closed |
+| GeometricArcDrawingEdgeCarrierCompact | proof | Compactness of geometric edge carriers | closed |
 | InducedSubdrawingBridge | proof | Induced vertex subdrawings | open |
 | IsAffineLine | definition | - | closed |
 | IsolatedBranchComponentBypass | proof | Same-component isolated-branch bypass | open |
@@ -130,6 +131,7 @@
 | PolygonalReplacementLocalDiskFillings | proof | Local fillings inside the control disks | open |
 | PolygonalReplacementLocalPieceLists | proof | Finite local replacement piece lists | closed |
 | PolygonalReplacementOrdinaryDrawingFromAssemblies | proof | Ordinary drawing from assembled replacement edges | closed |
+| PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint | proof | Distinct edge carriers are disjoint outside the control disks | closed |
 | PolygonalReplacementResidualPieceData | definition | Residual original pieces outside the control disks | closed |
 | PolygonalReplacementTubeChainData | definition | Tube-chain data outside the control disks | closed |
 | PolygonalReplacementTubeChains | proof | Polygonal tube chains outside the control disks | open |
@@ -168,4 +170,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 114/163 closed
+**Summary:** 116/165 closed

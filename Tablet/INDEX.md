@@ -68,6 +68,7 @@
 | GeometricArcCarrierCompact | helper | proof | closed | - | Compact nonempty geometric edge carriers | GeometricArcDrawing |
 | GeometricArcCarrierEndpointOrInterior | helper | proof | closed | - | Carrier points are endpoints or relative-interior points | GeometricArcDrawing |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
+| GeometricArcDrawingEdgeCarrierCompact | helper | proof | closed | - | Compactness of geometric edge carriers | GeometricArcDrawing |
 | InducedSubdrawingBridge | lemma | proof | open | - | Induced vertex subdrawings | OrdinaryPolygonalDrawing |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
 | IsolatedBranchComponentBypass | lemma | proof | open | - | Same-component isolated-branch bypass | ComplementComponent, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalPath, PolygonallyPathConnected |
@@ -128,9 +129,10 @@
 | PolygonalReplacementLocalDiskFillings | helper | proof | open | - | Local fillings inside the control disks | EndpointFixedPolygonalDiskFilling, PolygonalReplacementLocalDiskFillingData |
 | PolygonalReplacementLocalPieceLists | helper | proof | closed | - | Finite local replacement piece lists | PolygonalReplacementLocalDiskFillingData |
 | PolygonalReplacementOrdinaryDrawingFromAssemblies | helper | proof | closed | - | Ordinary drawing from assembled replacement edges | OrdinaryPolygonalDrawing, PolygonalReplacementEdgeAssemblyData |
+| PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint | helper | proof | closed | - | Distinct edge carriers are disjoint outside the control disks | PolygonalReplacementControlDiskData |
 | PolygonalReplacementResidualPieceData | definition | definition | closed | - | Residual original pieces outside the control disks | PolygonalReplacementEdgeBoundaryEndpointData |
 | PolygonalReplacementTubeChainData | definition | definition | closed | - | Tube-chain data outside the control disks | PolygonalArc, PolygonalReplacementControlDiskData |
-| PolygonalReplacementTubeChains | helper | proof | open | - | Polygonal tube chains outside the control disks | PolygonalReplacementBoundaryPointDataExists, PolygonalReplacementEdgeBoundaryEndpointDataExists, PolygonalReplacementResidualPieceData, PolygonalReplacementTubeChainData |
+| PolygonalReplacementTubeChains | helper | proof | open | - | Polygonal tube chains outside the control disks | GeometricArcDrawingEdgeCarrierCompact, PolygonalReplacementBoundaryPointDataExists, PolygonalReplacementEdgeBoundaryEndpointDataExists, PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint, PolygonalReplacementResidualPieceData, PolygonalReplacementTubeChainData |
 | PolygonalSideStrips | definition | definition | closed | - | - | PolygonalArc |
 | PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
 | PositiveSeparation | lemma | proof | closed | - | - | Preamble |
@@ -167,4 +169,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 163 nodes | **Closed:** 114 | **Open:** 49
+**Total:** 165 nodes | **Closed:** 116 | **Open:** 49

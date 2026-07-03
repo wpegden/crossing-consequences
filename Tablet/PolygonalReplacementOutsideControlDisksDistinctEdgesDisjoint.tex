@@ -1,0 +1,40 @@
+\begin{helper}[Distinct edge carriers are disjoint outside the control disks]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and let \(C\) be a control-disk datum for \(D\).  If \(e_1\ne e_2\) are
+two edges and \(p\) lies in both carriers
+\(D.\mathrm{edgeCarrier}(e_1)\) and \(D.\mathrm{edgeCarrier}(e_2)\), then
+\(p\) lies in the open interior of some vertex control disk or in the open
+interior of some intersection control disk.  Equivalently, no point outside
+all open control disks lies on the carriers of two distinct edges.
+\end{helper}
+\begin{proof}
+By \(\noderef{GeometricArcDrawing}\), every point of an edge carrier is either
+one of the two endpoint placements of that edge, or it lies in the edge's
+relative interior.  Indeed, for a straight edge this is the usual
+closed-segment decomposition into the two endpoints and the open segment.  For
+a circular edge, the carrier is the range of an injective continuous
+parametrization \(\gamma:[0,1]\to\mathbb R^2\), with the two endpoints
+corresponding to parameters \(0\) and \(1\); all other parameters are exactly
+the relative-interior parametrization supplied by
+\(\noderef{GeometricArcDrawing}\).
+
+Suppose \(p\) lies on the carriers of two distinct edges \(e_1\) and \(e_2\).
+If \(p\) is an endpoint of either edge, then
+\(\noderef{GeometricArcDrawing}\) identifies that endpoint with the placement
+of a graph vertex \(v\).  The radius \(C.\mathrm{vertexRadius}(v)\) is positive
+by \(\noderef{PolygonalReplacementControlDiskData}\), so the endpoint itself
+lies in the open ball centered at \(D.\mathrm{vertexPlacement}(v)\) with that
+radius.
+
+It remains to consider the case where \(p\) is not an endpoint of either edge.
+Then \(p\in D.\mathrm{edgeRelativeInterior}(e_1)\) and
+\(p\in D.\mathrm{edgeRelativeInterior}(e_2)\).  Since \(e_1\ne e_2\), the
+intersection-point specification in \(\noderef{GeometricArcDrawing}\) puts
+\(p\) in \(D.\mathrm{intersectionPoints}\).  Let \(x\) be this recorded
+intersection point.  The radius \(C.\mathrm{intersectionRadius}(x)\) is
+positive by \(\noderef{PolygonalReplacementControlDiskData}\), and therefore
+\(p=x\) lies in the open ball centered at \(x\) with that radius.
+
+Thus every common point of two distinct edge carriers is contained in one of
+the open control disks, and the stated outside-disks disjointness follows.
+\end{proof}
