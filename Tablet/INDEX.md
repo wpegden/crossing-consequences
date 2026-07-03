@@ -109,8 +109,9 @@
 | PolygonalPathIntersectionMultiplicity | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
 | PolygonalPathMultiplicityCyclicPresentation | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity |
 | PolygonalPathToPolygonalArc | lemma | proof | open | - | Simple subarc of a polygonal path | PolygonalArc, PolygonalPath |
+| PolygonalReplacementControlCenterDisks | helper | proof | closed | - | Pairwise disjoint disks around control centers | GeometricArcDrawing |
 | PolygonalReplacementControlDiskData | definition | definition | closed | - | Control disks for a geometric-arc drawing | GeometricArcDrawing |
-| PolygonalReplacementControlDisks | helper | proof | open | - | Existence of control disks for geometric-arc replacement | PolygonalReplacementControlDiskData |
+| PolygonalReplacementControlDisks | helper | proof | open | - | Existence of control disks for geometric-arc replacement | PolygonalReplacementControlCenterDisks, PolygonalReplacementControlDiskData |
 | PolygonalReplacementCrossingNumberFromLocalSum | lemma | proof | closed | - | Crossing-number bound from the local replacement sum | CrossingNumber, GeometricArcDrawing |
 | PolygonalReplacementEdgeAssemblies | helper | proof | closed | - | Ordered edge assemblies | PolygonalArcEndpointGluedSegmentCertificates, PolygonalArcEndpointGluedSegmentOccurrence, PolygonalArcEndpointGluedVertices, PolygonalArcEndpointGluedVerticesBasic, PolygonalArcFromEndpointGluedPieces, PolygonalArcReverse, PolygonalReplacementEdgeAssemblyData, PolygonalReplacementLocalPieceLists |
 | PolygonalReplacementEdgeAssemblyData | definition | definition | closed | - | Ordered edge assembly data | PolygonalReplacementLocalDiskFillingData |
@@ -154,4 +155,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 150 nodes | **Closed:** 100 | **Open:** 50
+**Total:** 151 nodes | **Closed:** 101 | **Open:** 50

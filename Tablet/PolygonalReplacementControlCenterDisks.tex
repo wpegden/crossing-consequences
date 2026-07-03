@@ -1,0 +1,56 @@
+\begin{helper}[Pairwise disjoint disks around control centers]
+Let \(G\) be a finite simple graph and let \(D\) be a geometric-arc drawing of
+\(G\).  There are positive radii \(\rho_v\) for every vertex \(v\) and
+positive radii \(\sigma_x\) for every recorded intersection point
+\(x\in D.\mathrm{intersectionPoints}\) such that all closed disks
+\(\overline B(D(v),\rho_v)\) and \(\overline B(x,\sigma_x)\) are pairwise
+disjoint: distinct vertex disks are disjoint, every vertex disk is disjoint
+from every recorded-intersection disk, and distinct recorded-intersection
+disks are disjoint.
+\end{helper}
+\begin{proof}
+Let \(I\) be the finite index set obtained as the disjoint union of the
+vertices of \(G\) and the recorded intersection points of \(D\).  Define a
+center map \(c:I\to\mathbb R^2\) by sending a vertex index \(v\) to the placed
+point \(D(v)\), and by sending a recorded-intersection index \(x\) to the
+point \(x\) itself.
+
+The center map is injective.  If two vertex indices have the same center, then
+they are equal because the vertex placement in \(\noderef{GeometricArcDrawing}\)
+is injective.  If two recorded-intersection indices have the same center, then
+they are the same subtype element.  Finally, a placed vertex cannot equal a
+recorded intersection point: by the defining specification of
+\(D.\mathrm{intersectionPoints}\), such a point lies in the relative interior
+of some edge, while \(\noderef{GeometricArcDrawing}\) states that no placed
+vertex lies in any edge relative interior.
+
+If \(I\) is empty, the unique empty radius functions satisfy the conclusion.
+Otherwise, for each index \(i\in I\), consider the finite set of positive numbers
+\[
+  \left\{1\right\}\cup
+  \left\{\frac{\operatorname{dist}(c(i),c(j))}{3}:j\in I,\ j\ne i\right\}.
+\]
+Every listed distance term is positive by injectivity of \(c\).  Let \(m_i\)
+be the minimum of this finite positive set, and set \(r_i=m_i/2\).  Then
+\(r_i>0\).  Moreover, if \(i\ne j\), then
+\[
+  r_i<\frac{\operatorname{dist}(c(i),c(j))}{3}
+  \quad\text{and}\quad
+  r_j<\frac{\operatorname{dist}(c(i),c(j))}{3}.
+\]
+Therefore \(r_i+r_j<\operatorname{dist}(c(i),c(j))\).  If a point \(p\)
+belonged to both closed balls, then the triangle inequality would give
+\[
+  \operatorname{dist}(c(i),c(j))
+  \le \operatorname{dist}(c(i),p)+\operatorname{dist}(p,c(j))
+  \le r_i+r_j,
+\]
+contradicting the strict inequality above.  Hence the closed balls
+\(\overline B(c(i),r_i)\) are pairwise disjoint for distinct indices \(i,j\).
+
+Taking \(\rho_v=r_{\mathrm{inl}(v)}\) and
+\(\sigma_x=r_{\mathrm{inr}(x)}\) gives positive vertex and intersection radii.
+The pairwise disjointness just proved, specialized to two vertex indices, to a
+vertex index and an intersection index, and to two intersection indices,
+respectively gives the three required disjointness conclusions.
+\end{proof}
