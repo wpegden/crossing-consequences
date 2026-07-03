@@ -1,0 +1,30 @@
+\begin{helper}[Carrier points are endpoints or relative-interior points]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and let \(e\) be an edge of \(G\).  If a point \(p\) lies on the
+carrier of the edge arc \(e\), then \(p\) is either the source endpoint of
+\(e\), the target endpoint of \(e\), or lies in the relative interior of the
+edge arc \(e\).
+\end{helper}
+\begin{proof}
+By \(\noderef{GeometricArcDrawing}\), the edge arc \(e\) is either a
+nondegenerate straight segment from its source to its target, whose relative
+interior is the corresponding open segment, or it is the image of an injective
+continuous parametrization \(\gamma:[0,1]\to\mathbb R^2\) of a circular arc,
+with source \(\gamma(0)\), target \(\gamma(1)\), carrier \(\gamma([0,1])\),
+and relative interior \(\gamma((0,1))\).
+
+In the straight-segment case, suppose \(p\) lies in the closed segment from
+the source \(s\) to the target \(t\).  If \(p=s\) or \(p=t\), then we are in
+one of the two endpoint alternatives.  Otherwise \(p\) is a point of the
+closed segment different from both endpoints, and the standard closed-segment
+decomposition gives \(p\in (s,t)\), the open segment.  Since the relative
+interior of the edge is exactly this open segment, the third alternative
+holds.
+
+In the circular-arc case, \(p=\gamma(a)\) for some \(a\in[0,1]\).  If
+\(a=0\), then \(p\) is the source endpoint.  If \(a=1\), then \(p\) is the
+target endpoint.  If neither equality holds, the inequalities
+\(0\le a\le 1\) imply \(0<a<1\), so \(p=\gamma(a)\) belongs to
+\(\gamma((0,1))\), which is the relative interior of the edge arc.  These
+cases exhaust all carrier points.
+\end{proof}

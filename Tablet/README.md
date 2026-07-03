@@ -65,6 +65,8 @@
 | FinitePolygonalSet | definition | - | closed |
 | FinitePolygonalSetComplementComponents | proof | - | open |
 | FinitePolygonalSetCyclicCurvePresentation | proof | - | open |
+| GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
+| GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
 | GeometricArcDrawing | definition | - | closed |
 | InducedSubdrawingBridge | proof | Induced vertex subdrawings | open |
 | IsAffineLine | definition | - | closed |
@@ -156,4 +158,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 101/151 closed
+**Summary:** 103/153 closed

@@ -63,6 +63,8 @@
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
 | FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | FinitePolygonalSetCyclicCurvePresentation | lemma | proof | open | - | - | CyclicCurvePresentation, FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
+| GeometricArcCarrierCompact | helper | proof | closed | - | Compact nonempty geometric edge carriers | GeometricArcDrawing |
+| GeometricArcCarrierEndpointOrInterior | helper | proof | closed | - | Carrier points are endpoints or relative-interior points | GeometricArcDrawing |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
 | InducedSubdrawingBridge | lemma | proof | open | - | Induced vertex subdrawings | OrdinaryPolygonalDrawing |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
@@ -111,7 +113,7 @@
 | PolygonalPathToPolygonalArc | lemma | proof | open | - | Simple subarc of a polygonal path | PolygonalArc, PolygonalPath |
 | PolygonalReplacementControlCenterDisks | helper | proof | closed | - | Pairwise disjoint disks around control centers | GeometricArcDrawing |
 | PolygonalReplacementControlDiskData | definition | definition | closed | - | Control disks for a geometric-arc drawing | GeometricArcDrawing |
-| PolygonalReplacementControlDisks | helper | proof | open | - | Existence of control disks for geometric-arc replacement | PolygonalReplacementControlCenterDisks, PolygonalReplacementControlDiskData |
+| PolygonalReplacementControlDisks | helper | proof | open | - | Existence of control disks for geometric-arc replacement | GeometricArcCarrierCompact, GeometricArcCarrierEndpointOrInterior, PolygonalReplacementControlCenterDisks, PolygonalReplacementControlDiskData |
 | PolygonalReplacementCrossingNumberFromLocalSum | lemma | proof | closed | - | Crossing-number bound from the local replacement sum | CrossingNumber, GeometricArcDrawing |
 | PolygonalReplacementEdgeAssemblies | helper | proof | closed | - | Ordered edge assemblies | PolygonalArcEndpointGluedSegmentCertificates, PolygonalArcEndpointGluedSegmentOccurrence, PolygonalArcEndpointGluedVertices, PolygonalArcEndpointGluedVerticesBasic, PolygonalArcFromEndpointGluedPieces, PolygonalArcReverse, PolygonalReplacementEdgeAssemblyData, PolygonalReplacementLocalPieceLists |
 | PolygonalReplacementEdgeAssemblyData | definition | definition | closed | - | Ordered edge assembly data | PolygonalReplacementLocalDiskFillingData |
@@ -155,4 +157,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 151 nodes | **Closed:** 101 | **Open:** 50
+**Total:** 153 nodes | **Closed:** 103 | **Open:** 50

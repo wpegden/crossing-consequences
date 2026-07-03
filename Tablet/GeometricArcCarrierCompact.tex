@@ -1,0 +1,18 @@
+\begin{helper}[Compact nonempty geometric edge carriers]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and let \(e\) be an edge of \(G\).  The carrier of the edge arc \(e\)
+is a compact nonempty subset of \(\mathbb R^2\).
+\end{helper}
+\begin{proof}
+By \(\noderef{GeometricArcDrawing}\), the edge carrier is either a closed
+straight segment or the range of a continuous circular-arc parametrization
+\(\gamma:[0,1]\to\mathbb R^2\).  In the straight case, the carrier is the
+image of the compact interval \([0,1]\) under the continuous affine line map
+from the source endpoint to the target endpoint.  Hence it is compact, and it
+is nonempty because it contains the source endpoint.
+
+In the circular case, the interval \([0,1]\) is compact and \(\gamma\) is
+continuous, so \(\gamma([0,1])\) is compact.  It is nonempty because the domain
+\([0,1]\) is nonempty.  These are exactly the two cases in the definition of a
+geometric-arc drawing, so every edge carrier is compact and nonempty.
+\end{proof}
