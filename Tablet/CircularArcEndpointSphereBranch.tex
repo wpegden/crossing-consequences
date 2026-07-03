@@ -1,0 +1,65 @@
+\begin{helper}[Endpoint sphere cuts of an injective circular arc]
+Let \(\gamma:[0,1]\to\mathbb R^2\) be continuous and injective, and suppose
+that its image lies on the circle of center \(c\) and radius \(r>0\).  Then
+there are positive numbers \(\varepsilon_0,\varepsilon_1\) such that, for every
+\(\rho\) with \(0<\rho<\varepsilon_0\), the sphere of radius \(\rho\) centered
+at \(\gamma(0)\) meets \(\operatorname{range}(\gamma)\) in exactly one point,
+and, for every \(\rho\) with \(0<\rho<\varepsilon_1\), the sphere of radius
+\(\rho\) centered at \(\gamma(1)\) meets \(\operatorname{range}(\gamma)\) in
+exactly one point.
+\end{helper}
+\begin{proof}
+It is enough to prove the assertion at the initial endpoint, because the final
+endpoint follows by applying the same argument to the reversed parametrization
+\(t\mapsto\gamma(1-t)\).
+
+Write \(o=\gamma(0)\).  By continuity at \(0\), choose
+\(a\in(0,1)\) so small that \(\operatorname{dist}(\gamma(t),o)<r\) for every
+\(0\le t\le a\).  The compact tail \(\gamma([a,1])\) does not contain \(o\),
+by injectivity, so its distance from \(o\) is a positive number \(\Delta\).
+
+Use the signed tangent coordinate
+\[
+  s(p)=(o_0-c_0)(p_1-c_1)-(o_1-c_1)(p_0-c_0).
+\]
+For a point \(p\) on the same circle as \(o\), if \(s(p)=0\), then \(p-c\) is
+collinear with \(o-c\).  Since both vectors have length \(r\), the only
+possibilities are \(p=o\) and the antipodal point \(2c-o\).  The latter is at
+distance \(2r\) from \(o\), so it cannot occur inside the ball
+\(\operatorname{dist}(p,o)<r\).  Hence \(s(\gamma(t))\ne0\) for
+\(0<t\le a\).  Since \(t\mapsto s(\gamma(t))\) is continuous, the intermediate
+value theorem shows that \(s(\gamma(t))\) has the same sign for all
+\(0<t\le a\).
+
+Let
+\[
+  \varepsilon_0=\frac12\min\{\operatorname{dist}(\gamma(a),o),\Delta\}.
+\]
+This number is positive.  If \(0<\rho<\varepsilon_0\), the continuous function
+\(t\mapsto\operatorname{dist}(\gamma(t),o)\) takes the values \(0\) at \(0\)
+and a value larger than \(\rho\) at \(a\), so the intermediate value theorem
+gives some \(t_\rho\in(0,a]\) with
+\(\operatorname{dist}(\gamma(t_\rho),o)=\rho\).  Thus the required sphere has
+at least one point of intersection with the arc.
+
+Conversely, any point of the arc at distance \(\rho\) from \(o\) cannot lie in
+\(\gamma([a,1])\), because \(\rho<\Delta\).  Hence it is \(\gamma(t)\) for some
+\(t\in(0,a]\), and therefore has the same sign of \(s\) as
+\(\gamma(t_\rho)\).  Two points \(p,q\) on the circle centered at \(c\), with
+the same distance from \(o\), satisfy
+\[
+  (p-c)\cdot(o-c)=(q-c)\cdot(o-c).
+\]
+Their squared signed tangent coordinates are also equal by the two-dimensional
+identity
+\[
+  ((o-c)\cdot(p-c))^2+s(p)^2
+    =|o-c|^2\,|p-c|^2,
+\]
+and the analogous identity for \(q\).  Since \(s(p)\) and \(s(q)\) have the
+same sign, \(s(p)=s(q)\).  The dot product with \(o-c\) and the signed tangent
+coordinate together determine a vector in the plane, so \(p=q\).  Therefore
+the sphere centered at \(o\) of radius \(\rho\) meets the arc range in exactly
+one point.  Applying this initial-endpoint result to the reversed
+parametrization gives the positive bound \(\varepsilon_1\) at \(\gamma(1)\).
+\end{proof}

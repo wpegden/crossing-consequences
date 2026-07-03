@@ -5,6 +5,7 @@ import Tablet.GeometricArcCarrierCompact
 import Tablet.StraightSegmentEndpointSphereBranch
 import Tablet.StraightSegmentInteriorSphereBranch
 import Tablet.CircularArcInteriorSphereBranch
+import Tablet.CircularArcEndpointSphereBranch
 
 open Classical
 noncomputable section
@@ -197,13 +198,106 @@ lemma PolygonalReplacementControlDisks {V : Type*} [Fintype V]
         exact Finset.inf'_le f (Finset.mem_univ (some e))
       simpa [f, hxe] using hentry
     exact hhalf.trans_le hle
-  let vertexRadius : V → ℝ := fun v => min (centerVertexRadius v) (vertexAvoidRadius v)
+  let circularArcData : G.edgeFinset → Prop := fun e =>
+    ∃ (c : EuclideanSpace ℝ (Fin 2)) (r : ℝ)
+        (γ : Set.Icc (0 : ℝ) 1 → EuclideanSpace ℝ (Fin 2)),
+      0 < r ∧
+        Continuous γ ∧ Function.Injective γ ∧
+          (∀ t, dist (γ t) c = r) ∧
+            γ ⟨0, by simp⟩ = D.edgeSource e ∧
+              γ ⟨1, by simp⟩ = D.edgeTarget e ∧
+                D.edgeCarrier e = Set.range γ ∧
+                  D.edgeRelativeInterior e =
+                    Set.range (fun t : {t : ℝ // 0 < t ∧ t < 1} =>
+                      γ ⟨t.1, ⟨le_of_lt t.2.1, le_of_lt t.2.2⟩⟩)
+  let edgeEndpointBranchBound : G.edgeFinset → ℝ := fun e =>
+    if h : circularArcData e then
+      let c := Classical.choose h
+      let hc := Classical.choose_spec h
+      let r := Classical.choose hc
+      let hr := Classical.choose_spec hc
+      let γ := Classical.choose hr
+      let hγ := Classical.choose_spec hr
+      let endpointData := CircularArcEndpointSphereBranch (c := c) (r := r)
+        (γ := γ) hγ.1 hγ.2.1 hγ.2.2.1 hγ.2.2.2.1
+      let ε₀ := Classical.choose endpointData
+      let endpointData₀ := Classical.choose_spec endpointData
+      let ε₁ := Classical.choose endpointData₀
+      min ε₀ ε₁
+    else
+      (1 : ℝ)
+  have edgeEndpointBranchBound_pos :
+      ∀ e : G.edgeFinset, 0 < edgeEndpointBranchBound e := by
+    intro e
+    dsimp [edgeEndpointBranchBound]
+    by_cases h : circularArcData e
+    · rw [dif_pos h]
+      let c := Classical.choose h
+      let hc := Classical.choose_spec h
+      let r := Classical.choose hc
+      let hr := Classical.choose_spec hc
+      let γ := Classical.choose hr
+      let hγ := Classical.choose_spec hr
+      let endpointData := CircularArcEndpointSphereBranch (c := c) (r := r)
+        (γ := γ) hγ.1 hγ.2.1 hγ.2.2.1 hγ.2.2.2.1
+      let ε₀ := Classical.choose endpointData
+      let endpointData₀ := Classical.choose_spec endpointData
+      let ε₁ := Classical.choose endpointData₀
+      have endpointSpec := Classical.choose_spec endpointData₀
+      exact lt_min endpointSpec.1 endpointSpec.2.1
+    · rw [dif_neg h]
+      norm_num
+  let vertexBranchInf : V → ℝ := fun v =>
+    Finset.univ.inf'
+      (show (Finset.univ : Finset (Option G.edgeFinset)).Nonempty from
+        ⟨none, Finset.mem_univ none⟩)
+      (fun oe : Option G.edgeFinset =>
+        match oe with
+        | none => (1 : ℝ)
+        | some e => if v ∈ e.1 then edgeEndpointBranchBound e else (1 : ℝ))
+  have vertexBranchInf_pos : ∀ v, 0 < vertexBranchInf v := by
+    intro v
+    dsimp [vertexBranchInf]
+    exact (Finset.lt_inf'_iff _).2 (by
+      intro oe _hoe
+      cases oe with
+      | none =>
+          norm_num
+      | some e =>
+          by_cases hve : v ∈ e.1
+          · simpa [hve] using edgeEndpointBranchBound_pos e
+          · simp [hve])
+  let vertexBranchRadius : V → ℝ := fun v => vertexBranchInf v / 2
+  have vertexBranchRadius_pos : ∀ v, 0 < vertexBranchRadius v := by
+    intro v
+    dsimp [vertexBranchRadius]
+    exact half_pos (vertexBranchInf_pos v)
+  have vertexBranchRadius_lt :
+      ∀ ⦃v : V⦄ ⦃e : G.edgeFinset⦄,
+        v ∈ e.1 → vertexBranchRadius v < edgeEndpointBranchBound e := by
+    intro v e hve
+    have hhalf : vertexBranchRadius v < vertexBranchInf v := by
+      dsimp [vertexBranchRadius]
+      exact half_lt_self (vertexBranchInf_pos v)
+    have hle : vertexBranchInf v ≤ edgeEndpointBranchBound e := by
+      let f : Option G.edgeFinset → ℝ := fun oe =>
+        match oe with
+        | none => (1 : ℝ)
+        | some e => if v ∈ e.1 then edgeEndpointBranchBound e else (1 : ℝ)
+      have hentry : vertexBranchInf v ≤ f (some e) := by
+        dsimp [vertexBranchInf, f]
+        exact Finset.inf'_le f (Finset.mem_univ (some e))
+      simpa [f, hve] using hentry
+    exact hhalf.trans_le hle
+  let vertexRadius : V → ℝ := fun v =>
+    min (min (centerVertexRadius v) (vertexAvoidRadius v)) (vertexBranchRadius v)
   let intersectionRadius : {p // p ∈ D.intersectionPoints} → ℝ :=
     fun x => min (centerIntersectionRadius x) (intersectionAvoidRadius x)
   have hvertex_pos : ∀ v, 0 < vertexRadius v := by
     intro v
     dsimp [vertexRadius]
-    exact lt_min (hcenterVertex_pos v) (vertexAvoidRadius_pos v)
+    exact lt_min (lt_min (hcenterVertex_pos v) (vertexAvoidRadius_pos v))
+      (vertexBranchRadius_pos v)
   have hintersection_pos : ∀ x, 0 < intersectionRadius x := by
     intro x
     dsimp [intersectionRadius]
@@ -211,11 +305,20 @@ lemma PolygonalReplacementControlDisks {V : Type*} [Fintype V]
   have hvertex_le_center : ∀ v, vertexRadius v ≤ centerVertexRadius v := by
     intro v
     dsimp [vertexRadius]
-    exact min_le_left _ _
+    exact (min_le_left _ _).trans (min_le_left _ _)
   have hvertex_le_avoid : ∀ v, vertexRadius v ≤ vertexAvoidRadius v := by
     intro v
     dsimp [vertexRadius]
+    exact (min_le_left _ _).trans (min_le_right _ _)
+  have hvertex_le_branch : ∀ v, vertexRadius v ≤ vertexBranchRadius v := by
+    intro v
+    dsimp [vertexRadius]
     exact min_le_right _ _
+  have vertexRadius_lt_endpointBranchBound :
+      ∀ ⦃v : V⦄ ⦃e : G.edgeFinset⦄,
+        v ∈ e.1 → vertexRadius v < edgeEndpointBranchBound e := by
+    intro v e hve
+    exact (hvertex_le_branch v).trans_lt (vertexBranchRadius_lt hve)
   have hintersection_le_center :
       ∀ x, intersectionRadius x ≤ centerIntersectionRadius x := by
     intro x
@@ -402,7 +505,7 @@ lemma PolygonalReplacementControlDisks {V : Type*} [Fintype V]
         Metric.disjoint_closedBall_of_lt_infDist (vertexAvoidRadius_lt hve)
       exact (Set.disjoint_left.mp hdis) hpavoid hpcarrier
   · intro v e hve
-    rcases D.edge_is_simple_lineSegment_or_circularArc e with hline | harc
+    rcases hshape : D.edge_is_simple_lineSegment_or_circularArc e with hline | harc
     · rcases hline with ⟨_hne, hcarrier, _hrel⟩
       rcases D.edgeArc_endpoints e with ⟨a, b, hadj, heq, hend⟩
       have hv_ab : v = a ∨ v = b := by
@@ -464,7 +567,75 @@ lemma PolygonalReplacementControlDisks {V : Type*} [Fintype V]
           simpa [hcarrier, hend.1, hend.2, hvb] using
             (StraightSegmentEndpointSphereBranch (a := D.vertexPlacement v)
               (b := D.vertexPlacement a) hpoint_ne (hvertex_pos v) hρlt)
-    · sorry
+    · let hcir : circularArcData e := harc
+      let c := Classical.choose hcir
+      let hc := Classical.choose_spec hcir
+      let r := Classical.choose hc
+      let hrData := Classical.choose_spec hc
+      let γ := Classical.choose hrData
+      let hγData := Classical.choose_spec hrData
+      rcases hγData with
+        ⟨hr, hγcont, hγinj, hcircle, hsource, htarget, hcarrier, hrel⟩
+      let endpointData := CircularArcEndpointSphereBranch (c := c) (r := r)
+        (γ := γ) hr hγcont hγinj hcircle
+      let ε₀ := Classical.choose endpointData
+      let endpointData₀ := Classical.choose_spec endpointData
+      let ε₁ := Classical.choose endpointData₀
+      have endpointSpec := Classical.choose_spec endpointData₀
+      have hstart :
+          ∀ {ρ : ℝ}, 0 < ρ → ρ < ε₀ →
+            ∃! p : EuclideanSpace ℝ (Fin 2),
+              p ∈ Metric.sphere (γ ⟨0, by simp⟩) ρ ∧ p ∈ Set.range γ :=
+        endpointSpec.2.2.1
+      have hendpoint :
+          ∀ {ρ : ℝ}, 0 < ρ → ρ < ε₁ →
+            ∃! p : EuclideanSpace ℝ (Fin 2),
+              p ∈ Metric.sphere (γ ⟨1, by simp⟩) ρ ∧ p ∈ Set.range γ :=
+        endpointSpec.2.2.2
+      have hρlt_endpoint :
+          vertexRadius v < min ε₀ ε₁ := by
+        have hlt := vertexRadius_lt_endpointBranchBound hve
+        dsimp [edgeEndpointBranchBound] at hlt
+        rw [dif_pos hcir] at hlt
+        simpa only [hcir, c, hc, r, hrData, γ, endpointData, ε₀, endpointData₀, ε₁] using hlt
+      have hρlt_start : vertexRadius v < ε₀ :=
+        hρlt_endpoint.trans_le (min_le_left _ _)
+      have hρlt_end : vertexRadius v < ε₁ :=
+        hρlt_endpoint.trans_le (min_le_right _ _)
+      rcases D.edgeArc_endpoints e with ⟨a, b, _hadj, heq, hends⟩
+      have hv_ab : v = a ∨ v = b := by
+        simpa [heq] using hve
+      rcases hends with hends | hends
+      · rcases hv_ab with hva | hvb
+        · have hcenter : D.vertexPlacement v = γ ⟨0, by simp⟩ := by
+            calc
+              D.vertexPlacement v = D.vertexPlacement a := by rw [hva]
+              _ = D.edgeSource e := hends.1.symm
+              _ = γ ⟨0, by simp⟩ := hsource.symm
+          rw [hcenter, hcarrier]
+          exact hstart (hvertex_pos v) hρlt_start
+        · have hcenter : D.vertexPlacement v = γ ⟨1, by simp⟩ := by
+            calc
+              D.vertexPlacement v = D.vertexPlacement b := by rw [hvb]
+              _ = D.edgeTarget e := hends.2.symm
+              _ = γ ⟨1, by simp⟩ := htarget.symm
+          rw [hcenter, hcarrier]
+          exact hendpoint (hvertex_pos v) hρlt_end
+      · rcases hv_ab with hva | hvb
+        · have hcenter : D.vertexPlacement v = γ ⟨1, by simp⟩ := by
+            calc
+              D.vertexPlacement v = D.vertexPlacement a := by rw [hva]
+              _ = D.edgeTarget e := hends.2.symm
+              _ = γ ⟨1, by simp⟩ := htarget.symm
+          rw [hcenter, hcarrier]
+          exact hendpoint (hvertex_pos v) hρlt_end
+        · have hcenter : D.vertexPlacement v = γ ⟨0, by simp⟩ := by
+            calc
+              D.vertexPlacement v = D.vertexPlacement b := by rw [hvb]
+              _ = D.edgeSource e := hends.1.symm
+              _ = γ ⟨0, by simp⟩ := hsource.symm
+          rw [hcenter, hcarrier]
+          exact hstart (hvertex_pos v) hρlt_start
   · intro v e₁ e₂ p _hve₁ _hve₂ hpSphere hpCarrier₁ hpCarrier₂
     by_cases heq : e₁ = e₂
     · exact heq

@@ -7,6 +7,7 @@
 | ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | open |
 | BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
 | BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
+| CircularArcEndpointSphereBranch | proof | Endpoint sphere cuts of an injective circular arc | closed |
 | CircularArcInteriorSphereBranch | proof | Interior sphere cut of an injective circular arc | closed |
 | ClosedPolygonalPathEvenIntersections | proof | - | open |
 | ComplementComponent | definition | - | closed |
@@ -116,7 +117,7 @@
 | PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | open |
 | PolygonalReplacementControlCenterDisks | proof | Pairwise disjoint disks around control centers | closed |
 | PolygonalReplacementControlDiskData | definition | Control disks for a geometric-arc drawing | closed |
-| PolygonalReplacementControlDisks | proof | Existence of control disks for geometric-arc replacement | open |
+| PolygonalReplacementControlDisks | proof | Existence of control disks for geometric-arc replacement | closed |
 | PolygonalReplacementCrossingNumberFromLocalSum | proof | Crossing-number bound from the local replacement sum | closed |
 | PolygonalReplacementEdgeAssemblies | proof | Ordered edge assemblies | closed |
 | PolygonalReplacementEdgeAssemblyData | definition | Ordered edge assembly data | closed |
@@ -162,4 +163,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 107/157 closed
+**Summary:** 109/158 closed
