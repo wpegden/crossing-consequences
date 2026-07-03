@@ -103,11 +103,12 @@
 | PolygonalReplacementControlDiskData | definition | definition | closed | - | Control disks for a geometric-arc drawing | GeometricArcDrawing |
 | PolygonalReplacementControlDisks | helper | proof | open | - | Existence of control disks for geometric-arc replacement | PolygonalReplacementControlDiskData |
 | PolygonalReplacementCrossingNumberFromLocalSum | lemma | proof | closed | - | Crossing-number bound from the local replacement sum | CrossingNumber, GeometricArcDrawing |
-| PolygonalReplacementEdgeAssemblies | helper | proof | open | - | Ordered edge assemblies | PolygonalReplacementEdgeAssemblyData |
+| PolygonalReplacementEdgeAssemblies | helper | proof | open | - | Ordered edge assemblies | PolygonalReplacementEdgeAssemblyData, PolygonalReplacementLocalPieceLists |
 | PolygonalReplacementEdgeAssemblyData | definition | definition | closed | - | Ordered edge assembly data | PolygonalReplacementLocalDiskFillingData |
 | PolygonalReplacementForGeometricArcs | lemma | proof | closed | - | Polygonal replacement for finite geometric-arc drawings | CrossingInjectionIntoBranchPairs, EndpointFixedPolygonalDiskFilling, GeometricArcDrawing, PolygonalReplacementControlDisks, PolygonalReplacementCrossingNumberFromLocalSum, PolygonalReplacementEdgeAssemblies, PolygonalReplacementLocalDiskFillings, PolygonalReplacementOrdinaryDrawingFromAssemblies, PolygonalReplacementTubeChains |
 | PolygonalReplacementLocalDiskFillingData | definition | definition | closed | - | Local disk filling data for polygonal replacement | PolygonalReplacementTubeChainData |
 | PolygonalReplacementLocalDiskFillings | helper | proof | open | - | Local fillings inside the control disks | EndpointFixedPolygonalDiskFilling, PolygonalReplacementLocalDiskFillingData |
+| PolygonalReplacementLocalPieceLists | helper | proof | closed | - | Finite local replacement piece lists | PolygonalReplacementLocalDiskFillingData |
 | PolygonalReplacementOrdinaryDrawingFromAssemblies | helper | proof | closed | - | Ordinary drawing from assembled replacement edges | OrdinaryPolygonalDrawing, PolygonalReplacementEdgeAssemblyData |
 | PolygonalReplacementTubeChainData | definition | definition | closed | - | Tube-chain data outside the control disks | PolygonalArc, PolygonalReplacementControlDiskData |
 | PolygonalReplacementTubeChains | helper | proof | open | - | Polygonal tube chains outside the control disks | PolygonalReplacementTubeChainData |
@@ -144,4 +145,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 140 nodes | **Closed:** 89 | **Open:** 51
+**Total:** 141 nodes | **Closed:** 90 | **Open:** 51

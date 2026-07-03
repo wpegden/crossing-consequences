@@ -1,0 +1,65 @@
+\begin{helper}[Finite local replacement piece lists]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), let \(C\) be a control-disk datum for \(D\), let \(T\) be a
+tube-chain datum for \((D,C)\), and let \(L\) be a local disk-filling datum
+for \((D,C,T)\), in the senses of
+\(\noderef{GeometricArcDrawing}\),
+\(\noderef{PolygonalReplacementControlDiskData}\),
+\(\noderef{PolygonalReplacementTubeChainData}\), and
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\).  Then for each edge
+\(e\) there is a nonempty finite list of
+polygonal arcs such that every listed arc is one of the local replacement
+pieces belonging to \(e\): an incident vertex spoke, a tube chain owned by
+\(e\), or an intersection-disk chain for a recorded point of
+\(D.\mathrm{edgeRelativeInterior}(e)\).  Conversely, every incident vertex
+spoke, every tube chain owned by \(e\), and every intersection-disk chain
+belonging to \(e\) occurs in this list, up to equality of carrier and relative
+interior.
+\end{helper}
+\begin{proof}
+Fix an edge \(e\).  Define the required list to be the concatenation of three
+finite lists.
+
+The first list consists of the vertex spokes \(L.\mathrm{vertex\_spoke}(v,e)\)
+for all vertices \(v\in e\), as supplied by
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\).  This is finite
+because the vertex set is finite.  The second list is obtained by applying
+\(T.\mathrm{chain}\) to the tube
+itinerary \(T.\mathrm{edgePieceOrder}(e)\).  The third list consists of the
+intersection chains \(L.\mathrm{intersection\_chain}(x,e)\) for all recorded
+intersection points \(x\in D.\mathrm{intersectionPoints}\) that lie in
+\(D.\mathrm{edgeRelativeInterior}(e)\), again using
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\).  This is finite
+because \(D.\mathrm{intersectionPoints}\) is finite by
+\(\noderef{GeometricArcDrawing}\).
+
+The concatenated list is nonempty: the tube-chain datum
+\(\noderef{PolygonalReplacementTubeChainData}\) states that
+\(T.\mathrm{edgePieceOrder}(e)\) is nonempty, so its image under
+\(T.\mathrm{chain}\) is nonempty.
+
+Now let \(\Gamma\) be an element of the concatenated list.  Membership in a
+concatenation means that \(\Gamma\) lies in one of the three sublists.  In the
+first case, \(\Gamma\) is exactly a vertex spoke for some \(v\in e\).  In the
+second case, \(\Gamma=T.\mathrm{chain}(i)\) for some
+\(i\in T.\mathrm{edgePieceOrder}(e)\); by the owner characterization in
+\(\noderef{PolygonalReplacementTubeChainData}\), this is equivalent to
+\(T.\mathrm{owner}(i)=e\).  In the third case, \(\Gamma\) is exactly an
+intersection chain for a recorded point \(x\) with
+\(x\in D.\mathrm{edgeRelativeInterior}(e)\).  These are precisely the three
+local-piece alternatives in the statement, and in each case equality of
+carrier and relative interior is immediate from the construction.
+
+Conversely, if \(v\in e\), then the spoke \(L.\mathrm{vertex\_spoke}(v,e)\)
+appears in the first sublist.  If \(i\) is any tube-chain index, then
+\(\noderef{PolygonalReplacementTubeChainData}\) gives
+\[
+  i\in T.\mathrm{edgePieceOrder}(T.\mathrm{owner}(i)),
+\]
+so \(T.\mathrm{chain}(i)\) appears in the second sublist for the edge
+\(T.\mathrm{owner}(i)\).  Finally, if \(x\) is a recorded point on
+\(D.\mathrm{edgeRelativeInterior}(e)\), then
+\(L.\mathrm{intersection\_chain}(x,e)\) appears in the third sublist for
+\(e\).  Thus the constructed lists satisfy all the stated coverage and
+classification properties.
+\end{proof}

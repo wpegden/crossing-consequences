@@ -110,6 +110,7 @@
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | closed |
 | PolygonalReplacementLocalDiskFillingData | definition | Local disk filling data for polygonal replacement | closed |
 | PolygonalReplacementLocalDiskFillings | proof | Local fillings inside the control disks | open |
+| PolygonalReplacementLocalPieceLists | proof | Finite local replacement piece lists | closed |
 | PolygonalReplacementOrdinaryDrawingFromAssemblies | proof | Ordinary drawing from assembled replacement edges | closed |
 | PolygonalReplacementTubeChainData | definition | Tube-chain data outside the control disks | closed |
 | PolygonalReplacementTubeChains | proof | Polygonal tube chains outside the control disks | open |
@@ -145,4 +146,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 89/140 closed
+**Summary:** 90/141 closed

@@ -1,4 +1,5 @@
 import Tablet.PolygonalReplacementEdgeAssemblyData
+import Tablet.PolygonalReplacementLocalPieceLists
 
 open Classical
 noncomputable section
@@ -14,4 +15,9 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
       (PolygonalReplacementEdgeAssemblyData G D controlDisks tubeChains
         localDiskFillings) := by
 -- BODY
+  rcases PolygonalReplacementLocalPieceLists G D controlDisks tubeChains
+      localDiskFillings with
+    ⟨localPieces, localPieces_nonempty, localPiece_is_local,
+      vertex_spoke_in_localPieces, tube_chain_in_localPieces,
+      intersection_chain_in_localPieces⟩
   sorry
