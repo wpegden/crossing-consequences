@@ -3783,10 +3783,184 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
               (segment ℝ (a j) (b j)) :=
           hmiss (hcenterOfParam_T i t) j hcenter_on_j
         exact (Set.disjoint_left.mp hdis) hp_closed_i hpseg_j
+  have hsharedPointRoles :
+      ∀ ⦃i j : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        i ≠ j →
+          p ∈ (Gamma i).relativeInterior →
+            p ∈ (Gamma j).relativeInterior →
+              ((p ∈ openSegment ℝ (a i) (b i) ∧
+                    ∀ z : EuclideanSpace ℝ (Fin 2),
+                      z ∈ T → p ∉ Metric.closedBall z (r z)) ∧
+                  (p ∈ openSegment ℝ (a j) (b j) ∧
+                    ∀ z : EuclideanSpace ℝ (Fin 2),
+                      z ∈ T → p ∉ Metric.closedBall z (r z))) ∨
+                (∃ (z : Center) (ii jj : Incident z.1),
+                  ii.1 = i ∧ jj.1 = j ∧
+                    p ∈ (localXi z ii).relativeInterior ∧
+                      p ∈ (localXi z jj).relativeInterior) := by
+    intro i j p hij hpi hpj
+    rcases hfinalPointRoles i hpi with houtside_i | hlocal_or_splice_i
+    · rcases hfinalPointRoles j hpj with houtside_j | hlocal_or_splice_j
+      · exact Or.inl ⟨houtside_i, houtside_j⟩
+      rcases hlocal_or_splice_j with hlocal_j | hsplice_j
+      · rcases hlocal_j with ⟨tj, _hpj_local, hpj_ball⟩
+        have hpj_closed :
+            p ∈ Metric.closedBall (centerOfParam j tj) (r (centerOfParam j tj)) :=
+          Metric.ball_subset_closedBall hpj_ball
+        exact False.elim
+          (houtside_i.2 (centerOfParam j tj) (hcenterOfParam_T j tj) hpj_closed)
+      · rcases hsplice_j with ⟨tj, hsplice_j⟩
+        have hji : j ≠ i := by
+          intro hji
+          exact hij hji.symm
+        exact False.elim
+          (hsplicePoint_not_other (i := j) (j := i) (p := p) tj hji hsplice_j hpi)
+    rcases hlocal_or_splice_i with hlocal_i | hsplice_i
+    · rcases hlocal_i with ⟨ti, hpi_local, hpi_ball⟩
+      rcases hfinalPointRoles j hpj with houtside_j | hlocal_or_splice_j
+      · have hpi_closed :
+            p ∈ Metric.closedBall (centerOfParam i ti) (r (centerOfParam i ti)) :=
+          Metric.ball_subset_closedBall hpi_ball
+        exact False.elim
+          (houtside_j.2 (centerOfParam i ti) (hcenterOfParam_T i ti) hpi_closed)
+      rcases hlocal_or_splice_j with hlocal_j | hsplice_j
+      · rcases hlocal_j with ⟨tj, hpj_local, _hpj_ball⟩
+        have hcenter_eq :
+            centerOfParam i ti = centerOfParam j tj :=
+          hlocalSameCenter (hcenterOfParam_T i ti) (hcenterOfParam_T j tj)
+            (hlocalArcAtParam_props i ti).2.2.1
+            (hlocalArcAtParam_props j tj).2.2.1 hpi_local hpj_local
+        let z : Center := centerAtParam i ti
+        let ii : Incident z.1 := incidentAtParam i ti
+        let jj : Incident z.1 :=
+          ⟨j, by
+            simpa [z, centerAtParam, hcenter_eq] using hcenterOfParam_open j tj⟩
+        refine Or.inr ⟨z, ii, jj, rfl, rfl, ?_, ?_⟩
+        · simpa [z, ii, localArcAtParam, centerAtParam, incidentAtParam] using hpi_local
+        · dsimp [z, jj, localArcAtParam, centerAtParam, incidentAtParam]
+          dsimp [localArcAtParam, centerAtParam, incidentAtParam] at hpj_local
+          convert hpj_local using 4
+          funext k
+          simp [hcenter_eq]
+      · rcases hsplice_j with ⟨tj, hsplice_j⟩
+        have hji : j ≠ i := by
+          intro hji
+          exact hij hji.symm
+        exact False.elim
+          (hsplicePoint_not_other (i := j) (j := i) (p := p) tj hji hsplice_j hpi)
+    · rcases hsplice_i with ⟨ti, hsplice_i⟩
+      exact False.elim
+        (hsplicePoint_not_other (i := i) (j := j) (p := p) ti hij hsplice_i hpj)
+  have hsharedPointTransverseRoles :
+      ∀ ⦃i j : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        i ≠ j →
+          p ∈ (Gamma i).relativeInterior →
+            p ∈ (Gamma j).relativeInterior →
+              (p ∈ openSegment ℝ (a i) (b i) ∧
+                  p ∈ openSegment ℝ (a j) (b j) ∧
+                    ¬ ∃ t : ℝ, b j - a j = t • (b i - a i)) ∨
+                (∃ (z : Center) (ii jj : Incident z.1),
+                  ii.1 = i ∧ jj.1 = j ∧
+                    p ∈ (localXi z ii).relativeInterior ∧
+                      p ∈ (localXi z jj).relativeInterior ∧
+                        ∃ m n : ℕ,
+                          ∃ (hm : m + 1 < (localXi z ii).vertices.length)
+                            (hn : n + 1 < (localXi z jj).vertices.length),
+                            p ∈ segment ℝ (localXi z ii).vertices[m]
+                                (localXi z ii).vertices[m + 1] ∧
+                              p ∈ segment ℝ (localXi z jj).vertices[n]
+                                  (localXi z jj).vertices[n + 1] ∧
+                                ¬ ∃ t : ℝ,
+                                  (localXi z jj).vertices[n + 1] -
+                                      (localXi z jj).vertices[n] =
+                                    t • ((localXi z ii).vertices[m + 1] -
+                                      (localXi z ii).vertices[m])) := by
+    intro i j p hij hpi hpj
+    rcases hsharedPointRoles hij hpi hpj with houtside | hlocal
+    · exact Or.inl ⟨houtside.1.1, houtside.2.1,
+        hchordControl.2.2.2.2 hij houtside.1.1 houtside.2.1⟩
+    · rcases hlocal with ⟨z, ii, jj, hii, hjj, hpii, hpjj⟩
+      have hij_inc : ii ≠ jj := by
+        intro hijj
+        apply hij
+        have hval : ii.1 = jj.1 := congrArg Subtype.val hijj
+        rwa [hii, hjj] at hval
+      exact Or.inr ⟨z, ii, jj, hii, hjj, hpii, hpjj,
+        hlocalTransverseAtCenter z hij_inc hpii hpjj⟩
+  have hsharedPointUnique :
+      ∀ ⦃i j : ι⦄ ⦃p q : EuclideanSpace ℝ (Fin 2)⦄,
+        i ≠ j →
+          p ∈ (Gamma i).relativeInterior →
+            p ∈ (Gamma j).relativeInterior →
+              q ∈ (Gamma i).relativeInterior →
+                q ∈ (Gamma j).relativeInterior →
+                  p = q := by
+    intro i j p q hij hpi hpj hqi hqj
+    rcases hsharedPointRoles hij hpi hpj with hp_outside | hp_local
+    · rcases hsharedPointRoles hij hqi hqj with hq_outside | hq_local
+      · exact hchordControl.2.2.2.1 hij hp_outside.1.1 hp_outside.2.1
+          hq_outside.1.1 hq_outside.2.1
+      · rcases hq_local with ⟨zq, iq, jq, hiq, hjq, _hqiq, _hqjq⟩
+        have hzq_i : zq.1 ∈ openSegment ℝ (a i) (b i) := by
+          simpa [hiq] using iq.2
+        have hzq_j : zq.1 ∈ openSegment ℝ (a j) (b j) := by
+          simpa [hjq] using jq.2
+        have hp_eq_zq : p = zq.1 :=
+          hchordControl.2.2.2.1 hij hp_outside.1.1 hp_outside.2.1 hzq_i hzq_j
+        have hzq_closed : zq.1 ∈ Metric.closedBall zq.1 (r zq.1) := by
+          rw [Metric.mem_closedBall, dist_self]
+          exact le_of_lt (hrpos zq.1 zq.2)
+        have hp_closed : p ∈ Metric.closedBall zq.1 (r zq.1) := by
+          simpa [hp_eq_zq] using hzq_closed
+        exact False.elim (hp_outside.1.2 zq.1 zq.2 hp_closed)
+    · rcases hp_local with ⟨zp, ip, jp, hip, hjp, hpip, hpjp⟩
+      rcases hsharedPointRoles hij hqi hqj with hq_outside | hq_local
+      · have hzp_i : zp.1 ∈ openSegment ℝ (a i) (b i) := by
+          simpa [hip] using ip.2
+        have hzp_j : zp.1 ∈ openSegment ℝ (a j) (b j) := by
+          simpa [hjp] using jp.2
+        have hq_eq_zp : q = zp.1 :=
+          hchordControl.2.2.2.1 hij hq_outside.1.1 hq_outside.2.1 hzp_i hzp_j
+        have hzp_closed : zp.1 ∈ Metric.closedBall zp.1 (r zp.1) := by
+          rw [Metric.mem_closedBall, dist_self]
+          exact le_of_lt (hrpos zp.1 zp.2)
+        have hq_closed : q ∈ Metric.closedBall zp.1 (r zp.1) := by
+          simpa [hq_eq_zp] using hzp_closed
+        exact False.elim (hq_outside.1.2 zp.1 zp.2 hq_closed)
+      · rcases hq_local with ⟨zq, iq, jq, hiq, hjq, hqiq, hqjq⟩
+        have hzp_i : zp.1 ∈ openSegment ℝ (a i) (b i) := by
+          simpa [hip] using ip.2
+        have hzp_j : zp.1 ∈ openSegment ℝ (a j) (b j) := by
+          simpa [hjp] using jp.2
+        have hzq_i : zq.1 ∈ openSegment ℝ (a i) (b i) := by
+          simpa [hiq] using iq.2
+        have hzq_j : zq.1 ∈ openSegment ℝ (a j) (b j) := by
+          simpa [hjq] using jq.2
+        have hz_val : zp.1 = zq.1 :=
+          hchordControl.2.2.2.1 hij hzp_i hzp_j hzq_i hzq_j
+        have hz_eq : zp = zq := Subtype.ext hz_val
+        subst zq
+        have hi_eq : ip = iq := by
+          apply Subtype.ext
+          rw [hip, hiq]
+        have hj_eq : jp = jq := by
+          apply Subtype.ext
+          rw [hjp, hjq]
+        subst iq
+        subst jq
+        have hij_inc : ip ≠ jp := by
+          intro hipj
+          apply hij
+          have hval : ip.1 = jp.1 := congrArg Subtype.val hipj
+          rwa [hip, hjp] at hval
+        exact hlocalUniqueAtCenter zp hij_inc hpip hpjp hqiq hqjq
   refine ⟨Gamma, ?_, ?_, ?_, ?_, ?_⟩
   · intro i
     exact ⟨(hGamma_spec i).2.1,
       (hGamma_spec i).2.2.1,
       (hGamma_spec i).2.2.2.2.2.1,
       (hGamma_spec i).2.2.2.2.2.2⟩
-  all_goals sorry
+  · sorry
+  · sorry
+  · sorry
+  · exact hsharedPointUnique
