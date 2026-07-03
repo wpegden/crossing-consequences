@@ -1482,6 +1482,165 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
                                 piece.vertices[m]))) := by
     intro e
     exact Classical.choose_spec (assembled e)
+  have edgeArc_relativeInterior_localized_local :
+      ∀ ⦃e : G.edgeFinset⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        p ∈ (edgeArc e).relativeInterior →
+          (∃ (v : V) (hve : v ∈ e.1),
+            p ∈ (localDiskFillings.vertex_spoke v ⟨e, hve⟩).carrier) ∨
+          (∃ i : tubeChains.pieceIndex,
+            tubeChains.owner i = e ∧ p ∈ (tubeChains.chain i).carrier) ∨
+          (∃ (x : {q // q ∈ D.intersectionPoints})
+              (hxe : x.1 ∈ D.edgeRelativeInterior e),
+            p ∈ (localDiskFillings.intersection_chain x ⟨e, hxe⟩).carrier) := by
+    intro e p hp
+    rw [(edgeArc_spec e).2.2.2.1] at hp
+    rcases hp.1 with ⟨piece, hpiece, hp_piece⟩
+    rcases orderedPiece_is_local e piece hpiece with hvertex | htube |
+      hintersection
+    · left
+      rcases hvertex with ⟨v, hve, hcarrier, _hrelativeInterior⟩
+      exact ⟨v, hve, by simpa [hcarrier] using hp_piece⟩
+    · right
+      left
+      rcases htube with ⟨i, howner, hcarrier, _hrelativeInterior⟩
+      exact ⟨i, howner, by simpa [hcarrier] using hp_piece⟩
+    · right
+      right
+      rcases hintersection with ⟨x, hxe, hcarrier, _hrelativeInterior⟩
+      exact ⟨x, hxe, by simpa [hcarrier] using hp_piece⟩
+  have edgeArc_relativeInterior_not_endpoints :
+      ∀ ⦃e : G.edgeFinset⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        p ∈ (edgeArc e).relativeInterior →
+          p ≠ D.edgeSource e ∧ p ≠ D.edgeTarget e := by
+    intro e p hp
+    have hp' := hp
+    rw [(edgeArc_spec e).2.2.2.1] at hp'
+    exact ⟨by
+      intro h
+      exact hp'.2 (by simp [h]), by
+      intro h
+      exact hp'.2 (by simp [h])⟩
+  have vertexPlacement_eq_edge_endpoint :
+      ∀ e v, v ∈ e.1 →
+        D.vertexPlacement v = D.edgeSource e ∨
+          D.vertexPlacement v = D.edgeTarget e := by
+    intro e v hve
+    rcases edge_mem_source_or_target e v hve with hv | hv
+    · left
+      rw [hv]
+      exact (tubeChains.edgeSource_eq_vertexPlacement e).symm
+    · right
+      rw [hv]
+      exact (tubeChains.edgeTarget_eq_vertexPlacement e).symm
+  have tube_source_mem_owner_carrier :
+      ∀ i, tubeChains.source i ∈ D.edgeCarrier (tubeChains.owner i) := by
+    intro i
+    rcases tubeChains.source_on_control_boundary i with hvertex |
+      hintersection
+    · rcases hvertex with ⟨_v, _hv, _hsphere, hcarrier⟩
+      exact hcarrier
+    · rcases hintersection with ⟨_x, _hx, _hsphere, hcarrier⟩
+      exact hcarrier
+  have tube_target_mem_owner_carrier :
+      ∀ i, tubeChains.target i ∈ D.edgeCarrier (tubeChains.owner i) := by
+    intro i
+    rcases tubeChains.target_on_control_boundary i with hvertex |
+      hintersection
+    · rcases hvertex with ⟨_v, _hv, _hsphere, hcarrier⟩
+      exact hcarrier
+    · rcases hintersection with ⟨_x, _hx, _hsphere, hcarrier⟩
+      exact hcarrier
+  have vertex_spoke_carrier_disjoint_tube_chain_of_owner_ne :
+      ∀ (v : V) (e : {e : G.edgeFinset // v ∈ e.1})
+        (i : tubeChains.pieceIndex),
+        e.1 ≠ tubeChains.owner i →
+          Disjoint (localDiskFillings.vertex_spoke v e).carrier
+            (tubeChains.chain i).carrier := by
+    intro v e i howner_ne
+    rw [Set.disjoint_left]
+    intro p hpv hpi
+    have hpvClosed :
+        p ∈ Metric.closedBall (D.vertexPlacement v)
+          (controlDisks.vertexRadius v) :=
+      localDiskFillings.vertex_spoke_carrier_subset_closedBall v e hpv
+    have hmeet :=
+      tubeChains.chain_carrier_meets_vertex_closedBall_only_endpoint i v p
+        hpi hpvClosed
+    have hpSphere :
+        p ∈ Metric.sphere (D.vertexPlacement v)
+          (controlDisks.vertexRadius v) := by
+      rcases hmeet with hsource | htarget
+      · simpa [hsource.1] using hsource.2
+      · simpa [htarget.1] using htarget.2
+    have hpvTarget :
+        p = (localDiskFillings.vertex_spoke v e).target :=
+      vertex_spoke_boundary_point_eq_target v e p hpv hpSphere
+    have hpvEdgeCarrier : p ∈ D.edgeCarrier e.1 := by
+      rw [hpvTarget]
+      exact (localDiskFillings.vertex_spoke_target_boundary v e).2
+    have hpOwnerCarrier :
+        p ∈ D.edgeCarrier (tubeChains.owner i) := by
+      rcases hmeet with hsource | htarget
+      · rw [hsource.1]
+        exact tube_source_mem_owner_carrier i
+      · rw [htarget.1]
+        exact tube_target_mem_owner_carrier i
+    have hvOwner : v ∈ (tubeChains.owner i).1 :=
+      controlDisks.vertex_disk_meets_only_incident_edges
+        (p := p) (e := tubeChains.owner i)
+        (Metric.sphere_subset_closedBall hpSphere) hpOwnerCarrier
+    have hedge_eq :
+        e.1 = tubeChains.owner i :=
+      controlDisks.vertex_boundary_point_edge_unique
+        (v := v) (e₁ := e.1) (e₂ := tubeChains.owner i) (p := p)
+        e.2 hvOwner hpSphere hpvEdgeCarrier hpOwnerCarrier
+    exact howner_ne hedge_eq
+  have tube_chain_carrier_disjoint_intersection_chain_of_owner_ne :
+      ∀ (i : tubeChains.pieceIndex)
+        (x : {q // q ∈ D.intersectionPoints})
+        (e : {e : G.edgeFinset // x.1 ∈ D.edgeRelativeInterior e}),
+        tubeChains.owner i ≠ e.1 →
+          Disjoint (tubeChains.chain i).carrier
+            (localDiskFillings.intersection_chain x e).carrier := by
+    intro i x e howner_ne
+    rw [Set.disjoint_left]
+    intro p hpi hpx
+    have hpxClosed :
+        p ∈ Metric.closedBall x.1 (controlDisks.intersectionRadius x) :=
+      localDiskFillings.intersection_chain_carrier_subset_closedBall x e hpx
+    have hmeet :=
+      tubeChains.chain_carrier_meets_intersection_closedBall_only_endpoint
+        i x p hpi hpxClosed
+    have hpSphere :
+        p ∈ Metric.sphere x.1 (controlDisks.intersectionRadius x) := by
+      rcases hmeet with hsource | htarget
+      · simpa [hsource.1] using hsource.2
+      · simpa [htarget.1] using htarget.2
+    have hpOwnerCarrier :
+        p ∈ D.edgeCarrier (tubeChains.owner i) := by
+      rcases hmeet with hsource | htarget
+      · rw [hsource.1]
+        exact tube_source_mem_owner_carrier i
+      · rw [htarget.1]
+        exact tube_target_mem_owner_carrier i
+    have hxOwner : x.1 ∈ D.edgeRelativeInterior (tubeChains.owner i) :=
+      controlDisks.intersection_disk_meets_only_passing_edges
+        (x := x) (e := tubeChains.owner i) (p := p)
+        (Metric.sphere_subset_closedBall hpSphere) hpOwnerCarrier
+    have hendpoint :=
+      intersection_chain_boundary_point_eq_endpoint x e p hpx hpSphere
+    have hpxEdgeCarrier : p ∈ D.edgeCarrier e.1 := by
+      rcases hendpoint with hsource | htarget
+      · rw [hsource]
+        exact (localDiskFillings.intersection_chain_source_boundary x e).2
+      · rw [htarget]
+        exact (localDiskFillings.intersection_chain_target_boundary x e).2
+    have hedge_eq :
+        tubeChains.owner i = e.1 :=
+      controlDisks.intersection_boundary_point_edge_unique
+        (x := x) (e₁ := tubeChains.owner i) (e₂ := e.1) (p := p)
+        hxOwner e.2 hpSphere hpOwnerCarrier hpxEdgeCarrier
+    exact howner_ne hedge_eq
   refine ⟨
     { orderedPieces := orderedPieces
       orderedPieces_nonempty := orderedPieces_nonempty
@@ -1552,20 +1711,7 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
         exact (edgeArc_spec e.1).2.2.2.2.1 piece hpiece hp_piece
       edgeArc_relativeInterior_localized := by
         intro e p hp
-        rw [(edgeArc_spec e).2.2.2.1] at hp
-        rcases hp.1 with ⟨piece, hpiece, hp_piece⟩
-        rcases orderedPiece_is_local e piece hpiece with hvertex | htube | hintersection
-        · left
-          rcases hvertex with ⟨v, hve, hcarrier, _hrelativeInterior⟩
-          exact ⟨v, hve, by simpa [hcarrier] using hp_piece⟩
-        · right
-          left
-          rcases htube with ⟨i, howner, hcarrier, _hrelativeInterior⟩
-          exact ⟨i, howner, by simpa [hcarrier] using hp_piece⟩
-        · right
-          right
-          rcases hintersection with ⟨x, hxe, hcarrier, _hrelativeInterior⟩
-          exact ⟨x, hxe, by simpa [hcarrier] using hp_piece⟩
+        exact edgeArc_relativeInterior_localized_local hp
       intersection_chain_segment_lift := by
         intro x e m hm
         rcases edgeArc_spec e.1 with
@@ -1659,4 +1805,237 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
           · simpa [targetSpoke] using hmatch_original
       distinct_edge_relativeInteriors_localized := by
         intro e f p hef hpe hpf
-        sorry }⟩
+        have vertex_spoke_rel_of_same_vertex_other_edge
+            (v : V) (e f : G.edgeFinset) (hve : v ∈ e.1)
+            (hvf : v ∈ f.1) (hef' : e ≠ f)
+            (hpArc : p ∈ (edgeArc e).relativeInterior)
+            (hpE :
+              p ∈ (localDiskFillings.vertex_spoke v ⟨e, hve⟩).carrier)
+            (hpF :
+              p ∈ (localDiskFillings.vertex_spoke v ⟨f, hvf⟩).carrier) :
+            p ∈
+              (localDiskFillings.vertex_spoke v ⟨e, hve⟩).relativeInterior := by
+          rw [(localDiskFillings.vertex_spoke v ⟨e, hve⟩).relativeInterior_eq]
+          refine ⟨hpE, ?_⟩
+          simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+          constructor
+          · intro hpSource
+            have hpVertex : p = D.vertexPlacement v := by
+              rw [hpSource]
+              exact localDiskFillings.vertex_spoke_source v ⟨e, hve⟩
+            rcases vertexPlacement_eq_edge_endpoint e v hve with hendpoint |
+              hendpoint
+            · exact (edgeArc_relativeInterior_not_endpoints hpArc).1
+                (by rw [hpVertex, hendpoint])
+            · exact (edgeArc_relativeInterior_not_endpoints hpArc).2
+                (by rw [hpVertex, hendpoint])
+          · intro hpTarget
+            have hpSphere :
+                p ∈ Metric.sphere (D.vertexPlacement v)
+                  (controlDisks.vertexRadius v) := by
+              rw [hpTarget]
+              exact
+                (localDiskFillings.vertex_spoke_target_boundary v
+                  ⟨e, hve⟩).1
+            have hpFTarget :
+                p =
+                  (localDiskFillings.vertex_spoke v ⟨f, hvf⟩).target :=
+              vertex_spoke_boundary_point_eq_target v ⟨f, hvf⟩ p hpF
+                hpSphere
+            have hpECarrier : p ∈ D.edgeCarrier e := by
+              rw [hpTarget]
+              exact
+                (localDiskFillings.vertex_spoke_target_boundary v
+                  ⟨e, hve⟩).2
+            have hpFCarrier : p ∈ D.edgeCarrier f := by
+              rw [hpFTarget]
+              exact
+                (localDiskFillings.vertex_spoke_target_boundary v
+                  ⟨f, hvf⟩).2
+            have hedge_eq :
+                e = f :=
+              controlDisks.vertex_boundary_point_edge_unique
+                (v := v) (e₁ := e) (e₂ := f) (p := p)
+                hve hvf hpSphere hpECarrier hpFCarrier
+            exact hef' hedge_eq
+        have intersection_chain_rel_of_same_center_other_edge
+            (x : {q // q ∈ D.intersectionPoints}) (e f : G.edgeFinset)
+            (hxe : x.1 ∈ D.edgeRelativeInterior e)
+            (hxf : x.1 ∈ D.edgeRelativeInterior f) (hef' : e ≠ f)
+            (hpE :
+              p ∈
+                (localDiskFillings.intersection_chain x
+                  ⟨e, hxe⟩).carrier)
+            (hpF :
+              p ∈
+                (localDiskFillings.intersection_chain x
+                  ⟨f, hxf⟩).carrier) :
+            p ∈
+              (localDiskFillings.intersection_chain x
+                ⟨e, hxe⟩).relativeInterior := by
+          rw [(localDiskFillings.intersection_chain x
+            ⟨e, hxe⟩).relativeInterior_eq]
+          refine ⟨hpE, ?_⟩
+          simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+          constructor
+          · intro hpSource
+            have hpSphere :
+                p ∈ Metric.sphere x.1
+                  (controlDisks.intersectionRadius x) := by
+              rw [hpSource]
+              exact
+                (localDiskFillings.intersection_chain_source_boundary x
+                  ⟨e, hxe⟩).1
+            have hpFEndpoint :=
+              intersection_chain_boundary_point_eq_endpoint x ⟨f, hxf⟩ p
+                hpF hpSphere
+            have hpECarrier : p ∈ D.edgeCarrier e := by
+              rw [hpSource]
+              exact
+                (localDiskFillings.intersection_chain_source_boundary x
+                  ⟨e, hxe⟩).2
+            have hpFCarrier : p ∈ D.edgeCarrier f := by
+              rcases hpFEndpoint with hpFSource | hpFTarget
+              · rw [hpFSource]
+                exact
+                  (localDiskFillings.intersection_chain_source_boundary x
+                    ⟨f, hxf⟩).2
+              · rw [hpFTarget]
+                exact
+                  (localDiskFillings.intersection_chain_target_boundary x
+                    ⟨f, hxf⟩).2
+            have hedge_eq :
+                e = f :=
+              controlDisks.intersection_boundary_point_edge_unique
+                (x := x) (e₁ := e) (e₂ := f) (p := p)
+                hxe hxf hpSphere hpECarrier hpFCarrier
+            exact hef' hedge_eq
+          · intro hpTarget
+            have hpSphere :
+                p ∈ Metric.sphere x.1
+                  (controlDisks.intersectionRadius x) := by
+              rw [hpTarget]
+              exact
+                (localDiskFillings.intersection_chain_target_boundary x
+                  ⟨e, hxe⟩).1
+            have hpFEndpoint :=
+              intersection_chain_boundary_point_eq_endpoint x ⟨f, hxf⟩ p
+                hpF hpSphere
+            have hpECarrier : p ∈ D.edgeCarrier e := by
+              rw [hpTarget]
+              exact
+                (localDiskFillings.intersection_chain_target_boundary x
+                  ⟨e, hxe⟩).2
+            have hpFCarrier : p ∈ D.edgeCarrier f := by
+              rcases hpFEndpoint with hpFSource | hpFTarget
+              · rw [hpFSource]
+                exact
+                  (localDiskFillings.intersection_chain_source_boundary x
+                    ⟨f, hxf⟩).2
+              · rw [hpFTarget]
+                exact
+                  (localDiskFillings.intersection_chain_target_boundary x
+                    ⟨f, hxf⟩).2
+            have hedge_eq :
+                e = f :=
+              controlDisks.intersection_boundary_point_edge_unique
+                (x := x) (e₁ := e) (e₂ := f) (p := p)
+                hxe hxf hpSphere hpECarrier hpFCarrier
+            exact hef' hedge_eq
+        have hloc_e := edgeArc_relativeInterior_localized_local hpe
+        have hloc_f := edgeArc_relativeInterior_localized_local hpf
+        rcases hloc_e with hvertex_e | htube_e | hintersection_e
+        · rcases hvertex_e with ⟨v, hve, hpv⟩
+          rcases hloc_f with hvertex_f | htube_f | hintersection_f
+          · rcases hvertex_f with ⟨w, hwf, hpw⟩
+            by_cases hvw : v = w
+            · subst w
+              have hpvRel :=
+                vertex_spoke_rel_of_same_vertex_other_edge v e f hve hwf
+                  hef hpe hpv hpw
+              have hpwRel :=
+                vertex_spoke_rel_of_same_vertex_other_edge v f e hwf hve
+                  hef.symm hpf hpw hpv
+              have hsub_ne :
+                  (⟨e, hve⟩ :
+                    {e : G.edgeFinset // v ∈ e.1}) ≠ ⟨f, hwf⟩ := by
+                intro h
+                exact hef (congrArg Subtype.val h)
+              exact False.elim
+                ((Set.disjoint_left.mp
+                  (localDiskFillings.vertex_spokes_same_vertex_disjoint v
+                    hsub_ne) hpvRel) hpwRel)
+            · exact False.elim
+                ((Set.disjoint_left.mp
+                  (vertex_spoke_carrier_disjoint_vertex_spoke_of_ne
+                    ⟨e, hve⟩ ⟨f, hwf⟩ hvw) hpv) hpw)
+          · rcases htube_f with ⟨i, howner, hpi⟩
+            have howner_ne : e ≠ tubeChains.owner i := by
+              rw [howner]
+              exact hef
+            exact False.elim
+              ((Set.disjoint_left.mp
+                (vertex_spoke_carrier_disjoint_tube_chain_of_owner_ne v
+                  ⟨e, hve⟩ i howner_ne) hpv) hpi)
+          · rcases hintersection_f with ⟨x, hxf, hpx⟩
+            exact False.elim
+              ((Set.disjoint_left.mp
+                (vertex_spoke_carrier_disjoint_intersection_chain v
+                  ⟨e, hve⟩ x ⟨f, hxf⟩) hpv) hpx)
+        · rcases htube_e with ⟨i, howner_i, hpi⟩
+          rcases hloc_f with hvertex_f | htube_f | hintersection_f
+          · rcases hvertex_f with ⟨v, hvf, hpv⟩
+            have howner_ne : f ≠ tubeChains.owner i := by
+              rw [howner_i]
+              exact hef.symm
+            exact False.elim
+              ((Set.disjoint_left.mp
+                (vertex_spoke_carrier_disjoint_tube_chain_of_owner_ne v
+                  ⟨f, hvf⟩ i howner_ne) hpv) hpi)
+          · rcases htube_f with ⟨j, howner_j, hpj⟩
+            by_cases hij : i = j
+            · subst j
+              have hef_eq : e = f := by
+                rw [← howner_i, ← howner_j]
+              exact False.elim (hef hef_eq)
+            · exact False.elim
+                ((Set.disjoint_left.mp
+                  (tubeChains.chain_carriers_pairwise_disjoint hij) hpi)
+                  hpj)
+          · rcases hintersection_f with ⟨x, hxf, hpx⟩
+            have howner_ne : tubeChains.owner i ≠ f := by
+              rw [howner_i]
+              exact hef
+            exact False.elim
+              ((Set.disjoint_left.mp
+                (tube_chain_carrier_disjoint_intersection_chain_of_owner_ne
+                  i x ⟨f, hxf⟩ howner_ne) hpi) hpx)
+        · rcases hintersection_e with ⟨x, hxe, hpx⟩
+          rcases hloc_f with hvertex_f | htube_f | hintersection_f
+          · rcases hvertex_f with ⟨v, hvf, hpv⟩
+            exact False.elim
+              ((Set.disjoint_left.mp
+                (vertex_spoke_carrier_disjoint_intersection_chain v
+                  ⟨f, hvf⟩ x ⟨e, hxe⟩) hpv) hpx)
+          · rcases htube_f with ⟨i, howner_i, hpi⟩
+            have howner_ne : tubeChains.owner i ≠ e := by
+              rw [howner_i]
+              exact hef.symm
+            exact False.elim
+              ((Set.disjoint_left.mp
+                (tube_chain_carrier_disjoint_intersection_chain_of_owner_ne
+                  i x ⟨e, hxe⟩ howner_ne) hpi) hpx)
+          · rcases hintersection_f with ⟨y, hyf, hpy⟩
+            by_cases hxy : x = y
+            · subst y
+              refine ⟨x, hxe, hyf, ?_, ?_⟩
+              · exact
+                  intersection_chain_rel_of_same_center_other_edge x e f
+                    hxe hyf hef hpx hpy
+              · exact
+                  intersection_chain_rel_of_same_center_other_edge x f e
+                    hyf hxe hef.symm hpy hpx
+            · exact False.elim
+                ((Set.disjoint_left.mp
+                  (intersection_chain_carrier_disjoint_intersection_chain_of_ne
+                    ⟨e, hxe⟩ ⟨f, hyf⟩ hxy) hpx) hpy) }⟩
