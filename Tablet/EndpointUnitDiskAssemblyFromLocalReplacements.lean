@@ -4233,7 +4233,70 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
         exact ⟨cj⁻¹ * t * ci,
           hscalarTransfer (ci := ci) (cj := cj) (t := t) hcj_ne hdir_i hdir_j
             ht_assembled⟩
-    · sorry
+    · rcases hlocal with
+        ⟨z, ii, jj, hii, hjj, hpii, hpjj, q_i, q_j, hq_i, hq_j,
+          hpseg_i, hpseg_j, hnonscalar⟩
+      have hz_i_open : z.1 ∈ openSegment ℝ (a i) (b i) := by
+        simpa [hii] using ii.2
+      have hz_j_open : z.1 ∈ openSegment ℝ (a j) (b j) := by
+        simpa [hjj] using jj.2
+      rcases hchosenCenterOnChord_param i z.2
+          (openSegment_subset_segment ℝ (a i) (b i) hz_i_open) with
+        ⟨ti, hti_center⟩
+      rcases hchosenCenterOnChord_param j z.2
+          (openSegment_subset_segment ℝ (a j) (b j) hz_j_open) with
+        ⟨tj, htj_center⟩
+      have hlocalArc_i : localArcAtParam i ti = localXi z ii := by
+        rcases z with ⟨z0, hz0T⟩
+        rcases ii with ⟨ii0, hii0⟩
+        dsimp at hti_center hii hii0 ⊢
+        subst ii0
+        subst z0
+        simp [localArcAtParam, centerAtParam, incidentAtParam]
+      have hlocalArc_j : localArcAtParam j tj = localXi z jj := by
+        rcases z with ⟨z0, hz0T⟩
+        rcases jj with ⟨jj0, hjj0⟩
+        dsimp at htj_center hjj hjj0 ⊢
+        subst jj0
+        subst z0
+        simp [localArcAtParam, centerAtParam, incidentAtParam]
+      have hq_i' : q_i + 1 < (localArcAtParam i ti).vertices.length := by
+        simpa [hlocalArc_i] using hq_i
+      have hq_j' : q_j + 1 < (localArcAtParam j tj).vertices.length := by
+        simpa [hlocalArc_j] using hq_j
+      have hti_attach : ti ∈ (centerParams i).attach := by
+        simp
+      have htj_attach : tj ∈ (centerParams j).attach := by
+        simp
+      rcases (List.mem_iff_append.mp hti_attach) with ⟨pre_i, post_i, hitems_i⟩
+      rcases (List.mem_iff_append.mp htj_attach) with ⟨pre_j, post_j, hitems_j⟩
+      rcases hlocalEdgeInAssembled i pre_i ti post_i q_i hitems_i hq_i' with
+        ⟨m, hm, hm_left, hm_right⟩
+      rcases hlocalEdgeInAssembled j pre_j tj post_j q_j hitems_j hq_j' with
+        ⟨n, hn, hn_left, hn_right⟩
+      have hmΓ : m + 1 < (Gamma i).vertices.length := by
+        simpa [(hGamma_spec i).1] using hm
+      have hnΓ : n + 1 < (Gamma j).vertices.length := by
+        simpa [(hGamma_spec j).1] using hn
+      refine ⟨m, n, hmΓ, hnΓ, ?_, ?_, ?_⟩
+      · have hpseg_i' :
+            p ∈ segment ℝ (assembledVertices i)[m] (assembledVertices i)[m + 1] := by
+          simpa [hm_left, hm_right, hlocalArc_i] using hpseg_i
+        simpa [(hGamma_spec i).1] using hpseg_i'
+      · have hpseg_j' :
+            p ∈ segment ℝ (assembledVertices j)[n] (assembledVertices j)[n + 1] := by
+          simpa [hn_left, hn_right, hlocalArc_j] using hpseg_j
+        simpa [(hGamma_spec j).1] using hpseg_j'
+      · intro hscalar
+        apply hnonscalar
+        rcases hscalar with ⟨t, ht⟩
+        refine ⟨t, ?_⟩
+        have ht_assembled :
+            (assembledVertices j)[n + 1] - (assembledVertices j)[n] =
+              t • ((assembledVertices i)[m + 1] - (assembledVertices i)[m]) := by
+          simpa [(hGamma_spec i).1, (hGamma_spec j).1] using ht
+        simpa [hm_left, hm_right, hn_left, hn_right, hlocalArc_i, hlocalArc_j]
+          using ht_assembled
   refine ⟨Gamma, ?_, ?_, ?_, ?_, ?_⟩
   · intro i
     exact ⟨(hGamma_spec i).2.1,
