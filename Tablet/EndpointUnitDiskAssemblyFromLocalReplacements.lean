@@ -4297,6 +4297,65 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
           simpa [(hGamma_spec i).1, (hGamma_spec j).1] using ht
         simpa [hm_left, hm_right, hn_left, hn_right, hlocalArc_i, hlocalArc_j]
           using ht_assembled
+  have hnoTriple :
+      ∀ ⦃i j k : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        i ≠ j → i ≠ k → j ≠ k →
+          p ∈ (Gamma i).relativeInterior →
+            p ∈ (Gamma j).relativeInterior →
+              p ∈ (Gamma k).relativeInterior → False := by
+    intro i j k p hij hik hjk hpi hpj hpk
+    rcases hsharedPointRoles hij hpi hpj with hij_outside | hij_local
+    · rcases hsharedPointRoles hik hpi hpk with hik_outside | hik_local
+      · have hp_unit :
+            p ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
+          (hGamma_spec i).2.2.2.2.2.2 hpi
+        rcases htripleCovered (p := p) (i := i) (j := j) (k := k)
+            hp_unit hij hik hjk hij_outside.1.1 hij_outside.2.1
+            hik_outside.2.1 with
+          ⟨z, hzT, hpz⟩
+        exact hij_outside.1.2 z hzT hpz
+      · rcases hik_local with ⟨z, ii, kk, _hii, _hkk, _hpii, hpkk⟩
+        have hp_ball :
+            p ∈ Metric.ball z.1 (r z.1) :=
+          ((hlocalAtCenter_spec z).2.1 kk).2.2.2 hpkk
+        have hp_closed :
+            p ∈ Metric.closedBall z.1 (r z.1) :=
+          Metric.ball_subset_closedBall hp_ball
+        exact hij_outside.1.2 z.1 z.2 hp_closed
+    · rcases hsharedPointRoles hik hpi hpk with hik_outside | hik_local
+      · rcases hij_local with ⟨z, ii, jj, _hii, _hjj, hpii, _hpjj⟩
+        have hp_ball :
+            p ∈ Metric.ball z.1 (r z.1) :=
+          ((hlocalAtCenter_spec z).2.1 ii).2.2.2 hpii
+        have hp_closed :
+            p ∈ Metric.closedBall z.1 (r z.1) :=
+          Metric.ball_subset_closedBall hp_ball
+        exact hik_outside.1.2 z.1 z.2 hp_closed
+      · rcases hij_local with ⟨z, ii, jj, hii, hjj, hpii, hpjj⟩
+        rcases hik_local with ⟨w, ii', kk, hii', hkk, hpii', hpkk⟩
+        have hzw_val : z.1 = w.1 :=
+          hlocalSameCenter z.2 w.2
+            ((hlocalAtCenter_spec z).2.1 ii).2.2.1
+            ((hlocalAtCenter_spec w).2.1 ii').2.2.1
+            hpii hpii'
+        have hzw : z = w := Subtype.ext hzw_val
+        subst w
+        have hii_ne_jj : ii ≠ jj := by
+          intro h
+          apply hij
+          have hval : ii.1 = jj.1 := congrArg Subtype.val h
+          rwa [hii, hjj] at hval
+        have hii_ne_kk : ii ≠ kk := by
+          intro h
+          apply hik
+          have hval : ii.1 = kk.1 := congrArg Subtype.val h
+          rwa [hii, hkk] at hval
+        have hjj_ne_kk : jj ≠ kk := by
+          intro h
+          apply hjk
+          have hval : jj.1 = kk.1 := congrArg Subtype.val h
+          rwa [hjj, hkk] at hval
+        exact hlocalNoTripleAtCenter z hii_ne_jj hii_ne_kk hjj_ne_kk hpii hpjj hpkk
   refine ⟨Gamma, ?_, ?_, ?_, ?_, ?_⟩
   · intro i
     exact ⟨(hGamma_spec i).2.1,
@@ -4304,6 +4363,6 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
       (hGamma_spec i).2.2.2.2.2.1,
       (hGamma_spec i).2.2.2.2.2.2⟩
   · sorry
-  · sorry
+  · exact hnoTriple
   · exact hsharedPointTransverse
   · exact hsharedPointUnique
