@@ -1,0 +1,39 @@
+\begin{helper}[Finite control-boundary points on the original arcs]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and let \(C\) be a control-disk datum for \(D\).  Then there exists a
+boundary-point datum for \((D,C)\) in the sense of
+\(\noderef{PolygonalReplacementBoundaryPointData}\).
+\end{helper}
+\begin{proof}
+Use the following finite index set.  Its first summand consists of all
+incident vertex-edge pairs \((v,e)\) with \(v\in e\).  Its second summand
+consists of all triples \((x,e,\varepsilon)\), where \(x\) is a recorded
+intersection point of \(D\), \(x\) lies in the relative interior of \(e\), and
+\(\varepsilon\in\{0,1\}\).  This set is finite because \(V\), the edge set of
+\(G\), the recorded intersection set of \(D\), and \(\{0,1\}\) are finite.
+
+For an index \((v,e)\) in the first summand, assign owner \(e\).  The
+vertex-boundary-uniqueness field of the control-disk datum
+\(\noderef{PolygonalReplacementControlDiskData}\) gives a unique point of
+\(\partial B(v,C.\mathrm{vertexRadius}(v))\) on the carrier of \(e\); assign
+that point to the index.  Thus the assigned point lies on the required
+vertex-control boundary and on its owner edge.  If any other point \(p\) lies
+on the same boundary circle and on the carrier of \(e\), uniqueness in
+\(\noderef{PolygonalReplacementControlDiskData}\) forces \(p\) to be exactly
+the assigned point.
+
+For an index \((x,e,\varepsilon)\) in the second summand, again assign owner
+\(e\).  The intersection-boundary-two-points field of
+\(\noderef{PolygonalReplacementControlDiskData}\), applied to the hypothesis
+\(x\in D.\mathrm{edgeRelativeInterior}(e)\), gives two distinct points
+\(a\) and \(b\) on
+\(\partial B(x,C.\mathrm{intersectionRadius}(x))\cap
+D.\mathrm{edgeCarrier}(e)\), and says that every point of this intersection is
+equal to \(a\) or to \(b\).  Assign \(a\) to the \(\varepsilon=0\) index and
+\(b\) to the \(\varepsilon=1\) index.  The same cited field gives their
+boundary membership, their distinctness, and the asserted two-point
+exhaustion property.
+
+The owner, point, vertex-index, and intersection-index maps just described
+satisfy each field of the boundary-point datum, so such a datum exists.
+\end{proof}

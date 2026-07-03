@@ -115,6 +115,8 @@
 | PolygonalPathIntersectionMultiplicity | definition | - | closed |
 | PolygonalPathMultiplicityCyclicPresentation | proof | - | open |
 | PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | open |
+| PolygonalReplacementBoundaryPointData | definition | - | closed |
+| PolygonalReplacementBoundaryPointDataExists | proof | Finite control-boundary points on the original arcs | closed |
 | PolygonalReplacementControlCenterDisks | proof | Pairwise disjoint disks around control centers | closed |
 | PolygonalReplacementControlDiskData | definition | Control disks for a geometric-arc drawing | closed |
 | PolygonalReplacementControlDisks | proof | Existence of control disks for geometric-arc replacement | closed |
@@ -163,4 +165,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 109/158 closed
+**Summary:** 111/160 closed
