@@ -15,7 +15,7 @@ import Tablet.EndpointUnitDiskAlternatingVertexListNodup
 import Tablet.EndpointUnitDiskOrderedGapDiskIntersections
 import Tablet.EndpointUnitDiskChordGapCutDiskIntersections
 
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 8000000
 
 open Classical
 noncomputable section
@@ -2109,7 +2109,300 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
                       (hcenterOfParam_T i t_n) hcenter_ne))
                     hp_closed_m hp_closed_n))
           · rcases hroles_n with hbridge_n | hterminal_n
-            · sorry
+            · rcases hlocal_m with
+                ⟨pre_m, t_m, post_m, q_m, hq_m, hitems_m,
+                  hleft_m, hright_m⟩
+              rcases hbridge_n with
+                ⟨pre_n, t1_n, t2_n, post_n, X_n, Y_n, hitems_n,
+                  hlast_n, hhead_n, hleft_n, hright_n⟩
+              exact hinter_of_forall_eq_right (by
+                intro p hp_local hp_bridge
+                have hp_local' :
+                    p ∈ segment ℝ (localArcAtParam i t_m).vertices[q_m]
+                        (localArcAtParam i t_m).vertices[q_m + 1] := by
+                  simpa [hleft_m, hright_m] using hp_local
+                have hp_carrier :
+                    p ∈ (localArcAtParam i t_m).carrier := by
+                  rw [(localArcAtParam i t_m).carrier_eq]
+                  exact ⟨q_m, hq_m, hp_local'⟩
+                have hlast_exit_n :
+                    (localArcAtParam i t1_n).vertices.getLast? =
+                      some (exitPoint i t1_n) := by
+                  have htarget := (localArcAtParam i t1_n).target_eq_last
+                  rw [(hlocalArcAtParam_props i t1_n).2.1] at htarget
+                  exact htarget
+                have hX_n : X_n = exitPoint i t1_n := by
+                  exact (Option.some.inj (hlast_exit_n.symm.trans hlast_n)).symm
+                have hhead_entry_n :
+                    (localArcAtParam i t2_n).vertices.head? =
+                      some (entryPoint i t2_n) := by
+                  have hsource := (localArcAtParam i t2_n).source_eq_head
+                  rw [(hlocalArcAtParam_props i t2_n).1] at hsource
+                  exact hsource
+                have hY_n : Y_n = entryPoint i t2_n := by
+                  exact (Option.some.inj (hhead_entry_n.symm.trans hhead_n)).symm
+                have hp_bridge_gap :
+                    p ∈ segment ℝ (exitPoint i t1_n) (entryPoint i t2_n) := by
+                  simpa [hleft_n, hright_n, hX_n, hY_n] using hp_bridge
+                have hpair_bridge := hattach_pairwise_lt
+                rw [hitems_n] at hpair_bridge
+                have htail_pair :
+                    (t1_n :: t2_n :: post_n).Pairwise
+                      (fun u v : {t : ℝ // t ∈ centerParams i} => u.1 < v.1) :=
+                  (List.pairwise_append.1 hpair_bridge).2.1
+                have ht12 : t1_n.1 < t2_n.1 :=
+                  (List.pairwise_cons.1 htail_pair).1 t2_n (by simp)
+                rcases hentryExitParameters i t1_n with
+                  ⟨⟨e1, he1_pos, he1_lt_t1, hentry1⟩,
+                    ⟨x1, ht1_lt_x1, hx1_lt_one, hexit1⟩⟩
+                rcases hentryExitParameters i t2_n with
+                  ⟨⟨e2, he2_pos, he2_lt_t2, hentry2⟩,
+                    ⟨x2, ht2_lt_x2, hx2_lt_one, hexit2⟩⟩
+                rcases horderedCutSeparation i t1_n t2_n ht12 with
+                  ⟨sExit, sEntry, _ht1_sExit, hsExitEntry, _hsEntry_t2,
+                    hexit_order, hentry_order⟩
+                let f : ℝ →ᵃ[ℝ] EuclideanSpace ℝ (Fin 2) :=
+                  AffineMap.lineMap (a i) (b i)
+                have hf : Function.Injective f :=
+                  AffineMap.lineMap_injective (k := ℝ) (hendpoint_ne i)
+                have hx1_eq : x1 = sExit := by
+                  exact hf (by rw [← hexit1, ← hexit_order])
+                have he2_eq : e2 = sEntry := by
+                  exact hf (by rw [← hentry2, ← hentry_order])
+                have hx1_lt_e2 : x1 < e2 := by
+                  linarith
+                have ht_m_attach : t_m ∈ (centerParams i).attach := by
+                  rw [hitems_m]
+                  simp
+                have ht_cases :
+                    t_m ∈ pre_n ∨ t_m = t1_n ∨ t_m = t2_n ∨ t_m ∈ post_n := by
+                  have ht_mem : t_m ∈ pre_n ++ t1_n :: t2_n :: post_n := by
+                    simpa [hitems_n] using ht_m_attach
+                  simpa [List.mem_append, List.mem_cons] using ht_mem
+                rcases ht_cases with ht_pre | ht_cases
+                · have ht_m_lt_t1 : t_m.1 < t1_n.1 :=
+                    (List.pairwise_append.1 hpair_bridge).2.2
+                      t_m ht_pre t1_n (by simp)
+                  rcases hentryExitParameters i t_m with
+                    ⟨⟨e_m, he_m_pos, he_m_lt_t_m, hentry_m⟩,
+                      ⟨x_m, ht_m_lt_x_m, hx_m_lt_one, hexit_m⟩⟩
+                  rcases horderedCutSeparation i t_m t1_n ht_m_lt_t1 with
+                    ⟨sExit', sEntry', _ht_m_sExit', hsExitEntry',
+                      _hsEntry_t1, hexit_order', hentry_order'⟩
+                  have hx_m_eq : x_m = sExit' := by
+                    exact hf (by rw [← hexit_m, ← hexit_order'])
+                  have he1_eq : e1 = sEntry' := by
+                    exact hf (by rw [← hentry1, ← hentry_order'])
+                  have hx_m_lt_x1 : x_m < x1 := by
+                    linarith
+                  have hpseg_param :
+                      p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) x1)
+                          (AffineMap.lineMap (a i) (b i) e2) := by
+                    simpa [f, hexit1, hentry2] using hp_bridge_gap
+                  exact False.elim
+                    ((hchordGapLocalCarrierPosition i t_m
+                      (α := x1) (β := e2) (e := e_m) (x := x_m)
+                      hentry_m hexit_m (by linarith) hx1_lt_e2.le
+                      (by linarith) (by linarith)).2.2.1
+                        hpseg_param hp_carrier hx_m_lt_x1)
+                rcases ht_cases with ht_eq1 | ht_cases
+                · subst t_m
+                  have hp_eq_exit :
+                      p = exitPoint i t1_n :=
+                    (horderedOutsideGapMeetsNeighboringLocalCarriersOnly
+                      i t1_n t2_n ht12).1 hp_bridge_gap hp_carrier
+                  have hlast_exit :
+                      (localArcAtParam i t1_n).vertices.getLast? =
+                        some (exitPoint i t1_n) := by
+                    have htarget := (localArcAtParam i t1_n).target_eq_last
+                    rw [(hlocalArcAtParam_props i t1_n).2.1] at htarget
+                    exact htarget
+                  by_cases hq_last :
+                      q_m + 1 = (localArcAtParam i t1_n).vertices.length - 1
+                  · have hlast_get :
+                        (localArcAtParam i t1_n).vertices.getLast? =
+                          some ((localArcAtParam i t1_n).vertices[q_m + 1]) := by
+                      rw [List.getLast?_eq_getElem?]
+                      rw [show (localArcAtParam i t1_n).vertices.length - 1 =
+                          q_m + 1 by omega]
+                      rw [List.getElem?_eq_getElem hq_m]
+                    have hright_exit :
+                        (localArcAtParam i t1_n).vertices[q_m + 1] =
+                          exitPoint i t1_n :=
+                      Option.some.inj (hlast_get.symm.trans hlast_exit)
+                    calc
+                      p = exitPoint i t1_n := hp_eq_exit
+                      _ = (localArcAtParam i t1_n).vertices[q_m + 1] :=
+                        hright_exit.symm
+                      _ = (assembledVertices i)[m + 1] := by
+                        simpa using hright_m.symm
+                  · have hlast_index :
+                        (localArcAtParam i t1_n).vertices.length - 1 <
+                          (localArcAtParam i t1_n).vertices.length := by
+                      have hlen := (localArcAtParam i t1_n).length_ge_two
+                      omega
+                    have hlast_get :
+                        (localArcAtParam i t1_n).vertices.getLast? =
+                          some (((localArcAtParam i t1_n).vertices)[
+                            (localArcAtParam i t1_n).vertices.length - 1]) := by
+                      rw [List.getLast?_eq_getElem?]
+                      rw [List.getElem?_eq_getElem hlast_index]
+                    have hlast_value :
+                        ((localArcAtParam i t1_n).vertices)[
+                            (localArcAtParam i t1_n).vertices.length - 1] =
+                          exitPoint i t1_n :=
+                      Option.some.inj (hlast_get.symm.trans hlast_exit)
+                    have hleft_ne :
+                        (localArcAtParam i t1_n).vertices[q_m] ≠
+                          exitPoint i t1_n := by
+                      intro hEq
+                      have hval :
+                          (localArcAtParam i t1_n).vertices[q_m] =
+                            ((localArcAtParam i t1_n).vertices)[
+                              (localArcAtParam i t1_n).vertices.length - 1] := by
+                        rw [hEq, hlast_value]
+                      have hidx :=
+                        ((localArcAtParam i t1_n).simple_vertices.getElem_inj_iff).1 hval
+                      omega
+                    have hright_ne :
+                        (localArcAtParam i t1_n).vertices[q_m + 1] ≠
+                          exitPoint i t1_n := by
+                      intro hEq
+                      have hval :
+                          (localArcAtParam i t1_n).vertices[q_m + 1] =
+                            ((localArcAtParam i t1_n).vertices)[
+                              (localArcAtParam i t1_n).vertices.length - 1] := by
+                        rw [hEq, hlast_value]
+                      have hidx :=
+                        ((localArcAtParam i t1_n).simple_vertices.getElem_inj_iff).1 hval
+                      omega
+                    have hpseg_exit :
+                        exitPoint i t1_n ∈
+                          segment ℝ (localArcAtParam i t1_n).vertices[q_m]
+                            (localArcAtParam i t1_n).vertices[q_m + 1] := by
+                      simpa [hp_eq_exit] using hp_local'
+                    have hpopen_exit :
+                        exitPoint i t1_n ∈
+                          openSegment ℝ (localArcAtParam i t1_n).vertices[q_m]
+                            (localArcAtParam i t1_n).vertices[q_m + 1] :=
+                      mem_openSegment_of_ne_left_right (𝕜 := ℝ)
+                        hleft_ne hright_ne hpseg_exit
+                    have hpopen_last :
+                        ((localArcAtParam i t1_n).vertices)[
+                            (localArcAtParam i t1_n).vertices.length - 1] ∈
+                          openSegment ℝ (localArcAtParam i t1_n).vertices[q_m]
+                            (localArcAtParam i t1_n).vertices[q_m + 1] := by
+                      simpa [hlast_value] using hpopen_exit
+                    exact False.elim
+                      ((localArcAtParam i t1_n).vertices_avoid_nonincident_interiors
+                        hq_m hlast_index (by omega) (by omega) hpopen_last)
+                rcases ht_cases with ht_eq2 | ht_post
+                · subst t_m
+                  have hp_eq_entry :
+                      p = entryPoint i t2_n :=
+                    (horderedOutsideGapMeetsNeighboringLocalCarriersOnly
+                      i t1_n t2_n ht12).2 hp_bridge_gap hp_carrier
+                  have hhead_entry :
+                      (localArcAtParam i t2_n).vertices.head? =
+                        some (entryPoint i t2_n) := by
+                    have hsource := (localArcAtParam i t2_n).source_eq_head
+                    rw [(hlocalArcAtParam_props i t2_n).1] at hsource
+                    exact hsource
+                  have hfirst_index :
+                      0 < (localArcAtParam i t2_n).vertices.length := by
+                    have hlen := (localArcAtParam i t2_n).length_ge_two
+                    omega
+                  have hfirst_get :
+                      (localArcAtParam i t2_n).vertices.head? =
+                        some ((localArcAtParam i t2_n).vertices[0]) := by
+                    rw [List.head?_eq_getElem?]
+                    rw [List.getElem?_eq_getElem hfirst_index]
+                  have hfirst_value :
+                      (localArcAtParam i t2_n).vertices[0] =
+                        entryPoint i t2_n :=
+                    Option.some.inj (hfirst_get.symm.trans hhead_entry)
+                  by_cases hq_zero : q_m = 0
+                  · have hval :
+                        (assembledVertices i)[m] =
+                          (assembledVertices i)[n + 1] := by
+                      rw [hleft_m, hright_n, hY_n]
+                      simpa [hq_zero, hfirst_value]
+                    have hm_lt : m < (assembledVertices i).length :=
+                      Nat.lt_trans (Nat.lt_succ_self m) hm
+                    have hidx :=
+                      ((hassembledVertices_nodup i).getElem_inj_iff).1 hval
+                    exact False.elim (by omega)
+                  · have hleft_ne :
+                        (localArcAtParam i t2_n).vertices[q_m] ≠
+                          entryPoint i t2_n := by
+                      intro hEq
+                      have hval :
+                          (localArcAtParam i t2_n).vertices[q_m] =
+                            (localArcAtParam i t2_n).vertices[0] := by
+                        rw [hEq, hfirst_value]
+                      have hq_left :
+                          q_m < (localArcAtParam i t2_n).vertices.length :=
+                        Nat.lt_trans (Nat.lt_succ_self q_m) hq_m
+                      have hidx :=
+                        ((localArcAtParam i t2_n).simple_vertices.getElem_inj_iff).1 hval
+                      exact hq_zero hidx
+                    have hright_ne :
+                        (localArcAtParam i t2_n).vertices[q_m + 1] ≠
+                          entryPoint i t2_n := by
+                      intro hEq
+                      have hval :
+                          (localArcAtParam i t2_n).vertices[q_m + 1] =
+                            (localArcAtParam i t2_n).vertices[0] := by
+                        rw [hEq, hfirst_value]
+                      have hidx :=
+                        ((localArcAtParam i t2_n).simple_vertices.getElem_inj_iff).1 hval
+                      omega
+                    have hpseg_entry :
+                        entryPoint i t2_n ∈
+                          segment ℝ (localArcAtParam i t2_n).vertices[q_m]
+                            (localArcAtParam i t2_n).vertices[q_m + 1] := by
+                      simpa [hp_eq_entry] using hp_local'
+                    have hpopen_entry :
+                        entryPoint i t2_n ∈
+                          openSegment ℝ (localArcAtParam i t2_n).vertices[q_m]
+                            (localArcAtParam i t2_n).vertices[q_m + 1] :=
+                      mem_openSegment_of_ne_left_right (𝕜 := ℝ)
+                        hleft_ne hright_ne hpseg_entry
+                    have hpopen_first :
+                        (localArcAtParam i t2_n).vertices[0] ∈
+                          openSegment ℝ (localArcAtParam i t2_n).vertices[q_m]
+                            (localArcAtParam i t2_n).vertices[q_m + 1] := by
+                      simpa [hfirst_value] using hpopen_entry
+                    exact False.elim
+                      ((localArcAtParam i t2_n).vertices_avoid_nonincident_interiors
+                        hq_m hfirst_index (by omega) (by omega) hpopen_first)
+                · have hprefix_pair :
+                    ((pre_n ++ [t1_n, t2_n]) ++ post_n).Pairwise
+                      (fun u v : {t : ℝ // t ∈ centerParams i} => u.1 < v.1) := by
+                    simpa [List.append_assoc] using hpair_bridge
+                  have ht2_lt_tm : t2_n.1 < t_m.1 :=
+                    (List.pairwise_append.1 hprefix_pair).2.2
+                      t2_n (by simp) t_m ht_post
+                  rcases hentryExitParameters i t_m with
+                    ⟨⟨e_m, he_m_pos, he_m_lt_t_m, hentry_m⟩,
+                      ⟨x_m, ht_m_lt_x_m, hx_m_lt_one, hexit_m⟩⟩
+                  rcases horderedCutSeparation i t2_n t_m ht2_lt_tm with
+                    ⟨sExit', sEntry', _ht2_sExit', hsExitEntry',
+                      _hsEntry_tm, _hexit_order', hentry_order'⟩
+                  have he_m_eq : e_m = sEntry' := by
+                    exact hf (by rw [← hentry_m, ← hentry_order'])
+                  have he2_lt_e_m : e2 < e_m := by
+                    linarith
+                  have hpseg_param :
+                      p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) x1)
+                          (AffineMap.lineMap (a i) (b i) e2) := by
+                    simpa [f, hexit1, hentry2] using hp_bridge_gap
+                  exact False.elim
+                    ((hchordGapLocalCarrierPosition i t_m
+                      (α := x1) (β := e2) (e := e_m) (x := x_m)
+                      hentry_m hexit_m (by linarith) hx1_lt_e2.le
+                      (by linarith) (by linarith)).1
+                        hpseg_param hp_carrier he2_lt_e_m))
             · rcases hlocal_m with
                 ⟨pre_m, t_m, post_m, q_m, hq_m, hitems_m,
                   hleft_m, hright_m⟩
@@ -2278,9 +2571,476 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
               have hn0 : n = 0 := hinitialIndexZero hn hinitial_n
               omega)
           · rcases hroles_n with hlocal_n | hroles_n
-            · sorry
+            · rcases hbridge_m with
+                ⟨pre_m, t1_m, t2_m, post_m, X_m, Y_m, hitems_m,
+                  hlast_m, hhead_m, hleft_m, hright_m⟩
+              rcases hlocal_n with
+                ⟨pre_n, t_n, post_n, q_n, hq_n, hitems_n,
+                  hleft_n, hright_n⟩
+              exact hinter_of_forall_eq_right (by
+                intro p hp_bridge hp_local
+                have hlast_exit_m :
+                    (localArcAtParam i t1_m).vertices.getLast? =
+                      some (exitPoint i t1_m) := by
+                  have htarget := (localArcAtParam i t1_m).target_eq_last
+                  rw [(hlocalArcAtParam_props i t1_m).2.1] at htarget
+                  exact htarget
+                have hX_m : X_m = exitPoint i t1_m := by
+                  exact (Option.some.inj (hlast_exit_m.symm.trans hlast_m)).symm
+                have hhead_entry_m :
+                    (localArcAtParam i t2_m).vertices.head? =
+                      some (entryPoint i t2_m) := by
+                  have hsource := (localArcAtParam i t2_m).source_eq_head
+                  rw [(hlocalArcAtParam_props i t2_m).1] at hsource
+                  exact hsource
+                have hY_m : Y_m = entryPoint i t2_m := by
+                  exact (Option.some.inj (hhead_entry_m.symm.trans hhead_m)).symm
+                have hp_bridge_gap :
+                    p ∈ segment ℝ (exitPoint i t1_m) (entryPoint i t2_m) := by
+                  simpa [hleft_m, hright_m, hX_m, hY_m] using hp_bridge
+                have hp_local' :
+                    p ∈ segment ℝ (localArcAtParam i t_n).vertices[q_n]
+                        (localArcAtParam i t_n).vertices[q_n + 1] := by
+                  simpa [hleft_n, hright_n] using hp_local
+                have hp_carrier :
+                    p ∈ (localArcAtParam i t_n).carrier := by
+                  rw [(localArcAtParam i t_n).carrier_eq]
+                  exact ⟨q_n, hq_n, hp_local'⟩
+                have hpair_bridge := hattach_pairwise_lt
+                rw [hitems_m] at hpair_bridge
+                have htail_pair :
+                    (t1_m :: t2_m :: post_m).Pairwise
+                      (fun u v : {t : ℝ // t ∈ centerParams i} => u.1 < v.1) :=
+                  (List.pairwise_append.1 hpair_bridge).2.1
+                have ht12 : t1_m.1 < t2_m.1 :=
+                  (List.pairwise_cons.1 htail_pair).1 t2_m (by simp)
+                rcases hentryExitParameters i t1_m with
+                  ⟨⟨e1, he1_pos, he1_lt_t1, hentry1⟩,
+                    ⟨x1, ht1_lt_x1, hx1_lt_one, hexit1⟩⟩
+                rcases hentryExitParameters i t2_m with
+                  ⟨⟨e2, he2_pos, he2_lt_t2, hentry2⟩,
+                    ⟨x2, ht2_lt_x2, hx2_lt_one, hexit2⟩⟩
+                rcases horderedCutSeparation i t1_m t2_m ht12 with
+                  ⟨sExit, sEntry, _ht1_sExit, hsExitEntry, _hsEntry_t2,
+                    hexit_order, hentry_order⟩
+                let f : ℝ →ᵃ[ℝ] EuclideanSpace ℝ (Fin 2) :=
+                  AffineMap.lineMap (a i) (b i)
+                have hf : Function.Injective f :=
+                  AffineMap.lineMap_injective (k := ℝ) (hendpoint_ne i)
+                have hx1_eq : x1 = sExit := by
+                  exact hf (by rw [← hexit1, ← hexit_order])
+                have he2_eq : e2 = sEntry := by
+                  exact hf (by rw [← hentry2, ← hentry_order])
+                have hx1_lt_e2 : x1 < e2 := by
+                  linarith
+                have ht_n_attach : t_n ∈ (centerParams i).attach := by
+                  rw [hitems_n]
+                  simp
+                have ht_cases :
+                    t_n ∈ pre_m ∨ t_n = t1_m ∨ t_n = t2_m ∨ t_n ∈ post_m := by
+                  have ht_mem : t_n ∈ pre_m ++ t1_m :: t2_m :: post_m := by
+                    simpa [hitems_m] using ht_n_attach
+                  simpa [List.mem_append, List.mem_cons] using ht_mem
+                rcases ht_cases with ht_pre | ht_cases
+                · have ht_n_lt_t1 : t_n.1 < t1_m.1 :=
+                    (List.pairwise_append.1 hpair_bridge).2.2
+                      t_n ht_pre t1_m (by simp)
+                  rcases hentryExitParameters i t_n with
+                    ⟨⟨e_n, he_n_pos, he_n_lt_t_n, hentry_n⟩,
+                      ⟨x_n, ht_n_lt_x_n, hx_n_lt_one, hexit_n⟩⟩
+                  rcases horderedCutSeparation i t_n t1_m ht_n_lt_t1 with
+                    ⟨sExit', sEntry', _ht_n_sExit', hsExitEntry',
+                      _hsEntry_t1, hexit_order', hentry_order'⟩
+                  have hx_n_eq : x_n = sExit' := by
+                    exact hf (by rw [← hexit_n, ← hexit_order'])
+                  have he1_eq : e1 = sEntry' := by
+                    exact hf (by rw [← hentry1, ← hentry_order'])
+                  have hx_n_lt_x1 : x_n < x1 := by
+                    linarith
+                  have hpseg_param :
+                      p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) x1)
+                          (AffineMap.lineMap (a i) (b i) e2) := by
+                    simpa [f, hexit1, hentry2] using hp_bridge_gap
+                  exact False.elim
+                    ((hchordGapLocalCarrierPosition i t_n
+                      (α := x1) (β := e2) (e := e_n) (x := x_n)
+                      hentry_n hexit_n (by linarith) hx1_lt_e2.le
+                      (by linarith) (by linarith)).2.2.1
+                        hpseg_param hp_carrier hx_n_lt_x1)
+                rcases ht_cases with ht_eq1 | ht_cases
+                · subst t_n
+                  have hp_eq_exit :
+                      p = exitPoint i t1_m :=
+                    (horderedOutsideGapMeetsNeighboringLocalCarriersOnly
+                      i t1_m t2_m ht12).1 hp_bridge_gap hp_carrier
+                  have hlast_exit :
+                      (localArcAtParam i t1_m).vertices.getLast? =
+                        some (exitPoint i t1_m) := by
+                    have htarget := (localArcAtParam i t1_m).target_eq_last
+                    rw [(hlocalArcAtParam_props i t1_m).2.1] at htarget
+                    exact htarget
+                  by_cases hq_last :
+                      q_n + 1 = (localArcAtParam i t1_m).vertices.length - 1
+                  · have hlast_get :
+                        (localArcAtParam i t1_m).vertices.getLast? =
+                          some ((localArcAtParam i t1_m).vertices[q_n + 1]) := by
+                      rw [List.getLast?_eq_getElem?]
+                      rw [show (localArcAtParam i t1_m).vertices.length - 1 =
+                          q_n + 1 by omega]
+                      rw [List.getElem?_eq_getElem hq_n]
+                    have hright_exit :
+                        (localArcAtParam i t1_m).vertices[q_n + 1] =
+                          exitPoint i t1_m :=
+                      Option.some.inj (hlast_get.symm.trans hlast_exit)
+                    have hval :
+                        (assembledVertices i)[n + 1] =
+                          (assembledVertices i)[m] := by
+                      rw [hright_n, hleft_m, hX_m]
+                      exact hright_exit
+                    have hidx :=
+                      ((hassembledVertices_nodup i).getElem_inj_iff).1 hval
+                    exact False.elim (by omega)
+                  · have hlast_index :
+                        (localArcAtParam i t1_m).vertices.length - 1 <
+                          (localArcAtParam i t1_m).vertices.length := by
+                      have hlen := (localArcAtParam i t1_m).length_ge_two
+                      omega
+                    have hlast_get :
+                        (localArcAtParam i t1_m).vertices.getLast? =
+                          some (((localArcAtParam i t1_m).vertices)[
+                            (localArcAtParam i t1_m).vertices.length - 1]) := by
+                      rw [List.getLast?_eq_getElem?]
+                      rw [List.getElem?_eq_getElem hlast_index]
+                    have hlast_value :
+                        ((localArcAtParam i t1_m).vertices)[
+                            (localArcAtParam i t1_m).vertices.length - 1] =
+                          exitPoint i t1_m :=
+                      Option.some.inj (hlast_get.symm.trans hlast_exit)
+                    have hleft_ne :
+                        (localArcAtParam i t1_m).vertices[q_n] ≠
+                          exitPoint i t1_m := by
+                      intro hEq
+                      have hval :
+                          (localArcAtParam i t1_m).vertices[q_n] =
+                            ((localArcAtParam i t1_m).vertices)[
+                              (localArcAtParam i t1_m).vertices.length - 1] := by
+                        rw [hEq, hlast_value]
+                      have hidx :=
+                        ((localArcAtParam i t1_m).simple_vertices.getElem_inj_iff).1 hval
+                      omega
+                    have hright_ne :
+                        (localArcAtParam i t1_m).vertices[q_n + 1] ≠
+                          exitPoint i t1_m := by
+                      intro hEq
+                      have hval :
+                          (localArcAtParam i t1_m).vertices[q_n + 1] =
+                            ((localArcAtParam i t1_m).vertices)[
+                              (localArcAtParam i t1_m).vertices.length - 1] := by
+                        rw [hEq, hlast_value]
+                      have hidx :=
+                        ((localArcAtParam i t1_m).simple_vertices.getElem_inj_iff).1 hval
+                      omega
+                    have hpseg_exit :
+                        exitPoint i t1_m ∈
+                          segment ℝ (localArcAtParam i t1_m).vertices[q_n]
+                            (localArcAtParam i t1_m).vertices[q_n + 1] := by
+                      simpa [hp_eq_exit] using hp_local'
+                    have hpopen_exit :
+                        exitPoint i t1_m ∈
+                          openSegment ℝ (localArcAtParam i t1_m).vertices[q_n]
+                            (localArcAtParam i t1_m).vertices[q_n + 1] :=
+                      mem_openSegment_of_ne_left_right (𝕜 := ℝ)
+                        hleft_ne hright_ne hpseg_exit
+                    have hpopen_last :
+                        ((localArcAtParam i t1_m).vertices)[
+                            (localArcAtParam i t1_m).vertices.length - 1] ∈
+                          openSegment ℝ (localArcAtParam i t1_m).vertices[q_n]
+                            (localArcAtParam i t1_m).vertices[q_n + 1] := by
+                      simpa [hlast_value] using hpopen_exit
+                    exact False.elim
+                      ((localArcAtParam i t1_m).vertices_avoid_nonincident_interiors
+                        hq_n hlast_index (by omega) (by omega) hpopen_last)
+                rcases ht_cases with ht_eq2 | ht_post
+                · subst t_n
+                  have hp_eq_entry :
+                      p = entryPoint i t2_m :=
+                    (horderedOutsideGapMeetsNeighboringLocalCarriersOnly
+                      i t1_m t2_m ht12).2 hp_bridge_gap hp_carrier
+                  calc
+                    p = entryPoint i t2_m := hp_eq_entry
+                    _ = Y_m := hY_m.symm
+                    _ = (assembledVertices i)[m + 1] := hright_m.symm
+                · have hprefix_pair :
+                    ((pre_m ++ [t1_m, t2_m]) ++ post_m).Pairwise
+                      (fun u v : {t : ℝ // t ∈ centerParams i} => u.1 < v.1) := by
+                    simpa [List.append_assoc] using hpair_bridge
+                  have ht2_lt_tn : t2_m.1 < t_n.1 :=
+                    (List.pairwise_append.1 hprefix_pair).2.2
+                      t2_m (by simp) t_n ht_post
+                  rcases hentryExitParameters i t_n with
+                    ⟨⟨e_n, he_n_pos, he_n_lt_t_n, hentry_n⟩,
+                      ⟨x_n, ht_n_lt_x_n, hx_n_lt_one, hexit_n⟩⟩
+                  rcases horderedCutSeparation i t2_m t_n ht2_lt_tn with
+                    ⟨sExit', sEntry', _ht2_sExit', hsExitEntry',
+                      _hsEntry_tn, _hexit_order', hentry_order'⟩
+                  have he_n_eq : e_n = sEntry' := by
+                    exact hf (by rw [← hentry_n, ← hentry_order'])
+                  have he2_lt_e_n : e2 < e_n := by
+                    linarith
+                  have hpseg_param :
+                      p ∈ segment ℝ (AffineMap.lineMap (a i) (b i) x1)
+                          (AffineMap.lineMap (a i) (b i) e2) := by
+                    simpa [f, hexit1, hentry2] using hp_bridge_gap
+                  exact False.elim
+                    ((hchordGapLocalCarrierPosition i t_n
+                      (α := x1) (β := e2) (e := e_n) (x := x_n)
+                      hentry_n hexit_n (by linarith) hx1_lt_e2.le
+                      (by linarith) (by linarith)).1
+                        hpseg_param hp_carrier he2_lt_e_n))
             · rcases hroles_n with hbridge_n | hterminal_n
-              · sorry
+              · rcases hbridge_m with
+                  ⟨pre_m, t1_m, t2_m, post_m, X_m, Y_m, hitems_m,
+                    hlast_m, hhead_m, hleft_m, hright_m⟩
+                rcases hbridge_n with
+                  ⟨pre_n, t1_n, t2_n, post_n, X_n, Y_n, hitems_n,
+                    hlast_n, hhead_n, hleft_n, hright_n⟩
+                have hlast_exit_m :
+                    (localArcAtParam i t1_m).vertices.getLast? =
+                      some (exitPoint i t1_m) := by
+                  have htarget := (localArcAtParam i t1_m).target_eq_last
+                  rw [(hlocalArcAtParam_props i t1_m).2.1] at htarget
+                  exact htarget
+                have hX_m : X_m = exitPoint i t1_m := by
+                  exact (Option.some.inj (hlast_exit_m.symm.trans hlast_m)).symm
+                have hhead_entry_m :
+                    (localArcAtParam i t2_m).vertices.head? =
+                      some (entryPoint i t2_m) := by
+                  have hsource := (localArcAtParam i t2_m).source_eq_head
+                  rw [(hlocalArcAtParam_props i t2_m).1] at hsource
+                  exact hsource
+                have hY_m : Y_m = entryPoint i t2_m := by
+                  exact (Option.some.inj (hhead_entry_m.symm.trans hhead_m)).symm
+                have hlast_exit_n :
+                    (localArcAtParam i t1_n).vertices.getLast? =
+                      some (exitPoint i t1_n) := by
+                  have htarget := (localArcAtParam i t1_n).target_eq_last
+                  rw [(hlocalArcAtParam_props i t1_n).2.1] at htarget
+                  exact htarget
+                have hX_n : X_n = exitPoint i t1_n := by
+                  exact (Option.some.inj (hlast_exit_n.symm.trans hlast_n)).symm
+                have hhead_entry_n :
+                    (localArcAtParam i t2_n).vertices.head? =
+                      some (entryPoint i t2_n) := by
+                  have hsource := (localArcAtParam i t2_n).source_eq_head
+                  rw [(hlocalArcAtParam_props i t2_n).1] at hsource
+                  exact hsource
+                have hY_n : Y_n = entryPoint i t2_n := by
+                  exact (Option.some.inj (hhead_entry_n.symm.trans hhead_n)).symm
+                have hpair_bridge_m := hattach_pairwise_lt
+                rw [hitems_m] at hpair_bridge_m
+                have htail_pair_m :
+                    (t1_m :: t2_m :: post_m).Pairwise
+                      (fun u v : {t : ℝ // t ∈ centerParams i} => u.1 < v.1) :=
+                  (List.pairwise_append.1 hpair_bridge_m).2.1
+                have ht12_m : t1_m.1 < t2_m.1 :=
+                  (List.pairwise_cons.1 htail_pair_m).1 t2_m (by simp)
+                have hpair_bridge_n := hattach_pairwise_lt
+                rw [hitems_n] at hpair_bridge_n
+                have htail_pair_n :
+                    (t1_n :: t2_n :: post_n).Pairwise
+                      (fun u v : {t : ℝ // t ∈ centerParams i} => u.1 < v.1) :=
+                  (List.pairwise_append.1 hpair_bridge_n).2.1
+                have ht12_n : t1_n.1 < t2_n.1 :=
+                  (List.pairwise_cons.1 htail_pair_n).1 t2_n (by simp)
+                rcases hentryExitParameters i t1_m with
+                  ⟨⟨e1_m, he1_m_pos, he1_m_lt_t1_m, hentry1_m⟩,
+                    ⟨x1_m, ht1_m_lt_x1_m, hx1_m_lt_one, hexit1_m⟩⟩
+                rcases hentryExitParameters i t2_m with
+                  ⟨⟨e2_m, he2_m_pos, he2_m_lt_t2_m, hentry2_m⟩,
+                    ⟨x2_m, ht2_m_lt_x2_m, hx2_m_lt_one, hexit2_m⟩⟩
+                rcases hentryExitParameters i t1_n with
+                  ⟨⟨e1_n, he1_n_pos, he1_n_lt_t1_n, hentry1_n⟩,
+                    ⟨x1_n, ht1_n_lt_x1_n, hx1_n_lt_one, hexit1_n⟩⟩
+                rcases hentryExitParameters i t2_n with
+                  ⟨⟨e2_n, he2_n_pos, he2_n_lt_t2_n, hentry2_n⟩,
+                    ⟨x2_n, ht2_n_lt_x2_n, hx2_n_lt_one, hexit2_n⟩⟩
+                rcases horderedCutSeparation i t1_m t2_m ht12_m with
+                  ⟨sExit_m, sEntry_m, _ht1_m_sExit, hsExitEntry_m,
+                    _hsEntry_t2_m, hexit_order_m, hentry_order_m⟩
+                rcases horderedCutSeparation i t1_n t2_n ht12_n with
+                  ⟨sExit_n, sEntry_n, _ht1_n_sExit, hsExitEntry_n,
+                    _hsEntry_t2_n, hexit_order_n, hentry_order_n⟩
+                let f : ℝ →ᵃ[ℝ] EuclideanSpace ℝ (Fin 2) :=
+                  AffineMap.lineMap (a i) (b i)
+                have hf : Function.Injective f :=
+                  AffineMap.lineMap_injective (k := ℝ) (hendpoint_ne i)
+                have hx1_m_eq : x1_m = sExit_m := by
+                  exact hf (by rw [← hexit1_m, ← hexit_order_m])
+                have he2_m_eq : e2_m = sEntry_m := by
+                  exact hf (by rw [← hentry2_m, ← hentry_order_m])
+                have hx1_m_lt_e2_m : x1_m < e2_m := by
+                  linarith
+                have hx1_n_eq : x1_n = sExit_n := by
+                  exact hf (by rw [← hexit1_n, ← hexit_order_n])
+                have he2_n_eq : e2_n = sEntry_n := by
+                  exact hf (by rw [← hentry2_n, ← hentry_order_n])
+                have hx1_n_lt_e2_n : x1_n < e2_n := by
+                  linarith
+                have ht1_n_attach : t1_n ∈ (centerParams i).attach := by
+                  rw [hitems_n]
+                  simp
+                have ht1_n_cases :
+                    t1_n ∈ pre_m ∨ t1_n = t1_m ∨ t1_n = t2_m ∨
+                      t1_n ∈ post_m := by
+                  have ht_mem : t1_n ∈ pre_m ++ t1_m :: t2_m :: post_m := by
+                    simpa [hitems_m] using ht1_n_attach
+                  simpa [List.mem_append, List.mem_cons] using ht_mem
+                exact hinter_of_forall_eq_right (by
+                  intro p hp_bridge_m hp_bridge_n
+                  have hp_bridge_m' :
+                      p ∈ segment ℝ (exitPoint i t1_m) (entryPoint i t2_m) := by
+                    simpa [hleft_m, hright_m, hX_m, hY_m] using hp_bridge_m
+                  have hp_bridge_n' :
+                      p ∈ segment ℝ (exitPoint i t1_n) (entryPoint i t2_n) := by
+                    simpa [hleft_n, hright_n, hX_n, hY_n] using hp_bridge_n
+                  rcases ht1_n_cases with ht1_n_pre | ht1_n_cases
+                  · have ht1_n_lt_t1_m : t1_n.1 < t1_m.1 :=
+                      (List.pairwise_append.1 hpair_bridge_m).2.2
+                        t1_n ht1_n_pre t1_m (by simp)
+                    have ht1_m_attach : t1_m ∈ (centerParams i).attach := by
+                      rw [hitems_m]
+                      simp
+                    have ht1_m_cases :
+                        t1_m ∈ pre_n ∨ t1_m = t1_n ∨ t1_m = t2_n ∨
+                          t1_m ∈ post_n := by
+                      have ht_mem : t1_m ∈ pre_n ++ t1_n :: t2_n :: post_n := by
+                        simpa [hitems_n] using ht1_m_attach
+                      simpa [List.mem_append, List.mem_cons] using ht_mem
+                    rcases ht1_m_cases with ht1_m_pre_n | ht1_m_cases
+                    · have ht1_m_lt_t1_n : t1_m.1 < t1_n.1 :=
+                        (List.pairwise_append.1 hpair_bridge_n).2.2
+                          t1_m ht1_m_pre_n t1_n (by simp)
+                      exact False.elim (by linarith)
+                    rcases ht1_m_cases with ht1_m_eq_t1_n | ht1_m_cases
+                    · have hvals : t1_m.1 = t1_n.1 := by
+                        simpa [ht1_m_eq_t1_n]
+                      exact False.elim (by linarith)
+                    rcases ht1_m_cases with ht1_m_eq_t2_n | ht1_m_post_n
+                    · subst t2_n
+                      have he2_n_lt_x1_m : e2_n < x1_m := by
+                        linarith
+                      have hdisjoint_bridge :
+                          segment ℝ (exitPoint i t1_n) (entryPoint i t1_m) ∩
+                              segment ℝ (exitPoint i t1_m) (entryPoint i t2_m) =
+                            (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+                        simpa [f, hexit1_n, hentry2_n, hexit1_m, hentry2_m] using
+                          (hlineSegmentInterSeparated i
+                            (α := x1_n) (β := e2_n) (γ := x1_m) (δ := e2_m)
+                            (le_of_lt hx1_n_lt_e2_n)
+                            (le_of_lt hx1_m_lt_e2_m) he2_n_lt_x1_m)
+                      have hp_empty :
+                          p ∈ (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+                        simpa [hdisjoint_bridge] using
+                          (show p ∈ segment ℝ (exitPoint i t1_n) (entryPoint i t1_m) ∩
+                              segment ℝ (exitPoint i t1_m) (entryPoint i t2_m) from
+                            ⟨by simpa using hp_bridge_n', hp_bridge_m'⟩)
+                      exact False.elim hp_empty
+                    · have htail2_pair_n :
+                          (t2_n :: post_n).Pairwise
+                            (fun u v : {t : ℝ // t ∈ centerParams i} => u.1 < v.1) :=
+                        (List.pairwise_cons.1 htail_pair_n).2
+                      have ht2_n_lt_t1_m : t2_n.1 < t1_m.1 :=
+                        (List.pairwise_cons.1 htail2_pair_n).1
+                          t1_m ht1_m_post_n
+                      rcases horderedCutSeparation i t2_n t1_m ht2_n_lt_t1_m with
+                        ⟨sExit', sEntry', _ht2_n_sExit, hsExitEntry',
+                          _hsEntry_t1_m, hexit_order', hentry_order'⟩
+                      have hx2_n_eq : x2_n = sExit' := by
+                        exact hf (by rw [← hexit2_n, ← hexit_order'])
+                      have he1_m_eq : e1_m = sEntry' := by
+                        exact hf (by rw [← hentry1_m, ← hentry_order'])
+                      have hx2_n_lt_e1_m : x2_n < e1_m := by
+                        linarith
+                      have he2_n_lt_x1_m : e2_n < x1_m := by
+                        linarith
+                      have hdisjoint_bridge :
+                          segment ℝ (exitPoint i t1_n) (entryPoint i t2_n) ∩
+                              segment ℝ (exitPoint i t1_m) (entryPoint i t2_m) =
+                            (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+                        simpa [f, hexit1_n, hentry2_n, hexit1_m, hentry2_m] using
+                          (hlineSegmentInterSeparated i
+                            (α := x1_n) (β := e2_n) (γ := x1_m) (δ := e2_m)
+                            (le_of_lt hx1_n_lt_e2_n)
+                            (le_of_lt hx1_m_lt_e2_m) he2_n_lt_x1_m)
+                      have hp_empty :
+                          p ∈ (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+                        simpa [hdisjoint_bridge] using
+                          (show p ∈ segment ℝ (exitPoint i t1_n) (entryPoint i t2_n) ∩
+                              segment ℝ (exitPoint i t1_m) (entryPoint i t2_m) from
+                            ⟨hp_bridge_n', hp_bridge_m'⟩)
+                      exact False.elim hp_empty
+                  rcases ht1_n_cases with ht1_n_eq_t1_m | ht1_n_cases
+                  · subst t1_n
+                    have hval :
+                        (assembledVertices i)[m] = (assembledVertices i)[n] := by
+                      rw [hleft_m, hleft_n, hX_m, hX_n]
+                    have hidx :=
+                      ((hassembledVertices_nodup i).getElem_inj_iff).1 hval
+                    exact False.elim (by omega)
+                  rcases ht1_n_cases with ht1_n_eq_t2_m | ht1_n_post
+                  · subst t1_n
+                    have he2_m_lt_x1_n : e2_m < x1_n := by
+                      linarith
+                    have hdisjoint_bridge :
+                        segment ℝ (exitPoint i t1_m) (entryPoint i t2_m) ∩
+                            segment ℝ (exitPoint i t2_m) (entryPoint i t2_n) =
+                          (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+                      simpa [f, hexit1_m, hentry2_m, hexit1_n, hentry2_n] using
+                        (hlineSegmentInterSeparated i
+                          (α := x1_m) (β := e2_m) (γ := x1_n) (δ := e2_n)
+                          (le_of_lt hx1_m_lt_e2_m)
+                          (le_of_lt hx1_n_lt_e2_n) he2_m_lt_x1_n)
+                    have hp_empty :
+                        p ∈ (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+                      simpa [hdisjoint_bridge] using
+                        (show p ∈ segment ℝ (exitPoint i t1_m) (entryPoint i t2_m) ∩
+                            segment ℝ (exitPoint i t2_m) (entryPoint i t2_n) from
+                          ⟨hp_bridge_m', by simpa using hp_bridge_n'⟩)
+                    exact False.elim hp_empty
+                  · have hprefix_pair_m :
+                      ((pre_m ++ [t1_m, t2_m]) ++ post_m).Pairwise
+                        (fun u v : {t : ℝ // t ∈ centerParams i} => u.1 < v.1) := by
+                      simpa [List.append_assoc] using hpair_bridge_m
+                    have ht2_m_lt_t1_n : t2_m.1 < t1_n.1 :=
+                      (List.pairwise_append.1 hprefix_pair_m).2.2
+                        t2_m (by simp) t1_n ht1_n_post
+                    rcases horderedCutSeparation i t2_m t1_n ht2_m_lt_t1_n with
+                      ⟨sExit', sEntry', _ht2_m_sExit, hsExitEntry',
+                        _hsEntry_t1_n, hexit_order', hentry_order'⟩
+                    have hx2_m_eq : x2_m = sExit' := by
+                      exact hf (by rw [← hexit2_m, ← hexit_order'])
+                    have he1_n_eq : e1_n = sEntry' := by
+                      exact hf (by rw [← hentry1_n, ← hentry_order'])
+                    have hx2_m_lt_e1_n : x2_m < e1_n := by
+                      linarith
+                    have he2_m_lt_x1_n : e2_m < x1_n := by
+                      linarith
+                    have hdisjoint_bridge :
+                        segment ℝ (exitPoint i t1_m) (entryPoint i t2_m) ∩
+                            segment ℝ (exitPoint i t1_n) (entryPoint i t2_n) =
+                          (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+                      simpa [f, hexit1_m, hentry2_m, hexit1_n, hentry2_n] using
+                        (hlineSegmentInterSeparated i
+                          (α := x1_m) (β := e2_m) (γ := x1_n) (δ := e2_n)
+                          (le_of_lt hx1_m_lt_e2_m)
+                          (le_of_lt hx1_n_lt_e2_n) he2_m_lt_x1_n)
+                    have hp_empty :
+                        p ∈ (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+                      simpa [hdisjoint_bridge] using
+                        (show p ∈ segment ℝ (exitPoint i t1_m) (entryPoint i t2_m) ∩
+                            segment ℝ (exitPoint i t1_n) (entryPoint i t2_n) from
+                          ⟨hp_bridge_m', hp_bridge_n'⟩)
+                    exact False.elim hp_empty)
               · rcases hbridge_m with
                   ⟨pre_m, t1_m, t2_m, post_m, X_m, Y_m, hitems_m,
                     hlast_m, hhead_m, hleft_m, hright_m⟩
