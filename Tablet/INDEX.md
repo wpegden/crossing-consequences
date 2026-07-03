@@ -35,7 +35,7 @@
 | EndpointUnitDiskAlternatingVertexListEdgeEndpointRoles | helper | proof | closed | - | Endpoint roles in the alternating vertex list | EndpointUnitDiskAlternatingVertexList |
 | EndpointUnitDiskAlternatingVertexListEdgeRoles | helper | proof | closed | - | Edge roles in an alternating vertex list | EndpointUnitDiskAlternatingVertexList |
 | EndpointUnitDiskAlternatingVertexListNodup | helper | proof | closed | - | No repeated vertices in an alternating block list | EndpointUnitDiskAlternatingVertexList |
-| EndpointUnitDiskAssemblyFromLocalReplacements | helper | proof | open | - | Finite assembly from local multiple-point replacements | EndpointUnitChordMultiplePointControl, EndpointUnitDiskAlternatingVertexListArc, EndpointUnitDiskAlternatingVertexListEdgeEndpointRoles, EndpointUnitDiskAlternatingVertexListEdgeRoles, EndpointUnitDiskAlternatingVertexListNodup, EndpointUnitDiskChordCenterParameterList, EndpointUnitDiskChordEndpointParameters, EndpointUnitDiskChordGapCutDiskIntersections, EndpointUnitDiskChordSubsegmentUnitContainment, EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord, EndpointUnitDiskLocalPiecesSameCenter, EndpointUnitDiskOrderedCutSeparation, EndpointUnitDiskOrderedGapDiskIntersections, EndpointUnitDiskTriplePointInChosenDisk, EndpointUnitMultiplePointDisks, PolygonalArcVertexMemCarrier |
+| EndpointUnitDiskAssemblyFromLocalReplacements | helper | proof | closed | - | Finite assembly from local multiple-point replacements | EndpointUnitChordMultiplePointControl, EndpointUnitDiskAlternatingVertexListArc, EndpointUnitDiskAlternatingVertexListEdgeEndpointRoles, EndpointUnitDiskAlternatingVertexListEdgeRoles, EndpointUnitDiskAlternatingVertexListNodup, EndpointUnitDiskChordCenterParameterList, EndpointUnitDiskChordEndpointParameters, EndpointUnitDiskChordGapCutDiskIntersections, EndpointUnitDiskChordSubsegmentUnitContainment, EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord, EndpointUnitDiskLocalPiecesSameCenter, EndpointUnitDiskOrderedCutSeparation, EndpointUnitDiskOrderedGapDiskIntersections, EndpointUnitDiskTriplePointInChosenDisk, EndpointUnitMultiplePointDisks, PolygonalArcVertexMemCarrier |
 | EndpointUnitDiskChordCenterParameterList | helper | proof | closed | - | Ordered parameters for disk centers on a chord | Preamble |
 | EndpointUnitDiskChordEndpointParameters | helper | proof | closed | - | Chord parameters for local disk endpoints | Preamble |
 | EndpointUnitDiskChordGapCutDiskIntersections | lemma | proof | closed | - | A chord gap meets a cut disk only at the permitted endpoint | Preamble |
@@ -133,4 +133,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 129 nodes | **Closed:** 79 | **Open:** 50
+**Total:** 129 nodes | **Closed:** 80 | **Open:** 49

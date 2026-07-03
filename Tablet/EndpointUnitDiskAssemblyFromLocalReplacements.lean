@@ -4362,7 +4362,113 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
       (hGamma_spec i).2.2.1,
       (hGamma_spec i).2.2.2.2.2.1,
       (hGamma_spec i).2.2.2.2.2.2⟩
-  · sorry
+  · intro i j hij hcommon
+    rcases hcommon with ⟨m, n, hm, hn, p, q, hpq, hseg_subset⟩
+    have htwoPointsAvoidFinset :
+        ∀ {p q : EuclideanSpace ℝ (Fin 2)}, p ≠ q →
+          ∀ F : Finset (EuclideanSpace ℝ (Fin 2)),
+            ∃ x y : EuclideanSpace ℝ (Fin 2),
+              x ∈ openSegment ℝ p q ∧
+                y ∈ openSegment ℝ p q ∧
+                  x ∉ F ∧ y ∉ F ∧ x ≠ y := by
+      intro p q hpq F
+      let f : ℝ → EuclideanSpace ℝ (Fin 2) := AffineMap.lineMap p q
+      have hf : Function.Injective f := by
+        exact AffineMap.lineMap_injective (k := ℝ) hpq
+      let bad : Set ℝ := f ⁻¹' (F : Set (EuclideanSpace ℝ (Fin 2)))
+      have hbad_finite : bad.Finite := by
+        exact F.finite_toSet.preimage (fun a _ b _ hab => hf hab)
+      have hIinf : (Set.Ioo (0 : ℝ) 1).Infinite :=
+        Set.Ioo_infinite zero_lt_one
+      have hgood1 : (Set.Ioo (0 : ℝ) 1 \ bad).Infinite :=
+        hIinf.diff hbad_finite
+      rcases hgood1.nonempty with ⟨t1, ht1⟩
+      have hbad2_finite : (bad ∪ ({t1} : Set ℝ)).Finite :=
+        hbad_finite.union (Set.finite_singleton t1)
+      have hgood2 : (Set.Ioo (0 : ℝ) 1 \ (bad ∪ ({t1} : Set ℝ))).Infinite :=
+        hIinf.diff hbad2_finite
+      rcases hgood2.nonempty with ⟨t2, ht2⟩
+      refine ⟨f t1, f t2, ?_, ?_, ?_, ?_, ?_⟩
+      · exact lineMap_mem_openSegment ℝ p q ht1.1
+      · exact lineMap_mem_openSegment ℝ p q ht2.1
+      · intro hxF
+        exact ht1.2 hxF
+      · intro hyF
+        exact ht2.2 (Or.inl hyF)
+      · intro hxy
+        have ht12 : t1 = t2 := hf hxy
+        exact ht2.2 (Or.inr (by simp [ht12]))
+    let forbidden : Finset (EuclideanSpace ℝ (Fin 2)) :=
+      {(Gamma i).source, (Gamma i).target, (Gamma j).source, (Gamma j).target}
+    rcases htwoPointsAvoidFinset hpq forbidden with
+      ⟨x, y, hx_open, hy_open, hx_not_forbidden, hy_not_forbidden, hxy⟩
+    have hx_seg_pq : x ∈ segment ℝ p q :=
+      openSegment_subset_segment ℝ p q hx_open
+    have hy_seg_pq : y ∈ segment ℝ p q :=
+      openSegment_subset_segment ℝ p q hy_open
+    have hx_edges := hseg_subset hx_seg_pq
+    have hy_edges := hseg_subset hy_seg_pq
+    have hx_not_end_i :
+        x ∉ ({(Gamma i).source, (Gamma i).target} :
+          Set (EuclideanSpace ℝ (Fin 2))) := by
+      intro hxend
+      apply hx_not_forbidden
+      simp at hxend
+      rcases hxend with hxsource | hxtarget
+      · simp [forbidden, hxsource]
+      · simp [forbidden, hxtarget]
+    have hx_not_end_j :
+        x ∉ ({(Gamma j).source, (Gamma j).target} :
+          Set (EuclideanSpace ℝ (Fin 2))) := by
+      intro hxend
+      apply hx_not_forbidden
+      simp at hxend
+      rcases hxend with hxsource | hxtarget
+      · simp [forbidden, hxsource]
+      · simp [forbidden, hxtarget]
+    have hy_not_end_i :
+        y ∉ ({(Gamma i).source, (Gamma i).target} :
+          Set (EuclideanSpace ℝ (Fin 2))) := by
+      intro hyend
+      apply hy_not_forbidden
+      simp at hyend
+      rcases hyend with hysource | hytarget
+      · simp [forbidden, hysource]
+      · simp [forbidden, hytarget]
+    have hy_not_end_j :
+        y ∉ ({(Gamma j).source, (Gamma j).target} :
+          Set (EuclideanSpace ℝ (Fin 2))) := by
+      intro hyend
+      apply hy_not_forbidden
+      simp at hyend
+      rcases hyend with hysource | hytarget
+      · simp [forbidden, hysource]
+      · simp [forbidden, hytarget]
+    have hx_carrier_i : x ∈ (Gamma i).carrier := by
+      rw [(Gamma i).carrier_eq]
+      exact ⟨m, hm, hx_edges.1⟩
+    have hx_carrier_j : x ∈ (Gamma j).carrier := by
+      rw [(Gamma j).carrier_eq]
+      exact ⟨n, hn, hx_edges.2⟩
+    have hy_carrier_i : y ∈ (Gamma i).carrier := by
+      rw [(Gamma i).carrier_eq]
+      exact ⟨m, hm, hy_edges.1⟩
+    have hy_carrier_j : y ∈ (Gamma j).carrier := by
+      rw [(Gamma j).carrier_eq]
+      exact ⟨n, hn, hy_edges.2⟩
+    have hx_rel_i : x ∈ (Gamma i).relativeInterior := by
+      rw [(Gamma i).relativeInterior_eq]
+      exact ⟨hx_carrier_i, hx_not_end_i⟩
+    have hx_rel_j : x ∈ (Gamma j).relativeInterior := by
+      rw [(Gamma j).relativeInterior_eq]
+      exact ⟨hx_carrier_j, hx_not_end_j⟩
+    have hy_rel_i : y ∈ (Gamma i).relativeInterior := by
+      rw [(Gamma i).relativeInterior_eq]
+      exact ⟨hy_carrier_i, hy_not_end_i⟩
+    have hy_rel_j : y ∈ (Gamma j).relativeInterior := by
+      rw [(Gamma j).relativeInterior_eq]
+      exact ⟨hy_carrier_j, hy_not_end_j⟩
+    exact hxy (hsharedPointUnique hij hx_rel_i hx_rel_j hy_rel_i hy_rel_j)
   · exact hnoTriple
   · exact hsharedPointTransverse
   · exact hsharedPointUnique

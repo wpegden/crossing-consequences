@@ -37,7 +37,7 @@
 | EndpointUnitDiskAlternatingVertexListEdgeEndpointRoles | proof | Endpoint roles in the alternating vertex list | closed |
 | EndpointUnitDiskAlternatingVertexListEdgeRoles | proof | Edge roles in an alternating vertex list | closed |
 | EndpointUnitDiskAlternatingVertexListNodup | proof | No repeated vertices in an alternating block list | closed |
-| EndpointUnitDiskAssemblyFromLocalReplacements | proof | Finite assembly from local multiple-point replacements | open |
+| EndpointUnitDiskAssemblyFromLocalReplacements | proof | Finite assembly from local multiple-point replacements | closed |
 | EndpointUnitDiskChordCenterParameterList | proof | Ordered parameters for disk centers on a chord | closed |
 | EndpointUnitDiskChordEndpointParameters | proof | Chord parameters for local disk endpoints | closed |
 | EndpointUnitDiskChordGapCutDiskIntersections | proof | A chord gap meets a cut disk only at the permitted endpoint | closed |
@@ -134,4 +134,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 79/129 closed
+**Summary:** 80/129 closed
