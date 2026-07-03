@@ -17,20 +17,30 @@ lemma PolygonalArcFromEndpointGluedPieces
     (successive_attach :
       ∀ n (hn : n + 1 < pieces.length),
         (pieces[n]).target = (pieces[n + 1]).source)
-    (simple_vertices :
-      (PolygonalArcEndpointGluedVertices pieces).Nodup)
-    (segment_intersections :
+    (glued_segment_endpoints_distinct :
+      ∀ i
+        (hi : i + 1 < (PolygonalArcEndpointGluedVertices pieces).length),
+        (PolygonalArcEndpointGluedVertices pieces)[i] ≠
+          (PolygonalArcEndpointGluedVertices pieces)[i + 1])
+    (adjacent_segment_intersections :
+      ∀ i
+        (hi : (i + 1) + 1 <
+          (PolygonalArcEndpointGluedVertices pieces).length),
+        (segment ℝ (PolygonalArcEndpointGluedVertices pieces)[i]
+              (PolygonalArcEndpointGluedVertices pieces)[i + 1] ∩
+            segment ℝ (PolygonalArcEndpointGluedVertices pieces)[i + 1]
+              (PolygonalArcEndpointGluedVertices pieces)[(i + 1) + 1]) =
+          {(PolygonalArcEndpointGluedVertices pieces)[i + 1]})
+    (nonadjacent_segment_disjoint :
       ∀ ⦃i j : ℕ⦄,
         (hi : i + 1 < (PolygonalArcEndpointGluedVertices pieces).length) →
         (hj : j + 1 < (PolygonalArcEndpointGluedVertices pieces).length) →
-        i < j →
-        (segment ℝ (PolygonalArcEndpointGluedVertices pieces)[i]
-              (PolygonalArcEndpointGluedVertices pieces)[i + 1] ∩
-            segment ℝ (PolygonalArcEndpointGluedVertices pieces)[j]
-              (PolygonalArcEndpointGluedVertices pieces)[j + 1]) =
-          if j = i + 1 then
-            {(PolygonalArcEndpointGluedVertices pieces)[j]}
-          else ∅)
+        i + 1 < j →
+        Disjoint
+          (segment ℝ (PolygonalArcEndpointGluedVertices pieces)[i]
+            (PolygonalArcEndpointGluedVertices pieces)[i + 1])
+          (segment ℝ (PolygonalArcEndpointGluedVertices pieces)[j]
+            (PolygonalArcEndpointGluedVertices pieces)[j + 1]))
     (piece_relativeInterior_avoids_endpoints :
       ∀ Γ, Γ ∈ pieces →
         Disjoint Γ.relativeInterior
@@ -84,6 +94,102 @@ lemma PolygonalArcFromEndpointGluedPieces
     have hlast_glued := hbasic.2.2 Γ hΓ
     have hΓtarget : Γ.target = target := last_target Γ hΓ
     simpa [hΓtarget] using hlast_glued
+  have no_equal_vertices_of_lt :
+      ∀ ⦃r s : ℕ⦄,
+        (hr : r < (PolygonalArcEndpointGluedVertices pieces).length) →
+        (hs : s < (PolygonalArcEndpointGluedVertices pieces).length) →
+        r < s →
+        (PolygonalArcEndpointGluedVertices pieces)[r]'hr =
+          (PolygonalArcEndpointGluedVertices pieces)[s]'hs →
+        False := by
+    intro r s hr hs hrs hrs_eq
+    by_cases hs_succ : s = r + 1
+    · subst s
+      exact glued_segment_endpoints_distinct r hs (by simpa using hrs_eq)
+    · have hgap_vertex : r + 1 < s := by omega
+      have hs_pos : 0 < s := by omega
+      let k := s - 1
+      have hk_succ : k + 1 = s := by
+        dsimp [k]
+        omega
+      have hr_edge :
+          r + 1 < (PolygonalArcEndpointGluedVertices pieces).length := by
+        omega
+      have hk_edge :
+          k + 1 < (PolygonalArcEndpointGluedVertices pieces).length := by
+        simpa [hk_succ] using hs
+      have hp_left :
+          (PolygonalArcEndpointGluedVertices pieces)[r] ∈
+            segment ℝ (PolygonalArcEndpointGluedVertices pieces)[r]
+              (PolygonalArcEndpointGluedVertices pieces)[r + 1] :=
+        left_mem_segment ℝ (PolygonalArcEndpointGluedVertices pieces)[r]
+          (PolygonalArcEndpointGluedVertices pieces)[r + 1]
+      have hp_right :
+          (PolygonalArcEndpointGluedVertices pieces)[r] ∈
+            segment ℝ (PolygonalArcEndpointGluedVertices pieces)[k]
+              (PolygonalArcEndpointGluedVertices pieces)[k + 1] := by
+        have hp_s :
+            (PolygonalArcEndpointGluedVertices pieces)[s] ∈
+              segment ℝ (PolygonalArcEndpointGluedVertices pieces)[k]
+                (PolygonalArcEndpointGluedVertices pieces)[k + 1] := by
+          simpa [hk_succ] using
+            right_mem_segment ℝ (PolygonalArcEndpointGluedVertices pieces)[k]
+              (PolygonalArcEndpointGluedVertices pieces)[k + 1]
+        simpa [hrs_eq] using hp_s
+      by_cases hk_adj : k = r + 1
+      · have hk_adj_len :
+            (r + 1) + 1 <
+              (PolygonalArcEndpointGluedVertices pieces).length := by
+          simpa [hk_adj] using hk_edge
+        have hinter := adjacent_segment_intersections r hk_adj_len
+        have hp_inter :
+            (PolygonalArcEndpointGluedVertices pieces)[r] ∈
+              segment ℝ (PolygonalArcEndpointGluedVertices pieces)[r]
+                  (PolygonalArcEndpointGluedVertices pieces)[r + 1] ∩
+                segment ℝ (PolygonalArcEndpointGluedVertices pieces)[r + 1]
+                  (PolygonalArcEndpointGluedVertices pieces)[(r + 1) + 1] := by
+          exact ⟨hp_left, by simpa [hk_adj] using hp_right⟩
+        have hr_eq_next :
+            (PolygonalArcEndpointGluedVertices pieces)[r] =
+              (PolygonalArcEndpointGluedVertices pieces)[r + 1] := by
+          rw [hinter] at hp_inter
+          simpa using hp_inter
+        exact glued_segment_endpoints_distinct r hr_edge hr_eq_next
+      · have hnonadj : r + 1 < k := by
+          dsimp [k] at hk_adj ⊢
+          omega
+        have hdis :=
+          nonadjacent_segment_disjoint
+            (i := r) (j := k) hr_edge hk_edge hnonadj
+        exact (Set.disjoint_left.mp hdis hp_left) hp_right
+  have simple_vertices :
+      (PolygonalArcEndpointGluedVertices pieces).Nodup := by
+    rw [List.nodup_iff_injective_getElem]
+    intro i j hij
+    apply Fin.ext
+    rcases Nat.lt_trichotomy i.1 j.1 with hlt | heq | hgt
+    · exact False.elim (no_equal_vertices_of_lt i.2 j.2 hlt hij)
+    · exact heq
+    · exact False.elim (no_equal_vertices_of_lt j.2 i.2 hgt hij.symm)
+  have segment_intersections :
+      ∀ ⦃i j : ℕ⦄,
+        (hi : i + 1 < (PolygonalArcEndpointGluedVertices pieces).length) →
+        (hj : j + 1 < (PolygonalArcEndpointGluedVertices pieces).length) →
+        i < j →
+        (segment ℝ (PolygonalArcEndpointGluedVertices pieces)[i]
+              (PolygonalArcEndpointGluedVertices pieces)[i + 1] ∩
+            segment ℝ (PolygonalArcEndpointGluedVertices pieces)[j]
+              (PolygonalArcEndpointGluedVertices pieces)[j + 1]) =
+          if j = i + 1 then
+            {(PolygonalArcEndpointGluedVertices pieces)[j]}
+          else ∅ := by
+    intro i j hi hj hij
+    by_cases hadj : j = i + 1
+    · subst j
+      simpa using adjacent_segment_intersections i hj
+    · have hgap : i + 1 < j := by omega
+      have hdis := nonadjacent_segment_disjoint hi hj hgap
+      simpa [hadj] using hdis.inter_eq
   let edgeSet : Set (EuclideanSpace ℝ (Fin 2)) :=
     {p | ∃ i : ℕ,
       ∃ hi : i + 1 < (PolygonalArcEndpointGluedVertices pieces).length,

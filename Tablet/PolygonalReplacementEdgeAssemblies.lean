@@ -851,9 +851,13 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
         (successive_attach := by
           intro n hn
           exact orderedPieces_successive_attach_local e n hn)
-        (simple_vertices := by
+        (glued_segment_endpoints_distinct := by
+          intro i hi
           sorry)
-        (segment_intersections := by
+        (adjacent_segment_intersections := by
+          intro i hi
+          sorry)
+        (nonadjacent_segment_disjoint := by
           intro i j hi hj hij
           sorry)
         (piece_relativeInterior_avoids_endpoints := by

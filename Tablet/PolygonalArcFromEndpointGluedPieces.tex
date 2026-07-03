@@ -6,11 +6,13 @@ Let \(P\) be a nonempty finite ordered list of polygonal arcs, and let
 be the vertex list obtained by taking the whole vertex list of the first
 piece and, for every later piece, appending its vertex list with the first
 endpoint removed.  Suppose the first piece has source \(s\), the last piece
-has target \(t\), and consecutive pieces match endpoints.  Suppose the list
-\(W\) has no repeated vertices, the usual polygonal-arc segment-intersection
-condition holds for the consecutive segments of \(W\), and each piece relative
-interior is disjoint from the two global endpoints \(\{s,t\}\).  Then there is a
-polygonal arc \(\Gamma\)
+has target \(t\), and consecutive pieces match endpoints.  Suppose every
+consecutive segment of \(W\) has distinct endpoints.  Suppose also that
+consecutive segment carriers of \(W\) meet exactly in their common endpoint,
+while segment carriers whose indices are separated by at least one intervening
+segment are disjoint.
+Finally suppose each piece relative interior is disjoint from the two global
+endpoints \(\{s,t\}\).  Then there is a polygonal arc \(\Gamma\)
 whose vertex list is \(W\), whose source is \(s\), whose target is \(t\), whose
 carrier is the union of the piece carriers, whose relative interior is this
 union with \(\{s,t\}\) removed, and which satisfies the same piece-to-global
@@ -24,28 +26,44 @@ vertex is the target of the last piece.  Combining these with the hypotheses
 that the first piece has source \(s\) and the last piece has target \(t\)
 shows that \(W\) has first vertex \(s\) and last vertex \(t\).
 
-The nonincident-vertex condition for \(W\) follows from the two stated
-conditions on \(W\).  Let \(W_k\) be a vertex different from the two endpoints
+The distinct-endpoint, adjacent-intersection, and non-adjacent-disjointness
+hypotheses give the no-repeated-vertices certificate for \(W\).  Indeed, if
+\(W_r=W_s\) with \(r<s\), then \(s=r+1\) immediately contradicts the
+distinctness of the endpoints of segment \(r\).  Otherwise \(r+1<s\).  Let
+\(k=s-1\).  The point \(W_r=W_s\) lies both on segment \(r\) and on segment
+\(k\).  If \(k=r+1\), the adjacent-intersection hypothesis says their
+intersection is \(\{W_{r+1}\}\), forcing \(W_r=W_{r+1}\), again contradicting
+distinct endpoints.  If \(r+1<k\), the non-adjacent disjointness hypothesis is
+contradicted.  Thus no two different indices of \(W\) carry the same vertex.
+
+The adjacent and non-adjacent carrier hypotheses also give the usual
+polygonal-arc segment-intersection certificate: for segments \(i<j\), if
+\(j=i+1\) the adjacent hypothesis gives exactly the singleton \(\{W_j\}\),
+and if \(i+1<j\) the non-adjacent disjointness hypothesis gives empty
+intersection.
+
+The nonincident-vertex condition for \(W\) then follows from these two
+certificates.  Let \(W_k\) be a vertex different from the two endpoints
 \(W_i,W_{i+1}\) of a segment \(W_iW_{i+1}\), and suppose for contradiction
 that \(W_k\) lies in the open segment \(W_iW_{i+1}\).  If \(k<i\), then
-\(W_k\) is also an endpoint of the segment \(W_kW_{k+1}\).  The
+\(W_k\) is also an endpoint of the segment \(W_kW_{k+1}\).  The reconstructed
 segment-intersection law applied to \(W_kW_{k+1}\) and \(W_iW_{i+1}\) gives
 an empty intersection unless \(i=k+1\), and gives the singleton \(\{W_i\}\)
 in that adjacent case.  The empty case is impossible, while the adjacent case
-would force \(W_k=W_i\), contradicting that \(W\) has no repeated vertices.
-If \(i<k\), apply the same argument to the previous segment
+would force \(W_k=W_i\), contradicting the no-repeated-vertices certificate
+because \(k<i\).  If \(i<k\), apply the same argument to the previous segment
 \(W_{k-1}W_k\): the non-adjacent case gives an empty intersection, and the
-adjacent case would force \(W_k=W_{k-1}\), again contradicting the absence of
-repeated vertices.  Hence no nonincident vertex of \(W\) lies in the relative
-interior of a segment of \(W\).
+adjacent case would force \(W_k=W_{k-1}\), again contradicting no repetition.
+Hence no nonincident vertex of \(W\) lies in the relative interior of a segment
+of \(W\).
 
 Now apply the constructor certificate
 \(\noderef{PolygonalArcFromConcatenatedPieces}\) to the list of pieces \(P\),
 the vertex list \(W\), the endpoints \(s,t\), and the segment carrier of
 \(W\).  Its length, first-vertex, and last-vertex hypotheses are exactly the
 facts just obtained.  Its simplicity, segment-intersection, and
-nonincident-vertex hypotheses are, respectively, the assumed no-repetition
-condition on \(W\), the assumed segment-intersection law, and the
+nonincident-vertex hypotheses are, respectively, the no-repetition certificate
+just proved, the reconstructed segment-intersection law, and the
 nonincident-vertex consequence just proved.
 
 It remains to supply the carrier and segment-transfer hypotheses required by
