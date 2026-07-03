@@ -1,0 +1,35 @@
+\begin{helper}[Endpoint sphere cut of a straight segment]
+Let \(a\) and \(b\) be distinct points in the Euclidean plane, and let
+\(\rho\) be a positive real number with \(\rho<\operatorname{dist}(a,b)\).
+Then the sphere of radius \(\rho\) around \(a\) meets the closed straight
+segment \([a,b]\) in exactly one point.
+\end{helper}
+\begin{proof}
+Parametrize the segment by the affine map
+\[
+  \ell(t)=(1-t)a+tb,\qquad 0\le t\le 1.
+\]
+For every \(t\ge 0\), the point \(\ell(t)\) lies on the ray from \(a\) through
+\(b\), and the vector from \(a\) to \(\ell(t)\) is \(t(b-a)\).  Hence
+\[
+  \operatorname{dist}(a,\ell(t))=t\,\operatorname{dist}(a,b).
+\]
+
+Set \(t_0=\rho/\operatorname{dist}(a,b)\).  Since \(a\ne b\), the denominator
+is positive.  The hypotheses \(0<\rho\) and
+\(\rho<\operatorname{dist}(a,b)\) give \(0<t_0<1\), so
+\(\ell(t_0)\in [a,b]\).  The displayed distance formula gives
+\(\operatorname{dist}(a,\ell(t_0))=\rho\), so \(\ell(t_0)\) belongs to the
+sphere of radius \(\rho\) centered at \(a\).
+
+Conversely, let \(q\in [a,b]\) also lie on that sphere.  Then
+\(q=\ell(s)\) for some \(s\in[0,1]\).  Applying the same distance formula,
+\[
+  \rho=\operatorname{dist}(a,q)
+       =\operatorname{dist}(a,\ell(s))
+       =s\,\operatorname{dist}(a,b).
+\]
+Dividing by the positive number \(\operatorname{dist}(a,b)\) gives
+\(s=t_0\), and therefore \(q=\ell(t_0)\).  Thus the intersection consists of
+exactly the single point \(\ell(t_0)\).
+\end{proof}

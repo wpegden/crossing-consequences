@@ -113,7 +113,7 @@
 | PolygonalPathToPolygonalArc | lemma | proof | open | - | Simple subarc of a polygonal path | PolygonalArc, PolygonalPath |
 | PolygonalReplacementControlCenterDisks | helper | proof | closed | - | Pairwise disjoint disks around control centers | GeometricArcDrawing |
 | PolygonalReplacementControlDiskData | definition | definition | closed | - | Control disks for a geometric-arc drawing | GeometricArcDrawing |
-| PolygonalReplacementControlDisks | helper | proof | open | - | Existence of control disks for geometric-arc replacement | GeometricArcCarrierCompact, GeometricArcCarrierEndpointOrInterior, PolygonalReplacementControlCenterDisks, PolygonalReplacementControlDiskData |
+| PolygonalReplacementControlDisks | helper | proof | open | - | Existence of control disks for geometric-arc replacement | GeometricArcCarrierCompact, GeometricArcCarrierEndpointOrInterior, PolygonalReplacementControlCenterDisks, PolygonalReplacementControlDiskData, StraightSegmentEndpointSphereBranch |
 | PolygonalReplacementCrossingNumberFromLocalSum | lemma | proof | closed | - | Crossing-number bound from the local replacement sum | CrossingNumber, GeometricArcDrawing |
 | PolygonalReplacementEdgeAssemblies | helper | proof | closed | - | Ordered edge assemblies | PolygonalArcEndpointGluedSegmentCertificates, PolygonalArcEndpointGluedSegmentOccurrence, PolygonalArcEndpointGluedVertices, PolygonalArcEndpointGluedVerticesBasic, PolygonalArcFromEndpointGluedPieces, PolygonalArcReverse, PolygonalReplacementEdgeAssemblyData, PolygonalReplacementLocalPieceLists |
 | PolygonalReplacementEdgeAssemblyData | definition | definition | closed | - | Ordered edge assembly data | PolygonalReplacementLocalDiskFillingData |
@@ -132,6 +132,7 @@
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
 | SimpleClosedPolygonalCurveComplementOpen | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
+| StraightSegmentEndpointSphereBranch | helper | proof | closed | - | Endpoint sphere cut of a straight segment | Preamble |
 | StraightSegmentPolygonalArc | lemma | proof | closed | - | A nondegenerate segment is a polygonal arc | PolygonalArc |
 | SumFaceDegrees | lemma | proof | closed | - | - | PlaneFaceData |
 | SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences, PolygonalReplacementForGeometricArcs |
@@ -157,4 +158,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 153 nodes | **Closed:** 103 | **Open:** 50
+**Total:** 154 nodes | **Closed:** 104 | **Open:** 50

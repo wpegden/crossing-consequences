@@ -2,6 +2,7 @@ import Tablet.PolygonalReplacementControlDiskData
 import Tablet.PolygonalReplacementControlCenterDisks
 import Tablet.GeometricArcCarrierEndpointOrInterior
 import Tablet.GeometricArcCarrierCompact
+import Tablet.StraightSegmentEndpointSphereBranch
 
 open Classical
 noncomputable section
@@ -223,6 +224,131 @@ lemma PolygonalReplacementControlDisks {V : Type*} [Fintype V]
     intro x
     dsimp [intersectionRadius]
     exact min_le_right _ _
+  have edgeSource_vertex :
+      ∀ e : G.edgeFinset, ∃ v : V, v ∈ e.1 ∧ D.edgeSource e = D.vertexPlacement v := by
+    intro e
+    rcases D.edgeArc_endpoints e with ⟨a, b, _hadj, heq, hend⟩
+    rcases hend with hend | hend
+    · exact ⟨a, by simpa [heq], hend.1⟩
+    · exact ⟨b, by simpa [heq], hend.1⟩
+  have edgeTarget_vertex :
+      ∀ e : G.edgeFinset, ∃ v : V, v ∈ e.1 ∧ D.edgeTarget e = D.vertexPlacement v := by
+    intro e
+    rcases D.edgeArc_endpoints e with ⟨a, b, _hadj, heq, hend⟩
+    rcases hend with hend | hend
+    · exact ⟨b, by simpa [heq], hend.2⟩
+    · exact ⟨a, by simpa [heq], hend.2⟩
+  have final_vertex_vertex_disjoint :
+      ∀ ⦃v w⦄, v ≠ w →
+        Disjoint (Metric.closedBall (D.vertexPlacement v) (vertexRadius v))
+          (Metric.closedBall (D.vertexPlacement w) (vertexRadius w)) := by
+    intro v w hvw
+    exact Disjoint.mono
+      (Metric.closedBall_subset_closedBall (hvertex_le_center v))
+      (Metric.closedBall_subset_closedBall (hvertex_le_center w))
+      (hcenter_vertex_vertex hvw)
+  have final_vertex_intersection_disjoint :
+      ∀ v x,
+        Disjoint (Metric.closedBall (D.vertexPlacement v) (vertexRadius v))
+          (Metric.closedBall x.1 (intersectionRadius x)) := by
+    intro v x
+    exact Disjoint.mono
+      (Metric.closedBall_subset_closedBall (hvertex_le_center v))
+      (Metric.closedBall_subset_closedBall (hintersection_le_center x))
+      (hcenter_vertex_intersection v x)
+  have final_intersection_intersection_disjoint :
+      ∀ ⦃x y⦄, x ≠ y →
+        Disjoint (Metric.closedBall x.1 (intersectionRadius x))
+          (Metric.closedBall y.1 (intersectionRadius y)) := by
+    intro x y hxy
+    exact Disjoint.mono
+      (Metric.closedBall_subset_closedBall (hintersection_le_center x))
+      (Metric.closedBall_subset_closedBall (hintersection_le_center y))
+      (hcenter_intersection_intersection hxy)
+  have vertexRadius_lt_vertex_dist :
+      ∀ ⦃v w : V⦄, v ≠ w →
+        vertexRadius v < dist (D.vertexPlacement v) (D.vertexPlacement w) := by
+    intro v w hvw
+    have hw_ball :
+        D.vertexPlacement w ∈ Metric.closedBall (D.vertexPlacement w) (vertexRadius w) := by
+      simpa [Metric.mem_closedBall] using (le_of_lt (hvertex_pos w))
+    have hw_not_ball :
+        D.vertexPlacement w ∉ Metric.closedBall (D.vertexPlacement v) (vertexRadius v) := by
+      intro hwv_ball
+      exact (Set.disjoint_left.mp (final_vertex_vertex_disjoint hvw)) hwv_ball hw_ball
+    have hnot_le :
+        ¬ dist (D.vertexPlacement w) (D.vertexPlacement v) ≤ vertexRadius v := by
+      simpa [Metric.mem_closedBall] using hw_not_ball
+    have hlt : vertexRadius v < dist (D.vertexPlacement w) (D.vertexPlacement v) :=
+      lt_of_not_ge hnot_le
+    simpa [dist_comm] using hlt
+  have vertex_boundary_carrier_relativeInterior :
+      ∀ ⦃v : V⦄ ⦃e : G.edgeFinset⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        p ∈ Metric.sphere (D.vertexPlacement v) (vertexRadius v) →
+          p ∈ D.edgeCarrier e → p ∈ D.edgeRelativeInterior e := by
+    intro v e p hpSphere hpCarrier
+    have hpVertexBall :
+        p ∈ Metric.closedBall (D.vertexPlacement v) (vertexRadius v) :=
+      Metric.sphere_subset_closedBall hpSphere
+    have hp_ne_center : p ≠ D.vertexPlacement v := by
+      intro hp_eq
+      have hdist := Metric.mem_sphere.mp hpSphere
+      rw [hp_eq, dist_self] at hdist
+      linarith [hvertex_pos v]
+    rcases GeometricArcCarrierEndpointOrInterior D e hpCarrier with hsource | htarget | hinterior
+    · rcases edgeSource_vertex e with ⟨u, _hu_mem, hsource_u⟩
+      have hp_u : p = D.vertexPlacement u := hsource.trans hsource_u
+      by_cases huv : u = v
+      · exact False.elim (hp_ne_center (by simpa [huv] using hp_u))
+      · have hp_u_ball :
+            p ∈ Metric.closedBall (D.vertexPlacement u) (vertexRadius u) := by
+          rw [hp_u]
+          simpa [Metric.mem_closedBall] using (le_of_lt (hvertex_pos u))
+        have hdis := final_vertex_vertex_disjoint huv
+        exact False.elim ((Set.disjoint_left.mp hdis) hp_u_ball hpVertexBall)
+    · rcases edgeTarget_vertex e with ⟨u, _hu_mem, htarget_u⟩
+      have hp_u : p = D.vertexPlacement u := htarget.trans htarget_u
+      by_cases huv : u = v
+      · exact False.elim (hp_ne_center (by simpa [huv] using hp_u))
+      · have hp_u_ball :
+            p ∈ Metric.closedBall (D.vertexPlacement u) (vertexRadius u) := by
+          rw [hp_u]
+          simpa [Metric.mem_closedBall] using (le_of_lt (hvertex_pos u))
+        have hdis := final_vertex_vertex_disjoint huv
+        exact False.elim ((Set.disjoint_left.mp hdis) hp_u_ball hpVertexBall)
+    · exact hinterior
+  have intersection_boundary_carrier_relativeInterior :
+      ∀ ⦃x : {p // p ∈ D.intersectionPoints}⦄ ⦃e : G.edgeFinset⦄
+          ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        p ∈ Metric.sphere x.1 (intersectionRadius x) →
+          p ∈ D.edgeCarrier e → p ∈ D.edgeRelativeInterior e := by
+    intro x e p hpSphere hpCarrier
+    have hpIntersectionBall :
+        p ∈ Metric.closedBall x.1 (intersectionRadius x) :=
+      Metric.sphere_subset_closedBall hpSphere
+    have hp_ne_center : p ≠ x.1 := by
+      intro hp_eq
+      have hdist := Metric.mem_sphere.mp hpSphere
+      rw [hp_eq, dist_self] at hdist
+      linarith [hintersection_pos x]
+    rcases GeometricArcCarrierEndpointOrInterior D e hpCarrier with hsource | htarget | hinterior
+    · rcases edgeSource_vertex e with ⟨u, _hu_mem, hsource_u⟩
+      have hp_u : p = D.vertexPlacement u := hsource.trans hsource_u
+      have hp_u_ball :
+          p ∈ Metric.closedBall (D.vertexPlacement u) (vertexRadius u) := by
+        rw [hp_u]
+        simpa [Metric.mem_closedBall] using (le_of_lt (hvertex_pos u))
+      have hdis := final_vertex_intersection_disjoint u x
+      exact False.elim ((Set.disjoint_left.mp hdis) hp_u_ball hpIntersectionBall)
+    · rcases edgeTarget_vertex e with ⟨u, _hu_mem, htarget_u⟩
+      have hp_u : p = D.vertexPlacement u := htarget.trans htarget_u
+      have hp_u_ball :
+          p ∈ Metric.closedBall (D.vertexPlacement u) (vertexRadius u) := by
+        rw [hp_u]
+        simpa [Metric.mem_closedBall] using (le_of_lt (hvertex_pos u))
+      have hdis := final_vertex_intersection_disjoint u x
+      exact False.elim ((Set.disjoint_left.mp hdis) hp_u_ball hpIntersectionBall)
+    · exact hinterior
   refine ⟨{
     vertexRadius := vertexRadius
     vertexRadius_pos := hvertex_pos
@@ -238,20 +364,11 @@ lemma PolygonalReplacementControlDisks {V : Type*} [Fintype V]
     intersection_boundary_two_points := ?_
     intersection_boundary_point_edge_unique := ?_ }⟩
   · intro v w hvw
-    exact Disjoint.mono
-      (Metric.closedBall_subset_closedBall (hvertex_le_center v))
-      (Metric.closedBall_subset_closedBall (hvertex_le_center w))
-      (hcenter_vertex_vertex hvw)
+    exact final_vertex_vertex_disjoint hvw
   · intro v x
-    exact Disjoint.mono
-      (Metric.closedBall_subset_closedBall (hvertex_le_center v))
-      (Metric.closedBall_subset_closedBall (hintersection_le_center x))
-      (hcenter_vertex_intersection v x)
+    exact final_vertex_intersection_disjoint v x
   · intro x y hxy
-    exact Disjoint.mono
-      (Metric.closedBall_subset_closedBall (hintersection_le_center x))
-      (Metric.closedBall_subset_closedBall (hintersection_le_center y))
-      (hcenter_intersection_intersection hxy)
+    exact final_intersection_intersection_disjoint hxy
   · intro v e p hpball hpcarrier
     by_cases hve : v ∈ e.1
     · exact hve
@@ -264,8 +381,93 @@ lemma PolygonalReplacementControlDisks {V : Type*} [Fintype V]
             (D.edgeCarrier e) :=
         Metric.disjoint_closedBall_of_lt_infDist (vertexAvoidRadius_lt hve)
       exact (Set.disjoint_left.mp hdis) hpavoid hpcarrier
-  · sorry
-  · sorry
+  · intro v e hve
+    rcases D.edge_is_simple_lineSegment_or_circularArc e with hline | harc
+    · rcases hline with ⟨_hne, hcarrier, _hrel⟩
+      rcases D.edgeArc_endpoints e with ⟨a, b, hadj, heq, hend⟩
+      have hv_ab : v = a ∨ v = b := by
+        simpa [heq] using hve
+      have hab : a ≠ b := G.ne_of_adj hadj
+      have hpoint_ne_ab : D.vertexPlacement a ≠ D.vertexPlacement b := by
+        intro h
+        exact hab (D.vertexPlacement_injective h)
+      have hpoint_ne_ba : D.vertexPlacement b ≠ D.vertexPlacement a := by
+        exact Ne.symm hpoint_ne_ab
+      rcases hend with hend | hend
+      · rcases hv_ab with hva | hvb
+        · have hvb_ne : v ≠ b := by
+            intro h
+            exact hab (hva.symm.trans h)
+          have hpoint_ne : D.vertexPlacement v ≠ D.vertexPlacement b := by
+            intro h
+            exact hvb_ne (D.vertexPlacement_injective h)
+          have hρlt :
+              vertexRadius v < dist (D.vertexPlacement v) (D.vertexPlacement b) :=
+            vertexRadius_lt_vertex_dist hvb_ne
+          simpa [hcarrier, hend.1, hend.2, hva] using
+            (StraightSegmentEndpointSphereBranch (a := D.vertexPlacement v)
+              (b := D.vertexPlacement b) hpoint_ne (hvertex_pos v) hρlt)
+        · have hva_ne : v ≠ a := by
+            intro h
+            exact hab (h.symm.trans hvb)
+          have hpoint_ne : D.vertexPlacement v ≠ D.vertexPlacement a := by
+            intro h
+            exact hva_ne (D.vertexPlacement_injective h)
+          have hρlt :
+              vertexRadius v < dist (D.vertexPlacement v) (D.vertexPlacement a) :=
+            vertexRadius_lt_vertex_dist hva_ne
+          simpa [hcarrier, hend.1, hend.2, hvb, segment_symm] using
+            (StraightSegmentEndpointSphereBranch (a := D.vertexPlacement v)
+              (b := D.vertexPlacement a) hpoint_ne (hvertex_pos v) hρlt)
+      · rcases hv_ab with hva | hvb
+        · have hvb_ne : v ≠ b := by
+            intro h
+            exact hab (hva.symm.trans h)
+          have hpoint_ne : D.vertexPlacement v ≠ D.vertexPlacement b := by
+            intro h
+            exact hvb_ne (D.vertexPlacement_injective h)
+          have hρlt :
+              vertexRadius v < dist (D.vertexPlacement v) (D.vertexPlacement b) :=
+            vertexRadius_lt_vertex_dist hvb_ne
+          simpa [hcarrier, hend.1, hend.2, hva, segment_symm] using
+            (StraightSegmentEndpointSphereBranch (a := D.vertexPlacement v)
+              (b := D.vertexPlacement b) hpoint_ne (hvertex_pos v) hρlt)
+        · have hva_ne : v ≠ a := by
+            intro h
+            exact hab (h.symm.trans hvb)
+          have hpoint_ne : D.vertexPlacement v ≠ D.vertexPlacement a := by
+            intro h
+            exact hva_ne (D.vertexPlacement_injective h)
+          have hρlt :
+              vertexRadius v < dist (D.vertexPlacement v) (D.vertexPlacement a) :=
+            vertexRadius_lt_vertex_dist hva_ne
+          simpa [hcarrier, hend.1, hend.2, hvb] using
+            (StraightSegmentEndpointSphereBranch (a := D.vertexPlacement v)
+              (b := D.vertexPlacement a) hpoint_ne (hvertex_pos v) hρlt)
+    · sorry
+  · intro v e₁ e₂ p _hve₁ _hve₂ hpSphere hpCarrier₁ hpCarrier₂
+    by_cases heq : e₁ = e₂
+    · exact heq
+    · exfalso
+      have hpInterior₁ :
+          p ∈ D.edgeRelativeInterior e₁ :=
+        vertex_boundary_carrier_relativeInterior hpSphere hpCarrier₁
+      have hpInterior₂ :
+          p ∈ D.edgeRelativeInterior e₂ :=
+        vertex_boundary_carrier_relativeInterior hpSphere hpCarrier₂
+      have hpIntersection : p ∈ D.intersectionPoints :=
+        (D.intersectionPoints_spec p).mpr
+          ⟨e₁, e₂, heq, hpInterior₁, hpInterior₂⟩
+      let y : {p // p ∈ D.intersectionPoints} := ⟨p, hpIntersection⟩
+      have hpVertexBall :
+          p ∈ Metric.closedBall (D.vertexPlacement v) (vertexRadius v) :=
+        Metric.sphere_subset_closedBall hpSphere
+      have hpIntersectionBall :
+          p ∈ Metric.closedBall y.1 (intersectionRadius y) := by
+        dsimp [y]
+        simpa [Metric.mem_closedBall] using (le_of_lt (hintersection_pos y))
+      have hdis := final_vertex_intersection_disjoint v y
+      exact (Set.disjoint_left.mp hdis) hpVertexBall hpIntersectionBall
   · intro x e p hpball hpcarrier
     by_cases hxe : x.1 ∈ D.edgeRelativeInterior e
     · exact hxe
@@ -278,4 +480,35 @@ lemma PolygonalReplacementControlDisks {V : Type*} [Fintype V]
         Metric.disjoint_closedBall_of_lt_infDist (intersectionAvoidRadius_lt hxe)
       exact (Set.disjoint_left.mp hdis) hpavoid hpcarrier
   · sorry
-  · sorry
+  · intro x e₁ e₂ p _hx₁ _hx₂ hpSphere hpCarrier₁ hpCarrier₂
+    by_cases heq : e₁ = e₂
+    · exact heq
+    · exfalso
+      have hp_ne_center : p ≠ x.1 := by
+        intro hp_eq
+        have hdist := Metric.mem_sphere.mp hpSphere
+        rw [hp_eq, dist_self] at hdist
+        linarith [hintersection_pos x]
+      have hpInterior₁ :
+          p ∈ D.edgeRelativeInterior e₁ :=
+        intersection_boundary_carrier_relativeInterior hpSphere hpCarrier₁
+      have hpInterior₂ :
+          p ∈ D.edgeRelativeInterior e₂ :=
+        intersection_boundary_carrier_relativeInterior hpSphere hpCarrier₂
+      have hpIntersection : p ∈ D.intersectionPoints :=
+        (D.intersectionPoints_spec p).mpr
+          ⟨e₁, e₂, heq, hpInterior₁, hpInterior₂⟩
+      let y : {p // p ∈ D.intersectionPoints} := ⟨p, hpIntersection⟩
+      have hxy : x ≠ y := by
+        intro hxy
+        have hxval := congrArg Subtype.val hxy
+        exact hp_ne_center (by simpa [y] using hxval.symm)
+      have hpIntersectionBallX :
+          p ∈ Metric.closedBall x.1 (intersectionRadius x) :=
+        Metric.sphere_subset_closedBall hpSphere
+      have hpIntersectionBallY :
+          p ∈ Metric.closedBall y.1 (intersectionRadius y) := by
+        dsimp [y]
+        simpa [Metric.mem_closedBall] using (le_of_lt (hintersection_pos y))
+      have hdis := final_intersection_intersection_disjoint hxy
+      exact (Set.disjoint_left.mp hdis) hpIntersectionBallX hpIntersectionBallY

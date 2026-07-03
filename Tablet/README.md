@@ -133,6 +133,7 @@
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | open |
+| StraightSegmentEndpointSphereBranch | proof | Endpoint sphere cut of a straight segment | closed |
 | StraightSegmentPolygonalArc | proof | A nondegenerate segment is a polygonal arc | closed |
 | SumFaceDegrees | proof | - | closed |
 | SzemerediTrotter | proof | - | open |
@@ -158,4 +159,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 103/153 closed
+**Summary:** 104/154 closed
