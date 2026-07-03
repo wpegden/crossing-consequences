@@ -325,7 +325,213 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
               Γ.relativeInterior =
                 (localDiskFillings.intersection_chain x e).relativeInterior := by
     intro x e
-    sorry
+    rcases e with ⟨e0, hxe⟩
+    rcases tubeChains.edgePieceOrder_intersection_between x e0 hxe with
+      ⟨n, hn, htarget_sphere, _htarget_edge, _hsource_sphere,
+        _hsource_edge, _hne⟩
+    let nFin : Fin ((tubeChains.edgePieceOrder e0).length - 1) :=
+      ⟨n, by omega⟩
+    have hnGap : nFin.1 + 1 < (tubeChains.edgePieceOrder e0).length := by
+      have hnlt : nFin.1 < (tubeChains.edgePieceOrder e0).length - 1 :=
+        nFin.2
+      omega
+    let gapData :=
+      tubeChains.edgePieceOrder_consecutive_intersection e0 nFin.1 hnGap
+    let xgap : {p // p ∈ D.intersectionPoints} := Classical.choose gapData
+    have hxgap_spec := Classical.choose_spec gapData
+    have hxgap_edge : xgap.1 ∈ D.edgeRelativeInterior e0 :=
+      hxgap_spec.1
+    have htarget_sphere_gap :
+        tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1]) ∈
+          Metric.sphere xgap.1 (controlDisks.intersectionRadius xgap) :=
+      hxgap_spec.2.1
+    have htarget_sphere_x :
+        tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1]) ∈
+          Metric.sphere x.1 (controlDisks.intersectionRadius x) := by
+      simpa [nFin] using htarget_sphere
+    have hxgap_eq : xgap = x := by
+      by_contra hxne
+      have hclosed_gap :
+          tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1]) ∈
+            Metric.closedBall xgap.1 (controlDisks.intersectionRadius xgap) :=
+        Metric.sphere_subset_closedBall htarget_sphere_gap
+      have hclosed_x :
+          tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1]) ∈
+            Metric.closedBall x.1 (controlDisks.intersectionRadius x) :=
+        Metric.sphere_subset_closedBall htarget_sphere_x
+      exact
+        (Set.disjoint_left.mp
+          (controlDisks.intersection_intersection_disjoint hxne)
+          hclosed_gap) hclosed_x
+    have hchain_eq :
+        localDiskFillings.intersection_chain xgap ⟨e0, hxgap_edge⟩ =
+          localDiskFillings.intersection_chain x ⟨e0, hxe⟩ := by
+      subst x
+      congr
+    have hmem_gap : gapConnector e0 nFin ∈ orderedPieces e0 := by
+      simp only [orderedPieces, tubeGapBlock, List.mem_append,
+        List.mem_flatten, List.mem_map, List.mem_cons, List.not_mem_nil]
+      left
+      left
+      right
+      refine ⟨[tubeChains.chain ((tubeChains.edgePieceOrder e0)[nFin.1]),
+        gapConnector e0 nFin], ?_, ?_⟩
+      · exact ⟨nFin, List.mem_finRange nFin, rfl⟩
+      · simp
+    refine ⟨gapConnector e0 nFin, hmem_gap, ?_, ?_⟩
+    · dsimp [gapConnector]
+      by_cases hsrc :
+          (localDiskFillings.intersection_chain xgap ⟨e0, hxgap_edge⟩).source =
+            tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1])
+      · have hsrc_x :
+            (localDiskFillings.intersection_chain x ⟨e0, hxe⟩).source =
+              tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1]) := by
+          simpa [hchain_eq] using hsrc
+        simp [gapData, xgap, hxgap_edge, hsrc, hsrc_x, hchain_eq]
+      · have hsrc_x :
+            (localDiskFillings.intersection_chain x ⟨e0, hxe⟩).source ≠
+              tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1]) := by
+          intro h
+          exact hsrc (by simpa [hchain_eq] using h)
+        simp [gapData, xgap, hxgap_edge, hsrc, hsrc_x, hchain_eq,
+          PolygonalArcReverse]
+    · dsimp [gapConnector]
+      by_cases hsrc :
+          (localDiskFillings.intersection_chain xgap ⟨e0, hxgap_edge⟩).source =
+            tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1])
+      · have hsrc_x :
+            (localDiskFillings.intersection_chain x ⟨e0, hxe⟩).source =
+              tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1]) := by
+          simpa [hchain_eq] using hsrc
+        simp [gapData, xgap, hxgap_edge, hsrc, hsrc_x, hchain_eq]
+      · have hsrc_x :
+            (localDiskFillings.intersection_chain x ⟨e0, hxe⟩).source ≠
+              tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1]) := by
+          intro h
+          exact hsrc (by simpa [hchain_eq] using h)
+        simp [gapData, xgap, hxgap_edge, hsrc, hsrc_x, hchain_eq,
+          PolygonalArcReverse]
+  have sourceSpoke_attaches_first_tube :
+      ∀ e i, (tubeChains.edgePieceOrder e).head? = some i →
+        (sourceSpoke e).target = (tubeChains.chain i).source := by
+    intro e i hhead
+    have hboundary :=
+      tubeChains.edgePieceOrder_first_source_boundary e i hhead
+    have hspoke :
+        (sourceSpoke e).target = tubeChains.source i := by
+      dsimp [sourceSpoke]
+      exact localDiskFillings.vertex_boundary_covered
+        (tubeChains.edgeSourceVertex_mem e) hboundary.1 hboundary.2
+    calc
+      (sourceSpoke e).target = tubeChains.source i := hspoke
+      _ = (tubeChains.chain i).source := (tubeChains.chain_endpoints i).1.symm
+  have gapConnector_source :
+      ∀ e n,
+        (gapConnector e n).source =
+          tubeChains.target ((tubeChains.edgePieceOrder e)[n.1]) := by
+    intro e n
+    have hn : n.1 + 1 < (tubeChains.edgePieceOrder e).length := by
+      have hnlt : n.1 < (tubeChains.edgePieceOrder e).length - 1 := n.2
+      omega
+    let gapData := tubeChains.edgePieceOrder_consecutive_intersection e n.1 hn
+    let x : {p // p ∈ D.intersectionPoints} := Classical.choose gapData
+    rcases Classical.choose_spec gapData with
+      ⟨hx_edge, htarget_sphere, htarget_edge, _hsource_sphere,
+        _hsource_edge, _hne⟩
+    let connector := localDiskFillings.intersection_chain x ⟨e, hx_edge⟩
+    have hcovered :
+        connector.source =
+            tubeChains.target ((tubeChains.edgePieceOrder e)[n.1]) ∨
+          connector.target =
+            tubeChains.target ((tubeChains.edgePieceOrder e)[n.1]) :=
+      localDiskFillings.intersection_boundary_covered hx_edge htarget_sphere
+        htarget_edge
+    dsimp [gapConnector]
+    by_cases hsrc :
+        connector.source =
+          tubeChains.target ((tubeChains.edgePieceOrder e)[n.1])
+    · simp [gapData, x, connector, hx_edge, hsrc]
+    · rcases hcovered with hcovered | hcovered
+      · exact False.elim (hsrc hcovered)
+      · simp [gapData, x, connector, hx_edge, hsrc, hcovered,
+          PolygonalArcReverse]
+  have gapConnector_target :
+      ∀ e n,
+        (gapConnector e n).target =
+          tubeChains.source ((tubeChains.edgePieceOrder e)[n.1 + 1]) := by
+    intro e n
+    have hn : n.1 + 1 < (tubeChains.edgePieceOrder e).length := by
+      have hnlt : n.1 < (tubeChains.edgePieceOrder e).length - 1 := n.2
+      omega
+    let gapData := tubeChains.edgePieceOrder_consecutive_intersection e n.1 hn
+    let x : {p // p ∈ D.intersectionPoints} := Classical.choose gapData
+    rcases Classical.choose_spec gapData with
+      ⟨hx_edge, htarget_sphere, htarget_edge, hsource_sphere,
+        hsource_edge, hne⟩
+    let connector := localDiskFillings.intersection_chain x ⟨e, hx_edge⟩
+    have hcovered_target :
+        connector.source =
+            tubeChains.target ((tubeChains.edgePieceOrder e)[n.1]) ∨
+          connector.target =
+            tubeChains.target ((tubeChains.edgePieceOrder e)[n.1]) :=
+      localDiskFillings.intersection_boundary_covered hx_edge htarget_sphere
+        htarget_edge
+    have hcovered_source :
+        connector.source =
+            tubeChains.source ((tubeChains.edgePieceOrder e)[n.1 + 1]) ∨
+          connector.target =
+            tubeChains.source ((tubeChains.edgePieceOrder e)[n.1 + 1]) :=
+      localDiskFillings.intersection_boundary_covered hx_edge hsource_sphere
+        hsource_edge
+    dsimp [gapConnector]
+    by_cases hsrc :
+        connector.source =
+          tubeChains.target ((tubeChains.edgePieceOrder e)[n.1])
+    · have htarget :
+          connector.target =
+            tubeChains.source ((tubeChains.edgePieceOrder e)[n.1 + 1]) := by
+        rcases hcovered_source with hsource | htarget
+        · exact False.elim (hne (by rw [← hsrc, hsource]))
+        · exact htarget
+      simp [gapData, x, connector, hx_edge, hsrc, htarget]
+    · have htarget_current :
+          connector.target =
+            tubeChains.target ((tubeChains.edgePieceOrder e)[n.1]) := by
+        rcases hcovered_target with hsource | htarget
+        · exact False.elim (hsrc hsource)
+        · exact htarget
+      have hsource :
+          connector.source =
+            tubeChains.source ((tubeChains.edgePieceOrder e)[n.1 + 1]) := by
+        rcases hcovered_source with hsource | htarget
+        · exact hsource
+        · exact False.elim (hne (by rw [← htarget_current, htarget]))
+      have hsource_ne_target :
+          tubeChains.source ((tubeChains.edgePieceOrder e)[n.1 + 1]) ≠
+            tubeChains.target ((tubeChains.edgePieceOrder e)[n.1]) :=
+        hne.symm
+      simp [gapData, x, connector, hx_edge, hsrc, hsource,
+        hsource_ne_target, PolygonalArcReverse]
+  have terminalTube_attaches_targetSpoke :
+      ∀ e,
+        (tubeChains.chain (terminalTubeIndex e)).target =
+          (targetSpokeReverse e).source := by
+    intro e
+    have hboundary :=
+      tubeChains.edgePieceOrder_last_target_boundary e (terminalTubeIndex e)
+        (terminalTubeIndex_getLast e)
+    have hspoke :
+        (targetSpoke e).target = tubeChains.target (terminalTubeIndex e) := by
+      dsimp [targetSpoke]
+      exact localDiskFillings.vertex_boundary_covered
+        (tubeChains.edgeTargetVertex_mem e) hboundary.1 hboundary.2
+    calc
+      (tubeChains.chain (terminalTubeIndex e)).target =
+          tubeChains.target (terminalTubeIndex e) :=
+        (tubeChains.chain_endpoints (terminalTubeIndex e)).2
+      _ = (targetSpokeReverse e).source := by
+        dsimp [targetSpokeReverse, PolygonalArcReverse]
+        exact hspoke.symm
   let concatenatedVertices : G.edgeFinset → List (EuclideanSpace ℝ (Fin 2)) :=
     fun e => PolygonalArcEndpointGluedVertices (orderedPieces e)
   have assembled :
