@@ -5,7 +5,7 @@ import Tablet.PolygonalArcEndpointGluedVerticesBasic
 import Tablet.PolygonalArcFromEndpointGluedPieces
 import Tablet.PolygonalReplacementLocalPieceLists
 
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 2000000
 
 open Classical
 noncomputable section
@@ -252,6 +252,45 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
       rcases hvab with rfl | rfl
       · exact Or.inr htarget.symm
       · exact Or.inl hsource.symm
+  have edgeSource_ne_target :
+      ∀ e, D.edgeSource e ≠ D.edgeTarget e := by
+    intro e
+    rcases D.edge_is_simple_lineSegment_or_circularArc e with hline | harc
+    · exact hline.1
+    · rcases harc with
+        ⟨c, r, γ, _hr, _hcont, hinj, _hdist, hzero, hone,
+          _hcarrier, _hrelativeInterior⟩
+      intro hst
+      have h01 :
+          (⟨(0 : ℝ), by simp⟩ : Set.Icc (0 : ℝ) 1) =
+            ⟨(1 : ℝ), by simp⟩ := by
+        apply hinj
+        rw [hzero, hone]
+        exact hst
+      have hval := congrArg Subtype.val h01
+      norm_num at hval
+  have edgeSourceVertex_ne_targetVertex :
+      ∀ e, tubeChains.edgeSourceVertex e ≠ tubeChains.edgeTargetVertex e := by
+    intro e hvertices
+    exact edgeSource_ne_target e (by
+      rw [tubeChains.edgeSource_eq_vertexPlacement e,
+        tubeChains.edgeTarget_eq_vertexPlacement e, hvertices])
+  have edgeSource_mem_source_ball :
+      ∀ e,
+        D.edgeSource e ∈
+          Metric.ball (D.vertexPlacement (tubeChains.edgeSourceVertex e))
+            (controlDisks.vertexRadius (tubeChains.edgeSourceVertex e)) := by
+    intro e
+    rw [tubeChains.edgeSource_eq_vertexPlacement e]
+    simp [Metric.mem_ball, controlDisks.vertexRadius_pos]
+  have edgeTarget_mem_target_ball :
+      ∀ e,
+        D.edgeTarget e ∈
+          Metric.ball (D.vertexPlacement (tubeChains.edgeTargetVertex e))
+            (controlDisks.vertexRadius (tubeChains.edgeTargetVertex e)) := by
+    intro e
+    rw [tubeChains.edgeTarget_eq_vertexPlacement e]
+    simp [Metric.mem_ball, controlDisks.vertexRadius_pos]
   have vertex_spoke_in_orderedPieces :
       ∀ e v (hve : v ∈ e.1),
         ∃ Γ : PolygonalArc,
@@ -1038,7 +1077,55 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
           exact orderedPieces_successive_attach_local e n hn)
         (glued_segment_endpoints_distinct := by
           intro i hi
-          sorry)
+          have htransfer :=
+            PolygonalArcEndpointGluedSegmentTransfer (orderedPieces e)
+              (by
+                intro n hn
+                exact orderedPieces_successive_attach_local e n hn)
+          rcases htransfer.2 i hi with
+            ⟨piece, _hpiece, m, hm, hmatch | hmatch⟩
+          · have hpiece_ne :
+                piece.vertices[m] ≠ piece.vertices[m + 1] := by
+              intro heq
+              have hm_left : m < piece.vertices.length := by omega
+              have hm_right : m + 1 < piece.vertices.length := by omega
+              have hidx :
+                  m = m + 1 :=
+                (piece.simple_vertices.getElem_inj_iff
+                  (i := m) (j := m + 1)
+                  (hi := hm_left) (hj := hm_right)).1 heq
+              omega
+            intro hglued
+            exact hpiece_ne (by
+              calc
+                piece.vertices[m] =
+                    (PolygonalArcEndpointGluedVertices
+                      (orderedPieces e))[i] := hmatch.1.symm
+                _ =
+                    (PolygonalArcEndpointGluedVertices
+                      (orderedPieces e))[i + 1] := hglued
+                _ = piece.vertices[m + 1] := hmatch.2)
+          · have hpiece_ne :
+                piece.vertices[m] ≠ piece.vertices[m + 1] := by
+              intro heq
+              have hm_left : m < piece.vertices.length := by omega
+              have hm_right : m + 1 < piece.vertices.length := by omega
+              have hidx :
+                  m = m + 1 :=
+                (piece.simple_vertices.getElem_inj_iff
+                  (i := m) (j := m + 1)
+                  (hi := hm_left) (hj := hm_right)).1 heq
+              omega
+            intro hglued
+            exact hpiece_ne (by
+              calc
+                piece.vertices[m] =
+                    (PolygonalArcEndpointGluedVertices
+                      (orderedPieces e))[i + 1] := hmatch.2.symm
+                _ =
+                    (PolygonalArcEndpointGluedVertices
+                      (orderedPieces e))[i] := hglued.symm
+                _ = piece.vertices[m + 1] := hmatch.1))
         (adjacent_segment_intersections := by
           intro i hi
           sorry)
@@ -1047,7 +1134,184 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
           sorry)
         (piece_relativeInterior_avoids_endpoints := by
           intro piece hpiece
-          sorry) with
+          rw [Set.disjoint_left]
+          intro p hp hpEndpoint
+          simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hpEndpoint
+          rcases orderedPiece_is_local e piece hpiece with hvertex | htube |
+            hintersection
+          · rcases hvertex with ⟨v, hve, _hcarrier, hrelativeInterior⟩
+            have hpSpoke :
+                p ∈
+                  (localDiskFillings.vertex_spoke v ⟨e, hve⟩).relativeInterior := by
+              simpa [hrelativeInterior] using hp
+            have hpSpoke_not_endpoints :
+                p ∉
+                  ({(localDiskFillings.vertex_spoke v ⟨e, hve⟩).source,
+                      (localDiskFillings.vertex_spoke v ⟨e, hve⟩).target} :
+                    Set (EuclideanSpace ℝ (Fin 2))) := by
+              have hp' := hpSpoke
+              rw [(localDiskFillings.vertex_spoke v ⟨e, hve⟩).relativeInterior_eq] at hp'
+              exact hp'.2
+            rcases hpEndpoint with hpSource | hpTarget
+            · rcases edge_mem_source_or_target e v hve with hvsource | hvtarget
+              · subst v
+                have hspoke_source :
+                    (localDiskFillings.vertex_spoke
+                        (tubeChains.edgeSourceVertex e)
+                        ⟨e, tubeChains.edgeSourceVertex_mem e⟩).source =
+                      D.edgeSource e := by
+                  calc
+                    (localDiskFillings.vertex_spoke
+                        (tubeChains.edgeSourceVertex e)
+                        ⟨e, tubeChains.edgeSourceVertex_mem e⟩).source =
+                        D.vertexPlacement (tubeChains.edgeSourceVertex e) :=
+                      localDiskFillings.vertex_spoke_source
+                        (tubeChains.edgeSourceVertex e)
+                        ⟨e, tubeChains.edgeSourceVertex_mem e⟩
+                    _ = D.edgeSource e :=
+                      (tubeChains.edgeSource_eq_vertexPlacement e).symm
+                exact hpSpoke_not_endpoints (by
+                  simp [hpSource, hspoke_source])
+              · subst v
+                have hpClosedSource :
+                    p ∈
+                      Metric.closedBall
+                        (D.vertexPlacement (tubeChains.edgeSourceVertex e))
+                        (controlDisks.vertexRadius
+                          (tubeChains.edgeSourceVertex e)) := by
+                  rw [hpSource]
+                  exact Metric.ball_subset_closedBall
+                    (edgeSource_mem_source_ball e)
+                have hpClosedTarget :
+                    p ∈
+                      Metric.closedBall
+                        (D.vertexPlacement (tubeChains.edgeTargetVertex e))
+                        (controlDisks.vertexRadius
+                          (tubeChains.edgeTargetVertex e)) :=
+                  Metric.ball_subset_closedBall
+                    (localDiskFillings.vertex_spoke_relativeInterior_subset_ball
+                      (tubeChains.edgeTargetVertex e)
+                      ⟨e, tubeChains.edgeTargetVertex_mem e⟩ hpSpoke)
+                exact
+                  (Set.disjoint_left.mp
+                    (controlDisks.vertex_vertex_disjoint
+                      (edgeSourceVertex_ne_targetVertex e))
+                    hpClosedSource) hpClosedTarget
+            · rcases edge_mem_source_or_target e v hve with hvsource | hvtarget
+              · subst v
+                have hpClosedTarget :
+                    p ∈
+                      Metric.closedBall
+                        (D.vertexPlacement (tubeChains.edgeTargetVertex e))
+                        (controlDisks.vertexRadius
+                          (tubeChains.edgeTargetVertex e)) := by
+                  rw [hpTarget]
+                  exact Metric.ball_subset_closedBall
+                    (edgeTarget_mem_target_ball e)
+                have hpClosedSource :
+                    p ∈
+                      Metric.closedBall
+                        (D.vertexPlacement (tubeChains.edgeSourceVertex e))
+                        (controlDisks.vertexRadius
+                          (tubeChains.edgeSourceVertex e)) :=
+                  Metric.ball_subset_closedBall
+                    (localDiskFillings.vertex_spoke_relativeInterior_subset_ball
+                      (tubeChains.edgeSourceVertex e)
+                      ⟨e, tubeChains.edgeSourceVertex_mem e⟩ hpSpoke)
+                exact
+                  (Set.disjoint_left.mp
+                    (controlDisks.vertex_vertex_disjoint
+                      (edgeSourceVertex_ne_targetVertex e))
+                    hpClosedSource) hpClosedTarget
+              · subst v
+                have hspoke_source :
+                    (localDiskFillings.vertex_spoke
+                        (tubeChains.edgeTargetVertex e)
+                        ⟨e, tubeChains.edgeTargetVertex_mem e⟩).source =
+                      D.edgeTarget e := by
+                  calc
+                    (localDiskFillings.vertex_spoke
+                        (tubeChains.edgeTargetVertex e)
+                        ⟨e, tubeChains.edgeTargetVertex_mem e⟩).source =
+                        D.vertexPlacement (tubeChains.edgeTargetVertex e) :=
+                      localDiskFillings.vertex_spoke_source
+                        (tubeChains.edgeTargetVertex e)
+                        ⟨e, tubeChains.edgeTargetVertex_mem e⟩
+                    _ = D.edgeTarget e :=
+                      (tubeChains.edgeTarget_eq_vertexPlacement e).symm
+                exact hpSpoke_not_endpoints (by
+                  simp [hpTarget, hspoke_source])
+          · rcases htube with ⟨i, _howner, _hcarrier, hrelativeInterior⟩
+            have hpChain : p ∈ (tubeChains.chain i).relativeInterior := by
+              simpa [hrelativeInterior] using hp
+            rcases hpEndpoint with hpSource | hpTarget
+            · have hpSourceBall :
+                  p ∈
+                    Metric.ball
+                      (D.vertexPlacement (tubeChains.edgeSourceVertex e))
+                      (controlDisks.vertexRadius
+                        (tubeChains.edgeSourceVertex e)) := by
+                rw [hpSource]
+                exact edgeSource_mem_source_ball e
+              exact
+                (Set.disjoint_left.mp
+                  (tubeChains.chain_relativeInterior_avoids_vertex_disk_interiors
+                    i (tubeChains.edgeSourceVertex e))
+                  hpChain) hpSourceBall
+            · have hpTargetBall :
+                  p ∈
+                    Metric.ball
+                      (D.vertexPlacement (tubeChains.edgeTargetVertex e))
+                      (controlDisks.vertexRadius
+                        (tubeChains.edgeTargetVertex e)) := by
+                rw [hpTarget]
+                exact edgeTarget_mem_target_ball e
+              exact
+                (Set.disjoint_left.mp
+                  (tubeChains.chain_relativeInterior_avoids_vertex_disk_interiors
+                    i (tubeChains.edgeTargetVertex e))
+                  hpChain) hpTargetBall
+          · rcases hintersection with
+              ⟨x, hxe, _hcarrier, hrelativeInterior⟩
+            have hpChain :
+                p ∈
+                  (localDiskFillings.intersection_chain x ⟨e, hxe⟩).relativeInterior := by
+              simpa [hrelativeInterior] using hp
+            have hpClosedX :
+                p ∈ Metric.closedBall x.1
+                  (controlDisks.intersectionRadius x) :=
+              Metric.ball_subset_closedBall
+                (localDiskFillings.intersection_chain_relativeInterior_subset_ball
+                  x ⟨e, hxe⟩ hpChain)
+            rcases hpEndpoint with hpSource | hpTarget
+            · have hpClosedSource :
+                  p ∈
+                    Metric.closedBall
+                      (D.vertexPlacement (tubeChains.edgeSourceVertex e))
+                      (controlDisks.vertexRadius
+                        (tubeChains.edgeSourceVertex e)) := by
+                rw [hpSource]
+                exact Metric.ball_subset_closedBall
+                  (edgeSource_mem_source_ball e)
+              exact
+                (Set.disjoint_left.mp
+                  (controlDisks.vertex_intersection_disjoint
+                    (tubeChains.edgeSourceVertex e) x)
+                  hpClosedSource) hpClosedX
+            · have hpClosedTarget :
+                  p ∈
+                    Metric.closedBall
+                      (D.vertexPlacement (tubeChains.edgeTargetVertex e))
+                      (controlDisks.vertexRadius
+                        (tubeChains.edgeTargetVertex e)) := by
+                rw [hpTarget]
+                exact Metric.ball_subset_closedBall
+                  (edgeTarget_mem_target_ball e)
+              exact
+                (Set.disjoint_left.mp
+                  (controlDisks.vertex_intersection_disjoint
+                    (tubeChains.edgeTargetVertex e) x)
+                  hpClosedTarget) hpClosedX) with
       ⟨Γ, _hvertices, hsource, htarget, hcarrier, hrelativeInterior,
         hpiece_subset, hpiece_lift, hsegment_localized⟩
     exact ⟨Γ, hsource, htarget, hcarrier, hrelativeInterior,
