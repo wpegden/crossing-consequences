@@ -7,6 +7,7 @@
 | ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | open |
 | BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
 | BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
+| CircularArcInteriorSphereBranch | proof | Interior sphere cut of an injective circular arc | closed |
 | ClosedPolygonalPathEvenIntersections | proof | - | open |
 | ComplementComponent | definition | - | closed |
 | ConnectedEulerFormula | proof | - | open |
@@ -141,6 +142,7 @@
 | TerminalSectorAccess | definition | - | closed |
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | - | closed |
 | TriangleBoundaryEvenIntersections | proof | - | open |
+| TwoCirclesIntersectionsAtMostTwo | proof | Two circles meet in at most two points | closed |
 | UnitCircle | definition | - | closed |
 | UnitCircleCyclicAngleArcRealization | proof | - | closed |
 | UnitCircleCyclicAngleBasicOrder | proof | - | closed |
@@ -160,4 +162,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 105/155 closed
+**Summary:** 107/157 closed

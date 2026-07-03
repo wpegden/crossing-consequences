@@ -1,0 +1,28 @@
+\begin{helper}[Two circles meet in at most two points]
+Let \(c,x\in\mathbb R^2\) be distinct points and let \(r,\rho\in\mathbb R\).
+Then the set of points \(p\in\mathbb R^2\) satisfying
+\(\operatorname{dist}(p,c)=r\) and \(\operatorname{dist}(p,x)=\rho\) is finite
+and has cardinality at most \(2\).
+\end{helper}
+\begin{proof}
+Write \(p=(p_0,p_1)\), \(c=(c_0,c_1)\), and \(x=(x_0,x_1)\).  Squaring the two
+distance equations gives
+\[
+(p_0-c_0)^2+(p_1-c_1)^2=r^2,\qquad
+(p_0-x_0)^2+(p_1-x_1)^2=\rho^2 .
+\]
+Subtracting the second equation from the first gives a nonzero linear equation
+in \(p_0,p_1\), because \(c\ne x\).
+
+If \(x_0\ne c_0\), this linear equation expresses \(p_0\) as an affine
+function of \(p_1\).  Substituting into the first squared circle equation gives
+a nonzero quadratic equation in \(p_1\).  A nonzero quadratic over \(\mathbb R\)
+has at most two real roots, so there are at most two possible values of
+\(p_1\), and the linear equation then determines \(p_0\) uniquely.
+
+If \(x_0=c_0\), then \(x_1\ne c_1\).  The same argument with the two coordinates
+interchanged expresses \(p_1\) as an affine function of \(p_0\), and the first
+circle equation gives a nonzero quadratic in \(p_0\).  Again there are at most
+two possible points.  Thus in all cases the intersection is finite of
+cardinality at most \(2\).
+\end{proof}

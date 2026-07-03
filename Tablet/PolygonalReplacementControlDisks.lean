@@ -4,6 +4,7 @@ import Tablet.GeometricArcCarrierEndpointOrInterior
 import Tablet.GeometricArcCarrierCompact
 import Tablet.StraightSegmentEndpointSphereBranch
 import Tablet.StraightSegmentInteriorSphereBranch
+import Tablet.CircularArcInteriorSphereBranch
 
 open Classical
 noncomputable section
@@ -513,10 +514,45 @@ lemma PolygonalReplacementControlDisks {V : Type*} [Fintype V]
           intersectionRadius x < dist x.1 (D.edgeTarget e) := by
         simpa [htarget_v] using intersectionRadius_lt_vertex_dist x v
       simpa [hcarrier] using
-        (StraightSegmentInteriorSphereBranch
-          (a := D.edgeSource e) (b := D.edgeTarget e) (x := x.1)
-          hx_open (hintersection_pos x) hρlt_source hρlt_target)
-    · sorry
+          (StraightSegmentInteriorSphereBranch
+            (a := D.edgeSource e) (b := D.edgeTarget e) (x := x.1)
+            hx_open (hintersection_pos x) hρlt_source hρlt_target)
+    · rcases harc with
+        ⟨c, r, γ, hr, hγcont, hγinj, hcircle, hsource, htarget, hcarrier, hrel⟩
+      have hxe_range :
+          x.1 ∈ Set.range
+            (fun t : {t : ℝ // 0 < t ∧ t < 1} =>
+              γ ⟨t.1, ⟨le_of_lt t.2.1, le_of_lt t.2.2⟩⟩) := by
+        simpa [hrel] using hxe
+      rcases hxe_range with ⟨t, ht⟩
+      let τ : Set.Icc (0 : ℝ) 1 :=
+        ⟨t.1, ⟨le_of_lt t.2.1, le_of_lt t.2.2⟩⟩
+      have hτx : γ τ = x.1 := by
+        simpa [τ] using ht
+      rcases edgeSource_vertex e with ⟨u, _hu_mem, hsource_u⟩
+      rcases edgeTarget_vertex e with ⟨v, _hv_mem, htarget_v⟩
+      have hρlt_source :
+          intersectionRadius x < dist (γ τ) (γ ⟨0, by simp⟩) := by
+        have hlt :
+            intersectionRadius x < dist x.1 (D.vertexPlacement u) :=
+          intersectionRadius_lt_vertex_dist x u
+        have hsource_vertex : γ ⟨0, by simp⟩ = D.vertexPlacement u :=
+          hsource.trans hsource_u
+        rw [hτx, hsource_vertex]
+        exact hlt
+      have hρlt_target :
+          intersectionRadius x < dist (γ τ) (γ ⟨1, by simp⟩) := by
+        have hlt :
+            intersectionRadius x < dist x.1 (D.vertexPlacement v) :=
+          intersectionRadius_lt_vertex_dist x v
+        have htarget_vertex : γ ⟨1, by simp⟩ = D.vertexPlacement v :=
+          htarget.trans htarget_v
+        rw [hτx, htarget_vertex]
+        exact hlt
+      simpa [hcarrier, hτx] using
+        (CircularArcInteriorSphereBranch (c := c) (r := r) (γ := γ)
+          hr hγcont hγinj hcircle τ t.2.1 t.2.2
+          (hintersection_pos x) hρlt_source hρlt_target)
   · intro x e₁ e₂ p _hx₁ _hx₂ hpSphere hpCarrier₁ hpCarrier₂
     by_cases heq : e₁ = e₂
     · exact heq

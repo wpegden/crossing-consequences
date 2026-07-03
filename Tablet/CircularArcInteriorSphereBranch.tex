@@ -1,0 +1,44 @@
+\begin{helper}[Interior sphere cut of an injective circular arc]
+Let \(\gamma:[0,1]\to\mathbb R^2\) be a continuous injective parametrization whose
+image lies on the circle of center \(c\) and radius \(r>0\).  Let
+\(\tau\in[0,1]\) satisfy \(0<\tau<1\), and let \(\rho>0\).  Suppose
+\[
+  \rho<\operatorname{dist}(\gamma(\tau),\gamma(0))
+  \quad\text{and}\quad
+  \rho<\operatorname{dist}(\gamma(\tau),\gamma(1)).
+\]
+Then the sphere of radius \(\rho\) centered at \(\gamma(\tau)\) meets
+\(\operatorname{range}(\gamma)\) in exactly two points.
+\end{helper}
+\begin{proof}
+Let \(x=\gamma(\tau)\), and consider the continuous function
+\[
+  f(s)=\operatorname{dist}(\gamma(s),x)
+\]
+on the ordered interval \([0,1]\).  Since \(f(\tau)=0\), \(\rho>0\), and
+\(\rho<\operatorname{dist}(x,\gamma(0))=f(0)\), the intermediate value theorem
+applied on the interval \([0,\tau]\) gives a parameter \(s\in[0,\tau]\) with
+\(f(s)=\rho\).  Similarly, because
+\(\rho<\operatorname{dist}(x,\gamma(1))=f(1)\), the intermediate value theorem
+on \([\tau,1]\) gives a parameter \(u\in[\tau,1]\) with \(f(u)=\rho\).
+Put \(q_1=\gamma(s)\) and \(q_2=\gamma(u)\).  Then both points lie in the range
+of \(\gamma\), and both lie on the sphere of radius \(\rho\) centered at \(x\).
+
+The two points are distinct.  If \(q_1=q_2\), injectivity of \(\gamma\) gives
+\(s=u\).  Since \(s\le\tau\le u\), this forces \(s=u=\tau\), and then
+\(f(s)=f(\tau)=0\), contradicting \(f(s)=\rho>0\).
+
+It remains to show that there are no further points of intersection.  The
+point \(x\) is not equal to the circle center \(c\): otherwise
+\(\operatorname{dist}(x,c)=0\), contradicting the fact that
+\(\operatorname{dist}(\gamma(\tau),c)=r>0\).  Hence any point \(q\) in the
+range of \(\gamma\) and on the sphere centered at \(x\) belongs to the
+intersection of the two circles
+\[
+  \operatorname{dist}(q,c)=r,\qquad \operatorname{dist}(q,x)=\rho .
+\]
+By \(\noderef{TwoCirclesIntersectionsAtMostTwo}\), this two-circle intersection
+has at most two points.  Since \(q_1\) and \(q_2\) are two distinct points in it,
+every such \(q\) must be equal to \(q_1\) or \(q_2\).  Thus the sphere meets the
+arc range in exactly the two points \(q_1\) and \(q_2\).
+\end{proof}
