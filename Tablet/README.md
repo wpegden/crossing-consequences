@@ -95,6 +95,7 @@
 | PlaneTreeOneFace | proof | - | open |
 | PolygonalArc | definition | - | closed |
 | PolygonalArcCollar | proof | - | open |
+| PolygonalArcEndpointGluedSegmentCertificates | proof | Segment certificates for endpoint-glued polygonal arcs | closed |
 | PolygonalArcEndpointGluedSegmentOccurrence | proof | Occurrence index for endpoint-glued segments | closed |
 | PolygonalArcEndpointGluedSegmentTransfer | proof | Segment transfer for endpoint-glued pieces | closed |
 | PolygonalArcEndpointGluedTailSegmentLift | proof | Tail segments lift through an endpoint-glued head | closed |
@@ -113,7 +114,7 @@
 | PolygonalReplacementControlDiskData | definition | Control disks for a geometric-arc drawing | closed |
 | PolygonalReplacementControlDisks | proof | Existence of control disks for geometric-arc replacement | open |
 | PolygonalReplacementCrossingNumberFromLocalSum | proof | Crossing-number bound from the local replacement sum | closed |
-| PolygonalReplacementEdgeAssemblies | proof | Ordered edge assemblies | open |
+| PolygonalReplacementEdgeAssemblies | proof | Ordered edge assemblies | closed |
 | PolygonalReplacementEdgeAssemblyData | definition | Ordered edge assembly data | closed |
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | closed |
 | PolygonalReplacementLocalDiskFillingData | definition | Local disk filling data for polygonal replacement | closed |
@@ -154,4 +155,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 98/149 closed
+**Summary:** 100/150 closed

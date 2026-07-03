@@ -1,0 +1,53 @@
+\begin{helper}[Segment certificates for endpoint-glued polygonal arcs]
+Let \(P\) be a finite ordered list of polygonal arcs whose consecutive pieces
+attach endpoint-to-endpoint.  Suppose that whenever \(P_k\) and \(P_{k+1}\)
+are consecutive, their carrier intersection is contained in the singleton
+\(\{P_k.\mathrm{target}\}\).  Suppose also that carriers of non-successive
+pieces are disjoint.  For the endpoint-glued vertex list
+\[
+  W=\mathrm{PolygonalArcEndpointGluedVertices}(P),
+\]
+adjacent segments of \(W\) intersect exactly in their common endpoint, and
+non-adjacent segments of \(W\) are disjoint.
+\end{helper}
+\begin{proof}
+By \(\noderef{PolygonalArcEndpointGluedSegmentOccurrence}\), every segment
+\((W_i,W_{i+1})\) has a unique occurrence description of the following form:
+there are an occurrence \(k<|P|\) and a local segment index \(m\) in \(P_k\)
+such that
+\[
+  i=\sum_{r<k}(|P_r.\mathrm{vertices}|-1)+m,\qquad
+  W_i=(P_k)_m,\qquad W_{i+1}=(P_k)_{m+1}.
+\]
+The prefix sums are monotone, and strictly increase from one occurrence to the
+next because every polygonal arc has at least two vertices.
+
+Consider two adjacent glued segments with indices \(i\) and \(i+1\).  Their
+occurrences are either the same occurrence \(k\), in which case the second
+local index is \(m+1\), or consecutive occurrences \(k\) and \(k+1\), in
+which case the first segment is the last local segment of \(P_k\) and the
+second is the first local segment of \(P_{k+1}\).  In the same-occurrence case
+the segment-intersection axiom of \(\noderef{PolygonalArc}\) gives exactly the
+common endpoint.  In the boundary-crossing case any point in the two glued
+segments lies in \(P_k.\mathrm{carrier}\cap P_{k+1}.\mathrm{carrier}\), hence
+is \(P_k.\mathrm{target}\); the endpoint-attachment hypothesis identifies
+this point with the common glued vertex \(W_{i+1}\).  The reverse inclusion is
+the elementary fact that the common endpoint belongs to both adjacent closed
+segments.
+
+Now consider two glued segments with indices \(i<j\) and \(i+1<j\).  Their
+occurrences are ordered by the same prefix-sum comparison.  If the occurrences
+are equal, then their local segment indices are non-adjacent, so
+\(\noderef{PolygonalArc}\) gives empty intersection.  If the occurrences are
+separated by at least one intervening occurrence, the non-successive carrier
+disjointness hypothesis applies, and each glued segment is contained in the
+carrier of its occurrence.  If the occurrences are consecutive, a common point
+would again lie in the singleton \(P_k.\mathrm{target}\).  Since it lies on
+the first local segment, the target-endpoint characterization in
+\(\noderef{PolygonalArc}\) forces that first local segment to be the last
+segment of \(P_k\); since it lies on the second local segment, the
+source-endpoint characterization forces that second local segment to be the
+first segment of \(P_{k+1}\).  The prefix-sum formula then gives
+\(j=i+1\), contradicting the assumed non-adjacency \(i+1<j\).  Hence the two
+glued segments are disjoint.
+\end{proof}

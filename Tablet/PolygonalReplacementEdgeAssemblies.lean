@@ -3,6 +3,7 @@ import Tablet.PolygonalArcReverse
 import Tablet.PolygonalArcEndpointGluedVertices
 import Tablet.PolygonalArcEndpointGluedVerticesBasic
 import Tablet.PolygonalArcEndpointGluedSegmentOccurrence
+import Tablet.PolygonalArcEndpointGluedSegmentCertificates
 import Tablet.PolygonalArcFromEndpointGluedPieces
 import Tablet.PolygonalReplacementLocalPieceLists
 
@@ -2227,6 +2228,357 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
             orderedPieces_get?_gap e q (by
               simpa [len] using hq)
           simpa [hm_eq] using hget⟩))
+  have orderedPieces_non_successive_disjoint_local :
+      ∀ e m n (hm : m < (orderedPieces e).length)
+        (hn : n < (orderedPieces e).length),
+        m + 1 < n ∨ n + 1 < m →
+          Disjoint ((orderedPieces e)[m]).carrier
+            ((orderedPieces e)[n]).carrier := by
+        intro e m n hm hn hmn
+        have prove_forward :
+            ∀ m n (hm : m < (orderedPieces e).length)
+              (hn : n < (orderedPieces e).length),
+              m + 1 < n →
+                Disjoint ((orderedPieces e)[m]).carrier
+                  ((orderedPieces e)[n]).carrier := by
+          intro m n hm hn hmn
+          let L := tubeChains.edgePieceOrder e
+          have hlen_pos : 0 < L.length := by
+            dsimp [L]
+            exact Nat.pos_of_ne_zero (tubeChains.edgePieceOrder_nonempty e)
+          have hnodup : L.Nodup := by
+            dsimp [L]
+            exact tubeChains.edgePieceOrder_nodup e
+          have get_eq_of_get? :
+              ∀ {k : ℕ} {Γ : PolygonalArc}
+                (hk : k < (orderedPieces e).length),
+                (orderedPieces e)[k]? = some Γ →
+                  (orderedPieces e)[k] = Γ := by
+            intro k Γ hk hget
+            rw [List.getElem?_eq_getElem hk] at hget
+            exact Option.some.inj hget
+          have head_eq :
+              L.head? = some L[0] := by
+            rw [List.head?_eq_getElem?, List.getElem?_eq_getElem hlen_pos]
+          have last_eq :
+              L.getLast? = some L[L.length - 1] := by
+            rw [List.getLast?_eq_getElem?]
+            rw [List.getElem?_eq_getElem (by omega : L.length - 1 < L.length)]
+          have not_head_of_pos :
+              ∀ {q : ℕ} (hq : q < L.length), 0 < q →
+                L.head? ≠ some L[q] := by
+            intro q hq hqpos hhead
+            rw [head_eq] at hhead
+            have hidx :
+                (0 : ℕ) = q :=
+              (hnodup.getElem_inj_iff (i := 0) (j := q)
+                (hi := hlen_pos) (hj := hq)).1 (Option.some.inj hhead)
+            omega
+          have not_last_of_not_terminal :
+              ∀ {q : ℕ} (hq : q < L.length), q ≠ L.length - 1 →
+                L.getLast? ≠ some L[q] := by
+            intro q hq hqne hlast
+            rw [last_eq] at hlast
+            have hidx :
+                L.length - 1 = q :=
+              (hnodup.getElem_inj_iff (i := L.length - 1) (j := q)
+                (hi := by omega) (hj := hq)).1 (Option.some.inj hlast)
+            exact hqne hidx.symm
+          have terminal_ne_get_of_not_terminal :
+              ∀ {q : ℕ} (hq : q < L.length), q ≠ L.length - 1 →
+                terminalTubeIndex e ≠ L[q] := by
+            intro q hq hqne heq
+            exact (not_last_of_not_terminal hq hqne) (by
+              simpa [L, heq] using terminalTubeIndex_getLast e)
+          have chain_ne_of_index_ne :
+              ∀ {q r : ℕ} (hq : q < L.length) (hr : r < L.length),
+                q ≠ r → L[q] ≠ L[r] := by
+            intro q r hq hr hqr heq
+            have hidx :
+                q = r :=
+              (hnodup.getElem_inj_iff (i := q) (j := r)
+                (hi := hq) (hj := hr)).1 heq
+            exact hqr hidx
+          rcases orderedPieces_get?_classify e m hm with
+            ⟨hm_source, hm_get⟩ |
+            ⟨q, hq, hm_tube, hm_get⟩ |
+            ⟨q, hq, hm_gap, hm_get⟩ |
+            ⟨hm_terminal, hm_get⟩ |
+            ⟨hm_target, hm_get⟩
+          · have hm_piece : (orderedPieces e)[m] = sourceSpoke e :=
+              get_eq_of_get? (k := m) (Γ := sourceSpoke e) hm hm_get
+            rcases orderedPieces_get?_classify e n hn with
+              ⟨hn_source, hn_get⟩ |
+              ⟨r, hr, hn_tube, hn_get⟩ |
+              ⟨r, hr, hn_gap, hn_get⟩ |
+              ⟨hn_terminal, hn_get⟩ |
+              ⟨hn_target, hn_get⟩
+            · omega
+            · have hn_piece :
+                  (orderedPieces e)[n] =
+                    tubeChains.chain L[r] := by
+                exact get_eq_of_get? (k := n) (Γ := tubeChains.chain L[r])
+                  hn (by simpa [L] using hn_get)
+              have hr_pos : 0 < r := by omega
+              have hr_lt : r < L.length := by
+                dsimp [L]
+                omega
+              have hmem : L[r] ∈ tubeChains.edgePieceOrder e := by
+                dsimp [L]
+                exact List.getElem_mem hr_lt
+              have hnot_head :
+                  (tubeChains.edgePieceOrder e).head? ≠ some L[r] := by
+                dsimp [L]
+                exact not_head_of_pos hr_lt hr_pos
+              rw [hm_piece, hn_piece]
+              exact
+                sourceSpoke_carrier_disjoint_tube_chain_of_not_head e L[r]
+                  hmem hnot_head
+            · have hn_piece :
+                  (orderedPieces e)[n] =
+                    gapConnector e ⟨r, by omega⟩ :=
+                get_eq_of_get? (k := n)
+                  (Γ := gapConnector e ⟨r, by omega⟩) hn hn_get
+              rcases gapConnector_eq_or_reverse e ⟨r, by omega⟩ with
+                ⟨x, hxe, hgap | hgap⟩
+              · rw [hm_piece, hn_piece, hgap]
+                exact
+                  vertex_spoke_carrier_disjoint_intersection_chain
+                    (tubeChains.edgeSourceVertex e)
+                    ⟨e, tubeChains.edgeSourceVertex_mem e⟩ x ⟨e, hxe⟩
+              · rw [hm_piece, hn_piece, hgap]
+                simpa [PolygonalArcReverse] using
+                  vertex_spoke_carrier_disjoint_intersection_chain
+                    (tubeChains.edgeSourceVertex e)
+                    ⟨e, tubeChains.edgeSourceVertex_mem e⟩ x ⟨e, hxe⟩
+            · have hn_piece :
+                  (orderedPieces e)[n] =
+                    tubeChains.chain (terminalTubeIndex e) :=
+                get_eq_of_get? (k := n)
+                  (Γ := tubeChains.chain (terminalTubeIndex e)) hn hn_get
+              have hlen_gt_one : 1 < L.length := by
+                change 1 < (tubeChains.edgePieceOrder e).length
+                omega
+              have hnot_head :
+                  (tubeChains.edgePieceOrder e).head? ≠
+                    some (terminalTubeIndex e) := by
+                intro hhead
+                have hlast_terminal :
+                    L.getLast? = some (terminalTubeIndex e) := by
+                  simpa [L] using terminalTubeIndex_getLast e
+                have hidx :
+                    (0 : ℕ) = L.length - 1 := by
+                  rw [head_eq] at hhead
+                  rw [last_eq] at hlast_terminal
+                  have heq : L[0] = L[L.length - 1] := by
+                    exact
+                      (Option.some.inj hhead).trans
+                        (Option.some.inj hlast_terminal).symm
+                  exact
+                    (hnodup.getElem_inj_iff (i := 0) (j := L.length - 1)
+                      (hi := hlen_pos) (hj := by omega)).1 heq
+                omega
+              rw [hm_piece, hn_piece]
+              exact
+                sourceSpoke_carrier_disjoint_tube_chain_of_not_head e
+                  (terminalTubeIndex e) (terminalTubeIndex_mem e) hnot_head
+            · have hn_piece : (orderedPieces e)[n] = targetSpokeReverse e :=
+                get_eq_of_get? (k := n) (Γ := targetSpokeReverse e) hn hn_get
+              rw [hm_piece, hn_piece]
+              dsimp [sourceSpoke, targetSpokeReverse, targetSpoke]
+              simpa [PolygonalArcReverse] using
+                vertex_spoke_carrier_disjoint_vertex_spoke_of_ne
+                  ⟨e, tubeChains.edgeSourceVertex_mem e⟩
+                  ⟨e, tubeChains.edgeTargetVertex_mem e⟩
+                  (edgeSourceVertex_ne_targetVertex e)
+          · have hm_piece :
+                (orderedPieces e)[m] =
+                  tubeChains.chain L[q] := by
+              exact get_eq_of_get? (k := m) (Γ := tubeChains.chain L[q])
+                hm (by simpa [L] using hm_get)
+            have hq_lt : q < L.length := by
+              dsimp [L]
+              omega
+            rcases orderedPieces_get?_classify e n hn with
+              ⟨hn_source, hn_get⟩ |
+              ⟨r, hr, hn_tube, hn_get⟩ |
+              ⟨r, hr, hn_gap, hn_get⟩ |
+              ⟨hn_terminal, hn_get⟩ |
+              ⟨hn_target, hn_get⟩
+            · omega
+            · have hn_piece :
+                  (orderedPieces e)[n] =
+                    tubeChains.chain L[r] := by
+                exact get_eq_of_get? (k := n) (Γ := tubeChains.chain L[r])
+                  hn (by simpa [L] using hn_get)
+              have hr_lt : r < L.length := by
+                dsimp [L]
+                omega
+              have hqr : q ≠ r := by omega
+              have hne : L[q] ≠ L[r] := chain_ne_of_index_ne hq_lt hr_lt hqr
+              rw [hm_piece, hn_piece]
+              exact tubeChains.chain_carriers_pairwise_disjoint hne
+            · have hn_piece :
+                  (orderedPieces e)[n] =
+                    gapConnector e ⟨r, by omega⟩ :=
+                get_eq_of_get? (k := n)
+                  (Γ := gapConnector e ⟨r, by omega⟩) hn hn_get
+              have hq_not_left : L[q] ≠ L[r] := by
+                have hr_lt : r < L.length := by
+                  dsimp [L]
+                  omega
+                exact chain_ne_of_index_ne hq_lt hr_lt (by omega)
+              have hq_not_right : L[q] ≠ L[r + 1] := by
+                have hr1_lt : r + 1 < L.length := by
+                  dsimp [L]
+                  omega
+                exact chain_ne_of_index_ne hq_lt hr1_lt (by omega)
+              have hmem : L[q] ∈ tubeChains.edgePieceOrder e := by
+                dsimp [L]
+                exact List.getElem_mem hq_lt
+              rw [hm_piece, hn_piece]
+              exact
+                tube_chain_carrier_disjoint_gapConnector_of_not_boundary e
+                  ⟨r, by omega⟩ L[q] hmem hq_not_left hq_not_right
+            · have hn_piece :
+                  (orderedPieces e)[n] =
+                    tubeChains.chain (terminalTubeIndex e) :=
+                get_eq_of_get? (k := n)
+                  (Γ := tubeChains.chain (terminalTubeIndex e)) hn hn_get
+              have hq_not_terminal : q ≠ L.length - 1 := by
+                change q ≠ (tubeChains.edgePieceOrder e).length - 1
+                omega
+              have hne : L[q] ≠ terminalTubeIndex e := by
+                intro heq
+                exact terminal_ne_get_of_not_terminal hq_lt hq_not_terminal heq.symm
+              rw [hm_piece, hn_piece]
+              exact tubeChains.chain_carriers_pairwise_disjoint hne
+            · have hn_piece : (orderedPieces e)[n] = targetSpokeReverse e :=
+                get_eq_of_get? (k := n) (Γ := targetSpokeReverse e) hn hn_get
+              have hnot_last :
+                  (tubeChains.edgePieceOrder e).getLast? ≠ some L[q] := by
+                dsimp [L]
+                exact not_last_of_not_terminal hq_lt (by
+                  change q ≠ (tubeChains.edgePieceOrder e).length - 1
+                  omega)
+              have hmem : L[q] ∈ tubeChains.edgePieceOrder e := by
+                dsimp [L]
+                exact List.getElem_mem hq_lt
+              rw [hm_piece, hn_piece]
+              exact
+                (targetSpokeReverse_carrier_disjoint_tube_chain_of_not_last
+                  e L[q] hmem hnot_last).symm
+          · have hm_piece :
+                (orderedPieces e)[m] =
+                  gapConnector e ⟨q, by omega⟩ :=
+              get_eq_of_get? (k := m)
+                (Γ := gapConnector e ⟨q, by omega⟩) hm hm_get
+            rcases orderedPieces_get?_classify e n hn with
+              ⟨hn_source, hn_get⟩ |
+              ⟨r, hr, hn_tube, hn_get⟩ |
+              ⟨r, hr, hn_gap, hn_get⟩ |
+              ⟨hn_terminal, hn_get⟩ |
+              ⟨hn_target, hn_get⟩
+            · omega
+            · have hn_piece :
+                  (orderedPieces e)[n] =
+                    tubeChains.chain L[r] := by
+                exact get_eq_of_get? (k := n) (Γ := tubeChains.chain L[r])
+                  hn (by simpa [L] using hn_get)
+              have hr_lt : r < L.length := by
+                dsimp [L]
+                omega
+              have hr_not_left : L[r] ≠ L[q] := by
+                have hq_lt : q < L.length := by
+                  dsimp [L]
+                  omega
+                exact chain_ne_of_index_ne hr_lt hq_lt (by omega)
+              have hr_not_right : L[r] ≠ L[q + 1] := by
+                have hq1_lt : q + 1 < L.length := by
+                  dsimp [L]
+                  omega
+                exact chain_ne_of_index_ne hr_lt hq1_lt (by omega)
+              have hmem : L[r] ∈ tubeChains.edgePieceOrder e := by
+                dsimp [L]
+                exact List.getElem_mem hr_lt
+              rw [hm_piece, hn_piece]
+              exact
+                (tube_chain_carrier_disjoint_gapConnector_of_not_boundary e
+                  ⟨q, by omega⟩ L[r] hmem hr_not_left hr_not_right).symm
+            · have hn_piece :
+                  (orderedPieces e)[n] =
+                    gapConnector e ⟨r, by omega⟩ :=
+                get_eq_of_get? (k := n)
+                  (Γ := gapConnector e ⟨r, by omega⟩) hn hn_get
+              have hqr : (⟨q, by omega⟩ :
+                  Fin ((tubeChains.edgePieceOrder e).length - 1)) ≠
+                    ⟨r, by omega⟩ := by
+                intro hfin
+                have hidx := congrArg Fin.val hfin
+                have hidx' : q = r := by
+                  simpa using hidx
+                omega
+              rw [hm_piece, hn_piece]
+              exact gapConnector_carrier_disjoint_gapConnector_of_ne e
+                ⟨q, by omega⟩ ⟨r, by omega⟩ hqr
+            · have hn_piece :
+                  (orderedPieces e)[n] =
+                    tubeChains.chain (terminalTubeIndex e) :=
+                get_eq_of_get? (k := n)
+                  (Γ := tubeChains.chain (terminalTubeIndex e)) hn hn_get
+              have hterminal_not_left : terminalTubeIndex e ≠ L[q] := by
+                exact terminal_ne_get_of_not_terminal
+                  (q := q) (by
+                    dsimp [L]
+                    omega)
+                  (by
+                    change q ≠ (tubeChains.edgePieceOrder e).length - 1
+                    omega)
+              have hterminal_not_right : terminalTubeIndex e ≠ L[q + 1] := by
+                exact terminal_ne_get_of_not_terminal
+                  (q := q + 1) (by
+                    dsimp [L]
+                    omega)
+                  (by
+                    change q + 1 ≠ (tubeChains.edgePieceOrder e).length - 1
+                    omega)
+              rw [hm_piece, hn_piece]
+              exact
+                (tube_chain_carrier_disjoint_gapConnector_of_not_boundary e
+                  ⟨q, by omega⟩ (terminalTubeIndex e)
+                  (terminalTubeIndex_mem e) hterminal_not_left
+                  hterminal_not_right).symm
+            · have hn_piece : (orderedPieces e)[n] = targetSpokeReverse e :=
+                get_eq_of_get? (k := n) (Γ := targetSpokeReverse e) hn hn_get
+              rcases gapConnector_eq_or_reverse e ⟨q, by omega⟩ with
+                ⟨x, hxe, hgap | hgap⟩
+              · rw [hm_piece, hn_piece, hgap]
+                dsimp [targetSpokeReverse, targetSpoke]
+                simpa [PolygonalArcReverse] using
+                  (vertex_spoke_carrier_disjoint_intersection_chain
+                    (tubeChains.edgeTargetVertex e)
+                    ⟨e, tubeChains.edgeTargetVertex_mem e⟩ x ⟨e, hxe⟩).symm
+              · rw [hm_piece, hn_piece, hgap]
+                dsimp [targetSpokeReverse, targetSpoke]
+                simpa [PolygonalArcReverse] using
+                  (vertex_spoke_carrier_disjoint_intersection_chain
+                    (tubeChains.edgeTargetVertex e)
+                    ⟨e, tubeChains.edgeTargetVertex_mem e⟩ x ⟨e, hxe⟩).symm
+          · rcases orderedPieces_get?_classify e n hn with
+              ⟨hn_source, hn_get⟩ |
+              ⟨r, hr, hn_tube, hn_get⟩ |
+              ⟨r, hr, hn_gap, hn_get⟩ |
+              ⟨hn_terminal, hn_get⟩ |
+              ⟨hn_target, hn_get⟩ <;> omega
+          · rcases orderedPieces_get?_classify e n hn with
+              ⟨hn_source, hn_get⟩ |
+              ⟨r, hr, hn_tube, hn_get⟩ |
+              ⟨r, hr, hn_gap, hn_get⟩ |
+              ⟨hn_terminal, hn_get⟩ |
+              ⟨hn_target, hn_get⟩ <;> omega
+        rcases hmn with hmn | hnm
+        · exact prove_forward m n hm hn hmn
+        · exact (prove_forward n m hn hm hnm).symm
   let concatenatedVertices : G.edgeFinset → List (EuclideanSpace ℝ (Fin 2)) :=
     fun e => PolygonalArcEndpointGluedVertices (orderedPieces e)
   have assembled :
@@ -2258,6 +2610,605 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
                             (Γ.vertices[i] = piece.vertices[m + 1] ∧
                               Γ.vertices[i + 1] = piece.vertices[m]))) := by
     intro e
+    have hsegmentCerts :
+        (∀ i
+          (hi : (i + 1) + 1 <
+            (PolygonalArcEndpointGluedVertices (orderedPieces e)).length),
+          (segment ℝ (PolygonalArcEndpointGluedVertices (orderedPieces e))[i]
+                (PolygonalArcEndpointGluedVertices (orderedPieces e))[i + 1] ∩
+              segment ℝ
+                (PolygonalArcEndpointGluedVertices (orderedPieces e))[i + 1]
+                (PolygonalArcEndpointGluedVertices (orderedPieces e))[(i + 1) + 1]) =
+            {(PolygonalArcEndpointGluedVertices (orderedPieces e))[i + 1]}) ∧
+        (∀ ⦃i j : ℕ⦄,
+          (hi : i + 1 <
+            (PolygonalArcEndpointGluedVertices (orderedPieces e)).length) →
+          (hj : j + 1 <
+            (PolygonalArcEndpointGluedVertices (orderedPieces e)).length) →
+          i + 1 < j →
+          Disjoint
+            (segment ℝ (PolygonalArcEndpointGluedVertices (orderedPieces e))[i]
+              (PolygonalArcEndpointGluedVertices (orderedPieces e))[i + 1])
+            (segment ℝ (PolygonalArcEndpointGluedVertices (orderedPieces e))[j]
+              (PolygonalArcEndpointGluedVertices (orderedPieces e))[j + 1])) := by
+      exact
+        PolygonalArcEndpointGluedSegmentCertificates
+          (pieces := orderedPieces e)
+          (successive_attach := by
+            intro n hn
+            exact orderedPieces_successive_attach_local e n hn)
+          (successive_carrier_intersections_subset := by
+            intro n hn p hp
+            simp only [Set.mem_singleton_iff]
+            let L := tubeChains.edgePieceOrder e
+            have hlen_pos : 0 < L.length := by
+              dsimp [L]
+              exact Nat.pos_of_ne_zero (tubeChains.edgePieceOrder_nonempty e)
+            have hn_left : n < (orderedPieces e).length := by omega
+            have get_eq_of_get? :
+                ∀ {k : ℕ} {Γ : PolygonalArc}
+                  (hk : k < (orderedPieces e).length),
+                  (orderedPieces e)[k]? = some Γ →
+                    (orderedPieces e)[k] = Γ := by
+              intro k Γ hk hget
+              rw [List.getElem?_eq_getElem hk] at hget
+              exact Option.some.inj hget
+            have polygonalArc_source_mem_carrier :
+                ∀ Γ : PolygonalArc, Γ.source ∈ Γ.carrier := by
+              intro Γ
+              rw [Γ.carrier_eq]
+              refine ⟨0, ?_, ?_⟩
+              · have hlen := Γ.length_ge_two
+                omega
+              · have h0 : 0 < Γ.vertices.length := by
+                  have hlen := Γ.length_ge_two
+                  omega
+                have hsource : Γ.vertices[0] = Γ.source := by
+                  have hhead := Γ.source_eq_head
+                  rw [List.head?_eq_getElem?] at hhead
+                  rw [List.getElem?_eq_getElem h0] at hhead
+                  exact Option.some.inj hhead
+                have h1 : 0 + 1 < Γ.vertices.length := by
+                  have hlen := Γ.length_ge_two
+                  omega
+                have hseg :
+                    Γ.source ∈
+                      segment ℝ (Γ.vertices[0]'h0) (Γ.vertices[0 + 1]'h1) := by
+                  simpa [hsource] using
+                    (left_mem_segment ℝ (Γ.vertices[0]'h0)
+                      (Γ.vertices[0 + 1]'h1))
+                simpa using hseg
+            have polygonalArc_target_mem_carrier :
+                ∀ Γ : PolygonalArc, Γ.target ∈ Γ.carrier := by
+              intro Γ
+              let k := Γ.vertices.length - 2
+              have hk : k + 1 < Γ.vertices.length := by
+                dsimp [k]
+                have hlen := Γ.length_ge_two
+                omega
+              rw [Γ.carrier_eq]
+              refine ⟨k, hk, ?_⟩
+              have hlast_lt : Γ.vertices.length - 1 < Γ.vertices.length := by
+                have hlen := Γ.length_ge_two
+                omega
+              have htarget_last :
+                  Γ.vertices[Γ.vertices.length - 1] = Γ.target := by
+                have hlast := Γ.target_eq_last
+                rw [List.getLast?_eq_getElem?] at hlast
+                rw [List.getElem?_eq_getElem hlast_lt] at hlast
+                exact Option.some.inj hlast
+              have hk1 : k + 1 = Γ.vertices.length - 1 := by
+                dsimp [k]
+                omega
+              have hk_lt : k < Γ.vertices.length := by omega
+              have hlast_get :
+                  Γ.vertices[k + 1]'hk = Γ.target := by
+                have hidx :
+                    (⟨k + 1, hk⟩ : Fin Γ.vertices.length) =
+                      ⟨Γ.vertices.length - 1, hlast_lt⟩ := by
+                  apply Fin.ext
+                  exact hk1
+                calc
+                  Γ.vertices[k + 1]'hk =
+                      Γ.vertices[Γ.vertices.length - 1]'hlast_lt := by
+                    simpa using
+                      congrArg (fun q : Fin Γ.vertices.length => Γ.vertices[q])
+                        hidx
+                  _ = Γ.target := htarget_last
+              have hseg :
+                  Γ.target ∈
+                    segment ℝ (Γ.vertices[k]'hk_lt) (Γ.vertices[k + 1]'hk) := by
+                simpa [hlast_get] using
+                  (right_mem_segment ℝ (Γ.vertices[k]'hk_lt)
+                    (Γ.vertices[k + 1]'hk))
+              simpa using hseg
+            have sourceSpoke_tube_inter_subset :
+                ∀ i,
+                  (sourceSpoke e).carrier ∩ (tubeChains.chain i).carrier ⊆
+                    ({(sourceSpoke e).target} :
+                      Set (EuclideanSpace ℝ (Fin 2))) := by
+              intro i p hp
+              have hpClosed :
+                  p ∈ Metric.closedBall
+                    (D.vertexPlacement (tubeChains.edgeSourceVertex e))
+                    (controlDisks.vertexRadius (tubeChains.edgeSourceVertex e)) :=
+                localDiskFillings.vertex_spoke_carrier_subset_closedBall
+                  (tubeChains.edgeSourceVertex e)
+                  ⟨e, tubeChains.edgeSourceVertex_mem e⟩ hp.1
+              have hmeet :=
+                tubeChains.chain_carrier_meets_vertex_closedBall_only_endpoint
+                  i (tubeChains.edgeSourceVertex e) p hp.2 hpClosed
+              have hpSphere :
+                  p ∈ Metric.sphere
+                    (D.vertexPlacement (tubeChains.edgeSourceVertex e))
+                    (controlDisks.vertexRadius (tubeChains.edgeSourceVertex e)) := by
+                rcases hmeet with hsource | htarget
+                · simpa [hsource.1] using hsource.2
+                · simpa [htarget.1] using htarget.2
+              have hpTarget :
+                  p = (sourceSpoke e).target :=
+                vertex_spoke_boundary_point_eq_target
+                  (tubeChains.edgeSourceVertex e)
+                  ⟨e, tubeChains.edgeSourceVertex_mem e⟩ p hp.1 hpSphere
+              simpa [Set.mem_singleton_iff] using hpTarget
+            have tube_targetSpoke_inter_subset :
+                ∀ i,
+                  (tubeChains.chain i).carrier ∩ (targetSpokeReverse e).carrier ⊆
+                    ({(targetSpokeReverse e).source} :
+                      Set (EuclideanSpace ℝ (Fin 2))) := by
+              intro i p hp
+              have hpTargetSpoke : p ∈ (targetSpoke e).carrier := by
+                simpa [targetSpokeReverse, PolygonalArcReverse] using hp.2
+              have hpClosed :
+                  p ∈ Metric.closedBall
+                    (D.vertexPlacement (tubeChains.edgeTargetVertex e))
+                    (controlDisks.vertexRadius (tubeChains.edgeTargetVertex e)) :=
+                localDiskFillings.vertex_spoke_carrier_subset_closedBall
+                  (tubeChains.edgeTargetVertex e)
+                  ⟨e, tubeChains.edgeTargetVertex_mem e⟩ hpTargetSpoke
+              have hmeet :=
+                tubeChains.chain_carrier_meets_vertex_closedBall_only_endpoint
+                  i (tubeChains.edgeTargetVertex e) p hp.1 hpClosed
+              have hpSphere :
+                  p ∈ Metric.sphere
+                    (D.vertexPlacement (tubeChains.edgeTargetVertex e))
+                    (controlDisks.vertexRadius (tubeChains.edgeTargetVertex e)) := by
+                rcases hmeet with hsource | htarget
+                · simpa [hsource.1] using hsource.2
+                · simpa [htarget.1] using htarget.2
+              have hpTarget :
+                  p = (targetSpoke e).target :=
+                vertex_spoke_boundary_point_eq_target
+                  (tubeChains.edgeTargetVertex e)
+                  ⟨e, tubeChains.edgeTargetVertex_mem e⟩ p hpTargetSpoke hpSphere
+              have hpRev : p = (targetSpokeReverse e).source := by
+                simpa [targetSpokeReverse, targetSpoke, PolygonalArcReverse]
+                  using hpTarget
+              simpa [Set.mem_singleton_iff] using hpRev
+            have gapConnector_carrier_subset_closedBall :
+                ∀ q,
+                  (gapConnector e q).carrier ⊆
+                    Metric.closedBall (gapCenter e q).1
+                      (controlDisks.intersectionRadius (gapCenter e q)) := by
+              intro q p hp
+              rcases gapConnector_eq_or_reverse_gapCenter e q with hgap | hgap
+              · have hpOrig :
+                    p ∈
+                      (localDiskFillings.intersection_chain (gapCenter e q)
+                        ⟨e, (gapCenter_spec e q).1⟩).carrier := by
+                  simpa [hgap] using hp
+                exact
+                  localDiskFillings.intersection_chain_carrier_subset_closedBall
+                    (gapCenter e q) ⟨e, (gapCenter_spec e q).1⟩ hpOrig
+              · have hpOrig :
+                    p ∈
+                      (localDiskFillings.intersection_chain (gapCenter e q)
+                        ⟨e, (gapCenter_spec e q).1⟩).carrier := by
+                  simpa [hgap, PolygonalArcReverse] using hp
+                exact
+                  localDiskFillings.intersection_chain_carrier_subset_closedBall
+                    (gapCenter e q) ⟨e, (gapCenter_spec e q).1⟩ hpOrig
+            have tube_gap_inter_subset_left :
+                ∀ q,
+                  (tubeChains.chain ((tubeChains.edgePieceOrder e)[q.1])).carrier ∩
+                    (gapConnector e q).carrier ⊆
+                    ({(tubeChains.chain ((tubeChains.edgePieceOrder e)[q.1])).target} :
+                      Set (EuclideanSpace ℝ (Fin 2))) := by
+              intro q p hp
+              have hclosed := gapConnector_carrier_subset_closedBall q hp.2
+              have hmeet :=
+                tubeChains.chain_carrier_meets_intersection_closedBall_only_endpoint
+                  ((tubeChains.edgePieceOrder e)[q.1]) (gapCenter e q) p
+                  hp.1 hclosed
+              rcases hmeet with hsource | htarget
+              · let tubePos := 1 + 2 * q.1
+                let gapPos := 2 + 2 * q.1
+                let prevPos := 2 * q.1
+                have htube_get :=
+                  orderedPieces_get?_tube e q.1 (by
+                    have hq : q.1 < (tubeChains.edgePieceOrder e).length - 1 :=
+                      q.2
+                    omega)
+                have hgap_get :=
+                  orderedPieces_get?_gap e q.1 (by
+                    have hq : q.1 < (tubeChains.edgePieceOrder e).length - 1 :=
+                      q.2
+                    omega)
+                have htube_lt : tubePos < (orderedPieces e).length := by
+                  rw [orderedPieces_length e]
+                  dsimp [tubePos]
+                  omega
+                have hgap_lt : gapPos < (orderedPieces e).length := by
+                  rw [orderedPieces_length e]
+                  dsimp [gapPos]
+                  omega
+                have hprev_lt : prevPos < (orderedPieces e).length := by
+                  rw [orderedPieces_length e]
+                  dsimp [prevPos]
+                  omega
+                have htube_piece :
+                    (orderedPieces e)[tubePos] =
+                      tubeChains.chain ((tubeChains.edgePieceOrder e)[q.1]) := by
+                  exact get_eq_of_get? (k := tubePos)
+                    (Γ := tubeChains.chain ((tubeChains.edgePieceOrder e)[q.1]))
+                    htube_lt (by simpa [tubePos] using htube_get)
+                have hgap_piece :
+                    (orderedPieces e)[gapPos] = gapConnector e q := by
+                  exact get_eq_of_get? (k := gapPos) (Γ := gapConnector e q)
+                    hgap_lt (by simpa [gapPos] using hgap_get)
+                have hprev_succ : prevPos + 1 = tubePos := by
+                  dsimp [prevPos, tubePos]
+                  omega
+                have hprev_attach :
+                    ((orderedPieces e)[prevPos]).target =
+                      ((orderedPieces e)[tubePos]).source := by
+                  simpa [hprev_succ] using
+                    orderedPieces_successive_attach_local e prevPos (by
+                      simpa [hprev_succ] using htube_lt)
+                have hp_tube_source :
+                    p =
+                      (tubeChains.chain ((tubeChains.edgePieceOrder e)[q.1])).source := by
+                  calc
+                    p = tubeChains.source ((tubeChains.edgePieceOrder e)[q.1]) :=
+                      hsource.1
+                    _ =
+                        (tubeChains.chain
+                          ((tubeChains.edgePieceOrder e)[q.1])).source :=
+                      (tubeChains.chain_endpoints
+                        ((tubeChains.edgePieceOrder e)[q.1])).1.symm
+                have hp_prev :
+                    p ∈ ((orderedPieces e)[prevPos]).carrier := by
+                  have hprev_target :
+                      ((orderedPieces e)[prevPos]).target = p := by
+                    calc
+                      ((orderedPieces e)[prevPos]).target =
+                          ((orderedPieces e)[tubePos]).source := hprev_attach
+                      _ =
+                          (tubeChains.chain
+                            ((tubeChains.edgePieceOrder e)[q.1])).source := by
+                        rw [htube_piece]
+                      _ = p := hp_tube_source.symm
+                  simpa [hprev_target] using
+                    polygonalArc_target_mem_carrier ((orderedPieces e)[prevPos])
+                have hp_gap :
+                    p ∈ ((orderedPieces e)[gapPos]).carrier := by
+                  simpa [hgap_piece] using hp.2
+                have hdis :=
+                  orderedPieces_non_successive_disjoint_local e prevPos gapPos
+                    hprev_lt hgap_lt (Or.inl (by
+                      dsimp [prevPos, gapPos]
+                      omega))
+                exact False.elim ((Set.disjoint_left.mp hdis hp_prev) hp_gap)
+              · have hp_tube_target :
+                    p =
+                      (tubeChains.chain ((tubeChains.edgePieceOrder e)[q.1])).target := by
+                  calc
+                    p = tubeChains.target ((tubeChains.edgePieceOrder e)[q.1]) :=
+                      htarget.1
+                    _ =
+                        (tubeChains.chain
+                          ((tubeChains.edgePieceOrder e)[q.1])).target :=
+                      (tubeChains.chain_endpoints
+                        ((tubeChains.edgePieceOrder e)[q.1])).2.symm
+                simpa [Set.mem_singleton_iff] using hp_tube_target
+            have gap_tube_inter_subset_right :
+                ∀ q,
+                  (gapConnector e q).carrier ∩
+                    (tubeChains.chain ((tubeChains.edgePieceOrder e)[q.1 + 1])).carrier ⊆
+                    ({(gapConnector e q).target} :
+                      Set (EuclideanSpace ℝ (Fin 2))) := by
+              intro q p hp
+              have hclosed := gapConnector_carrier_subset_closedBall q hp.1
+              have hmeet :=
+                tubeChains.chain_carrier_meets_intersection_closedBall_only_endpoint
+                  ((tubeChains.edgePieceOrder e)[q.1 + 1]) (gapCenter e q) p
+                  hp.2 hclosed
+              rcases hmeet with hsource | htarget
+              · have hp_tube_source :
+                    p =
+                      (tubeChains.chain
+                        ((tubeChains.edgePieceOrder e)[q.1 + 1])).source := by
+                  calc
+                    p =
+                        tubeChains.source
+                          ((tubeChains.edgePieceOrder e)[q.1 + 1]) := hsource.1
+                    _ =
+                        (tubeChains.chain
+                          ((tubeChains.edgePieceOrder e)[q.1 + 1])).source :=
+                      (tubeChains.chain_endpoints
+                        ((tubeChains.edgePieceOrder e)[q.1 + 1])).1.symm
+                have hgap_target :
+                    (gapConnector e q).target =
+                      (tubeChains.chain
+                        ((tubeChains.edgePieceOrder e)[q.1 + 1])).source := by
+                  calc
+                    (gapConnector e q).target =
+                        tubeChains.source
+                          ((tubeChains.edgePieceOrder e)[q.1 + 1]) :=
+                      gapConnector_target e q
+                    _ =
+                        (tubeChains.chain
+                          ((tubeChains.edgePieceOrder e)[q.1 + 1])).source :=
+                      (tubeChains.chain_endpoints
+                        ((tubeChains.edgePieceOrder e)[q.1 + 1])).1.symm
+                have hp_eq : p = (gapConnector e q).target := by
+                  exact hp_tube_source.trans hgap_target.symm
+                simpa [Set.mem_singleton_iff] using hp_eq
+              · let gapPos := 2 + 2 * q.1
+                let tubePos := 1 + 2 * (q.1 + 1)
+                let nextPos := tubePos + 1
+                have htube_get :=
+                  orderedPieces_get?_tube e (q.1 + 1) (by
+                    have hq : q.1 < (tubeChains.edgePieceOrder e).length - 1 :=
+                      q.2
+                    omega)
+                have hgap_get :=
+                  orderedPieces_get?_gap e q.1 (by
+                    have hq : q.1 < (tubeChains.edgePieceOrder e).length - 1 :=
+                      q.2
+                    omega)
+                have hgap_lt : gapPos < (orderedPieces e).length := by
+                  rw [orderedPieces_length e]
+                  dsimp [gapPos]
+                  omega
+                have htube_lt : tubePos < (orderedPieces e).length := by
+                  rw [orderedPieces_length e]
+                  dsimp [tubePos]
+                  omega
+                have hnext_lt : nextPos < (orderedPieces e).length := by
+                  rw [orderedPieces_length e]
+                  dsimp [nextPos, tubePos]
+                  omega
+                have hgap_piece :
+                    (orderedPieces e)[gapPos] = gapConnector e q := by
+                  exact get_eq_of_get? (k := gapPos) (Γ := gapConnector e q)
+                    hgap_lt (by simpa [gapPos] using hgap_get)
+                have htube_piece :
+                    (orderedPieces e)[tubePos] =
+                      tubeChains.chain ((tubeChains.edgePieceOrder e)[q.1 + 1]) := by
+                  exact get_eq_of_get? (k := tubePos)
+                    (Γ :=
+                      tubeChains.chain ((tubeChains.edgePieceOrder e)[q.1 + 1]))
+                    htube_lt (by
+                      have hidx : 1 + 2 * (q.1 + 1) = tubePos := by
+                        dsimp [tubePos]
+                      simpa [hidx] using htube_get)
+                have htube_attach :
+                    ((orderedPieces e)[tubePos]).target =
+                      ((orderedPieces e)[nextPos]).source := by
+                  exact orderedPieces_successive_attach_local e tubePos (by
+                    simpa [nextPos] using hnext_lt)
+                have hp_tube_target :
+                    p =
+                      (tubeChains.chain
+                        ((tubeChains.edgePieceOrder e)[q.1 + 1])).target := by
+                  calc
+                    p =
+                        tubeChains.target
+                          ((tubeChains.edgePieceOrder e)[q.1 + 1]) := htarget.1
+                    _ =
+                        (tubeChains.chain
+                          ((tubeChains.edgePieceOrder e)[q.1 + 1])).target :=
+                      (tubeChains.chain_endpoints
+                        ((tubeChains.edgePieceOrder e)[q.1 + 1])).2.symm
+                have hp_next :
+                    p ∈ ((orderedPieces e)[nextPos]).carrier := by
+                  have hnext_source :
+                      ((orderedPieces e)[nextPos]).source = p := by
+                    calc
+                      ((orderedPieces e)[nextPos]).source =
+                          ((orderedPieces e)[tubePos]).target :=
+                        htube_attach.symm
+                      _ =
+                          (tubeChains.chain
+                            ((tubeChains.edgePieceOrder e)[q.1 + 1])).target := by
+                        rw [htube_piece]
+                      _ = p := hp_tube_target.symm
+                  simpa [hnext_source] using
+                    polygonalArc_source_mem_carrier ((orderedPieces e)[nextPos])
+                have hp_gap :
+                    p ∈ ((orderedPieces e)[gapPos]).carrier := by
+                  simpa [hgap_piece] using hp.1
+                have hdis :=
+                  orderedPieces_non_successive_disjoint_local e gapPos nextPos
+                    hgap_lt hnext_lt (Or.inl (by
+                      dsimp [gapPos, nextPos, tubePos]
+                      omega))
+                exact False.elim ((Set.disjoint_left.mp hdis hp_gap) hp_next)
+            rcases orderedPieces_get?_classify e n hn_left with
+              ⟨hn_source, hn_get⟩ |
+              ⟨q, hq, hn_tube, hn_get⟩ |
+              ⟨q, hq, hn_gap, hn_get⟩ |
+              ⟨hn_terminal, hn_get⟩ |
+              ⟨hn_target, hn_get⟩
+            · have hn_piece : (orderedPieces e)[n] = sourceSpoke e :=
+                get_eq_of_get? (k := n) (Γ := sourceSpoke e) hn_left hn_get
+              rcases orderedPieces_get?_classify e (n + 1) hn with
+                ⟨hn1_source, hn1_get⟩ |
+                ⟨r, hr, hn1_tube, hn1_get⟩ |
+                ⟨r, hr, hn1_gap, hn1_get⟩ |
+                ⟨hn1_terminal, hn1_get⟩ |
+                ⟨hn1_target, hn1_get⟩
+              · omega
+              · have hn1_piece :
+                    (orderedPieces e)[n + 1] =
+                      tubeChains.chain L[r] := by
+                  exact get_eq_of_get? (k := n + 1) (Γ := tubeChains.chain L[r])
+                    hn (by simpa [L] using hn1_get)
+                have hp' :
+                    p ∈ (sourceSpoke e).carrier ∩
+                      (tubeChains.chain L[r]).carrier := by
+                  simpa [hn_piece, hn1_piece] using hp
+                have hp_eq_mem := sourceSpoke_tube_inter_subset L[r] hp'
+                have hp_eq : p = (sourceSpoke e).target := by
+                  simpa using hp_eq_mem
+                simpa [hn_piece] using hp_eq
+              · omega
+              · have hn1_piece :
+                    (orderedPieces e)[n + 1] =
+                      tubeChains.chain (terminalTubeIndex e) :=
+                  get_eq_of_get? (k := n + 1)
+                    (Γ := tubeChains.chain (terminalTubeIndex e)) hn hn1_get
+                have hp' :
+                    p ∈ (sourceSpoke e).carrier ∩
+                      (tubeChains.chain (terminalTubeIndex e)).carrier := by
+                  simpa [hn_piece, hn1_piece] using hp
+                have hp_eq_mem :=
+                  sourceSpoke_tube_inter_subset (terminalTubeIndex e) hp'
+                have hp_eq : p = (sourceSpoke e).target := by
+                  simpa using hp_eq_mem
+                simpa [hn_piece] using hp_eq
+              · omega
+            · have hn_piece :
+                  (orderedPieces e)[n] = tubeChains.chain L[q] := by
+                exact get_eq_of_get? (k := n) (Γ := tubeChains.chain L[q])
+                  hn_left (by simpa [L] using hn_get)
+              rcases orderedPieces_get?_classify e (n + 1) hn with
+                ⟨hn1_source, hn1_get⟩ |
+                ⟨r, hr, hn1_tube, hn1_get⟩ |
+                ⟨r, hr, hn1_gap, hn1_get⟩ |
+                ⟨hn1_terminal, hn1_get⟩ |
+                ⟨hn1_target, hn1_get⟩
+              · omega
+              · omega
+              · have hrq : r = q := by omega
+                subst r
+                let qFin : Fin ((tubeChains.edgePieceOrder e).length - 1) :=
+                  ⟨q, by omega⟩
+                have hn1_piece :
+                    (orderedPieces e)[n + 1] = gapConnector e qFin :=
+                  get_eq_of_get? (k := n + 1) (Γ := gapConnector e qFin)
+                    hn (by simpa [qFin] using hn1_get)
+                have hp' :
+                    p ∈ (tubeChains.chain L[q]).carrier ∩
+                      (gapConnector e qFin).carrier := by
+                  simpa [hn_piece, hn1_piece, L, qFin] using hp
+                have hp_eq_mem := tube_gap_inter_subset_left qFin hp'
+                have hp_eq : p = (tubeChains.chain L[q]).target := by
+                  simpa [L, qFin] using hp_eq_mem
+                simpa [hn_piece] using hp_eq
+              · omega
+              · omega
+            · have hn_piece :
+                  (orderedPieces e)[n] =
+                    gapConnector e ⟨q, by omega⟩ :=
+                get_eq_of_get? (k := n)
+                  (Γ := gapConnector e ⟨q, by omega⟩) hn_left hn_get
+              rcases orderedPieces_get?_classify e (n + 1) hn with
+                ⟨hn1_source, hn1_get⟩ |
+                ⟨r, hr, hn1_tube, hn1_get⟩ |
+                ⟨r, hr, hn1_gap, hn1_get⟩ |
+                ⟨hn1_terminal, hn1_get⟩ |
+                ⟨hn1_target, hn1_get⟩
+              · omega
+              · have hrq : r = q + 1 := by omega
+                subst r
+                let qFin : Fin ((tubeChains.edgePieceOrder e).length - 1) :=
+                  ⟨q, by omega⟩
+                have hn1_piece :
+                    (orderedPieces e)[n + 1] =
+                      tubeChains.chain L[q + 1] := by
+                  exact get_eq_of_get? (k := n + 1)
+                    (Γ := tubeChains.chain L[q + 1]) hn
+                    (by simpa [L] using hn1_get)
+                have hp' :
+                    p ∈ (gapConnector e qFin).carrier ∩
+                      (tubeChains.chain L[q + 1]).carrier := by
+                  simpa [hn_piece, hn1_piece, L, qFin] using hp
+                have hp_eq_mem := gap_tube_inter_subset_right qFin hp'
+                have hp_eq : p = (gapConnector e qFin).target := by
+                  simpa [qFin] using hp_eq_mem
+                simpa [hn_piece, qFin] using hp_eq
+              · omega
+              · have hq1_last :
+                    q + 1 = (tubeChains.edgePieceOrder e).length - 1 := by
+                  omega
+                have hterminal_eq :
+                    terminalTubeIndex e = L[q + 1] := by
+                  have hlast := terminalTubeIndex_getLast e
+                  have hlast_get :
+                      L.getLast? = some L[L.length - 1] := by
+                    rw [List.getLast?_eq_getElem?]
+                    rw [List.getElem?_eq_getElem (by omega :
+                      L.length - 1 < L.length)]
+                  have hterm_eq_last : terminalTubeIndex e = L[L.length - 1] := by
+                    rw [show L.getLast? = some (terminalTubeIndex e) by
+                      simpa [L] using hlast] at hlast_get
+                    exact Option.some.inj hlast_get
+                  simpa [L, hq1_last] using hterm_eq_last
+                let qFin : Fin ((tubeChains.edgePieceOrder e).length - 1) :=
+                  ⟨q, by omega⟩
+                have hn1_piece :
+                    (orderedPieces e)[n + 1] =
+                      tubeChains.chain (terminalTubeIndex e) :=
+                  get_eq_of_get? (k := n + 1)
+                    (Γ := tubeChains.chain (terminalTubeIndex e)) hn hn1_get
+                have hp' :
+                    p ∈ (gapConnector e qFin).carrier ∩
+                      (tubeChains.chain L[q + 1]).carrier := by
+                  simpa [hn_piece, hn1_piece, hterminal_eq, L, qFin] using hp
+                have hp_eq_mem := gap_tube_inter_subset_right qFin hp'
+                have hp_eq : p = (gapConnector e qFin).target := by
+                  simpa [qFin] using hp_eq_mem
+                simpa [hn_piece, qFin] using hp_eq
+              · omega
+            · have hn_piece :
+                  (orderedPieces e)[n] =
+                    tubeChains.chain (terminalTubeIndex e) :=
+                get_eq_of_get? (k := n)
+                  (Γ := tubeChains.chain (terminalTubeIndex e)) hn_left hn_get
+              rcases orderedPieces_get?_classify e (n + 1) hn with
+                ⟨hn1_source, hn1_get⟩ |
+                ⟨r, hr, hn1_tube, hn1_get⟩ |
+                ⟨r, hr, hn1_gap, hn1_get⟩ |
+                ⟨hn1_terminal, hn1_get⟩ |
+                ⟨hn1_target, hn1_get⟩
+              · omega
+              · omega
+              · omega
+              · omega
+              · have hn1_piece :
+                    (orderedPieces e)[n + 1] = targetSpokeReverse e :=
+                  get_eq_of_get? (k := n + 1) (Γ := targetSpokeReverse e)
+                    hn hn1_get
+                have hp' :
+                    p ∈ (tubeChains.chain (terminalTubeIndex e)).carrier ∩
+                      (targetSpokeReverse e).carrier := by
+                  simpa [hn_piece, hn1_piece] using hp
+                have hp_rev_mem :=
+                  tube_targetSpoke_inter_subset (terminalTubeIndex e) hp'
+                have hp_rev :
+                    p = (targetSpokeReverse e).source := by
+                  simpa using hp_rev_mem
+                have hp_eq :
+                    p = (tubeChains.chain (terminalTubeIndex e)).target := by
+                  exact hp_rev.trans (terminalTube_attaches_targetSpoke e).symm
+                simpa [hn_piece] using hp_eq
+            · rw [orderedPieces_length e] at hn
+              omega)
+          (non_successive_carrier_disjoint := by
+            intro k l hk hl hkl
+            exact orderedPieces_non_successive_disjoint_local e k l hk hl hkl)
     rcases PolygonalArcFromEndpointGluedPieces
         (pieces := orderedPieces e)
         (source := D.edgeSource e)
@@ -2329,10 +3280,10 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
                 _ = piece.vertices[m + 1] := hmatch.1))
         (adjacent_segment_intersections := by
           intro i hi
-          sorry)
+          exact hsegmentCerts.1 i hi)
         (nonadjacent_segment_disjoint := by
           intro i j hi hj hij
-          sorry)
+          exact hsegmentCerts.2 hi hj hij)
         (piece_relativeInterior_avoids_endpoints := by
           intro piece hpiece
           rw [Set.disjoint_left]
@@ -2726,350 +3677,7 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
         exact orderedPieces_successive_attach_local e n hn
       orderedPieces_non_successive_disjoint := by
         intro e m n hm hn hmn
-        have prove_forward :
-            ∀ m n (hm : m < (orderedPieces e).length)
-              (hn : n < (orderedPieces e).length),
-              m + 1 < n →
-                Disjoint ((orderedPieces e)[m]).carrier
-                  ((orderedPieces e)[n]).carrier := by
-          intro m n hm hn hmn
-          let L := tubeChains.edgePieceOrder e
-          have hlen_pos : 0 < L.length := by
-            dsimp [L]
-            exact Nat.pos_of_ne_zero (tubeChains.edgePieceOrder_nonempty e)
-          have hnodup : L.Nodup := by
-            dsimp [L]
-            exact tubeChains.edgePieceOrder_nodup e
-          have get_eq_of_get? :
-              ∀ {k : ℕ} {Γ : PolygonalArc}
-                (hk : k < (orderedPieces e).length),
-                (orderedPieces e)[k]? = some Γ →
-                  (orderedPieces e)[k] = Γ := by
-            intro k Γ hk hget
-            rw [List.getElem?_eq_getElem hk] at hget
-            exact Option.some.inj hget
-          have head_eq :
-              L.head? = some L[0] := by
-            rw [List.head?_eq_getElem?, List.getElem?_eq_getElem hlen_pos]
-          have last_eq :
-              L.getLast? = some L[L.length - 1] := by
-            rw [List.getLast?_eq_getElem?]
-            rw [List.getElem?_eq_getElem (by omega : L.length - 1 < L.length)]
-          have not_head_of_pos :
-              ∀ {q : ℕ} (hq : q < L.length), 0 < q →
-                L.head? ≠ some L[q] := by
-            intro q hq hqpos hhead
-            rw [head_eq] at hhead
-            have hidx :
-                (0 : ℕ) = q :=
-              (hnodup.getElem_inj_iff (i := 0) (j := q)
-                (hi := hlen_pos) (hj := hq)).1 (Option.some.inj hhead)
-            omega
-          have not_last_of_not_terminal :
-              ∀ {q : ℕ} (hq : q < L.length), q ≠ L.length - 1 →
-                L.getLast? ≠ some L[q] := by
-            intro q hq hqne hlast
-            rw [last_eq] at hlast
-            have hidx :
-                L.length - 1 = q :=
-              (hnodup.getElem_inj_iff (i := L.length - 1) (j := q)
-                (hi := by omega) (hj := hq)).1 (Option.some.inj hlast)
-            exact hqne hidx.symm
-          have terminal_ne_get_of_not_terminal :
-              ∀ {q : ℕ} (hq : q < L.length), q ≠ L.length - 1 →
-                terminalTubeIndex e ≠ L[q] := by
-            intro q hq hqne heq
-            exact (not_last_of_not_terminal hq hqne) (by
-              simpa [L, heq] using terminalTubeIndex_getLast e)
-          have chain_ne_of_index_ne :
-              ∀ {q r : ℕ} (hq : q < L.length) (hr : r < L.length),
-                q ≠ r → L[q] ≠ L[r] := by
-            intro q r hq hr hqr heq
-            have hidx :
-                q = r :=
-              (hnodup.getElem_inj_iff (i := q) (j := r)
-                (hi := hq) (hj := hr)).1 heq
-            exact hqr hidx
-          rcases orderedPieces_get?_classify e m hm with
-            ⟨hm_source, hm_get⟩ |
-            ⟨q, hq, hm_tube, hm_get⟩ |
-            ⟨q, hq, hm_gap, hm_get⟩ |
-            ⟨hm_terminal, hm_get⟩ |
-            ⟨hm_target, hm_get⟩
-          · have hm_piece : (orderedPieces e)[m] = sourceSpoke e :=
-              get_eq_of_get? (k := m) (Γ := sourceSpoke e) hm hm_get
-            rcases orderedPieces_get?_classify e n hn with
-              ⟨hn_source, hn_get⟩ |
-              ⟨r, hr, hn_tube, hn_get⟩ |
-              ⟨r, hr, hn_gap, hn_get⟩ |
-              ⟨hn_terminal, hn_get⟩ |
-              ⟨hn_target, hn_get⟩
-            · omega
-            · have hn_piece :
-                  (orderedPieces e)[n] =
-                    tubeChains.chain L[r] := by
-                exact get_eq_of_get? (k := n) (Γ := tubeChains.chain L[r])
-                  hn (by simpa [L] using hn_get)
-              have hr_pos : 0 < r := by omega
-              have hr_lt : r < L.length := by
-                dsimp [L]
-                omega
-              have hmem : L[r] ∈ tubeChains.edgePieceOrder e := by
-                dsimp [L]
-                exact List.getElem_mem hr_lt
-              have hnot_head :
-                  (tubeChains.edgePieceOrder e).head? ≠ some L[r] := by
-                dsimp [L]
-                exact not_head_of_pos hr_lt hr_pos
-              rw [hm_piece, hn_piece]
-              exact
-                sourceSpoke_carrier_disjoint_tube_chain_of_not_head e L[r]
-                  hmem hnot_head
-            · have hn_piece :
-                  (orderedPieces e)[n] =
-                    gapConnector e ⟨r, by omega⟩ :=
-                get_eq_of_get? (k := n)
-                  (Γ := gapConnector e ⟨r, by omega⟩) hn hn_get
-              rcases gapConnector_eq_or_reverse e ⟨r, by omega⟩ with
-                ⟨x, hxe, hgap | hgap⟩
-              · rw [hm_piece, hn_piece, hgap]
-                exact
-                  vertex_spoke_carrier_disjoint_intersection_chain
-                    (tubeChains.edgeSourceVertex e)
-                    ⟨e, tubeChains.edgeSourceVertex_mem e⟩ x ⟨e, hxe⟩
-              · rw [hm_piece, hn_piece, hgap]
-                simpa [PolygonalArcReverse] using
-                  vertex_spoke_carrier_disjoint_intersection_chain
-                    (tubeChains.edgeSourceVertex e)
-                    ⟨e, tubeChains.edgeSourceVertex_mem e⟩ x ⟨e, hxe⟩
-            · have hn_piece :
-                  (orderedPieces e)[n] =
-                    tubeChains.chain (terminalTubeIndex e) :=
-                get_eq_of_get? (k := n)
-                  (Γ := tubeChains.chain (terminalTubeIndex e)) hn hn_get
-              have hlen_gt_one : 1 < L.length := by
-                change 1 < (tubeChains.edgePieceOrder e).length
-                omega
-              have hnot_head :
-                  (tubeChains.edgePieceOrder e).head? ≠
-                    some (terminalTubeIndex e) := by
-                intro hhead
-                have hlast_terminal :
-                    L.getLast? = some (terminalTubeIndex e) := by
-                  simpa [L] using terminalTubeIndex_getLast e
-                have hidx :
-                    (0 : ℕ) = L.length - 1 := by
-                  rw [head_eq] at hhead
-                  rw [last_eq] at hlast_terminal
-                  have heq : L[0] = L[L.length - 1] := by
-                    exact
-                      (Option.some.inj hhead).trans
-                        (Option.some.inj hlast_terminal).symm
-                  exact
-                    (hnodup.getElem_inj_iff (i := 0) (j := L.length - 1)
-                      (hi := hlen_pos) (hj := by omega)).1 heq
-                omega
-              rw [hm_piece, hn_piece]
-              exact
-                sourceSpoke_carrier_disjoint_tube_chain_of_not_head e
-                  (terminalTubeIndex e) (terminalTubeIndex_mem e) hnot_head
-            · have hn_piece : (orderedPieces e)[n] = targetSpokeReverse e :=
-                get_eq_of_get? (k := n) (Γ := targetSpokeReverse e) hn hn_get
-              rw [hm_piece, hn_piece]
-              dsimp [sourceSpoke, targetSpokeReverse, targetSpoke]
-              simpa [PolygonalArcReverse] using
-                vertex_spoke_carrier_disjoint_vertex_spoke_of_ne
-                  ⟨e, tubeChains.edgeSourceVertex_mem e⟩
-                  ⟨e, tubeChains.edgeTargetVertex_mem e⟩
-                  (edgeSourceVertex_ne_targetVertex e)
-          · have hm_piece :
-                (orderedPieces e)[m] =
-                  tubeChains.chain L[q] := by
-              exact get_eq_of_get? (k := m) (Γ := tubeChains.chain L[q])
-                hm (by simpa [L] using hm_get)
-            have hq_lt : q < L.length := by
-              dsimp [L]
-              omega
-            rcases orderedPieces_get?_classify e n hn with
-              ⟨hn_source, hn_get⟩ |
-              ⟨r, hr, hn_tube, hn_get⟩ |
-              ⟨r, hr, hn_gap, hn_get⟩ |
-              ⟨hn_terminal, hn_get⟩ |
-              ⟨hn_target, hn_get⟩
-            · omega
-            · have hn_piece :
-                  (orderedPieces e)[n] =
-                    tubeChains.chain L[r] := by
-                exact get_eq_of_get? (k := n) (Γ := tubeChains.chain L[r])
-                  hn (by simpa [L] using hn_get)
-              have hr_lt : r < L.length := by
-                dsimp [L]
-                omega
-              have hqr : q ≠ r := by omega
-              have hne : L[q] ≠ L[r] := chain_ne_of_index_ne hq_lt hr_lt hqr
-              rw [hm_piece, hn_piece]
-              exact tubeChains.chain_carriers_pairwise_disjoint hne
-            · have hn_piece :
-                  (orderedPieces e)[n] =
-                    gapConnector e ⟨r, by omega⟩ :=
-                get_eq_of_get? (k := n)
-                  (Γ := gapConnector e ⟨r, by omega⟩) hn hn_get
-              have hq_not_left : L[q] ≠ L[r] := by
-                have hr_lt : r < L.length := by
-                  dsimp [L]
-                  omega
-                exact chain_ne_of_index_ne hq_lt hr_lt (by omega)
-              have hq_not_right : L[q] ≠ L[r + 1] := by
-                have hr1_lt : r + 1 < L.length := by
-                  dsimp [L]
-                  omega
-                exact chain_ne_of_index_ne hq_lt hr1_lt (by omega)
-              have hmem : L[q] ∈ tubeChains.edgePieceOrder e := by
-                dsimp [L]
-                exact List.getElem_mem hq_lt
-              rw [hm_piece, hn_piece]
-              exact
-                tube_chain_carrier_disjoint_gapConnector_of_not_boundary e
-                  ⟨r, by omega⟩ L[q] hmem hq_not_left hq_not_right
-            · have hn_piece :
-                  (orderedPieces e)[n] =
-                    tubeChains.chain (terminalTubeIndex e) :=
-                get_eq_of_get? (k := n)
-                  (Γ := tubeChains.chain (terminalTubeIndex e)) hn hn_get
-              have hq_not_terminal : q ≠ L.length - 1 := by
-                change q ≠ (tubeChains.edgePieceOrder e).length - 1
-                omega
-              have hne : L[q] ≠ terminalTubeIndex e := by
-                intro heq
-                exact terminal_ne_get_of_not_terminal hq_lt hq_not_terminal heq.symm
-              rw [hm_piece, hn_piece]
-              exact tubeChains.chain_carriers_pairwise_disjoint hne
-            · have hn_piece : (orderedPieces e)[n] = targetSpokeReverse e :=
-                get_eq_of_get? (k := n) (Γ := targetSpokeReverse e) hn hn_get
-              have hnot_last :
-                  (tubeChains.edgePieceOrder e).getLast? ≠ some L[q] := by
-                dsimp [L]
-                exact not_last_of_not_terminal hq_lt (by
-                  change q ≠ (tubeChains.edgePieceOrder e).length - 1
-                  omega)
-              have hmem : L[q] ∈ tubeChains.edgePieceOrder e := by
-                dsimp [L]
-                exact List.getElem_mem hq_lt
-              rw [hm_piece, hn_piece]
-              exact
-                (targetSpokeReverse_carrier_disjoint_tube_chain_of_not_last
-                  e L[q] hmem hnot_last).symm
-          · have hm_piece :
-                (orderedPieces e)[m] =
-                  gapConnector e ⟨q, by omega⟩ :=
-              get_eq_of_get? (k := m)
-                (Γ := gapConnector e ⟨q, by omega⟩) hm hm_get
-            rcases orderedPieces_get?_classify e n hn with
-              ⟨hn_source, hn_get⟩ |
-              ⟨r, hr, hn_tube, hn_get⟩ |
-              ⟨r, hr, hn_gap, hn_get⟩ |
-              ⟨hn_terminal, hn_get⟩ |
-              ⟨hn_target, hn_get⟩
-            · omega
-            · have hn_piece :
-                  (orderedPieces e)[n] =
-                    tubeChains.chain L[r] := by
-                exact get_eq_of_get? (k := n) (Γ := tubeChains.chain L[r])
-                  hn (by simpa [L] using hn_get)
-              have hr_lt : r < L.length := by
-                dsimp [L]
-                omega
-              have hr_not_left : L[r] ≠ L[q] := by
-                have hq_lt : q < L.length := by
-                  dsimp [L]
-                  omega
-                exact chain_ne_of_index_ne hr_lt hq_lt (by omega)
-              have hr_not_right : L[r] ≠ L[q + 1] := by
-                have hq1_lt : q + 1 < L.length := by
-                  dsimp [L]
-                  omega
-                exact chain_ne_of_index_ne hr_lt hq1_lt (by omega)
-              have hmem : L[r] ∈ tubeChains.edgePieceOrder e := by
-                dsimp [L]
-                exact List.getElem_mem hr_lt
-              rw [hm_piece, hn_piece]
-              exact
-                (tube_chain_carrier_disjoint_gapConnector_of_not_boundary e
-                  ⟨q, by omega⟩ L[r] hmem hr_not_left hr_not_right).symm
-            · have hn_piece :
-                  (orderedPieces e)[n] =
-                    gapConnector e ⟨r, by omega⟩ :=
-                get_eq_of_get? (k := n)
-                  (Γ := gapConnector e ⟨r, by omega⟩) hn hn_get
-              have hqr : (⟨q, by omega⟩ :
-                  Fin ((tubeChains.edgePieceOrder e).length - 1)) ≠
-                    ⟨r, by omega⟩ := by
-                intro hfin
-                have hidx := congrArg Fin.val hfin
-                have hidx' : q = r := by
-                  simpa using hidx
-                omega
-              rw [hm_piece, hn_piece]
-              exact gapConnector_carrier_disjoint_gapConnector_of_ne e
-                ⟨q, by omega⟩ ⟨r, by omega⟩ hqr
-            · have hn_piece :
-                  (orderedPieces e)[n] =
-                    tubeChains.chain (terminalTubeIndex e) :=
-                get_eq_of_get? (k := n)
-                  (Γ := tubeChains.chain (terminalTubeIndex e)) hn hn_get
-              have hterminal_not_left : terminalTubeIndex e ≠ L[q] := by
-                exact terminal_ne_get_of_not_terminal
-                  (q := q) (by
-                    dsimp [L]
-                    omega)
-                  (by
-                    change q ≠ (tubeChains.edgePieceOrder e).length - 1
-                    omega)
-              have hterminal_not_right : terminalTubeIndex e ≠ L[q + 1] := by
-                exact terminal_ne_get_of_not_terminal
-                  (q := q + 1) (by
-                    dsimp [L]
-                    omega)
-                  (by
-                    change q + 1 ≠ (tubeChains.edgePieceOrder e).length - 1
-                    omega)
-              rw [hm_piece, hn_piece]
-              exact
-                (tube_chain_carrier_disjoint_gapConnector_of_not_boundary e
-                  ⟨q, by omega⟩ (terminalTubeIndex e)
-                  (terminalTubeIndex_mem e) hterminal_not_left
-                  hterminal_not_right).symm
-            · have hn_piece : (orderedPieces e)[n] = targetSpokeReverse e :=
-                get_eq_of_get? (k := n) (Γ := targetSpokeReverse e) hn hn_get
-              rcases gapConnector_eq_or_reverse e ⟨q, by omega⟩ with
-                ⟨x, hxe, hgap | hgap⟩
-              · rw [hm_piece, hn_piece, hgap]
-                dsimp [targetSpokeReverse, targetSpoke]
-                simpa [PolygonalArcReverse] using
-                  (vertex_spoke_carrier_disjoint_intersection_chain
-                    (tubeChains.edgeTargetVertex e)
-                    ⟨e, tubeChains.edgeTargetVertex_mem e⟩ x ⟨e, hxe⟩).symm
-              · rw [hm_piece, hn_piece, hgap]
-                dsimp [targetSpokeReverse, targetSpoke]
-                simpa [PolygonalArcReverse] using
-                  (vertex_spoke_carrier_disjoint_intersection_chain
-                    (tubeChains.edgeTargetVertex e)
-                    ⟨e, tubeChains.edgeTargetVertex_mem e⟩ x ⟨e, hxe⟩).symm
-          · rcases orderedPieces_get?_classify e n hn with
-              ⟨hn_source, hn_get⟩ |
-              ⟨r, hr, hn_tube, hn_get⟩ |
-              ⟨r, hr, hn_gap, hn_get⟩ |
-              ⟨hn_terminal, hn_get⟩ |
-              ⟨hn_target, hn_get⟩ <;> omega
-          · rcases orderedPieces_get?_classify e n hn with
-              ⟨hn_source, hn_get⟩ |
-              ⟨r, hr, hn_tube, hn_get⟩ |
-              ⟨r, hr, hn_gap, hn_get⟩ |
-              ⟨hn_terminal, hn_get⟩ |
-              ⟨hn_target, hn_get⟩ <;> omega
-        rcases hmn with hmn | hnm
-        · exact prove_forward m n hm hn hmn
-        · exact (prove_forward n m hn hm hnm).symm
+        exact orderedPieces_non_successive_disjoint_local e m n hm hn hmn
       orderedPiece_is_local := orderedPiece_is_local
       vertex_spoke_in_orderedPieces := vertex_spoke_in_orderedPieces
       tube_chain_in_orderedPieces := tube_chain_in_orderedPieces
