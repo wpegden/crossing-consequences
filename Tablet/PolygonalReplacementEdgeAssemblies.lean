@@ -291,6 +291,136 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
     intro e
     rw [tubeChains.edgeTarget_eq_vertexPlacement e]
     simp [Metric.mem_ball, controlDisks.vertexRadius_pos]
+  have vertex_spoke_boundary_point_eq_target :
+      ∀ v (e : {e : G.edgeFinset // v ∈ e.1})
+        (p : EuclideanSpace ℝ (Fin 2)),
+        p ∈ (localDiskFillings.vertex_spoke v e).carrier →
+          p ∈ Metric.sphere (D.vertexPlacement v) (controlDisks.vertexRadius v) →
+            p = (localDiskFillings.vertex_spoke v e).target := by
+    intro v e p hpCarrier hpSphere
+    by_cases hpTarget : p = (localDiskFillings.vertex_spoke v e).target
+    · exact hpTarget
+    have hpNotSource : p ≠ (localDiskFillings.vertex_spoke v e).source := by
+      intro hpSource
+      have hpCenter : p = D.vertexPlacement v := by
+        calc
+          p = (localDiskFillings.vertex_spoke v e).source := hpSource
+          _ = D.vertexPlacement v := localDiskFillings.vertex_spoke_source v e
+      have hpDist :
+          dist p (D.vertexPlacement v) =
+            controlDisks.vertexRadius v := by
+        simpa [Metric.mem_sphere] using hpSphere
+      have hzero :
+          (0 : ℝ) = controlDisks.vertexRadius v := by
+        simpa [hpCenter] using hpDist
+      exact (ne_of_gt (controlDisks.vertexRadius_pos v)) hzero.symm
+    have hpRel :
+        p ∈ (localDiskFillings.vertex_spoke v e).relativeInterior := by
+      rw [(localDiskFillings.vertex_spoke v e).relativeInterior_eq]
+      exact ⟨hpCarrier, by
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+        exact ⟨hpNotSource, hpTarget⟩⟩
+    have hpBall :
+        p ∈ Metric.ball (D.vertexPlacement v) (controlDisks.vertexRadius v) :=
+      localDiskFillings.vertex_spoke_relativeInterior_subset_ball v e hpRel
+    have hpDistEq :
+        dist p (D.vertexPlacement v) =
+          controlDisks.vertexRadius v := by
+      simpa [Metric.mem_sphere] using hpSphere
+    have hpDistLt :
+        dist p (D.vertexPlacement v) <
+          controlDisks.vertexRadius v := by
+      simpa [Metric.mem_ball] using hpBall
+    linarith
+  have intersection_chain_boundary_point_eq_endpoint :
+      ∀ x (e : {e : G.edgeFinset // x.1 ∈ D.edgeRelativeInterior e})
+        (p : EuclideanSpace ℝ (Fin 2)),
+        p ∈ (localDiskFillings.intersection_chain x e).carrier →
+          p ∈ Metric.sphere x.1 (controlDisks.intersectionRadius x) →
+            p = (localDiskFillings.intersection_chain x e).source ∨
+              p = (localDiskFillings.intersection_chain x e).target := by
+    intro x e p hpCarrier hpSphere
+    by_cases hpSource :
+        p = (localDiskFillings.intersection_chain x e).source
+    · exact Or.inl hpSource
+    by_cases hpTarget :
+        p = (localDiskFillings.intersection_chain x e).target
+    · exact Or.inr hpTarget
+    have hpRel :
+        p ∈ (localDiskFillings.intersection_chain x e).relativeInterior := by
+      rw [(localDiskFillings.intersection_chain x e).relativeInterior_eq]
+      exact ⟨hpCarrier, by
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+        exact ⟨hpSource, hpTarget⟩⟩
+    have hpBall :
+        p ∈ Metric.ball x.1 (controlDisks.intersectionRadius x) :=
+      localDiskFillings.intersection_chain_relativeInterior_subset_ball x e hpRel
+    have hpDistEq :
+        dist p x.1 = controlDisks.intersectionRadius x := by
+      simpa [Metric.mem_sphere] using hpSphere
+    have hpDistLt :
+        dist p x.1 < controlDisks.intersectionRadius x := by
+      simpa [Metric.mem_ball] using hpBall
+    exact False.elim (by linarith)
+  have vertex_spoke_carrier_disjoint_vertex_spoke_of_ne :
+      ∀ ⦃v w : V⦄
+        (e : {e : G.edgeFinset // v ∈ e.1})
+        (f : {e : G.edgeFinset // w ∈ e.1}),
+        v ≠ w →
+          Disjoint (localDiskFillings.vertex_spoke v e).carrier
+            (localDiskFillings.vertex_spoke w f).carrier := by
+    intro v w e f hvw
+    rw [Set.disjoint_left]
+    intro p hpv hpw
+    have hpvClosed :
+        p ∈ Metric.closedBall (D.vertexPlacement v)
+          (controlDisks.vertexRadius v) :=
+      localDiskFillings.vertex_spoke_carrier_subset_closedBall v e hpv
+    have hpwClosed :
+        p ∈ Metric.closedBall (D.vertexPlacement w)
+          (controlDisks.vertexRadius w) :=
+      localDiskFillings.vertex_spoke_carrier_subset_closedBall w f hpw
+    exact
+      (Set.disjoint_left.mp (controlDisks.vertex_vertex_disjoint hvw)
+        hpvClosed) hpwClosed
+  have vertex_spoke_carrier_disjoint_intersection_chain :
+      ∀ (v : V) (e : {e : G.edgeFinset // v ∈ e.1})
+        (x : {p // p ∈ D.intersectionPoints})
+        (f : {f : G.edgeFinset // x.1 ∈ D.edgeRelativeInterior f}),
+        Disjoint (localDiskFillings.vertex_spoke v e).carrier
+          (localDiskFillings.intersection_chain x f).carrier := by
+    intro v e x f
+    rw [Set.disjoint_left]
+    intro p hpv hpx
+    have hpvClosed :
+        p ∈ Metric.closedBall (D.vertexPlacement v)
+          (controlDisks.vertexRadius v) :=
+      localDiskFillings.vertex_spoke_carrier_subset_closedBall v e hpv
+    have hpxClosed :
+        p ∈ Metric.closedBall x.1 (controlDisks.intersectionRadius x) :=
+      localDiskFillings.intersection_chain_carrier_subset_closedBall x f hpx
+    exact
+      (Set.disjoint_left.mp
+        (controlDisks.vertex_intersection_disjoint v x) hpvClosed) hpxClosed
+  have intersection_chain_carrier_disjoint_intersection_chain_of_ne :
+      ∀ ⦃x y : {p // p ∈ D.intersectionPoints}⦄
+        (e : {e : G.edgeFinset // x.1 ∈ D.edgeRelativeInterior e})
+        (f : {f : G.edgeFinset // y.1 ∈ D.edgeRelativeInterior f}),
+        x ≠ y →
+          Disjoint (localDiskFillings.intersection_chain x e).carrier
+            (localDiskFillings.intersection_chain y f).carrier := by
+    intro x y e f hxy
+    rw [Set.disjoint_left]
+    intro p hpx hpy
+    have hpxClosed :
+        p ∈ Metric.closedBall x.1 (controlDisks.intersectionRadius x) :=
+      localDiskFillings.intersection_chain_carrier_subset_closedBall x e hpx
+    have hpyClosed :
+        p ∈ Metric.closedBall y.1 (controlDisks.intersectionRadius y) :=
+      localDiskFillings.intersection_chain_carrier_subset_closedBall y f hpy
+    exact
+      (Set.disjoint_left.mp
+        (controlDisks.intersection_intersection_disjoint hxy) hpxClosed) hpyClosed
   have vertex_spoke_in_orderedPieces :
       ∀ e v (hve : v ∈ e.1),
         ∃ Γ : PolygonalArc,
