@@ -413,6 +413,191 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
           exact hsrc (by simpa [hchain_eq] using h)
         simp [gapData, xgap, hxgap_edge, hsrc, hsrc_x, hchain_eq,
           PolygonalArcReverse]
+  have intersection_chain_or_reverse_in_orderedPieces :
+      ∀ x (e : {e : G.edgeFinset // x.1 ∈ D.edgeRelativeInterior e}),
+        ∃ Γ : PolygonalArc,
+          Γ ∈ orderedPieces e.1 ∧
+            (Γ = localDiskFillings.intersection_chain x e ∨
+              Γ = PolygonalArcReverse
+                (localDiskFillings.intersection_chain x e)) := by
+    intro x e
+    rcases e with ⟨e0, hxe⟩
+    rcases tubeChains.edgePieceOrder_intersection_between x e0 hxe with
+      ⟨n, hn, htarget_sphere, _htarget_edge, _hsource_sphere,
+        _hsource_edge, _hne⟩
+    let nFin : Fin ((tubeChains.edgePieceOrder e0).length - 1) :=
+      ⟨n, by omega⟩
+    have hnGap : nFin.1 + 1 < (tubeChains.edgePieceOrder e0).length := by
+      have hnlt : nFin.1 < (tubeChains.edgePieceOrder e0).length - 1 :=
+        nFin.2
+      omega
+    let gapData :=
+      tubeChains.edgePieceOrder_consecutive_intersection e0 nFin.1 hnGap
+    let xgap : {p // p ∈ D.intersectionPoints} := Classical.choose gapData
+    have hxgap_spec := Classical.choose_spec gapData
+    have hxgap_edge : xgap.1 ∈ D.edgeRelativeInterior e0 :=
+      hxgap_spec.1
+    have htarget_sphere_gap :
+        tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1]) ∈
+          Metric.sphere xgap.1 (controlDisks.intersectionRadius xgap) :=
+      hxgap_spec.2.1
+    have htarget_sphere_x :
+        tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1]) ∈
+          Metric.sphere x.1 (controlDisks.intersectionRadius x) := by
+      simpa [nFin] using htarget_sphere
+    have hxgap_eq : xgap = x := by
+      by_contra hxne
+      have hclosed_gap :
+          tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1]) ∈
+            Metric.closedBall xgap.1 (controlDisks.intersectionRadius xgap) :=
+        Metric.sphere_subset_closedBall htarget_sphere_gap
+      have hclosed_x :
+          tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1]) ∈
+            Metric.closedBall x.1 (controlDisks.intersectionRadius x) :=
+        Metric.sphere_subset_closedBall htarget_sphere_x
+      exact
+        (Set.disjoint_left.mp
+          (controlDisks.intersection_intersection_disjoint hxne)
+          hclosed_gap) hclosed_x
+    have hchain_eq :
+        localDiskFillings.intersection_chain xgap ⟨e0, hxgap_edge⟩ =
+          localDiskFillings.intersection_chain x ⟨e0, hxe⟩ := by
+      subst x
+      congr
+    have hmem_gap : gapConnector e0 nFin ∈ orderedPieces e0 := by
+      simp only [orderedPieces, tubeGapBlock, List.mem_append,
+        List.mem_flatten, List.mem_map, List.mem_cons, List.not_mem_nil]
+      left
+      left
+      right
+      refine ⟨[tubeChains.chain ((tubeChains.edgePieceOrder e0)[nFin.1]),
+        gapConnector e0 nFin], ?_, ?_⟩
+      · exact ⟨nFin, List.mem_finRange nFin, rfl⟩
+      · simp
+    refine ⟨gapConnector e0 nFin, hmem_gap, ?_⟩
+    dsimp [gapConnector]
+    by_cases hsrc :
+        (localDiskFillings.intersection_chain xgap ⟨e0, hxgap_edge⟩).source =
+          tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1])
+    · left
+      have hsrc_x :
+          (localDiskFillings.intersection_chain x ⟨e0, hxe⟩).source =
+            tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1]) := by
+        simpa [hchain_eq] using hsrc
+      simp [gapData, xgap, hxgap_edge, hsrc, hsrc_x, hchain_eq]
+    · right
+      have hsrc_x :
+          (localDiskFillings.intersection_chain x ⟨e0, hxe⟩).source ≠
+            tubeChains.target ((tubeChains.edgePieceOrder e0)[nFin.1]) := by
+        intro h
+        exact hsrc (by simpa [hchain_eq] using h)
+      simp [gapData, xgap, hxgap_edge, hsrc, hsrc_x, hchain_eq,
+        PolygonalArcReverse]
+  have gapConnector_eq_or_reverse :
+      ∀ e n,
+        ∃ (x : {p // p ∈ D.intersectionPoints})
+          (hxe : x.1 ∈ D.edgeRelativeInterior e),
+          gapConnector e n =
+              localDiskFillings.intersection_chain x ⟨e, hxe⟩ ∨
+            gapConnector e n =
+              PolygonalArcReverse
+                (localDiskFillings.intersection_chain x ⟨e, hxe⟩) := by
+    intro e n
+    have hn : n.1 + 1 < (tubeChains.edgePieceOrder e).length := by
+      have hnlt : n.1 < (tubeChains.edgePieceOrder e).length - 1 := n.2
+      omega
+    let gapData := tubeChains.edgePieceOrder_consecutive_intersection e n.1 hn
+    let x : {p // p ∈ D.intersectionPoints} := Classical.choose gapData
+    have hx_edge : x.1 ∈ D.edgeRelativeInterior e :=
+      (Classical.choose_spec gapData).1
+    refine ⟨x, hx_edge, ?_⟩
+    dsimp [gapConnector]
+    by_cases hsrc :
+        (localDiskFillings.intersection_chain x ⟨e, hx_edge⟩).source =
+          tubeChains.target ((tubeChains.edgePieceOrder e)[n.1])
+    · left
+      simp [gapData, x, hx_edge, hsrc]
+    · right
+      simp [gapData, x, hx_edge, hsrc, PolygonalArcReverse]
+  have reverse_segment_to_original :
+      ∀ Γ m (hm : m + 1 < (PolygonalArcReverse Γ).vertices.length),
+        ∃ k : ℕ, ∃ hk : k + 1 < Γ.vertices.length,
+          (PolygonalArcReverse Γ).vertices[m] = Γ.vertices[k + 1] ∧
+            (PolygonalArcReverse Γ).vertices[m + 1] = Γ.vertices[k] := by
+    intro Γ m hm
+    let k := Γ.vertices.length - 2 - m
+    have hm_orig : m + 1 < Γ.vertices.length := by
+      simpa [PolygonalArcReverse, List.length_reverse] using hm
+    have hk : k + 1 < Γ.vertices.length := by
+      dsimp [k]
+      omega
+    refine ⟨k, hk, ?_, ?_⟩
+    · dsimp [PolygonalArcReverse]
+      have hm_lt : m < Γ.vertices.reverse.length :=
+        Nat.lt_trans (Nat.lt_succ_self m) hm
+      have hidx : Γ.vertices.length - 1 - m = k + 1 := by
+        dsimp [k]
+        omega
+      simpa [hidx] using
+        (List.getElem_reverse (l := Γ.vertices) (i := m) (h := hm_lt))
+    · dsimp [PolygonalArcReverse]
+      have hidx : Γ.vertices.length - 1 - (m + 1) = k := by
+        dsimp [k]
+        omega
+      simpa [hidx] using
+        (List.getElem_reverse (l := Γ.vertices) (i := m + 1) (h := hm))
+  have original_segment_to_reverse :
+      ∀ Γ m (hm : m + 1 < Γ.vertices.length),
+        ∃ r : ℕ, ∃ hr : r + 1 < (PolygonalArcReverse Γ).vertices.length,
+          (PolygonalArcReverse Γ).vertices[r] = Γ.vertices[m + 1] ∧
+            (PolygonalArcReverse Γ).vertices[r + 1] = Γ.vertices[m] := by
+    intro Γ m hm
+    let r := Γ.vertices.length - 2 - m
+    have hr : r + 1 < (PolygonalArcReverse Γ).vertices.length := by
+      simp [PolygonalArcReverse, r, List.length_reverse]
+      omega
+    refine ⟨r, hr, ?_, ?_⟩
+    · dsimp [PolygonalArcReverse]
+      have hr_lt : r < Γ.vertices.reverse.length :=
+        Nat.lt_trans (Nat.lt_succ_self r) hr
+      have hidx : Γ.vertices.length - 1 - r = m + 1 := by
+        dsimp [r]
+        omega
+      simpa [hidx] using
+        (List.getElem_reverse (l := Γ.vertices) (i := r) (h := hr_lt))
+    · dsimp [PolygonalArcReverse]
+      have hidx : Γ.vertices.length - 1 - (r + 1) = m := by
+        dsimp [r]
+        omega
+      simpa [hidx] using
+        (List.getElem_reverse (l := Γ.vertices) (i := r + 1) (h := hr))
+  have reverse_segment_match_to_original
+      (Λ Γ : PolygonalArc) (i m : ℕ)
+      (hi : i + 1 < Λ.vertices.length)
+      (hm : m + 1 < (PolygonalArcReverse Γ).vertices.length)
+      (hmatch :
+        ((Λ.vertices[i] = (PolygonalArcReverse Γ).vertices[m] ∧
+            Λ.vertices[i + 1] =
+              (PolygonalArcReverse Γ).vertices[m + 1]) ∨
+          (Λ.vertices[i] =
+              (PolygonalArcReverse Γ).vertices[m + 1] ∧
+            Λ.vertices[i + 1] =
+              (PolygonalArcReverse Γ).vertices[m]))) :
+      ∃ k : ℕ, ∃ hk : k + 1 < Γ.vertices.length,
+        ((Λ.vertices[i] = Γ.vertices[k] ∧
+            Λ.vertices[i + 1] = Γ.vertices[k + 1]) ∨
+          (Λ.vertices[i] = Γ.vertices[k + 1] ∧
+            Λ.vertices[i + 1] = Γ.vertices[k])) := by
+    rcases reverse_segment_to_original Γ m hm with
+      ⟨k, hk, hrev_left, hrev_right⟩
+    refine ⟨k, hk, ?_⟩
+    rcases hmatch with hmatch | hmatch
+    · right
+      exact ⟨by rw [hmatch.1, hrev_left],
+        by rw [hmatch.2, hrev_right]⟩
+    · left
+      exact ⟨by rw [hmatch.1, hrev_right],
+        by rw [hmatch.2, hrev_left]⟩
   have sourceSpoke_attaches_first_tube :
       ∀ e i, (tubeChains.edgePieceOrder e).head? = some i →
         (sourceSpoke e).target = (tubeChains.chain i).source := by
@@ -989,10 +1174,95 @@ lemma PolygonalReplacementEdgeAssemblies {V : Type*} [Fintype V]
           exact ⟨x, hxe, by simpa [hcarrier] using hp_piece⟩
       intersection_chain_segment_lift := by
         intro x e m hm
-        sorry
+        rcases edgeArc_spec e.1 with
+          ⟨_hsource, _htarget, _hcarrier, _hrelativeInterior,
+            _hpiece_subset, hpiece_lift, _hsegment_localized⟩
+        rcases intersection_chain_or_reverse_in_orderedPieces x e with
+          ⟨piece, hpiece, hpiece_eq | hpiece_eq⟩
+        · subst piece
+          exact hpiece_lift (localDiskFillings.intersection_chain x e)
+            hpiece m hm
+        · subst piece
+          rcases original_segment_to_reverse
+              (localDiskFillings.intersection_chain x e) m hm with
+            ⟨r, hr, hrev_left, hrev_right⟩
+          rcases hpiece_lift
+              (PolygonalArcReverse
+                (localDiskFillings.intersection_chain x e))
+              hpiece r hr with
+            ⟨i, hi, hmatch | hmatch⟩
+          · refine ⟨i, hi, Or.inr ?_⟩
+            exact ⟨by rw [hmatch.1, hrev_left],
+              by rw [hmatch.2, hrev_right]⟩
+          · refine ⟨i, hi, Or.inl ?_⟩
+            exact ⟨by rw [hmatch.1, hrev_right],
+              by rw [hmatch.2, hrev_left]⟩
       edgeArc_segment_localized := by
         intro e i hi
-        sorry
+        rcases edgeArc_spec e with
+          ⟨_hsource, _htarget, _hcarrier, _hrelativeInterior,
+            _hpiece_subset, _hpiece_lift, hsegment_localized⟩
+        rcases hsegment_localized i hi with
+          ⟨piece, hpiece, m, hm, hmatch⟩
+        simp only [orderedPieces, List.mem_append, List.mem_singleton,
+          List.mem_flatten, List.mem_map] at hpiece
+        rcases hpiece with ((hpiece | hpiece) | hpiece) | hpiece
+        · subst piece
+          left
+          refine ⟨tubeChains.edgeSourceVertex e,
+            tubeChains.edgeSourceVertex_mem e, m, ?_, ?_⟩
+          · simpa [sourceSpoke] using hm
+          · simpa [sourceSpoke] using hmatch
+        · rcases hpiece with ⟨l, ⟨n, _hnmem, hl⟩, hpiece_l⟩
+          subst l
+          simp only [tubeGapBlock, List.mem_cons, List.mem_singleton] at hpiece_l
+          rcases hpiece_l with hpiece_chain | hpiece_gap
+          · subst piece
+            right
+            left
+            have hnlt : n.1 < (tubeChains.edgePieceOrder e).length := by
+              have hnsub : n.1 < (tubeChains.edgePieceOrder e).length - 1 :=
+                n.2
+              omega
+            refine ⟨(tubeChains.edgePieceOrder e)[n.1], ?_, m, hm, hmatch⟩
+            exact (tubeChains.edgePieceOrder_owner_iff e _).1
+              (List.getElem_mem hnlt)
+          · rcases hpiece_gap with hpiece_gap | hpiece_nil
+            · subst piece
+              rcases gapConnector_eq_or_reverse e n with
+                ⟨x, hx_edge, hgap_eq | hgap_eq⟩
+              · right
+                right
+                refine ⟨x, hx_edge, m, ?_, ?_⟩
+                · simpa [hgap_eq] using hm
+                · simpa [hgap_eq] using hmatch
+              · rcases reverse_segment_match_to_original (edgeArc e)
+                    (localDiskFillings.intersection_chain x ⟨e, hx_edge⟩)
+                    i m hi
+                    (by simpa [hgap_eq] using hm)
+                    (by simpa [hgap_eq] using hmatch) with
+                  ⟨k, hk, hmatch_original⟩
+                right
+                right
+                exact ⟨x, hx_edge, k, hk, hmatch_original⟩
+            · cases hpiece_nil
+        · subst piece
+          right
+          left
+          exact ⟨terminalTubeIndex e,
+            (tubeChains.edgePieceOrder_owner_iff e _).1
+              (terminalTubeIndex_mem e), m, hm, hmatch⟩
+        · subst piece
+          left
+          rcases reverse_segment_match_to_original (edgeArc e)
+              (targetSpoke e) i m hi
+              (by simpa [targetSpokeReverse] using hm)
+              (by simpa [targetSpokeReverse] using hmatch) with
+            ⟨k, hk, hmatch_original⟩
+          refine ⟨tubeChains.edgeTargetVertex e,
+            tubeChains.edgeTargetVertex_mem e, k, ?_, ?_⟩
+          · simpa [targetSpoke] using hk
+          · simpa [targetSpoke] using hmatch_original
       distinct_edge_relativeInteriors_localized := by
         intro e f p hef hpe hpf
         sorry }⟩
