@@ -1,0 +1,29 @@
+\begin{definition}[Tube-chain data outside the control disks]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and let \(C\) be a control-disk datum for \(D\) in the sense of
+\(\noderef{PolygonalReplacementControlDiskData}\).  A
+\emph{tube-chain datum} for \((D,C)\) consists of a finite index set \(I\), an
+owner edge \(e_i\) for every \(i\in I\), a compact original piece
+\(K_i\subseteq D.e_i\), two distinct endpoints \(a_i,b_i\in K_i\), an open
+tube \(T_i\), and a polygonal arc \(\Gamma_i\) in the sense of
+\(\noderef{PolygonalArc}\), with the following properties.
+
+Each endpoint \(a_i\) and \(b_i\) lies on the boundary circle of one of the
+control disks met by the owner edge \(e_i\): either on the vertex disk of an
+endpoint vertex incident with \(e_i\), or on the intersection disk of a
+recorded point lying in the relative interior of \(e_i\).  Every point of an
+original edge carrier that remains after deleting the open interiors of all
+control disks belongs to some \(K_i\) owned by that edge.  Conversely, the
+boundary point where an incident edge meets a vertex control circle, and each
+of the two boundary points where a passing edge meets an intersection control
+circle, is attached to a unique tube-chain endpoint owned by that edge.
+
+The pieces \(K_i\) avoid all open control disks, are pairwise disjoint, and are
+contained in their corresponding open tubes \(T_i\).  The polygonal arc
+\(\Gamma_i\) has source \(a_i\) and target \(b_i\), its carrier is contained in
+\(T_i\), and its relative interior avoids the open interiors of all control
+disks.  The tubes \(T_i\) are pairwise disjoint, and the carriers of distinct
+\(\Gamma_i\)'s are pairwise disjoint.  Thus the tube chains have the same
+control-boundary endpoints as the remaining original pieces and introduce no
+crossings among themselves.
+\end{definition}

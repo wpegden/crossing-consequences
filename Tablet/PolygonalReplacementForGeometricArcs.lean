@@ -1,5 +1,6 @@
 import Tablet.GeometricArcDrawing
 import Tablet.PolygonalReplacementControlDisks
+import Tablet.PolygonalReplacementTubeChains
 import Tablet.EndpointFixedPolygonalDiskFilling
 import Tablet.PolygonalReplacementCrossingNumberFromLocalSum
 
@@ -25,5 +26,11 @@ lemma PolygonalReplacementForGeometricArcs {V : Type*} [Fintype V]
     have hIntersectionRadii :
         ∀ x, 0 < controlDisks.intersectionRadius x :=
       controlDisks.intersectionRadius_pos
+    obtain ⟨tubeChains⟩ :=
+      PolygonalReplacementTubeChains G D controlDisks
+    have hTubeNoCrossings :
+        ∀ ⦃i j : tubeChains.pieceIndex⦄, i ≠ j →
+          Disjoint (tubeChains.chain i).carrier (tubeChains.chain j).carrier :=
+      tubeChains.chain_carriers_pairwise_disjoint
     sorry
   exact ⟨D', PolygonalReplacementCrossingNumberFromLocalSum G D D' hsum⟩

@@ -1,0 +1,93 @@
+\begin{helper}[Polygonal tube chains outside the control disks]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and let \(C\) be a control-disk datum for \(D\).  Then there exists a
+tube-chain datum for \((D,C)\) in the sense of
+\(\noderef{PolygonalReplacementTubeChainData}\).
+\end{helper}
+\begin{proof}
+Write \(A_e\) for the carrier of an edge \(e\).  By
+\(\noderef{GeometricArcDrawing}\), each \(A_e\) is either a nondegenerate
+straight segment with its usual relative interior or the image of an injective
+continuous parametrization of a circular arc, and there are only finitely many
+edges.  The control-disk datum \(C\) supplies finitely many pairwise disjoint
+closed vertex and intersection disks, all with positive radii, and describes
+exactly how each edge carrier meets their boundary circles; see
+\(\noderef{PolygonalReplacementControlDiskData}\).
+
+For each edge \(e\), choose once and for all one of the parametrizations
+provided by \(\noderef{GeometricArcDrawing}\): in the segment case use the
+standard affine parametrization from the source to the target, and in the
+circular case use the given injective parametrization.  Pull back to the
+parameter interval \([0,1]\) the open interiors of all control disks.  Since
+the parametrization is continuous and the family of disks is finite, the
+preimage is a finite union of open subintervals, together with the endpoint
+intervals corresponding to the two vertex disks.  The boundary of this
+preimage in \([0,1]\) is finite.  The fields
+``vertex boundary uniqueness'' and ``intersection boundary two points'' in
+\(\noderef{PolygonalReplacementControlDiskData}\) identify the image of each
+such boundary parameter as exactly one of the control-boundary points assigned
+to \(e\).
+
+Remove the open preimage intervals just described from \([0,1]\).  The
+remaining set is a finite union of closed intervals, possibly empty.  Discard
+degenerate intervals and let the remaining intervals, over all edges, be the
+finite index set \(I\).  For such an interval \(J_i=[s_i,t_i]\) belonging to
+edge \(e_i\), set \(K_i\) to be the image of \(J_i\), set
+\(a_i\) and \(b_i\) to the images of \(s_i\) and \(t_i\), and orient these two
+endpoints arbitrarily.  Compactness of \(K_i\) follows from continuity on the
+compact interval \(J_i\).  The definition of the removed set gives that every
+point of \(K_i\) avoids the open interiors of all control disks, and every
+point of an edge carrier outside those open disk interiors lies in one of the
+sets \(K_i\).  The uniqueness fields of
+\(\noderef{PolygonalReplacementControlDiskData}\) show that every control
+boundary hit of an edge is the endpoint of exactly one of these intervals, so
+it is attached to a unique \(a_i\) or \(b_i\) with owner \(e_i\).
+
+The pieces \(K_i\) are pairwise disjoint.  Indeed, two pieces on the same
+edge come from disjoint closed subintervals of an injectively parametrized
+segment or circular arc, and their endpoints are distinct control-boundary
+points.  If two pieces on distinct edges met at a point outside the open
+control disks, then either the point would be a common graph endpoint, hence
+inside the corresponding vertex control disk except for the unique boundary
+hit of one incident edge, or it would lie in the relative interiors of two
+distinct original edges.  In the latter case
+\(\noderef{GeometricArcDrawing}\) says the point is recorded in
+\(D.\mathrm{intersectionPoints}\), so it lies in the corresponding
+intersection control disk; the boundary-ownership field of
+\(\noderef{PolygonalReplacementControlDiskData}\) again prevents it from
+being shared by two outside pieces.  Thus no two distinct \(K_i\)'s intersect.
+
+There are finitely many nonempty compact sets \(K_i\), and they are pairwise
+disjoint.  For each pair, their Euclidean distance is therefore positive.
+Choose around each control-boundary endpoint a sufficiently small boundary
+neighborhood, with all such neighborhoods disjoint except for the two sides
+assigned to the same piece.  Then choose an open tube \(T_i\) around \(K_i\)
+so thin that it contains \(K_i\), different tubes are disjoint, and near the
+control disks it meets only the two endpoint neighborhoods assigned to
+\(K_i\).  This is possible by taking the tube radius smaller than half the
+minimum of the positive distances to the other pieces and to the unassigned
+endpoint neighborhoods.
+
+It remains to replace each \(K_i\) by a polygonal chain with the same
+endpoints.  If \(K_i\) is a straight segment subarc, use the straight
+two-vertex polygonal arc from \(a_i\) to \(b_i\).  If \(K_i\) is a circular
+subarc, compactness of \(K_i\) and openness of \(T_i\) give a Lebesgue number
+for the cover of \(K_i\) by small balls contained in \(T_i\).  Subdivide the
+parameter interval \(J_i\) so finely that consecutive image points lie in one
+of these balls, and connect consecutive subdivision points by straight
+segments.  Taking the subdivision points in their order along the injective
+arc, and refining if necessary to avoid the finitely many previously chosen
+vertices and nonadjacent segment intersections, yields a simple polygonal arc
+\(\Gamma_i\) in the sense of \(\noderef{PolygonalArc}\).  Its source and
+target are \(a_i\) and \(b_i\), and every segment of it lies in \(T_i\).
+Because \(K_i\) lies outside the open control disks and meets those disks only
+at its two boundary endpoints, the endpoint neighborhoods and the sufficiently
+fine subdivision may be chosen so that the relative interior of
+\(\Gamma_i\) also avoids all open control disks.
+
+The tubes are pairwise disjoint, and each \(\Gamma_i\) is contained in
+\(T_i\), so the carriers of distinct chains are pairwise disjoint.  Collecting
+the finite index set, the owner map, the compact pieces, the endpoints, the
+tubes, and the polygonal arcs gives exactly the fields required in
+\(\noderef{PolygonalReplacementTubeChainData}\).
+\end{proof}

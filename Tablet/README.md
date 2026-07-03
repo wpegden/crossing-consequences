@@ -105,6 +105,8 @@
 | PolygonalReplacementControlDisks | proof | Existence of control disks for geometric-arc replacement | open |
 | PolygonalReplacementCrossingNumberFromLocalSum | proof | Crossing-number bound from the local replacement sum | closed |
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | open |
+| PolygonalReplacementTubeChainData | definition | Tube-chain data outside the control disks | closed |
+| PolygonalReplacementTubeChains | proof | Polygonal tube chains outside the control disks | open |
 | PolygonalSideStrips | definition | - | closed |
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | closed |
@@ -137,4 +139,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 83/132 closed
+**Summary:** 84/134 closed
