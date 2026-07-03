@@ -4,6 +4,7 @@ import Tablet.PolygonalReplacementTubeChains
 import Tablet.EndpointFixedPolygonalDiskFilling
 import Tablet.PolygonalReplacementLocalDiskFillings
 import Tablet.PolygonalReplacementEdgeAssemblies
+import Tablet.PolygonalReplacementOrdinaryDrawingFromAssemblies
 import Tablet.CrossingInjectionIntoBranchPairs
 import Tablet.PolygonalReplacementCrossingNumberFromLocalSum
 
@@ -76,5 +77,10 @@ lemma PolygonalReplacementForGeometricArcs {V : Type*} [Fintype V]
                 (fun e => x.1 ∈ D.edgeRelativeInterior e)).card) 2 := by
       intro x S branchPair hinj
       exact CrossingInjectionIntoBranchPairs G D x S branchPair hinj
+    obtain ⟨Dpoly, hDpoly_vertexPlacement, hDpoly_edgeArc,
+        hDpoly_crossings_localized⟩ :=
+      PolygonalReplacementOrdinaryDrawingFromAssemblies G D controlDisks
+        tubeChains localDiskFillings edgeAssemblies
+    refine ⟨Dpoly, ?_⟩
     sorry
   exact ⟨D', PolygonalReplacementCrossingNumberFromLocalSum G D D' hsum⟩

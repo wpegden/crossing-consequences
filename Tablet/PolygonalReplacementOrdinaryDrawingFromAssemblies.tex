@@ -1,0 +1,140 @@
+\begin{helper}[Ordinary drawing from assembled replacement edges]
+Let \(G\) be a finite simple graph and let \(D\) be a geometric-arc drawing of
+\(G\).  Suppose \(C\) is a control-disk datum for \(D\), \(T\) is a
+tube-chain datum for \((D,C)\), \(L\) is a local disk-filling datum for
+\((D,C,T)\), and \(A\) is an ordered edge assembly datum for
+\((D,C,T,L)\), in the senses of
+\(\noderef{GeometricArcDrawing}\),
+\(\noderef{PolygonalReplacementControlDiskData}\),
+\(\noderef{PolygonalReplacementTubeChainData}\),
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\), and
+\(\noderef{PolygonalReplacementEdgeAssemblyData}\).  Then there is an
+ordinary polygonal drawing \(D'\) of \(G\), in the sense of
+\(\noderef{OrdinaryPolygonalDrawing}\), whose vertex placement is the vertex
+placement of \(D\) and whose edge arc for each edge \(e\) is the assembled arc
+\(A.\mathrm{edgeArc}(e)\).  Moreover, every crossing point of \(D'\) lies in
+one recorded intersection disk: if \(p\in D'.\mathrm{crossingSet}\), then for
+some recorded point \(x\in D.\mathrm{intersectionPoints}\) and two distinct
+branches \(e,f\) through \(x\), the point \(p\) lies in the relative interiors
+of the two local chains
+\[
+  L.\mathrm{intersection\_chain}(x,e),\qquad
+  L.\mathrm{intersection\_chain}(x,f).
+\]
+\end{helper}
+\begin{proof}
+Define \(D'\) as follows.  Its vertex placement is
+\(D.\mathrm{vertexPlacement}\), and its edge arc for an edge \(e\) is the
+assembled polygonal arc \(A.\mathrm{edgeArc}(e)\).  This is a polygonal arc by
+the definition of the ordered edge assembly datum
+\(\noderef{PolygonalReplacementEdgeAssemblyData}\).  The vertex placement is
+injective because this is one of the fields of
+\(\noderef{GeometricArcDrawing}\).  The endpoint axiom for
+\(\noderef{OrdinaryPolygonalDrawing}\) follows by combining the endpoint
+field of \(\noderef{GeometricArcDrawing}\) with the source and target fields
+\[
+  A.\mathrm{edgeArc\_source}(e)=D.\mathrm{edgeSource}(e),\qquad
+  A.\mathrm{edgeArc\_target}(e)=D.\mathrm{edgeTarget}(e).
+\]
+
+We next verify the ordinary-drawing incidence conditions.  Let \(p\) be a
+relative-interior point of the assembled edge arc for \(e\).  By the
+localization field of \(\noderef{PolygonalReplacementEdgeAssemblyData}\),
+\(p\) lies on one of the following kinds of local carriers: an
+incident vertex spoke, a tube chain owned by \(e\), or an intersection-disk
+chain for a recorded point \(x\in D.\mathrm{edgeRelativeInterior}(e)\).  The
+control disks are pairwise disjoint by
+\(\noderef{PolygonalReplacementControlDiskData}\), tube-chain relative
+interiors avoid all open control disks and meet closed control disks only at
+their assigned endpoints by
+\(\noderef{PolygonalReplacementTubeChainData}\), vertex-spoke relative
+interiors lie in their vertex disks, and intersection-chain relative
+interiors lie in their intersection disks by
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\).
+
+No vertex of \(D'\) lies in an edge relative interior.  If
+\(D.\mathrm{vertexPlacement}(v)\) lay in \(A.\mathrm{edgeArc}(e)^\circ\), the
+localization just described would put it in a vertex disk, a tube, or an
+intersection disk.  A non-incident vertex disk is disjoint from the placed
+vertex, while the incident vertex spokes meet their center only at their
+source, which is a global endpoint of the assembled edge and hence is removed
+from the assembled relative interior.  Tube-chain relative interiors avoid
+vertex-disk interiors and meet vertex closed disks only at boundary endpoints,
+not at disk centers.  Intersection disks are disjoint from all vertex disks.
+These alternatives are impossible, so the no-vertex-in-edge-interior axiom
+holds.
+
+Now consider a point lying in the relative interiors of two distinct assembled
+edge arcs.  Apply the assembly localization to both incidences.  It cannot be
+in two tube chains, because distinct tube-chain carriers are disjoint by
+\(\noderef{PolygonalReplacementTubeChainData}\).  It cannot be in a tube and a
+vertex spoke or intersection chain: the tube-chain relative interior avoids
+the corresponding open disk, and any meeting with a closed control disk is an
+assigned boundary endpoint, while the spoke and intersection-chain relative
+interiors lie in the open disk.  It cannot be in two different vertex disks or
+in a vertex disk and an intersection disk, because the closed disks are
+disjoint by \(\noderef{PolygonalReplacementControlDiskData}\).  Inside a
+single vertex disk, distinct vertex spokes have disjoint relative interiors by
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\), and the common center
+is a global endpoint, not an assembled relative-interior point.  Therefore
+every two-edge interior meeting of \(D'\) occurs inside a single intersection
+disk and on the relative interiors of two local intersection chains belonging
+to that disk.
+
+More precisely, if \(p\) is in the relative interiors of the assembled arcs
+for distinct edges \(e_1,e_2\), then the preceding exclusions leave recorded
+points \(x_1,x_2\) such that \(p\) lies in the relative interior of an
+intersection chain for \(x_1\) on \(e_1\) and of an intersection chain for
+\(x_2\) on \(e_2\).  Those relative interiors lie in the open disks centered
+at \(x_1\) and \(x_2\).  If \(x_1\ne x_2\), the corresponding closed disks are
+disjoint by \(\noderef{PolygonalReplacementControlDiskData}\), contradiction.
+Thus \(x_1=x_2\).  Since \(e_1\ne e_2\), the two subtyped branch indices
+through this common \(x\) are distinct.  This proves the asserted
+localization of every crossing point.
+
+The no-three-interior-meeting axiom follows from the same localization.  Any
+three-edge interior meeting would have to lie in one intersection disk and in
+the relative interiors of three distinct local intersection chains there.
+This contradicts the no-triple-intersections field of
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\).  Similarly, every
+two-edge interior meeting is transverse, because after localization it is a
+meeting of two distinct local intersection chains in the same disk, and the
+transversality field of
+\(\noderef{PolygonalReplacementLocalDiskFillingData}\) supplies the required
+two polygonal segments and the non-parallel direction condition.  The segment
+indices for the local chains are also segment indices for the assembled edge
+arcs, since the assembled arcs are obtained by concatenating the ordered local
+pieces and deleting only repeated junction vertices.
+
+The no-shared-nondegenerate-subarc axiom is checked by the same region split.
+Two tube pieces cannot share a subarc because their carriers are disjoint.
+Tube pieces cannot share a nondegenerate subarc with disk pieces because they
+meet control disks only at assigned boundary endpoints.  Pieces in distinct
+control disks are disjoint.  In a vertex disk, distinct spokes meet only at
+the center, so no nondegenerate subarc is shared.  In an intersection disk,
+the local filling datum gives no shared nondegenerate subarc for distinct
+intersection chains.  Since each segment of an assembled edge arc belongs to
+one local piece, no two distinct assembled edge arcs share a nondegenerate
+polygonal subarc.
+
+It remains only to define the crossing set of \(D'\).  For each unordered pair
+of distinct edges, the two assembled edge arcs are finite polygonal arcs.  By
+the no-shared-nondegenerate-subarc conclusion, no segment of one overlaps a
+nondegenerate segment of the other.  Hence each pair of constituent line
+segments has intersection either empty or a single point, and because there
+are only finitely many segment pairs, the two assembled relative interiors
+meet in a finite set.  Taking the finite union over the finite set of
+unordered edge pairs gives a finite set \(S\).  Let
+\(D'.\mathrm{crossingSet}=S\).  By construction, a point belongs to \(S\)
+exactly when it lies in the relative interiors of two distinct assembled edge
+arcs, which is precisely the crossing-set specification in
+\(\noderef{OrdinaryPolygonalDrawing}\).
+
+The adjacent-edge crossing-count field of
+\(\noderef{OrdinaryPolygonalDrawing}\) is then defined to be the cardinality
+of the specified filter of this finite crossing set; its defining equality is
+immediate.  All fields of an ordinary polygonal drawing have now been
+constructed.  The first paragraph gives the asserted vertex-placement and
+edge-arc equalities, and the two-edge localization paragraph proves the final
+claim about every point of \(D'.\mathrm{crossingSet}\).
+\end{proof}
