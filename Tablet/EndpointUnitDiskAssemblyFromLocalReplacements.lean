@@ -3707,6 +3707,82 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
               Disjoint (Metric.closedBall z (r z)) (segment ℝ (a i) (b i)) :=
             hmiss hzT i hzseg
           exact (Set.disjoint_left.mp hdis) hpz hpseg_chord
+  have hsplicePoint_not_other :
+      ∀ ⦃i j : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄
+          (t : {t : ℝ // t ∈ centerParams i}),
+        i ≠ j →
+          ((p = entryPoint i t ∧
+              p ∈ Metric.sphere (centerOfParam i t) (r (centerOfParam i t)) ∧
+                p ∈ openSegment ℝ (a i) (b i)) ∨
+            (p = exitPoint i t ∧
+              p ∈ Metric.sphere (centerOfParam i t) (r (centerOfParam i t)) ∧
+                p ∈ openSegment ℝ (a i) (b i))) →
+            p ∉ (Gamma j).relativeInterior := by
+    intro i j p t hij hsplice hpj
+    have hp_sphere_i :
+        p ∈ Metric.sphere (centerOfParam i t) (r (centerOfParam i t)) := by
+      rcases hsplice with hentry | hexit
+      · exact hentry.2.1
+      · exact hexit.2.1
+    have hp_open_i : p ∈ openSegment ℝ (a i) (b i) := by
+      rcases hsplice with hentry | hexit
+      · exact hentry.2.2
+      · exact hexit.2.2
+    have hp_closed_i :
+        p ∈ Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)) := by
+      rw [Metric.mem_closedBall]
+      exact le_of_eq (by simpa [Metric.mem_sphere] using hp_sphere_i)
+    have hpseg_i : p ∈ segment ℝ (a i) (b i) :=
+      openSegment_subset_segment ℝ (a i) (b i) hp_open_i
+    rcases hfinalPointRoles j hpj with houtside_j | hlocal_or_splice_j
+    · exact houtside_j.2 (centerOfParam i t) (hcenterOfParam_T i t) hp_closed_i
+    rcases hlocal_or_splice_j with hlocal_j | hsplice_j
+    · rcases hlocal_j with ⟨tj, _hp_rel_j, hp_ball_j⟩
+      by_cases hcenter_eq : centerOfParam i t = centerOfParam j tj
+      · have hp_ball_same :
+            p ∈ Metric.ball (centerOfParam i t) (r (centerOfParam i t)) := by
+          simpa [hcenter_eq] using hp_ball_j
+        have hdist_lt :
+            dist p (centerOfParam i t) < r (centerOfParam i t) := by
+          simpa [Metric.mem_ball] using hp_ball_same
+        have hdist_eq :
+            dist p (centerOfParam i t) = r (centerOfParam i t) := by
+          simpa [Metric.mem_sphere] using hp_sphere_i
+        linarith
+      · have hp_closed_j :
+            p ∈ Metric.closedBall (centerOfParam j tj) (r (centerOfParam j tj)) :=
+          Metric.ball_subset_closedBall hp_ball_j
+        have hdis :
+            Disjoint
+              (Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)))
+              (Metric.closedBall (centerOfParam j tj) (r (centerOfParam j tj))) :=
+          hdisjoint (hcenterOfParam_T i t) (hcenterOfParam_T j tj) hcenter_eq
+        exact (Set.disjoint_left.mp hdis) hp_closed_i hp_closed_j
+    · rcases hsplice_j with ⟨tj, hsplice_j⟩
+      have hp_open_j : p ∈ openSegment ℝ (a j) (b j) := by
+        rcases hsplice_j with hentry_j | hexit_j
+        · exact hentry_j.2.2
+        · exact hexit_j.2.2
+      have hpseg_j : p ∈ segment ℝ (a j) (b j) :=
+        openSegment_subset_segment ℝ (a j) (b j) hp_open_j
+      by_cases hcenter_on_j :
+          centerOfParam i t ∈ segment ℝ (a j) (b j)
+      · have hp_center :
+            p = centerOfParam i t :=
+          hpairOnly (hcenterOfParam_T i t) hp_closed_i
+            ⟨i, j, hij, hpseg_i, hpseg_j⟩
+        have hdist_zero : dist p (centerOfParam i t) = 0 := by
+          rw [hp_center, dist_self]
+        have hdist_eq :
+            dist p (centerOfParam i t) = r (centerOfParam i t) := by
+          simpa [Metric.mem_sphere] using hp_sphere_i
+        linarith [hrpos (centerOfParam i t) (hcenterOfParam_T i t)]
+      · have hdis :
+            Disjoint
+              (Metric.closedBall (centerOfParam i t) (r (centerOfParam i t)))
+              (segment ℝ (a j) (b j)) :=
+          hmiss (hcenterOfParam_T i t) j hcenter_on_j
+        exact (Set.disjoint_left.mp hdis) hp_closed_i hpseg_j
   refine ⟨Gamma, ?_, ?_, ?_, ?_, ?_⟩
   · intro i
     exact ⟨(hGamma_spec i).2.1,
