@@ -1,0 +1,65 @@
+\begin{helper}[Finite safe convex cover of a cropped circular middle subarc]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and let \(C\) be a control-disk datum.  Fix boundary-point data,
+oriented edge-boundary endpoint data, a residual-piece datum \(R\), and open
+tubes \(T_i\) satisfying
+\[
+  R.\mathrm{originalPiece}(i)\subseteq T_i
+\]
+for every residual piece \(i\).  Suppose that the owner edge of a residual
+piece \(i\) is in the circular-arc case of \(D\).  If
+\[
+  R.\mathrm{sourceParam}(i)<u_s<u_t<R.\mathrm{targetParam}(i),
+\]
+and
+\[
+  M=R.\mathrm{edgeParam}(R.\mathrm{owner}(i))([u_s,u_t]),
+\]
+then there are finitely many points \(z\in M\) and positive radii
+\(\rho_z\) such that the balls \(B(z,\rho_z)\) cover \(M\).  Each such ball
+is convex, is contained in \(T_i\), and is disjoint from every closed
+vertex-control disk and every closed intersection-control disk.
+\end{helper}
+\begin{proof}
+By \(\noderef{PolygonalReplacementCircularMiddleSubarcSafeInTube}\), the
+cropped middle image \(M\) is compact, is contained in \(T_i\), and is
+disjoint from every closed vertex-control disk and every closed
+intersection-control disk.
+
+Let
+\[
+  U
+  =
+  T_i
+  \cap
+  \bigcap_v
+    \bigl(\overline B(D(v),C.\mathrm{vertexRadius}(v))\bigr)^c
+  \cap
+  \bigcap_x
+    \bigl(\overline B(x,C.\mathrm{intersectionRadius}(x))\bigr)^c ,
+\]
+where \(v\) ranges over vertices and \(x\) ranges over recorded interior
+intersection points.  The vertex set and the recorded intersection set are
+finite.  Since \(T_i\) is open and each closed control disk has open
+complement, \(U\) is open.
+
+The disjointness conclusions from
+\(\noderef{PolygonalReplacementCircularMiddleSubarcSafeInTube}\), together
+with \(M\subseteq T_i\), give \(M\subseteq U\).  Hence for every point
+\(z\in M\), openness of \(U\) gives a radius \(\rho_z>0\) such that
+\[
+  B(z,\rho_z)\subseteq U.
+\]
+The family of all balls \(B(z,\rho_z)\), indexed by \(z\in M\), is an open
+cover of \(M\), because each \(z\) lies in its own ball.
+
+Compactness of \(M\) gives a finite subcover
+\[
+  M\subseteq \bigcup_{z\in F} B(z,\rho_z)
+\]
+for some finite \(F\subseteq M\).  For every \(z\in F\), the ball
+\(B(z,\rho_z)\) is a metric ball in a Euclidean space, hence convex.  Since
+it is contained in \(U\), it is contained in \(T_i\) and is disjoint from
+each closed vertex-control disk and each closed intersection-control disk.
+These finitely many balls are the required finite safe convex cover.
+\end{proof}

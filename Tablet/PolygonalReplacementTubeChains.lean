@@ -34,6 +34,7 @@ import Tablet.PolygonalReplacementCircularTargetEndpointChordControl
 import Tablet.PolygonalReplacementCircularEndpointChordPair
 import Tablet.PolygonalReplacementResidualOriginalPieceClosedBallContactOnlyEndpoint
 import Tablet.PolygonalReplacementCircularMiddleSubarcSafeInTube
+import Tablet.PolygonalReplacementCircularMiddleSubarcFiniteSafeConvexCover
 
 open Classical
 noncomputable section
@@ -388,4 +389,8 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
   have residual_originalPiece_closedBall_contact_only_endpoint :=
     PolygonalReplacementResidualOriginalPieceClosedBallContactOnlyEndpoint G D
       controlDisks boundaryPoints edgeBoundaryEndpoints residualPieceData
+  have circular_middle_subarc_finite_safe_convex_cover :=
+    PolygonalReplacementCircularMiddleSubarcFiniteSafeConvexCover G D
+      controlDisks boundaryPoints edgeBoundaryEndpoints residualPieceData tube
+      tube_open originalPiece_subset_tube
   sorry

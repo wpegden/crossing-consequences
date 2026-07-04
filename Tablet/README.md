@@ -122,6 +122,7 @@
 | PolygonalReplacementCircleOutsideNearSupportingCoordinate | proof | Normalized outside-side support for two circles | closed |
 | PolygonalReplacementCircularEndpointChordPair | proof | Ordered circular endpoint chords | closed |
 | PolygonalReplacementCircularEndpointSupportingHalfspace | proof | Supporting halfspace control for a circular endpoint chord | closed |
+| PolygonalReplacementCircularMiddleSubarcFiniteSafeConvexCover | proof | Finite safe convex cover of a cropped circular middle subarc | closed |
 | PolygonalReplacementCircularMiddleSubarcSafeInTube | proof | The cropped circular middle subarc is safe in its tube | closed |
 | PolygonalReplacementCircularResidualPieceCircleData | proof | Circular residual pieces lie on the displayed circle | closed |
 | PolygonalReplacementCircularSourceEndpointCenterOrder | proof | Source endpoint center order on a circular residual piece | closed |
@@ -218,4 +219,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 164/213 closed
+**Summary:** 165/214 closed
