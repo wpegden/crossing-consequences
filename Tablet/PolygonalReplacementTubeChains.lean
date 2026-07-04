@@ -10,6 +10,7 @@ import Tablet.PolygonalReplacementEndpointBoundaryParamOrder
 import Tablet.PolygonalReplacementEndpointDeletedIntervals
 import Tablet.PolygonalReplacementIntersectionCenterEndpointParamOrder
 import Tablet.PolygonalReplacementIntersectionDiskCutOrder
+import Tablet.PolygonalReplacementPerEdgeCutSequence
 
 open Classical
 noncomputable section
@@ -193,6 +194,13 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
       sourceBoundaryParam targetBoundaryParam sourceBoundaryParam_eq
       targetBoundaryParam_eq intersectionCenterParam intersectionCenterParam_eq
       intersectionCenterParam_between_endpoint_params
+  have perEdge_cut_sequences :=
+    PolygonalReplacementPerEdgeCutSequence G D controlDisks boundaryPoints
+      edgeBoundaryEndpoints edgeParam sourceBoundaryParam targetBoundaryParam
+      sourceBoundaryParam_eq targetBoundaryParam_eq intersectionCenterParam
+      intersectionCenterParam_eq intersectionCenterParam_between_endpoint_params
+      intersectionLeftParam intersectionRightParam intersection_cut_order
+      intersection_cut_closedDisk intersection_cut_ordered_by_centers
   let ResidualPieceDataType :=
     PolygonalReplacementResidualPieceData G D controlDisks boundaryPoints edgeBoundaryEndpoints
   have residualPiece_certified_interval_geometry :

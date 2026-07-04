@@ -1,0 +1,75 @@
+\begin{helper}[Per-edge ordered intersection cut sequences]
+Fix a finite geometric-arc drawing \(D\), a control-disk datum \(C\),
+boundary points, and edge-boundary endpoint data.  For each edge \(e\), let
+\(\gamma_e:[0,1]\to\mathbb R^2\) be a chosen map, and let \(s_e,t_e\in[0,1]\)
+map to the source and target boundary points of \(e\).  For every recorded
+intersection point \(x\in D.\mathrm{intersectionPoints}\cap
+D.\mathrm{edgeRelativeInterior}(e)\), let \(c_{x,e}\) be a center parameter
+with \(\gamma_e(c_{x,e})=x\) and \(s_e<c_{x,e}<t_e\).  Suppose also that
+left and right intersection-boundary parameters \(\ell_{x,e},r_{x,e}\) have
+been chosen so that
+\[
+  \ell_{x,e}<c_{x,e}<r_{x,e},
+\]
+the whole parameter interval \([\ell_{x,e},r_{x,e}]\) maps into the closed
+intersection disk centered at \(x\), and whenever \(x\ne y\) lie on the same
+edge with \(c_{x,e}<c_{y,e}\), one has \(r_{x,e}<\ell_{y,e}\).
+
+Then for every edge \(e\) there is a finite list \(L_e\) of exactly the
+recorded intersection points in \(D.\mathrm{edgeRelativeInterior}(e)\), with
+no repetitions, such that the center parameters strictly increase along the
+list.  Moreover each listed point satisfies
+\[
+  s_e<\ell_{x,e}<c_{x,e}<r_{x,e}<t_e,
+\]
+and consecutive listed points satisfy
+\[
+  r_{L_e(n),e}<\ell_{L_e(n+1),e}.
+\]
+\end{helper}
+\begin{proof}
+For a fixed edge \(e\), let \(S_e\) be the finite type of recorded
+intersection points whose centers lie in \(D.\mathrm{edgeRelativeInterior}(e)\).
+This is finite because \(D.\mathrm{intersectionPoints}\) is a finite set in
+\(\noderef{GeometricArcDrawing}\).  Order \(S_e\) by the weak relation
+\(x\preceq y\) iff \(c_{x,e}\le c_{y,e}\).
+
+This weak relation is total and transitive.  It is also antisymmetric on
+\(S_e\): if \(c_{x,e}=c_{y,e}\), then applying \(\gamma_e\) and using the
+chosen center-parameter equations gives \(x=y\).  Hence sorting the finite set
+\(S_e\) by \(\preceq\) gives a list \(L_e\) with no repetitions and containing
+every element of \(S_e\) exactly once.  The sorted-list pairwise property gives
+\(c_{L_e(i),e}\le c_{L_e(j),e}\) whenever \(i<j\).  Equality would identify
+the two list entries by the antisymmetry just proved, contradicting nodup, so
+the inequality is strict.
+
+It remains to locate the left and right cuts relative to the endpoint
+boundary parameters.  Fix \(x\in S_e\).  Suppose first that
+\(\ell_{x,e}\le s_e\).  Since \(s_e<c_{x,e}<r_{x,e}\), the parameter \(s_e\)
+lies in \([\ell_{x,e},r_{x,e}]\).  By the closed-disk containment hypothesis,
+\(\gamma_e(s_e)\) lies in the closed intersection disk centered at \(x\).  On
+the other hand, \(\gamma_e(s_e)\) is the source boundary point, hence lies on
+the source vertex control sphere by
+\(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\), and therefore in
+the corresponding closed vertex disk.  The closed source vertex disk is
+disjoint from the closed intersection disk centered at \(x\) by
+\(\noderef{PolygonalReplacementControlDiskData}\), a contradiction.  Thus
+\(s_e<\ell_{x,e}\).
+
+The target inequality is symmetric.  If \(t_e\le r_{x,e}\), then
+\(\ell_{x,e}<c_{x,e}<t_e\) puts \(t_e\) in
+\([\ell_{x,e},r_{x,e}]\), so \(\gamma_e(t_e)\) lies in the closed intersection
+disk centered at \(x\).  But \(\gamma_e(t_e)\) is the target boundary point,
+which lies in the closed target vertex disk, and that closed vertex disk is
+disjoint from the closed intersection disk centered at \(x\).  Hence
+\(r_{x,e}<t_e\).  Together with the assumed
+\(\ell_{x,e}<c_{x,e}<r_{x,e}\), this proves the displayed chain of
+inequalities for each listed \(x\).
+
+Finally take consecutive entries \(L_e(n)\) and \(L_e(n+1)\).  The strict
+increase just proved gives
+\(c_{L_e(n),e}<c_{L_e(n+1),e}\), and nodup gives that the two recorded
+intersection points are distinct.  The ordered-cut hypothesis supplied by
+\(\noderef{PolygonalReplacementIntersectionDiskCutOrder}\) therefore yields
+\(r_{L_e(n),e}<\ell_{L_e(n+1),e}\), as required.
+\end{proof}

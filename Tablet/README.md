@@ -137,6 +137,7 @@
 | PolygonalReplacementLocalPieceLists | proof | Finite local replacement piece lists | closed |
 | PolygonalReplacementOrdinaryDrawingFromAssemblies | proof | Ordinary drawing from assembled replacement edges | closed |
 | PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint | proof | Distinct edge carriers are disjoint outside the control disks | closed |
+| PolygonalReplacementPerEdgeCutSequence | proof | Per-edge ordered intersection cut sequences | closed |
 | PolygonalReplacementResidualPieceData | definition | Residual original pieces outside the control disks | closed |
 | PolygonalReplacementStraightSegmentDisjointCutOrder | proof | Ordered cuts made by disjoint disks on a straight segment | closed |
 | PolygonalReplacementTubeChainData | definition | Tube-chain data outside the control disks | closed |
@@ -176,4 +177,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 122/171 closed
+**Summary:** 123/172 closed
