@@ -1,0 +1,59 @@
+\begin{helper}[Circular residual pieces lie on the displayed circle]
+Let \(G\) be a finite simple graph, \(D\) a geometric-arc drawing of \(G\),
+and \(C\) a control-disk datum.  Fix boundary-point data, oriented
+edge-boundary endpoint data, a residual-piece datum \(R\), and a residual
+piece \(i\).  Suppose the owner edge \(e=R.\mathrm{owner}(i)\) is in the
+circular alternative of \(\noderef{GeometricArcDrawing}\), displayed by a
+center \(c\), a radius \(r\), and a parametrization \(\gamma\):
+\[
+  r>0,\qquad
+  \gamma([0,1])=D.\mathrm{edgeCarrier}(e),\qquad
+  \operatorname{dist}(\gamma(t),c)=r\quad\text{for all }t.
+\]
+Then \(r>0\), every point
+\[
+  R.\mathrm{edgeParam}(e,t),\qquad
+  R.\mathrm{sourceParam}(i)\le t\le R.\mathrm{targetParam}(i),
+\]
+lies on the Euclidean circle \(\partial B(c,r)\).  In particular
+\[
+  R.\mathrm{source}(i)\in \partial B(c,r),\qquad
+  R.\mathrm{target}(i)\in \partial B(c,r).
+\]
+\end{helper}
+\begin{proof}
+Let \(e=R.\mathrm{owner}(i)\).  The circular-arc hypothesis gives \(r>0\)
+and says that the whole carrier \(D.\mathrm{edgeCarrier}(e)\) is the range of
+\(\gamma\), with every point \(\gamma(s)\) satisfying
+\(\operatorname{dist}(\gamma(s),c)=r\).
+
+The parametrization fields of
+\(\noderef{PolygonalReplacementResidualPieceData}\) say that the same carrier
+is also the range of \(R.\mathrm{edgeParam}(e)\).  Hence, for any parameter
+\(t\in[0,1]\), the point \(R.\mathrm{edgeParam}(e,t)\) belongs to
+\(D.\mathrm{edgeCarrier}(e)\), and therefore belongs to the range of
+\(\gamma\).  Choose \(s\) with
+\[
+  R.\mathrm{edgeParam}(e,t)=\gamma(s).
+\]
+Substituting in the displayed circle equation for \(\gamma\) gives
+\[
+  \operatorname{dist}(R.\mathrm{edgeParam}(e,t),c)
+    =\operatorname{dist}(\gamma(s),c)=r.
+\]
+Thus \(R.\mathrm{edgeParam}(e,t)\in\partial B(c,r)\).  This argument applies
+to every parameter, and hence in particular to every retained parameter
+between \(R.\mathrm{sourceParam}(i)\) and
+\(R.\mathrm{targetParam}(i)\).
+
+Finally, \(\noderef{PolygonalReplacementResidualPieceData}\) identifies the
+retained endpoints by
+\[
+  R.\mathrm{source}(i)
+    =R.\mathrm{edgeParam}(e,R.\mathrm{sourceParam}(i)),\qquad
+  R.\mathrm{target}(i)
+    =R.\mathrm{edgeParam}(e,R.\mathrm{targetParam}(i)).
+\]
+Applying the preceding circle-membership conclusion to these two parameters
+gives the asserted source and target circle facts.
+\end{proof}
