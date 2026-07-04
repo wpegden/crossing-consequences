@@ -1,0 +1,91 @@
+\begin{helper}[Retained skeleton intervals are the intersection-disk complement]
+Let \(G\) be a finite simple graph with a geometric-arc drawing \(D\), let
+\(C\) be a control-disk datum, and let
+\(\gamma_e\colon[0,1]\to\mathbb R^2\) be injective continuous edge
+parametrizations whose images are the edge carriers.  Let
+\(\sigma_e,\tau_e\) be source and target boundary parameters, and for every
+recorded intersection point \(x\) on the relative interior of \(e\), let
+\(\ell_{x,e}\) and \(r_{x,e}\) be the left and right intersection-disk cut
+parameters.  Assume that, for parameters between \(\sigma_e\) and
+\(\tau_e\), membership of \(\gamma_e(u)\) in the open intersection disk about
+\(x\) is equivalent to
+\[
+  \ell_{x,e}<u<r_{x,e}.
+\]
+Let \(S\) be a residual-piece skeleton datum carrying, for each edge, the
+ordered cut list and the retained interval list.
+
+Then every retained skeleton interval avoids every open intersection disk:
+if \(i\) is a skeleton piece, \(u\in[S.s_i,S.t_i]\), and \(x\) is any
+recorded intersection point, then
+\[
+  \gamma_{\operatorname{owner}(i)}(u)\notin B(x,\rho_x).
+\]
+Conversely, if \(\sigma_e\le u\le\tau_e\) and \(\gamma_e(u)\) avoids all
+open intersection disks, then \(u\) lies in one retained skeleton interval
+owned by \(e\).  Equivalently, the image of each retained skeleton interval
+is disjoint from every open intersection disk, and every such point
+\(\gamma_e(u)\) outside all open intersection disks lies in the image of a
+retained interval owned by \(e\).
+\end{helper}
+\begin{proof}
+Fix a retained skeleton piece \(i\), a parameter
+\(u\in[S.s_i,S.t_i]\), and an intersection point \(x\).  Write
+\(e=\operatorname{owner}(i)\).  By
+\(\noderef{PolygonalReplacementResidualPieceSkeletonParameterBounds}\), the
+retained interval of \(i\) is contained in the endpoint-boundary interval:
+\[
+  \sigma_e\le S.s_i\le u\le S.t_i\le\tau_e .
+\]
+
+Suppose for contradiction that \(\gamma_e(u)\in B(x,\rho_x)\).  Since an
+open ball is contained in the corresponding closed ball, and
+\(\gamma_e(u)\) lies on the carrier of \(e\), the
+disk-meets-only-passing-edges field of
+\(\noderef{PolygonalReplacementControlDiskData}\) implies that \(x\) lies in
+the relative interior of \(e\).  The open-disk characterization supplied by
+\(\noderef{PolygonalReplacementIntersectionCutOpenBallIff}\) then gives
+\[
+  \ell_{x,e}<u<r_{x,e}.
+\]
+The strengthened skeleton datum
+\(\noderef{PolygonalReplacementResidualPieceSkeletonData}\) records that
+this cut appears in the cut list for \(e\), and that the retained interval
+for \(i\) is one of the retained intervals matched with that cut list.
+Applying \(\noderef{PolygonalReplacementRetainedIntervalCutAvoidance}\) to
+this retained interval and this cut says that no parameter of the retained
+interval can lie strictly between \(\ell_{x,e}\) and \(r_{x,e}\).  This
+contradiction proves the retained-interval avoidance statement.
+
+Now fix an edge \(e\) and a parameter \(u\) with
+\(\sigma_e\le u\le\tau_e\), and assume that \(\gamma_e(u)\) avoids every
+open intersection disk.  For any cut in the skeleton cut list for \(e\), the
+cut is represented by some recorded intersection point \(x\) lying in the
+relative interior of \(e\).  If \(u\) were strictly between the corresponding
+left and right cut parameters, the same open-disk characterization would put
+\(\gamma_e(u)\) in the open disk centered at \(x\), contrary to the
+avoidance hypothesis.  Thus \(u\) avoids every deleted open cut interval in
+the ordered cut list.
+
+The skeleton datum also records that the retained interval list starts at
+\(\sigma_e\), ends at \(\tau_e\), has length one more than the cut list, and
+has the required gap equations around each cut.  Therefore
+\(\noderef{PolygonalReplacementRetainedIntervalCutCoverage}\) applies and
+places \(u\) in one retained interval from that list.  The
+edge-piece-order matching field of
+\(\noderef{PolygonalReplacementResidualPieceSkeletonData}\) identifies that
+retained interval with a unique skeleton piece \(i\) owned by \(e\), giving
+\[
+  S.s_i\le u\le S.t_i .
+\]
+
+The two image-level formulations are immediate from the two parameter-level
+statements.  If a point lies in the image
+\(\gamma_{\operatorname{owner}(i)}([S.s_i,S.t_i])\), choose a witnessing
+parameter \(u\in[S.s_i,S.t_i]\) and apply retained-interval avoidance.  If a
+point has the form \(\gamma_e(u)\) with
+\(\sigma_e\le u\le\tau_e\) and avoids all open intersection disks, the
+coverage statement supplies a retained piece \(i\) owned by \(e\) with
+\(u\in[S.s_i,S.t_i]\), so the point lies in the image of that retained
+interval.
+\end{proof}
