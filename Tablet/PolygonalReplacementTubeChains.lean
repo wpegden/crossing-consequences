@@ -16,6 +16,7 @@ import Tablet.PolygonalReplacementRetainedParameterIntervals
 import Tablet.PolygonalReplacementResidualPieceSkeleton
 import Tablet.PolygonalReplacementRetainedIntervalVertexDiskAvoidance
 import Tablet.PolygonalReplacementRetainedIntervalIntersectionDiskComplement
+import Tablet.PolygonalReplacementResidualIntervalPieceBasicDataExists
 
 open Classical
 noncomputable section
@@ -383,32 +384,51 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
                     Set.Icc (residualPieceSkeleton.sourceParam i)
                       (residualPieceSkeleton.targetParam i) :=
     retained_interval_intersection_disk_complement.2.2.2
-  let ResidualPieceDataType :=
-    PolygonalReplacementResidualPieceData G D controlDisks boundaryPoints edgeBoundaryEndpoints
-  have residualPiece_certified_interval_geometry :
-      ∀ residualPieces : ResidualPieceDataType,
-        ∀ i : residualPieces.pieceIndex,
-          residualPieces.sourceParam i < residualPieces.targetParam i ∧
-            residualPieces.source i =
-              residualPieces.edgeParam (residualPieces.owner i)
-                (residualPieces.sourceParam i) ∧
-              residualPieces.target i =
-                residualPieces.edgeParam (residualPieces.owner i)
-                  (residualPieces.targetParam i) ∧
-                residualPieces.originalPiece i =
-                  residualPieces.edgeParam (residualPieces.owner i) ''
-                    Set.Icc (residualPieces.sourceParam i)
-                      (residualPieces.targetParam i) := by
-    intro residualPieces i
-    exact ⟨residualPieces.sourceParam_lt_targetParam i,
-      residualPieces.source_eq_edgeParam i,
-      residualPieces.target_eq_edgeParam i,
-      residualPieces.originalPiece_eq_parameter_interval i⟩
+  obtain ⟨residualPieceBasic⟩ :=
+    PolygonalReplacementResidualIntervalPieceBasicDataExists G D controlDisks
+      boundaryPoints edgeBoundaryEndpoints edgeParam edgeParam_spec
+      sourceBoundaryParam targetBoundaryParam sourceBoundaryParam_eq
+      targetBoundaryParam_eq sourceBoundaryParam_lt_targetBoundaryParam
+      intersectionCenterParam intersectionCenterParam_eq
+      intersectionCenterParam_interior intersectionLeftParam
+      intersectionRightParam residualPieceSkeleton
+  have residualPiece_basic_interval_geometry :
+      ∀ i : residualPieceBasic.pieceIndex,
+        residualPieceBasic.sourceParam i < residualPieceBasic.targetParam i ∧
+          residualPieceBasic.source i =
+            residualPieceBasic.edgeParam (residualPieceBasic.owner i)
+              (residualPieceBasic.sourceParam i) ∧
+            residualPieceBasic.target i =
+              residualPieceBasic.edgeParam (residualPieceBasic.owner i)
+                (residualPieceBasic.targetParam i) ∧
+              residualPieceBasic.originalPiece i =
+                residualPieceBasic.edgeParam (residualPieceBasic.owner i) ''
+                  Set.Icc (residualPieceBasic.sourceParam i)
+                    (residualPieceBasic.targetParam i) := by
+    intro i
+    exact ⟨residualPieceBasic.sourceParam_lt_targetParam i,
+      residualPieceBasic.source_eq_edgeParam i,
+      residualPieceBasic.target_eq_edgeParam i,
+      residualPieceBasic.originalPiece_eq_parameter_interval i⟩
+  have residualPiece_basic_compact_embedded :
+      ∀ i : residualPieceBasic.pieceIndex,
+        IsCompact (residualPieceBasic.originalPiece i) ∧
+          residualPieceBasic.originalPiece i ⊆
+            D.edgeCarrier (residualPieceBasic.owner i) ∧
+          residualPieceBasic.source i ∈ residualPieceBasic.originalPiece i ∧
+            residualPieceBasic.target i ∈ residualPieceBasic.originalPiece i ∧
+              residualPieceBasic.source i ≠ residualPieceBasic.target i := by
+    intro i
+    exact ⟨residualPieceBasic.originalPiece_compact i,
+      residualPieceBasic.originalPiece_subset_owner i,
+      residualPieceBasic.source_mem_originalPiece i,
+      residualPieceBasic.target_mem_originalPiece i,
+      residualPieceBasic.source_ne_target i⟩
   have residualPiece_ordered_consecutive_gaps :
-      ∀ residualPieces : ResidualPieceDataType,
-        ∀ e n (hn : n + 1 < (residualPieces.edgePieceOrder e).length),
-          residualPieces.targetParam ((residualPieces.edgePieceOrder e)[n]) <
-            residualPieces.sourceParam ((residualPieces.edgePieceOrder e)[n + 1]) := by
-    intro residualPieces e n hn
-    exact residualPieces.edgePieceOrder_consecutive_param_order e n hn
+      ∀ e n (hn : n + 1 < (residualPieceBasic.edgePieceOrder e).length),
+        residualPieceBasic.targetParam ((residualPieceBasic.edgePieceOrder e)[n]) <
+          residualPieceBasic.sourceParam
+            ((residualPieceBasic.edgePieceOrder e)[n + 1]) := by
+    intro e n hn
+    exact residualPieceBasic.edgePieceOrder_consecutive_param_order e n hn
   sorry

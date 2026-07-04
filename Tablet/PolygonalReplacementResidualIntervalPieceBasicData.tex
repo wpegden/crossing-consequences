@@ -1,0 +1,30 @@
+\begin{definition}[Basic residual interval-piece data]
+Let \(G\) be a finite simple graph with a geometric-arc drawing \(D\), let
+\(C\) be a control-disk datum, and let the boundary points and oriented edge
+boundary endpoints have already been chosen.  A basic residual interval-piece
+datum consists of a finite index type \(I\), an owner edge \(e_i\) for each
+index, a compact original piece \(K_i\), source and target points
+\(a_i,b_i\), an edge parametrization \(\gamma_e:[0,1]\to D(e)\) with the
+usual continuity, injectivity, endpoint, carrier, and relative-interior
+properties, source and target boundary parameters \(\sigma_e,\tau_e\) with
+\(\gamma_e(\sigma_e)\) and \(\gamma_e(\tau_e)\) equal to the chosen boundary
+points, and an intersection-center parameter \(\kappa(x,e)\) for every
+recorded intersection point \(x\) lying in the relative interior of \(e\).
+
+For each piece \(i\), the datum also gives parameters \(s_i<t_i\) satisfying
+\(\sigma_{e_i}\le s_i\le t_i\le\tau_{e_i}\), with
+\[
+  a_i=\gamma_{e_i}(s_i),\qquad b_i=\gamma_{e_i}(t_i),\qquad
+  K_i=\gamma_{e_i}([s_i,t_i]).
+\]
+The center parameter satisfies
+\(\gamma_e(\kappa(x,e))=x\) and lies in the open parameter interval
+\((0,1)\).
+
+Finally, for every edge \(e\), the datum gives a nonempty duplicate-free
+ordered list of exactly the pieces owned by \(e\).  The first piece in this
+list starts at \(\sigma_e\), the last piece ends at \(\tau_e\), and
+consecutive listed pieces are separated in parameter order.  Each
+\(K_i\) is compact, is contained in the carrier of its owner edge, contains
+its two endpoints \(a_i,b_i\), and has \(a_i\ne b_i\).
+\end{definition}

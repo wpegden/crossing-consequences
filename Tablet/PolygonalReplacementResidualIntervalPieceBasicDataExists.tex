@@ -1,0 +1,54 @@
+\begin{helper}[Basic residual pieces from the certified skeleton]
+Let \(G\) be a finite simple graph with a geometric-arc drawing \(D\), let
+\(C\) be a control-disk datum, and suppose the boundary-point and oriented
+edge-boundary endpoint data have been chosen.  Suppose also that each edge has
+a continuous injective parametrization \(\gamma_e:[0,1]\to D(e)\), source and
+target boundary parameters \(\sigma_e,\tau_e\) whose images are the chosen
+boundary points, intersection-center parameters \(\kappa(x,e)\) for every
+recorded intersection point on an edge, and a certified residual-piece
+skeleton in the sense of \(\noderef{PolygonalReplacementResidualPieceSkeletonData}\).
+Then there exists a basic residual interval-piece datum in the sense of
+\(\noderef{PolygonalReplacementResidualIntervalPieceBasicData}\).
+\end{helper}
+\begin{proof}
+Use the finite piece-index type, owner map, source parameters, target
+parameters, and per-edge ordered piece lists supplied by the certified
+skeleton \(\noderef{PolygonalReplacementResidualPieceSkeletonData}\).  For
+each skeleton piece \(i\), define
+\[
+  K_i=\gamma_{e_i}([s_i,t_i]),\qquad
+  a_i=\gamma_{e_i}(s_i),\qquad
+  b_i=\gamma_{e_i}(t_i),
+\]
+where \(e_i\) is the owner of \(i\), and \(s_i,t_i\) are the skeleton source
+and target parameters.
+
+All fields that merely record the chosen parametrizations, endpoint boundary
+parameters, endpoint image equations, source-target boundary order,
+intersection-center parameters, center image equations, and center interior
+facts are inherited unchanged from the hypotheses.  The skeleton gives
+\(s_i<t_i\), the nonempty and duplicate-free ordered list over each edge, the
+owner-characterization of those lists, the first-source and last-target
+parameter equations, and the strict parameter gap between consecutive listed
+pieces.
+
+It remains to check the elementary interval-image fields.  The parameter
+bound lemma \(\noderef{PolygonalReplacementResidualPieceSkeletonParameterBounds}\)
+applied to the skeleton gives
+\[
+  \sigma_{e_i}\le s_i,\qquad t_i\le\tau_{e_i}
+\]
+for every piece \(i\).  The equation defining \(K_i\) is exactly the required
+parameter-interval image equation, and the equations defining \(a_i\) and
+\(b_i\) are exactly the required source and target equations.
+
+Because \(\gamma_{e_i}\) is continuous and the closed interval
+\([s_i,t_i]\) is compact, its image \(K_i\) is compact.  Since the
+parametrization has carrier \(D(e_i)=\operatorname{range}(\gamma_{e_i})\),
+every point of \(K_i\) lies in the carrier of the owner edge.  The endpoint
+parameters \(s_i\) and \(t_i\) belong to \([s_i,t_i]\), so
+\(a_i,b_i\in K_i\).  Finally, if \(a_i=b_i\), injectivity of
+\(\gamma_{e_i}\) gives \(s_i=t_i\), contradicting the strict skeleton
+inequality \(s_i<t_i\).  These are precisely the remaining fields of the
+basic residual interval-piece datum.
+\end{proof}

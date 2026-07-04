@@ -139,6 +139,8 @@
 | PolygonalReplacementOrdinaryDrawingFromAssemblies | proof | Ordinary drawing from assembled replacement edges | closed |
 | PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint | proof | Distinct edge carriers are disjoint outside the control disks | closed |
 | PolygonalReplacementPerEdgeCutSequence | proof | Per-edge ordered intersection cut sequences | closed |
+| PolygonalReplacementResidualIntervalPieceBasicData | definition | Basic residual interval-piece data | closed |
+| PolygonalReplacementResidualIntervalPieceBasicDataExists | proof | Basic residual pieces from the certified skeleton | closed |
 | PolygonalReplacementResidualPieceData | definition | Residual original pieces outside the control disks | closed |
 | PolygonalReplacementResidualPieceSkeleton | proof | Finite skeleton of retained residual intervals | closed |
 | PolygonalReplacementResidualPieceSkeletonData | definition | Residual-piece skeleton data | closed |
@@ -186,4 +188,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 132/181 closed
+**Summary:** 134/183 closed
