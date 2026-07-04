@@ -1,0 +1,58 @@
+\begin{helper}[Endpoint boundary alternatives for residual interval pieces]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and fix control disks, boundary-point data, and edge-endpoint data.
+Let \(B\) be a basic residual interval-piece datum as in
+\(\noderef{PolygonalReplacementResidualIntervalPieceBasicData}\).  Suppose
+that the ordered pieces of \(B\) have the following already-certified
+boundary behavior: the first piece on each edge starts on the source vertex
+control boundary, the last piece on each edge ends on the target vertex
+control boundary, and for every consecutive pair of pieces on one edge the
+target of the first and the source of the second lie on the boundary circle
+of a listed intersection disk for that edge.
+
+Then every source endpoint of a piece of \(B\) lies either on the control
+boundary of a vertex incident with its owner edge, or on the control boundary
+of an intersection point lying in the relative interior of its owner edge.
+In both cases the endpoint is also recorded as a point of the carrier of its
+owner edge.  The same alternative, including owner-carrier membership, holds
+for every target endpoint.
+\end{helper}
+\begin{proof}
+Fix a piece \(i\), and put \(e=B.\mathrm{owner}(i)\).  By the owner-list
+field of \(\noderef{PolygonalReplacementResidualIntervalPieceBasicData}\),
+the piece \(i\) occurs in the ordered list \(B.\mathrm{edgePieceOrder}(e)\).
+Choose an index \(n\) at which it occurs.
+
+For the source endpoint, there are two cases.  If \(n=0\), then \(i\) is the
+head of the ordered list for \(e\).  The assumed first-piece boundary field
+therefore identifies \(B.\mathrm{source}(i)\) with the source boundary point
+of the edge-endpoint datum for \(e\), and puts that point on the source
+vertex control sphere and in the carrier of \(e\).  The endpoint datum also
+states that this source vertex is incident with \(e\), by
+\(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\).  Hence the
+vertex-boundary alternative holds for \(B.\mathrm{source}(i)\).
+
+If \(n\ne 0\), write \(n=k+1\).  Then \(i\) is the successor in a
+consecutive pair of pieces, namely the pair in positions \(k\) and \(k+1\).
+The assumed consecutive-intersection field gives an intersection point
+\(x\in D.\mathrm{intersectionPoints}\), with
+\(x\in D.\mathrm{edgeRelativeInterior}(e)\), such that the source of the
+\((k+1)\)-st piece lies on the intersection control sphere centered at
+\(x\) and lies in the carrier of \(e\).  Since that \((k+1)\)-st piece is
+\(i\), the intersection-boundary alternative holds for
+\(B.\mathrm{source}(i)\).
+
+The proof for the target endpoint is dual.  Use the same occurrence index
+\(n\).  If \(n+1\) is the length of the ordered list, then \(i\) is the last
+piece on \(e\); the assumed last-piece boundary field and the target-vertex
+incidence field of
+\(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\) give the
+vertex-boundary alternative for \(B.\mathrm{target}(i)\).  Otherwise
+\(n+1\) is still an index of the ordered list, so the pieces in positions
+\(n\) and \(n+1\) are consecutive.  The assumed consecutive-intersection
+field gives an intersection point \(x\) in the relative interior of \(e\)
+whose control sphere contains the target of the \(n\)-th piece and whose
+edge carrier contains that target.  Since the \(n\)-th piece is \(i\), this
+is exactly the intersection-boundary alternative for
+\(B.\mathrm{target}(i)\).
+\end{proof}

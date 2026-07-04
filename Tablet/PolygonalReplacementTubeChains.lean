@@ -19,6 +19,7 @@ import Tablet.PolygonalReplacementRetainedIntervalIntersectionDiskComplement
 import Tablet.PolygonalReplacementResidualIntervalPieceBasicDataExists
 import Tablet.PolygonalReplacementResidualIntervalPieceControlComplement
 import Tablet.PolygonalReplacementResidualIntervalPieceBoundaryFields
+import Tablet.PolygonalReplacementResidualIntervalPieceEndpointBoundaryAlternatives
 
 open Classical
 noncomputable section
@@ -466,4 +467,11 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
       residualPieceBasic_source_eq_skeleton
       residualPieceBasic_target_eq_skeleton
       residualPieceBasic_edgePieceOrder_eq_skeleton
+  obtain ⟨residualPiece_basic_source_on_control_boundary,
+      residualPiece_basic_target_on_control_boundary⟩ :=
+    PolygonalReplacementResidualIntervalPieceEndpointBoundaryAlternatives G D
+      controlDisks boundaryPoints edgeBoundaryEndpoints residualPieceBasic
+      residualPiece_edgePieceOrder_first_source_boundary
+      residualPiece_edgePieceOrder_last_target_boundary
+      residualPiece_edgePieceOrder_consecutive_intersection
   sorry
