@@ -121,6 +121,7 @@
 | PolygonalReplacementBoundaryPointParametersExist | proof | Boundary points have unique owner-edge parameters | closed |
 | PolygonalReplacementCircularEndpointSupportingHalfspace | proof | Supporting halfspace control for a circular endpoint chord | closed |
 | PolygonalReplacementCircularResidualPieceCircleData | proof | Circular residual pieces lie on the displayed circle | closed |
+| PolygonalReplacementCircularSourceEndpointCenterOrder | proof | Source endpoint center order on a circular residual piece | closed |
 | PolygonalReplacementCircularSourceEndpointChordControlFromHalfspace | proof | Source endpoint chord control from a retained-side halfspace point | closed |
 | PolygonalReplacementCircularSourceRetainedPoint | proof | Nearby retained points after a circular source endpoint | closed |
 | PolygonalReplacementControlCenterDisks | proof | Pairwise disjoint disks around control centers | closed |
@@ -204,4 +205,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 150/199 closed
+**Summary:** 151/200 closed
