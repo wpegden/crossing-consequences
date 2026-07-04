@@ -1,0 +1,32 @@
+\begin{definition}
+Let \(m\) be a positive natural number, let \(c\in\mathbb R^2\) and
+\(r\in\mathbb R\), and let
+\(\gamma\colon [0,1]\to\mathbb R^2\) be a continuous injective map whose
+image lies on the circle \(\{p:\operatorname{dist}(p,c)=r\}\).  Let
+\[
+  u\colon \{0,\ldots,m\}\to [0,1]
+\]
+be strictly increasing.  The object
+\(\operatorname{PolygonalArcFromCircularOrderedSamples}
+(\gamma,u)\) is the polygonal arc with vertex list
+\[
+  \bigl(\gamma(u_0),\gamma(u_1),\ldots,\gamma(u_m)\bigr),
+\]
+source \(\gamma(u_0)\), target \(\gamma(u_m)\), carrier equal to the union of
+the closed line segments
+\[
+  \bigcup_{i=0}^{m-1}
+    [\,\gamma(u_i),\gamma(u_{i+1})\,],
+\]
+and relative interior equal to this carrier with the source and target
+removed.
+
+The construction uses the circular ordered-sample controls of
+\(\noderef{CircularOrderedSamplesBasicChordControls}\) and
+\(\noderef{CircularOrderedSamplesNonadjacentChordInteriors}\): sampled
+vertices are distinct, adjacent chords meet exactly at their common sampled
+endpoint, nonadjacent chord interiors are disjoint, and no sampled vertex
+lies in the relative interior of a nonincident chord.  Consequently the
+closed-segment intersection and nonincident-vertex fields required by
+\(\noderef{PolygonalArc}\) hold for this ordered chordal chain.
+\end{definition}
