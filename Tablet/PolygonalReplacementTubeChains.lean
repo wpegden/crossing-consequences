@@ -7,6 +7,7 @@ import Tablet.GeometricArcCarrierCompact
 import Tablet.PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint
 import Tablet.PolygonalReplacementStraightSegmentDisjointCutOrder
 import Tablet.PolygonalReplacementEndpointBoundaryParamOrder
+import Tablet.PolygonalReplacementEndpointDeletedIntervals
 import Tablet.PolygonalReplacementIntersectionCenterEndpointParamOrder
 import Tablet.PolygonalReplacementIntersectionDiskCutOrder
 
@@ -76,6 +77,63 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
     exact
       Classical.choose_spec
         (ExistsUnique.exists (targetBoundary_parameter_unique e))
+  have endpoint_deleted_intervals :
+      (∀ e, sourceBoundaryParam e < targetBoundaryParam e) ∧
+        (∀ e (u : Set.Icc (0 : ℝ) 1), u ≤ sourceBoundaryParam e →
+          edgeParam e u ∈
+            Metric.closedBall
+              (D.vertexPlacement (edgeBoundaryEndpoints.edgeSourceVertex e))
+              (controlDisks.vertexRadius (edgeBoundaryEndpoints.edgeSourceVertex e))) ∧
+        (∀ e (u : Set.Icc (0 : ℝ) 1), targetBoundaryParam e ≤ u →
+          edgeParam e u ∈
+            Metric.closedBall
+              (D.vertexPlacement (edgeBoundaryEndpoints.edgeTargetVertex e))
+              (controlDisks.vertexRadius (edgeBoundaryEndpoints.edgeTargetVertex e))) ∧
+        (∀ e (u : Set.Icc (0 : ℝ) 1), sourceBoundaryParam e ≤ u →
+          u ≤ targetBoundaryParam e →
+            edgeParam e u ∉
+              Metric.ball
+                (D.vertexPlacement (edgeBoundaryEndpoints.edgeSourceVertex e))
+                (controlDisks.vertexRadius (edgeBoundaryEndpoints.edgeSourceVertex e))) ∧
+        (∀ e (u : Set.Icc (0 : ℝ) 1), sourceBoundaryParam e ≤ u →
+          u ≤ targetBoundaryParam e →
+            edgeParam e u ∉
+              Metric.ball
+                (D.vertexPlacement (edgeBoundaryEndpoints.edgeTargetVertex e))
+                (controlDisks.vertexRadius (edgeBoundaryEndpoints.edgeTargetVertex e))) :=
+    PolygonalReplacementEndpointDeletedIntervals G D controlDisks boundaryPoints
+      edgeBoundaryEndpoints edgeParam edgeParam_spec sourceBoundaryParam
+      targetBoundaryParam sourceBoundaryParam_eq targetBoundaryParam_eq
+  have source_prefix_closed_vertexDisk :
+      ∀ e (u : Set.Icc (0 : ℝ) 1), u ≤ sourceBoundaryParam e →
+        edgeParam e u ∈
+          Metric.closedBall
+            (D.vertexPlacement (edgeBoundaryEndpoints.edgeSourceVertex e))
+            (controlDisks.vertexRadius (edgeBoundaryEndpoints.edgeSourceVertex e)) :=
+    endpoint_deleted_intervals.2.1
+  have target_suffix_closed_vertexDisk :
+      ∀ e (u : Set.Icc (0 : ℝ) 1), targetBoundaryParam e ≤ u →
+        edgeParam e u ∈
+          Metric.closedBall
+            (D.vertexPlacement (edgeBoundaryEndpoints.edgeTargetVertex e))
+            (controlDisks.vertexRadius (edgeBoundaryEndpoints.edgeTargetVertex e)) :=
+    endpoint_deleted_intervals.2.2.1
+  have middle_avoids_source_vertexDisk :
+      ∀ e (u : Set.Icc (0 : ℝ) 1), sourceBoundaryParam e ≤ u →
+        u ≤ targetBoundaryParam e →
+          edgeParam e u ∉
+            Metric.ball
+              (D.vertexPlacement (edgeBoundaryEndpoints.edgeSourceVertex e))
+              (controlDisks.vertexRadius (edgeBoundaryEndpoints.edgeSourceVertex e)) :=
+    endpoint_deleted_intervals.2.2.2.1
+  have middle_avoids_target_vertexDisk :
+      ∀ e (u : Set.Icc (0 : ℝ) 1), sourceBoundaryParam e ≤ u →
+        u ≤ targetBoundaryParam e →
+          edgeParam e u ∉
+            Metric.ball
+              (D.vertexPlacement (edgeBoundaryEndpoints.edgeTargetVertex e))
+              (controlDisks.vertexRadius (edgeBoundaryEndpoints.edgeTargetVertex e)) :=
+    endpoint_deleted_intervals.2.2.2.2
   have intersectionCenterParam_exists :
       ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset},
         x.1 ∈ D.edgeRelativeInterior e →
@@ -119,7 +177,7 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
       intersectionCenterParam intersectionCenterParam_eq
   have sourceBoundaryParam_lt_targetBoundaryParam :
       ∀ e, sourceBoundaryParam e < targetBoundaryParam e :=
-    endpointAndCenterParam_order.1
+    endpoint_deleted_intervals.1
   have intersectionCenterParam_between_endpoint_params :
       ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset}
         (hx : x.1 ∈ D.edgeRelativeInterior e),

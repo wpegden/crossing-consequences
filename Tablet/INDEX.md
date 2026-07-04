@@ -126,6 +126,7 @@
 | PolygonalReplacementEdgeBoundaryEndpointData | definition | definition | closed | - | - | PolygonalReplacementBoundaryPointData |
 | PolygonalReplacementEdgeBoundaryEndpointDataExists | helper | proof | closed | - | Endpoint boundary points for every oriented edge | PolygonalReplacementEdgeBoundaryEndpointData |
 | PolygonalReplacementEndpointBoundaryParamOrder | helper | proof | closed | - | Endpoint control-boundary parameters are ordered | PolygonalReplacementEdgeBoundaryEndpointData |
+| PolygonalReplacementEndpointDeletedIntervals | helper | proof | closed | - | Endpoint deleted intervals | PolygonalReplacementEndpointBoundaryParamOrder |
 | PolygonalReplacementForGeometricArcs | lemma | proof | closed | - | Polygonal replacement for finite geometric-arc drawings | CrossingInjectionIntoBranchPairs, EndpointFixedPolygonalDiskFilling, GeometricArcDrawing, PolygonalReplacementControlDisks, PolygonalReplacementCrossingNumberFromLocalSum, PolygonalReplacementEdgeAssemblies, PolygonalReplacementLocalDiskFillings, PolygonalReplacementOrdinaryDrawingFromAssemblies, PolygonalReplacementTubeChains |
 | PolygonalReplacementIntersectionCenterEndpointParamOrder | helper | proof | closed | - | Intersection-center parameters lie between endpoint cuts | PolygonalReplacementEndpointBoundaryParamOrder |
 | PolygonalReplacementIntersectionDiskCutOrder | helper | proof | closed | - | Ordered intersection-disk cuts on an oriented edge | PolygonalReplacementEdgeBoundaryEndpointData |
@@ -137,7 +138,7 @@
 | PolygonalReplacementResidualPieceData | definition | definition | closed | - | Residual original pieces outside the control disks | PolygonalReplacementEdgeBoundaryEndpointData |
 | PolygonalReplacementStraightSegmentDisjointCutOrder | helper | proof | closed | - | Ordered cuts made by disjoint disks on a straight segment | Preamble |
 | PolygonalReplacementTubeChainData | definition | definition | closed | - | Tube-chain data outside the control disks | PolygonalArc, PolygonalReplacementControlDiskData |
-| PolygonalReplacementTubeChains | helper | proof | open | - | Polygonal tube chains outside the control disks | GeometricArcCarrierCompact, PolygonalReplacementBoundaryPointDataExists, PolygonalReplacementBoundaryPointParametersExist, PolygonalReplacementEdgeBoundaryEndpointDataExists, PolygonalReplacementEndpointBoundaryParamOrder, PolygonalReplacementIntersectionCenterEndpointParamOrder, PolygonalReplacementIntersectionDiskCutOrder, PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint, PolygonalReplacementResidualPieceData, PolygonalReplacementStraightSegmentDisjointCutOrder, PolygonalReplacementTubeChainData |
+| PolygonalReplacementTubeChains | helper | proof | open | - | Polygonal tube chains outside the control disks | GeometricArcCarrierCompact, PolygonalReplacementBoundaryPointDataExists, PolygonalReplacementBoundaryPointParametersExist, PolygonalReplacementEdgeBoundaryEndpointDataExists, PolygonalReplacementEndpointBoundaryParamOrder, PolygonalReplacementEndpointDeletedIntervals, PolygonalReplacementIntersectionCenterEndpointParamOrder, PolygonalReplacementIntersectionDiskCutOrder, PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint, PolygonalReplacementResidualPieceData, PolygonalReplacementStraightSegmentDisjointCutOrder, PolygonalReplacementTubeChainData |
 | PolygonalSideStrips | definition | definition | closed | - | - | PolygonalArc |
 | PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
 | PositiveSeparation | lemma | proof | closed | - | - | Preamble |
@@ -174,4 +175,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 170 nodes | **Closed:** 121 | **Open:** 49
+**Total:** 171 nodes | **Closed:** 122 | **Open:** 49

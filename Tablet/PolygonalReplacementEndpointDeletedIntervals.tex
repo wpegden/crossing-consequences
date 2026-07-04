@@ -1,0 +1,53 @@
+\begin{helper}[Endpoint deleted intervals]
+Fix a finite geometric-arc drawing \(D\), a control-disk datum \(C\),
+boundary points, endpoint boundary data, and an injective continuous
+parametrization \(\gamma_e\colon[0,1]\to D.\mathrm{edgeCarrier}(e)\) of
+each edge \(e\).  Let \(s_e\) and \(t_e\) be parameters whose images are the
+source and target vertex control-boundary points of \(e\).  Then, for every
+edge \(e\), \(s_e<t_e\); every parameter \(u\le s_e\) maps into the closed
+source vertex disk; every parameter \(u\ge t_e\) maps into the closed target
+vertex disk; and every parameter \(u\in[s_e,t_e]\) maps outside the open
+source and target vertex disks.
+\end{helper}
+\begin{proof}
+The inequality \(s_e<t_e\) is exactly
+\(\noderef{PolygonalReplacementEndpointBoundaryParamOrder}\).  We prove the
+four interval assertions for a fixed edge \(e\).  Let \(v_s\) and \(v_t\) be
+the source and target vertices recorded by
+\(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\).  The
+parametrization sends \(0\) and \(1\) to their vertex placements, and
+injectivity therefore makes these placements distinct.  Hence \(v_s\ne v_t\),
+so the closed vertex control disks around \(v_s\) and \(v_t\) are disjoint by
+\(\noderef{PolygonalReplacementControlDiskData}\).
+
+For the source prefix, suppose \(u\le s_e\) but \(\gamma_e(u)\) is not in the
+closed source disk.  The distance from \(\gamma_e(0)\) to the source center
+is \(0\), which is smaller than the source radius, while the distance at
+\(u\) is larger than the radius.  By continuity and the intermediate value
+theorem, some parameter \(w\in[0,u]\) maps to the source boundary sphere.
+This point is on the edge carrier, so the source-boundary uniqueness field of
+\(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\) identifies it
+with the recorded source boundary point.  Since \(\gamma_e\) is injective,
+\(w=s_e\), contradicting \(w\le u<s_e\).  Thus the source prefix is contained
+in the closed source disk.  The target suffix is the same argument run from
+the endpoint \(1\): if \(u\ge t_e\) mapped outside the closed target disk,
+the intermediate value theorem on \([u,1]\), applied to the negated target
+distance function, would produce a second target-boundary parameter, contrary
+to target-boundary uniqueness.
+
+It remains to exclude returns to the open endpoint disks on the retained
+middle interval.  Suppose \(s_e\le u\le t_e\) and \(\gamma_e(u)\) lies in the
+open source disk.  It cannot be \(u=s_e\), because \(\gamma_e(s_e)\) lies on
+the source boundary sphere.  Hence \(s_e<u\).  The point \(\gamma_e(t_e)\)
+lies in the closed target disk, so by disjointness of the two closed vertex
+disks it is outside the closed source disk.  Applying the intermediate value
+theorem to the source distance on \([u,t_e]\) gives a source-boundary
+parameter \(w\in[u,t_e]\).  Source-boundary uniqueness and injectivity again
+force \(w=s_e\), contradicting \(s_e<u\le w\).  Therefore the middle interval
+does not enter the open source disk.  The target-disk assertion is symmetric:
+if \(\gamma_e(u)\) were in the open target disk for \(s_e\le u\le t_e\), then
+\(u<t_e\), the source boundary point is outside the closed target disk, and
+the intermediate value theorem on \([s_e,u]\) would produce a target-boundary
+parameter \(w\le u\); uniqueness forces \(w=t_e\), contradicting
+\(w\le u<t_e\).
+\end{proof}

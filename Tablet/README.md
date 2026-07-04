@@ -128,6 +128,7 @@
 | PolygonalReplacementEdgeBoundaryEndpointData | definition | - | closed |
 | PolygonalReplacementEdgeBoundaryEndpointDataExists | proof | Endpoint boundary points for every oriented edge | closed |
 | PolygonalReplacementEndpointBoundaryParamOrder | proof | Endpoint control-boundary parameters are ordered | closed |
+| PolygonalReplacementEndpointDeletedIntervals | proof | Endpoint deleted intervals | closed |
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | closed |
 | PolygonalReplacementIntersectionCenterEndpointParamOrder | proof | Intersection-center parameters lie between endpoint cuts | closed |
 | PolygonalReplacementIntersectionDiskCutOrder | proof | Ordered intersection-disk cuts on an oriented edge | closed |
@@ -175,4 +176,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 121/170 closed
+**Summary:** 122/171 closed
