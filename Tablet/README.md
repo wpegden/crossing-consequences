@@ -134,6 +134,7 @@
 | PolygonalReplacementOrdinaryDrawingFromAssemblies | proof | Ordinary drawing from assembled replacement edges | closed |
 | PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint | proof | Distinct edge carriers are disjoint outside the control disks | closed |
 | PolygonalReplacementResidualPieceData | definition | Residual original pieces outside the control disks | closed |
+| PolygonalReplacementStraightSegmentDisjointCutOrder | proof | Ordered cuts made by disjoint disks on a straight segment | closed |
 | PolygonalReplacementTubeChainData | definition | Tube-chain data outside the control disks | closed |
 | PolygonalReplacementTubeChains | proof | Polygonal tube chains outside the control disks | open |
 | PolygonalSideStrips | definition | - | closed |
@@ -171,4 +172,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 117/166 closed
+**Summary:** 118/167 closed

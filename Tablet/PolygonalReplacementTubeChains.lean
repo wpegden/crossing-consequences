@@ -5,6 +5,7 @@ import Tablet.PolygonalReplacementEdgeBoundaryEndpointDataExists
 import Tablet.PolygonalReplacementResidualPieceData
 import Tablet.GeometricArcCarrierCompact
 import Tablet.PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint
+import Tablet.PolygonalReplacementStraightSegmentDisjointCutOrder
 
 open Classical
 noncomputable section
@@ -30,6 +31,8 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
                   p ∉ Metric.ball x.1 (controlDisks.intersectionRadius x)) →
                   False :=
     PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint G D controlDisks
+  have straightSegment_disjoint_cut_order :=
+    @PolygonalReplacementStraightSegmentDisjointCutOrder
   obtain ⟨boundaryPoints⟩ :=
     PolygonalReplacementBoundaryPointDataExists G D controlDisks
   obtain ⟨edgeParam, edgeParam_spec, boundaryPoint_parameter_unique⟩ :=

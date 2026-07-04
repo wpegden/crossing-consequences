@@ -1,0 +1,53 @@
+\begin{helper}[Ordered cuts made by disjoint disks on a straight segment]
+Let \(A,B,z_1,z_2,u_1,v_1,u_2,v_2\in\mathbb R^2\), and let
+\(\rho_1,\rho_2,\ell_1,c_1,r_1,\ell_2,c_2,r_2\in\mathbb R\).  Write
+\(L(t)\) for the affine point \(\operatorname{lineMap}(A,B,t)\).  Suppose
+that the two closed disks \(\overline B(z_1,\rho_1)\) and
+\(\overline B(z_2,\rho_2)\) are disjoint, that
+\[
+  \overline B(z_1,\rho_1)\cap [A,B]=[u_1,v_1],
+  \qquad
+  \overline B(z_2,\rho_2)\cap [A,B]=[u_2,v_2],
+\]
+and that
+\[
+  u_1=L(\ell_1),\quad v_1=L(r_1),\quad
+  u_2=L(\ell_2),\quad v_2=L(r_2).
+\]
+If
+\[
+  \ell_1<c_1<r_1,\qquad c_1<c_2,\qquad \ell_2<c_2<r_2,
+\]
+then \(r_1<\ell_2\).
+\end{helper}
+\begin{proof}
+Assume, for contradiction, that \(r_1\ge \ell_2\).  Put
+\[
+  s=\max\{\ell_1,\ell_2\}.
+\]
+From \(\ell_1<c_1<r_1\) we have \(\ell_1<r_1\), and from the contradictory
+assumption \(\ell_2\le r_1\).  Hence
+\(\ell_1\le s\le r_1\).  Similarly, \(\ell_2<c_2<r_2\), and
+\(\ell_1< c_1<c_2<r_2\), so \(\ell_2\le s\le r_2\).
+
+We use the elementary affine-segment fact that if \(\alpha<\beta\) and
+\(\alpha\le s\le\beta\), then \(L(s)\in[L(\alpha),L(\beta)]\).  Indeed, with
+\[
+  \theta=\frac{s-\alpha}{\beta-\alpha},
+\]
+one has \(0\le\theta\le1\), and a direct calculation gives
+\[
+  L(s)=\operatorname{lineMap}(L(\alpha),L(\beta),\theta).
+\]
+Applying this first to \((\alpha,\beta)=(\ell_1,r_1)\) and then to
+\((\ell_2,r_2)\), we get
+\[
+  L(s)\in [u_1,v_1]
+  \quad\text{and}\quad
+  L(s)\in [u_2,v_2].
+\]
+Using the two displayed cut equalities, this means that \(L(s)\) lies in both
+\(\overline B(z_1,\rho_1)\) and \(\overline B(z_2,\rho_2)\), contradicting
+the assumed disjointness of the closed disks.  Therefore the contradictory
+assumption is impossible, and \(r_1<\ell_2\).
+\end{proof}
