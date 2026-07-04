@@ -1,0 +1,69 @@
+\begin{helper}[Source endpoint chord control from a retained-side halfspace point]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), let \(C\) be a control-disk datum, and let the residual-piece data and
+open tubes be fixed.  Assume that each residual piece is contained in its
+open tube.  Fix a residual piece \(i\).  Assume the following retained-side
+halfspace input at the source endpoint.  Whenever the source of \(i\) lies on
+an assigned vertex control circle, every ball \(B(a_i,\varepsilon)\) with
+\(\varepsilon>0\) contains a retained parameter \(u\), with
+\[
+  s_i<u\le t_i,
+\]
+whose point \(b=\gamma_{e_i}(u)\) lies in that neighborhood and satisfies
+\[
+  C_v^2\le \langle b-z_v, a_i-z_v\rangle ,
+\]
+where \(a_i\) is the source, \(z_v\) is the assigned vertex-disk center, and
+\(C_v\) is its radius.  Similarly, whenever the source lies on an assigned
+intersection control circle, every positive source ball contains such a
+retained parameter satisfying the analogous inequality for that intersection
+disk.
+
+Then the source endpoint has the corresponding first-chord control.  In the
+vertex case there is a retained parameter \(u\), with \(s_i<u\le t_i\), such
+that the chord from \(a_i\) to \(b=\gamma_{e_i}(u)\) is contained in the tube
+of \(i\), meets the assigned closed vertex disk only at \(a_i\), has open
+segment disjoint from the assigned open vertex disk, and is disjoint from
+every nonassigned closed control disk.  In the intersection case the same
+conclusion holds with the assigned intersection disk in place of the assigned
+vertex disk.
+\end{helper}
+\begin{proof}
+Apply \(\noderef{PolygonalReplacementSourceEndpointControlDiskNeighborhood}\)
+to the source endpoint of the residual piece.  It splits the source into the
+two possible assigned-disk cases and gives a number \(\varepsilon>0\) such
+that the ball \(B(a_i,\varepsilon)\) is contained in the tube of \(i\) and is
+disjoint from every closed control disk except the assigned one.
+
+In the vertex case, apply the retained-side halfspace input to this
+\(\varepsilon\).  We obtain a retained parameter \(u\), with
+\(s_i<u\le t_i\), such that
+\[
+  b=\gamma_{e_i}(u)\in B(a_i,\varepsilon)
+  \quad\text{and}\quad
+  C_v^2\le \langle b-z_v,a_i-z_v\rangle .
+\]
+The open ball \(B(a_i,\varepsilon)\) is convex and contains both \(a_i\) and
+\(b\), so the whole segment \([a_i,b]\) lies in \(B(a_i,\varepsilon)\).  Hence
+this segment is contained in the tube and is disjoint from every closed
+nonassigned control disk.
+
+The source point \(a_i\) lies on the assigned control circle.  The displayed
+halfspace inequality is exactly the hypothesis of
+\(\noderef{PolygonalReplacementCircularEndpointSupportingHalfspace}\) for the
+assigned disk.  That helper gives that every point of \([a_i,b]\) lying in the
+assigned closed disk is equal to \(a_i\), and that the open segment
+\((a_i,b)\) is disjoint from the assigned open disk.  Combining this with the
+previous paragraph gives the asserted vertex-case chord control.
+
+The intersection case is identical.  The source-safe neighborhood supplied by
+\(\noderef{PolygonalReplacementSourceEndpointControlDiskNeighborhood}\) is now
+disjoint from all vertex closed disks and from every intersection closed disk
+other than the assigned one.  The retained-side halfspace input supplies a
+retained point \(b\) inside that neighborhood satisfying the halfspace
+inequality for the assigned intersection disk.  Convexity of the safe ball
+puts \([a_i,b]\) inside the tube and away from all nonassigned closed control
+disks, and
+\(\noderef{PolygonalReplacementCircularEndpointSupportingHalfspace}\) gives
+the assigned-disk closed-ball and open-ball conclusions.
+\end{proof}
