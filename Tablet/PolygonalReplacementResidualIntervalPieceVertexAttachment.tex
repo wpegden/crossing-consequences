@@ -1,0 +1,80 @@
+\begin{helper}[Residual pieces attach uniquely to vertex boundary points]
+Let \(G\) be a finite simple graph, \(D\) a geometric-arc drawing of \(G\),
+\(C\) a control-disk datum, \(P\) the boundary-point datum, and \(E\) the
+oriented edge-endpoint boundary datum.  Let \(B\) be the certified basic
+residual interval-piece datum.  Assume that the first piece in the ordered
+list for an edge has source equal to the source vertex boundary point, that
+the last piece has target equal to the target vertex boundary point, and that
+every consecutive gap in the ordered list is an intersection-disk boundary
+gap.  Then every point \(p\) at which an edge carrier \(D_e\) meets the
+boundary circle of a vertex disk for an incident vertex is attached to a
+unique residual endpoint owned by \(e\): there is a unique piece \(i\) with
+\[
+  B.\mathrm{owner}(i)=e,\qquad
+  B.\mathrm{source}(i)=p \quad\hbox{or}\quad B.\mathrm{target}(i)=p .
+\]
+\end{helper}
+\begin{proof}
+The statement is the vertex-boundary part of the residual-subarc
+bookkeeping used after the open control disks are deleted in the proof of the
+polygonal-replacement lemma.  We use
+\(\noderef{PolygonalReplacementResidualIntervalPieceBasicData}\) for the
+ordered residual pieces, \(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\)
+for the distinguished source and target boundary points, and
+\(\noderef{PolygonalReplacementControlDiskData}\) for disk disjointness and
+boundary uniqueness.
+
+Fix an edge \(e\), an incident vertex \(v\in e\), and a point
+\(p\in D_e\cap \partial B_v\).  The endpoint description in
+\(\noderef{GeometricArcDrawing}\), together with injectivity of the vertex
+placement and the source/target endpoint fields of \(E\), says that \(v\) is
+either \(E.\mathrm{edgeSourceVertex}(e)\) or
+\(E.\mathrm{edgeTargetVertex}(e)\).  These two endpoint vertices are
+distinct, because otherwise the source and target points of the geometric arc
+would be equal; this is impossible for either a nondegenerate line segment or
+an injectively parametrized circular arc.
+
+If \(v=E.\mathrm{edgeSourceVertex}(e)\), the source-boundary uniqueness field
+of \(E\) identifies \(p\) with \(E.\mathrm{sourceBoundaryPoint}(e)\).  The
+ordered list \(B.\mathrm{edgePieceOrder}(e)\) is nonempty, so it has a head
+piece \(i_0\).  By the first-source-boundary hypothesis, the source of
+\(i_0\) is exactly \(E.\mathrm{sourceBoundaryPoint}(e)=p\), and the owner
+field follows from the owner/list equivalence in \(B\).  This gives
+existence.
+
+For uniqueness in the source case, let \(j\) be any residual piece owned by
+\(e\) whose source or target is \(p\).  Because \(j\) is owned by \(e\), it
+occurs in the ordered list for \(e\).  If \(B.\mathrm{source}(j)=p\) and
+\(j\) were not the head, then \(j\) would be the successor in some consecutive
+gap; the consecutive-gap hypothesis would put \(B.\mathrm{source}(j)\) on an
+intersection-disk boundary.  But the same point is
+\(E.\mathrm{sourceBoundaryPoint}(e)\), hence lies on the source vertex
+boundary.  This contradicts the vertex/intersection closed-disk disjointness
+in \(\noderef{PolygonalReplacementControlDiskData}\).  Thus a source endpoint
+equal to \(p\) forces \(j\) to be the head.  If instead
+\(B.\mathrm{target}(j)=p\), then either \(j\) is not the last piece, in which
+case the consecutive-gap hypothesis again puts the target on an
+intersection-disk boundary and contradicts vertex/intersection disjointness,
+or \(j\) is the last piece, in which case the last-target-boundary hypothesis
+puts the same point on the target vertex boundary.  This contradicts the
+disjointness of the source and target vertex disks, since the endpoint
+vertices are distinct.  Hence every attaching piece in the source case is the
+head piece, and nodup is not even needed beyond the list owner bookkeeping.
+
+The target case is symmetric.  If
+\(v=E.\mathrm{edgeTargetVertex}(e)\), the target-boundary uniqueness field of
+\(E\) identifies \(p\) with \(E.\mathrm{targetBoundaryPoint}(e)\).  The
+nonempty ordered list has a last piece, whose target is \(p\) by the
+last-target-boundary hypothesis.  Any other piece owned by \(e\) with source
+or target \(p\) must occur in the ordered list.  A non-head source endpoint
+equal to \(p\) lies on an intersection-disk boundary, while a head source
+endpoint lies on the source vertex boundary; both alternatives contradict,
+respectively, vertex/intersection disjointness or source/target vertex-disk
+disjointness.  A target endpoint equal to \(p\) but not belonging to the last
+piece lies on an intersection-disk boundary and again contradicts
+vertex/intersection disjointness.  Therefore the only possible attaching
+piece in the target case is the last piece.
+
+In both cases there is exactly one residual piece owned by \(e\) whose source
+or target is the given vertex-boundary point \(p\), as required.
+\end{proof}

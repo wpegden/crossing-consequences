@@ -144,6 +144,7 @@
 | PolygonalReplacementResidualIntervalPieceBoundaryFields | proof | Boundary fields for certified residual interval pieces | closed |
 | PolygonalReplacementResidualIntervalPieceControlComplement | proof | Control-complement facts for certified residual interval pieces | closed |
 | PolygonalReplacementResidualIntervalPieceEndpointBoundaryAlternatives | proof | Endpoint boundary alternatives for residual interval pieces | closed |
+| PolygonalReplacementResidualIntervalPieceVertexAttachment | proof | Residual pieces attach uniquely to vertex boundary points | closed |
 | PolygonalReplacementResidualPieceData | definition | Residual original pieces outside the control disks | closed |
 | PolygonalReplacementResidualPieceSkeleton | proof | Finite skeleton of retained residual intervals | closed |
 | PolygonalReplacementResidualPieceSkeletonData | definition | Residual-piece skeleton data | closed |
@@ -191,4 +192,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 137/186 closed
+**Summary:** 138/187 closed
