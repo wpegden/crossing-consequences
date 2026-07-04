@@ -119,6 +119,7 @@
 | PolygonalReplacementBoundaryPointData | definition | - | closed |
 | PolygonalReplacementBoundaryPointDataExists | proof | Finite control-boundary points on the original arcs | closed |
 | PolygonalReplacementBoundaryPointParametersExist | proof | Boundary points have unique owner-edge parameters | closed |
+| PolygonalReplacementCircleOutsideNearSupportingCoordinate | proof | Normalized outside-side support for two circles | closed |
 | PolygonalReplacementCircularEndpointSupportingHalfspace | proof | Supporting halfspace control for a circular endpoint chord | closed |
 | PolygonalReplacementCircularResidualPieceCircleData | proof | Circular residual pieces lie on the displayed circle | closed |
 | PolygonalReplacementCircularSourceEndpointCenterOrder | proof | Source endpoint center order on a circular residual piece | closed |
@@ -205,4 +206,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 151/200 closed
+**Summary:** 152/201 closed

@@ -1,0 +1,75 @@
+\begin{helper}[Normalized outside-side support for two circles]
+Let \(R>0\) and \(k\in\mathbb R\).  There is a number \(\delta>0\) with the
+following property.  If \(x,y\in\mathbb R\) satisfy
+\[
+  R x+x^2+y^2=2ky,
+  \qquad
+  0\le 2Rx+x^2+y^2,
+  \qquad
+  x^2+y^2<\delta^2,
+\]
+then \(0\le x\).
+\end{helper}
+\begin{proof}
+The equation \(Rx+x^2+y^2=2ky\) is the normalized equation for a point
+\((R+x,y)\) on a circle passing through \((0,0)\) and \((R,0)\), whose center
+has second coordinate \(k\).  The inequality
+\(0\le 2Rx+x^2+y^2\) says that the same point is outside or on the circle of
+radius \(R\) centered at \((0,0)\).  We prove the asserted algebraic
+neighborhood statement directly.
+
+First suppose \(k=0\).  The circle equation becomes
+\[
+  Rx+x^2+y^2=0.
+\]
+Together with \(0\le 2Rx+x^2+y^2\), subtracting the first displayed equality
+from the second inequality gives \(0\le Rx\).  Since \(R>0\), this implies
+\(0\le x\).  In this case any positive \(\delta\), for instance
+\(\delta=R\), works.
+
+Now suppose \(k\ne0\).  Put
+\[
+  T=\frac{4R^2k^2}{R^2+k^2}.
+\]
+We first show that any solution of the two algebraic relations with \(x<0\)
+must satisfy \(x^2+y^2\ge T\).  Let
+\[
+  N=x^2+y^2,\qquad A=-Rx .
+\]
+Then \(A>0\).  The outside inequality gives
+\[
+  0\le 2Rx+N=N-2A,
+\]
+so \(2A\le N\).  Hence \(A^2\le N^2/4\).  The circle equation is equivalent
+to
+\[
+  2ky=N-A.
+\]
+Since \(0\le A\le N/2\), we have \(0\le N-A\le N\), and therefore
+\((2ky)^2\le N^2\).  Because \(R>0\) and \(k\ne0\),
+\[
+  N=x^2+y^2
+   =\frac{A^2}{R^2}+\frac{(2ky)^2}{4k^2}
+   \le \frac{N^2}{4R^2}+\frac{N^2}{4k^2}.
+\]
+Since \(N>0\), multiplying by \(4R^2k^2\) and dividing by \(N\) gives
+\[
+  4R^2k^2\le N(R^2+k^2),
+\]
+or equivalently \(T\le N\).
+
+Choose
+\[
+  \delta=\min\{R,|k|\}.
+\]
+This is positive.  Also \(\delta^2\le R^2\) and
+\(\delta^2\le k^2\), so
+\[
+  \delta^2(R^2+k^2)\le 4R^2k^2,
+\]
+and hence \(\delta^2\le T\).  If a point satisfying the two algebraic
+relations and \(x^2+y^2<\delta^2\) had \(x<0\), the preceding paragraph would
+give \(T\le x^2+y^2\), while the choice of \(\delta\) gives
+\(x^2+y^2<\delta^2\le T\), a contradiction.  Therefore \(0\le x\), as
+claimed.
+\end{proof}
