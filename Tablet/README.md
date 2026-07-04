@@ -127,7 +127,9 @@
 | PolygonalReplacementEdgeAssemblyData | definition | Ordered edge assembly data | closed |
 | PolygonalReplacementEdgeBoundaryEndpointData | definition | - | closed |
 | PolygonalReplacementEdgeBoundaryEndpointDataExists | proof | Endpoint boundary points for every oriented edge | closed |
+| PolygonalReplacementEndpointBoundaryParamOrder | proof | Endpoint control-boundary parameters are ordered | closed |
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | closed |
+| PolygonalReplacementIntersectionCenterEndpointParamOrder | proof | Intersection-center parameters lie between endpoint cuts | closed |
 | PolygonalReplacementLocalDiskFillingData | definition | Local disk filling data for polygonal replacement | closed |
 | PolygonalReplacementLocalDiskFillings | proof | Local fillings inside the control disks | open |
 | PolygonalReplacementLocalPieceLists | proof | Finite local replacement piece lists | closed |
@@ -172,4 +174,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 118/167 closed
+**Summary:** 120/169 closed

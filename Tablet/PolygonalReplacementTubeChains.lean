@@ -6,6 +6,8 @@ import Tablet.PolygonalReplacementResidualPieceData
 import Tablet.GeometricArcCarrierCompact
 import Tablet.PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint
 import Tablet.PolygonalReplacementStraightSegmentDisjointCutOrder
+import Tablet.PolygonalReplacementEndpointBoundaryParamOrder
+import Tablet.PolygonalReplacementIntersectionCenterEndpointParamOrder
 
 open Classical
 noncomputable section
@@ -57,6 +59,74 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
       (edgeBoundaryEndpoints.targetBoundaryIndex e)
     simpa [edgeBoundaryEndpoints.targetBoundaryIndex_owner e,
       ← edgeBoundaryEndpoints.targetBoundaryPoint_eq e] using huniq
+  let sourceBoundaryParam : G.edgeFinset → Set.Icc (0 : ℝ) 1 := fun e =>
+    Classical.choose (ExistsUnique.exists (sourceBoundary_parameter_unique e))
+  let targetBoundaryParam : G.edgeFinset → Set.Icc (0 : ℝ) 1 := fun e =>
+    Classical.choose (ExistsUnique.exists (targetBoundary_parameter_unique e))
+  have sourceBoundaryParam_eq :
+      ∀ e, edgeParam e (sourceBoundaryParam e) =
+        edgeBoundaryEndpoints.sourceBoundaryPoint e := by
+    intro e
+    exact
+      Classical.choose_spec
+        (ExistsUnique.exists (sourceBoundary_parameter_unique e))
+  have targetBoundaryParam_eq :
+      ∀ e, edgeParam e (targetBoundaryParam e) =
+        edgeBoundaryEndpoints.targetBoundaryPoint e := by
+    intro e
+    exact
+      Classical.choose_spec
+        (ExistsUnique.exists (targetBoundary_parameter_unique e))
+  have intersectionCenterParam_exists :
+      ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset},
+        x.1 ∈ D.edgeRelativeInterior e →
+          ∃ t : Set.Icc (0 : ℝ) 1,
+            edgeParam e t = x.1 ∧ 0 < t.1 ∧ t.1 < 1 := by
+    intro x e hx
+    rcases edgeParam_spec e with ⟨_hcont, _hinj, _hsource, _htarget,
+      _hcarrier, hrel⟩
+    rw [hrel] at hx
+    rcases hx with ⟨t, ht⟩
+    exact ⟨⟨t.1, ⟨le_of_lt t.2.1, le_of_lt t.2.2⟩⟩, ht,
+      t.2.1, t.2.2⟩
+  let intersectionCenterParam :
+      ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset},
+        x.1 ∈ D.edgeRelativeInterior e → Set.Icc (0 : ℝ) 1 := fun {x} {e} hx =>
+    Classical.choose (intersectionCenterParam_exists (x := x) (e := e) hx)
+  have intersectionCenterParam_eq :
+      ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset}
+        (hx : x.1 ∈ D.edgeRelativeInterior e),
+          edgeParam e (intersectionCenterParam hx) = x.1 := by
+    intro x e hx
+    exact (Classical.choose_spec
+      (intersectionCenterParam_exists (x := x) (e := e) hx)).1
+  have intersectionCenterParam_interior :
+      ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset}
+        (hx : x.1 ∈ D.edgeRelativeInterior e),
+          0 < (intersectionCenterParam hx).1 ∧
+            (intersectionCenterParam hx).1 < 1 := by
+    intro x e hx
+    exact (Classical.choose_spec
+      (intersectionCenterParam_exists (x := x) (e := e) hx)).2
+  have endpointAndCenterParam_order :
+      (∀ e, sourceBoundaryParam e < targetBoundaryParam e) ∧
+        ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset}
+          (hx : x.1 ∈ D.edgeRelativeInterior e),
+            sourceBoundaryParam e < intersectionCenterParam hx ∧
+              intersectionCenterParam hx < targetBoundaryParam e :=
+    PolygonalReplacementIntersectionCenterEndpointParamOrder G D controlDisks
+      boundaryPoints edgeBoundaryEndpoints edgeParam edgeParam_spec sourceBoundaryParam
+      targetBoundaryParam sourceBoundaryParam_eq targetBoundaryParam_eq
+      intersectionCenterParam intersectionCenterParam_eq
+  have sourceBoundaryParam_lt_targetBoundaryParam :
+      ∀ e, sourceBoundaryParam e < targetBoundaryParam e :=
+    endpointAndCenterParam_order.1
+  have intersectionCenterParam_between_endpoint_params :
+      ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset}
+        (hx : x.1 ∈ D.edgeRelativeInterior e),
+          sourceBoundaryParam e < intersectionCenterParam hx ∧
+            intersectionCenterParam hx < targetBoundaryParam e :=
+    endpointAndCenterParam_order.2
   let ResidualPieceDataType :=
     PolygonalReplacementResidualPieceData G D controlDisks boundaryPoints edgeBoundaryEndpoints
   have residualPiece_certified_interval_geometry :

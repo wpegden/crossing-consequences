@@ -1,0 +1,48 @@
+\begin{helper}[Endpoint control-boundary parameters are ordered]
+Fix a finite geometric-arc drawing \(D\), a control-disk datum \(C\), boundary
+points, endpoint boundary data, and an injective continuous parametrization
+\(\gamma_e\colon[0,1]\to D.\mathrm{edgeCarrier}(e)\) of each edge \(e\), with
+\(\gamma_e(0)=D.\mathrm{edgeSource}(e)\) and
+\(\gamma_e(1)=D.\mathrm{edgeTarget}(e)\).  If \(s_e\) and \(t_e\) are
+parameters whose images are respectively the source and target vertex
+control-boundary points of \(e\), then \(s_e<t_e\).
+\end{helper}
+\begin{proof}
+Fix an edge \(e\).  Let \(u\) and \(v\) be the source and target vertices
+recorded for \(e\) by
+\(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\).  The endpoint
+fields give
+\[
+  \gamma_e(0)=D.\mathrm{vertexPlacement}(u),\qquad
+  \gamma_e(1)=D.\mathrm{vertexPlacement}(v).
+\]
+Because \(\gamma_e\) is injective and \(0\ne1\), these two placed vertices are
+distinct.  Hence \(u\ne v\), and
+\(\noderef{PolygonalReplacementControlDiskData}\) says that the closed vertex
+control disks centered at \(u\) and \(v\) are disjoint.
+
+Let \(s=s_e\) be the source boundary parameter.  We claim that for every
+parameter \(a\le s\), the point \(\gamma_e(a)\) lies in the closed disk around
+the source vertex \(u\).  Suppose not.  At parameter \(0\) the path is at the
+center \(D.\mathrm{vertexPlacement}(u)\), whose distance from the center is
+\(0<C.\mathrm{vertexRadius}(u)\).  At parameter \(a\) the distance from the
+same center is larger than this radius.  By continuity of the distance
+function along \(\gamma_e\) and the intermediate value theorem on the interval
+\([0,a]\), there is a parameter \(b\in[0,a]\) with
+\(\gamma_e(b)\) on the source boundary sphere.  This point is also on the
+edge carrier.  The source-boundary uniqueness field of
+\(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\) therefore forces
+\(\gamma_e(b)\) to equal the recorded source boundary point.  Since
+\(\gamma_e\) is injective and \(\gamma_e(s)\) is the same recorded point, we
+get \(b=s\).  But \(b\le a\le s\), and the assumed failure of closed-disk
+membership at \(a\) rules out \(a=s\) because \(\gamma_e(s)\) lies on the
+source sphere.  Thus \(a<s\), contradicting \(b=s\) and \(b\le a\).  The claim
+is proved.
+
+Now let \(t=t_e\) be the target boundary parameter.  If \(t\le s\), the claim
+puts \(\gamma_e(t)\) in the closed source vertex disk.  The endpoint boundary
+fields put the same point on the target vertex boundary sphere, hence in the
+closed target vertex disk.  This contradicts the disjointness of the two
+closed vertex disks.  Therefore \(t\not\le s\), and since the parameter
+interval is linearly ordered, \(s<t\).
+\end{proof}

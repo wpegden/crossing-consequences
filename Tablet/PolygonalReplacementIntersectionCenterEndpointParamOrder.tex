@@ -1,0 +1,46 @@
+\begin{helper}[Intersection-center parameters lie between endpoint cuts]
+In the setting of
+\(\noderef{PolygonalReplacementEndpointBoundaryParamOrder}\), suppose also
+that every recorded intersection point \(x\) lying in the relative interior of
+an edge \(e\) has a chosen parameter \(c_{x,e}\) with
+\(\gamma_e(c_{x,e})=x\).  Then the source boundary parameter of \(e\) is less
+than the target boundary parameter of \(e\), and for every such \(x\),
+\[
+  s_e<c_{x,e}<t_e .
+\]
+\end{helper}
+\begin{proof}
+The endpoint inequality \(s_e<t_e\) is exactly
+\(\noderef{PolygonalReplacementEndpointBoundaryParamOrder}\).  It remains to
+prove the two inequalities involving an intersection-center parameter.
+
+Fix \(x\in D.\mathrm{intersectionPoints}\) and an edge \(e\) such that
+\(x\in D.\mathrm{edgeRelativeInterior}(e)\).  Let \(u\) and \(v\) be the
+source and target vertices of \(e\) recorded by
+\(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\), let
+\(s=s_e\), \(t=t_e\), and let \(c=c_{x,e}\).  As in the proof of
+\(\noderef{PolygonalReplacementEndpointBoundaryParamOrder}\), the interval
+from parameter \(0\) up to \(s\) is contained in the closed source vertex
+disk.  Indeed, if some \(a\le s\) mapped outside that closed disk, then the
+continuous distance from \(\gamma_e(\cdot)\) to the source vertex would start
+at \(0\), end above the source radius at \(a\), and therefore hit the source
+radius at some \(b\in[0,a]\).  The source-boundary uniqueness field of
+\(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\), together with
+injectivity of \(\gamma_e\), would force \(b=s\), contradicting \(b\le a<s\).
+
+Similarly, the interval from \(t\) to parameter \(1\) is contained in the
+closed target vertex disk.  If some \(a\ge t\) mapped outside the target
+closed disk, apply the intermediate value theorem to the negative of the
+target-distance function on \([a,1]\).  It yields a parameter
+\(b\in[a,1]\) on the target boundary sphere.  Target-boundary uniqueness then
+forces \(b=t\), contradicting \(t<a\le b\).
+
+Now \(x=\gamma_e(c)\) lies at the center of its intersection control disk,
+so it lies in that closed intersection disk.  If \(c\le s\), the source-prefix
+containment puts the same point in the closed source vertex disk, contradicting
+the vertex-intersection closed-disk disjointness in
+\(\noderef{PolygonalReplacementControlDiskData}\).  Therefore \(s<c\).  If
+\(t\le c\), the target-suffix containment puts \(x\) in the closed target
+vertex disk, again contradicting the vertex-intersection closed-disk
+disjointness.  Therefore \(c<t\).  Hence \(s<c<t\), as required.
+\end{proof}
