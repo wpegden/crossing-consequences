@@ -142,6 +142,8 @@
 | PolygonalReplacementResidualPieceData | definition | Residual original pieces outside the control disks | closed |
 | PolygonalReplacementResidualPieceSkeleton | proof | Finite skeleton of retained residual intervals | closed |
 | PolygonalReplacementResidualPieceSkeletonData | definition | Residual-piece skeleton data | closed |
+| PolygonalReplacementResidualPieceSkeletonParameterBounds | proof | Skeleton intervals lie between endpoint cuts | closed |
+| PolygonalReplacementRetainedIntervalVertexDiskAvoidance | proof | Retained skeleton intervals avoid vertex disk interiors | closed |
 | PolygonalReplacementRetainedParameterIntervals | proof | Retained intervals from an ordered cut list | closed |
 | PolygonalReplacementStraightSegmentDisjointCutOrder | proof | Ordered cuts made by disjoint disks on a straight segment | closed |
 | PolygonalReplacementTubeChainData | definition | Tube-chain data outside the control disks | closed |
@@ -181,4 +183,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 127/176 closed
+**Summary:** 129/178 closed

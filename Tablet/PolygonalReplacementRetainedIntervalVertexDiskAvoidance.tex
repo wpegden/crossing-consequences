@@ -1,0 +1,58 @@
+\begin{helper}[Retained skeleton intervals avoid vertex disk interiors]
+Let \(G\) be a finite simple graph with a geometric-arc drawing \(D\), let
+\(C\) be a control-disk datum, and let \(E\) be the endpoint-boundary data for
+chosen boundary points.  Let \(\gamma_e\colon[0,1]\to\mathbb R^2\) be
+injective continuous edge parametrizations whose images are the edge carriers,
+and let \(\sigma_e,\tau_e\) be source and target boundary parameters.  Let
+\(S\) be a residual-piece skeleton datum for these endpoint parameters.
+
+Assume that every parameter in the middle interval
+\([\sigma_e,\tau_e]\) avoids the open source vertex disk and the open target
+vertex disk of \(e\), as supplied by
+\(\noderef{PolygonalReplacementEndpointDeletedIntervals}\).  Then every point
+on every retained skeleton interval avoids the interior of every vertex
+control disk: if \(i\) is a skeleton piece, \(u\in[s_i,t_i]\), and \(v\) is a
+vertex, then
+\[
+  \gamma_{\operatorname{owner}(i)}(u)\notin
+  B(D.\mathrm{vertexPlacement}(v), C.\mathrm{vertexRadius}(v)).
+\]
+\end{helper}
+\begin{proof}
+Fix a skeleton piece \(i\), a parameter \(u\in[s_i,t_i]\), and a vertex \(v\).
+Write \(e=\operatorname{owner}(i)\).  By
+\(\noderef{PolygonalReplacementResidualPieceSkeletonParameterBounds}\), the
+retained interval of \(i\) lies inside the middle endpoint interval of \(e\):
+\[
+  \sigma_e\le s_i\le u\le t_i\le\tau_e .
+\]
+
+Suppose for contradiction that \(\gamma_e(u)\) lies in the open vertex disk
+around \(v\).  Then it lies in the corresponding closed vertex disk.  Since
+\(\gamma_e(u)\) is on the carrier of \(e\), the
+disk-meets-only-incident-edges field of
+\(\noderef{PolygonalReplacementControlDiskData}\) implies \(v\in e\).
+It remains to identify the incident vertices of \(e\).  The endpoint condition
+in \(\noderef{GeometricArcDrawing}\) writes \(e=\{a,b\}\) and says that
+\(D.\mathrm{edgeSource}(e),D.\mathrm{edgeTarget}(e)\) are the placements of
+\(a,b\) in one of the two possible orders.  The endpoint-boundary datum
+\(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\) also identifies
+the edge source and target with the placements of
+\(E.\mathrm{edgeSourceVertex}(e)\) and
+\(E.\mathrm{edgeTargetVertex}(e)\).  Injectivity of
+\(D.\mathrm{vertexPlacement}\) therefore shows that the two vertices of
+\(e\) are exactly these recorded source and target vertices.  Hence
+\[
+  v=E.\mathrm{edgeSourceVertex}(e)
+  \quad\text{or}\quad
+  v=E.\mathrm{edgeTargetVertex}(e).
+\]
+
+In the first case, the inequality
+\(\sigma_e\le u\le\tau_e\) contradicts the source-disk avoidance conclusion
+of \(\noderef{PolygonalReplacementEndpointDeletedIntervals}\).  In the second
+case, the same middle-interval inequality contradicts the target-disk
+avoidance conclusion of
+\(\noderef{PolygonalReplacementEndpointDeletedIntervals}\).  Therefore no
+vertex \(v\) has \(\gamma_e(u)\) in the interior of its control disk.
+\end{proof}

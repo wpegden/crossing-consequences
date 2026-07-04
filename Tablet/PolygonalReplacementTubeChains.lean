@@ -14,6 +14,7 @@ import Tablet.PolygonalReplacementIntersectionCutOpenBallIff
 import Tablet.PolygonalReplacementPerEdgeCutSequence
 import Tablet.PolygonalReplacementRetainedParameterIntervals
 import Tablet.PolygonalReplacementResidualPieceSkeleton
+import Tablet.PolygonalReplacementRetainedIntervalVertexDiskAvoidance
 
 open Classical
 noncomputable section
@@ -286,6 +287,17 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
             ((residualPieceSkeleton.edgePieceOrder e)[n + 1]) := by
     intro e n hn
     exact residualPieceSkeleton.edgePieceOrder_consecutive_param_order e n hn
+  have retained_interval_skeleton_avoids_vertex_disks :
+      ∀ i (u : Set.Icc (0 : ℝ) 1),
+        residualPieceSkeleton.sourceParam i ≤ u →
+          u ≤ residualPieceSkeleton.targetParam i →
+            ∀ v : V,
+              edgeParam (residualPieceSkeleton.owner i) u ∉
+                Metric.ball (D.vertexPlacement v) (controlDisks.vertexRadius v) :=
+    PolygonalReplacementRetainedIntervalVertexDiskAvoidance G D controlDisks
+      boundaryPoints edgeBoundaryEndpoints edgeParam edgeParam_spec
+      sourceBoundaryParam targetBoundaryParam residualPieceSkeleton
+      middle_avoids_source_vertexDisk middle_avoids_target_vertexDisk
   let ResidualPieceDataType :=
     PolygonalReplacementResidualPieceData G D controlDisks boundaryPoints edgeBoundaryEndpoints
   have residualPiece_certified_interval_geometry :

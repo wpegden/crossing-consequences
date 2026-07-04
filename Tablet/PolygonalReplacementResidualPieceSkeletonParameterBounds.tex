@@ -1,0 +1,46 @@
+\begin{helper}[Skeleton intervals lie between endpoint cuts]
+Let \(G\) be a finite simple graph, and suppose that each edge \(e\) has
+endpoint-cut parameters \(\sigma_e,\tau_e\in[0,1]\).  Let \(S\) be a
+residual-piece skeleton datum in the sense of
+\(\noderef{PolygonalReplacementResidualPieceSkeletonData}\).  If \(i\) is any
+residual skeleton piece, then its source and target parameters lie between
+the endpoint cuts of its owner edge:
+\[
+  \sigma_{\operatorname{owner}(i)}\le s_i,
+  \qquad
+  t_i\le \tau_{\operatorname{owner}(i)} .
+\]
+\end{helper}
+\begin{proof}
+Fix a piece \(i\), and write \(e=\operatorname{owner}(i)\).  By the owner
+field of \(\noderef{PolygonalReplacementResidualPieceSkeletonData}\), \(i\)
+appears in the ordered list of pieces over \(e\).  Choose an index \(n\) at
+which it appears.
+
+For the lower bound, prove by induction on the list position \(m\) that the
+source parameter of the \(m\)-th piece in the ordered list for \(e\) is at
+least \(\sigma_e\).  At \(m=0\), the first-source field of
+\(\noderef{PolygonalReplacementResidualPieceSkeletonData}\) says that the
+source parameter is exactly \(\sigma_e\).  For the induction step, assume the
+\(m\)-th source is at least \(\sigma_e\).  The same skeleton datum says that
+the \(m\)-th source is strictly before the \(m\)-th target, and that the
+\(m\)-th target is strictly before the \((m+1)\)-st source.  Therefore the
+\((m+1)\)-st source is also at least \(\sigma_e\).  Applying this to the
+position \(n\) of \(i\) gives
+\(\sigma_e\le s_i\).
+
+For the upper bound, let \(L\) be the last position in the ordered list for
+\(e\), which exists because the skeleton datum says this list is nonempty.
+The last-target field of
+\(\noderef{PolygonalReplacementResidualPieceSkeletonData}\) says that the
+target parameter at position \(L\) is exactly \(\tau_e\).  Starting from the
+position \(n\) of \(i\), induction on a later position \(m\ge n\) shows that
+the \(n\)-th target parameter is at most the \(m\)-th target parameter:
+passing from \(m\) to \(m+1\) uses the consecutive-gap inequality
+\(t_m<s_{m+1}\) and then the nondegeneracy inequality
+\(s_{m+1}<t_{m+1}\).  Taking \(m=L\) gives
+\[
+  t_i\le t_L=\tau_e .
+\]
+This proves both asserted inequalities.
+\end{proof}
