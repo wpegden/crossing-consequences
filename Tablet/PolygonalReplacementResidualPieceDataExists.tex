@@ -45,6 +45,19 @@ two parameter-order assertions saying that consecutive gaps and all listed
 intersection centers occur in the required order.  The first-source and
 last-target parameter fields of the full datum are obtained directly from the
 ordered-list fields of \(S\), again transported across the certificate.
+The full datum also stores the left and right cut parameters themselves.  For
+each consecutive pair of retained pieces, the retained-interval/cut-gap field
+of \(\noderef{PolygonalReplacementResidualPieceSkeletonData}\) identifies the
+target parameter of the preceding piece with the left cut and the source
+parameter of the following piece with the right cut, with the center parameter
+strictly between them.  Transporting these equalities through the same
+certificate gives the one-sided endpoint alternatives: a source endpoint is
+either the first source vertex-boundary endpoint of its oriented edge, or it
+is the right cut after an intersection center; dually, a target endpoint is
+either the last target vertex-boundary endpoint, or it is the left cut before
+an intersection center.  The boundary-sphere and carrier memberships in these
+alternatives come from the first/last boundary fields and the intersection
+cut-boundary field.
 
 The endpoint alternatives now follow from
 \(\noderef{PolygonalReplacementResidualIntervalPieceEndpointBoundaryAlternatives}\):

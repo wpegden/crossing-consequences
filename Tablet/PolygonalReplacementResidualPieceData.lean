@@ -67,6 +67,12 @@ structure PolygonalReplacementResidualPieceData {V : Type u} [Fintype V]
       (hx : x.1 ∈ D.edgeRelativeInterior e),
         0 < (intersectionCenterParam hx).1 ∧
           (intersectionCenterParam hx).1 < 1
+  intersectionLeftParam :
+    ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset},
+      x.1 ∈ D.edgeRelativeInterior e → Set.Icc (0 : ℝ) 1
+  intersectionRightParam :
+    ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset},
+      x.1 ∈ D.edgeRelativeInterior e → Set.Icc (0 : ℝ) 1
   edgePieceOrder : G.edgeFinset → List pieceIndex
   edgePieceOrder_nonempty : ∀ e, (edgePieceOrder e).length ≠ 0
   edgePieceOrder_nodup : ∀ e, (edgePieceOrder e).Nodup
@@ -84,6 +90,20 @@ structure PolygonalReplacementResidualPieceData {V : Type u} [Fintype V]
     ∀ e n (hn : n + 1 < (edgePieceOrder e).length),
       targetParam ((edgePieceOrder e)[n]) <
         sourceParam ((edgePieceOrder e)[n + 1])
+  edgePieceOrder_consecutive_intersection_cut_eq :
+    ∀ e n (hn : n + 1 < (edgePieceOrder e).length),
+      ∃ x : {p // p ∈ D.intersectionPoints},
+        ∃ hx : x.1 ∈ D.edgeRelativeInterior e,
+          target ((edgePieceOrder e)[n]) =
+              edgeParam e (intersectionLeftParam hx) ∧
+            source ((edgePieceOrder e)[n + 1]) =
+                edgeParam e (intersectionRightParam hx) ∧
+              targetParam ((edgePieceOrder e)[n]) =
+                  intersectionLeftParam hx ∧
+                sourceParam ((edgePieceOrder e)[n + 1]) =
+                    intersectionRightParam hx ∧
+                  intersectionLeftParam hx < intersectionCenterParam hx ∧
+                    intersectionCenterParam hx < intersectionRightParam hx
   edgePieceOrder_consecutive_intersection_parameter_order :
     ∀ e n (hn : n + 1 < (edgePieceOrder e).length),
       ∃ x : {p // p ∈ D.intersectionPoints},
@@ -170,6 +190,38 @@ structure PolygonalReplacementResidualPieceData {V : Type u} [Fintype V]
         (∃ x : {p // p ∈ D.intersectionPoints},
           x.1 ∈ D.edgeRelativeInterior (owner i) ∧
             target i ∈ Metric.sphere x.1 (controlDisks.intersectionRadius x) ∧
+              target i ∈ D.edgeCarrier (owner i))
+  source_endpoint_order :
+    ∀ i,
+      (sourceParam i = sourceBoundaryParam (owner i) ∧
+        source i = edgeEndpoints.sourceBoundaryPoint (owner i) ∧
+        source i ∈
+          Metric.sphere
+            (D.vertexPlacement (edgeEndpoints.edgeSourceVertex (owner i)))
+            (controlDisks.vertexRadius (edgeEndpoints.edgeSourceVertex (owner i))) ∧
+        source i ∈ D.edgeCarrier (owner i)) ∨
+        (∃ x : {p // p ∈ D.intersectionPoints},
+          ∃ hx : x.1 ∈ D.edgeRelativeInterior (owner i),
+            source i = edgeParam (owner i) (intersectionRightParam hx) ∧
+              sourceParam i = intersectionRightParam hx ∧
+              intersectionCenterParam hx < sourceParam i ∧
+              source i ∈ Metric.sphere x.1 (controlDisks.intersectionRadius x) ∧
+              source i ∈ D.edgeCarrier (owner i))
+  target_endpoint_order :
+    ∀ i,
+      (targetParam i = targetBoundaryParam (owner i) ∧
+        target i = edgeEndpoints.targetBoundaryPoint (owner i) ∧
+        target i ∈
+          Metric.sphere
+            (D.vertexPlacement (edgeEndpoints.edgeTargetVertex (owner i)))
+            (controlDisks.vertexRadius (edgeEndpoints.edgeTargetVertex (owner i))) ∧
+        target i ∈ D.edgeCarrier (owner i)) ∨
+        (∃ x : {p // p ∈ D.intersectionPoints},
+          ∃ hx : x.1 ∈ D.edgeRelativeInterior (owner i),
+            target i = edgeParam (owner i) (intersectionLeftParam hx) ∧
+              targetParam i = intersectionLeftParam hx ∧
+              targetParam i < intersectionCenterParam hx ∧
+              target i ∈ Metric.sphere x.1 (controlDisks.intersectionRadius x) ∧
               target i ∈ D.edgeCarrier (owner i))
   remaining_arc_covered :
     ∀ ⦃e p⦄,

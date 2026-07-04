@@ -28,7 +28,9 @@ These intervals lie between the endpoint cuts:
 \(\sigma_{e_i}\le s_i\) and \(t_i\le\tau_{e_i}\).  If a recorded
 intersection point \(x\in D.\mathrm{edgeRelativeInterior}(e)\) is used as a
 cut on \(e\), the datum records its center parameter \(c_{x,e}\in(0,1)\)
-with \(\gamma_e(c_{x,e})=x\).
+with \(\gamma_e(c_{x,e})=x\), and it also records the left and right
+boundary-cut parameters \(\ell_{x,e}\) and \(r_{x,e}\) of the deleted
+intersection disk.
 
 For each edge \(e\), the datum gives a nonempty duplicate-free ordered list of
 exactly the indices owned by \(e\).  The first piece in this list has source
@@ -39,8 +41,11 @@ pieces in the list are separated by a recorded intersection disk: the target
 of the preceding piece and the source of the following piece lie on the same
 intersection-control boundary circle for some recorded point of
 \(D.\mathrm{edgeRelativeInterior}(e)\), and these two boundary points are
-distinct.  In parameter order, if the consecutive pieces have endpoint
-parameters \(t_i\) and \(s_j\), then
+distinct.  More precisely, for such a consecutive gap the preceding target is
+\(\gamma_e(\ell_{x,e})\), the following source is
+\(\gamma_e(r_{x,e})\), and their endpoint parameters are exactly
+\(\ell_{x,e}\) and \(r_{x,e}\).  In parameter order, if the consecutive
+pieces have endpoint parameters \(t_i\) and \(s_j\), then
 \[
   t_i<c_{x,e}<s_j.
 \]
@@ -59,6 +64,28 @@ carrier that avoids all open vertex and intersection control disks belongs to
 one of the residual pieces owned by that edge.  Each vertex-boundary point of
 an incident edge, and each intersection-boundary point of a passing edge, is
 attached to exactly one residual-piece endpoint owned by that edge.
+
+The datum keeps the one-sided endpoint role information.  For every source
+endpoint \(a_i\), either \(a_i\) is the source vertex-boundary point of its
+oriented owner edge and \(s_i=\sigma_{e_i}\), or there is an intersection cut
+\(x\) on \(e_i\) such that
+\[
+  a_i=\gamma_{e_i}(r_{x,e_i}),\qquad
+  s_i=r_{x,e_i},\qquad
+  c_{x,e_i}<s_i .
+\]
+Dually, for every target endpoint \(b_i\), either \(b_i\) is the target
+vertex-boundary point of its oriented owner edge and \(t_i=\tau_{e_i}\), or
+there is an intersection cut \(x\) on \(e_i\) such that
+\[
+  b_i=\gamma_{e_i}(\ell_{x,e_i}),\qquad
+  t_i=\ell_{x,e_i},\qquad
+  t_i<c_{x,e_i}.
+\]
+In the intersection alternatives the endpoint is also certified to lie on the
+corresponding intersection control circle and in the owner edge carrier; in
+the vertex alternatives it is certified to lie on the corresponding source or
+target vertex control circle and in the owner edge carrier.
 
 Finally, every residual piece is disjoint from the open interiors of all
 control disks, and distinct residual pieces are pairwise disjoint.
