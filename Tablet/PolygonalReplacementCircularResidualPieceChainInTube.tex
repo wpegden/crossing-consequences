@@ -1,0 +1,86 @@
+\begin{helper}[Circular residual pieces have tube-contained chains]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and let \(C\) be a control-disk datum.  Fix boundary-point data,
+edge-boundary endpoint data, residual-piece data, a family of open tubes
+\(T_i\), and assume that each original residual piece \(K_i\) is contained in
+its tube \(T_i\).  Fix a residual piece \(i\).  Suppose the owner edge of
+\(i\) is represented by a circular-arc witness: a center \(c\), a radius
+\(r>0\), and a continuous injective parametrization \(\gamma\colon[0,1]\to
+\mathbb R^2\) whose image is the owner edge, whose endpoints are the edge
+endpoints, and whose image lies on the circle of center \(c\) and radius
+\(r\).  Then there is a polygonal arc \(\Gamma\) from the source endpoint of
+\(K_i\) to the target endpoint of \(K_i\) such that
+\(\Gamma\) is contained in \(T_i\), its relative interior is disjoint from
+every open vertex-control disk and every open intersection-control disk, and
+if \(\Gamma\) meets any closed control disk, the meeting point is one of the
+two endpoints of \(K_i\), lying on the corresponding control circle.
+\end{helper}
+\begin{proof}
+Use \(\noderef{PolygonalReplacementCircularEndpointChordPair}\) for the two
+small endpoint chords.  It gives parameters
+\[
+  s_i < u_s < u_t < t_i,
+\]
+where \(s_i,t_i\) are the source and target parameters of the residual piece.
+The chord from the source endpoint to the point at parameter \(u_s\) is
+contained in \(T_i\).  Moreover, for the unique control disk whose boundary
+contains the source endpoint, this chord meets the corresponding closed disk
+only at the source endpoint, and for every other closed control disk the chord
+is disjoint from that disk.  The same statement holds at the target endpoint,
+with the chord between the target endpoint and the point at parameter \(u_t\).
+
+Apply \(\noderef{PolygonalReplacementCircularMiddleSubarcSampledBySafeCover}\)
+to the middle interval \([u_s,u_t]\).  It gives finitely many parameters
+\[
+  u_s=q_0<q_1<\cdots<q_m=u_t
+\]
+and, for each consecutive pair \(q_j,q_{j+1}\), a convex open ball containing
+the image of the subinterval \([q_j,q_{j+1}]\).  Each such ball is contained
+in \(T_i\) and is disjoint from every closed vertex-control disk and every
+closed intersection-control disk.  Hence, by convexity, the straight chord
+between the sampled points at \(q_j\) and \(q_{j+1}\) is contained in that
+ball, and therefore is contained in \(T_i\) and avoids all closed control
+disks.
+
+Form one ordered parameter list
+\[
+  s_i,\ q_0,\ q_1,\ldots,q_m,\ t_i .
+\]
+The endpoint inequalities above and the strict consecutive inequalities for
+the middle samples make this whole list strictly increasing.  The chosen
+residual-piece parametrization is continuous and injective by the
+residual-piece data.  Its values lie on the same circle as the circular-arc
+witness: indeed, its image is the owner-edge carrier, and the circular witness
+identifies that carrier with a subset of the circle; this is the circle fact
+recorded in \(\noderef{PolygonalReplacementCircularResidualPieceCircleData}\).
+Therefore \(\noderef{PolygonalArcFromCircularOrderedSamples}\) applied to this
+single ordered list gives a polygonal arc \(\Gamma\).  Its first vertex is the
+source endpoint of \(K_i\), its last vertex is the target endpoint of \(K_i\),
+and its carrier is exactly the union of the first endpoint chord, the middle
+sample chords, and the last endpoint chord.
+
+The carrier containment follows chord by chord.  The first and last chords
+are contained in \(T_i\) by
+\(\noderef{PolygonalReplacementCircularEndpointChordPair}\).  Every middle
+chord is contained in its assigned convex safe ball, hence in \(T_i\), by
+\(\noderef{PolygonalReplacementCircularMiddleSubarcSampledBySafeCover}\).
+Thus \(\Gamma.\mathrm{carrier}\subseteq T_i\).
+
+The closed-control-disk contact statement is also checked chord by chord.  On
+the first endpoint chord, the endpoint-chord-pair lemma says that any contact
+with a closed vertex or intersection control disk is the source endpoint, and
+that endpoint lies on the corresponding control circle.  On the last endpoint
+chord, the same lemma gives the analogous statement with the target endpoint.
+On a middle chord, the assigned safe ball is disjoint from every closed
+control disk, so no closed-control-disk contact is possible.  Hence every
+closed-control-disk contact point of \(\Gamma\) is one of the two residual
+piece endpoints with the asserted sphere membership.
+
+Finally, the relative interior of a polygonal arc is its carrier with the two
+endpoints removed, by \(\noderef{PolygonalArc}\).  If a point of the relative
+interior lay in an open control disk, then it would also lie in the
+corresponding closed control disk.  The closed-contact statement just proved
+would force it to be the source or target endpoint, contradicting membership
+in the relative interior.  Thus the relative interior is disjoint from every
+open vertex-control disk and every open intersection-control disk.
+\end{proof}

@@ -129,6 +129,7 @@
 | PolygonalReplacementCircularMiddleSubarcFiniteSafeConvexCover | proof | Finite safe convex cover of a cropped circular middle subarc | closed |
 | PolygonalReplacementCircularMiddleSubarcSafeInTube | proof | The cropped circular middle subarc is safe in its tube | closed |
 | PolygonalReplacementCircularMiddleSubarcSampledBySafeCover | proof | Sampling a cropped circular middle subarc by its safe cover | closed |
+| PolygonalReplacementCircularResidualPieceChainInTube | proof | Circular residual pieces have tube-contained chains | closed |
 | PolygonalReplacementCircularResidualPieceCircleData | proof | Circular residual pieces lie on the displayed circle | closed |
 | PolygonalReplacementCircularSourceEndpointCenterOrder | proof | Source endpoint center order on a circular residual piece | closed |
 | PolygonalReplacementCircularSourceEndpointChordControl | proof | Source endpoint chord control for a circular residual piece | closed |
@@ -225,4 +226,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 171/220 closed
+**Summary:** 172/221 closed
