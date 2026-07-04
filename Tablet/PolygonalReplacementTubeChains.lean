@@ -2,10 +2,6 @@ import Tablet.PolygonalReplacementTubeChainData
 import Tablet.PolygonalReplacementBoundaryPointDataExists
 import Tablet.PolygonalReplacementBoundaryPointParametersExist
 import Tablet.PolygonalReplacementEdgeBoundaryEndpointDataExists
-import Tablet.PolygonalReplacementResidualPieceData
-import Tablet.GeometricArcCarrierCompact
-import Tablet.PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint
-import Tablet.PolygonalReplacementStraightSegmentDisjointCutOrder
 import Tablet.PolygonalReplacementEndpointBoundaryParamOrder
 import Tablet.PolygonalReplacementEndpointDeletedIntervals
 import Tablet.PolygonalReplacementIntersectionCenterEndpointParamOrder
@@ -13,16 +9,11 @@ import Tablet.PolygonalReplacementIntersectionDiskCutOrder
 import Tablet.PolygonalReplacementIntersectionCutOpenBallIff
 import Tablet.PolygonalReplacementPerEdgeCutSequence
 import Tablet.PolygonalReplacementRetainedParameterIntervals
+import Tablet.PolygonalReplacementStraightSegmentDisjointCutOrder
 import Tablet.PolygonalReplacementResidualPieceSkeleton
-import Tablet.PolygonalReplacementRetainedIntervalVertexDiskAvoidance
-import Tablet.PolygonalReplacementRetainedIntervalIntersectionDiskComplement
 import Tablet.PolygonalReplacementResidualIntervalPieceBasicDataExists
 import Tablet.PolygonalReplacementResidualIntervalPieceControlComplement
-import Tablet.PolygonalReplacementResidualIntervalPieceBoundaryFields
-import Tablet.PolygonalReplacementResidualIntervalPieceEndpointBoundaryAlternatives
-import Tablet.PolygonalReplacementResidualIntervalPieceVertexAttachment
-import Tablet.PolygonalReplacementResidualIntervalPieceIntersectionAttachment
-import Tablet.PolygonalReplacementResidualIntervalPiecesPairwiseDisjoint
+import Tablet.PolygonalReplacementResidualPieceDataExists
 
 open Classical
 noncomputable section
@@ -33,21 +24,6 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
     (controlDisks : PolygonalReplacementControlDiskData G D) :
     Nonempty (PolygonalReplacementTubeChainData G D controlDisks) := by
 -- BODY
-  have edgeCarrier_compact :
-      ∀ e : G.edgeFinset, IsCompact (D.edgeCarrier e) := by
-    intro e
-    exact (GeometricArcCarrierCompact D e).1
-  have distinct_edge_carriers_disjoint_outside :
-      ∀ ⦃e₁ e₂ : G.edgeFinset⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
-        e₁ ≠ e₂ →
-          p ∈ D.edgeCarrier e₁ →
-            p ∈ D.edgeCarrier e₂ →
-              (∀ v : V,
-                p ∉ Metric.ball (D.vertexPlacement v) (controlDisks.vertexRadius v)) →
-                (∀ x : {q // q ∈ D.intersectionPoints},
-                  p ∉ Metric.ball x.1 (controlDisks.intersectionRadius x)) →
-                  False :=
-    PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint G D controlDisks
   obtain ⟨boundaryPoints⟩ :=
     PolygonalReplacementBoundaryPointDataExists G D controlDisks
   obtain ⟨edgeParam, edgeParam_spec, boundaryPoint_parameter_unique⟩ :=
@@ -324,72 +300,6 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
     PolygonalReplacementResidualPieceSkeleton G D sourceBoundaryParam
       targetBoundaryParam intersectionCenterParam intersectionLeftParam
       intersectionRightParam retained_parameter_intervals
-  have retained_interval_skeleton_consecutive_gaps :
-      ∀ e n (hn : n + 1 <
-          (residualPieceSkeleton.edgePieceOrder e).length),
-        residualPieceSkeleton.targetParam
-            ((residualPieceSkeleton.edgePieceOrder e)[n]) <
-          residualPieceSkeleton.sourceParam
-            ((residualPieceSkeleton.edgePieceOrder e)[n + 1]) := by
-    intro e n hn
-    exact residualPieceSkeleton.edgePieceOrder_consecutive_param_order e n hn
-  have retained_interval_skeleton_avoids_vertex_disks :
-      ∀ i (u : Set.Icc (0 : ℝ) 1),
-        residualPieceSkeleton.sourceParam i ≤ u →
-          u ≤ residualPieceSkeleton.targetParam i →
-            ∀ v : V,
-              edgeParam (residualPieceSkeleton.owner i) u ∉
-                Metric.ball (D.vertexPlacement v) (controlDisks.vertexRadius v) :=
-    PolygonalReplacementRetainedIntervalVertexDiskAvoidance G D controlDisks
-      boundaryPoints edgeBoundaryEndpoints edgeParam edgeParam_spec
-      sourceBoundaryParam targetBoundaryParam residualPieceSkeleton
-      middle_avoids_source_vertexDisk middle_avoids_target_vertexDisk
-  have retained_interval_intersection_disk_complement :=
-    PolygonalReplacementRetainedIntervalIntersectionDiskComplement G D
-      controlDisks edgeParam edgeParam_spec sourceBoundaryParam
-      targetBoundaryParam intersectionCenterParam intersectionLeftParam
-      intersectionRightParam intersection_open_ball_iff_cut_interval
-      residualPieceSkeleton
-  have retained_interval_skeleton_avoids_intersection_disks :
-      ∀ i (u : Set.Icc (0 : ℝ) 1),
-        residualPieceSkeleton.sourceParam i ≤ u →
-          u ≤ residualPieceSkeleton.targetParam i →
-            ∀ x : {q // q ∈ D.intersectionPoints},
-              edgeParam (residualPieceSkeleton.owner i) u ∉
-                Metric.ball x.1 (controlDisks.intersectionRadius x) :=
-    retained_interval_intersection_disk_complement.1
-  have retained_interval_skeleton_intersection_disk_coverage :
-      ∀ e (u : Set.Icc (0 : ℝ) 1),
-        sourceBoundaryParam e ≤ u →
-          u ≤ targetBoundaryParam e →
-            (∀ x : {q // q ∈ D.intersectionPoints},
-              edgeParam e u ∉
-                Metric.ball x.1 (controlDisks.intersectionRadius x)) →
-              ∃ i, residualPieceSkeleton.owner i = e ∧
-                residualPieceSkeleton.sourceParam i ≤ u ∧
-                  u ≤ residualPieceSkeleton.targetParam i :=
-    retained_interval_intersection_disk_complement.2.1
-  have retained_interval_skeleton_interval_image_avoids_intersection_disks :
-      ∀ i (x : {q // q ∈ D.intersectionPoints}),
-        Disjoint
-          (edgeParam (residualPieceSkeleton.owner i) ''
-            Set.Icc (residualPieceSkeleton.sourceParam i)
-              (residualPieceSkeleton.targetParam i))
-          (Metric.ball x.1 (controlDisks.intersectionRadius x)) :=
-    retained_interval_intersection_disk_complement.2.2.1
-  have retained_interval_skeleton_intersection_disk_image_coverage :
-      ∀ e (u : Set.Icc (0 : ℝ) 1),
-        sourceBoundaryParam e ≤ u →
-          u ≤ targetBoundaryParam e →
-            (∀ x : {q // q ∈ D.intersectionPoints},
-              edgeParam e u ∉
-                Metric.ball x.1 (controlDisks.intersectionRadius x)) →
-              ∃ i, residualPieceSkeleton.owner i = e ∧
-                edgeParam e u ∈
-                  edgeParam (residualPieceSkeleton.owner i) ''
-                    Set.Icc (residualPieceSkeleton.sourceParam i)
-                      (residualPieceSkeleton.targetParam i) :=
-    retained_interval_intersection_disk_complement.2.2.2
   obtain ⟨residualPieceBasic,
       residualPiece_basic_cert,
       residualPiece_basic_avoids_vertex_disk_interiors,
@@ -405,121 +315,17 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
       intersectionCenterParam_interior intersectionLeftParam
       intersectionRightParam intersection_open_ball_iff_cut_interval
       residualPieceSkeleton
-  obtain ⟨residualPieceBasicToSkeleton,
-      residualPieceBasic_owner_eq_skeleton,
-      residualPieceBasic_sourceParam_eq_skeleton,
-      residualPieceBasic_targetParam_eq_skeleton,
-      residualPieceBasic_source_eq_skeleton,
-      residualPieceBasic_target_eq_skeleton,
-      residualPieceBasic_originalPiece_eq_skeleton,
-      residualPieceBasic_edgePieceOrder_eq_skeleton⟩ :=
-    residualPiece_basic_cert
-  have residualPiece_basic_interval_geometry :
-      ∀ i : residualPieceBasic.pieceIndex,
-        residualPieceBasic.sourceParam i < residualPieceBasic.targetParam i ∧
-          residualPieceBasic.source i =
-            residualPieceBasic.edgeParam (residualPieceBasic.owner i)
-              (residualPieceBasic.sourceParam i) ∧
-            residualPieceBasic.target i =
-              residualPieceBasic.edgeParam (residualPieceBasic.owner i)
-                (residualPieceBasic.targetParam i) ∧
-              residualPieceBasic.originalPiece i =
-                residualPieceBasic.edgeParam (residualPieceBasic.owner i) ''
-                  Set.Icc (residualPieceBasic.sourceParam i)
-                    (residualPieceBasic.targetParam i) := by
-    intro i
-    exact ⟨residualPieceBasic.sourceParam_lt_targetParam i,
-      residualPieceBasic.source_eq_edgeParam i,
-      residualPieceBasic.target_eq_edgeParam i,
-      residualPieceBasic.originalPiece_eq_parameter_interval i⟩
-  have residualPiece_basic_compact_embedded :
-      ∀ i : residualPieceBasic.pieceIndex,
-        IsCompact (residualPieceBasic.originalPiece i) ∧
-          residualPieceBasic.originalPiece i ⊆
-            D.edgeCarrier (residualPieceBasic.owner i) ∧
-          residualPieceBasic.source i ∈ residualPieceBasic.originalPiece i ∧
-            residualPieceBasic.target i ∈ residualPieceBasic.originalPiece i ∧
-              residualPieceBasic.source i ≠ residualPieceBasic.target i := by
-    intro i
-    exact ⟨residualPieceBasic.originalPiece_compact i,
-      residualPieceBasic.originalPiece_subset_owner i,
-      residualPieceBasic.source_mem_originalPiece i,
-      residualPieceBasic.target_mem_originalPiece i,
-      residualPieceBasic.source_ne_target i⟩
-  have residualPiece_ordered_consecutive_gaps :
-      ∀ e n (hn : n + 1 < (residualPieceBasic.edgePieceOrder e).length),
-        residualPieceBasic.targetParam ((residualPieceBasic.edgePieceOrder e)[n]) <
-          residualPieceBasic.sourceParam
-            ((residualPieceBasic.edgePieceOrder e)[n + 1]) := by
-    intro e n hn
-    exact residualPieceBasic.edgePieceOrder_consecutive_param_order e n hn
-  obtain ⟨residualPiece_edgePieceOrder_first_source_boundary,
-      residualPiece_edgePieceOrder_last_target_boundary,
-      residualPiece_edgePieceOrder_consecutive_intersection_parameter_order,
-      residualPiece_edgePieceOrder_intersection_between_parameter_order,
-      residualPiece_edgePieceOrder_consecutive_intersection,
-      residualPiece_edgePieceOrder_intersection_between⟩ :=
-    PolygonalReplacementResidualIntervalPieceBoundaryFields G D controlDisks
-      boundaryPoints edgeBoundaryEndpoints edgeParam sourceBoundaryParam
-      targetBoundaryParam sourceBoundaryParam_eq targetBoundaryParam_eq
-      intersectionCenterParam intersectionLeftParam intersectionRightParam
-      intersection_cut_boundary residualPieceSkeleton residualPieceBasic
-      residualPieceBasicToSkeleton residualPieceBasic_owner_eq_skeleton
-      residualPieceBasic_sourceParam_eq_skeleton
-      residualPieceBasic_targetParam_eq_skeleton
-      residualPieceBasic_source_eq_skeleton
-      residualPieceBasic_target_eq_skeleton
-      residualPieceBasic_edgePieceOrder_eq_skeleton
-  obtain ⟨residualPiece_basic_source_on_control_boundary,
-      residualPiece_basic_target_on_control_boundary⟩ :=
-    PolygonalReplacementResidualIntervalPieceEndpointBoundaryAlternatives G D
-      controlDisks boundaryPoints edgeBoundaryEndpoints residualPieceBasic
-      residualPiece_edgePieceOrder_first_source_boundary
-      residualPiece_edgePieceOrder_last_target_boundary
-      residualPiece_edgePieceOrder_consecutive_intersection
-  have residualPiece_basic_vertex_boundary_attached :
-      ∀ ⦃v e p⦄,
-        v ∈ e.1 →
-          p ∈ Metric.sphere (D.vertexPlacement v) (controlDisks.vertexRadius v) →
-            p ∈ D.edgeCarrier e →
-              ∃! i : residualPieceBasic.pieceIndex,
-                residualPieceBasic.owner i = e ∧
-                  (residualPieceBasic.source i = p ∨
-                    residualPieceBasic.target i = p) :=
-    PolygonalReplacementResidualIntervalPieceVertexAttachment G D controlDisks
-      boundaryPoints edgeBoundaryEndpoints residualPieceBasic
-      residualPiece_edgePieceOrder_first_source_boundary
-      residualPiece_edgePieceOrder_last_target_boundary
-      residualPiece_edgePieceOrder_consecutive_intersection
-  have residualPiece_basic_intersection_boundary_attached :
-      ∀ ⦃x : {p // p ∈ D.intersectionPoints}⦄ ⦃e p⦄,
-        x.1 ∈ D.edgeRelativeInterior e →
-          p ∈ Metric.sphere x.1 (controlDisks.intersectionRadius x) →
-            p ∈ D.edgeCarrier e →
-              ∃! i : residualPieceBasic.pieceIndex,
-                residualPieceBasic.owner i = e ∧
-                  (residualPieceBasic.source i = p ∨
-                    residualPieceBasic.target i = p) :=
-    PolygonalReplacementResidualIntervalPieceIntersectionAttachment G D
-      controlDisks boundaryPoints edgeBoundaryEndpoints edgeParam
-      sourceBoundaryParam targetBoundaryParam intersectionCenterParam
-      intersectionLeftParam intersectionRightParam intersection_cut_boundary
+  obtain ⟨residualPieceData⟩ :=
+    PolygonalReplacementResidualPieceDataExists G D controlDisks
+      boundaryPoints edgeBoundaryEndpoints edgeParam edgeParam_spec
+      sourceBoundaryParam targetBoundaryParam sourceBoundaryParam_eq
+      targetBoundaryParam_eq sourceBoundaryParam_lt_targetBoundaryParam
+      intersectionCenterParam intersectionCenterParam_eq
+      intersectionCenterParam_interior intersectionLeftParam
+      intersectionRightParam intersection_cut_boundary
       intersection_cut_boundary_exhaustive residualPieceSkeleton
-      residualPieceBasic residualPieceBasicToSkeleton
-      residualPieceBasic_owner_eq_skeleton
-      residualPieceBasic_sourceParam_eq_skeleton
-      residualPieceBasic_targetParam_eq_skeleton
-      residualPieceBasic_source_eq_skeleton
-      residualPieceBasic_target_eq_skeleton
-      residualPieceBasic_edgePieceOrder_eq_skeleton
-      residualPiece_edgePieceOrder_first_source_boundary
-      residualPiece_edgePieceOrder_last_target_boundary
-  have residualPiece_basic_originalPieces_pairwise_disjoint :
-      ∀ ⦃i j : residualPieceBasic.pieceIndex⦄, i ≠ j →
-        Disjoint (residualPieceBasic.originalPiece i)
-          (residualPieceBasic.originalPiece j) :=
-    PolygonalReplacementResidualIntervalPiecesPairwiseDisjoint G D controlDisks
-      boundaryPoints edgeBoundaryEndpoints residualPieceBasic
+      residualPieceBasic residualPiece_basic_cert
       residualPiece_basic_avoids_vertex_disk_interiors
       residualPiece_basic_avoids_intersection_disk_interiors
+      residualPiece_basic_remaining_arc_covered
   sorry

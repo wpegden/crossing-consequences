@@ -1,0 +1,74 @@
+\begin{helper}[Existence of the full residual-piece datum]
+Let \(G\) be a finite simple graph and let \(D\) be a geometric-arc drawing of
+\(G\).  Fix control disks, boundary-point data, oriented edge-boundary
+endpoint data, edge parametrizations, endpoint-boundary parameters,
+intersection center parameters, and left and right intersection cut parameters.
+Let \(S\) be the residual-piece skeleton built from these parameters.  Let
+\(B\) be a basic residual interval-piece datum, equipped with the certificate
+identifying its owners, source and target parameters, source and target
+points, original pieces, and ordered per-edge lists with the corresponding
+fields of \(S\).  Assume also that the original pieces of \(B\) avoid the
+interiors of all vertex and intersection control disks, and that every point
+of an edge carrier outside all open control disks is covered by an original
+piece owned by that edge.
+
+Then there exists a full residual-piece datum for
+\((G,D)\) with the chosen control disks, boundary-point data, and
+edge-boundary endpoint data.
+\end{helper}
+\begin{proof}
+We construct the full datum using the index set and geometric pieces of
+\(B\), but using the external parametrizations and cut parameters with which
+the skeleton \(S\) was built.  The certificate relating \(B\) to \(S\) is
+therefore used whenever a field of the full datum mentions those external
+parameters.
+
+First unpack the certificate.  It gives an equivalence between the piece
+indices of \(B\) and of \(S\), and it identifies, after applying this
+equivalence, the owner edge, source parameter, target parameter, source point,
+target point, original-piece interval image, and ordered list on every edge.
+By \(\noderef{PolygonalReplacementResidualPieceSkeletonParameterBounds}\),
+the retained skeleton intervals lie between the source and target
+endpoint-boundary parameters.  Transporting these inequalities through the
+certificate gives the corresponding
+\(\sigma_{e_i}\le s_i\) and \(t_i\le\tau_{e_i}\) fields for \(B\)'s pieces.
+The same transport proves that the source and target points of \(B\) are the
+external parametrization evaluated at their recorded source and target
+parameters, and that each original piece is the image of the external
+parametrization on the recorded closed interval.
+
+Next apply
+\(\noderef{PolygonalReplacementResidualIntervalPieceBoundaryFields}\) to the
+certified pair \((S,B)\).  This supplies the first-source and last-target
+vertex-boundary fields, the consecutive intersection-boundary fields, and the
+two parameter-order assertions saying that consecutive gaps and all listed
+intersection centers occur in the required order.  The first-source and
+last-target parameter fields of the full datum are obtained directly from the
+ordered-list fields of \(S\), again transported across the certificate.
+
+The endpoint alternatives now follow from
+\(\noderef{PolygonalReplacementResidualIntervalPieceEndpointBoundaryAlternatives}\):
+every source and every target endpoint of a residual piece lies either on an
+incident vertex control boundary or on an intersection control boundary of
+the owner edge.  The unique attachment of vertex-boundary points is exactly
+\(\noderef{PolygonalReplacementResidualIntervalPieceVertexAttachment}\), and
+the unique attachment of intersection-boundary points is exactly
+\(\noderef{PolygonalReplacementResidualIntervalPieceIntersectionAttachment}\).
+
+The compactness, owner-carrier containment, endpoint membership, endpoint
+distinctness, nonempty and nodup ordered lists, owner/list equivalence, and
+strict consecutive parameter gaps are already fields of the basic datum
+\(\noderef{PolygonalReplacementResidualIntervalPieceBasicData}\).  The
+assumed control-disk avoidance and remaining-arc coverage give the matching
+fields of the full datum.  Finally,
+\(\noderef{PolygonalReplacementResidualIntervalPiecesPairwiseDisjoint}\),
+applied to the assumed vertex-disk and intersection-disk avoidance, gives
+pairwise disjointness of distinct original pieces.
+
+All fields in
+\(\noderef{PolygonalReplacementResidualPieceData}\) have now been supplied:
+the fields inherited from the basic datum, the transported skeleton-parameter
+fields, the boundary and attachment fields supplied by the closed helper
+nodes, the assumed avoidance and coverage fields, and the pairwise
+disjointness field.  Thus these data form a full residual-piece datum.
+\end{proof}
