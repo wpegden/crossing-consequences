@@ -1,17 +1,46 @@
 \begin{helper}[Intersection-center parameters lie between endpoint cuts]
-In the setting of
-\(\noderef{PolygonalReplacementEndpointBoundaryParamOrder}\), suppose also
-that every recorded intersection point \(x\) lying in the relative interior of
-an edge \(e\) has a chosen parameter \(c_{x,e}\) with
-\(\gamma_e(c_{x,e})=x\).  Then the source boundary parameter of \(e\) is less
-than the target boundary parameter of \(e\), and for every such \(x\),
+Let \(V\) be a finite vertex type and let \(G\) be a simple graph on \(V\) with
+finite edge set.  Let \(D\) be a finite geometric-arc drawing of \(G\), let
+\(C\) be a control-disk datum for \(D\), let \(B\) be a boundary-point datum
+for \((D,C)\), and let \(E\) be an edge-boundary endpoint datum for
+\((D,C,B)\).
+
+For every edge \(e\), suppose that an oriented parametrization
+\(\gamma_e\colon[0,1]\to\mathbb R^2\) is given such that \(\gamma_e\) is
+continuous and injective,
+\[
+  \gamma_e(0)=D.\mathrm{edgeSource}(e),\qquad
+  \gamma_e(1)=D.\mathrm{edgeTarget}(e),
+\]
+the carrier \(D.\mathrm{edgeCarrier}(e)\) is the range of \(\gamma_e\), and the
+relative interior \(D.\mathrm{edgeRelativeInterior}(e)\) is the image of
+\((0,1)\) under \(\gamma_e\).
+
+Suppose further that for every edge \(e\) there are parameters
+\(s_e,t_e\in[0,1]\) whose images are the endpoint boundary points recorded by
+\(E\):
+\[
+  \gamma_e(s_e)=E.\mathrm{sourceBoundaryPoint}(e),\qquad
+  \gamma_e(t_e)=E.\mathrm{targetBoundaryPoint}(e).
+\]
+Finally, suppose that whenever \(x\in D.\mathrm{intersectionPoints}\) and
+\(x\in D.\mathrm{edgeRelativeInterior}(e)\), a parameter
+\(c_{x,e}\in[0,1]\) is chosen with \(\gamma_e(c_{x,e})=x\).  Then
+\[
+  s_e<t_e
+\]
+for every edge \(e\), and for every recorded intersection point \(x\) lying in
+the relative interior of \(e\),
 \[
   s_e<c_{x,e}<t_e .
 \]
 \end{helper}
 \begin{proof}
-The endpoint inequality \(s_e<t_e\) is exactly
-\(\noderef{PolygonalReplacementEndpointBoundaryParamOrder}\).  It remains to
+The endpoint inequality \(s_e<t_e\) for every edge \(e\) follows by applying
+\(\noderef{PolygonalReplacementEndpointBoundaryParamOrder}\) to the drawing
+\(D\), the control disks \(C\), the boundary-point datum \(B\), the
+edge-endpoint datum \(E\), the parametrizations \(\gamma_e\), and the
+parameters \(s_e,t_e\) with their displayed endpoint equations.  It remains to
 prove the two inequalities involving an intersection-center parameter.
 
 Fix \(x\in D.\mathrm{intersectionPoints}\) and an edge \(e\) such that
