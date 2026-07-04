@@ -94,6 +94,28 @@ lemma PolygonalReplacementResidualIntervalPieceControlComplement {V : Type u}
       intersectionLeftParam intersectionRightParam) :
     ∃ B : PolygonalReplacementResidualIntervalPieceBasicData G D controlDisks
         boundaryPoints edgeEndpoints,
+      (∃ pieceEquiv : B.pieceIndex ≃ S.pieceIndex,
+        (∀ i : B.pieceIndex, B.owner i = S.owner (pieceEquiv i)) ∧
+        (∀ i : B.pieceIndex,
+          B.sourceParam i = S.sourceParam (pieceEquiv i)) ∧
+        (∀ i : B.pieceIndex,
+          B.targetParam i = S.targetParam (pieceEquiv i)) ∧
+        (∀ i : B.pieceIndex,
+          B.source i =
+            edgeParam (S.owner (pieceEquiv i))
+              (S.sourceParam (pieceEquiv i))) ∧
+        (∀ i : B.pieceIndex,
+          B.target i =
+            edgeParam (S.owner (pieceEquiv i))
+              (S.targetParam (pieceEquiv i))) ∧
+        (∀ i : B.pieceIndex,
+          B.originalPiece i =
+            edgeParam (S.owner (pieceEquiv i)) ''
+              Set.Icc (S.sourceParam (pieceEquiv i))
+                (S.targetParam (pieceEquiv i))) ∧
+        (∀ e : G.edgeFinset,
+          (B.edgePieceOrder e).map (fun i => pieceEquiv i) =
+            S.edgePieceOrder e)) ∧
       (∀ i v,
         Disjoint (B.originalPiece i)
           (Metric.ball (D.vertexPlacement v) (controlDisks.vertexRadius v))) ∧
@@ -214,7 +236,22 @@ lemma PolygonalReplacementResidualIntervalPieceControlComplement {V : Type u}
           (edgeParam_spec (S.owner i)).2.1
         have hparam : S.sourceParam i = S.targetParam i := hinj h
         exact (ne_of_lt (S.sourceParam_lt_targetParam i)) hparam }
-  refine ⟨B, ?_, ?_, ?_⟩
+  refine ⟨B, ?_, ?_, ?_, ?_⟩
+  · refine ⟨Equiv.refl S.pieceIndex, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · intro i
+      rfl
+    · intro i
+      rfl
+    · intro i
+      rfl
+    · intro i
+      rfl
+    · intro i
+      rfl
+    · intro i
+      rfl
+    · intro e
+      simp [B]
   · intro i v
     rw [Set.disjoint_left]
     intro p hp hball

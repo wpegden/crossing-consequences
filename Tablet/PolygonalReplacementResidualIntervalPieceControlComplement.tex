@@ -13,15 +13,37 @@ certified residual-piece skeleton \(S\) carrying the retained intervals and
 ordered cut lists.
 
 Then there is a basic residual interval-piece datum \(B\) in the sense of
-\(\noderef{PolygonalReplacementResidualIntervalPieceBasicData}\), obtained
-from \(S\) by setting
+\(\noderef{PolygonalReplacementResidualIntervalPieceBasicData}\), together
+with an equivalence
 \[
-  K_i=\gamma_{\operatorname{owner}(i)}([s_i,t_i]),
+  \varphi:I_B\simeq I_S
 \]
-such that every \(K_i\) is disjoint from every open vertex disk, every
-\(K_i\) is disjoint from every open intersection disk, and every point of an
-edge carrier outside all open vertex and intersection disks lies in one
-piece \(K_i\) owned by that edge.
+from the piece-index type of \(B\) to the piece-index type of \(S\), which
+certifies that \(B\) is obtained from \(S\).  Namely, for every
+\(i\in I_B\),
+\[
+  \operatorname{owner}_B(i)=\operatorname{owner}_S(\varphi(i)),\quad
+  s^B_i=s^S_{\varphi(i)},\quad
+  t^B_i=t^S_{\varphi(i)},
+\]
+\[
+  a^B_i=\gamma_{\operatorname{owner}_S(\varphi(i))}
+    (s^S_{\varphi(i)}),\quad
+  b^B_i=\gamma_{\operatorname{owner}_S(\varphi(i))}
+    (t^S_{\varphi(i)}),
+\]
+and
+\[
+  K^B_i=\gamma_{\operatorname{owner}_S(\varphi(i))}
+    ([s^S_{\varphi(i)},t^S_{\varphi(i)}]).
+\]
+Moreover, for each edge \(e\), transporting the ordered \(B\)-piece list for
+\(e\) by \(\varphi\) gives exactly the ordered skeleton piece list for \(e\).
+
+With this certified witness \(B\), every \(K^B_i\) is disjoint from every
+open vertex disk, every \(K^B_i\) is disjoint from every open intersection
+disk, and every point of an edge carrier outside all open vertex and
+intersection disks lies in one piece \(K^B_i\) owned by that edge.
 \end{helper}
 \begin{proof}
 Construct the basic residual interval-piece datum
@@ -34,6 +56,11 @@ define
   a_i=\gamma_{\operatorname{owner}(i)}(s_i),\quad
   b_i=\gamma_{\operatorname{owner}(i)}(t_i).
 \]
+Take \(\varphi\) to be the identity equivalence, since the piece-index type
+of \(B\) is exactly the skeleton piece-index type.  The asserted equations
+for owners, source and target parameters, source and target points, original
+pieces, and ordered per-edge piece lists then follow immediately from the
+definitions used to build \(B\).
 The parameter bounds needed for this construction are supplied by
 \(\noderef{PolygonalReplacementResidualPieceSkeletonParameterBounds}\), and
 the compactness, carrier-containment, endpoint-membership, and

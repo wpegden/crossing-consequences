@@ -386,6 +386,7 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
                       (residualPieceSkeleton.targetParam i) :=
     retained_interval_intersection_disk_complement.2.2.2
   obtain ⟨residualPieceBasic,
+      residualPiece_basic_cert,
       residualPiece_basic_avoids_vertex_disk_interiors,
       residualPiece_basic_avoids_intersection_disk_interiors,
       residualPiece_basic_remaining_arc_covered⟩ :=
@@ -399,6 +400,15 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
       intersectionCenterParam_interior intersectionLeftParam
       intersectionRightParam intersection_open_ball_iff_cut_interval
       residualPieceSkeleton
+  obtain ⟨residualPieceBasicToSkeleton,
+      residualPieceBasic_owner_eq_skeleton,
+      residualPieceBasic_sourceParam_eq_skeleton,
+      residualPieceBasic_targetParam_eq_skeleton,
+      residualPieceBasic_source_eq_skeleton,
+      residualPieceBasic_target_eq_skeleton,
+      residualPieceBasic_originalPiece_eq_skeleton,
+      residualPieceBasic_edgePieceOrder_eq_skeleton⟩ :=
+    residualPiece_basic_cert
   have residualPiece_basic_interval_geometry :
       ∀ i : residualPieceBasic.pieceIndex,
         residualPieceBasic.sourceParam i < residualPieceBasic.targetParam i ∧
