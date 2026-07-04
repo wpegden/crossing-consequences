@@ -11,6 +11,7 @@ import Tablet.PolygonalReplacementEndpointDeletedIntervals
 import Tablet.PolygonalReplacementIntersectionCenterEndpointParamOrder
 import Tablet.PolygonalReplacementIntersectionDiskCutOrder
 import Tablet.PolygonalReplacementPerEdgeCutSequence
+import Tablet.PolygonalReplacementRetainedParameterIntervals
 
 open Classical
 noncomputable section
@@ -201,6 +202,39 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
       intersectionCenterParam_eq intersectionCenterParam_between_endpoint_params
       intersectionLeftParam intersectionRightParam intersection_cut_order
       intersection_cut_closedDisk intersection_cut_ordered_by_centers
+  have retained_parameter_intervals :
+      ∀ e : G.edgeFinset,
+        ∃ cuts : List {x : {p // p ∈ D.intersectionPoints} //
+            x.1 ∈ D.edgeRelativeInterior e},
+          ∃ intervals :
+              List (Set.Icc (0 : ℝ) 1 × Set.Icc (0 : ℝ) 1),
+            intervals.length = cuts.length + 1 ∧
+              (∀ (n : ℕ) (a b : Set.Icc (0 : ℝ) 1),
+                intervals[n]? = some (a, b) → a < b) ∧
+              intervals.head?.map Prod.fst = some (sourceBoundaryParam e) ∧
+              intervals.getLast?.map Prod.snd = some (targetBoundaryParam e) ∧
+              (∀ (n : ℕ) (hn : n < cuts.length),
+                intervals[n]?.map Prod.snd =
+                    some (intersectionLeftParam (cuts[n].2)) ∧
+                  intervals[n + 1]?.map Prod.fst =
+                      some (intersectionRightParam (cuts[n].2)) ∧
+                    intersectionLeftParam (cuts[n].2) <
+                        intersectionCenterParam (cuts[n].2) ∧
+                      intersectionCenterParam (cuts[n].2) <
+                        intersectionRightParam (cuts[n].2)) := by
+    intro e
+    rcases perEdge_cut_sequences e with
+      ⟨cuts, _cuts_nodup, _cuts_mem, _center_strict, hsource_left,
+        hcut_order, hright_target, hconsec⟩
+    refine ⟨cuts, ?_⟩
+    exact
+      PolygonalReplacementRetainedParameterIntervals
+        (sourceBoundaryParam e) (targetBoundaryParam e) cuts
+        (fun x => intersectionLeftParam x.2)
+        (fun x => intersectionCenterParam x.2)
+        (fun x => intersectionRightParam x.2)
+        (sourceBoundaryParam_lt_targetBoundaryParam e)
+        hsource_left hcut_order hright_target hconsec
   let ResidualPieceDataType :=
     PolygonalReplacementResidualPieceData G D controlDisks boundaryPoints edgeBoundaryEndpoints
   have residualPiece_certified_interval_geometry :

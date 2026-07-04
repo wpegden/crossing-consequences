@@ -139,6 +139,7 @@
 | PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint | proof | Distinct edge carriers are disjoint outside the control disks | closed |
 | PolygonalReplacementPerEdgeCutSequence | proof | Per-edge ordered intersection cut sequences | closed |
 | PolygonalReplacementResidualPieceData | definition | Residual original pieces outside the control disks | closed |
+| PolygonalReplacementRetainedParameterIntervals | proof | Retained intervals from an ordered cut list | closed |
 | PolygonalReplacementStraightSegmentDisjointCutOrder | proof | Ordered cuts made by disjoint disks on a straight segment | closed |
 | PolygonalReplacementTubeChainData | definition | Tube-chain data outside the control disks | closed |
 | PolygonalReplacementTubeChains | proof | Polygonal tube chains outside the control disks | open |
@@ -177,4 +178,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 123/172 closed
+**Summary:** 124/173 closed

@@ -1,0 +1,57 @@
+\begin{helper}[Retained intervals from an ordered cut list]
+Let \(\alpha\) be a linearly ordered set, let \(C\) be a type of cuts, and let
+\(L=[c_0,\ldots,c_{m-1}]\) be a finite ordered list of cuts.  Suppose that
+each cut \(c\) has parameters
+\[
+  \ell(c)<\kappa(c)<r(c)
+\]
+and that two endpoint parameters \(s<t\) are given.  Assume that, for every
+cut \(c\in L\), one has \(s<\ell(c)\) and \(r(c)<t\), and that consecutive
+cuts are separated in the sense that
+\[
+  r(c_i)<\ell(c_{i+1})\qquad(0\le i+1<m).
+\]
+Then there is a list \(I\) of ordered parameter intervals of length \(m+1\)
+whose first interval starts at \(s\), whose last interval ends at \(t\), and
+whose entries are all nondegenerate.  Moreover, for each \(0\le i<m\), the end
+of interval \(I_i\) is \(\ell(c_i)\), the start of interval \(I_{i+1}\) is
+\(r(c_i)\), and these two endpoints strictly surround the center parameter:
+\[
+  \ell(c_i)<\kappa(c_i)<r(c_i).
+\]
+\end{helper}
+\begin{proof}
+Define the start list
+\[
+  S=[s,r(c_0),r(c_1),\ldots,r(c_{m-1})]
+\]
+and the end list
+\[
+  T=[\ell(c_0),\ell(c_1),\ldots,\ell(c_{m-1}),t].
+\]
+Both lists have length \(m+1\).  Let \(I\) be the pointwise zip of \(S\) and
+\(T\), so \(I_j=(S_j,T_j)\).  Hence \(I\) also has length \(m+1\).
+
+The first coordinate of the first entry is \(s\), and the second coordinate of
+the last entry is \(t\), directly from the definitions of \(S\) and \(T\).
+For nondegeneracy, consider an entry \(I_j\).  If \(m=0\), then the only entry
+is \((s,t)\), which is nondegenerate by \(s<t\).  If \(j=0\) and \(m>0\), then
+\(I_0=(s,\ell(c_0))\), and \(s<\ell(c_0)\) by hypothesis.  If \(0<j<m\), then
+\(j=i+1\) for some \(i+1<m\), and
+\[
+  I_j=(r(c_i),\ell(c_{i+1})),
+\]
+which is nondegenerate by the consecutive-separation hypothesis.  Finally, if
+\(j=m>0\), then \(j=i+1\) for \(i=m-1\), and the last interval is
+\((r(c_i),t)\), which is nondegenerate by \(r(c_i)<t\).
+
+For each cut index \(i<m\), the construction gives
+\[
+  I_i=(S_i,T_i),\qquad I_{i+1}=(S_{i+1},T_{i+1}),
+\]
+with \(T_i=\ell(c_i)\) and \(S_{i+1}=r(c_i)\).  The strict inequalities
+\(\ell(c_i)<\kappa(c_i)<r(c_i)\) are exactly the assumed order of the cut
+parameters.  Therefore \(I_i\) ends at the left boundary parameter of the
+\(i\)-th deleted interval, \(I_{i+1}\) begins at the right boundary parameter,
+and the deleted center parameter lies strictly between them.
+\end{proof}
