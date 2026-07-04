@@ -7,6 +7,29 @@ datum for \((D,C,B)\).  A residual-piece datum consists of a finite index set
 \(K_i\subseteq D.\mathrm{edgeCarrier}(e_i)\), and two distinct endpoints
 \(a_i,b_i\in K_i\).
 
+The datum also certifies the one-dimensional geometry from which these pieces
+come.  For every edge \(e\) it gives an injective continuous parametrization
+\(\gamma_e\colon [0,1]\to\mathbb R^2\) whose image is exactly
+\(D.\mathrm{edgeCarrier}(e)\), whose endpoints are the source and target
+points of the oriented edge, and whose open parameter interval maps exactly
+onto \(D.\mathrm{edgeRelativeInterior}(e)\).  It gives parameters
+\(\sigma_e<\tau_e\) for the source and target control-boundary points of
+the edge, so that
+\(\gamma_e(\sigma_e)=E.\mathrm{sourceBoundaryPoint}(e)\) and
+\(\gamma_e(\tau_e)=E.\mathrm{targetBoundaryPoint}(e)\).
+For every residual piece \(i\), it gives parameters
+\(s_i<t_i\) on the owner edge such that
+\[
+  a_i=\gamma_{e_i}(s_i),\qquad
+  b_i=\gamma_{e_i}(t_i),\qquad
+  K_i=\gamma_{e_i}([s_i,t_i]).
+\]
+These intervals lie between the endpoint cuts:
+\(\sigma_{e_i}\le s_i\) and \(t_i\le\tau_{e_i}\).  If a recorded
+intersection point \(x\in D.\mathrm{edgeRelativeInterior}(e)\) is used as a
+cut on \(e\), the datum records its center parameter \(c_{x,e}\in(0,1)\)
+with \(\gamma_e(c_{x,e})=x\).
+
 For each edge \(e\), the datum gives a nonempty duplicate-free ordered list of
 exactly the indices owned by \(e\).  The first piece in this list has source
 equal to the endpoint-boundary point where the oriented edge leaves its source
@@ -16,8 +39,17 @@ pieces in the list are separated by a recorded intersection disk: the target
 of the preceding piece and the source of the following piece lie on the same
 intersection-control boundary circle for some recorded point of
 \(D.\mathrm{edgeRelativeInterior}(e)\), and these two boundary points are
-distinct.  Conversely, every recorded intersection point lying in
-\(D.\mathrm{edgeRelativeInterior}(e)\) occurs as one such consecutive gap.
+distinct.  In parameter order, if the consecutive pieces have endpoint
+parameters \(t_i\) and \(s_j\), then
+\[
+  t_i<c_{x,e}<s_j.
+\]
+Conversely, every recorded intersection point lying in
+\(D.\mathrm{edgeRelativeInterior}(e)\) occurs as one such consecutive gap
+whose two boundary parameters strictly surround its center parameter.  The
+first source parameter in the ordered list is \(\sigma_e\), the last target
+parameter is \(\tau_e\), and adjacent retained intervals are strictly ordered
+by their endpoint parameters.
 
 Every endpoint \(a_i\) and \(b_i\) lies on a control-boundary circle met by
 the owner edge: either a vertex boundary circle of an endpoint vertex

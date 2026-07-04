@@ -59,4 +59,30 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
       ← edgeBoundaryEndpoints.targetBoundaryPoint_eq e] using huniq
   let ResidualPieceDataType :=
     PolygonalReplacementResidualPieceData G D controlDisks boundaryPoints edgeBoundaryEndpoints
+  have residualPiece_certified_interval_geometry :
+      ∀ residualPieces : ResidualPieceDataType,
+        ∀ i : residualPieces.pieceIndex,
+          residualPieces.sourceParam i < residualPieces.targetParam i ∧
+            residualPieces.source i =
+              residualPieces.edgeParam (residualPieces.owner i)
+                (residualPieces.sourceParam i) ∧
+              residualPieces.target i =
+                residualPieces.edgeParam (residualPieces.owner i)
+                  (residualPieces.targetParam i) ∧
+                residualPieces.originalPiece i =
+                  residualPieces.edgeParam (residualPieces.owner i) ''
+                    Set.Icc (residualPieces.sourceParam i)
+                      (residualPieces.targetParam i) := by
+    intro residualPieces i
+    exact ⟨residualPieces.sourceParam_lt_targetParam i,
+      residualPieces.source_eq_edgeParam i,
+      residualPieces.target_eq_edgeParam i,
+      residualPieces.originalPiece_eq_parameter_interval i⟩
+  have residualPiece_ordered_consecutive_gaps :
+      ∀ residualPieces : ResidualPieceDataType,
+        ∀ e n (hn : n + 1 < (residualPieces.edgePieceOrder e).length),
+          residualPieces.targetParam ((residualPieces.edgePieceOrder e)[n]) <
+            residualPieces.sourceParam ((residualPieces.edgePieceOrder e)[n + 1]) := by
+    intro residualPieces e n hn
+    exact residualPieces.edgePieceOrder_consecutive_param_order e n hn
   sorry
