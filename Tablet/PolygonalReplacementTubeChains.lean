@@ -21,6 +21,7 @@ import Tablet.PolygonalReplacementResidualIntervalPieceControlComplement
 import Tablet.PolygonalReplacementResidualIntervalPieceBoundaryFields
 import Tablet.PolygonalReplacementResidualIntervalPieceEndpointBoundaryAlternatives
 import Tablet.PolygonalReplacementResidualIntervalPieceVertexAttachment
+import Tablet.PolygonalReplacementResidualIntervalPieceIntersectionAttachment
 
 open Classical
 noncomputable section
@@ -489,4 +490,27 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
       residualPiece_edgePieceOrder_first_source_boundary
       residualPiece_edgePieceOrder_last_target_boundary
       residualPiece_edgePieceOrder_consecutive_intersection
+  have residualPiece_basic_intersection_boundary_attached :
+      ∀ ⦃x : {p // p ∈ D.intersectionPoints}⦄ ⦃e p⦄,
+        x.1 ∈ D.edgeRelativeInterior e →
+          p ∈ Metric.sphere x.1 (controlDisks.intersectionRadius x) →
+            p ∈ D.edgeCarrier e →
+              ∃! i : residualPieceBasic.pieceIndex,
+                residualPieceBasic.owner i = e ∧
+                  (residualPieceBasic.source i = p ∨
+                    residualPieceBasic.target i = p) :=
+    PolygonalReplacementResidualIntervalPieceIntersectionAttachment G D
+      controlDisks boundaryPoints edgeBoundaryEndpoints edgeParam
+      sourceBoundaryParam targetBoundaryParam intersectionCenterParam
+      intersectionLeftParam intersectionRightParam intersection_cut_boundary
+      intersection_cut_boundary_exhaustive residualPieceSkeleton
+      residualPieceBasic residualPieceBasicToSkeleton
+      residualPieceBasic_owner_eq_skeleton
+      residualPieceBasic_sourceParam_eq_skeleton
+      residualPieceBasic_targetParam_eq_skeleton
+      residualPieceBasic_source_eq_skeleton
+      residualPieceBasic_target_eq_skeleton
+      residualPieceBasic_edgePieceOrder_eq_skeleton
+      residualPiece_edgePieceOrder_first_source_boundary
+      residualPiece_edgePieceOrder_last_target_boundary
   sorry

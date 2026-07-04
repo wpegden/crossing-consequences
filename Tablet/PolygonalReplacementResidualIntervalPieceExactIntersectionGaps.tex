@@ -1,0 +1,68 @@
+\begin{helper}[Exact intersection gaps for certified residual interval pieces]
+Fix a finite geometric-arc drawing \(D\), control disks, boundary-point data,
+edge endpoint data, edge parametrizations, boundary parameters, and
+intersection cut parameters as in the residual-piece construction.  Let
+\(S\) be the residual-piece skeleton and let \(B\) be a basic residual
+interval-piece datum certified to come from \(S\): an equivalence of piece
+indices carries the owners, source parameters, target parameters, sources,
+targets, and per-edge ordered piece lists of \(B\) to the corresponding
+skeleton data.
+
+Then the exact cut-gap identities hold.  For every consecutive pair of
+pieces in \(B.\mathrm{edgePieceOrder}(e)\), say in positions \(n\) and
+\(n+1\), the \(n\)-th entry of \(S.\mathrm{cutList}(e)\) is an intersection
+point \(x\) on the relative interior of \(e\), the target of the \(n\)-th
+piece is the edge parametrization at the left cut parameter of \(x\), and
+the source of the \((n+1)\)-st piece is the edge parametrization at the
+right cut parameter of \(x\).  The corresponding target and source
+parameters of \(B\) are exactly those left and right cut parameters, and the
+left parameter is before the center parameter while the center parameter is
+before the right parameter.
+
+Conversely, for every listed intersection point \(x\) on an edge \(e\), the
+cut-list entry \((x,e)\) occurs at some index \(n\), and the same exact
+identities hold for the consecutive \(B\)-pieces in positions \(n\) and
+\(n+1\).
+\end{helper}
+\begin{proof}
+The proof is the exact form of the boundary bookkeeping implicit in
+\noderef{PolygonalReplacementResidualIntervalPieceBoundaryFields}.  We use
+the skeleton structure of
+\noderef{PolygonalReplacementResidualPieceSkeletonData} and the certified
+comparison between \(B\) and \(S\).
+
+First consider a consecutive pair in \(B.\mathrm{edgePieceOrder}(e)\), in
+positions \(n\) and \(n+1\).  The certified list equation identifies their
+images under the index equivalence with the \(n\)-th and \((n+1)\)-st
+pieces in \(S.\mathrm{edgePieceOrder}(e)\).  Since the skeleton edge-piece
+list has the same length as the retained-interval list, and the retained
+interval list has length one more than the cut list, the inequality
+\(n+1<\#B.\mathrm{edgePieceOrder}(e)\) implies
+\(n<\#S.\mathrm{cutList}(e)\).  Let \(c\) be this \(n\)-th cut-list entry.
+It is, by definition of the cut-list type, a listed intersection point whose
+center lies in \(D.\mathrm{edgeRelativeInterior}(e)\).
+
+The skeleton matching field says that the \(n\)-th skeleton piece is
+represented by the \(n\)-th retained interval, and the \((n+1)\)-st skeleton
+piece by the \((n+1)\)-st retained interval.  The retained-interval cut-gap
+field of \(\noderef{PolygonalReplacementResidualPieceSkeletonData}\) says
+exactly that the \(n\)-th retained interval ends at the left cut parameter
+of \(c\), the next retained interval begins at the right cut parameter of
+\(c\), and the center parameter of \(c\) lies strictly between these two cut
+parameters.  Transporting these two endpoint parameter equalities back
+through the certified \(B\)-to-\(S\) equivalence gives the asserted
+equalities for \(B.\mathrm{targetParam}\) and
+\(B.\mathrm{sourceParam}\).  Transporting the certified source and target
+point equations gives the two point identities with the original edge
+parametrization.
+
+Conversely, fix an intersection point \(x\) in the relative interior of
+edge \(e\).  The cut-list coverage field of
+\noderef{PolygonalReplacementResidualPieceSkeletonData} states that the
+cut-list entry \((x,e)\) occurs in \(S.\mathrm{cutList}(e)\); choose its
+index \(n\).  The same length calculation gives
+\(n+1<\#B.\mathrm{edgePieceOrder}(e)\).  Applying the preceding retained
+interval/cut-gap argument at this chosen occurrence, and rewriting the
+chosen cut-list entry as \((x,e)\), gives the stated exact point,
+parameter, and strict-order identities.
+\end{proof}

@@ -1,0 +1,90 @@
+\begin{helper}[Residual pieces attach uniquely to intersection boundary points]
+Let \(G\) be a finite simple graph, \(D\) a geometric-arc drawing, and fix
+control disks, boundary-point data, edge endpoint data, edge
+parametrizations, boundary parameters, and intersection cut parameters from
+the residual-piece construction.  Let \(S\) be the residual-piece skeleton
+and let \(B\) be a certified basic residual interval-piece datum coming from
+\(S\).  Assume also the already-certified first-source and last-target
+vertex boundary fields for \(B\), and the two-point exhaustion of each
+intersection boundary circle along an edge.
+
+Then every point \(p\) at which an edge carrier \(D_e\) meets the boundary
+circle of an intersection disk centered at \(x\in
+D.\mathrm{edgeRelativeInterior}(e)\) is attached to a unique residual
+endpoint owned by \(e\): there is a unique piece \(i\) such that
+\[
+  B.\mathrm{owner}(i)=e,\qquad
+  B.\mathrm{source}(i)=p \quad\hbox{or}\quad B.\mathrm{target}(i)=p .
+\]
+\end{helper}
+\begin{proof}
+By the boundary exhaustion supplied by
+\noderef{PolygonalReplacementIntersectionDiskCutOrder}, a point
+\(p\in D_e\cap\partial B_x\) is one of the two cut points on that branch:
+either the edge parametrization at the left cut parameter of \(x\), or the
+edge parametrization at the right cut parameter of \(x\).
+
+Use \(\noderef{PolygonalReplacementResidualIntervalPieceExactIntersectionGaps}\)
+for the exact placement of these cut points among the certified residual
+pieces.  For the fixed \(x\) and \(e\), this gives an index \(n\) such that
+the target of the \(n\)-th residual piece in
+\(B.\mathrm{edgePieceOrder}(e)\) is exactly the left cut point, and the
+source of the \((n+1)\)-st residual piece is exactly the right cut point.
+Both pieces are owned by \(e\), by the owner/list field in
+\noderef{PolygonalReplacementResidualIntervalPieceBasicData}.  Thus the
+\(n\)-th piece gives existence in the left-cut case, and the
+\((n+1)\)-st piece gives existence in the right-cut case.
+
+It remains to prove uniqueness.  Let \(j\) be any residual piece owned by
+\(e\) whose source or target is the given point \(p\).  Since \(j\) is owned
+by \(e\), the owner/list equivalence in
+\noderef{PolygonalReplacementResidualIntervalPieceBasicData} places \(j\)
+at some index \(k\) in \(B.\mathrm{edgePieceOrder}(e)\).
+
+Suppose first that \(p\) is the left cut point of \(x\).  If
+\(B.\mathrm{source}(j)=p\) and \(k=0\), then the first-source boundary field
+puts this source endpoint on the source vertex control boundary, while
+\(p\) lies on the intersection control boundary of \(x\).  This contradicts
+the vertex/intersection closed-disk disjointness in
+\noderef{PolygonalReplacementControlDiskData}.  If
+\(B.\mathrm{source}(j)=p\) and \(k>0\), then \(j\) is the successor in the
+gap between positions \(k-1\) and \(k\).  The exact-gap lemma identifies its
+source with the right cut point of the corresponding cut-list entry.  If
+that cut-list entry had a different center from \(x\), the point \(p\) would
+lie on two disjoint intersection closed disks, again contradicting
+\noderef{PolygonalReplacementControlDiskData}.  Hence it has center \(x\),
+but then \(p\) would be both the left and right cut point for the same
+branch, contradicting the distinctness of the two cut points from
+\noderef{PolygonalReplacementIntersectionDiskCutOrder}.  Thus no source
+endpoint can attach to the left cut point.
+
+Still in the left-cut case, suppose \(B.\mathrm{target}(j)=p\).  If \(j\)
+is the last piece on \(e\), the last-target boundary field puts the same
+point on the target vertex control boundary, contradicting
+vertex/intersection disjointness.  Otherwise \(j\) is the first piece in a
+consecutive gap.  The exact-gap lemma identifies its target with the left
+cut point of the corresponding cut-list entry.  If that entry had a
+different center from \(x\), intersection/intersection disk disjointness
+would be violated.  Therefore the entry is the cut-list entry for \(x\).
+The cut list is nodup by
+\noderef{PolygonalReplacementResidualPieceSkeletonData}, so its index is
+the same \(n\) chosen above.  Hence \(j\) is exactly the \(n\)-th residual
+piece.
+
+The right-cut case is symmetric.  If \(B.\mathrm{source}(j)=p\), then
+\(k=0\) contradicts vertex/intersection disjointness, while \(k>0\) makes
+\(j\) the successor in a consecutive gap.  The exact-gap lemma identifies
+that source with the right cut point of the corresponding cut-list entry;
+intersection/intersection disk disjointness forces the entry to be the one
+centered at \(x\), and cut-list nodup forces its index to be \(n\).  Thus
+\(j\) is the \((n+1)\)-st piece.  If instead
+\(B.\mathrm{target}(j)=p\), then the last-piece case contradicts
+vertex/intersection disjointness, and the non-last case identifies the
+target with a left cut point.  Either the center is different from \(x\),
+contradicting intersection/intersection disk disjointness, or the center is
+\(x\), contradicting the distinctness of the left and right cut points.
+
+In every case, the attaching residual piece is uniquely determined: the
+left cut point attaches only to the preceding piece, and the right cut point
+attaches only to the following piece.
+\end{proof}
