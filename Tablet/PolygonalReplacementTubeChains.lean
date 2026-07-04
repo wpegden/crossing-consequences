@@ -23,6 +23,8 @@ import Tablet.PolygonalReplacementSourceEndpointControlDiskNeighborhood
 import Tablet.PolygonalReplacementCircularSourceEndpointChordControlFromHalfspace
 import Tablet.PolygonalReplacementCircularSourceRetainedPoint
 import Tablet.PolygonalReplacementCircularSourceEndpointCenterOrder
+import Tablet.PolygonalReplacementCircularSourceRetainedHalfspacePoint
+import Tablet.PolygonalReplacementCircularSourceEndpointChordControl
 
 open Classical
 noncomputable section
@@ -352,6 +354,13 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
   have circular_source_retained_point :=
     PolygonalReplacementCircularSourceRetainedPoint G D controlDisks
       boundaryPoints edgeBoundaryEndpoints residualPieceData
+  have circular_source_retained_halfspace_point :=
+    PolygonalReplacementCircularSourceRetainedHalfspacePoint G D controlDisks
+      boundaryPoints edgeBoundaryEndpoints residualPieceData
+  have circular_source_endpoint_chord_control :=
+    PolygonalReplacementCircularSourceEndpointChordControl G D controlDisks
+      boundaryPoints edgeBoundaryEndpoints residualPieceData tube tube_open
+      originalPiece_subset_tube
   have circular_endpoint_supporting_halfspace :
       ∀ {c a b : EuclideanSpace ℝ (Fin 2)} {r : ℝ},
         0 ≤ r →

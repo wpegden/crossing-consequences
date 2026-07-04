@@ -123,7 +123,9 @@
 | PolygonalReplacementCircularEndpointSupportingHalfspace | proof | Supporting halfspace control for a circular endpoint chord | closed |
 | PolygonalReplacementCircularResidualPieceCircleData | proof | Circular residual pieces lie on the displayed circle | closed |
 | PolygonalReplacementCircularSourceEndpointCenterOrder | proof | Source endpoint center order on a circular residual piece | closed |
+| PolygonalReplacementCircularSourceEndpointChordControl | proof | Source endpoint chord control for a circular residual piece | closed |
 | PolygonalReplacementCircularSourceEndpointChordControlFromHalfspace | proof | Source endpoint chord control from a retained-side halfspace point | closed |
+| PolygonalReplacementCircularSourceRetainedHalfspacePoint | proof | Source retained halfspace point on a circular residual piece | closed |
 | PolygonalReplacementCircularSourceRetainedPoint | proof | Nearby retained points after a circular source endpoint | closed |
 | PolygonalReplacementControlCenterDisks | proof | Pairwise disjoint disks around control centers | closed |
 | PolygonalReplacementControlDiskData | definition | Control disks for a geometric-arc drawing | closed |
@@ -206,4 +208,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 152/201 closed
+**Summary:** 154/203 closed
