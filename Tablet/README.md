@@ -131,6 +131,7 @@
 | PolygonalReplacementEndpointDeletedIntervals | proof | Endpoint deleted intervals | closed |
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | closed |
 | PolygonalReplacementIntersectionCenterEndpointParamOrder | proof | Intersection-center parameters lie between endpoint cuts | closed |
+| PolygonalReplacementIntersectionCutOpenBallIff | proof | Open intersection-disk parameters are exactly the cut interval | closed |
 | PolygonalReplacementIntersectionDiskCutOrder | proof | Ordered intersection-disk cuts on an oriented edge | closed |
 | PolygonalReplacementLocalDiskFillingData | definition | Local disk filling data for polygonal replacement | closed |
 | PolygonalReplacementLocalDiskFillings | proof | Local fillings inside the control disks | open |
@@ -180,4 +181,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 126/175 closed
+**Summary:** 127/176 closed

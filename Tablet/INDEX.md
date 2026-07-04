@@ -129,6 +129,7 @@
 | PolygonalReplacementEndpointDeletedIntervals | helper | proof | closed | - | Endpoint deleted intervals | PolygonalReplacementEndpointBoundaryParamOrder |
 | PolygonalReplacementForGeometricArcs | lemma | proof | closed | - | Polygonal replacement for finite geometric-arc drawings | CrossingInjectionIntoBranchPairs, EndpointFixedPolygonalDiskFilling, GeometricArcDrawing, PolygonalReplacementControlDisks, PolygonalReplacementCrossingNumberFromLocalSum, PolygonalReplacementEdgeAssemblies, PolygonalReplacementLocalDiskFillings, PolygonalReplacementOrdinaryDrawingFromAssemblies, PolygonalReplacementTubeChains |
 | PolygonalReplacementIntersectionCenterEndpointParamOrder | helper | proof | closed | - | Intersection-center parameters lie between endpoint cuts | PolygonalReplacementEndpointBoundaryParamOrder |
+| PolygonalReplacementIntersectionCutOpenBallIff | helper | proof | closed | - | Open intersection-disk parameters are exactly the cut interval | PolygonalReplacementIntersectionDiskCutOrder |
 | PolygonalReplacementIntersectionDiskCutOrder | helper | proof | closed | - | Ordered intersection-disk cuts on an oriented edge | PolygonalReplacementEdgeBoundaryEndpointData |
 | PolygonalReplacementLocalDiskFillingData | definition | definition | closed | - | Local disk filling data for polygonal replacement | PolygonalReplacementTubeChainData |
 | PolygonalReplacementLocalDiskFillings | helper | proof | open | - | Local fillings inside the control disks | EndpointFixedPolygonalDiskFilling, PolygonalReplacementLocalDiskFillingData |
@@ -142,7 +143,7 @@
 | PolygonalReplacementRetainedParameterIntervals | helper | proof | closed | - | Retained intervals from an ordered cut list | Preamble |
 | PolygonalReplacementStraightSegmentDisjointCutOrder | helper | proof | closed | - | Ordered cuts made by disjoint disks on a straight segment | Preamble |
 | PolygonalReplacementTubeChainData | definition | definition | closed | - | Tube-chain data outside the control disks | PolygonalArc, PolygonalReplacementControlDiskData |
-| PolygonalReplacementTubeChains | helper | proof | open | - | Polygonal tube chains outside the control disks | GeometricArcCarrierCompact, PolygonalReplacementBoundaryPointDataExists, PolygonalReplacementBoundaryPointParametersExist, PolygonalReplacementEdgeBoundaryEndpointDataExists, PolygonalReplacementEndpointBoundaryParamOrder, PolygonalReplacementEndpointDeletedIntervals, PolygonalReplacementIntersectionCenterEndpointParamOrder, PolygonalReplacementIntersectionDiskCutOrder, PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint, PolygonalReplacementPerEdgeCutSequence, PolygonalReplacementResidualPieceData, PolygonalReplacementResidualPieceSkeleton, PolygonalReplacementRetainedParameterIntervals, PolygonalReplacementStraightSegmentDisjointCutOrder, PolygonalReplacementTubeChainData |
+| PolygonalReplacementTubeChains | helper | proof | open | - | Polygonal tube chains outside the control disks | GeometricArcCarrierCompact, PolygonalReplacementBoundaryPointDataExists, PolygonalReplacementBoundaryPointParametersExist, PolygonalReplacementEdgeBoundaryEndpointDataExists, PolygonalReplacementEndpointBoundaryParamOrder, PolygonalReplacementEndpointDeletedIntervals, PolygonalReplacementIntersectionCenterEndpointParamOrder, PolygonalReplacementIntersectionCutOpenBallIff, PolygonalReplacementIntersectionDiskCutOrder, PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint, PolygonalReplacementPerEdgeCutSequence, PolygonalReplacementResidualPieceData, PolygonalReplacementResidualPieceSkeleton, PolygonalReplacementRetainedParameterIntervals, PolygonalReplacementStraightSegmentDisjointCutOrder, PolygonalReplacementTubeChainData |
 | PolygonalSideStrips | definition | definition | closed | - | - | PolygonalArc |
 | PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
 | PositiveSeparation | lemma | proof | closed | - | - | Preamble |
@@ -179,4 +180,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 175 nodes | **Closed:** 126 | **Open:** 49
+**Total:** 176 nodes | **Closed:** 127 | **Open:** 49

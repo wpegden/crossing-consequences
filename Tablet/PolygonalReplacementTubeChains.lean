@@ -10,6 +10,7 @@ import Tablet.PolygonalReplacementEndpointBoundaryParamOrder
 import Tablet.PolygonalReplacementEndpointDeletedIntervals
 import Tablet.PolygonalReplacementIntersectionCenterEndpointParamOrder
 import Tablet.PolygonalReplacementIntersectionDiskCutOrder
+import Tablet.PolygonalReplacementIntersectionCutOpenBallIff
 import Tablet.PolygonalReplacementPerEdgeCutSequence
 import Tablet.PolygonalReplacementRetainedParameterIntervals
 import Tablet.PolygonalReplacementResidualPieceSkeleton
@@ -203,6 +204,42 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
       intersectionCenterParam_eq intersectionCenterParam_between_endpoint_params
       intersectionLeftParam intersectionRightParam intersection_cut_order
       intersection_cut_closedDisk intersection_cut_ordered_by_centers
+  have source_lt_intersectionLeft :
+      ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset}
+        (hx : x.1 ∈ D.edgeRelativeInterior e),
+          sourceBoundaryParam e < intersectionLeftParam hx := by
+    intro x e hx
+    rcases perEdge_cut_sequences e with
+      ⟨cuts, _cuts_nodup, cuts_mem, _center_strict, hsource_left,
+        _hcut_order, _hright_target, _hconsec⟩
+    exact hsource_left ⟨x, hx⟩ (cuts_mem ⟨x, hx⟩)
+  have intersectionRight_lt_target :
+      ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset}
+        (hx : x.1 ∈ D.edgeRelativeInterior e),
+          intersectionRightParam hx < targetBoundaryParam e := by
+    intro x e hx
+    rcases perEdge_cut_sequences e with
+      ⟨cuts, _cuts_nodup, cuts_mem, _center_strict, _hsource_left,
+        _hcut_order, hright_target, _hconsec⟩
+    exact hright_target ⟨x, hx⟩ (cuts_mem ⟨x, hx⟩)
+  have intersection_open_ball_iff_cut_interval :
+      ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset}
+        (hx : x.1 ∈ D.edgeRelativeInterior e)
+        (u : Set.Icc (0 : ℝ) 1),
+          sourceBoundaryParam e ≤ u →
+            u ≤ targetBoundaryParam e →
+              (edgeParam e u ∈
+                  Metric.ball x.1 (controlDisks.intersectionRadius x) ↔
+                intersectionLeftParam hx < u ∧
+                  u < intersectionRightParam hx) :=
+    PolygonalReplacementIntersectionCutOpenBallIff G D controlDisks
+      boundaryPoints edgeBoundaryEndpoints edgeParam edgeParam_spec
+      sourceBoundaryParam targetBoundaryParam sourceBoundaryParam_eq
+      targetBoundaryParam_eq intersectionCenterParam
+      intersectionLeftParam intersectionRightParam intersection_cut_order
+      intersection_cut_boundary intersection_cut_boundary_exhaustive
+      intersection_cut_closedDisk
+      source_lt_intersectionLeft intersectionRight_lt_target
   have retained_parameter_intervals :
       ∀ e : G.edgeFinset,
         ∃ cuts : List {x : {p // p ∈ D.intersectionPoints} //

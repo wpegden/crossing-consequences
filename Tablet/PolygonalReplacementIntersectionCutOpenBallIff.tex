@@ -1,0 +1,67 @@
+\begin{helper}[Open intersection-disk parameters are exactly the cut interval]
+Fix a finite geometric-arc drawing \(D\), a control-disk datum \(C\), boundary
+point data, edge endpoint-boundary data, an injective continuous oriented edge
+parametrization \(\gamma_e\), endpoint boundary parameters \(s_e,t_e\), and
+ordered intersection cut parameters
+\(\ell_{x,e}<c_{x,e}<r_{x,e}\) for every recorded intersection point \(x\)
+lying in the relative interior of \(e\).  Assume the endpoint parameters map to
+the endpoint-boundary points, assume the cut endpoints are the only points
+where the branch \(\gamma_e\) meets the boundary circle of the intersection
+disk about \(x\), assume the closed parameter interval
+\([\ell_{x,e},r_{x,e}]\) maps into that closed disk, and assume
+\[
+  s_e<\ell_{x,e}<c_{x,e}<r_{x,e}<t_e .
+\]
+Then for every parameter \(u\in[s_e,t_e]\),
+\[
+  \gamma_e(u)\in B(x,\rho_x)
+  \quad\Longleftrightarrow\quad
+  \ell_{x,e}<u<r_{x,e}.
+\]
+\end{helper}
+\begin{proof}
+We prove the two implications separately.
+
+First suppose \(\gamma_e(u)\) lies in the open disk \(B(x,\rho_x)\).  Let
+\(f(z)=\operatorname{dist}(\gamma_e(z),x)\).  The source boundary point
+\(\gamma_e(s_e)\) lies on the source vertex control circle, hence in the
+closed source vertex disk by \(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\).
+Since vertex closed disks are disjoint from intersection closed disks by
+\(\noderef{PolygonalReplacementControlDiskData}\), \(\gamma_e(s_e)\) is not in
+the closed disk about \(x\).  Thus \(f(s_e)>\rho_x\).  If \(u\le
+\ell_{x,e}\) and \(u\ne\ell_{x,e}\), continuity of \(f\) on the interval from
+\(s_e\) to \(u\), supplied by the parametrization data, gives a parameter
+\(w\) with \(s_e\le w\le u<\ell_{x,e}\) and
+\(f(w)=\rho_x\).  Thus \(\gamma_e(w)\) lies on the boundary circle of the
+intersection disk and in the carrier of \(e\).  The boundary-exhaustiveness
+hypothesis from \(\noderef{PolygonalReplacementIntersectionDiskCutOrder}\) says
+that \(\gamma_e(w)\) must be \(\gamma_e(\ell_{x,e})\) or
+\(\gamma_e(r_{x,e})\).  Injectivity of \(\gamma_e\) then gives
+\(w=\ell_{x,e}\) or \(w=r_{x,e}\), and both alternatives contradict
+\(w<\ell_{x,e}<r_{x,e}\).  If \(u=\ell_{x,e}\), then
+\(\gamma_e(u)\) is on the boundary circle, not in the open disk.  Hence
+\(\ell_{x,e}<u\).
+
+The same argument at the target side gives \(u<r_{x,e}\).  Indeed
+\(\gamma_e(t_e)\) lies in the closed target vertex disk by
+\(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\), so disjointness of
+vertex and intersection closed disks from
+\(\noderef{PolygonalReplacementControlDiskData}\) puts it outside the closed
+intersection disk about \(x\).  If \(r_{x,e}\le u\), with equality again
+excluded because \(r_{x,e}\) is a boundary parameter, the intermediate value
+theorem on the interval from \(u\) to \(t_e\) produces a boundary parameter
+\(w\) with \(r_{x,e}<u\le w\).  Boundary exhaustiveness from
+\(\noderef{PolygonalReplacementIntersectionDiskCutOrder}\) and injectivity
+force \(w=\ell_{x,e}\) or \(w=r_{x,e}\), impossible because
+\(\ell_{x,e}<r_{x,e}<w\).  Thus \(u<r_{x,e}\).
+
+Conversely assume \(\ell_{x,e}<u<r_{x,e}\).  The closed-disk cut-containment
+hypothesis from \(\noderef{PolygonalReplacementIntersectionDiskCutOrder}\) puts
+\(\gamma_e(u)\) in the closed disk about \(x\).  If it were not in the open
+disk, then its distance from \(x\) would equal \(\rho_x\), so it would lie on
+the boundary circle.  Boundary exhaustiveness says that this boundary point is
+one of the two cut-boundary points
+\(\gamma_e(\ell_{x,e})\) and \(\gamma_e(r_{x,e})\).  Injectivity of
+\(\gamma_e\) would then force \(u=\ell_{x,e}\) or \(u=r_{x,e}\), contradicting
+the strict inequalities.  Therefore \(\gamma_e(u)\in B(x,\rho_x)\).
+\end{proof}
