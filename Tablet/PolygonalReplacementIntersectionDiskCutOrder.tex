@@ -1,0 +1,93 @@
+\begin{helper}[Ordered intersection-disk cuts on an oriented edge]
+Fix a geometric-arc drawing \(D\), a control-disk datum \(C\), a
+boundary-point datum \(B\), and an edge-endpoint datum \(E\).  Suppose each
+oriented edge \(e\) is parametrized injectively by
+\(\gamma_e:[0,1]\to D.\mathrm{edgeCarrier}(e)\), and suppose the source and
+target vertex-boundary parameters have already been chosen.  Suppose also that
+for every recorded intersection point \(x\in D.\mathrm{edgeRelativeInterior}(e)\)
+the center parameter \(c_{x,e}\) is chosen and lies strictly between the source
+and target vertex-boundary parameters.
+
+Then for every such pair \((x,e)\) there are two intersection-boundary
+parameters
+\[
+  \ell_{x,e}<c_{x,e}<r_{x,e}
+\]
+whose images lie on the sphere
+\(\partial B(x,C.\mathrm{intersectionRadius}(x))\) and on the carrier of
+\(e\).  These two images are precisely the two points where that boundary
+sphere meets \(D.\mathrm{edgeCarrier}(e)\).  Moreover every parameter between
+\(\ell_{x,e}\) and \(r_{x,e}\) maps into the corresponding closed intersection
+disk.  Finally, if \(x\ne y\) are two recorded intersection points on the same
+oriented edge and \(c_{x,e}<c_{y,e}\), then
+\[
+  r_{x,e}<\ell_{y,e}.
+\]
+\end{helper}
+\begin{proof}
+For a fixed \(x\in D.\mathrm{edgeRelativeInterior}(e)\), let \(c=c_{x,e}\).
+The boundary-point datum \(B\) supplies two named points where the
+intersection-control circle centered at \(x\) meets the carrier of \(e\), and
+it says that every point of that sphere on the carrier is one of these two.
+By the assumed uniqueness of edge parameters for boundary points, these two
+points have unique parameters on the injective parametrization
+\(\gamma_e\).  Call these raw parameters \(a\) and \(b\).
+
+We first show that one of \(a,b\) lies before \(c\) and the other lies after
+\(c\).  Let \(\sigma_e\) be the source vertex-boundary parameter and
+\(\tau_e\) the target vertex-boundary parameter.  By hypothesis
+\(\sigma_e<c<\tau_e\).  The point \(\gamma_e(c)\) is \(x\), hence it lies in
+the open intersection disk centered at \(x\).  The point
+\(\gamma_e(\sigma_e)\) lies on the source vertex control circle.  Since closed
+vertex disks are disjoint from closed intersection disks by
+\(\noderef{PolygonalReplacementControlDiskData}\), this source-boundary point
+is outside the closed intersection disk centered at \(x\).  Apply the
+intermediate value theorem to
+\[
+  t\longmapsto \operatorname{dist}(\gamma_e(t),x)
+\]
+on the interval \([\sigma_e,c]\).  The value at \(c\) is \(0\), while the
+value at \(\sigma_e\) is strictly larger than the intersection radius, so
+there is a parameter \(u<c\) whose image is on the intersection-control
+sphere.  Since all such sphere-carrier points are the two named boundary
+points, injectivity of \(\gamma_e\) forces \(u=a\) or \(u=b\).
+
+The same argument on \([c,\tau_e]\), using the target vertex disk and its
+closed-disjointness from the intersection disk centered at \(x\), gives a
+parameter \(v>c\) whose image is again one of the two named boundary points.
+The same raw parameter cannot occur on both sides of \(c\).  Therefore, after
+possibly swapping the names, we obtain ordered parameters
+\(\ell_{x,e}<c<r_{x,e}\).  Their images are the two named boundary points, so
+they lie on the required sphere and carrier; the named boundary points are
+distinct, hence the two images are distinct.  The statement that every
+sphere-carrier point is one of these two images is exactly the corresponding
+field of \(B\), rewritten through the chosen parameters.
+
+Next prove closed-disk containment between \(\ell=\ell_{x,e}\) and
+\(r=r_{x,e}\).  Suppose \(u\in[\ell,r]\) and
+\(\gamma_e(u)\) is outside the closed intersection disk centered at \(x\).
+If \(u\le c\), then the distance from \(\gamma_e(u)\) to \(x\) is strictly
+larger than the radius, while the distance at \(c\) is \(0\).  The
+intermediate value theorem on \([u,c]\) gives a sphere parameter between
+\(u\) and \(c\).  It cannot be \(\ell\), because either \(u=\ell\) would
+already put \(\gamma_e(u)\) on the sphere rather than outside the closed disk,
+or \(u>\ell\); and it cannot be \(r\), since it lies before \(c<r\).  This
+contradicts the fact that the only sphere-carrier points are the two endpoint
+images.  The case \(c\le u\) is symmetric, using the interval \([c,u]\), and
+again produces an impossible third sphere parameter.  Hence every
+\(\gamma_e(u)\) with \(\ell\le u\le r\) lies in the closed disk.
+
+Finally let \(x\ne y\) be two recorded intersection points on the same edge,
+with \(c_x<c_y\).  Suppose, for contradiction, that \(r_x\ge \ell_y\).  Put
+\[
+  w=\max(\ell_y,c_x).
+\]
+Then \(w\) lies between \(\ell_x\) and \(r_x\), because
+\(\ell_x<c_x<r_x\) and \(\ell_y\le r_x\).  It also lies between
+\(\ell_y\) and \(r_y\), because \(\ell_y<c_y<r_y\) and \(c_x<c_y<r_y\).
+By the closed-disk containment just proved, \(\gamma_e(w)\) lies in both
+closed intersection disks, the one centered at \(x\) and the one centered at
+\(y\).  This contradicts the closed-disjointness of distinct intersection
+control disks in \(\noderef{PolygonalReplacementControlDiskData}\).  Therefore
+\(r_x<\ell_y\).
+\end{proof}

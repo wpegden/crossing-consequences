@@ -8,6 +8,7 @@ import Tablet.PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint
 import Tablet.PolygonalReplacementStraightSegmentDisjointCutOrder
 import Tablet.PolygonalReplacementEndpointBoundaryParamOrder
 import Tablet.PolygonalReplacementIntersectionCenterEndpointParamOrder
+import Tablet.PolygonalReplacementIntersectionDiskCutOrder
 
 open Classical
 noncomputable section
@@ -33,8 +34,6 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
                   p ∉ Metric.ball x.1 (controlDisks.intersectionRadius x)) →
                   False :=
     PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint G D controlDisks
-  have straightSegment_disjoint_cut_order :=
-    @PolygonalReplacementStraightSegmentDisjointCutOrder
   obtain ⟨boundaryPoints⟩ :=
     PolygonalReplacementBoundaryPointDataExists G D controlDisks
   obtain ⟨edgeParam, edgeParam_spec, boundaryPoint_parameter_unique⟩ :=
@@ -127,6 +126,15 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
           sourceBoundaryParam e < intersectionCenterParam hx ∧
             intersectionCenterParam hx < targetBoundaryParam e :=
     endpointAndCenterParam_order.2
+  obtain ⟨intersectionLeftParam, intersectionRightParam,
+      intersection_cut_order, intersection_cut_boundary,
+      intersection_cut_boundary_exhaustive, intersection_cut_closedDisk,
+      intersection_cut_ordered_by_centers⟩ :=
+    PolygonalReplacementIntersectionDiskCutOrder G D controlDisks boundaryPoints
+      edgeBoundaryEndpoints edgeParam edgeParam_spec boundaryPoint_parameter_unique
+      sourceBoundaryParam targetBoundaryParam sourceBoundaryParam_eq
+      targetBoundaryParam_eq intersectionCenterParam intersectionCenterParam_eq
+      intersectionCenterParam_between_endpoint_params
   let ResidualPieceDataType :=
     PolygonalReplacementResidualPieceData G D controlDisks boundaryPoints edgeBoundaryEndpoints
   have residualPiece_certified_interval_geometry :

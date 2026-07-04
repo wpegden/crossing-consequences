@@ -130,6 +130,7 @@
 | PolygonalReplacementEndpointBoundaryParamOrder | proof | Endpoint control-boundary parameters are ordered | closed |
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | closed |
 | PolygonalReplacementIntersectionCenterEndpointParamOrder | proof | Intersection-center parameters lie between endpoint cuts | closed |
+| PolygonalReplacementIntersectionDiskCutOrder | proof | Ordered intersection-disk cuts on an oriented edge | closed |
 | PolygonalReplacementLocalDiskFillingData | definition | Local disk filling data for polygonal replacement | closed |
 | PolygonalReplacementLocalDiskFillings | proof | Local fillings inside the control disks | open |
 | PolygonalReplacementLocalPieceLists | proof | Finite local replacement piece lists | closed |
@@ -174,4 +175,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 120/169 closed
+**Summary:** 121/170 closed
