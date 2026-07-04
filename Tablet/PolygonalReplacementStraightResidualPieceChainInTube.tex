@@ -1,0 +1,84 @@
+\begin{helper}[Straight residual pieces have tube-contained chains]
+Let \(G\) be a finite simple graph, \(D\) a geometric-arc drawing of \(G\),
+and \(C\) a control-disk datum.  Fix boundary-point data, oriented
+edge-boundary endpoint data, and a residual-piece datum \(R\).  Let
+\((T_i)\) be a family of open tubes with
+\(R.\mathrm{originalPiece}(i)\subseteq T_i\).  If the owner edge of a
+residual piece \(i\) is in the straight-segment case of \(D\), then there is
+a polygonal arc \(\Gamma\) such that
+\[
+  \Gamma.\mathrm{source}=R.\mathrm{source}(i),\qquad
+  \Gamma.\mathrm{target}=R.\mathrm{target}(i),\qquad
+  |\Gamma|\subseteq T_i.
+\]
+Its relative interior is disjoint from every open vertex-control disk and
+from every open intersection-control disk.  Moreover, if \(|\Gamma|\) meets
+any closed vertex-control disk or closed intersection-control disk, then the
+meeting point is one of the two endpoints
+\(R.\mathrm{source}(i)\) or \(R.\mathrm{target}(i)\), and that endpoint lies
+on the corresponding control-boundary circle.
+\end{helper}
+\begin{proof}
+By \(\noderef{PolygonalReplacementStraightResidualPieceSegment}\), the
+straight-case hypothesis implies
+\[
+  R.\mathrm{originalPiece}(i)
+    =[R.\mathrm{source}(i),R.\mathrm{target}(i)].
+\]
+The residual-piece datum \(\noderef{PolygonalReplacementResidualPieceData}\)
+also states that the two endpoints are distinct.  Applying
+\(\noderef{StraightSegmentPolygonalArc}\) to these two endpoints gives a
+polygonal arc \(\Gamma\) whose source is \(R.\mathrm{source}(i)\), whose
+target is \(R.\mathrm{target}(i)\), whose carrier is exactly the closed
+segment between them, and whose relative interior is the corresponding open
+segment.
+
+The carrier of \(\Gamma\) is therefore exactly
+\(R.\mathrm{originalPiece}(i)\).  Since the tube family satisfies
+\(R.\mathrm{originalPiece}(i)\subseteq T_i\), we get
+\(|\Gamma|\subseteq T_i\).  The relative interior of \(\Gamma\) is contained
+in its carrier, hence is contained in \(R.\mathrm{originalPiece}(i)\).  The
+residual-piece datum says that \(R.\mathrm{originalPiece}(i)\) is disjoint
+from the interior of every vertex-control disk and from the interior of every
+intersection-control disk.  Therefore the same disjointness holds for
+\(\Gamma^\circ\).
+
+It remains to check the closed-disk endpoint assertions.  First let \(p\in
+|\Gamma|\) lie in a closed vertex-control disk centered at
+\(D.\mathrm{vertexPlacement}(v)\).  Since \(|\Gamma|=
+R.\mathrm{originalPiece}(i)\), the point \(p\) lies in
+\(R.\mathrm{originalPiece}(i)\).  This residual piece is disjoint from the
+corresponding open vertex disk, so \(p\) is in the closed disk but not in the
+open disk.  Hence \(p\) lies on the vertex-control sphere.  The same datum
+says \(R.\mathrm{originalPiece}(i)\subseteq
+D.\mathrm{edgeCarrier}(R.\mathrm{owner}(i))\), and the control-disk datum
+\(\noderef{PolygonalReplacementControlDiskData}\) then forces
+\(v\in R.\mathrm{owner}(i)\).  Applying the vertex-boundary attachment field
+of \(\noderef{PolygonalReplacementResidualPieceData}\) gives a unique
+residual piece on this owner edge whose source or target is \(p\).
+
+Let that attached piece be \(j\).  If \(j\ne i\), then \(p\) belongs to both
+\(R.\mathrm{originalPiece}(j)\), because it is an endpoint of \(j\), and
+\(R.\mathrm{originalPiece}(i)\), because \(p\in|\Gamma|\).  This contradicts
+the pairwise-disjointness field of
+\(\noderef{PolygonalReplacementResidualPieceData}\).  Hence \(j=i\), so
+\(p\) is either \(R.\mathrm{source}(i)\) or \(R.\mathrm{target}(i)\).  Since
+we already proved \(p\) is on the relevant sphere, the asserted vertex
+closed-disk conclusion follows.
+
+The proof for an intersection-control disk is identical with the
+intersection fields substituted for the vertex fields.  If \(p\in|\Gamma|\)
+lies in the closed disk centered at an intersection point \(x\), then
+disjointness from the open intersection disk puts \(p\) on the sphere
+\(\partial B(x)\).  Because \(p\) also lies on the owner edge carrier, the
+intersection-disk-meets-only-passing-edges field of
+\(\noderef{PolygonalReplacementControlDiskData}\) gives
+\(x\in D.\mathrm{edgeRelativeInterior}(R.\mathrm{owner}(i))\).  The
+intersection-boundary attachment field of
+\(\noderef{PolygonalReplacementResidualPieceData}\) gives a unique residual
+piece on that owner edge having \(p\) as source or target.  Pairwise
+disjointness again forces this piece to be \(i\), so \(p\) is one of the two
+endpoints of the chosen residual piece, and the already established sphere
+membership gives the required boundary statement.
+\end{proof}
+

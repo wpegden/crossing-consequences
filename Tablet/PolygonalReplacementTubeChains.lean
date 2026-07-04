@@ -15,6 +15,7 @@ import Tablet.PolygonalReplacementResidualIntervalPieceBasicDataExists
 import Tablet.PolygonalReplacementResidualIntervalPieceControlComplement
 import Tablet.PolygonalReplacementResidualPieceDataExists
 import Tablet.PolygonalReplacementResidualPieceTubeNeighborhoods
+import Tablet.PolygonalReplacementStraightResidualPieceChainInTube
 
 open Classical
 noncomputable section
@@ -333,4 +334,8 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
       tubes_pairwise_disjoint⟩ :=
     PolygonalReplacementResidualPieceTubeNeighborhoods G D controlDisks
       boundaryPoints edgeBoundaryEndpoints residualPieceData
+  have straight_residual_piece_chain :=
+    PolygonalReplacementStraightResidualPieceChainInTube G D controlDisks
+      boundaryPoints edgeBoundaryEndpoints residualPieceData tube tube_open
+      originalPiece_subset_tube
   sorry

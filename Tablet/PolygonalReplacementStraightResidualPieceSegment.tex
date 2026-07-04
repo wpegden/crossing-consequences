@@ -1,0 +1,79 @@
+\begin{helper}[A straight residual piece is its endpoint segment]
+Let \(G\) be a finite simple graph, \(D\) a geometric-arc drawing of \(G\),
+and let \(C\) be a control-disk datum.  Fix boundary-point data, oriented
+edge-boundary endpoint data, and a residual-piece datum \(R\).  If
+\(i\) is a residual-piece index whose owner edge is in the straight-segment
+case of \(D\), then
+\[
+  R.\mathrm{originalPiece}(i)
+    =[R.\mathrm{source}(i),R.\mathrm{target}(i)].
+\]
+\end{helper}
+\begin{proof}
+Let \(e=R.\mathrm{owner}(i)\), let
+\(\gamma=R.\mathrm{edgeParam}(e)\), and write
+\[
+  A=D.\mathrm{edgeSource}(e),\qquad B=D.\mathrm{edgeTarget}(e).
+\]
+The straight-case hypothesis says \(A\ne B\) and
+\(D.\mathrm{edgeCarrier}(e)=[A,B]\).  The parametrization fields in
+\(\noderef{PolygonalReplacementResidualPieceData}\) say that \(\gamma\) is
+continuous and injective on \([0,1]\), that \(\gamma(0)=A\) and
+\(\gamma(1)=B\), and that \(D.\mathrm{edgeCarrier}(e)=\gamma([0,1])\).
+Hence \(\gamma([0,1])=[A,B]\).
+
+Define the affine coordinate on the supporting line by
+\[
+  \phi(p)=
+    \frac{\langle p-A,B-A\rangle}{\|B-A\|^2}.
+\]
+Since \(A\ne B\), the denominator is nonzero.  For every
+\(\theta\in\mathbb R\),
+\[
+  \phi((1-\theta)A+\theta B)=\theta,
+\]
+because
+\(( (1-\theta)A+\theta B)-A=\theta(B-A)\).  Therefore, for every
+\(p\in[A,B]\), if \(p=(1-\theta)A+\theta B\) then
+\((1-\phi(p))A+\phi(p)B=p\).  In particular
+\[
+  \gamma(u)=(1-\phi(\gamma(u)))A+\phi(\gamma(u))B
+\]
+for every parameter \(u\).
+
+Set \(f=\phi\circ\gamma\).  The map \(f\) is continuous.  It is injective:
+if \(f(u)=f(v)\), then the displayed identity gives
+\(\gamma(u)=\gamma(v)\), and injectivity of \(\gamma\) gives \(u=v\).
+Moreover \(f(0)=0\) and \(f(1)=1\).  A continuous injective map from the
+compact interval \([0,1]\) to the line, with endpoints in this order, is
+strictly increasing.  Consequently, for any subinterval \([s,t]\subseteq
+[0,1]\) with \(s\le t\),
+\[
+  f([s,t])=[f(s),f(t)].
+\]
+
+Apply this to
+\[
+  s=R.\mathrm{sourceParam}(i),\qquad
+  t=R.\mathrm{targetParam}(i),
+\]
+which satisfy \(s<t\) by \(\noderef{PolygonalReplacementResidualPieceData}\).
+Using \(\gamma(u)=(1-f(u))A+f(u)B\), we obtain
+\[
+  \gamma([s,t])
+    =\{(1-\theta)A+\theta B:\theta\in[f(s),f(t)]\}
+    =[\gamma(s),\gamma(t)].
+\]
+Finally, the same residual-piece datum states that
+\[
+  R.\mathrm{originalPiece}(i)=\gamma([s,t]),\qquad
+  R.\mathrm{source}(i)=\gamma(s),\qquad
+  R.\mathrm{target}(i)=\gamma(t).
+\]
+Substituting these three identities gives
+\[
+  R.\mathrm{originalPiece}(i)
+    =[R.\mathrm{source}(i),R.\mathrm{target}(i)].
+\]
+\end{proof}
+
