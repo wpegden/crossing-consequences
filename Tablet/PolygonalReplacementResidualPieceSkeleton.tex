@@ -1,0 +1,65 @@
+\begin{helper}[Finite skeleton of retained residual intervals]
+Let \(G\) be a finite simple graph with a geometric-arc drawing \(D\).  Suppose
+that for every edge \(e\) we have source and target boundary parameters
+\(\sigma_e,\tau_e\in[0,1]\), and suppose that the retained-interval
+construction of \(\noderef{PolygonalReplacementRetainedParameterIntervals}\)
+has been carried out on every edge.  Thus, for each edge \(e\), there is an
+ordered cut list \(c_0,\ldots,c_{m-1}\) and a retained interval list
+\[
+  I_e=[(a_0,b_0),\ldots,(a_m,b_m)]
+\]
+such that every \(a_j<b_j\), the first interval starts at \(\sigma_e\), the
+last interval ends at \(\tau_e\), and the gap between \(I_{e,n}\) and
+\(I_{e,n+1}\) is the deleted interval around the cut \(c_n\):
+\[
+  b_n=\ell(c_n)<\kappa(c_n)<r(c_n)=a_{n+1}.
+\]
+Then there exists a residual-piece skeleton datum in the sense of
+\(\noderef{PolygonalReplacementResidualPieceSkeletonData}\).
+\end{helper}
+\begin{proof}
+For each edge \(e\), choose one cut list and one retained interval list
+supplied by the retained-interval construction.  Define the piece-index type
+to be
+\[
+  I=\{(e,n): e\in G.\mathrm{edgeFinset},\ 0\le n<|I_e|\}.
+\]
+Equivalently, \(I=\sum_e \operatorname{Fin}(|I_e|)\).  Since the edge set is
+finite and each \(\operatorname{Fin}(|I_e|)\) is finite, this is a finite
+type.  The owner of \((e,n)\) is \(e\), its source parameter is the first
+coordinate of the \(n\)-th retained interval of \(e\), and its target
+parameter is the second coordinate of that interval.
+
+For a fixed edge \(e\), define the ordered list of pieces over \(e\) by
+listing exactly
+\[
+  (e,0),(e,1),\ldots,(e,|I_e|-1)
+\]
+in this order.  The retained-interval list has length \(m+1\), so this list is
+nonempty and has the same length as the retained-interval list.  It has no
+duplicates because different positions in
+\(\operatorname{Fin}(|I_e|)\) are different.  A piece \((e',n)\) appears in
+the ordered list for \(e\) exactly when \(e'=e\), which is exactly the owner
+condition.  At position \(n\), the entry of the ordered list is \((e,n)\) and
+the \(n\)-th retained interval is, by definition, the pair made from the
+source and target parameters assigned to \((e,n)\).
+
+The source and target parameters of every piece are the two endpoints of a
+retained interval, so \(s_i<t_i\) follows from the nondegeneracy field of the
+retained-interval construction.  The head of the ordered list for \(e\)
+corresponds to the head of \(I_e\), whose first coordinate is
+\(\sigma_e\); hence the first source parameter is \(\sigma_e\).  Similarly,
+the last piece corresponds to the last retained interval, whose second
+coordinate is \(\tau_e\), so the last target parameter is \(\tau_e\).
+
+Finally, if two entries are consecutive in the ordered list for \(e\), they
+are positions \(n\) and \(n+1\) in \(I_e\).  The retained-interval
+construction identifies the target parameter of the \(n\)-th interval with
+the left boundary parameter \(\ell(c_n)\) and the source parameter of the
+\((n+1)\)-st interval with the right boundary parameter \(r(c_n)\).  Since
+\(\ell(c_n)<\kappa(c_n)<r(c_n)\), transitivity gives
+\[
+  t_{(e,n)}<s_{(e,n+1)}.
+\]
+These are exactly the fields required for a residual-piece skeleton datum.
+\end{proof}

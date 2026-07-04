@@ -1,0 +1,21 @@
+\begin{definition}[Residual-piece skeleton data]
+Let \(G\) be a finite simple graph, and suppose that each oriented edge \(e\)
+has two endpoint-cut parameters \(\sigma_e,\tau_e\) in the interval
+\([0,1]\).  A residual-piece skeleton consists of a retained-interval list for
+each edge, a finite index type \(I\), an owner edge \(e_i\) for every
+\(i\in I\), source and target parameters \(s_i,t_i\in[0,1]\), and, for every
+edge \(e\), an ordered list of exactly the indices owned by \(e\).
+
+The ordered list for an edge is nonempty and has no duplicate indices.  An
+index belongs to the ordered list for \(e\) exactly when its owner is \(e\).
+The ordered list for \(e\) has the same length as the retained-interval list
+for \(e\).  At each position \(n\) of the ordered list for \(e\), the retained
+interval at position \(n\) is exactly \((s_i,t_i)\) for the piece \(i\)
+occupying that position.  Every listed interval is nondegenerate,
+\(s_i<t_i\).  The first listed source parameter on \(e\) is \(\sigma_e\), the
+last listed target parameter on \(e\) is \(\tau_e\), and consecutive listed
+pieces are separated in parameter order:
+\[
+  t_{i_n}<s_{i_{n+1}} .
+\]
+\end{definition}

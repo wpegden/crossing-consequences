@@ -12,6 +12,7 @@ import Tablet.PolygonalReplacementIntersectionCenterEndpointParamOrder
 import Tablet.PolygonalReplacementIntersectionDiskCutOrder
 import Tablet.PolygonalReplacementPerEdgeCutSequence
 import Tablet.PolygonalReplacementRetainedParameterIntervals
+import Tablet.PolygonalReplacementResidualPieceSkeleton
 
 open Classical
 noncomputable section
@@ -235,6 +236,19 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
         (fun x => intersectionRightParam x.2)
         (sourceBoundaryParam_lt_targetBoundaryParam e)
         hsource_left hcut_order hright_target hconsec
+  obtain ⟨residualPieceSkeleton⟩ :=
+    PolygonalReplacementResidualPieceSkeleton G D sourceBoundaryParam
+      targetBoundaryParam intersectionCenterParam intersectionLeftParam
+      intersectionRightParam retained_parameter_intervals
+  have retained_interval_skeleton_consecutive_gaps :
+      ∀ e n (hn : n + 1 <
+          (residualPieceSkeleton.edgePieceOrder e).length),
+        residualPieceSkeleton.targetParam
+            ((residualPieceSkeleton.edgePieceOrder e)[n]) <
+          residualPieceSkeleton.sourceParam
+            ((residualPieceSkeleton.edgePieceOrder e)[n + 1]) := by
+    intro e n hn
+    exact residualPieceSkeleton.edgePieceOrder_consecutive_param_order e n hn
   let ResidualPieceDataType :=
     PolygonalReplacementResidualPieceData G D controlDisks boundaryPoints edgeBoundaryEndpoints
   have residualPiece_certified_interval_geometry :
