@@ -190,7 +190,7 @@
 | PolygonalReplacementStraightSegmentDisjointCutOrder | proof | Ordered cuts made by disjoint disks on a straight segment | closed |
 | PolygonalReplacementTargetEndpointControlDiskNeighborhood | proof | A safe target-endpoint neighborhood for residual pieces | closed |
 | PolygonalReplacementTubeChainData | definition | Tube-chain data outside the control disks | closed |
-| PolygonalReplacementTubeChains | proof | Polygonal tube chains outside the control disks | open |
+| PolygonalReplacementTubeChains | proof | Polygonal tube chains outside the control disks | closed |
 | PolygonalSideStrips | definition | - | closed |
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | closed |
@@ -226,4 +226,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 172/221 closed
+**Summary:** 173/221 closed
