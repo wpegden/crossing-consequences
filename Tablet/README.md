@@ -7,6 +7,8 @@
 | ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | open |
 | BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
 | BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
+| CircleLineNoThreePoints | proof | A line contains at most two points of one circle | closed |
+| CircleSamplePointNotOnNonincidentChord | proof | A third circle sample is not inside a nonincident chord | closed |
 | CircularArcEndpointSphereBranch | proof | Endpoint sphere cuts of an injective circular arc | closed |
 | CircularArcInteriorSphereBranch | proof | Interior sphere cut of an injective circular arc | closed |
 | ClosedPolygonalPathEvenIntersections | proof | - | open |
@@ -221,4 +223,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 167/216 closed
+**Summary:** 169/218 closed

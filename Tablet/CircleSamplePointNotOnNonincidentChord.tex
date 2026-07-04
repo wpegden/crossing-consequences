@@ -1,0 +1,13 @@
+\begin{lemma}[A third circle sample is not inside a nonincident chord]
+Let \(a,b,z\) be points on one Euclidean circle centered at \(c\) with radius
+\(r\).  If \(a\ne b\), \(z\ne a\), and \(z\ne b\), then \(z\) is not in the
+open chord \((a,b)\).
+\end{lemma}
+\begin{proof}
+Assume for contradiction that \(z\in(a,b)\).  Then \(z\) lies on the affine
+line through \(a\) and \(b\), while \(a\) and \(b\) themselves also lie on
+that line.  By hypothesis all three points \(a,b,z\) lie on the same circle,
+and they are pairwise distinct.  This contradicts
+\(\noderef{CircleLineNoThreePoints}\), applied to the line through \(a\) and
+\(b\) and to the three circle points \(a,b,z\).  Hence \(z\notin(a,b)\).
+\end{proof}

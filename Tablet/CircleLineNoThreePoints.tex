@@ -1,0 +1,38 @@
+\begin{lemma}[A line contains at most two points of one circle]
+Let \(c,x,y,u,v,w\in\mathbb R^2\), let \(r\in\mathbb R\), and suppose
+\(x\ne y\).  If \(u,v,w\) all lie on the affine line through \(x\) and
+\(y\), if
+\[
+  |u-c|=|v-c|=|w-c|=r,
+\]
+and if the three points \(u,v,w\) are pairwise distinct, then this is
+impossible.
+\end{lemma}
+\begin{proof}
+Parametrize the line through \(x\) and \(y\) as
+\[
+  \ell(t)=x+t(y-x),\qquad t\in\mathbb R .
+\]
+Because \(x\ne y\), this parametrization is injective: if
+\(\ell(s)=\ell(t)\), then \((s-t)(y-x)=0\), and the nonzero vector
+\(y-x\) forces \(s=t\).  Since \(u,v,w\) lie on the line, choose parameters
+\(s,t,q\) with \(u=\ell(s)\), \(v=\ell(t)\), and \(w=\ell(q)\).  The
+pairwise distinctness of \(u,v,w\) makes \(s,t,q\) pairwise distinct.
+
+Write \(d=y-x\).  The equation that a point \(\ell(\tau)\) lies on the
+circle centered at \(c\) with radius \(r\) is
+\[
+  |\ell(\tau)-c|^2=r^2,
+\]
+or, after expanding coordinates,
+\[
+  |d|^2\tau^2+2\langle x-c,d\rangle\tau+|x-c|^2-r^2=0 .
+\]
+The leading coefficient \(|d|^2\) is nonzero because \(d\ne0\).  Thus the
+three distinct real numbers \(s,t,q\) are three distinct roots of one
+nonzero quadratic polynomial.  A nonzero quadratic has at most two distinct
+roots: subtracting the equations for two roots factors out the difference of
+the roots and gives the same linear relation for the sums, and comparing two
+such relations forces the remaining two roots to be equal.  This contradicts
+the pairwise distinctness of \(s,t,q\).
+\end{proof}
