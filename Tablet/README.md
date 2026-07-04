@@ -162,6 +162,7 @@
 | PolygonalReplacementResidualIntervalPieceIntersectionAttachment | proof | Residual pieces attach uniquely to intersection boundary points | closed |
 | PolygonalReplacementResidualIntervalPieceVertexAttachment | proof | Residual pieces attach uniquely to vertex boundary points | closed |
 | PolygonalReplacementResidualIntervalPiecesPairwiseDisjoint | proof | Basic residual interval pieces are pairwise disjoint | closed |
+| PolygonalReplacementResidualOriginalPieceClosedBallContactOnlyEndpoint | proof | Closed control-disk contacts of residual original pieces | closed |
 | PolygonalReplacementResidualPieceData | definition | Residual original pieces outside the control disks | closed |
 | PolygonalReplacementResidualPieceDataExists | proof | Existence of the full residual-piece datum | closed |
 | PolygonalReplacementResidualPieceEndpointParameterSeparation | proof | Residual endpoint parameter separation | closed |
@@ -216,4 +217,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 162/211 closed
+**Summary:** 163/212 closed

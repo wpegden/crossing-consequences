@@ -32,6 +32,7 @@ import Tablet.PolygonalReplacementCircularTargetRetainedHalfspacePoint
 import Tablet.PolygonalReplacementCircularTargetEndpointChordControlFromHalfspace
 import Tablet.PolygonalReplacementCircularTargetEndpointChordControl
 import Tablet.PolygonalReplacementCircularEndpointChordPair
+import Tablet.PolygonalReplacementResidualOriginalPieceClosedBallContactOnlyEndpoint
 
 open Classical
 noncomputable section
@@ -383,4 +384,7 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
     PolygonalReplacementCircularEndpointChordPair G D controlDisks
       boundaryPoints edgeBoundaryEndpoints residualPieceData tube tube_open
       originalPiece_subset_tube
+  have residual_originalPiece_closedBall_contact_only_endpoint :=
+    PolygonalReplacementResidualOriginalPieceClosedBallContactOnlyEndpoint G D
+      controlDisks boundaryPoints edgeBoundaryEndpoints residualPieceData
   sorry

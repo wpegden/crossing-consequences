@@ -1,0 +1,73 @@
+\begin{helper}[Closed control-disk contacts of residual original pieces]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and let \(C\) be a control-disk datum.  Fix boundary-point data,
+oriented edge-boundary endpoint data, and a residual-piece datum \(R\).  If
+\(p\in R.\mathrm{originalPiece}(i)\) lies in the closed vertex-control disk
+centered at \(D(v)\), then
+\[
+  p=R.\mathrm{source}(i)
+  \quad\text{or}\quad
+  p=R.\mathrm{target}(i),
+\]
+and in the corresponding alternative that endpoint lies on the vertex-control
+boundary sphere centered at \(D(v)\).  Likewise, if
+\(p\in R.\mathrm{originalPiece}(i)\) lies in the closed intersection-control
+disk centered at a recorded intersection point \(x\), then \(p\) is
+\(R.\mathrm{source}(i)\) or \(R.\mathrm{target}(i)\), and the corresponding
+endpoint lies on the intersection-control boundary sphere centered at \(x\).
+\end{helper}
+\begin{proof}
+We prove the vertex-disk assertion first.  Let
+\(p\in R.\mathrm{originalPiece}(i)\) lie in the closed vertex-control disk
+\(\overline B(D(v),\rho_v)\).  The residual-piece datum
+\(\noderef{PolygonalReplacementResidualPieceData}\) says that
+\(R.\mathrm{originalPiece}(i)\) is disjoint from the open vertex-control disk
+\(B(D(v),\rho_v)\).  Hence \(p\) is in the closed disk but not in the open
+disk.  Equivalently, its distance from \(D(v)\) is both at most \(\rho_v\) and
+not strictly less than \(\rho_v\), so \(p\) lies on the boundary sphere
+\(\partial B(D(v),\rho_v)\).
+
+The same residual-piece datum gives
+\(R.\mathrm{originalPiece}(i)\subseteq
+D.\mathrm{edgeCarrier}(R.\mathrm{owner}(i))\), so \(p\) lies on the carrier of
+the owner edge.  Since \(p\) is also in the closed vertex-control disk, the
+control-disk datum \(\noderef{PolygonalReplacementControlDiskData}\) forces
+the vertex \(v\) to be incident with the owner edge.  Applying the
+vertex-boundary attachment field of
+\(\noderef{PolygonalReplacementResidualPieceData}\) to this incidence, the
+sphere membership just proved, and the owner-carrier membership of \(p\),
+there is a unique residual piece \(j\) on the same owner edge whose source or
+target is \(p\).
+
+If \(j\ne i\), then \(p\) belongs to both
+\(R.\mathrm{originalPiece}(j)\), because every residual source and target is
+contained in its own original piece, and \(R.\mathrm{originalPiece}(i)\), by
+hypothesis.  This contradicts the pairwise-disjointness of distinct original
+pieces in \(\noderef{PolygonalReplacementResidualPieceData}\).  Therefore
+\(j=i\).  The attachment alternative for \(j\) now says exactly that
+\(p=R.\mathrm{source}(i)\) or \(p=R.\mathrm{target}(i)\); combined with the
+already proved sphere membership of \(p\), this gives the asserted endpoint
+and boundary-sphere alternative.
+
+The intersection-disk assertion is the same argument with the intersection
+fields.  Let \(p\in R.\mathrm{originalPiece}(i)\) lie in the closed
+intersection-control disk \(\overline B(x,\sigma_x)\).  The residual-piece
+datum says that \(R.\mathrm{originalPiece}(i)\) is disjoint from the open
+intersection-control disk \(B(x,\sigma_x)\), so closed-disk membership and
+open-disk avoidance put \(p\) on the boundary sphere
+\(\partial B(x,\sigma_x)\).  The original-piece subset field again puts
+\(p\) on the carrier of the owner edge.  The intersection-disk
+meets-only-passing-edges field of
+\(\noderef{PolygonalReplacementControlDiskData}\) therefore gives
+\(x\in D.\mathrm{edgeRelativeInterior}(R.\mathrm{owner}(i))\).
+
+Applying the intersection-boundary attachment field of
+\(\noderef{PolygonalReplacementResidualPieceData}\) gives a unique residual
+piece \(j\) on that owner edge whose source or target is \(p\).  If \(j\ne i\),
+then endpoint membership for \(j\) and the hypothesis
+\(p\in R.\mathrm{originalPiece}(i)\) contradict pairwise disjointness of
+distinct original pieces.  Hence \(j=i\), and the attachment alternative says
+that \(p\) is \(R.\mathrm{source}(i)\) or \(R.\mathrm{target}(i)\).  Together
+with the boundary-sphere membership of \(p\), this is the required
+intersection-control conclusion.
+\end{proof}
