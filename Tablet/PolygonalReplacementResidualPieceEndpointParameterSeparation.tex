@@ -1,0 +1,42 @@
+\begin{helper}[Residual endpoint parameter separation]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing, and
+let \(C\) be a control-disk datum.  Fix boundary data, edge-boundary endpoint
+data, a residual-piece datum, and a residual piece \(i\).  There is a
+parameter \(m\) strictly between the source and target parameters of \(i\),
+and there are positive radii \(\varepsilon_s,\varepsilon_t\), such that every
+retained parameter whose image is within \(\varepsilon_s\) of the source
+endpoint and no later than the target parameter lies before \(m\), while every
+retained parameter whose image is within \(\varepsilon_t\) of the target
+endpoint and no earlier than the source parameter lies after \(m\).
+\end{helper}
+\begin{proof}
+Put \(s\) and \(t\) for the source and target parameters of the residual
+piece.  The residual-piece datum gives \(s<t\), so the midpoint
+\(m=(s+t)/2\), regarded as a parameter in \([0,1]\), satisfies
+\(s<m<t\).
+
+For the source side, consider the compact parameter interval \([m,t]\).  Its
+image under the residual edge parametrization is compact, because the
+parametrization is continuous by \(\noderef{PolygonalReplacementResidualPieceData}\).
+This image is disjoint from the singleton consisting of the source endpoint:
+if the source endpoint were also the image of some parameter \(u\in[m,t]\),
+then injectivity of the same parametrization would force \(u=s\), contradicting
+\(s<m\le u\).  The positive-separation lemma
+\(\noderef{PositiveSeparation}\) therefore gives a positive distance
+\(\varepsilon_s\) between the source endpoint and the image of \([m,t]\).
+If a parameter \(u\le t\) has image in the open ball of radius
+\(\varepsilon_s\) about the source endpoint and nevertheless does not satisfy
+\(u<m\), then \(m\le u\le t\), so its image lies in the separated compact
+image.  This contradicts the defining lower distance bound for
+\(\varepsilon_s\).
+
+The target side is identical with the roles reversed.  The image of the
+compact interval \([s,m]\) is disjoint from the singleton target endpoint,
+because an equality of images would force the parameter to be \(t\), while
+every parameter in \([s,m]\) is at most \(m<t\).  Applying
+\(\noderef{PositiveSeparation}\) gives a positive radius
+\(\varepsilon_t\).  If a parameter \(u\ge s\) has image inside the
+\(\varepsilon_t\)-ball about the target endpoint and \(u\le m\), then its
+image belongs to the separated image of \([s,m]\), again contradicting the
+positive distance bound.  Hence such a parameter must satisfy \(m<u\).
+\end{proof}

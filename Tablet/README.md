@@ -120,6 +120,7 @@
 | PolygonalReplacementBoundaryPointDataExists | proof | Finite control-boundary points on the original arcs | closed |
 | PolygonalReplacementBoundaryPointParametersExist | proof | Boundary points have unique owner-edge parameters | closed |
 | PolygonalReplacementCircleOutsideNearSupportingCoordinate | proof | Normalized outside-side support for two circles | closed |
+| PolygonalReplacementCircularEndpointChordPair | proof | Ordered circular endpoint chords | closed |
 | PolygonalReplacementCircularEndpointSupportingHalfspace | proof | Supporting halfspace control for a circular endpoint chord | closed |
 | PolygonalReplacementCircularResidualPieceCircleData | proof | Circular residual pieces lie on the displayed circle | closed |
 | PolygonalReplacementCircularSourceEndpointCenterOrder | proof | Source endpoint center order on a circular residual piece | closed |
@@ -163,6 +164,7 @@
 | PolygonalReplacementResidualIntervalPiecesPairwiseDisjoint | proof | Basic residual interval pieces are pairwise disjoint | closed |
 | PolygonalReplacementResidualPieceData | definition | Residual original pieces outside the control disks | closed |
 | PolygonalReplacementResidualPieceDataExists | proof | Existence of the full residual-piece datum | closed |
+| PolygonalReplacementResidualPieceEndpointParameterSeparation | proof | Residual endpoint parameter separation | closed |
 | PolygonalReplacementResidualPieceSkeleton | proof | Finite skeleton of retained residual intervals | closed |
 | PolygonalReplacementResidualPieceSkeletonData | definition | Residual-piece skeleton data | closed |
 | PolygonalReplacementResidualPieceSkeletonParameterBounds | proof | Skeleton intervals lie between endpoint cuts | closed |
@@ -214,4 +216,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 160/209 closed
+**Summary:** 162/211 closed

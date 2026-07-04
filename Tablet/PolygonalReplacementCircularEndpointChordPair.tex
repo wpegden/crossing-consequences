@@ -1,0 +1,61 @@
+\begin{helper}[Ordered circular endpoint chords]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing, and
+let \(C\) be a control-disk datum.  Fix boundary data, edge-boundary endpoint
+data, a residual-piece datum, open tubes around the residual pieces, and a
+residual piece \(i\) whose owner edge is in the circular-arc case.  Then one
+can choose a retained parameter \(u_s\) just after the source endpoint and a
+retained parameter \(u_t\) just before the target endpoint with
+\[
+  s_i<u_s<u_t<t_i,
+\]
+where \(s_i,t_i\) are the source and target parameters of \(i\).  The chord
+from the source endpoint to the point at \(u_s\), and the chord from the target
+endpoint to the point at \(u_t\), are contained in the assigned tube.  Each
+endpoint chord has the same control-disk behavior as in the endpoint chord
+control lemmas: it meets the assigned closed control disk only at the endpoint,
+its open segment avoids the assigned open disk, and the whole chord is
+disjoint from every nonassigned closed control disk of the relevant type.
+\end{helper}
+\begin{proof}
+First apply
+\(\noderef{PolygonalReplacementResidualPieceEndpointParameterSeparation}\).
+It gives a midpoint \(m\) with \(s_i<m<t_i\), a positive source radius
+\(\varepsilon_s\), and a positive target radius \(\varepsilon_t\).  Any
+retained parameter no later than \(t_i\) whose image lies in the
+\(\varepsilon_s\)-ball about the source endpoint is forced to lie before
+\(m\), and any retained parameter no earlier than \(s_i\) whose image lies in
+the \(\varepsilon_t\)-ball about the target endpoint is forced to lie after
+\(m\).
+
+For the source endpoint, use
+\(\noderef{PolygonalReplacementSourceEndpointControlDiskNeighborhood}\) to
+obtain the local tube-and-nonassigned-disk neighborhood at the source.  If the
+source endpoint is on a vertex control circle, apply the vertex half of
+\(\noderef{PolygonalReplacementCircularSourceRetainedHalfspacePoint}\) with
+the smaller of that neighborhood radius and \(\varepsilon_s\).  If it is on an
+intersection control circle, apply the intersection half instead.  In both
+cases the chosen retained point lies in the local neighborhood and also in the
+\(\varepsilon_s\)-ball, so the parameter-separation result puts its parameter
+\(u_s\) before \(m\).  Convexity of the local ball puts the entire chord from
+the source endpoint to that retained point inside the local ball, hence inside
+the tube and away from all nonassigned closed disks.  The halfspace inequality
+supplied by the retained-halfspace helper, together with
+\(\noderef{PolygonalReplacementCircularEndpointSupportingHalfspace}\), shows
+that this source chord meets its assigned closed disk only at the source
+endpoint and that its open segment avoids the assigned open disk.
+
+The target endpoint is symmetric.  Use
+\(\noderef{PolygonalReplacementTargetEndpointControlDiskNeighborhood}\) and
+then the appropriate half of
+\(\noderef{PolygonalReplacementCircularTargetRetainedHalfspacePoint}\), with
+the smaller of the target neighborhood radius and \(\varepsilon_t\).  The
+target side of the parameter-separation lemma puts the resulting retained
+parameter \(u_t\) after \(m\).  Convexity gives tube containment and
+nonassigned closed-disk disjointness for the target chord, while
+\(\noderef{PolygonalReplacementCircularEndpointSupportingHalfspace}\) gives
+the assigned closed-disk and open-disk conclusions at the target endpoint.
+
+Combining the inequalities \(u_s<m\) and \(m<u_t\) gives
+\(s_i<u_s<u_t<t_i\), and the two case analyses supply exactly the asserted
+source and target endpoint-chord alternatives.
+\end{proof}

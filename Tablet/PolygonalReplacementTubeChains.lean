@@ -31,6 +31,7 @@ import Tablet.PolygonalReplacementTargetEndpointControlDiskNeighborhood
 import Tablet.PolygonalReplacementCircularTargetRetainedHalfspacePoint
 import Tablet.PolygonalReplacementCircularTargetEndpointChordControlFromHalfspace
 import Tablet.PolygonalReplacementCircularTargetEndpointChordControl
+import Tablet.PolygonalReplacementCircularEndpointChordPair
 
 open Classical
 noncomputable section
@@ -378,4 +379,8 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
                     p = a) ∧
                 Disjoint (openSegment ℝ a b) (Metric.ball c r) :=
     @PolygonalReplacementCircularEndpointSupportingHalfspace
+  have circular_endpoint_chord_pair :=
+    PolygonalReplacementCircularEndpointChordPair G D controlDisks
+      boundaryPoints edgeBoundaryEndpoints residualPieceData tube tube_open
+      originalPiece_subset_tube
   sorry
