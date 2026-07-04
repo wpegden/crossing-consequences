@@ -1,0 +1,70 @@
+\begin{helper}[Boundary fields for certified residual interval pieces]
+Fix a finite geometric-arc drawing \(D\), control disks, boundary-point data,
+edge endpoint data, edge parametrizations, boundary parameters, and
+intersection cut parameters as in the residual-piece construction.  Let
+\(S\) be the residual-piece skeleton and let \(B\) be a basic residual
+interval-piece datum certified to come from \(S\): there is an equivalence
+between the piece indices of \(B\) and \(S\) under which owners, source
+parameters, target parameters, sources, targets, and the per-edge ordered
+piece lists agree with the skeleton definitions.
+
+Then the following boundary fields hold for the pieces of \(B\), measured
+using the original edge parametrizations and intersection-center parameters.
+The first piece on each edge starts at the source vertex control boundary,
+and the last piece on each edge ends at the target vertex control boundary.
+For every consecutive pair of pieces on one edge, their intervening target
+and source endpoints lie on the boundary circle of a listed
+intersection disk, with the left boundary parameter before the center
+parameter and the center parameter before the right boundary parameter.
+Conversely, every listed intersection point on an edge occurs in this way
+between two consecutive pieces.
+\end{helper}
+\begin{proof}
+The first and last boundary assertions are immediate from the certification
+and the endpoint boundary data.  If \(i\) is the head of the ordered
+\(B\)-list for an edge \(e\), then applying the certified equivalence sends
+that head to the head of the skeleton list for \(e\).  The skeleton's
+first-piece field gives
+\[
+  s_{eq(i)}=\operatorname{sourceBoundaryParam}(e).
+\]
+The certified source equation therefore identifies the source of \(i\) with
+the edge parametrization at \(\operatorname{sourceBoundaryParam}(e)\), and
+the source-boundary parameter equation identifies this point with the
+endpoint datum's source boundary point.  The source boundary field of
+\noderef{PolygonalReplacementEdgeBoundaryEndpointData} supplies membership
+in the source vertex boundary sphere and in the edge carrier.  The target
+case is identical, using the last element of the ordered list and the
+target-boundary fields.
+
+For a consecutive pair, let the two \(B\)-pieces be the \(n\)-th and
+\((n+1)\)-st pieces on \(e\).  The certified list equation says that their
+images under the index equivalence are the \(n\)-th and \((n+1)\)-st
+skeleton pieces.  Since the skeleton retained-piece list has the same
+length as the retained interval list, and that list has length one more
+than the cut list, the inequality \(n+1<\#\operatorname{pieces}(e)\)
+implies \(n<\#\operatorname{cuts}(e)\).  The \(n\)-th cut-list entry is a
+recorded intersection point \(x\) on the relative interior of \(e\).
+The retained-interval/cut-gap field of
+\noderef{PolygonalReplacementResidualPieceSkeletonData} states exactly that
+the \(n\)-th retained interval ends at the left cut parameter of \(x\), the
+\((n+1)\)-st retained interval begins at the right cut parameter of \(x\),
+and the center parameter of \(x\) lies strictly between these two cut
+parameters.  Transporting these two parameter equalities back across the
+certification gives the claimed inequalities for the \(B\)-target and
+\(B\)-source parameters.  The intersection cut-boundary field supplied by
+\noderef{PolygonalReplacementIntersectionDiskCutOrder} puts the two
+corresponding parametrized points on the intersection boundary sphere, in
+the edge carrier, and proves that they are distinct; the certified endpoint
+equations identify those parametrized points with the target of the first
+piece and the source of the second piece.
+
+Conversely, fix an intersection point \(x\) in the relative interior of
+edge \(e\).  The skeleton cut-list membership field says that the cut
+\((x,e)\) occurs in the cut list; choose its index \(n\).  The same
+length calculation gives \(n+1\) inside the ordered piece list.  Applying
+the retained-interval/cut-gap field at this chosen index and then
+transporting through the certification gives the required consecutive
+pieces, parameter inequalities, boundary-sphere memberships, carrier
+memberships, and endpoint distinctness.
+\end{proof}
