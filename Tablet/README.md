@@ -147,6 +147,7 @@
 | PolygonalReplacementResidualIntervalPieceExactIntersectionGaps | proof | Exact intersection gaps for certified residual interval pieces | closed |
 | PolygonalReplacementResidualIntervalPieceIntersectionAttachment | proof | Residual pieces attach uniquely to intersection boundary points | closed |
 | PolygonalReplacementResidualIntervalPieceVertexAttachment | proof | Residual pieces attach uniquely to vertex boundary points | closed |
+| PolygonalReplacementResidualIntervalPiecesPairwiseDisjoint | proof | Basic residual interval pieces are pairwise disjoint | closed |
 | PolygonalReplacementResidualPieceData | definition | Residual original pieces outside the control disks | closed |
 | PolygonalReplacementResidualPieceSkeleton | proof | Finite skeleton of retained residual intervals | closed |
 | PolygonalReplacementResidualPieceSkeletonData | definition | Residual-piece skeleton data | closed |
@@ -194,4 +195,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 140/189 closed
+**Summary:** 141/190 closed

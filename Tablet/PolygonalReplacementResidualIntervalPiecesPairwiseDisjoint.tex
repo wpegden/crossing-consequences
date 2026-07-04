@@ -1,0 +1,51 @@
+\begin{helper}[Basic residual interval pieces are pairwise disjoint]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and fix control disks, boundary-point data, and oriented edge-endpoint
+boundary data.  Let \(B\) be a basic residual interval-piece datum.  Assume
+that every original residual piece of \(B\) is disjoint from the interiors of
+all vertex control disks and all intersection control disks.  Then distinct
+original residual pieces of \(B\) are disjoint.
+\end{helper}
+\begin{proof}
+We prove the statement by considering the owners of two residual pieces.  The
+basic residual datum \(\noderef{PolygonalReplacementResidualIntervalPieceBasicData}\)
+states that each original piece is exactly the image, under the owner edge
+parametrization, of the closed parameter interval from its source parameter to
+its target parameter.  It also gives, for each edge \(e\), a nodup ordered list
+of exactly the residual pieces owned by \(e\), and consecutive pieces in that
+list satisfy a strict parameter gap: the target parameter of the earlier piece
+is strictly smaller than the source parameter of the later piece.
+
+First suppose two distinct pieces \(i\) and \(j\) have the same owner \(e\).
+Because the owner/list equivalence places both pieces in the ordered list for
+\(e\), and the list is nodup, they occur at two different indices.  If \(i\)
+comes before \(j\), repeated use of the consecutive strict gaps, together with
+the strict inequality from source parameter to target parameter inside every
+intermediate piece, gives
+\[
+  B.\mathrm{targetParam}(i) < B.\mathrm{sourceParam}(j).
+\]
+If \(j\) comes before \(i\), the analogous inequality with \(i\) and \(j\)
+interchanged holds.  Now take a point \(p\) in both original pieces.  By the
+interval-image description from
+\(\noderef{PolygonalReplacementResidualIntervalPieceBasicData}\), there are
+parameters \(u\in [B.\mathrm{sourceParam}(i),B.\mathrm{targetParam}(i)]\) and
+\(v\in [B.\mathrm{sourceParam}(j),B.\mathrm{targetParam}(j)]\) whose images are
+both \(p\).  The edge parametrization is injective, so \(u=v\).  This is
+incompatible with either strict gap above.  Hence same-owner residual pieces
+are disjoint.
+
+Now suppose \(i\) and \(j\) have distinct owners.  If a point \(p\) lay in
+both original pieces, then the subset-of-owner fields in
+\(\noderef{PolygonalReplacementResidualIntervalPieceBasicData}\) would put
+\(p\) on both distinct edge carriers.  The assumed disk-interior avoidance for
+piece \(i\) says that \(p\) is outside every open vertex control disk and every
+open intersection control disk.  This contradicts
+\(\noderef{PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint}\),
+which says that two distinct edge carriers have no common point outside all
+open control disks.  Therefore distinct-owner residual pieces are also
+disjoint.
+
+The two cases cover all pairs of distinct residual pieces, so the original
+pieces are pairwise disjoint.
+\end{proof}

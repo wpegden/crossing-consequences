@@ -22,6 +22,7 @@ import Tablet.PolygonalReplacementResidualIntervalPieceBoundaryFields
 import Tablet.PolygonalReplacementResidualIntervalPieceEndpointBoundaryAlternatives
 import Tablet.PolygonalReplacementResidualIntervalPieceVertexAttachment
 import Tablet.PolygonalReplacementResidualIntervalPieceIntersectionAttachment
+import Tablet.PolygonalReplacementResidualIntervalPiecesPairwiseDisjoint
 
 open Classical
 noncomputable section
@@ -513,4 +514,12 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
       residualPieceBasic_edgePieceOrder_eq_skeleton
       residualPiece_edgePieceOrder_first_source_boundary
       residualPiece_edgePieceOrder_last_target_boundary
+  have residualPiece_basic_originalPieces_pairwise_disjoint :
+      ∀ ⦃i j : residualPieceBasic.pieceIndex⦄, i ≠ j →
+        Disjoint (residualPieceBasic.originalPiece i)
+          (residualPieceBasic.originalPiece j) :=
+    PolygonalReplacementResidualIntervalPiecesPairwiseDisjoint G D controlDisks
+      boundaryPoints edgeBoundaryEndpoints residualPieceBasic
+      residualPiece_basic_avoids_vertex_disk_interiors
+      residualPiece_basic_avoids_intersection_disk_interiors
   sorry
