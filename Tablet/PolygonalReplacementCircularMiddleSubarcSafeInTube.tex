@@ -1,0 +1,77 @@
+\begin{helper}[The cropped circular middle subarc is safe in its tube]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and let \(C\) be a control-disk datum.  Fix boundary-point data,
+oriented edge-boundary endpoint data, a residual-piece datum \(R\), and a
+family of open tubes \(T_i\) such that
+\[
+  R.\mathrm{originalPiece}(i)\subseteq T_i
+\]
+for every residual piece \(i\).  Suppose that the owner edge of a residual
+piece \(i\) is in the circular-arc case of \(D\).  If
+\[
+  R.\mathrm{sourceParam}(i)<u_s<u_t<R.\mathrm{targetParam}(i),
+\]
+then the middle image
+\[
+  M=R.\mathrm{edgeParam}(R.\mathrm{owner}(i))
+      \bigl([u_s,u_t]\bigr)
+\]
+is compact, is contained in \(T_i\), contains the two sampled endpoints
+\(R.\mathrm{edgeParam}(R.\mathrm{owner}(i))(u_s)\) and
+\(R.\mathrm{edgeParam}(R.\mathrm{owner}(i))(u_t)\), and is disjoint from
+every closed vertex-control disk and every closed intersection-control disk.
+\end{helper}
+\begin{proof}
+Let \(e=R.\mathrm{owner}(i)\), and write
+\(\gamma=R.\mathrm{edgeParam}(e)\).  The edge-parametrization field of the
+residual-piece datum \(\noderef{PolygonalReplacementResidualPieceData}\)
+says that \(\gamma\) is continuous and injective on \([0,1]\).  Since
+\([u_s,u_t]\) is a compact interval in \([0,1]\), its image
+\(M=\gamma([u_s,u_t])\) is compact.
+
+We next prove \(M\subseteq R.\mathrm{originalPiece}(i)\).  If
+\(p\in M\), then \(p=\gamma(u)\) for some \(u_s\le u\le u_t\).  The strict
+crop inequalities give
+\[
+  R.\mathrm{sourceParam}(i)\le u
+  \quad\text{and}\quad
+  u\le R.\mathrm{targetParam}(i).
+\]
+The parameter-interval description of original pieces in
+\(\noderef{PolygonalReplacementResidualPieceData}\) therefore gives
+\(p\in R.\mathrm{originalPiece}(i)\).  By the tube hypothesis,
+\(R.\mathrm{originalPiece}(i)\subseteq T_i\), so \(M\subseteq T_i\).  The two
+sampled endpoint memberships are immediate from
+\(u_s\in [u_s,u_t]\) and \(u_t\in [u_s,u_t]\).
+
+It remains to prove closed-control-disk disjointness.  We do the vertex case;
+the intersection case is identical with intersection disks in place of
+vertex disks.  Suppose, for a contradiction, that \(p\in M\) also lies in the
+closed vertex-control disk centered at \(D(v)\).  Choose
+\(u\in [u_s,u_t]\) with \(p=\gamma(u)\).  As just proved,
+\(p\in R.\mathrm{originalPiece}(i)\).  Applying
+\(\noderef{PolygonalReplacementResidualOriginalPieceClosedBallContactOnlyEndpoint}\)
+to this original-piece membership and the closed-disk membership, the point
+\(p\) must be \(R.\mathrm{source}(i)\) or \(R.\mathrm{target}(i)\).
+
+If \(p=R.\mathrm{source}(i)\), then the source-parametrization identity in
+\(\noderef{PolygonalReplacementResidualPieceData}\) gives
+\[
+  \gamma(u)=\gamma(R.\mathrm{sourceParam}(i)).
+\]
+Injectivity of \(\gamma\) gives \(u=R.\mathrm{sourceParam}(i)\), contradicting
+\(R.\mathrm{sourceParam}(i)<u_s\le u\).  If
+\(p=R.\mathrm{target}(i)\), the target-parametrization identity similarly
+gives \(u=R.\mathrm{targetParam}(i)\), contradicting
+\(u\le u_t<R.\mathrm{targetParam}(i)\).  Thus \(M\) is disjoint from every
+closed vertex-control disk.
+
+For a closed intersection-control disk centered at a recorded intersection
+point \(x\), the same argument uses the intersection half of
+\(\noderef{PolygonalReplacementResidualOriginalPieceClosedBallContactOnlyEndpoint}\).
+Any point of \(M\) in that closed disk is again forced to be
+\(R.\mathrm{source}(i)\) or \(R.\mathrm{target}(i)\), and injectivity of
+\(\gamma\) again contradicts the strict inequalities
+\(R.\mathrm{sourceParam}(i)<u_s\le u\le u_t<R.\mathrm{targetParam}(i)\).
+Therefore \(M\) is also disjoint from every closed intersection-control disk.
+\end{proof}
