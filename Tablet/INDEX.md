@@ -117,6 +117,7 @@
 | PolygonalReplacementBoundaryPointData | definition | definition | closed | - | - | PolygonalReplacementControlDiskData |
 | PolygonalReplacementBoundaryPointDataExists | helper | proof | closed | - | Finite control-boundary points on the original arcs | PolygonalReplacementBoundaryPointData |
 | PolygonalReplacementBoundaryPointParametersExist | helper | proof | closed | - | Boundary points have unique owner-edge parameters | GeometricArcDrawingEdgeParametrization, PolygonalReplacementBoundaryPointData |
+| PolygonalReplacementCircularEndpointSupportingHalfspace | helper | proof | closed | - | Supporting halfspace control for a circular endpoint chord | Preamble |
 | PolygonalReplacementCircularResidualPieceCircleData | helper | proof | closed | - | Circular residual pieces lie on the displayed circle | PolygonalReplacementResidualPieceData |
 | PolygonalReplacementControlCenterDisks | helper | proof | closed | - | Pairwise disjoint disks around control centers | GeometricArcDrawing |
 | PolygonalReplacementControlDiskData | definition | definition | closed | - | Control disks for a geometric-arc drawing | GeometricArcDrawing |
@@ -162,7 +163,7 @@
 | PolygonalReplacementStraightResidualPieceSegment | helper | proof | closed | - | A straight residual piece is its endpoint segment | PolygonalReplacementResidualPieceData |
 | PolygonalReplacementStraightSegmentDisjointCutOrder | helper | proof | closed | - | Ordered cuts made by disjoint disks on a straight segment | Preamble |
 | PolygonalReplacementTubeChainData | definition | definition | closed | - | Tube-chain data outside the control disks | PolygonalArc, PolygonalReplacementControlDiskData |
-| PolygonalReplacementTubeChains | helper | proof | open | - | Polygonal tube chains outside the control disks | PolygonalReplacementBoundaryPointDataExists, PolygonalReplacementBoundaryPointParametersExist, PolygonalReplacementCircularResidualPieceCircleData, PolygonalReplacementEdgeBoundaryEndpointDataExists, PolygonalReplacementEndpointBoundaryParamOrder, PolygonalReplacementEndpointDeletedIntervals, PolygonalReplacementIntersectionCenterEndpointParamOrder, PolygonalReplacementIntersectionCutOpenBallIff, PolygonalReplacementIntersectionDiskCutOrder, PolygonalReplacementPerEdgeCutSequence, PolygonalReplacementResidualIntervalPieceBasicDataExists, PolygonalReplacementResidualIntervalPieceControlComplement, PolygonalReplacementResidualPieceDataExists, PolygonalReplacementResidualPieceSkeleton, PolygonalReplacementResidualPieceTubeNeighborhoods, PolygonalReplacementRetainedParameterIntervals, PolygonalReplacementStraightResidualPieceChainInTube, PolygonalReplacementStraightSegmentDisjointCutOrder, PolygonalReplacementTubeChainData |
+| PolygonalReplacementTubeChains | helper | proof | open | - | Polygonal tube chains outside the control disks | PolygonalReplacementBoundaryPointDataExists, PolygonalReplacementBoundaryPointParametersExist, PolygonalReplacementCircularEndpointSupportingHalfspace, PolygonalReplacementCircularResidualPieceCircleData, PolygonalReplacementEdgeBoundaryEndpointDataExists, PolygonalReplacementEndpointBoundaryParamOrder, PolygonalReplacementEndpointDeletedIntervals, PolygonalReplacementIntersectionCenterEndpointParamOrder, PolygonalReplacementIntersectionCutOpenBallIff, PolygonalReplacementIntersectionDiskCutOrder, PolygonalReplacementPerEdgeCutSequence, PolygonalReplacementResidualIntervalPieceBasicDataExists, PolygonalReplacementResidualIntervalPieceControlComplement, PolygonalReplacementResidualPieceDataExists, PolygonalReplacementResidualPieceSkeleton, PolygonalReplacementResidualPieceTubeNeighborhoods, PolygonalReplacementRetainedParameterIntervals, PolygonalReplacementStraightResidualPieceChainInTube, PolygonalReplacementStraightSegmentDisjointCutOrder, PolygonalReplacementTubeChainData |
 | PolygonalSideStrips | definition | definition | closed | - | - | PolygonalArc |
 | PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
 | PositiveSeparation | lemma | proof | closed | - | - | Preamble |
@@ -199,4 +200,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 195 nodes | **Closed:** 146 | **Open:** 49
+**Total:** 196 nodes | **Closed:** 147 | **Open:** 49

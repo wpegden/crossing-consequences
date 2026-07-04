@@ -17,6 +17,7 @@ import Tablet.PolygonalReplacementResidualPieceDataExists
 import Tablet.PolygonalReplacementResidualPieceTubeNeighborhoods
 import Tablet.PolygonalReplacementStraightResidualPieceChainInTube
 import Tablet.PolygonalReplacementCircularResidualPieceCircleData
+import Tablet.PolygonalReplacementCircularEndpointSupportingHalfspace
 
 open Classical
 noncomputable section
@@ -339,4 +340,15 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
     PolygonalReplacementStraightResidualPieceChainInTube G D controlDisks
       boundaryPoints edgeBoundaryEndpoints residualPieceData tube tube_open
       originalPiece_subset_tube
+  have circular_endpoint_supporting_halfspace :
+      ∀ {c a b : EuclideanSpace ℝ (Fin 2)} {r : ℝ},
+        0 ≤ r →
+          a ∈ Metric.sphere c r →
+            r ^ 2 ≤ inner ℝ (b - c) (a - c) →
+              (∀ p : EuclideanSpace ℝ (Fin 2),
+                p ∈ segment ℝ a b →
+                  p ∈ Metric.closedBall c r →
+                    p = a) ∧
+                Disjoint (openSegment ℝ a b) (Metric.ball c r) :=
+    @PolygonalReplacementCircularEndpointSupportingHalfspace
   sorry

@@ -1,0 +1,45 @@
+\begin{helper}[Supporting halfspace control for a circular endpoint chord]
+Let \(c,a,b\in\mathbb R^2\) and let \(r\ge 0\).  Suppose that
+\(a\in\partial B(c,r)\) and that \(b\) lies in the supporting closed halfspace
+at \(a\), in the sense that
+\[
+  r^2\le \langle b-c,a-c\rangle .
+\]
+Then every point of the segment \([a,b]\) that lies in the closed ball
+\(\overline B(c,r)\) is equal to \(a\).  Consequently the open segment
+\((a,b)\) is disjoint from the open ball \(B(c,r)\).
+\end{helper}
+\begin{proof}
+Let \(p\in[a,b]\cap\overline B(c,r)\).  Write
+\[
+  p=(1-t)a+tb,\qquad 0\le t\le 1,
+\]
+and put \(v=a-c\), \(u=b-c\), and \(q=p-c=(1-t)v+tu\).  Since
+\(a\in\partial B(c,r)\), we have \(\|v\|=r\), and hence
+\(\langle v,v\rangle=r^2\).  The supporting-halfspace hypothesis gives
+\(\langle u,v\rangle\ge r^2\).  Therefore
+\[
+  \langle q,v\rangle
+    =(1-t)\langle v,v\rangle+t\langle u,v\rangle
+    \ge (1-t)r^2+tr^2=r^2 .
+\]
+On the other hand, \(p\in\overline B(c,r)\) means \(\|q\|\le r\).  By the
+Cauchy--Schwarz inequality,
+\[
+  \langle q,v\rangle\le \|q\|\,\|v\|\le r^2 .
+\]
+Thus \(\langle q,v\rangle=r^2\).  Now
+\[
+  \|q-v\|^2
+    =\|q\|^2-2\langle q,v\rangle+\|v\|^2
+    \le r^2-2r^2+r^2=0 .
+\]
+Since a squared norm is nonnegative, \(\|q-v\|=0\).  Hence \(q=v\), so
+\(p-c=a-c\), and therefore \(p=a\).  This proves that
+\([a,b]\cap\overline B(c,r)\subseteq\{a\}\).
+
+Finally, if \(p\in(a,b)\cap B(c,r)\), then \(p\in[a,b]\) and
+\(p\in\overline B(c,r)\), so the preceding paragraph gives \(p=a\).  But
+\(a\in\partial B(c,r)\), so \(a\notin B(c,r)\), a contradiction.  Hence the
+open segment is disjoint from the open ball.
+\end{proof}
