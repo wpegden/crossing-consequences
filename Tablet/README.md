@@ -127,6 +127,11 @@
 | PolygonalReplacementCircularSourceEndpointChordControlFromHalfspace | proof | Source endpoint chord control from a retained-side halfspace point | closed |
 | PolygonalReplacementCircularSourceRetainedHalfspacePoint | proof | Source retained halfspace point on a circular residual piece | closed |
 | PolygonalReplacementCircularSourceRetainedPoint | proof | Nearby retained points after a circular source endpoint | closed |
+| PolygonalReplacementCircularTargetEndpointCenterOrder | proof | Target endpoint center order on a circular residual piece | closed |
+| PolygonalReplacementCircularTargetEndpointChordControl | proof | Target endpoint chord control for a circular residual piece | closed |
+| PolygonalReplacementCircularTargetEndpointChordControlFromHalfspace | proof | Target endpoint chord control from a retained-side halfspace point | closed |
+| PolygonalReplacementCircularTargetRetainedHalfspacePoint | proof | Target retained halfspace point on a circular residual piece | closed |
+| PolygonalReplacementCircularTargetRetainedPoint | proof | Nearby retained points before a circular target endpoint | closed |
 | PolygonalReplacementControlCenterDisks | proof | Pairwise disjoint disks around control centers | closed |
 | PolygonalReplacementControlDiskData | definition | Control disks for a geometric-arc drawing | closed |
 | PolygonalReplacementControlDisks | proof | Existence of control disks for geometric-arc replacement | closed |
@@ -171,6 +176,7 @@
 | PolygonalReplacementStraightResidualPieceChainInTube | proof | Straight residual pieces have tube-contained chains | closed |
 | PolygonalReplacementStraightResidualPieceSegment | proof | A straight residual piece is its endpoint segment | closed |
 | PolygonalReplacementStraightSegmentDisjointCutOrder | proof | Ordered cuts made by disjoint disks on a straight segment | closed |
+| PolygonalReplacementTargetEndpointControlDiskNeighborhood | proof | A safe target-endpoint neighborhood for residual pieces | closed |
 | PolygonalReplacementTubeChainData | definition | Tube-chain data outside the control disks | closed |
 | PolygonalReplacementTubeChains | proof | Polygonal tube chains outside the control disks | open |
 | PolygonalSideStrips | definition | - | closed |
@@ -208,4 +214,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 154/203 closed
+**Summary:** 160/209 closed

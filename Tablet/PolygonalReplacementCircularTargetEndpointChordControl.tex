@@ -1,0 +1,42 @@
+\begin{helper}[Target endpoint chord control for a circular residual piece]
+Let \(G\), \(D\), the control disks, the boundary-point data, the
+edge-boundary-endpoint data, and the residual-piece data be fixed.  Let
+\(T_i\) be an open tube around each residual piece, containing the
+corresponding original residual piece.  Fix a residual piece \(i\) whose owner
+edge is in the circular-arc alternative.
+
+At the target endpoint of \(i\), the following last-chord data exist.  If the
+target endpoint lies on a vertex control circle, then there is a vertex \(v\)
+of the owner edge and a retained parameter \(u\) with \(s_i\le u<t_i\) such
+that, for \(q=\gamma_{e_i}(u)\), the point \(q\) and the whole segment
+\([b_i,q]\) lie in \(T_i\), the assigned vertex closed disk meets this segment
+only at \(b_i\), the open segment \((b_i,q)\) is disjoint from the assigned
+vertex open disk, and the segment is disjoint from every other closed control
+disk.  If the target endpoint lies on an intersection control circle, the same
+conclusion holds with the assigned intersection disk in place of the vertex
+disk, with disjointness from all vertex disks and from all other intersection
+disks.
+\end{helper}
+\begin{proof}
+\(\noderef{PolygonalReplacementCircularTargetRetainedHalfspacePoint}\) supplies
+the retained target-side point functions required in the vertex and
+intersection cases: for any sufficiently small target neighborhood it gives a
+retained parameter before \(t_i\), after \(s_i\), whose point is close to the
+target endpoint and lies in the supporting halfspace of the assigned control
+circle at the target endpoint.
+
+The hypotheses on the open tube and original-piece containment are exactly the
+hypotheses of
+\(\noderef{PolygonalReplacementCircularTargetEndpointChordControlFromHalfspace}\).
+That helper first chooses a small target ball inside \(T_i\) and disjoint from
+all nonassigned closed control disks.  It then applies the corresponding
+halfspace-point function from
+\(\noderef{PolygonalReplacementCircularTargetRetainedHalfspacePoint}\) inside
+that ball.  Convexity of the ball puts the chord in the tube and preserves
+disjointness from nonassigned disks, while
+\(\noderef{PolygonalReplacementCircularEndpointSupportingHalfspace}\) turns the
+supporting-halfspace inequality into the assertion that the assigned closed
+disk touches the chord only at the target endpoint and that the open chord
+avoids the assigned open disk.  This is precisely the asserted target
+last-chord control in the vertex and intersection alternatives.
+\end{proof}

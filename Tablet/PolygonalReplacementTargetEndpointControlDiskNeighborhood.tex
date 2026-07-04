@@ -1,0 +1,63 @@
+\begin{helper}[A safe target-endpoint neighborhood for residual pieces]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), let \(C\) be a control-disk datum, and let \(R\) be a residual-piece
+datum as in \(\noderef{PolygonalReplacementResidualPieceData}\).  Suppose
+that \(T_i\) is an open tube around each original residual piece and that
+\(R.\mathrm{originalPiece}(i)\subseteq T_i\) for every piece \(i\).
+For every residual piece \(i\), the following target-endpoint neighborhood
+exists.
+
+If \(R.\mathrm{target}(i)\) lies on the boundary of a vertex control disk
+centered at \(D.\mathrm{vertexPlacement}(v)\), then there is an
+\(\varepsilon>0\) such that
+\[
+  B(R.\mathrm{target}(i),\varepsilon)\subseteq T_i,
+\]
+such that this ball is disjoint from every closed vertex control disk with
+vertex \(w\ne v\), and such that it is disjoint from every closed intersection
+control disk.  If \(R.\mathrm{target}(i)\) lies on the boundary of an
+intersection control disk centered at \(x\), then there is an
+\(\varepsilon>0\) such that
+\[
+  B(R.\mathrm{target}(i),\varepsilon)\subseteq T_i,
+\]
+such that this ball is disjoint from every closed vertex control disk, and
+such that it is disjoint from every closed intersection control disk centered
+at \(y\ne x\).
+\end{helper}
+\begin{proof}
+Fix a residual piece \(i\), and write \(t=R.\mathrm{target}(i)\).  By
+\(\noderef{PolygonalReplacementResidualPieceData}\), the target endpoint \(t\)
+belongs to \(R.\mathrm{originalPiece}(i)\); by the assumed containment of
+original pieces in their tubes, \(t\in T_i\).  Since \(T_i\) is open, it will
+be enough to intersect \(T_i\) with the complements of the finitely many
+closed control disks that are not assigned to \(t\).
+
+First suppose that the target-boundary alternative in
+\(\noderef{PolygonalReplacementResidualPieceData}\) assigns \(t\) to the
+vertex disk of \(v\).  Thus \(t\) lies on the sphere bounding that vertex
+disk, so \(t\) lies in the corresponding closed ball.  If \(w\ne v\), the
+vertex-vertex closed-disk disjointness field of
+\(\noderef{PolygonalReplacementControlDiskData}\) says that the closed vertex
+disk of \(v\) is disjoint from the closed vertex disk of \(w\); hence \(t\)
+cannot lie in the latter.  The vertex-intersection closed-disk disjointness
+field similarly shows that \(t\) lies in no closed intersection control disk.
+Therefore \(t\) belongs to the open set obtained by intersecting \(T_i\) with
+the complements of all closed vertex disks \(w\ne v\) and all closed
+intersection disks.  The vertex set and the intersection-point index set are
+finite, and closed balls are closed, so this is a finite intersection of open
+sets.  Hence some metric ball \(B(t,\varepsilon)\), with \(\varepsilon>0\),
+is contained in it.  This gives the required containment in \(T_i\) and the
+required disjointness from all nonassigned closed control disks.
+
+The intersection-disk case is identical.  If the target-boundary alternative
+assigns \(t\) to the intersection disk centered at \(x\), then \(t\) lies in
+that closed intersection disk.  Vertex-intersection closed-disk disjointness
+shows that \(t\) lies in no closed vertex disk, and
+intersection-intersection closed-disk disjointness shows that \(t\) lies in no
+closed intersection disk centered at \(y\ne x\).  Intersect \(T_i\) with the
+complements of precisely those nonassigned closed disks.  This finite
+intersection is open and contains \(t\), so it contains a positive-radius
+metric ball around \(t\).  The containment and disjointness properties of that
+ball are exactly the stated ones.
+\end{proof}

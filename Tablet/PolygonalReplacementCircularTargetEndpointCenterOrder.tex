@@ -1,0 +1,48 @@
+\begin{helper}[Target endpoint center order on a circular residual piece]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), let \(C\) be a control-disk datum, and let residual-piece data be
+fixed.  Fix a residual piece \(i\) whose owner edge is in the circular-arc
+alternative with center \(o\), radius \(r\), and circular parametrization
+\(\gamma\).
+
+At the target endpoint of \(i\), exactly one of the following two ordered
+center configurations is certified by the residual-piece datum.  In the
+vertex case, the target endpoint is the target vertex-boundary point of the
+owner edge: its parameter is the owner edge's target boundary parameter, this
+parameter is strictly before \(1\), the parameter \(1\) maps to the target
+vertex center, and both that center and the residual target endpoint lie on
+the owner circle \(S(o,r)\).  In the intersection case, the target endpoint is
+the left boundary point of a deleted intersection disk: the target parameter
+is strictly before the corresponding intersection center parameter, the center
+parameter maps to the intersection center, and both the intersection center
+and the residual target endpoint lie on \(S(o,r)\).
+\end{helper}
+\begin{proof}
+The target endpoint alternatives are exactly the target endpoint order fields
+of \(\noderef{PolygonalReplacementResidualPieceData}\).  In the vertex
+alternative, those fields say that the target parameter is the target boundary
+parameter of the owner edge and that the target point lies on the target
+vertex control circle and on the owner carrier.  The edge parametrization
+field in \(\noderef{PolygonalReplacementResidualPieceData}\), together with
+the endpoint identification in
+\(\noderef{PolygonalReplacementEdgeBoundaryEndpointData}\), says that
+parameter \(1\) maps to the target vertex center.  The target parameter cannot
+be \(1\): otherwise the target point would be equal to that center, while it
+also lies on a sphere about the center with positive radius, contradicting the
+positive-radius field of \(\noderef{PolygonalReplacementControlDiskData}\).
+Thus \(t_i<1\).  Since the owner edge is in the circular-arc alternative, its
+target point and every point of its carrier lie on the owner circle; hence
+both the target vertex center and the residual target endpoint lie on
+\(S(o,r)\).
+
+In the intersection alternative, the same target endpoint order field gives an
+intersection point \(x\) on the owner edge such that the target endpoint is
+the left boundary cut, the target parameter is that left cut parameter, and
+the target parameter is strictly before the center parameter of \(x\).  The
+center-parameter field of \(\noderef{PolygonalReplacementResidualPieceData}\)
+says that this center parameter maps to \(x\).  Therefore \(x\) belongs to the
+owner carrier.  The circular-arc alternative puts every carrier point on the
+owner circle, so both \(x\) and the target endpoint lie on \(S(o,r)\).  The
+remaining intersection control-sphere and carrier assertions are precisely
+the endpoint order fields.
+\end{proof}

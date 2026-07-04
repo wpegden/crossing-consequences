@@ -1,0 +1,57 @@
+\begin{helper}[Nearby retained points before a circular target endpoint]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), let \(C\) be a control-disk datum, and let residual-piece data be
+fixed.  Fix a residual piece \(i\).  Suppose the owner edge of \(i\) is in
+the circular-arc alternative, with circle center \(o\), radius \(r\), and a
+circular parametrization displaying its carrier as in
+\(\noderef{GeometricArcDrawing}\).  Write \(\phi_{e_i}\) for the edge
+parametrization carried by the residual-piece datum.  Then for every
+\(\varepsilon>0\) there is a parameter \(u\) with
+\[
+  s_i\le u<t_i
+\]
+such that \(\phi_{e_i}(u)\) lies in the ball
+\(B(b_i,\varepsilon)\), belongs to the retained original piece \(K_i\), lies
+on the owner circle \(S(o,r)\), and is outside the open interior of every
+vertex and intersection control disk.  Here \(b_i\) denotes the target
+endpoint of the residual piece.
+\end{helper}
+\begin{proof}
+Let \(e_i\) be the owner edge, let \(s_i\) and \(t_i\) be the source and
+target parameters of the residual piece, and write \(\phi_{e_i}\) for the
+residual-piece edge parametrization.  By
+\(\noderef{PolygonalReplacementResidualPieceData}\), \(\phi_{e_i}\) is
+continuous and \(s_i<t_i\), and the target endpoint satisfies
+\[
+  b_i=\phi_{e_i}(t_i).
+\]
+
+Fix \(\varepsilon>0\).  Continuity of \(\phi_{e_i}\) at \(t_i\) gives a
+number \(\delta>0\) such that whenever a parameter \(u\) is within
+\(\delta\) of \(t_i\), the point \(\phi_{e_i}(u)\) is within
+\(\varepsilon\) of \(b_i\).  Choose
+\[
+  0<\eta<\min\{(t_i-s_i)/2,\delta/2\}
+\]
+which is possible because \(s_i<t_i\) and \(\delta>0\), and set
+\(u=t_i-\eta\), viewed as a point of the interval \([0,1]\).  Since
+\(\eta\le (t_i-s_i)/2\), this point still belongs to \([0,1]\) and satisfies
+\(s_i\le u<t_i\).  Since \(\eta<\delta\), it is within \(\delta\) of
+\(t_i\).  Hence \(\phi_{e_i}(u)\in B(b_i,\varepsilon)\).
+
+The parameter \(u\) lies in the retained parameter interval
+\([s_i,t_i]\).  The field
+\(\mathrm{originalPiece\_eq\_parameter\_interval}\) of
+\(\noderef{PolygonalReplacementResidualPieceData}\) therefore gives
+\(\phi_{e_i}(u)\in K_i\).  Applying
+\(\noderef{PolygonalReplacementCircularResidualPieceCircleData}\) to the
+circular alternative for the owner edge shows that every retained parameter
+between \(s_i\) and \(t_i\), in particular this \(u\), maps to the owner
+circle \(S(o,r)\).
+
+Finally, \(\noderef{PolygonalReplacementResidualPieceData}\) states that
+\(K_i\) is disjoint from the open interior of every vertex control disk and
+from the open interior of every intersection control disk.  Since
+\(\phi_{e_i}(u)\in K_i\), the chosen point is outside all of those open
+control disks.
+\end{proof}

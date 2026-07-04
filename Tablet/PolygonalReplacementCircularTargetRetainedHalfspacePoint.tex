@@ -1,0 +1,71 @@
+\begin{helper}[Target retained halfspace point on a circular residual piece]
+Let \(G\) be a finite simple graph, \(D\) a geometric-arc drawing, and let
+control-disk, boundary-point, edge-boundary-endpoint, and residual-piece data
+be fixed.  Fix a residual piece \(i\) whose owner edge is in the circular-arc
+alternative with owner circle \(S(o,\rho)\).
+
+Suppose a control disk whose boundary contains the target endpoint of \(i\)
+is given either by a vertex \(v\) of the owner edge or by an intersection point
+\(x\) on the relative interior of the owner edge.  For every \(\varepsilon>0\)
+there is a retained parameter \(u\) with
+\[
+  s_i\le u<t_i,\qquad
+  \gamma_{e_i}(u)\in B(b_i,\varepsilon),
+\]
+where \(b_i\) is the target endpoint.  Moreover, if the assigned control disk
+has center \(c_0\) and radius \(R_0\), then the retained point
+\(q=\gamma_{e_i}(u)\) satisfies the supporting-halfspace inequality
+\[
+  R_0^2\le \langle q-c_0,\; b_i-c_0\rangle .
+\]
+In the vertex case \(c_0=D.\mathrm{vertexPlacement}(v)\) and
+\(R_0\) is the vertex radius; in the intersection case \(c_0=x\) and
+\(R_0\) is the intersection radius.
+\end{helper}
+\begin{proof}
+By \(\noderef{PolygonalReplacementCircularTargetEndpointCenterOrder}\), the
+target endpoint order has exactly one relevant control-center configuration.
+In the vertex configuration, the target control center is the target vertex
+center of the owner edge, that center and the target endpoint both lie on the
+owner circle, and the target endpoint lies on the corresponding vertex control
+circle.  In the intersection configuration, the target control center is the
+deleted intersection point immediately after the target parameter, that center
+and the target endpoint both lie on the owner circle, and the target endpoint
+lies on the corresponding intersection control circle.
+
+If the statement is invoked with a different vertex or intersection control
+disk, closed disjointness of the control disks in
+\(\noderef{PolygonalReplacementControlDiskData}\) forces a contradiction:
+the target endpoint would lie in two disjoint closed control disks.  Hence the
+given control disk is the ordered target disk certified above.
+
+Fix that disk, with center \(c_0\), radius \(R_0>0\), and target endpoint
+\(b_i\).  Choose orthonormal coordinates with origin at \(c_0\) and first
+coordinate axis in the direction \(b_i-c_0\).  In these coordinates
+\(b_i=(R_0,0)\).  Since \(c_0\) and \(b_i\) lie on the same owner circle, the
+owner circle has center \((R_0/2,k)\) for some real \(k\).  For a nearby
+retained point \(q=(R_0+X,Y)\), the owner-circle equation is
+\[
+  R_0X+X^2+Y^2=2kY.
+\]
+Because \(\noderef{PolygonalReplacementCircularTargetRetainedPoint}\) gives
+retained points outside every open control disk, in particular \(q\) is
+outside the assigned open disk.  This is exactly
+\[
+  0\le 2R_0X+X^2+Y^2.
+\]
+The same retained-point lemma gives such \(q\) arbitrarily close to \(b_i\).
+Applying \(\noderef{PolygonalReplacementCircleOutsideNearSupportingCoordinate}\)
+therefore gives \(X\ge0\) for a sufficiently close retained point.
+
+Finally,
+\[
+ \langle q-c_0,b_i-c_0\rangle
+ =R_0^2+R_0X\ge R_0^2,
+\]
+which is the desired supporting-halfspace inequality.  Taking the retained
+point close enough to be inside the prescribed \(\varepsilon\)-ball gives the
+announced parameter \(u\), while
+\(\noderef{PolygonalReplacementCircularTargetRetainedPoint}\) also gives
+\(s_i\le u<t_i\).
+\end{proof}
