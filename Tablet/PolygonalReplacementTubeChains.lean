@@ -14,6 +14,7 @@ import Tablet.PolygonalReplacementResidualPieceSkeleton
 import Tablet.PolygonalReplacementResidualIntervalPieceBasicDataExists
 import Tablet.PolygonalReplacementResidualIntervalPieceControlComplement
 import Tablet.PolygonalReplacementResidualPieceDataExists
+import Tablet.PolygonalReplacementResidualPieceTubeNeighborhoods
 
 open Classical
 noncomputable section
@@ -328,4 +329,8 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
       residualPiece_basic_avoids_vertex_disk_interiors
       residualPiece_basic_avoids_intersection_disk_interiors
       residualPiece_basic_remaining_arc_covered
+  obtain ⟨tube, tube_open, originalPiece_subset_tube,
+      tubes_pairwise_disjoint⟩ :=
+    PolygonalReplacementResidualPieceTubeNeighborhoods G D controlDisks
+      boundaryPoints edgeBoundaryEndpoints residualPieceData
   sorry

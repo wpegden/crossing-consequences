@@ -151,6 +151,7 @@
 | PolygonalReplacementResidualPieceSkeleton | helper | proof | closed | - | Finite skeleton of retained residual intervals | GeometricArcDrawing, PolygonalReplacementResidualPieceSkeletonData, PolygonalReplacementRetainedParameterIntervals |
 | PolygonalReplacementResidualPieceSkeletonData | definition | definition | closed | - | Residual-piece skeleton data | GeometricArcDrawing |
 | PolygonalReplacementResidualPieceSkeletonParameterBounds | helper | proof | closed | - | Skeleton intervals lie between endpoint cuts | PolygonalReplacementResidualPieceSkeletonData |
+| PolygonalReplacementResidualPieceTubeNeighborhoods | helper | proof | closed | - | Disjoint tube neighborhoods for residual pieces | PolygonalReplacementResidualPieceData, PositiveSeparation |
 | PolygonalReplacementRetainedIntervalCutAvoidance | helper | proof | closed | - | Retained intervals avoid deleted cut intervals | Preamble |
 | PolygonalReplacementRetainedIntervalCutCoverage | helper | proof | closed | - | Parameters outside deleted cut intervals lie in a retained interval | Preamble |
 | PolygonalReplacementRetainedIntervalIntersectionDiskComplement | helper | proof | closed | - | Retained skeleton intervals are the intersection-disk complement | PolygonalReplacementControlDiskData, PolygonalReplacementIntersectionCutOpenBallIff, PolygonalReplacementResidualPieceSkeletonParameterBounds, PolygonalReplacementRetainedIntervalCutAvoidance, PolygonalReplacementRetainedIntervalCutCoverage |
@@ -158,7 +159,7 @@
 | PolygonalReplacementRetainedParameterIntervals | helper | proof | closed | - | Retained intervals from an ordered cut list | Preamble |
 | PolygonalReplacementStraightSegmentDisjointCutOrder | helper | proof | closed | - | Ordered cuts made by disjoint disks on a straight segment | Preamble |
 | PolygonalReplacementTubeChainData | definition | definition | closed | - | Tube-chain data outside the control disks | PolygonalArc, PolygonalReplacementControlDiskData |
-| PolygonalReplacementTubeChains | helper | proof | open | - | Polygonal tube chains outside the control disks | PolygonalReplacementBoundaryPointDataExists, PolygonalReplacementBoundaryPointParametersExist, PolygonalReplacementEdgeBoundaryEndpointDataExists, PolygonalReplacementEndpointBoundaryParamOrder, PolygonalReplacementEndpointDeletedIntervals, PolygonalReplacementIntersectionCenterEndpointParamOrder, PolygonalReplacementIntersectionCutOpenBallIff, PolygonalReplacementIntersectionDiskCutOrder, PolygonalReplacementPerEdgeCutSequence, PolygonalReplacementResidualIntervalPieceBasicDataExists, PolygonalReplacementResidualIntervalPieceControlComplement, PolygonalReplacementResidualPieceDataExists, PolygonalReplacementResidualPieceSkeleton, PolygonalReplacementRetainedParameterIntervals, PolygonalReplacementStraightSegmentDisjointCutOrder, PolygonalReplacementTubeChainData |
+| PolygonalReplacementTubeChains | helper | proof | open | - | Polygonal tube chains outside the control disks | PolygonalReplacementBoundaryPointDataExists, PolygonalReplacementBoundaryPointParametersExist, PolygonalReplacementEdgeBoundaryEndpointDataExists, PolygonalReplacementEndpointBoundaryParamOrder, PolygonalReplacementEndpointDeletedIntervals, PolygonalReplacementIntersectionCenterEndpointParamOrder, PolygonalReplacementIntersectionCutOpenBallIff, PolygonalReplacementIntersectionDiskCutOrder, PolygonalReplacementPerEdgeCutSequence, PolygonalReplacementResidualIntervalPieceBasicDataExists, PolygonalReplacementResidualIntervalPieceControlComplement, PolygonalReplacementResidualPieceDataExists, PolygonalReplacementResidualPieceSkeleton, PolygonalReplacementResidualPieceTubeNeighborhoods, PolygonalReplacementRetainedParameterIntervals, PolygonalReplacementStraightSegmentDisjointCutOrder, PolygonalReplacementTubeChainData |
 | PolygonalSideStrips | definition | definition | closed | - | - | PolygonalArc |
 | PolygonallyPathConnected | definition | definition | closed | - | - | PolygonalPath |
 | PositiveSeparation | lemma | proof | closed | - | - | Preamble |
@@ -195,4 +196,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 191 nodes | **Closed:** 142 | **Open:** 49
+**Total:** 192 nodes | **Closed:** 143 | **Open:** 49

@@ -1,0 +1,53 @@
+\begin{helper}[Disjoint tube neighborhoods for residual pieces]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and fix control disks, boundary-point data, and oriented
+edge-boundary endpoint data.  Let \(R\) be a residual-piece datum for these
+choices.  Then there is an open set \(T_i\subseteq\mathbb R^2\) for every
+residual-piece index \(i\) such that \(R.\mathrm{originalPiece}(i)\subseteq
+T_i\), and such that \(T_i\cap T_j=\varnothing\) whenever \(i\ne j\).
+\end{helper}
+\begin{proof}
+The residual-piece datum \(\noderef{PolygonalReplacementResidualPieceData}\)
+has a finite piece-index set.  For each index \(i\), the original residual
+piece \(K_i=R.\mathrm{originalPiece}(i)\) is compact, and it is nonempty
+because the source endpoint \(R.\mathrm{source}(i)\) belongs to \(K_i\).
+The same datum also states that \(K_i\) and \(K_j\) are disjoint whenever
+\(i\ne j\).
+
+For every ordered pair \((i,j)\) with \(i\ne j\), apply
+\(\noderef{PositiveSeparation}\) to the two nonempty compact disjoint sets
+\(K_i\) and \(K_j\).  This gives a number \(\delta_{ij}>0\) such that
+\[
+  \delta_{ij}\le \operatorname{dist}(a,b)
+\]
+for every \(a\in K_i\) and every \(b\in K_j\).
+
+If there are no ordered distinct pairs, take every \(T_i\) to be the whole
+plane.  The required pairwise disjointness condition is then vacuous.
+Otherwise, since the ordered distinct-pair set is finite and all
+\(\delta_{ij}\) are positive, its minimum \(m\) is positive.  Define
+\[
+  T_i=\{p:\operatorname{dist}(p,K_i)<m/3\},
+\]
+the open \(m/3\)-neighborhood of \(K_i\).  Each \(T_i\) is open, and it
+contains \(K_i\), because every point of \(K_i\) has distance \(0<m/3\) from
+\(K_i\).
+
+It remains only to prove disjointness.  Suppose \(i\ne j\) and
+\(p\in T_i\cap T_j\).  Then there are points \(a\in K_i\) and \(b\in K_j\)
+with
+\[
+  \operatorname{dist}(p,a)<m/3,\qquad
+  \operatorname{dist}(p,b)<m/3.
+\]
+By the triangle inequality,
+\[
+  \operatorname{dist}(a,b)
+    \le \operatorname{dist}(a,p)+\operatorname{dist}(p,b)
+    < 2m/3 < m.
+\]
+Since \(m\le \delta_{ij}\), this gives
+\(\operatorname{dist}(a,b)<\delta_{ij}\), contradicting the defining
+separation inequality \(\delta_{ij}\le\operatorname{dist}(a,b)\).  Hence no
+such point \(p\) exists, and the sets \(T_i\) are pairwise disjoint.
+\end{proof}
