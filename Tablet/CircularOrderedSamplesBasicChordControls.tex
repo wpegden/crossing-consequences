@@ -1,0 +1,54 @@
+\begin{helper}[Basic chord controls for ordered samples on one circle]
+Let \(\gamma\colon[0,1]\to\mathbb R^2\) be injective, and suppose that all
+points \(\gamma(t)\) lie on the same circle with center \(c\) and radius
+\(r\).  Let
+\[
+  u_0<u_1<\cdots<u_m
+\]
+be a strictly increasing finite family of parameters in \([0,1]\), and let
+\[
+  v_j=\gamma(u_j)
+\]
+be the corresponding sampled vertex list.  Then the sampled vertices are
+distinct.  Moreover, for every adjacent triple,
+\[
+  [v_i,v_{i+1}]\cap [v_{i+1},v_{i+2}]=\{v_{i+1}\},
+\]
+and no sampled vertex \(v_k\) with \(k\ne i,i+1\) lies in the open chord
+\((v_i,v_{i+1})\).  These are the vertex-distinctness, adjacent-chord
+intersection, and nonincident-vertex avoidance checks for the chordal vertex
+list in the definition of \(\noderef{PolygonalArc}\).
+\end{helper}
+\begin{proof}
+The strict parameter inequalities and injectivity of \(\gamma\) imply
+\(v_a\ne v_b\) whenever \(a\ne b\).  Indeed, if \(v_a=v_b\), injectivity
+gives \(u_a=u_b\); but for \(a<b\) strict monotonicity gives
+\(u_a<u_b\), and for \(b<a\) it gives \(u_b<u_a\), both impossible.
+This proves that the sampled vertex list has no repetitions.
+
+Fix an adjacent triple \(v_i,v_{i+1},v_{i+2}\).  The point
+\(v_{i+1}\) belongs to both closed chords, so the singleton
+\(\{v_{i+1}\}\) is contained in their intersection.  Conversely, let
+\(p\in [v_i,v_{i+1}]\cap[v_{i+1},v_{i+2}]\).  If
+\(p=v_{i+1}\), then \(p\) is in the required singleton.  Suppose
+\(p\ne v_{i+1}\).  Since \(p\) lies on the chord
+\([v_i,v_{i+1}]\), it lies on the affine line through
+\(v_i\) and \(v_{i+1}\).  Since \(p\) also lies on the chord
+\([v_{i+1},v_{i+2}]\), it lies on the affine line through
+\(v_{i+1}\) and \(v_{i+2}\).  The two distinct points
+\(p\) and \(v_{i+1}\) therefore determine the second line, and both lie on
+the first line; hence \(v_{i+2}\) also lies on the first line.  Thus the
+line through \(v_i\) and \(v_{i+1}\) contains the three distinct circle
+points \(v_i,v_{i+1},v_{i+2}\), contradicting
+\(\noderef{CircleLineNoThreePoints}\).  Hence the intersection is exactly
+\(\{v_{i+1}\}\).
+
+Finally fix a chord \([v_i,v_{i+1}]\) and a sampled vertex \(v_k\) with
+\(k\ne i\) and \(k\ne i+1\).  If \(v_k\) lay in the open chord
+\((v_i,v_{i+1})\), then it would lie on the affine line through
+\(v_i\) and \(v_{i+1}\).  The three sampled vertices
+\(v_i,v_{i+1},v_k\) are pairwise distinct by the first paragraph, and all
+lie on the same circle.  This again contradicts
+\(\noderef{CircleLineNoThreePoints}\).  Therefore no nonincident sampled
+vertex lies in the open chord.
+\end{proof}

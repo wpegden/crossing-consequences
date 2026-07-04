@@ -10,6 +10,7 @@
 | CircleLineNoThreePoints | proof | A line contains at most two points of one circle | closed |
 | CircularArcEndpointSphereBranch | proof | Endpoint sphere cuts of an injective circular arc | closed |
 | CircularArcInteriorSphereBranch | proof | Interior sphere cut of an injective circular arc | closed |
+| CircularOrderedSamplesBasicChordControls | proof | Basic chord controls for ordered samples on one circle | closed |
 | ClosedPolygonalPathEvenIntersections | proof | - | open |
 | ComplementComponent | definition | - | closed |
 | ConnectedEulerFormula | proof | - | open |
@@ -222,4 +223,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 168/217 closed
+**Summary:** 169/218 closed

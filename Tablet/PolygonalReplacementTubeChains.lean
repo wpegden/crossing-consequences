@@ -37,6 +37,7 @@ import Tablet.PolygonalReplacementCircularMiddleSubarcSafeInTube
 import Tablet.PolygonalReplacementCircularMiddleSubarcFiniteSafeConvexCover
 import Tablet.PolygonalReplacementCircularMiddleSubarcSampledBySafeCover
 import Tablet.CircleLineNoThreePoints
+import Tablet.CircularOrderedSamplesBasicChordControls
 
 open Classical
 noncomputable section
@@ -399,4 +400,6 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
     PolygonalReplacementCircularMiddleSubarcSampledBySafeCover G D
       controlDisks boundaryPoints edgeBoundaryEndpoints residualPieceData tube
       tube_open originalPiece_subset_tube
+  have circular_ordered_samples_basic_chord_controls :=
+    @CircularOrderedSamplesBasicChordControls
   sorry
