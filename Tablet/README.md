@@ -155,9 +155,10 @@
 | PolygonalReplacementForGeometricArcs | proof | Polygonal replacement for finite geometric-arc drawings | closed |
 | PolygonalReplacementIntersectionCenterEndpointParamOrder | proof | Intersection-center parameters lie between endpoint cuts | closed |
 | PolygonalReplacementIntersectionCutOpenBallIff | proof | Open intersection-disk parameters are exactly the cut interval | closed |
+| PolygonalReplacementIntersectionDiskChains | proof | Intersection-disk chains for polygonal replacement | closed |
 | PolygonalReplacementIntersectionDiskCutOrder | proof | Ordered intersection-disk cuts on an oriented edge | closed |
 | PolygonalReplacementLocalDiskFillingData | definition | Local disk filling data for polygonal replacement | closed |
-| PolygonalReplacementLocalDiskFillings | proof | Local fillings inside the control disks | open |
+| PolygonalReplacementLocalDiskFillings | proof | Local fillings inside the control disks | closed |
 | PolygonalReplacementLocalPieceLists | proof | Finite local replacement piece lists | closed |
 | PolygonalReplacementOrdinaryDrawingFromAssemblies | proof | Ordinary drawing from assembled replacement edges | closed |
 | PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint | proof | Distinct edge carriers are disjoint outside the control disks | closed |
@@ -227,4 +228,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 174/222 closed
+**Summary:** 176/223 closed

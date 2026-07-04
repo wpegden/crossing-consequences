@@ -153,9 +153,10 @@
 | PolygonalReplacementForGeometricArcs | lemma | proof | closed | - | Polygonal replacement for finite geometric-arc drawings | CrossingInjectionIntoBranchPairs, EndpointFixedPolygonalDiskFilling, GeometricArcDrawing, PolygonalReplacementControlDisks, PolygonalReplacementCrossingNumberFromLocalSum, PolygonalReplacementEdgeAssemblies, PolygonalReplacementLocalDiskFillings, PolygonalReplacementOrdinaryDrawingFromAssemblies, PolygonalReplacementTubeChains |
 | PolygonalReplacementIntersectionCenterEndpointParamOrder | helper | proof | closed | - | Intersection-center parameters lie between endpoint cuts | PolygonalReplacementEndpointBoundaryParamOrder |
 | PolygonalReplacementIntersectionCutOpenBallIff | helper | proof | closed | - | Open intersection-disk parameters are exactly the cut interval | PolygonalReplacementIntersectionDiskCutOrder |
+| PolygonalReplacementIntersectionDiskChains | helper | proof | closed | - | Intersection-disk chains for polygonal replacement | EndpointFixedPolygonalDiskFilling, PolygonalReplacementTubeChainData |
 | PolygonalReplacementIntersectionDiskCutOrder | helper | proof | closed | - | Ordered intersection-disk cuts on an oriented edge | PolygonalReplacementEdgeBoundaryEndpointData |
 | PolygonalReplacementLocalDiskFillingData | definition | definition | closed | - | Local disk filling data for polygonal replacement | PolygonalReplacementTubeChainData |
-| PolygonalReplacementLocalDiskFillings | helper | proof | open | - | Local fillings inside the control disks | EndpointFixedPolygonalDiskFilling, PolygonalReplacementLocalDiskFillingData, PolygonalReplacementVertexDiskSpokes |
+| PolygonalReplacementLocalDiskFillings | helper | proof | closed | - | Local fillings inside the control disks | EndpointFixedPolygonalDiskFilling, PolygonalReplacementIntersectionDiskChains, PolygonalReplacementLocalDiskFillingData, PolygonalReplacementVertexDiskSpokes |
 | PolygonalReplacementLocalPieceLists | helper | proof | closed | - | Finite local replacement piece lists | PolygonalReplacementLocalDiskFillingData |
 | PolygonalReplacementOrdinaryDrawingFromAssemblies | helper | proof | closed | - | Ordinary drawing from assembled replacement edges | OrdinaryPolygonalDrawing, PolygonalReplacementEdgeAssemblyData |
 | PolygonalReplacementOutsideControlDisksDistinctEdgesDisjoint | helper | proof | closed | - | Distinct edge carriers are disjoint outside the control disks | PolygonalReplacementControlDiskData |
@@ -226,4 +227,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 222 nodes | **Closed:** 174 | **Open:** 48
+**Total:** 223 nodes | **Closed:** 176 | **Open:** 47

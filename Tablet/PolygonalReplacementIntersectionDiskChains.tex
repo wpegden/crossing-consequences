@@ -1,0 +1,70 @@
+\begin{helper}[Intersection-disk chains for polygonal replacement]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), let \(C\) be a control-disk datum for \(D\), and let \(T\) be a
+tube-chain datum for \((D,C)\).  For every recorded interior intersection
+point \(x\) and every edge \(e\) whose relative interior contains \(x\), there
+is a polygonal arc \(\Gamma_{x,e}\) such that the source and target are
+distinct boundary points of the intersection disk
+\(\partial B(x,C.intersectionRadius(x))\) lying on \(D.edgeCarrier(e)\).
+Both endpoints are attached to unique tube-chain pieces owned by \(e\), and
+every point of this boundary circle lying on \(D.edgeCarrier(e)\) is one of
+the two endpoints of \(\Gamma_{x,e}\).  The carrier of \(\Gamma_{x,e}\) is
+contained in the closed intersection disk and its relative interior is
+contained in the corresponding open disk.  For each fixed \(x\), the family
+\(\{\Gamma_{x,e}\}\) has no common nondegenerate subarc between two distinct
+branches, has no triple relative-interior meeting, has transverse pairwise
+relative-interior meetings, and any two distinct branches meet in their
+relative interiors in at most one point.
+\end{helper}
+\begin{proof}
+Fix a recorded intersection point \(x\), and let
+\[
+  I_x=\{e:\ x\in D.edgeRelativeInterior(e)\}
+\]
+be the finite set of branches through \(x\).  For each \(e\in I_x\), the
+intersection-boundary two-point field of
+\(\noderef{PolygonalReplacementControlDiskData}\) supplies points
+\(a_{x,e}\) and \(b_{x,e}\) on
+\(\partial B(x,C.intersectionRadius(x))\), both lying on
+\(D.edgeCarrier(e)\), with \(a_{x,e}\ne b_{x,e}\), and with the exhaustive
+property that any boundary point of the same intersection disk lying on
+\(D.edgeCarrier(e)\) is either \(a_{x,e}\) or \(b_{x,e}\).
+
+The combined endpoint map \(I_x\sqcup I_x\to \mathbb R^2\), equal to
+\(a_{x,e}\) on the first copy and \(b_{x,e}\) on the second copy, is
+injective.  Indeed, suppose two listed endpoints are equal.  If they belong
+to different branch edges, then the intersection-boundary edge-uniqueness
+field of \(\noderef{PolygonalReplacementControlDiskData}\), applied to that
+common boundary point, forces the two edges to be equal.  If the two endpoints
+are the \(a\)- and \(b\)-endpoint of the same branch, this contradicts
+\(a_{x,e}\ne b_{x,e}\).  The same argument also covers the cases in which
+both endpoints are \(a\)-endpoints or both are \(b\)-endpoints: after
+edge-uniqueness forces the two branch edges to be the same, the two elements
+of the corresponding copy of \(I_x\) are equal.
+
+Now apply \(\noderef{EndpointFixedPolygonalDiskFilling}\) to the disk centered
+at \(x\) with radius \(C.intersectionRadius(x)\), using the finite index set
+\(I_x\), endpoint maps \(e\mapsto a_{x,e}\) and \(e\mapsto b_{x,e}\), and the
+injectivity just proved.  The radius is positive by
+\(\noderef{PolygonalReplacementControlDiskData}\), and membership in the
+boundary sphere is exactly the distance hypothesis required by
+\(\noderef{EndpointFixedPolygonalDiskFilling}\).  Thus we obtain polygonal
+arcs \(\Gamma_{x,e}\) with source \(a_{x,e}\), target \(b_{x,e}\), carrier
+inside the closed disk, and relative interior inside the open disk.  The same
+node gives, for distinct branches through this fixed \(x\), the absence of a
+common nondegenerate polygonal subarc, absence of triple relative-interior
+meetings, transversality of pairwise relative-interior meetings, and the
+assertion that a pair of distinct branches has at most one common
+relative-interior point.
+
+Because \(a_{x,e}\) and \(b_{x,e}\) lie on the boundary sphere and on
+\(D.edgeCarrier(e)\), the intersection-boundary attachment field of
+\(\noderef{PolygonalReplacementTubeChainData}\) attaches each of them to a
+unique tube-chain piece owned by \(e\).  Finally, if \(p\) is any boundary
+point of the intersection disk lying on \(D.edgeCarrier(e)\), the exhaustive
+part of the two-point field gives \(p=a_{x,e}\) or \(p=b_{x,e}\).  Since
+\(\Gamma_{x,e}\) has source \(a_{x,e}\) and target \(b_{x,e}\), this proves
+the boundary coverage assertion.  Performing this construction independently
+for each recorded intersection point \(x\) gives the required global family
+of intersection-disk chains.
+\end{proof}
