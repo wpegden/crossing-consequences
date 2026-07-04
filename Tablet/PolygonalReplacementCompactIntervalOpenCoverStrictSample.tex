@@ -1,0 +1,38 @@
+\begin{helper}[Strict finite sampling of an open cover of a compact interval]
+Let \(a<b\) be real numbers, and let \(\{U_\alpha\}_{\alpha\in A}\) be an
+open cover of the closed interval \([a,b]\).  Then there are an integer
+\(m>0\) and sample parameters
+\[
+  a=t_0<t_1<\cdots<t_m=b
+\]
+such that for every \(n<m\), the whole subinterval
+\([t_n,t_{n+1}]\) is contained in one member \(U_{\alpha(n)}\) of the cover.
+\end{helper}
+\begin{proof}
+Apply the Lebesgue number lemma to the compact metric space \([a,b]\) and the
+given open cover.  We obtain a number \(\delta>0\) such that every metric ball
+of radius \(\delta\) centered at a point of \([a,b]\) is contained in some
+cover member.
+
+Set \(\varepsilon=\delta/2\).  Starting at \(a\), form the equally spaced
+sequence \(a+n\varepsilon\), but project each term back to the interval
+\([a,b]\).  Thus
+\[
+  s_n=\min\{b,\max\{a,a+n\varepsilon\}\}\in [a,b].
+\]
+Since \(\varepsilon>0\), this sequence eventually reaches \(b\).  Let \(m\) be
+the first index for which \(s_m=b\).  Because \(a<b\), one has \(m>0\).  For
+every \(n<m\), the minimality of \(m\) gives \(s_n\ne b\), hence
+\(a+n\varepsilon<b\).  Therefore the next projected point is strictly larger:
+\[
+  s_n<s_{n+1}.
+\]
+Consequently \(a=s_0<s_1<\cdots<s_m=b\).
+
+For each \(n<m\), the Lebesgue-number property applied at \(s_n\) gives a
+cover member \(U_{\alpha(n)}\) containing the ball \(B(s_n,\delta)\).  If
+\(x\in[s_n,s_{n+1}]\), then the construction with step
+\(\varepsilon=\delta/2\) gives \(|x-s_n|\le\varepsilon<\delta\).  Hence
+\(x\in B(s_n,\delta)\subseteq U_{\alpha(n)}\).  Thus each consecutive
+subinterval \([s_n,s_{n+1}]\) is contained in the assigned cover member.
+\end{proof}

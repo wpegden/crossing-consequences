@@ -1,0 +1,73 @@
+\begin{helper}[Sampling a cropped circular middle subarc by its safe cover]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), and let \(C\) be a control-disk datum.  Fix boundary-point data,
+oriented edge-boundary endpoint data, a residual-piece datum \(R\), and open
+tubes \(T_i\) satisfying
+\[
+  R.\mathrm{originalPiece}(i)\subseteq T_i
+\]
+for every residual piece \(i\).  Suppose that the owner edge of a residual
+piece \(i\) is in the circular-arc case of \(D\).  If
+\[
+  R.\mathrm{sourceParam}(i)<u_s<u_t<R.\mathrm{targetParam}(i),
+\]
+and
+\[
+  M=R.\mathrm{edgeParam}(R.\mathrm{owner}(i))([u_s,u_t]),
+\]
+then \(M\) has a finite safe convex ball cover by balls
+\(B(z,\rho_z)\) with centers \(z\in M\), as in
+\(\noderef{PolygonalReplacementCircularMiddleSubarcFiniteSafeConvexCover}\).
+Moreover there are an integer \(m>0\), parameters
+\[
+  u_s=u_0<u_1<\cdots<u_m=u_t
+\]
+all lying in \([u_s,u_t]\), and an assignment of each consecutive interval
+\([u_n,u_{n+1}]\) to one of the chosen centers \(z_n\), such that
+\[
+  R.\mathrm{edgeParam}(R.\mathrm{owner}(i))([u_n,u_{n+1}])
+  \subseteq B(z_n,\rho_{z_n})
+\]
+for every \(n<m\).  Each assigned ball is contained in \(T_i\), is convex,
+and is disjoint from every closed vertex-control disk and every closed
+intersection-control disk.
+\end{helper}
+\begin{proof}
+By
+\(\noderef{PolygonalReplacementCircularMiddleSubarcFiniteSafeConvexCover}\),
+there are finitely many centers \(z\in M\) and positive radii \(\rho_z\)
+such that the balls \(B(z,\rho_z)\) cover \(M\).  The same node gives the
+safety data for each ball: it is convex, contained in the tube \(T_i\), and
+disjoint from every closed vertex-control disk and every closed
+intersection-control disk.
+
+Let \(e=R.\mathrm{owner}(i)\), and write
+\(\eta=R.\mathrm{edgeParam}(e)\).  The edge-parametrization field of
+\(\noderef{PolygonalReplacementResidualPieceData}\) says that \(\eta\) is
+continuous on \([0,1]\).  Restrict \(\eta\) to the real parameter interval
+\([u_s,u_t]\), viewing a real parameter in this interval as a point of
+\([0,1]\).  This restricted map is continuous.
+
+For each selected cover center \(z\), pull back the ball \(B(z,\rho_z)\) by
+this restricted parametrization.  The preimage is open in the interval
+\([u_s,u_t]\), because the restricted parametrization is continuous and the
+ball is open.  These preimages cover the whole interval \([u_s,u_t]\): if
+\(u\in [u_s,u_t]\), then \(\eta(u)\in M\), and the finite cover of \(M\)
+places \(\eta(u)\) in one of the balls.
+
+Apply
+\(\noderef{PolygonalReplacementCompactIntervalOpenCoverStrictSample}\) to
+this open cover of the compact interval \([u_s,u_t]\).  We obtain
+\[
+  u_s=u_0<u_1<\cdots<u_m=u_t
+\]
+with \(m>0\), and for each \(n<m\) a selected pulled-back cover member whose
+preimage contains the whole interval \([u_n,u_{n+1}]\).  Translating the
+preimage containment back through the restricted parametrization gives
+\[
+  \eta([u_n,u_{n+1}])\subseteq B(z_n,\rho_{z_n})
+\]
+for the corresponding selected center \(z_n\).  The safety and convexity
+properties of the assigned balls are exactly those already supplied by the
+finite safe cover.  This proves the claimed sampled safe cover.
+\end{proof}

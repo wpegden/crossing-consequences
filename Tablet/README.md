@@ -124,6 +124,7 @@
 | PolygonalReplacementCircularEndpointSupportingHalfspace | proof | Supporting halfspace control for a circular endpoint chord | closed |
 | PolygonalReplacementCircularMiddleSubarcFiniteSafeConvexCover | proof | Finite safe convex cover of a cropped circular middle subarc | closed |
 | PolygonalReplacementCircularMiddleSubarcSafeInTube | proof | The cropped circular middle subarc is safe in its tube | closed |
+| PolygonalReplacementCircularMiddleSubarcSampledBySafeCover | proof | Sampling a cropped circular middle subarc by its safe cover | closed |
 | PolygonalReplacementCircularResidualPieceCircleData | proof | Circular residual pieces lie on the displayed circle | closed |
 | PolygonalReplacementCircularSourceEndpointCenterOrder | proof | Source endpoint center order on a circular residual piece | closed |
 | PolygonalReplacementCircularSourceEndpointChordControl | proof | Source endpoint chord control for a circular residual piece | closed |
@@ -135,6 +136,7 @@
 | PolygonalReplacementCircularTargetEndpointChordControlFromHalfspace | proof | Target endpoint chord control from a retained-side halfspace point | closed |
 | PolygonalReplacementCircularTargetRetainedHalfspacePoint | proof | Target retained halfspace point on a circular residual piece | closed |
 | PolygonalReplacementCircularTargetRetainedPoint | proof | Nearby retained points before a circular target endpoint | closed |
+| PolygonalReplacementCompactIntervalOpenCoverStrictSample | proof | Strict finite sampling of an open cover of a compact interval | closed |
 | PolygonalReplacementControlCenterDisks | proof | Pairwise disjoint disks around control centers | closed |
 | PolygonalReplacementControlDiskData | definition | Control disks for a geometric-arc drawing | closed |
 | PolygonalReplacementControlDisks | proof | Existence of control disks for geometric-arc replacement | closed |
@@ -219,4 +221,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 165/214 closed
+**Summary:** 167/216 closed
