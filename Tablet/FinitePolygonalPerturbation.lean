@@ -2,6 +2,7 @@ import Tablet.PolygonalPath
 import Tablet.FinitePolygonalSet
 import Tablet.PolygonalPathInGeneralPosition
 import Tablet.SingletonPathInGeneralPosition
+import Tablet.FinitePointLineAvoidance
 
 open Classical
 noncomputable section

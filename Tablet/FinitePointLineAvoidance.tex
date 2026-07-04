@@ -1,0 +1,33 @@
+\begin{helper}[Finite point-line avoidance in an open set]
+Let \(W\subseteq\mathbb R^2\) be a nonempty open set.  Let \(P\) be a finite
+set of points, and let \(\mathcal L\) be a finite set of affine subspaces of
+\(\mathbb R^2\), each nonempty and with one-dimensional direction.  Then
+there is a point \(x\in W\) such that \(x\notin P\) and
+\(x\notin L\) for every \(L\in\mathcal L\).
+\end{helper}
+\begin{proof}
+For a line \(L\in\mathcal L\), its direction has dimension \(1\).  Since the
+ambient plane has dimension \(2\), \(L\) is not the whole plane.  The affine
+subspace \(L\) is convex.  If \(L\) had nonempty interior in \(\mathbb R^2\),
+the standard affine-span criterion for convex subsets of a finite-dimensional
+real normed vector space would imply that the affine span of \(L\) is the whole
+plane.  But the affine span of an affine subspace is the subspace itself, so
+this would force \(L=\mathbb R^2\), contradicting the dimension count.
+Therefore \(L\) has empty interior.  Affine subspaces of finite-dimensional
+normed spaces are closed, so the complement \(L^c\) is open and dense.
+
+For each point \(p\in P\), the singleton complement \(\mathbb R^2\setminus
+\{p\}\) is also open and dense, because \(\mathbb R^2\) has no isolated
+points.  Consider the finite family of open dense sets consisting of all
+singleton complements for \(p\in P\) and all line complements \(L^c\) for
+\(L\in\mathcal L\).  A finite intersection of open dense subsets is dense.
+Hence their intersection meets every nonempty open set, in particular it meets
+\(W\).  Choose
+\[
+  x\in W\cap
+  \bigcap_{p\in P}(\mathbb R^2\setminus\{p\})\cap
+  \bigcap_{L\in\mathcal L}(\mathbb R^2\setminus L).
+\]
+Then \(x\in W\), \(x\notin P\), and \(x\notin L\) for every
+\(L\in\mathcal L\), as required.
+\end{proof}

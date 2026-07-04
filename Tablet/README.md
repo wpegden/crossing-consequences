@@ -66,6 +66,7 @@
 | EndpointUnitMultiplePointDisks | proof | Isolating the multiple chord-intersection points | closed |
 | EveryFaceIncidentDart | proof | - | open |
 | FaceDegreeLowerBound | proof | - | open |
+| FinitePointLineAvoidance | proof | Finite point-line avoidance in an open set | closed |
 | FinitePolygonalPerturbation | proof | - | open |
 | FinitePolygonalSet | definition | - | closed |
 | FinitePolygonalSetComplementComponents | proof | - | open |
@@ -229,4 +230,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 177/224 closed
+**Summary:** 178/225 closed
