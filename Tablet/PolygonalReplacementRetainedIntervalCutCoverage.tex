@@ -1,0 +1,49 @@
+\begin{helper}[Parameters outside deleted cut intervals lie in a retained interval]
+Let \(L=(c_0,\ldots,c_{m-1})\) be an ordered list of cuts in a linearly
+ordered parameter interval with endpoint parameters \(\sigma\le\tau\).  Let
+\(I_0,\ldots,I_m\) be a retained-interval list of length \(m+1\).  Suppose
+the first retained interval starts at \(\sigma\), the last retained interval
+ends at \(\tau\), and for every \(j<m\) the right endpoint of \(I_j\) is
+\(\ell(c_j)\) while the left endpoint of \(I_{j+1}\) is \(r(c_j)\).
+
+If a parameter \(u\) satisfies \(\sigma\le u\le\tau\) and is not strictly
+inside any deleted cut interval \((\ell(c_j),r(c_j))\), then \(u\) belongs to
+one of the retained intervals \(I_n\).
+\end{helper}
+\begin{proof}
+Let \(u\) satisfy \(\sigma\le u\le\tau\) and assume
+\[
+  u\notin(\ell(c_j),r(c_j))
+\]
+for every cut \(c_j\).
+
+First suppose that some left boundary lies weakly to the right of \(u\).  Let
+\(k\) be the least index with \(u\le\ell(c_k)\).  If \(k=0\), then the first
+retained interval starts at \(\sigma\) and ends at \(\ell(c_0)\), so
+\(\sigma\le u\le\ell(c_0)\) puts \(u\in I_0\).  If \(k>0\), set
+\(j=k-1\).  By minimality of \(k\), we have \(u\nleq \ell(c_j)\), hence
+\(\ell(c_j)<u\).  Since \(u\) is not in the deleted interval
+\((\ell(c_j),r(c_j))\), it follows that \(r(c_j)\le u\).  The retained-list
+endpoint condition says that \(I_k\) starts at \(r(c_j)\) and ends at
+\(\ell(c_k)\).  Therefore
+\[
+  r(c_j)\le u\le \ell(c_k),
+\]
+so \(u\in I_k\).
+
+It remains to consider the case in which no left boundary lies weakly to the
+right of \(u\).  If there are no cuts, the retained list has one interval,
+whose source is \(\sigma\) and whose target is \(\tau\), so
+\(\sigma\le u\le\tau\) puts \(u\) in that interval.  If there is at least one
+cut, let \(k=m-1\) be the last cut index.  The present case gives
+\(\ell(c_k)<u\).  Since \(u\) is not in
+\((\ell(c_k),r(c_k))\), we get \(r(c_k)\le u\).  The last retained interval
+\(I_m\) starts at \(r(c_k)\) and ends at \(\tau\), hence
+\[
+  r(c_k)\le u\le\tau,
+\]
+so \(u\in I_m\).
+
+Thus every parameter in \([\sigma,\tau]\) outside all deleted open cut
+intervals lies in one of the retained intervals.
+\end{proof}

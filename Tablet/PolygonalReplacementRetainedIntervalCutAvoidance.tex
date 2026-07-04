@@ -1,0 +1,46 @@
+\begin{helper}[Retained intervals avoid deleted cut intervals]
+Let \(L=(c_0,\ldots,c_{m-1})\) be an ordered list of cuts in a linearly
+ordered parameter interval.  Each cut \(c_j\) has parameters
+\(\ell(c_j)<\kappa(c_j)<r(c_j)\), and the deleted cut intervals are ordered
+so that whenever \(i<j\),
+\[
+  r(c_i)<\ell(c_j).
+\]
+Let \(I_0,\ldots,I_m\) be a retained-interval list whose length is
+\(|L|+1\), and suppose that for every \(j<m\) the right endpoint of \(I_j\)
+is \(\ell(c_j)\), while the left endpoint of \(I_{j+1}\) is \(r(c_j)\).
+Then no retained interval \(I_n=[a,b]\) contains a parameter strictly inside
+any deleted interval \((\ell(c_k),r(c_k))\).
+\end{helper}
+\begin{proof}
+Fix a retained interval \(I_n=[a,b]\), a cut index \(k<m\), and a parameter
+\(u\) with \(a\le u\le b\).  We prove that \(u\) cannot satisfy
+\(\ell(c_k)<u<r(c_k)\).
+
+Since the retained list has length \(m+1\), its index \(n\) satisfies
+\(n\le m\).  First suppose \(n\le k\).  Then \(n<m\), and the defining
+endpoint condition for the retained list gives \(b=\ell(c_n)\).  If
+\(n=k\), then \(u\le b=\ell(c_k)\), contradicting \(\ell(c_k)<u\).  If
+\(n<k\), then
+\[
+  b=\ell(c_n)<\kappa(c_n)<r(c_n)<\ell(c_k),
+\]
+where the last inequality is the ordered-disjointness hypothesis for the cut
+intervals.  Again \(u\le b<\ell(c_k)\), contradicting \(\ell(c_k)<u\).
+
+It remains to consider the case \(k<n\).  Then \(n>0\), so write
+\(n=m'+1\).  The retained-list endpoint condition gives
+\[
+  a=r(c_{m'}).
+\]
+The inequality \(k<n=m'+1\) gives \(k\le m'\).  If \(k=m'\), then
+\(r(c_k)=a\le u\), contradicting \(u<r(c_k)\).  If \(k<m'\), then the
+ordered-disjointness hypothesis and the cut order at \(c_{m'}\) give
+\[
+  r(c_k)<\ell(c_{m'})<\kappa(c_{m'})<r(c_{m'})=a.
+\]
+Thus \(r(c_k)\le a\le u\), again contradicting \(u<r(c_k)\).
+
+In all cases, a parameter in a retained interval is outside every deleted
+open cut interval.
+\end{proof}
