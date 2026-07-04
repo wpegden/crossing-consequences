@@ -161,6 +161,7 @@
 | PolygonalReplacementRetainedIntervalIntersectionDiskComplement | proof | Retained skeleton intervals are the intersection-disk complement | closed |
 | PolygonalReplacementRetainedIntervalVertexDiskAvoidance | proof | Retained skeleton intervals avoid vertex disk interiors | closed |
 | PolygonalReplacementRetainedParameterIntervals | proof | Retained intervals from an ordered cut list | closed |
+| PolygonalReplacementSourceEndpointControlDiskNeighborhood | proof | A safe source-endpoint neighborhood for residual pieces | closed |
 | PolygonalReplacementStraightResidualPieceChainInTube | proof | Straight residual pieces have tube-contained chains | closed |
 | PolygonalReplacementStraightResidualPieceSegment | proof | A straight residual piece is its endpoint segment | closed |
 | PolygonalReplacementStraightSegmentDisjointCutOrder | proof | Ordered cuts made by disjoint disks on a straight segment | closed |
@@ -201,4 +202,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 147/196 closed
+**Summary:** 148/197 closed
