@@ -64,7 +64,7 @@
 | EndpointUnitMultiplePointDisks | lemma | proof | closed | - | Isolating the multiple chord-intersection points | EndpointUnitChordMultiplePointControl |
 | EveryFaceIncidentDart | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
-| FinitePolygonalPerturbation | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
+| FinitePolygonalPerturbation | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, SingletonPathInGeneralPosition |
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
 | FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | FinitePolygonalSetCyclicCurvePresentation | lemma | proof | open | - | - | CyclicCurvePresentation, FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
@@ -199,6 +199,7 @@
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
 | SimpleClosedPolygonalCurveComplementOpen | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
+| SingletonPathInGeneralPosition | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
 | StraightSegmentEndpointSphereBranch | helper | proof | closed | - | Endpoint sphere cut of a straight segment | Preamble |
 | StraightSegmentInteriorSphereBranch | helper | proof | closed | - | Interior sphere cut of a straight segment | Preamble |
 | StraightSegmentPolygonalArc | lemma | proof | closed | - | A nondegenerate segment is a polygonal arc | PolygonalArc |
@@ -227,4 +228,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 223 nodes | **Closed:** 176 | **Open:** 47
+**Total:** 224 nodes | **Closed:** 177 | **Open:** 47

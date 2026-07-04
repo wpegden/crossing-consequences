@@ -1,0 +1,25 @@
+\begin{lemma}
+Let \(K\) be a finite polygonal set and let \(q\in\mathbb R^2\) be a point
+outside \(K\).  Then there is a singleton polygonal path \(\gamma\) with
+source \(q\), target \(q\), carrier \(\{q\}\), and
+\(\gamma\) is in general position with \(K\).
+\end{lemma}
+\begin{proof}
+Take the polygonal path whose vertex list is the one-term list \((q)\), whose
+source and target are both \(q\), and whose carrier is \(\{q\}\).  This is a
+valid polygonal path by \(\noderef{PolygonalPath}\): the vertex list is
+nonempty, its head and last element are \(q\), and the carrier formula reduces
+to \(\{q\}\) because there are no consecutive pairs of distinct list positions.
+
+We verify the concrete clauses of
+\(\noderef{PolygonalPathInGeneralPosition}\).  The only vertex is \(q\), and
+by hypothesis \(q\notin K\), so no path vertex lies on \(K\).  If a listed
+point of \(K\) lay on the carrier \(\{q\}\), then it would equal \(q\); using
+the carrier description of \(K\) from \(\noderef{FinitePolygonalSet}\), that
+would put \(q\) in \(K\), contrary to the hypothesis.  The singleton path has
+no consecutive segment in its vertex list, so no path segment can overlap a
+listed segment of \(K\), and no interior--interior segment intersection or
+parallelism condition can arise.  Finally,
+\(\{q\}\cap K\) is a subset of the finite singleton \(\{q\}\), hence is
+finite.  All clauses of general position are therefore satisfied.
+\end{proof}

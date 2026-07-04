@@ -200,6 +200,7 @@
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | open |
+| SingletonPathInGeneralPosition | proof | - | closed |
 | StraightSegmentEndpointSphereBranch | proof | Endpoint sphere cut of a straight segment | closed |
 | StraightSegmentInteriorSphereBranch | proof | Interior sphere cut of a straight segment | closed |
 | StraightSegmentPolygonalArc | proof | A nondegenerate segment is a polygonal arc | closed |
@@ -228,4 +229,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 176/223 closed
+**Summary:** 177/224 closed
