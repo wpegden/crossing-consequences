@@ -38,6 +38,7 @@ import Tablet.PolygonalReplacementCircularMiddleSubarcFiniteSafeConvexCover
 import Tablet.PolygonalReplacementCircularMiddleSubarcSampledBySafeCover
 import Tablet.CircleLineNoThreePoints
 import Tablet.CircularOrderedSamplesBasicChordControls
+import Tablet.CircularOrderedSamplesNonadjacentChordInteriors
 
 open Classical
 noncomputable section

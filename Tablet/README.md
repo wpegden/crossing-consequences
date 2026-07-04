@@ -11,6 +11,7 @@
 | CircularArcEndpointSphereBranch | proof | Endpoint sphere cuts of an injective circular arc | closed |
 | CircularArcInteriorSphereBranch | proof | Interior sphere cut of an injective circular arc | closed |
 | CircularOrderedSamplesBasicChordControls | proof | Basic chord controls for ordered samples on one circle | closed |
+| CircularOrderedSamplesNonadjacentChordInteriors | proof | Nonadjacent ordered circular chords have disjoint interiors | closed |
 | ClosedPolygonalPathEvenIntersections | proof | - | open |
 | ComplementComponent | definition | - | closed |
 | ConnectedEulerFormula | proof | - | open |
@@ -223,4 +224,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 169/218 closed
+**Summary:** 170/219 closed

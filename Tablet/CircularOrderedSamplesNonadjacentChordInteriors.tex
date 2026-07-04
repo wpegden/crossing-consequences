@@ -1,0 +1,52 @@
+\begin{helper}[Nonadjacent ordered circular chords have disjoint interiors]
+Let \(\gamma\colon[0,1]\to\mathbb R^2\) be a continuous injective map whose
+image lies on one Euclidean circle with center \(c\) and radius \(r\).  Let
+\[
+  u_0<u_1<\cdots<u_m
+\]
+be a strictly increasing finite family of parameters, and put
+\(v_k=\gamma(u_k)\).  If \(i+1<j\), then the two open chords
+\[
+  (v_i,v_{i+1}) \qquad\text{and}\qquad (v_j,v_{j+1})
+\]
+are disjoint.
+\end{helper}
+\begin{proof}
+Fix \(i,j\) with \(i+1<j\), and write
+\[
+  A=v_i,\quad B=v_{i+1},\quad C=v_j,\quad D=v_{j+1}.
+\]
+The strict parameter inequalities and injectivity of \(\gamma\) imply
+\(A\ne B\).  Suppose, for contradiction, that a point \(p\) lies in both open
+chords \((A,B)\) and \((C,D)\).
+
+Let \(L\) be the affine line through \(A\) and \(B\).  Define the signed
+side function
+\[
+  s(z)=(B_0-A_0)(z_1-A_1)-(B_1-A_1)(z_0-A_0).
+\]
+This is a continuous real-valued function, it vanishes on \(L\), and because
+\(A\ne B\), the equation \(s(z)=0\) implies \(z\in L\): if
+\(B_0-A_0\ne0\), solve for the line parameter using the first coordinate;
+if \(B_0-A_0=0\), then \(B_1-A_1\ne0\) and solve using the second coordinate.
+
+Since \(p\in(A,B)\), we have \(s(p)=0\).  Since
+\(p\in(C,D)\), there is a number \(t\in(0,1)\) with
+\[
+  p=(1-t)C+tD.
+\]
+By affine linearity of \(s\),
+\[
+  0=s(p)=(1-t)s(C)+t\,s(D).
+\]
+As \(0<t<1\), this identity shows that \(0\) lies between \(s(C)\) and
+\(s(D)\).  The composite \(s\circ\gamma\) is continuous on the parameter
+interval \([u_j,u_{j+1}]\).  The intermediate value theorem therefore gives
+a parameter \(q\in[u_j,u_{j+1}]\) with \(s(\gamma(q))=0\).
+
+Thus \(\gamma(q)\in L\).  Also \(u_{i+1}<u_j\le q\), so injectivity of
+\(\gamma\) gives \(\gamma(q)\ne A\) and \(\gamma(q)\ne B\).  The three
+distinct points \(A,B,\gamma(q)\) all lie on the same circle and on the line
+\(L\), contradicting \(\noderef{CircleLineNoThreePoints}\).  Hence no such
+\(p\) exists, and the two open chords are disjoint.
+\end{proof}
