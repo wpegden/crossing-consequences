@@ -1,0 +1,72 @@
+\begin{helper}[Vertex-disk spokes for polygonal replacement]
+Let \(G\) be a finite simple graph, let \(D\) be a geometric-arc drawing of
+\(G\), let \(C\) be a control-disk datum for \(D\), and let \(T\) be a
+tube-chain datum for \((D,C)\).  For every vertex \(v\) and every edge \(e\)
+incident with \(v\), there is a polygonal arc \(S_{v,e}\) such that:
+\[
+S_{v,e}.source=D(v),
+\]
+the source and target are distinct, and \(S_{v,e}.target\) is the unique point
+of \(D.edgeCarrier(e)\) on the sphere
+\(\partial B(D(v),C.vertexRadius(v))\).  This target is attached to a unique
+tube-chain piece owned by \(e\), in the sense that it is the source or target
+of that piece.  Every boundary point of the same vertex disk lying on
+\(D.edgeCarrier(e)\) is this target.  The carrier of \(S_{v,e}\) is contained
+in the corresponding closed vertex disk, and its relative interior is
+contained in the open vertex disk.  Finally, if \(e\ne f\) are two incident
+edges at the same vertex \(v\), then the relative interiors of
+\(S_{v,e}\) and \(S_{v,f}\) are disjoint.
+\end{helper}
+\begin{proof}
+Fix \(v\) and an incident edge \(e\).  By the vertex-boundary uniqueness field
+of \(\noderef{PolygonalReplacementControlDiskData}\), there is a unique point
+\(b_{v,e}\) on the sphere
+\(\partial B(D(v),C.vertexRadius(v))\) that lies on
+\(D.edgeCarrier(e)\).  Since the radius \(C.vertexRadius(v)\) is positive,
+this boundary point cannot equal the center \(D(v)\).  Apply
+\(\noderef{StraightSegmentPolygonalArc}\) to the distinct points \(D(v)\) and
+\(b_{v,e}\), and call the resulting straight polygonal arc \(S_{v,e}\).  The
+source, target, carrier, and relative-interior identities supplied by
+\(\noderef{StraightSegmentPolygonalArc}\) give
+\[
+S_{v,e}.source=D(v),\qquad
+S_{v,e}.target=b_{v,e},\qquad
+S_{v,e}.carrier=[D(v),b_{v,e}],
+\]
+and
+\[
+S_{v,e}.relativeInterior=(D(v),b_{v,e}).
+\]
+Thus the source and target are distinct, and the target lies on the required
+sphere and edge carrier.
+
+The attachment assertion follows directly from the vertex-boundary attachment
+field of \(\noderef{PolygonalReplacementTubeChainData}\), applied to the
+incident edge \(e\) and the boundary point \(b_{v,e}\).  If \(p\) is any other
+point on the same vertex-boundary sphere and on \(D.edgeCarrier(e)\), the
+same uniqueness field of
+\(\noderef{PolygonalReplacementControlDiskData}\) gives \(p=b_{v,e}\), so
+\(S_{v,e}.target=p\).
+
+The carrier containment follows from convexity of a Euclidean closed ball:
+the center \(D(v)\) belongs to the closed ball, and \(b_{v,e}\) belongs to its
+boundary sphere, hence the whole closed segment
+\([D(v),b_{v,e}]\) lies in the closed ball.  The relative-interior containment
+follows from strict convexity of Euclidean balls: the open segment between two
+distinct points of the closed ball lies in the open ball.
+
+It remains to prove disjointness of two spokes in the same vertex disk.  Let
+\(e\ne f\) be incident with \(v\), and suppose that a point \(p\) lies in both
+relative interiors.  Then \(p\) lies on both open radial segments
+\((D(v),b_{v,e})\) and \((D(v),b_{v,f})\).  Writing these two memberships as
+affine line-map expressions gives
+\[
+p=(1-s)D(v)+s b_{v,e}=(1-t)D(v)+t b_{v,f}
+\]
+for some \(0<s,t<1\).  Taking distances from \(D(v)\), and using that both
+boundary points have the same positive radius \(C.vertexRadius(v)\), gives
+\(s=t\).  Cancelling the nonzero scalar \(s\) in the resulting vector equality
+gives \(b_{v,e}=b_{v,f}\).  The vertex-boundary-point edge-uniqueness field of
+\(\noderef{PolygonalReplacementControlDiskData}\) then forces \(e=f\), a
+contradiction.  Hence the two relative interiors are disjoint.
+\end{proof}

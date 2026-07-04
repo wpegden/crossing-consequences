@@ -1,5 +1,6 @@
 import Tablet.PolygonalReplacementLocalDiskFillingData
 import Tablet.EndpointFixedPolygonalDiskFilling
+import Tablet.PolygonalReplacementVertexDiskSpokes
 
 open Classical
 noncomputable section
