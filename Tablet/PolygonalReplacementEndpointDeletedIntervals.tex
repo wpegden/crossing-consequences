@@ -1,13 +1,29 @@
 \begin{helper}[Endpoint deleted intervals]
 Fix a finite geometric-arc drawing \(D\), a control-disk datum \(C\),
-boundary points, endpoint boundary data, and an injective continuous
-parametrization \(\gamma_e\colon[0,1]\to D.\mathrm{edgeCarrier}(e)\) of
-each edge \(e\).  Let \(s_e\) and \(t_e\) be parameters whose images are the
-source and target vertex control-boundary points of \(e\).  Then, for every
-edge \(e\), \(s_e<t_e\); every parameter \(u\le s_e\) maps into the closed
-source vertex disk; every parameter \(u\ge t_e\) maps into the closed target
-vertex disk; and every parameter \(u\in[s_e,t_e]\) maps outside the open
-source and target vertex disks.
+boundary points, and endpoint boundary data \(E\).  For each edge \(e\), let
+\(\gamma_e\colon[0,1]\to\mathbb R^2\) be a continuous injective map such that
+\[
+  \gamma_e(0)=D.\mathrm{edgeSource}(e),\qquad
+  \gamma_e(1)=D.\mathrm{edgeTarget}(e),
+\]
+\[
+  D.\mathrm{edgeCarrier}(e)=\gamma_e([0,1]),\qquad
+  D.\mathrm{edgeRelativeInterior}(e)=\gamma_e((0,1)).
+\]
+Let \(s_e,t_e\in[0,1]\) be parameters satisfying
+\[
+  \gamma_e(s_e)=E.\mathrm{sourceBoundaryPoint}(e),\qquad
+  \gamma_e(t_e)=E.\mathrm{targetBoundaryPoint}(e).
+\]
+Then, for every edge \(e\), \(s_e<t_e\); every parameter \(u\le s_e\) maps
+into the closed source vertex disk centered at
+\(D.\mathrm{vertexPlacement}(E.\mathrm{edgeSourceVertex}(e))\) with radius
+\(C.\mathrm{vertexRadius}(E.\mathrm{edgeSourceVertex}(e))\); every parameter
+\(u\ge t_e\) maps into the closed target vertex disk centered at
+\(D.\mathrm{vertexPlacement}(E.\mathrm{edgeTargetVertex}(e))\) with radius
+\(C.\mathrm{vertexRadius}(E.\mathrm{edgeTargetVertex}(e))\); and every
+parameter \(u\in[s_e,t_e]\) maps outside both the open source vertex disk and
+the open target vertex disk with these same centers and radii.
 \end{helper}
 \begin{proof}
 The inequality \(s_e<t_e\) is exactly
