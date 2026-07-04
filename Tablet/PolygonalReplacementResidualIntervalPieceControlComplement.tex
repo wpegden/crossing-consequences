@@ -1,0 +1,77 @@
+\begin{helper}[Control-complement facts for certified residual interval pieces]
+Let \(G\) be a finite simple graph with a geometric-arc drawing \(D\), let
+\(C\) be a control-disk datum, and suppose boundary points and oriented
+edge-boundary endpoint data have been chosen.  Let
+\(\gamma_e:[0,1]\to\mathbb R^2\) be the chosen continuous injective
+parametrization of each edge carrier, with source and target boundary
+parameters \(\sigma_e,\tau_e\).  Assume the endpoint-deletion facts: the
+source prefix up to \(\sigma_e\) lies in the closed source vertex disk, the
+target suffix from \(\tau_e\) lies in the closed target vertex disk, and the
+middle interval \([\sigma_e,\tau_e]\) avoids the two corresponding open
+vertex disks.  Also assume the intersection-cut characterization and a
+certified residual-piece skeleton \(S\) carrying the retained intervals and
+ordered cut lists.
+
+Then there is a basic residual interval-piece datum \(B\) in the sense of
+\(\noderef{PolygonalReplacementResidualIntervalPieceBasicData}\), obtained
+from \(S\) by setting
+\[
+  K_i=\gamma_{\operatorname{owner}(i)}([s_i,t_i]),
+\]
+such that every \(K_i\) is disjoint from every open vertex disk, every
+\(K_i\) is disjoint from every open intersection disk, and every point of an
+edge carrier outside all open vertex and intersection disks lies in one
+piece \(K_i\) owned by that edge.
+\end{helper}
+\begin{proof}
+Construct the basic residual interval-piece datum
+\(\noderef{PolygonalReplacementResidualIntervalPieceBasicData}\) directly
+from the certified skeleton: use the skeleton piece-index type, owner map,
+retained source and target parameters, and per-edge ordered piece lists, and
+define
+\[
+  K_i=\gamma_{\operatorname{owner}(i)}([s_i,t_i]),\quad
+  a_i=\gamma_{\operatorname{owner}(i)}(s_i),\quad
+  b_i=\gamma_{\operatorname{owner}(i)}(t_i).
+\]
+The parameter bounds needed for this construction are supplied by
+\(\noderef{PolygonalReplacementResidualPieceSkeletonParameterBounds}\), and
+the compactness, carrier-containment, endpoint-membership, and
+source-not-equal-target fields follow from continuity and injectivity of
+the edge parametrizations.
+
+We next prove the vertex-disk disjointness of the pieces.  By
+\(\noderef{PolygonalReplacementRetainedIntervalVertexDiskAvoidance}\), every
+parameter \(u\in[s_i,t_i]\) maps outside every open vertex disk.  Since
+\(K_i\) is exactly the image of the interval \([s_i,t_i]\), any point of
+\(K_i\) has the form
+\(\gamma_{\operatorname{owner}(i)}(u)\) for such a parameter \(u\).  Applying
+the retained-interval vertex avoidance to this parameter proves that
+\(K_i\) is disjoint from each open vertex disk.
+
+The intersection-disk disjointness is identical, using
+\(\noderef{PolygonalReplacementRetainedIntervalIntersectionDiskComplement}\).
+That node states that every retained skeleton interval avoids every open
+intersection disk, so an image point of \(K_i\) cannot lie in any such disk.
+
+It remains to prove coverage of the complement of the open control disks on
+an edge carrier.  Let \(p\in D(e)\) avoid all open vertex and intersection
+disks.  Since the parametrization has image \(D(e)\), write
+\(p=\gamma_e(u)\).  We first show \(\sigma_e\le u\).  If \(u<\sigma_e\),
+then the endpoint-deletion source-prefix statement puts \(\gamma_e(u)\) in
+the closed source vertex disk.  Because \(p\) avoids the corresponding open
+disk, it lies on that boundary sphere.  The source-boundary uniqueness field
+of the oriented endpoint data identifies this point with
+\(\gamma_e(\sigma_e)\), and injectivity gives \(u=\sigma_e\), contradicting
+\(u<\sigma_e\).  Hence \(\sigma_e\le u\).  The same argument at the target
+end, using the closed target suffix and target-boundary uniqueness, gives
+\(u\le\tau_e\).
+
+Now \(u\in[\sigma_e,\tau_e]\) and \(\gamma_e(u)\) avoids every open
+intersection disk.  The coverage part of
+\(\noderef{PolygonalReplacementRetainedIntervalIntersectionDiskComplement}\)
+therefore places \(u\) in one retained skeleton interval owned by \(e\).
+Because \(B\)'s pieces are exactly the images of those retained intervals,
+\(p=\gamma_e(u)\) lies in the corresponding \(K_i\), and the owner of that
+piece is \(e\).
+\end{proof}

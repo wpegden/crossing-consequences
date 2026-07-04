@@ -141,6 +141,7 @@
 | PolygonalReplacementPerEdgeCutSequence | proof | Per-edge ordered intersection cut sequences | closed |
 | PolygonalReplacementResidualIntervalPieceBasicData | definition | Basic residual interval-piece data | closed |
 | PolygonalReplacementResidualIntervalPieceBasicDataExists | proof | Basic residual pieces from the certified skeleton | closed |
+| PolygonalReplacementResidualIntervalPieceControlComplement | proof | Control-complement facts for certified residual interval pieces | closed |
 | PolygonalReplacementResidualPieceData | definition | Residual original pieces outside the control disks | closed |
 | PolygonalReplacementResidualPieceSkeleton | proof | Finite skeleton of retained residual intervals | closed |
 | PolygonalReplacementResidualPieceSkeletonData | definition | Residual-piece skeleton data | closed |
@@ -188,4 +189,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 134/183 closed
+**Summary:** 135/184 closed

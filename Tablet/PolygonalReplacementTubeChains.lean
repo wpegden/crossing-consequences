@@ -17,6 +17,7 @@ import Tablet.PolygonalReplacementResidualPieceSkeleton
 import Tablet.PolygonalReplacementRetainedIntervalVertexDiskAvoidance
 import Tablet.PolygonalReplacementRetainedIntervalIntersectionDiskComplement
 import Tablet.PolygonalReplacementResidualIntervalPieceBasicDataExists
+import Tablet.PolygonalReplacementResidualIntervalPieceControlComplement
 
 open Classical
 noncomputable section
@@ -384,14 +385,20 @@ lemma PolygonalReplacementTubeChains {V : Type*} [Fintype V]
                     Set.Icc (residualPieceSkeleton.sourceParam i)
                       (residualPieceSkeleton.targetParam i) :=
     retained_interval_intersection_disk_complement.2.2.2
-  obtain ⟨residualPieceBasic⟩ :=
-    PolygonalReplacementResidualIntervalPieceBasicDataExists G D controlDisks
+  obtain ⟨residualPieceBasic,
+      residualPiece_basic_avoids_vertex_disk_interiors,
+      residualPiece_basic_avoids_intersection_disk_interiors,
+      residualPiece_basic_remaining_arc_covered⟩ :=
+    PolygonalReplacementResidualIntervalPieceControlComplement G D controlDisks
       boundaryPoints edgeBoundaryEndpoints edgeParam edgeParam_spec
       sourceBoundaryParam targetBoundaryParam sourceBoundaryParam_eq
       targetBoundaryParam_eq sourceBoundaryParam_lt_targetBoundaryParam
+      source_prefix_closed_vertexDisk target_suffix_closed_vertexDisk
+      middle_avoids_source_vertexDisk middle_avoids_target_vertexDisk
       intersectionCenterParam intersectionCenterParam_eq
       intersectionCenterParam_interior intersectionLeftParam
-      intersectionRightParam residualPieceSkeleton
+      intersectionRightParam intersection_open_ball_iff_cut_interval
+      residualPieceSkeleton
   have residualPiece_basic_interval_geometry :
       ∀ i : residualPieceBasic.pieceIndex,
         residualPieceBasic.sourceParam i < residualPieceBasic.targetParam i ∧
