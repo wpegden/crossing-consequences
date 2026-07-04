@@ -23,6 +23,28 @@ lemma PolygonalReplacementResidualPieceSkeleton {V : Type u} [Fintype V]
       ∀ e : G.edgeFinset,
         ∃ cuts : List {x : {p // p ∈ D.intersectionPoints} //
             x.1 ∈ D.edgeRelativeInterior e},
+          (cuts.Nodup ∧
+            (∀ x : {x : {p // p ∈ D.intersectionPoints} //
+                x.1 ∈ D.edgeRelativeInterior e}, x ∈ cuts) ∧
+            (∀ i j (hi : i < cuts.length) (hj : j < cuts.length), i < j →
+              intersectionCenterParam (cuts[i].2) <
+                intersectionCenterParam (cuts[j].2)) ∧
+            (∀ x : {x : {p // p ∈ D.intersectionPoints} //
+                x.1 ∈ D.edgeRelativeInterior e}, x ∈ cuts →
+              sourceBoundaryParam e < intersectionLeftParam x.2) ∧
+            (∀ x : {x : {p // p ∈ D.intersectionPoints} //
+                x.1 ∈ D.edgeRelativeInterior e}, x ∈ cuts →
+              intersectionLeftParam x.2 < intersectionCenterParam x.2 ∧
+                intersectionCenterParam x.2 < intersectionRightParam x.2) ∧
+            (∀ x : {x : {p // p ∈ D.intersectionPoints} //
+                x.1 ∈ D.edgeRelativeInterior e}, x ∈ cuts →
+              intersectionRightParam x.2 < targetBoundaryParam e) ∧
+            (∀ n (hn : n + 1 < cuts.length),
+              intersectionRightParam (cuts[n].2) <
+                intersectionLeftParam (cuts[n + 1].2)) ∧
+            (∀ i j (hi : i < cuts.length) (hj : j < cuts.length), i < j →
+              intersectionRightParam (cuts[i].2) <
+                intersectionLeftParam (cuts[j].2))) ∧
           ∃ intervals :
               List (Set.Icc (0 : ℝ) 1 × Set.Icc (0 : ℝ) 1),
             intervals.length = cuts.length + 1 ∧
@@ -40,8 +62,9 @@ lemma PolygonalReplacementResidualPieceSkeleton {V : Type u} [Fintype V]
                       intersectionCenterParam (cuts[n].2) <
                         intersectionRightParam (cuts[n].2))) :
     Nonempty
-      (PolygonalReplacementResidualPieceSkeletonData G sourceBoundaryParam
-        targetBoundaryParam) := by
+      (PolygonalReplacementResidualPieceSkeletonData G D sourceBoundaryParam
+        targetBoundaryParam intersectionCenterParam intersectionLeftParam
+        intersectionRightParam) := by
 -- BODY
   classical
   let cuts :
@@ -51,7 +74,35 @@ lemma PolygonalReplacementResidualPieceSkeleton {V : Type u} [Fintype V]
     Classical.choose (retained_parameter_intervals e)
   let intervals :
       G.edgeFinset → List (Set.Icc (0 : ℝ) 1 × Set.Icc (0 : ℝ) 1) := fun e =>
-    Classical.choose (Classical.choose_spec (retained_parameter_intervals e))
+    Classical.choose ((Classical.choose_spec (retained_parameter_intervals e)).2)
+  have cut_spec :
+      ∀ e,
+        (cuts e).Nodup ∧
+          (∀ x : {x : {p // p ∈ D.intersectionPoints} //
+              x.1 ∈ D.edgeRelativeInterior e}, x ∈ cuts e) ∧
+          (∀ i j (hi : i < (cuts e).length) (hj : j < (cuts e).length),
+            i < j →
+              intersectionCenterParam ((cuts e)[i].2) <
+                intersectionCenterParam ((cuts e)[j].2)) ∧
+          (∀ x : {x : {p // p ∈ D.intersectionPoints} //
+              x.1 ∈ D.edgeRelativeInterior e}, x ∈ cuts e →
+            sourceBoundaryParam e < intersectionLeftParam x.2) ∧
+          (∀ x : {x : {p // p ∈ D.intersectionPoints} //
+              x.1 ∈ D.edgeRelativeInterior e}, x ∈ cuts e →
+            intersectionLeftParam x.2 < intersectionCenterParam x.2 ∧
+              intersectionCenterParam x.2 < intersectionRightParam x.2) ∧
+          (∀ x : {x : {p // p ∈ D.intersectionPoints} //
+              x.1 ∈ D.edgeRelativeInterior e}, x ∈ cuts e →
+            intersectionRightParam x.2 < targetBoundaryParam e) ∧
+          (∀ n (hn : n + 1 < (cuts e).length),
+            intersectionRightParam ((cuts e)[n].2) <
+              intersectionLeftParam ((cuts e)[n + 1].2)) ∧
+          (∀ i j (hi : i < (cuts e).length) (hj : j < (cuts e).length),
+            i < j →
+              intersectionRightParam ((cuts e)[i].2) <
+                intersectionLeftParam ((cuts e)[j].2)) := by
+    intro e
+    exact (Classical.choose_spec (retained_parameter_intervals e)).1
   have intervals_spec :
       ∀ e,
         (intervals e).length = (cuts e).length + 1 ∧
@@ -70,7 +121,7 @@ lemma PolygonalReplacementResidualPieceSkeleton {V : Type u} [Fintype V]
                     intersectionRightParam ((cuts e)[n].2)) := by
     intro e
     exact Classical.choose_spec
-      (Classical.choose_spec (retained_parameter_intervals e))
+      ((Classical.choose_spec (retained_parameter_intervals e)).2)
   let PieceIndex : Type u :=
     Sigma (fun e : G.edgeFinset => Fin ((intervals e).length))
   let owner : PieceIndex → G.edgeFinset := fun i => i.1
@@ -82,6 +133,19 @@ lemma PolygonalReplacementResidualPieceSkeleton {V : Type u} [Fintype V]
     List.ofFn (fun n : Fin ((intervals e).length) => (⟨e, n⟩ : PieceIndex))
   refine ⟨
     { retainedIntervals := intervals
+      cutList := cuts
+      cutList_nodup := ?_
+      cutList_mem_all := ?_
+      cutList_center_strict := ?_
+      cutList_source_lt_left := ?_
+      cutList_left_center_right := ?_
+      cutList_right_lt_target := ?_
+      cutList_consecutive_separation := ?_
+      cutList_interval_order := ?_
+      retainedIntervals_length_eq_cutList_length := ?_
+      retainedIntervals_head_source := ?_
+      retainedIntervals_last_target := ?_
+      retainedIntervals_cut_gap := ?_
       pieceIndex := PieceIndex
       pieceIndex_fintype := by
         dsimp [PieceIndex]
@@ -99,6 +163,30 @@ lemma PolygonalReplacementResidualPieceSkeleton {V : Type u} [Fintype V]
       edgePieceOrder_first_sourceParam := ?_
       edgePieceOrder_last_targetParam := ?_
       edgePieceOrder_consecutive_param_order := ?_ }⟩
+  · intro e
+    exact (cut_spec e).1
+  · intro e x
+    exact (cut_spec e).2.1 x
+  · intro e i j hi hj hij
+    exact (cut_spec e).2.2.1 i j hi hj hij
+  · intro e x hx
+    exact (cut_spec e).2.2.2.1 x hx
+  · intro e x hx
+    exact (cut_spec e).2.2.2.2.1 x hx
+  · intro e x hx
+    exact (cut_spec e).2.2.2.2.2.1 x hx
+  · intro e n hn
+    exact (cut_spec e).2.2.2.2.2.2.1 n hn
+  · intro e i j hi hj hij
+    exact (cut_spec e).2.2.2.2.2.2.2 i j hi hj hij
+  · intro e
+    exact (intervals_spec e).1
+  · intro e
+    exact (intervals_spec e).2.2.1
+  · intro e
+    exact (intervals_spec e).2.2.2.1
+  · intro e n hn
+    exact (intervals_spec e).2.2.2.2 n hn
   · intro e
     have hlen : (intervals e).length = (cuts e).length + 1 :=
       (intervals_spec e).1

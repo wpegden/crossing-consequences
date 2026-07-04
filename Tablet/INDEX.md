@@ -139,7 +139,7 @@
 | PolygonalReplacementPerEdgeCutSequence | helper | proof | closed | - | Per-edge ordered intersection cut sequences | PolygonalReplacementIntersectionDiskCutOrder |
 | PolygonalReplacementResidualPieceData | definition | definition | closed | - | Residual original pieces outside the control disks | PolygonalReplacementEdgeBoundaryEndpointData |
 | PolygonalReplacementResidualPieceSkeleton | helper | proof | closed | - | Finite skeleton of retained residual intervals | GeometricArcDrawing, PolygonalReplacementResidualPieceSkeletonData, PolygonalReplacementRetainedParameterIntervals |
-| PolygonalReplacementResidualPieceSkeletonData | definition | definition | closed | - | Residual-piece skeleton data | Preamble |
+| PolygonalReplacementResidualPieceSkeletonData | definition | definition | closed | - | Residual-piece skeleton data | GeometricArcDrawing |
 | PolygonalReplacementResidualPieceSkeletonParameterBounds | helper | proof | closed | - | Skeleton intervals lie between endpoint cuts | PolygonalReplacementResidualPieceSkeletonData |
 | PolygonalReplacementRetainedIntervalCutAvoidance | helper | proof | closed | - | Retained intervals avoid deleted cut intervals | Preamble |
 | PolygonalReplacementRetainedIntervalCutCoverage | helper | proof | closed | - | Parameters outside deleted cut intervals lie in a retained interval | Preamble |

@@ -28,8 +28,15 @@ lemma PolygonalReplacementRetainedIntervalVertexDiskAvoidance {V : Type u} [Fint
                       ⟨t.1, ⟨le_of_lt t.2.1, le_of_lt t.2.2⟩⟩))
     (sourceBoundaryParam targetBoundaryParam :
       G.edgeFinset → Set.Icc (0 : ℝ) 1)
-    (S : PolygonalReplacementResidualPieceSkeletonData G
-      sourceBoundaryParam targetBoundaryParam)
+    {intersectionCenterParam :
+      ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset},
+        x.1 ∈ D.edgeRelativeInterior e → Set.Icc (0 : ℝ) 1}
+    {intersectionLeftParam intersectionRightParam :
+      ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset},
+        x.1 ∈ D.edgeRelativeInterior e → Set.Icc (0 : ℝ) 1}
+    (S : PolygonalReplacementResidualPieceSkeletonData G D
+      sourceBoundaryParam targetBoundaryParam intersectionCenterParam
+      intersectionLeftParam intersectionRightParam)
     (middle_avoids_source_vertexDisk :
       ∀ e (u : Set.Icc (0 : ℝ) 1), sourceBoundaryParam e ≤ u →
         u ≤ targetBoundaryParam e →

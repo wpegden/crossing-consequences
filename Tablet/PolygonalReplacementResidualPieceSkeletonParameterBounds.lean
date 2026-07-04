@@ -7,11 +7,18 @@ universe u
 
 -- [TABLET NODE: PolygonalReplacementResidualPieceSkeletonParameterBounds]
 lemma PolygonalReplacementResidualPieceSkeletonParameterBounds {V : Type u} [Fintype V]
-    (G : SimpleGraph V) [Fintype G.edgeSet]
+    (G : SimpleGraph V) [Fintype G.edgeSet] {D : GeometricArcDrawing G}
     (sourceBoundaryParam targetBoundaryParam :
       G.edgeFinset → Set.Icc (0 : ℝ) 1)
-    (S : PolygonalReplacementResidualPieceSkeletonData G
-      sourceBoundaryParam targetBoundaryParam) :
+    {intersectionCenterParam :
+      ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset},
+        x.1 ∈ D.edgeRelativeInterior e → Set.Icc (0 : ℝ) 1}
+    {intersectionLeftParam intersectionRightParam :
+      ∀ {x : {p // p ∈ D.intersectionPoints}} {e : G.edgeFinset},
+        x.1 ∈ D.edgeRelativeInterior e → Set.Icc (0 : ℝ) 1}
+    (S : PolygonalReplacementResidualPieceSkeletonData G D
+      sourceBoundaryParam targetBoundaryParam intersectionCenterParam
+      intersectionLeftParam intersectionRightParam) :
     (∀ i, sourceBoundaryParam (S.owner i) ≤ S.sourceParam i) ∧
       (∀ i, S.targetParam i ≤ targetBoundaryParam (S.owner i)) := by
 -- BODY

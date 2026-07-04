@@ -1,10 +1,41 @@
 \begin{definition}[Residual-piece skeleton data]
-Let \(G\) be a finite simple graph, and suppose that each oriented edge \(e\)
-has two endpoint-cut parameters \(\sigma_e,\tau_e\) in the interval
-\([0,1]\).  A residual-piece skeleton consists of a retained-interval list for
-each edge, a finite index type \(I\), an owner edge \(e_i\) for every
-\(i\in I\), source and target parameters \(s_i,t_i\in[0,1]\), and, for every
-edge \(e\), an ordered list of exactly the indices owned by \(e\).
+Let \(G\) be a finite simple graph with a geometric-arc drawing \(D\).  Suppose
+that each oriented edge \(e\) has endpoint-cut parameters
+\(\sigma_e,\tau_e\in[0,1]\), and suppose that every intersection point \(x\)
+lying in the relative interior of \(e\) has center, left-boundary, and
+right-boundary parameters \(\kappa(x,e),\ell(x,e),r(x,e)\in[0,1]\).  A
+residual-piece skeleton consists first of the certified cut bookkeeping for
+each edge: an ordered cut list \(c^e_0,\ldots,c^e_{m_e-1}\), a retained
+interval list
+\[
+  I_e=[(a^e_0,b^e_0),\ldots,(a^e_{m_e},b^e_{m_e})],
+\]
+and proofs that the cut list has no repetitions, contains every intersection
+point lying on \(e\), is strictly ordered by the center parameters, and
+satisfies
+\[
+  \sigma_e<\ell(c),\qquad
+  \ell(c)<\kappa(c)<r(c),\qquad
+  r(c)<\tau_e
+\]
+for every listed cut \(c\).  Consecutive cut neighborhoods are separated, and
+indeed if \(i<j\), then
+\[
+  r(c^e_i)<\ell(c^e_j).
+\]
+
+The retained intervals are tied to this same cut list: \(|I_e|=m_e+1\), the
+first retained interval starts at \(\sigma_e\), the last retained interval
+ends at \(\tau_e\), and for each \(n<m_e\),
+\[
+  b^e_n=\ell(c^e_n),\qquad a^e_{n+1}=r(c^e_n),\qquad
+  \ell(c^e_n)<\kappa(c^e_n)<r(c^e_n).
+\]
+
+In addition, the skeleton consists of a finite index type \(I\), an owner edge
+\(e_i\) for every \(i\in I\), source and target parameters
+\(s_i,t_i\in[0,1]\), and, for every edge \(e\), an ordered list of exactly
+the indices owned by \(e\).
 
 The ordered list for an edge is nonempty and has no duplicate indices.  An
 index belongs to the ordered list for \(e\) exactly when its owner is \(e\).

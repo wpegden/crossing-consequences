@@ -1,16 +1,29 @@
 \begin{helper}[Finite skeleton of retained residual intervals]
 Let \(G\) be a finite simple graph with a geometric-arc drawing \(D\).  Suppose
 that for every edge \(e\) we have source and target boundary parameters
-\(\sigma_e,\tau_e\in[0,1]\), and suppose that the retained-interval
-construction of \(\noderef{PolygonalReplacementRetainedParameterIntervals}\)
-has been carried out on every edge.  Thus, for each edge \(e\), there is an
-ordered cut list \(c_0,\ldots,c_{m-1}\) and a retained interval list
+\(\sigma_e,\tau_e\in[0,1]\).  Suppose that on every edge we are given one
+certified ordered cut list, together with the retained-interval list produced
+from that same cut list by the construction of
+\(\noderef{PolygonalReplacementRetainedParameterIntervals}\).  Thus, for each
+edge \(e\), there is an ordered cut list \(c_0,\ldots,c_{m-1}\) and a retained
+interval list
 \[
   I_e=[(a_0,b_0),\ldots,(a_m,b_m)]
 \]
-such that every \(a_j<b_j\), the first interval starts at \(\sigma_e\), the
-last interval ends at \(\tau_e\), and the gap between \(I_{e,n}\) and
-\(I_{e,n+1}\) is the deleted interval around the cut \(c_n\):
+such that the cut list has no repetitions, contains exactly all intersection
+points lying in the relative interior of \(e\), is strictly ordered by the
+center parameters, and satisfies the endpoint and cut-order inequalities
+\[
+  \sigma_e<\ell(c),\qquad
+  \ell(c)<\kappa(c)<r(c),\qquad
+  r(c)<\tau_e
+\]
+for every listed cut \(c\).  Consecutive cuts are separated, and more
+generally \(i<j\) implies \(r(c_i)<\ell(c_j)\).  The retained interval list
+has length \(m+1\), every \(a_j<b_j\), the first interval starts at
+\(\sigma_e\), the last interval ends at \(\tau_e\), and the gap between
+\(I_{e,n}\) and \(I_{e,n+1}\) is the deleted interval around the same cut
+\(c_n\):
 \[
   b_n=\ell(c_n)<\kappa(c_n)<r(c_n)=a_{n+1}.
 \]
@@ -19,8 +32,16 @@ Then there exists a residual-piece skeleton datum in the sense of
 \end{helper}
 \begin{proof}
 For each edge \(e\), choose one cut list and one retained interval list
-supplied by the retained-interval construction.  Define the piece-index type
-to be
+supplied by the retained-interval construction, together with the stated
+certificates: nodup, all-cuts membership, strict center order, the endpoint
+and cut-neighborhood inequalities, consecutive separation, all-pairs
+separation, the retained-list length, first and last endpoint equations, and
+the equations identifying \(b_n\) and \(a_{n+1}\) with \(\ell(c_n)\) and
+\(r(c_n)\).  These chosen lists and certificates give exactly the cut-list
+and retained-interval fields of
+\(\noderef{PolygonalReplacementResidualPieceSkeletonData}\).
+
+Define the piece-index type to be
 \[
   I=\{(e,n): e\in G.\mathrm{edgeFinset},\ 0\le n<|I_e|\}.
 \]
