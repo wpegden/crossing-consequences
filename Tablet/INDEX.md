@@ -65,7 +65,7 @@
 | EveryFaceIncidentDart | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
 | FinitePointLineAvoidance | helper | proof | closed | - | Finite point-line avoidance in an open set | Preamble |
-| FinitePolygonalPerturbation | lemma | proof | open | - | - | FinitePointLineAvoidance, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, SingletonPathInGeneralPosition |
+| FinitePolygonalPerturbation | lemma | proof | open | - | - | FinitePointLineAvoidance, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, SingleVertexPolygonalScreening, SingletonPathInGeneralPosition |
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
 | FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | FinitePolygonalSetCyclicCurvePresentation | lemma | proof | open | - | - | CyclicCurvePresentation, FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
@@ -200,6 +200,7 @@
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
 | SimpleClosedPolygonalCurveComplementOpen | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
+| SingleVertexPolygonalScreening | helper | proof | closed | - | Single moving-vertex screening | FinitePointLineAvoidance, FinitePolygonalSet |
 | SingletonPathInGeneralPosition | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
 | StraightSegmentEndpointSphereBranch | helper | proof | closed | - | Endpoint sphere cut of a straight segment | Preamble |
 | StraightSegmentInteriorSphereBranch | helper | proof | closed | - | Interior sphere cut of a straight segment | Preamble |
@@ -229,4 +230,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 225 nodes | **Closed:** 178 | **Open:** 47
+**Total:** 226 nodes | **Closed:** 179 | **Open:** 47

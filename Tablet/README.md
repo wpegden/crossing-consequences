@@ -201,6 +201,7 @@
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | open |
+| SingleVertexPolygonalScreening | proof | Single moving-vertex screening | closed |
 | SingletonPathInGeneralPosition | proof | - | closed |
 | StraightSegmentEndpointSphereBranch | proof | Endpoint sphere cut of a straight segment | closed |
 | StraightSegmentInteriorSphereBranch | proof | Interior sphere cut of a straight segment | closed |
@@ -230,4 +231,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 178/225 closed
+**Summary:** 179/226 closed
