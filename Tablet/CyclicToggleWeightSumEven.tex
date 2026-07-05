@@ -1,0 +1,46 @@
+\begin{helper}
+Let \(\alpha\) be a finite type, let \(\sigma\) be a permutation of \(\alpha\),
+let \(c:\alpha\to\{\text{false},\text{true}\}\) be a coloring, and let
+\(w:\alpha\to\mathbb N\) be a weight function.  If, for every \(p\in\alpha\),
+the number \(w(p)\) is odd exactly when \(c(p)\ne c(\sigma p)\), then
+\[
+  \sum_{p\in\alpha} w(p)
+\]
+is even.
+\end{helper}
+\begin{proof}
+Work modulo \(2\).  Encode the color by
+\(\epsilon(p)=1\) when \(c(p)=\text{true}\) and \(\epsilon(p)=0\) otherwise,
+with values in \(\mathbb Z/2\mathbb Z\).  For each \(p\), the indicator of a
+color change from \(p\) to \(\sigma p\) is
+\[
+  {\bf 1}_{c(p)\ne c(\sigma p)}
+  =
+  \epsilon(p)+\epsilon(\sigma p)
+  \quad\text{in }\mathbb Z/2\mathbb Z.
+\]
+Indeed, if the two colors are equal then both sides are \(0\) modulo \(2\);
+if the two colors differ then exactly one of the two \(\epsilon\)-terms is
+\(1\).
+
+Summing over \(p\in\alpha\), the second sum is unchanged by the permutation
+\(\sigma\):
+\[
+  \sum_p \epsilon(\sigma p)=\sum_p\epsilon(p).
+\]
+Therefore the total number of color changes is congruent modulo \(2\) to
+\[
+  \sum_p\epsilon(p)+\sum_p\epsilon(\sigma p)
+  =
+  2\sum_p\epsilon(p)
+  =
+  0.
+\]
+Thus the number of elements \(p\) with \(c(p)\ne c(\sigma p)\) is even.
+
+By hypothesis, this set of color-changing \(p\)'s is exactly the set of
+indices for which \(w(p)\) is odd.  A finite sum of natural numbers is even
+if and only if the number of odd summands is even.  Since the number of odd
+summands is the even color-change count just established, the sum
+\(\sum_p w(p)\) is even.
+\end{proof}

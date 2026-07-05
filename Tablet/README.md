@@ -25,6 +25,7 @@
 | CyclicCurvePresentation | definition | - | closed |
 | CyclicCurvePresentationIntersectionMultiplicity | definition | - | closed |
 | CyclicPresentationTriangleGeneralPosition | definition | - | closed |
+| CyclicToggleWeightSumEven | proof | - | closed |
 | DartSuccessorPreservesFace | proof | - | open |
 | DeleteEdgeInheritedFaceData | proof | - | open |
 | DeleteEdgeOldFaceMap | proof | - | open |
@@ -243,4 +244,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 195/238 closed
+**Summary:** 196/239 closed

@@ -23,6 +23,7 @@
 | CyclicCurvePresentation | definition | definition | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | CyclicCurvePresentationIntersectionMultiplicity | definition | definition | closed | - | - | CyclicCurvePresentation, PolygonalPath |
 | CyclicPresentationTriangleGeneralPosition | definition | definition | closed | - | - | CyclicCurvePresentation |
+| CyclicToggleWeightSumEven | helper | proof | closed | - | - | Preamble |
 | DartSuccessorPreservesFace | lemma | proof | open | - | - | PlaneFaceData |
 | DeleteEdgeInheritedFaceData | lemma | proof | open | - | - | ComplementComponent, DeletedEdgeComplementComponents, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArc, PolygonalArcCollar, PolygonalSideStrips |
 | DeleteEdgeOldFaceMap | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData |
@@ -221,7 +222,7 @@
 | TriangleBoundaryCyclicIntersectionOccurrenceSet | definition | definition | closed | - | - | CyclicCurvePresentation |
 | TriangleBoundaryEvenIntersections | lemma | proof | closed | - | - | CyclicCurvePresentation, CyclicPresentationTriangleGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryMultiplicityEqualsOccurrenceNcard, TriangleBoundaryOccurrenceSetEvenByIntervals |
 | TriangleBoundaryMultiplicityEqualsOccurrenceNcard | helper | proof | closed | - | - | CyclicPresentationTriangleGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryCyclicIntersectionOccurrenceSet |
-| TriangleBoundaryOccurrenceSetEvenByIntervals | helper | proof | open | - | - | CyclicPresentationTriangleGeneralPosition, TriangleBoundaryCyclicIntersectionOccurrenceSet |
+| TriangleBoundaryOccurrenceSetEvenByIntervals | helper | proof | open | - | - | CyclicPresentationTriangleGeneralPosition, CyclicToggleWeightSumEven, TriangleBoundaryCyclicIntersectionOccurrenceSet, TriangleBoundaryMultiplicityEqualsOccurrenceNcard |
 | TwoCirclesIntersectionsAtMostTwo | helper | proof | closed | - | Two circles meet in at most two points | Preamble |
 | UnitCircle | definition | definition | closed | - | - | Preamble |
 | UnitCircleCyclicAngleArcRealization | helper | proof | closed | - | - | UnitCircle, UnitCircleCyclicAngleData |
@@ -242,4 +243,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 238 nodes | **Closed:** 195 | **Open:** 43
+**Total:** 239 nodes | **Closed:** 196 | **Open:** 43
