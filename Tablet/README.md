@@ -27,6 +27,7 @@
 | CyclicCurvePresentationIntersectionMultiplicity | definition | - | closed |
 | CyclicFanMiddleSumEven | proof | - | closed |
 | CyclicPresentationClosedPathEvenIntersections | proof | - | open |
+| CyclicPresentationTriangleFanMiddleSumEven | proof | - | closed |
 | CyclicPresentationTriangleGeneralPosition | definition | - | closed |
 | CyclicToggleWeightSumEven | proof | - | closed |
 | DartSuccessorPreservesFace | proof | - | open |
@@ -259,4 +260,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 212/254 closed
+**Summary:** 213/255 closed

@@ -1,6 +1,7 @@
 import Tablet.CyclicCurvePresentation
 import Tablet.CyclicCurvePresentationIntersectionMultiplicity
 import Tablet.CyclicFanMiddleSumEven
+import Tablet.CyclicPresentationTriangleFanMiddleSumEven
 import Tablet.CyclicPresentationTriangleGeneralPosition
 import Tablet.PolygonalPathInGeneralPosition
 import Tablet.TriangleBoundaryCyclicIntersectionMultiplicity

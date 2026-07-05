@@ -24,7 +24,8 @@
 | CyclicCurvePresentation | definition | definition | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | CyclicCurvePresentationIntersectionMultiplicity | definition | definition | closed | - | - | CyclicCurvePresentation, PolygonalPath |
 | CyclicFanMiddleSumEven | helper | proof | closed | - | - | Preamble |
-| CyclicPresentationClosedPathEvenIntersections | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, CyclicFanMiddleSumEven, CyclicPresentationTriangleGeneralPosition, PolygonalPathInGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryEvenIntersections |
+| CyclicPresentationClosedPathEvenIntersections | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, CyclicFanMiddleSumEven, CyclicPresentationTriangleFanMiddleSumEven, CyclicPresentationTriangleGeneralPosition, PolygonalPathInGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryEvenIntersections |
+| CyclicPresentationTriangleFanMiddleSumEven | helper | proof | closed | - | - | CyclicCurvePresentation, CyclicFanMiddleSumEven, CyclicPresentationTriangleGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryEvenIntersections |
 | CyclicPresentationTriangleGeneralPosition | definition | definition | closed | - | - | CyclicCurvePresentation |
 | CyclicToggleWeightSumEven | helper | proof | closed | - | - | Preamble |
 | DartSuccessorPreservesFace | lemma | proof | open | - | - | PlaneFaceData |
@@ -258,4 +259,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 254 nodes | **Closed:** 212 | **Open:** 42
+**Total:** 255 nodes | **Closed:** 213 | **Open:** 42

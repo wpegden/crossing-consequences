@@ -1,0 +1,72 @@
+\begin{helper}
+Let \(R\) be a cyclic curve presentation, let \(\alpha\) be a finite index
+type, let \(\sigma\) be a permutation of \(\alpha\), and let
+\[
+  a:\alpha\to\mathbb R^2
+\]
+be a cyclic list of vertices.  Fix a point \(z\).  Suppose that for every
+\(i\in\alpha\) the triangle with ordered vertices
+\[
+  z,\ a_i,\ a_{\sigma i}
+\]
+is nondegenerate and that \(R\) is in triangle general position with this
+triangle in the sense of
+\(\noderef{CyclicPresentationTriangleGeneralPosition}\).  Then the total
+middle-side intersection count
+\[
+  \sum_{i\in\alpha}\ \sum_{p\in R.vertices}
+    \#\bigl((a_i,a_{\sigma i})^\circ
+      \cap (p,R.successor(p))^\circ\bigr)
+\]
+is even, where the inner sum is over cyclic successor-segment occurrences of
+\(R\), and relative interiors are used on both segments.
+\end{helper}
+\begin{proof}
+For each \(i\in\alpha\), define three natural-number weights by summing over
+the cyclic successor-segment occurrences \(p\) of \(R\):
+\[
+\begin{aligned}
+  I(i)&=\sum_p
+    \#\bigl((p,R.successor(p))^\circ\cap(z,a_i)^\circ\bigr),\\
+  M(i)&=\sum_p
+    \#\bigl((p,R.successor(p))^\circ\cap(a_i,a_{\sigma i})^\circ\bigr),\\
+  O(i)&=\sum_p
+    \#\bigl((p,R.successor(p))^\circ\cap(a_{\sigma i},z)^\circ\bigr).
+\end{aligned}
+\]
+By the definition of triangle-boundary cyclic intersection multiplicity in
+\(\noderef{TriangleBoundaryCyclicIntersectionMultiplicity}\), the sum
+\[
+  I(i)+M(i)+O(i)
+\]
+is exactly the triangle-boundary multiplicity of \(R\) against the boundary
+of the ordered triangle \((z,a_i,a_{\sigma i})\).  The nondegeneracy
+hypotheses and the general-position hypothesis for that triangle are exactly
+the hypotheses required by
+\(\noderef{TriangleBoundaryEvenIntersections}\).  Hence
+\[
+  I(i)+M(i)+O(i)
+\]
+is even for every \(i\).
+
+Next compare the radial weights.  For every \(i\) and every successor
+occurrence \(p\), the relative interiors of the two oppositely oriented
+segments \((a_{\sigma i},z)\) and \((z,a_{\sigma i})\) are the same set.
+Therefore the corresponding intersection sets with
+\((p,R.successor(p))^\circ\) have the same cardinality.  Summing over \(p\)
+gives
+\[
+  O(i)=I(\sigma i)
+\]
+for every \(i\).
+
+The finite parity lemma \(\noderef{CyclicFanMiddleSumEven}\), applied to the
+weights \(I,M,O\) and the permutation \(\sigma\), gives that
+\[
+  \sum_i M(i)
+\]
+is even.  Finally, the statement writes the middle intersection set with the
+two factors in the opposite order.  Set intersection is commutative, so each
+middle summand in the statement is equal to the corresponding summand
+defining \(M(i)\).  Thus the stated middle-side intersection count is even.
+\end{proof}
