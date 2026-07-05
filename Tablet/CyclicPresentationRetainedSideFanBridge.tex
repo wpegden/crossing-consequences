@@ -1,0 +1,67 @@
+\begin{helper}
+Let \(\Gamma\) be a closed polygonal path and let \(R\) be a cyclic
+presentation of a simple closed polygonal curve.  Let
+\[
+  S=\{\,i:0\le i<|\Gamma.vertices|,\ i+1<|\Gamma.vertices|,
+        \ \Gamma_i\ne\Gamma_{i+1}\,\}
+\]
+be the finite set of retained nonzero side occurrences.  For \(i\in S\) put
+\[
+  a_i=\Gamma_i,\qquad b_i=\Gamma_{i+1}.
+\]
+Then there is a permutation \(\sigma\) of the finite type \(S\), obtained by
+moving to the next retained index in cyclic order and wrapping around at the
+end, such that
+\[
+  a_{\sigma i}=b_i
+\]
+for every \(i\in S\).  Moreover the retained-side sum from
+\(\noderef{CyclicPresentationRetainedSideSum}\) is exactly the corresponding
+fan middle-side sum:
+\[
+\sum_{i\in S}\sum_{p\in R.vertices}
+  \#\bigl((\Gamma_i,\Gamma_{i+1})^\circ
+      \cap (p,R.successor(p))^\circ\bigr)
+=
+\sum_{i\in S}\sum_{p\in R.vertices}
+  \#\bigl((a_i,a_{\sigma i})^\circ
+      \cap (p,R.successor(p))^\circ\bigr).
+\]
+\end{helper}
+\begin{proof}
+List the retained indices in increasing order.  This list has no repetitions,
+because it is a sorted list of a finite set.  Define \(\sigma\) to send each
+listed retained index to the next listed retained index, with the last listed
+index sent to the first.  If \(S\) is empty, this is the unique permutation of
+the empty type and all assertions below are vacuous except for the displayed
+sum identity, where both sums are empty.
+
+Fix \(i\in S\).  First suppose that \(i\) is not the last entry of the sorted
+retained list, and let \(j=\sigma i\) be the next entry.  No retained index
+lies strictly between \(i\) and \(j\); otherwise its position in the sorted
+list would lie strictly between two adjacent positions.  Hence every adjacent
+index \(t\) with \(i+1\le t<j\) is nonretained.  Since \(j\in S\), all such
+\(t\) still satisfy \(t+1<|\Gamma.vertices|\); being nonretained therefore
+means \(\Gamma_t=\Gamma_{t+1}\).  Induction over the interval
+\([i+1,j]\) gives \(\Gamma_{i+1}=\Gamma_j\), i.e. \(b_i=a_{\sigma i}\).
+
+It remains to consider the wraparound case.  Let \(i\) be the last retained
+index and \(j=\sigma i\) the first.  The same sorted-list argument shows that
+there is no retained index after \(i\) and before the last vertex of
+\(\Gamma\), and none before \(j\).  Thus all adjacent vertices from
+\(\Gamma_{i+1}\) to the last vertex are equal, and all adjacent vertices from
+the first vertex to \(\Gamma_j\) are equal.  The closed-path hypothesis says
+that the first and last listed vertices of \(\Gamma\) are equal, using the
+source and target fields of \(\noderef{PolygonalPath}\).  Therefore
+\(\Gamma_{i+1}=\Gamma_j\), so again \(b_i=a_{\sigma i}\).
+
+Finally compare the two displayed sums term by term.  Summing over the finite
+set \(S\) is the same as summing over the subtype of retained occurrences.
+For a retained occurrence \(i\), the defining membership condition gives the
+valid side index \(i+1<|\Gamma.vertices|\), so the retained-side summand is
+the intersection count for the open segment
+\((\Gamma_i,\Gamma_{i+1})^\circ\).  By definition \(a_i=\Gamma_i\), and the
+permutation property just proved gives \(a_{\sigma i}=b_i=\Gamma_{i+1}\).
+Thus the summand for \(i\) is exactly the corresponding fan middle-side
+summand.  Finite-sum congruence gives the claimed equality.
+\end{proof}

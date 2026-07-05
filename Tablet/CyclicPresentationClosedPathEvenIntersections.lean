@@ -4,6 +4,7 @@ import Tablet.CyclicFanMiddleSumEven
 import Tablet.CyclicPresentationTriangleFanMiddleSumEven
 import Tablet.CyclicPresentationTriangleGeneralPosition
 import Tablet.CyclicPresentationRetainedSideSum
+import Tablet.CyclicPresentationRetainedSideFanBridge
 import Tablet.PolygonalPathInGeneralPosition
 import Tablet.TriangleBoundaryCyclicIntersectionMultiplicity
 import Tablet.TriangleBoundaryEvenIntersections
@@ -21,4 +22,6 @@ lemma CyclicPresentationClosedPathEvenIntersections
     Even (CyclicCurvePresentationIntersectionMultiplicity Γ R) := by
 -- BODY
   rw [CyclicPresentationRetainedSideSum Γ R]
+  obtain ⟨σ, hσ, hsum⟩ := CyclicPresentationRetainedSideFanBridge Γ hΓ R
+  rw [hsum]
   sorry
