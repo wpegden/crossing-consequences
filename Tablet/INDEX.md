@@ -84,7 +84,7 @@
 | FinitePolygonalSetCyclicSuccessorOrder | helper | proof | open | - | - | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo, FinitePolygonalSetCyclicTraversalCuts |
 | FinitePolygonalSetCyclicSuccessorPiecesContained | helper | proof | open | - | - | FinitePolygonalSetCyclicSuccessorOrder |
 | FinitePolygonalSetCyclicTraversalCuts | definition | definition | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
-| FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | helper | proof | open | - | - | FinitePolygonalSetCyclicSuccessorPiecesContained |
+| FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | helper | proof | closed | - | - | FinitePolygonalSetCyclicSuccessorPiecesContained, SegmentFiniteSetComplementDense |
 | FinitePolygonalSetOpenIntersectionPartition | helper | proof | open | - | - | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces |
 | GeometricArcCarrierCompact | helper | proof | closed | - | Compact nonempty geometric edge carriers | GeometricArcDrawing |
 | GeometricArcCarrierEndpointOrInterior | helper | proof | closed | - | Carrier points are endpoints or relative-interior points | GeometricArcDrawing |
@@ -220,6 +220,7 @@
 | Preamble | preamble | preamble | closed | - | - | - |
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
 | ScreenedVertexListPolygonalPath | helper | proof | closed | - | Screened vertex-list polygonal path | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
+| SegmentFiniteSetComplementDense | helper | proof | closed | - | - | Preamble |
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSet, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
 | SimpleClosedPolygonalCurveComplementOpen | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
@@ -268,4 +269,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 264 nodes | **Closed:** 221 | **Open:** 43
+**Total:** 265 nodes | **Closed:** 223 | **Open:** 42

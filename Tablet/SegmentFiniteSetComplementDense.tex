@@ -1,0 +1,42 @@
+\begin{helper}
+Let \(x\ne y\) be two points of the Euclidean plane, and let \(F\) be a
+finite set of points.  Then every point of the closed segment \([x,y]\) lies
+in the closure of \([x,y]\setminus F\).
+\end{helper}
+\begin{proof}
+Parametrize the segment by
+\[
+  \ell(t)=(1-t)x+ty,\qquad 0\le t\le 1 .
+\]
+Since \(x\ne y\), the map \(\ell:\mathbb R\to\mathbb R^2\) is injective on
+the whole parameter line.  Therefore the set of parameters
+\[
+  B=\{t\in\mathbb R:\ell(t)\in F\}
+\]
+is finite.
+
+Fix a point \(z=\ell(t)\) with \(0\le t\le1\), and fix a radius
+\(\varepsilon>0\).  Choose
+\[
+  \delta=\frac{\varepsilon}{\|x-y\|+1}>0 .
+\]
+If \(t<1\), the open interval
+\[
+  \bigl(t,\min(1,t+\delta/2)\bigr)
+\]
+is nonempty; if \(t=1\), the open interval
+\[
+  \bigl(\max(0,1-\delta/2),1\bigr)
+\]
+is nonempty.  In either case the interval is infinite, so it contains a
+parameter \(r\notin B\).  The construction gives \(0\le r\le1\) and
+\(|r-t|<\delta\).  Thus \(\ell(r)\in [x,y]\), \(\ell(r)\notin F\), and
+\[
+  \|\ell(r)-\ell(t)\|=|r-t|\,\|y-x\|
+    < \delta\,\|y-x\|
+    < \varepsilon .
+\]
+Every ball about \(z=\ell(t)\) therefore meets \([x,y]\setminus F\), so
+\(z\in\overline{[x,y]\setminus F}\).  Since \(z\) was arbitrary, the claimed
+subset relation follows.
+\end{proof}

@@ -86,7 +86,7 @@
 | FinitePolygonalSetCyclicSuccessorOrder | proof | - | open |
 | FinitePolygonalSetCyclicSuccessorPiecesContained | proof | - | open |
 | FinitePolygonalSetCyclicTraversalCuts | definition | - | closed |
-| FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | proof | - | open |
+| FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | proof | - | closed |
 | FinitePolygonalSetOpenIntersectionPartition | proof | - | open |
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
@@ -221,6 +221,7 @@
 | PositiveSeparation | proof | - | closed |
 | RichLinesBound | proof | - | open |
 | ScreenedVertexListPolygonalPath | proof | Screened vertex-list polygonal path | closed |
+| SegmentFiniteSetComplementDense | proof | - | closed |
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | closed |
 | SimpleClosedPolygonalCurve | definition | - | closed |
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | closed |
@@ -269,4 +270,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 221/264 closed
+**Summary:** 223/265 closed
