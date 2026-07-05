@@ -89,6 +89,7 @@
 | JordanUnboundedComplementComponentUnique | proof | - | open |
 | LineIncidences | definition | - | closed |
 | LinearCrossingInequality | proof | - | open |
+| LocalSubdivisionWindowControl | proof | - | closed |
 | NoAdjacentMinimalDrawing | proof | - | open |
 | OpenConnectedComponentPolygonallyConnected | proof | - | open |
 | OrdinaryDrawingImage | definition | - | closed |
@@ -233,4 +234,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 181/228 closed
+**Summary:** 182/229 closed

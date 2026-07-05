@@ -66,7 +66,7 @@
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
 | FinalVertexPolygonalScreening | helper | proof | closed | - | Final moving-vertex screening | FinitePointLineAvoidance, FinitePolygonalSet |
 | FinitePointLineAvoidance | helper | proof | closed | - | Finite point-line avoidance in an open set | Preamble |
-| FinitePolygonalPerturbation | lemma | proof | open | - | - | FinalVertexPolygonalScreening, FinitePointLineAvoidance, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, ScreenedVertexListPolygonalPath, SingleVertexPolygonalScreening, SingletonPathInGeneralPosition |
+| FinitePolygonalPerturbation | lemma | proof | open | - | - | FinalVertexPolygonalScreening, FinitePointLineAvoidance, FinitePolygonalSet, LocalSubdivisionWindowControl, PolygonalPath, PolygonalPathInGeneralPosition, ScreenedVertexListPolygonalPath, SingleVertexPolygonalScreening, SingletonPathInGeneralPosition |
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
 | FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | FinitePolygonalSetCyclicCurvePresentation | lemma | proof | open | - | - | CyclicCurvePresentation, FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
@@ -87,6 +87,7 @@
 | JordanUnboundedComplementComponentUnique | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, SimpleClosedCurveAsFinitePolygonalSet |
 | LineIncidences | definition | definition | closed | - | - | IsAffineLine |
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
+| LocalSubdivisionWindowControl | helper | proof | closed | - | - | PolygonalPath |
 | NoAdjacentMinimalDrawing | lemma | proof | open | - | - | BigonReroute, CrossingNumber, CrossingNumberAttained, OrdinaryPolygonalDrawing, TerminalSectorAccess |
 | OpenConnectedComponentPolygonallyConnected | lemma | proof | open | - | - | ComplementComponent, PolygonalPath, PolygonallyPathConnected |
 | OrdinaryDrawingImage | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
@@ -232,4 +233,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 228 nodes | **Closed:** 181 | **Open:** 47
+**Total:** 229 nodes | **Closed:** 182 | **Open:** 47

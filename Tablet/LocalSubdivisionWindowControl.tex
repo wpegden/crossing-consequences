@@ -1,0 +1,59 @@
+\begin{helper}
+Let \(U\subseteq \mathbb R^2\) be open, let \(\gamma\) be a polygonal path
+with \(\gamma.carrier\subseteq U\), and let \(\delta>0\).  There is a radius
+\(\rho>0\) with the following property.  Let
+\[
+  q_0,\ldots,q_n
+\]
+be any finite anchor list whose consecutive anchor segments
+\([q_i,q_{i+1}]\) are contained in \(\gamma.carrier\).  If
+\[
+  x_0,\ldots,x_n
+\]
+is a second list of the same length and each \(x_i\) satisfies
+\(\operatorname{dist}(x_i,q_i)<\rho\), then the set consisting of
+\(\gamma.source\), \(\gamma.target\), and the consecutive perturbed segments
+\([x_i,x_{i+1}]\) is contained in \(U\) and is contained in the
+\(\delta\)-neighborhood of \(\gamma.carrier\).
+\end{helper}
+\begin{proof}
+By \(\noderef{PolygonalPath}\), the carrier of \(\gamma\) is the union of its
+two endpoint points and finitely many closed line segments.  Each closed
+segment is compact, and a finite union of compact sets is compact; hence
+\(\gamma.carrier\) is compact.  Since \(U\) is open and
+\(\gamma.carrier\subseteq U\), compactness gives a number \(\eta>0\) such
+that every point whose distance from \(\gamma.carrier\) is less than \(\eta\)
+lies in \(U\).  Set
+\[
+  \rho=\frac{\min(\eta,\delta)}{2}.
+\]
+Then \(\rho>0\), \(\rho<\eta\), and \(\rho<\delta\).
+
+Consider anchor and perturbed lists as in the statement.  The endpoints
+\(\gamma.source\) and \(\gamma.target\) belong to \(\gamma.carrier\) by the
+definition of polygonal path, so they lie in \(U\) and are distance
+\(0<\delta\) from \(\gamma.carrier\).
+
+Now let \(p\in[x_i,x_{i+1}]\) be a point on one perturbed segment.  Write
+\[
+  p=sx_i+t x_{i+1}
+\]
+with \(s,t\ge0\) and \(s+t=1\).  Define the corresponding point on the old
+anchor segment by
+\[
+  q=sq_i+tq_{i+1}.
+\]
+Then \(q\in[q_i,q_{i+1}]\subseteq\gamma.carrier\).  By the triangle
+inequality and homogeneity of the Euclidean norm,
+\[
+  \operatorname{dist}(p,q)
+  \le s\,\operatorname{dist}(x_i,q_i)
+     +t\,\operatorname{dist}(x_{i+1},q_{i+1})
+  < s\rho+t\rho=\rho .
+\]
+Thus \(p\) is within \(\rho<\eta\) of a point of \(\gamma.carrier\), so
+\(p\in U\).  The same point \(q\) also shows
+\(\operatorname{dist}(p,q)<\rho<\delta\), so \(p\) lies in the
+\(\delta\)-neighborhood of \(\gamma.carrier\).  This proves both containment
+claims for every point of the endpoint-plus-segment set.
+\end{proof}

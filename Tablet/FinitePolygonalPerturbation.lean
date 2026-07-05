@@ -6,6 +6,7 @@ import Tablet.FinitePointLineAvoidance
 import Tablet.SingleVertexPolygonalScreening
 import Tablet.FinalVertexPolygonalScreening
 import Tablet.ScreenedVertexListPolygonalPath
+import Tablet.LocalSubdivisionWindowControl
 
 open Classical
 noncomputable section
@@ -87,6 +88,8 @@ lemma FinitePolygonalPerturbation (K : FinitePolygonalSet)
       -- This is the paper's local subdivision/window step, followed by the
       -- finite screening induction inside those windows.  The previous
       -- global-U four-vertex construction did not provide these controls.
+      obtain ⟨ρ, hρpos, hwindowControl⟩ :=
+        LocalSubdivisionWindowControl U γ δ hU hγU hδ
       sorry
     obtain ⟨xs, hxs_nonempty, hxs_head, hxs_last, hvertices, hpoints, hoverlap,
         htransverse, hxsU, hxsNear⟩ := hlocal_screened
