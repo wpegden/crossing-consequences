@@ -25,38 +25,29 @@ general-position situation.
 
 The cyclic presentation \(R\), by
 \(\noderef{CyclicCurvePresentation}\), has vertex set exactly the listed point
-set of \(K\).  Therefore \(\Gamma\) avoids every cyclic vertex of \(R\).
-Consider a listed segment \(s=[u,v]\) of \(K\).  The
-segment-refinement field of \(R\) writes \(s\) as the union of the successor
-segments of \(R\) contained in \(s\).  The endpoints of those successor
-segments are cyclic vertices, hence listed points of \(K\), and \(\Gamma\)
-does not meet them.  Consequently
+set of \(K\).  Therefore \(\Gamma\) avoids every cyclic vertex of \(R\), and,
+more generally, every listed point of \(K\) is disjoint from the open segment
+\(\operatorname{relint}(\sigma_i)\).  The general-position hypothesis also
+says that \(\sigma_i\) has no nondegenerate overlap with any listed segment of
+\(K\).  Apply the open-piece counting partition field of
+\(\noderef{CyclicCurvePresentation}\) to the auxiliary open segment
+\(\operatorname{relint}(\sigma_i)\).  Its hypotheses are exactly the
+listed-point avoidance and no-overlap statements just proved.  The conclusion
+says that the sum, over the listed segments \(s\) of \(K\), of
 \[
-  \operatorname{relint}(\sigma_i)\cap \operatorname{relint}(s)
+  \operatorname{ncard}\bigl(
+    \operatorname{relint}(\sigma_i)\cap \operatorname{relint}(s)\bigr)
 \]
-is the disjoint union, over the successor segments \(e\) of \(R\) contained in
-\(s\), of
+is equal to the sum, over the cyclic successor pieces \(e\) of \(R\), of
 \[
-  \operatorname{relint}(\sigma_i)\cap \operatorname{relint}(e).
+  \operatorname{ncard}\bigl(
+    \operatorname{relint}(\sigma_i)\cap \operatorname{relint}(e)\bigr).
 \]
-Taking ordinary finite cardinalities gives the equality of the \(s\)-summand
-with the sum of the corresponding successor-segment summands.
+This is precisely the equality of the two inner summations for the fixed
+path-segment occurrence \(\sigma_i\).
 
-No successor-segment summand is assigned to two different listed segments of
-\(K\).  Indeed, if a nondegenerate successor segment of \(R\) lay in two
-distinct listed segments of \(K\), then every point of that successor segment
-would lie in the intersection of those two listed segments.  The
-intersection-listing field in \(\noderef{FinitePolygonalSet}\), together with
-the listed-segment-intersection field in
-\(\noderef{CyclicCurvePresentation}\), would force all those points to be
-vertices of \(R\), contradicting finiteness of the vertex set and the
-nondegeneracy of the successor segment.  Thus the above disjoint refinements
-partition exactly the same intersections as the original sum over the listed
-segments of \(K\).
-
-Summing the preceding equality over all listed segments \(s\) of \(K\), and
-then over all nonzero segment occurrences \(\sigma_i\) of \(\Gamma\), gives
-precisely the two definitions
+Summing the preceding equality over all nonzero segment occurrences
+\(\sigma_i\) of \(\Gamma\) gives precisely the two definitions
 \(\noderef{PolygonalPathIntersectionMultiplicity}\) and
 \(\noderef{CyclicCurvePresentationIntersectionMultiplicity}\).  Listed points
 of \(K\), including redundant isolated listed points and subdivision points,

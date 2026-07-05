@@ -134,7 +134,7 @@
 | PolygonalPathExtendSegment | proof | - | closed |
 | PolygonalPathInGeneralPosition | definition | - | closed |
 | PolygonalPathIntersectionMultiplicity | definition | - | closed |
-| PolygonalPathMultiplicityCyclicPresentation | proof | - | open |
+| PolygonalPathMultiplicityCyclicPresentation | proof | - | closed |
 | PolygonalPathSegment | proof | - | closed |
 | PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | open |
 | PolygonalReplacementBoundaryPointData | definition | - | closed |
@@ -263,4 +263,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 217/258 closed
+**Summary:** 218/258 closed

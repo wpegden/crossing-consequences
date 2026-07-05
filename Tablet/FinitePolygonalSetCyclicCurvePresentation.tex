@@ -156,6 +156,51 @@ is the first or last listed point of a maximal block of the cyclic traversal
 lying in \(s\), it belongs to the neighboring closed successor segment of
 that block.
 
+The same ordering argument gives the required open-intersection counting
+partition.  Let \(A=(a,b)^\circ\) be any auxiliary open segment which contains
+no listed point of \(K\) and whose closed segment \([a,b]\) has no
+nondegenerate subsegment contained in its intersection with any listed segment
+of \(K\).  For a point
+\(x\in A\cap \operatorname{relint}(s)\), where \(s\in K.segments\), the point
+\(x\) is not listed.  The construction above puts every nonlisted point of the
+relative interior of \(s\) in the relative interior of exactly one successor
+piece contained in \(s\).  Existence follows from the covering of each open
+subinterval of \(s\setminus K.points\) by a successor piece contained in \(s\).
+Uniqueness follows because two distinct successor pieces contained in the same
+listed segment meet, in their relative interiors, only if their overlap is a
+nondegenerate interval or if a transition point between them is not listed; in
+the first case all points of the overlap would be forced into the finite listed
+point set by the segment-intersection condition of
+\(\noderef{FinitePolygonalSet}\), and in the second case the transition point
+would contradict the choice of consecutive listed points.  If \(x\) also lay in
+the relative interior of a successor piece contained in a different listed
+segment \(t\), then \(x\in s\cap t\) and the intersection-listing field of
+\(\noderef{FinitePolygonalSet}\) would make \(x\) a listed point, again
+contradicting \(x\in A\).  The no-overlap hypothesis ensures that each
+intersection with \(A\) appearing below is finite: otherwise two distinct
+points in one such intersection, together with convexity of the two closed
+line segments, would give a nondegenerate subsegment contained in
+\([a,b]\cap s\) for the relevant listed segment \(s\).  Thus the subsets
+\[
+  A\cap \operatorname{relint}(e)
+\]
+as \(e\) ranges over cyclic successor pieces form a disjoint partition, with
+occurrence multiplicity, of the union of the subsets
+\[
+  A\cap \operatorname{relint}(s)
+\]
+as \(s\) ranges over the listed segments of \(K\).  Because the two indexing
+sets are finite and the parts are finite, taking ordinary finite cardinalities
+agrees with Lean's \(\texttt{Set.ncard}\) on each part and gives
+\[
+  \sum_{s\in K.segments}\operatorname{ncard}
+    (A\cap \operatorname{relint}(s))
+  =
+  \sum_{e\in R.successor\ pieces}\operatorname{ncard}
+    (A\cap \operatorname{relint}(e)).
+\]
+This is the \(\texttt{open\_intersection\_cardinality\_partition}\) field.
+
 Finally let \(s\ne t\) be listed segments of \(K\), and let \(p\) lie in
 their intersection.  The field
 \(\texttt{segment\_intersections\_listed}\) of
