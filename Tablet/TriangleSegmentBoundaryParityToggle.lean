@@ -1,4 +1,5 @@
 import Mathlib.Data.Set.Card.Arithmetic
+import Tablet.AffineInterpolationInteriorZeroParity
 import Tablet.Preamble
 import Tablet.TriangleAffineBasisBarycentricCoordinates
 import Tablet.TriangleNoncollinearAffineBasis
@@ -98,7 +99,30 @@ lemma TriangleSegmentBoundaryParityToggle
           0 < β.coord 0 p ∧ β.coord 1 p = 0 ∧ 0 < β.coord 2 p := by
     intro p
     simpa [hβz, hβa, hβb] using hbary.2.2.2 p
+  have hcoordLine :
+      ∀ i : Fin 3, ∀ t : ℝ,
+        β.coord i (AffineMap.lineMap x y t) =
+          (1 - t) * β.coord i x + t * β.coord i y := by
+    intro i t
+    simp [AffineMap.apply_lineMap, AffineMap.lineMap_apply_ring]
   have hparamCounts := TriangleSegmentBarycentricSideParameterCounts β x y hxy
+  have hsingleCoordinateZeroParity :
+      ∀ u v : ℝ, u ≠ 0 → v ≠ 0 →
+        (Odd
+            (Set.ncard
+              {t : ℝ | t ∈ Set.Ioo (0 : ℝ) 1 ∧ (1 - t) * u + t * v = 0}) ↔
+          decide (0 < u) ≠ decide (0 < v)) :=
+    AffineInterpolationInteriorZeroParity
+  have hcoordinateZeroParity :
+      ∀ i : Fin 3, β.coord i x ≠ 0 → β.coord i y ≠ 0 →
+        (Odd
+            (Set.ncard
+              {t : ℝ | t ∈ Set.Ioo (0 : ℝ) 1 ∧
+                β.coord i (AffineMap.lineMap x y t) = 0}) ↔
+          decide (0 < β.coord i x) ≠ decide (0 < β.coord i y)) := by
+    intro i hix hiy
+    simpa [hcoordLine i] using
+      hsingleCoordinateZeroParity (β.coord i x) (β.coord i y) hix hiy
   have hZA_params :
       Set.ncard (openSegment ℝ x y ∩ openSegment ℝ z a) =
         Set.ncard

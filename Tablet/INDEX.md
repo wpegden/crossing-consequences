@@ -2,6 +2,7 @@
 
 | Name | Env | Kind | Status | Labels | Title | Imports |
 |------|-----|------|--------|--------|-------|---------|
+| AffineInterpolationInteriorZeroParity | helper | proof | closed | - | - | Preamble |
 | ArcCrossingEliminationInCollar | lemma | proof | open | - | Collar elimination of finitely many pendant-arc crossings | FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PolygonalArcCollar, PolygonalPathInGeneralPosition, PositiveSeparation |
 | BigonCorridorSideCopy | lemma | proof | open | - | Finite-corridor side copy for a bigon | FinitePolygonalSet, PolygonalArc |
 | BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | BigonCorridorSideCopy, EndpointSidePrefixAttachment, EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, TerminalSectorAccess |
@@ -226,7 +227,7 @@
 | TriangleBoundaryOccurrenceSetEvenByIntervals | helper | proof | closed | - | - | CyclicPresentationTriangleGeneralPosition, CyclicToggleWeightSumEven, TriangleBoundaryCyclicIntersectionOccurrenceSet, TriangleBoundaryMultiplicityEqualsOccurrenceNcard, TriangleSegmentBoundaryParityToggle |
 | TriangleNoncollinearAffineBasis | helper | proof | closed | - | - | Preamble |
 | TriangleSegmentBarycentricSideParameterCounts | helper | proof | closed | - | - | TriangleAffineBasisBarycentricCoordinates, TriangleSegmentParametrizationInjective |
-| TriangleSegmentBoundaryParityToggle | helper | proof | open | - | - | Preamble, TriangleAffineBasisBarycentricCoordinates, TriangleNoncollinearAffineBasis, TriangleSegmentBarycentricSideParameterCounts, TriangleSegmentNoOverlapIntersectionSubsingleton, TriangleSegmentParametrizationInjective |
+| TriangleSegmentBoundaryParityToggle | helper | proof | open | - | - | AffineInterpolationInteriorZeroParity, Preamble, TriangleAffineBasisBarycentricCoordinates, TriangleNoncollinearAffineBasis, TriangleSegmentBarycentricSideParameterCounts, TriangleSegmentNoOverlapIntersectionSubsingleton, TriangleSegmentParametrizationInjective |
 | TriangleSegmentNoOverlapIntersectionSubsingleton | helper | proof | closed | - | - | Preamble |
 | TriangleSegmentParametrizationInjective | helper | proof | closed | - | - | Preamble |
 | TwoCirclesIntersectionsAtMostTwo | helper | proof | closed | - | Two circles meet in at most two points | Preamble |
@@ -249,4 +250,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 245 nodes | **Closed:** 202 | **Open:** 43
+**Total:** 246 nodes | **Closed:** 203 | **Open:** 43

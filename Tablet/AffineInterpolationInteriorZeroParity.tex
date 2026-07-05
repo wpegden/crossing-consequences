@@ -1,0 +1,31 @@
+\begin{helper}
+Let \(u,v\in\mathbb R\) be nonzero.  Along the affine interpolation
+\[
+  \ell(t)=(1-t)u+t v,\qquad 0<t<1,
+\]
+the number of parameters \(t\in(0,1)\) at which \(\ell(t)=0\) is odd if and
+only if the endpoint positivity booleans \(0<u\) and \(0<v\) are different.
+\end{helper}
+\begin{proof}
+If \(u=v\), then \(\ell(t)=u\) for every \(t\).  Since \(u\ne0\), there are
+no zeros in \((0,1)\), and the two endpoint positivity booleans are identical.
+
+Assume now that \(u\ne v\).  Solving the linear equation
+\((1-t)u+t v=0\) gives the unique possible zero
+\[
+  t=\frac{u}{u-v}.
+\]
+This number lies in the open interval \((0,1)\) exactly when \(u\) and \(v\)
+have opposite signs.  Indeed, if \(u-v>0\), the inequalities
+\(0<u/(u-v)<1\) are equivalent to \(u>0\) and \(u<u-v\), hence \(v<0\).
+If \(u-v<0\), multiplying the same inequalities by the negative denominator
+reverses the inequalities and gives \(u<0<v\).  The converse implications are
+the same calculations in reverse.
+
+Thus the zero set in \((0,1)\) is a singleton precisely when \(u\) and \(v\)
+have opposite signs, and is empty otherwise.  Because neither endpoint value
+is zero, having opposite signs is exactly the statement that the booleans
+\(\mathbf{1}_{0<u}\) and \(\mathbf{1}_{0<v}\) are unequal.  Therefore the
+cardinality of the zero set is \(1\) in exactly that case and \(0\) otherwise,
+which proves the asserted oddness equivalence.
+\end{proof}
