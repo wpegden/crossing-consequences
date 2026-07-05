@@ -66,7 +66,7 @@
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
 | FinalVertexPolygonalScreening | helper | proof | closed | - | Final moving-vertex screening | FinitePointLineAvoidance, FinitePolygonalSet |
 | FinitePointLineAvoidance | helper | proof | closed | - | Finite point-line avoidance in an open set | Preamble |
-| FinitePolygonalPerturbation | lemma | proof | open | - | - | FinalVertexPolygonalScreening, FinitePointLineAvoidance, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, SingleVertexPolygonalScreening, SingletonPathInGeneralPosition |
+| FinitePolygonalPerturbation | lemma | proof | open | - | - | FinalVertexPolygonalScreening, FinitePointLineAvoidance, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, ScreenedVertexListPolygonalPath, SingleVertexPolygonalScreening, SingletonPathInGeneralPosition |
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
 | FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | FinitePolygonalSetCyclicCurvePresentation | lemma | proof | open | - | - | CyclicCurvePresentation, FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
@@ -198,6 +198,7 @@
 | PositiveSeparation | lemma | proof | closed | - | - | Preamble |
 | Preamble | preamble | preamble | closed | - | - | - |
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
+| ScreenedVertexListPolygonalPath | helper | proof | closed | - | Screened vertex-list polygonal path | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
 | SimpleClosedPolygonalCurveComplementOpen | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
@@ -231,4 +232,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 227 nodes | **Closed:** 180 | **Open:** 47
+**Total:** 228 nodes | **Closed:** 181 | **Open:** 47

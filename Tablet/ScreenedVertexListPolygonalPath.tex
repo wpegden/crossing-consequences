@@ -1,0 +1,56 @@
+\begin{helper}[Screened vertex-list polygonal path]
+Let \(K\) be a finite polygonal set, and let
+\(x_0,\ldots,x_m\) be a nonempty finite list of points in \(\mathbb R^2\)
+with prescribed first point \(s\) and last point \(t\).  Suppose that
+\(s,t\notin K\), every listed vertex lies outside \(K\), and every consecutive
+segment of the list is screened against the listed data of \(K\): no listed
+point of \(K\) lies on such a segment, no listed segment of \(K\) has a
+nondegenerate overlap with such a segment, and every interior--interior
+meeting with a listed segment of \(K\) is transverse, in the sense that the
+listed segment direction is not a scalar multiple of the path-segment
+direction.  Then there is a polygonal path \(\gamma\) with this vertex list,
+source \(s\), target \(t\), carrier
+\[
+  \{s,t\}\cup \bigcup_{0\le i<m} [x_i,x_{i+1}],
+\]
+and \(\gamma\) is in general position with \(K\).
+\end{helper}
+\begin{proof}
+Construct \(\gamma\) using the given list as its vertex list, with source
+\(s\), target \(t\), and carrier equal to
+\(\{s,t\}\cup\bigcup_i[x_i,x_{i+1}]\).  This satisfies the data required in
+\(\noderef{PolygonalPath}\): the list is nonempty, its head is the prescribed
+source, its last element is the prescribed target, and the displayed carrier
+is exactly the carrier formula for that list.
+
+We verify the clauses of \(\noderef{PolygonalPathInGeneralPosition}\).  First,
+no vertex of \(\gamma\) lies in \(K\), because this is one of the hypotheses.
+Second, no listed point of \(K\) lies on \(\gamma\).  If such a listed point
+were one of the endpoint points \(s,t\), then the carrier description of
+\(\noderef{FinitePolygonalSet}\) would place that endpoint in \(K\), contrary
+to the hypotheses \(s,t\notin K\).  If it lay on a consecutive segment
+\([x_i,x_{i+1}]\), this would contradict the screened listed-point hypothesis
+for that segment.
+
+The nondegenerate-overlap and transversality clauses are exactly the
+corresponding screened hypotheses, read with the consecutive segments of the
+constructed path.  It remains only to prove that \(\gamma\cap K\) is finite.
+By \(\noderef{FinitePolygonalSet}\), every point of \(K\) is either a listed
+point of \(K\) or lies on one of finitely many listed segments of \(K\).  Hence
+\(\gamma\cap K\) is contained in the union of the finite endpoint set
+\(\{s,t\}\), the finite listed point set of \(K\), and all pairwise
+intersections
+\[
+  [x_i,x_{i+1}]\cap S
+\]
+where \(i\) ranges over the finitely many consecutive path segments and
+\(S\) ranges over the finitely many listed segments of \(K\).
+
+Each such pairwise segment intersection is finite.  Indeed, if it contained
+two distinct points \(u\) and \(v\), then convexity of the two closed segments
+would imply that the whole nondegenerate segment \([u,v]\) is contained in
+\([x_i,x_{i+1}]\cap S\), contradicting the screened no-overlap hypothesis.
+Thus each pairwise intersection has at most one point.  A finite union of
+finite sets is finite, so \(\gamma\cap K\) is finite.  All clauses of general
+position hold.
+\end{proof}

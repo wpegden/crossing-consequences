@@ -5,6 +5,7 @@ import Tablet.SingletonPathInGeneralPosition
 import Tablet.FinitePointLineAvoidance
 import Tablet.SingleVertexPolygonalScreening
 import Tablet.FinalVertexPolygonalScreening
+import Tablet.ScreenedVertexListPolygonalPath
 
 open Classical
 noncomputable section

@@ -199,6 +199,7 @@
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | closed |
 | RichLinesBound | proof | - | open |
+| ScreenedVertexListPolygonalPath | proof | Screened vertex-list polygonal path | closed |
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
 | SimpleClosedPolygonalCurve | definition | - | closed |
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | open |
@@ -232,4 +233,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 180/227 closed
+**Summary:** 181/228 closed
