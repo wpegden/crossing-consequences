@@ -1,0 +1,50 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set, and let \(D\) be a
+\(\noderef{FinitePolygonalSetCyclicTraversalCuts}\) datum.  Fix a listed
+point \(p\in K.points\).  If two consecutive entries of the ordered list
+\(D.arcPieceOrder(p)\) have indices \(n\) and \(n+1\), then their closed
+piece carriers meet exactly in their common junction point:
+\[
+  D.pieceCarrier(i_n)\cap D.pieceCarrier(i_{n+1})
+    =\{D.pieceTarget(i_n)\}.
+\]
+\end{helper}
+\begin{proof}
+Let \(i=i_n\) and \(j=i_{n+1}\).  By
+\(\noderef{FinitePolygonalSetCyclicTraversalCuts}\), the target of \(i\)
+equals the source of \(j\), and exactly one of the three forward-transition
+alternatives holds.
+
+First suppose \(i\) and \(j\) lie on the same elementary segment of the same
+polygonal edge arc.  Their source and target points are obtained by applying
+the same affine parametrization of that nondegenerate elementary segment.
+The target parameter of \(i\) is the source parameter of \(j\), and the source
+parameter of \(i\) is strictly smaller while the target parameter of \(j\) is
+strictly larger.  Therefore
+\(\noderef{CollinearAdjacentSubsegmentsMeetAtEndpoint}\) applies and shows
+that the two closed subsegments meet only at that common parameter value,
+namely \(D.pieceTarget(i)=D.pieceSource(j)\).
+
+Next suppose \(j\) lies on the next elementary segment of the same polygonal
+edge arc.  The transition data say that \(i\) ends at parameter \(1\) on its
+elementary segment and \(j\) starts at parameter \(0\) on the next elementary
+segment.  Thus \(D.pieceTarget(i)\) is the shared old vertex between the two
+elementary segments.  The segment-intersection field in
+\(\noderef{PolygonalArc}\) says that adjacent elementary segments of a
+polygonal arc meet exactly in that shared vertex.  Since each piece carrier
+is contained in its parent elementary segment and contains the common
+junction, the two piece carriers meet exactly in
+\(\{D.pieceTarget(i)\}\).
+
+Finally suppose \(j\) lies on the successor edge arc of \(J\).  The transition
+data say that \(i\) is on the last elementary segment of its edge arc and
+ends at parameter \(1\), while \(j\) is on the first elementary segment of the
+successor edge arc and starts at parameter \(0\).  Hence
+\(D.pieceTarget(i)\) is the target of the first edge arc.  The adjacent-edge
+intersection field in \(\noderef{SimpleClosedPolygonalCurve}\) states that an
+edge arc and its successor edge arc meet exactly in that target point.  Again
+the two piece carriers are contained in their respective edge-arc carriers
+and both contain the common junction, so their intersection is precisely the
+singleton \(\{D.pieceTarget(i)\}\).
+\end{proof}

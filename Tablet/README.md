@@ -14,6 +14,7 @@
 | CircularOrderedSamplesBasicChordControls | proof | Basic chord controls for ordered samples on one circle | closed |
 | CircularOrderedSamplesNonadjacentChordInteriors | proof | Nonadjacent ordered circular chords have disjoint interiors | closed |
 | ClosedPolygonalPathEvenIntersections | proof | - | closed |
+| CollinearAdjacentSubsegmentsMeetAtEndpoint | proof | - | closed |
 | ComplementComponent | definition | - | closed |
 | ComponentSegmentInOpenBall | proof | - | closed |
 | ConnectedEulerFormula | proof | - | open |
@@ -82,6 +83,7 @@
 | FinitePolygonalSet | definition | - | closed |
 | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo | proof | - | closed |
 | FinitePolygonalSetComplementComponents | proof | - | open |
+| FinitePolygonalSetCyclicAdjacentPieceCarriersMeetAtJunction | proof | - | closed |
 | FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment | proof | - | closed |
 | FinitePolygonalSetCyclicArcCarrierContainedInListedSegment | proof | - | closed |
 | FinitePolygonalSetCyclicCurvePresentation | proof | - | closed |
@@ -275,4 +277,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 229/270 closed
+**Summary:** 231/272 closed

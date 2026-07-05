@@ -1,0 +1,24 @@
+\begin{helper}
+Let \(a\ne b\) be two points in the plane, and let
+\(0\le u<v<w\le 1\).  Then the two consecutive subsegments of the straight
+segment \([a,b]\),
+\[
+  [\ell(u),\ell(v)]\quad\text{and}\quad[\ell(v),\ell(w)],
+\]
+where \(\ell(t)=(1-t)a+tb\), meet exactly in the common endpoint
+\(\ell(v)\).
+\end{helper}
+\begin{proof}
+The affine map \(\ell:[0,1]\to [a,b]\) is injective because \(a\ne b\).
+The first subsegment is the image under \(\ell\) of the interval \([u,v]\),
+and the second subsegment is the image under \(\ell\) of the interval
+\([v,w]\).  Since \(\ell\) is injective, the intersection of the two images
+is the image of the intersection of the parameter intervals.  The real
+intervals satisfy
+\[
+  [u,v]\cap[v,w]=\{v\},
+\]
+because a point in the intersection is both at most \(v\) and at least \(v\).
+Therefore the two planar subsegments intersect in the single point
+\(\ell(v)\), as claimed.
+\end{proof}
