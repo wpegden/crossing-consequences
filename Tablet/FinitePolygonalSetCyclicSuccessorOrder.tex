@@ -74,7 +74,12 @@ oriented decomposition: either the next subpiece continues along the same old
 elementary interval, or it starts the next elementary interval of the same
 edge arc, or it starts the first elementary interval of the successor edge
 arc.  These are precisely the ordered-list and consecutive-transition fields
-of \(\noderef{FinitePolygonalSetCyclicTraversalCuts}\).
+of \(\noderef{FinitePolygonalSetCyclicTraversalCuts}\).  Every non-endpoint
+point of each listed subpiece, and every junction between two consecutive
+subpieces of \(L_x\), occurs strictly after \(x\) and strictly before
+\(\sigma(x)\) along this traversal interval.  Hence these points lie in the
+designated relative interior \(A_x^\circ\), giving the ordered-chain interior
+fields of the cut datum.
 
 Let \(A_x\) be the union of the closed carriers of the subpieces in \(L_x\),
 equivalently the closed portion of the oriented traversal from \(x\) to

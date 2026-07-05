@@ -1,0 +1,24 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set, and let \(D\) be a \(\noderef{FinitePolygonalSetCyclicTraversalCuts}\)
+datum.  Fix a listed point \(x\in K.points\), and let two consecutive
+subpieces in the ordered list \(L_x\) have a common junction.  If the first
+subpiece is contained in a listed segment \(s\in K.segments\) and the second
+subpiece is contained in a listed segment \(t\in K.segments\), then \(s=t\).
+\end{helper}
+\begin{proof}
+Let \(b\) be the common junction of the two consecutive subpieces.  By the
+consecutive-piece field in \(\noderef{FinitePolygonalSetCyclicTraversalCuts}\),
+\(b\) is simultaneously the target of the first subpiece and the source of
+the second.  Since each subpiece carrier is the closed segment between its
+source and target, \(b\) lies in the carrier of both subpieces.  The assumed
+containments therefore put \(b\) in both listed segments \(s\) and \(t\).
+
+The same cut datum also states that every internal consecutive junction in
+the ordered list \(L_x\) belongs to the traversal interior \(A_x^\circ\).  If
+\(s\ne t\), then the segment-intersection field of
+\(\noderef{FinitePolygonalSet}\), applied to the common point \(b\in s\cap t\),
+forces \(b\in K.points\).  This contradicts the
+\(\noderef{FinitePolygonalSetCyclicTraversalCuts}\) field saying that no
+listed point of \(K\) lies in \(A_x^\circ\).  Hence \(s=t\).
+\end{proof}

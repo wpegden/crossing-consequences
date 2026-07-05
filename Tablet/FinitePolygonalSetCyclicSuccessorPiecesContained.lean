@@ -1,5 +1,6 @@
 import Tablet.FinitePolygonalSetCyclicSuccessorOrder
 import Tablet.FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments
+import Tablet.FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment
 
 open Classical
 noncomputable section
@@ -66,6 +67,18 @@ lemma FinitePolygonalSetCyclicSuccessorPiecesContained
       intro x hxnot s t hs ht hxs hxt
       by_contra hst
       exact hxnot (K.segment_intersections_listed s t hs ht hst x hxs hxt)
+    have hAdjacentPiecesSameSegment :
+        ∀ n (hn : n + 1 < (D.arcPieceOrder p).length)
+          (s t : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)),
+          s ∈ K.segments → t ∈ K.segments →
+            D.pieceCarrier ((D.arcPieceOrder p)[n]) ⊆ segment ℝ s.1 s.2 →
+            D.pieceCarrier ((D.arcPieceOrder p)[n + 1]) ⊆
+              segment ℝ t.1 t.2 →
+            s = t := by
+      intro n hn s t hs ht hleft hright
+      exact
+        FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment
+          J K D p n hn s t hs ht hleft hright
     sorry
   have hcarrier :
       J.carrier =

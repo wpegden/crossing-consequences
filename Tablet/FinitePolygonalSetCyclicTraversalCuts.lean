@@ -86,6 +86,14 @@ structure FinitePolygonalSetCyclicTraversalCuts
     ∀ p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
       arcCarrier p =
         ⋃ i : {i : pieceIndex // i ∈ arcPieceOrder p}, pieceCarrier i.1
+  ordered_piece_open_subset_arcInterior :
+    ∀ (p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points})
+      (i : pieceIndex), i ∈ arcPieceOrder p →
+        openSegment ℝ (pieceSource i) (pieceTarget i) ⊆ arcInterior p
+  ordered_consecutive_junction_mem_arcInterior :
+    ∀ (p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points})
+      n (hn : n + 1 < (arcPieceOrder p).length),
+      pieceTarget ((arcPieceOrder p)[n]) ∈ arcInterior p
   successor_single_cycle :
     ∀ p q : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
       ∃ n : ℕ, (successor^[n]) p = q
