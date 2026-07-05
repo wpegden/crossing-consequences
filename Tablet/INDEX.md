@@ -225,7 +225,8 @@
 | TriangleBoundaryMultiplicityEqualsOccurrenceNcard | helper | proof | closed | - | - | CyclicPresentationTriangleGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryCyclicIntersectionOccurrenceSet |
 | TriangleBoundaryOccurrenceSetEvenByIntervals | helper | proof | closed | - | - | CyclicPresentationTriangleGeneralPosition, CyclicToggleWeightSumEven, TriangleBoundaryCyclicIntersectionOccurrenceSet, TriangleBoundaryMultiplicityEqualsOccurrenceNcard, TriangleSegmentBoundaryParityToggle |
 | TriangleNoncollinearAffineBasis | helper | proof | closed | - | - | Preamble |
-| TriangleSegmentBoundaryParityToggle | helper | proof | open | - | - | Preamble, TriangleAffineBasisBarycentricCoordinates, TriangleNoncollinearAffineBasis, TriangleSegmentNoOverlapIntersectionSubsingleton, TriangleSegmentParametrizationInjective |
+| TriangleSegmentBarycentricSideParameterCounts | helper | proof | closed | - | - | TriangleAffineBasisBarycentricCoordinates, TriangleSegmentParametrizationInjective |
+| TriangleSegmentBoundaryParityToggle | helper | proof | open | - | - | Preamble, TriangleAffineBasisBarycentricCoordinates, TriangleNoncollinearAffineBasis, TriangleSegmentBarycentricSideParameterCounts, TriangleSegmentNoOverlapIntersectionSubsingleton, TriangleSegmentParametrizationInjective |
 | TriangleSegmentNoOverlapIntersectionSubsingleton | helper | proof | closed | - | - | Preamble |
 | TriangleSegmentParametrizationInjective | helper | proof | closed | - | - | Preamble |
 | TwoCirclesIntersectionsAtMostTwo | helper | proof | closed | - | Two circles meet in at most two points | Preamble |
@@ -248,4 +249,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 244 nodes | **Closed:** 201 | **Open:** 43
+**Total:** 245 nodes | **Closed:** 202 | **Open:** 43

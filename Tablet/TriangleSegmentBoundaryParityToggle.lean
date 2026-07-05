@@ -2,6 +2,7 @@ import Mathlib.Data.Set.Card.Arithmetic
 import Tablet.Preamble
 import Tablet.TriangleAffineBasisBarycentricCoordinates
 import Tablet.TriangleNoncollinearAffineBasis
+import Tablet.TriangleSegmentBarycentricSideParameterCounts
 import Tablet.TriangleSegmentNoOverlapIntersectionSubsingleton
 import Tablet.TriangleSegmentParametrizationInjective
 
@@ -97,4 +98,29 @@ lemma TriangleSegmentBoundaryParityToggle
           0 < β.coord 0 p ∧ β.coord 1 p = 0 ∧ 0 < β.coord 2 p := by
     intro p
     simpa [hβz, hβa, hβb] using hbary.2.2.2 p
+  have hparamCounts := TriangleSegmentBarycentricSideParameterCounts β x y hxy
+  have hZA_params :
+      Set.ncard (openSegment ℝ x y ∩ openSegment ℝ z a) =
+        Set.ncard
+          {t : ℝ | t ∈ Set.Ioo (0 : ℝ) 1 ∧
+            0 < β.coord 0 (AffineMap.lineMap x y t) ∧
+            0 < β.coord 1 (AffineMap.lineMap x y t) ∧
+            β.coord 2 (AffineMap.lineMap x y t) = 0} := by
+    simpa [hβz, hβa, hβb] using hparamCounts.1
+  have hAB_params :
+      Set.ncard (openSegment ℝ x y ∩ openSegment ℝ a b) =
+        Set.ncard
+          {t : ℝ | t ∈ Set.Ioo (0 : ℝ) 1 ∧
+            β.coord 0 (AffineMap.lineMap x y t) = 0 ∧
+            0 < β.coord 1 (AffineMap.lineMap x y t) ∧
+            0 < β.coord 2 (AffineMap.lineMap x y t)} := by
+    simpa [hβz, hβa, hβb] using hparamCounts.2.1
+  have hBZ_params :
+      Set.ncard (openSegment ℝ x y ∩ openSegment ℝ b z) =
+        Set.ncard
+          {t : ℝ | t ∈ Set.Ioo (0 : ℝ) 1 ∧
+            0 < β.coord 0 (AffineMap.lineMap x y t) ∧
+            β.coord 1 (AffineMap.lineMap x y t) = 0 ∧
+            0 < β.coord 2 (AffineMap.lineMap x y t)} := by
+    simpa [hβz, hβa, hβb] using hparamCounts.2.2
   sorry

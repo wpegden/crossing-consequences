@@ -1,0 +1,46 @@
+\begin{helper}
+Let \(\beta\) be an affine basis giving barycentric coordinates for a
+nondegenerate triangle with vertices \(\beta_0,\beta_1,\beta_2\), and write
+\(\beta_i^\ast\) for the \(i\)-th barycentric coordinate.  Let \(x\ne y\), and
+write
+\[
+  \gamma(t)=(1-t)x+t y .
+\]
+For each of the three open sides, the number of geometric intersection points
+with \(\relint[x,y]\) is the number of parameters \(t\in(0,1)\) whose image
+lies on that side, expressed in barycentric coordinates:
+\[
+\begin{aligned}
+ |\relint[x,y]\cap\relint[\beta_0,\beta_1]|
+ &= |\{t\in(0,1): \beta_0^\ast(\gamma(t))>0,\,
+      \beta_1^\ast(\gamma(t))>0,\,
+      \beta_2^\ast(\gamma(t))=0\}|,\\
+ |\relint[x,y]\cap\relint[\beta_1,\beta_2]|
+ &= |\{t\in(0,1): \beta_0^\ast(\gamma(t))=0,\,
+      \beta_1^\ast(\gamma(t))>0,\,
+      \beta_2^\ast(\gamma(t))>0\}|,\\
+ |\relint[x,y]\cap\relint[\beta_2,\beta_0]|
+ &= |\{t\in(0,1): \beta_0^\ast(\gamma(t))>0,\,
+      \beta_1^\ast(\gamma(t))=0,\,
+      \beta_2^\ast(\gamma(t))>0\}|.
+\end{aligned}
+\]
+\end{helper}
+\begin{proof}
+By \(\noderef{TriangleSegmentParametrizationInjective}\), the map
+\(\gamma\) is a bijection from \((0,1)\) onto \(\relint[x,y]\).  Therefore,
+after restricting both domain and codomain by any side-membership condition,
+\(\gamma\) gives a bijection from the corresponding parameter subset of
+\((0,1)\) to the geometric intersection of \(\relint[x,y]\) with that open
+side.
+
+It remains only to identify the three side-membership conditions.  By
+\(\noderef{TriangleAffineBasisBarycentricCoordinates}\), a point is on
+\(\relint[\beta_0,\beta_1]\) exactly when its first two barycentric
+coordinates are positive and its third coordinate is zero; it is on
+\(\relint[\beta_1,\beta_2]\) exactly when the first coordinate is zero and
+the other two are positive; and it is on \(\relint[\beta_2,\beta_0]\) exactly
+when the second coordinate is zero and the other two are positive.  Substituting
+these three equivalent conditions into the restricted bijections gives the
+three displayed cardinality equalities.
+\end{proof}
