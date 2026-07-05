@@ -28,7 +28,8 @@ lemma FinitePolygonalSetCyclicCurvePresentation
     exact Or.inl hp
   rcases FinitePolygonalSetCyclicSuccessorOrder J K hKJ with ⟨D⟩
   rcases FinitePolygonalSetCyclicSuccessorPiecesContained J K hKJ D with
-    ⟨hcarrier, hrefine⟩
+    ⟨hcarrier, hrefine, _harcCarrier, _hopen_subset, _hno_listed_open,
+      _hopen_disjoint⟩
   have hsegrefine :=
     FinitePolygonalSetListedSegmentsCoveredByCyclicPieces J K hKJ D
   have hpartition :=

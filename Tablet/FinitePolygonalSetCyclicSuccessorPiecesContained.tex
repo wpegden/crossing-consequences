@@ -2,13 +2,22 @@
 Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
 set with \(K.carrier=J.carrier\), and let
 \(D\) be a \(\noderef{FinitePolygonalSetCyclicTraversalCuts}\) datum.  Then
-the closed successor pieces of \(D\) are straight pieces:
+the closed successor pieces of \(D\) are straight pieces and have the expected
+relative-interior controls.  More precisely,
 \[
   J.carrier
     =\bigcup_{x\in K.points} [x,\sigma(x)],
 \]
-and for every listed point \(x\in K.points\), the successor segment
-\([x,\sigma(x)]\) is contained in some listed segment of \(K\).
+for every listed point \(x\in K.points\), if \(A_x\) is the closed traversal
+piece of \(D\), then
+\[
+  A_x=[x,\sigma(x)],
+\]
+the open segment \((x,\sigma(x))\) is contained in the traversal interior
+\(A_x^\circ\), no listed point of \(K\) lies in \((x,\sigma(x))\), distinct
+open successor segments \((x,\sigma(x))\) have disjoint interiors, and the
+successor segment \([x,\sigma(x)]\) is contained in some listed segment of
+\(K\).
 \end{helper}
 \begin{proof}
 Let \(A_x\) denote the closed traversal arc from \(x\) to \(\sigma(x)\) in the
@@ -57,6 +66,20 @@ impossible, or two distinct listed segments to meet at the bend, in which case
 \(K\).  Collinear old vertices merely subdivide the same straight interval.
 Consequently \(A_x\) is exactly the straight segment \([x,\sigma(x)]\), and
 this segment is contained in the listed segment \(s\) just found.
+
+The traversal-interior controls now follow from the fields of
+\(\noderef{FinitePolygonalSetCyclicTraversalCuts}\).  That datum states that
+\(A_x^\circ\) is obtained from \(A_x\) by deleting exactly the two endpoints
+\(x\) and \(\sigma(x)\).  Since the successor is nondegenerate, every point of
+the open straight segment \((x,\sigma(x))\) lies in the closed segment
+\([x,\sigma(x)]=A_x\) and is different from both endpoints; hence
+\((x,\sigma(x))\subseteq A_x^\circ\).  The same datum says that no listed
+point of \(K\) lies in \(A_x^\circ\), so no listed point lies in the smaller
+open successor segment.  Finally, if \(x\ne y\), the traversal datum makes
+\(A_x^\circ\) and \(A_y^\circ\) disjoint.  Since
+\((x,\sigma(x))\subseteq A_x^\circ\) and
+\((y,\sigma(y))\subseteq A_y^\circ\), the two open successor segments are
+disjoint.
 
 Since the arcs \(A_x\) cover \(J.carrier\) by
 \(\noderef{FinitePolygonalSetCyclicTraversalCuts}\), replacing each \(A_x\) by
