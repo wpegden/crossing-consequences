@@ -91,7 +91,7 @@
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
 | LocalSubdivisionWindowControl | helper | proof | closed | - | - | PolygonalPath |
 | NoAdjacentMinimalDrawing | lemma | proof | open | - | - | BigonReroute, CrossingNumber, CrossingNumberAttained, OrdinaryPolygonalDrawing, TerminalSectorAccess |
-| OpenConnectedComponentPolygonallyConnected | lemma | proof | open | - | - | ComplementComponent, ComponentSegmentInOpenBall, PolygonalPath, PolygonalPathConstant, PolygonalPathExtendSegment, PolygonalPathSegment, PolygonallyPathConnected |
+| OpenConnectedComponentPolygonallyConnected | lemma | proof | closed | - | - | ComplementComponent, ComponentSegmentInOpenBall, PolygonalPath, PolygonalPathConstant, PolygonalPathExtendSegment, PolygonalPathSegment, PolygonallyPathConnected |
 | OrdinaryDrawingImage | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingImageCompact | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryDrawingImageComplementOpen | lemma | proof | open | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
@@ -239,4 +239,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 235 nodes | **Closed:** 191 | **Open:** 44
+**Total:** 235 nodes | **Closed:** 192 | **Open:** 43

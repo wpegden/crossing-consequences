@@ -48,4 +48,55 @@ lemma OpenConnectedComponentPolygonallyConnected
     have hsegC : segment ℝ y z ⊆ C :=
       ComponentSegmentInOpenBall U C y z r hcomp hy hz hball
     exact ⟨hsegC (right_mem_segment ℝ y z), extend_reach hreach hsegC⟩
-  sorry
+  intro p q hp hq
+  let Rset : Set (EuclideanSpace ℝ (Fin 2)) :=
+    {y | y ∈ C ∧ Reach p y}
+  let Nset : Set (EuclideanSpace ℝ (Fin 2)) :=
+    {y | y ∈ C ∧ ¬ Reach p y}
+  have hRopen : IsOpen Rset := by
+    rw [Metric.isOpen_iff]
+    intro y hy
+    rcases hy with ⟨hyC, hyReach⟩
+    rcases local_extend (a := p) hyC hyReach with ⟨r, hrpos, hball⟩
+    refine ⟨r, hrpos, ?_⟩
+    intro z hz
+    exact hball z hz
+  have hNopen : IsOpen Nset := by
+    rw [Metric.isOpen_iff]
+    intro y hy
+    rcases hy with ⟨hyC, hyNotReach⟩
+    have hCU : C ⊆ (Uᶜ)ᶜ := hcomp.2.1
+    have hyU : y ∈ U := by
+      simpa using hCU hyC
+    rcases Metric.isOpen_iff.mp hU y hyU with ⟨r, hrpos, hball⟩
+    refine ⟨r, hrpos, ?_⟩
+    intro z hz
+    have hsegC : segment ℝ y z ⊆ C :=
+      ComponentSegmentInOpenBall U C y z r hcomp hyC hz hball
+    have hzC : z ∈ C := hsegC (right_mem_segment ℝ y z)
+    have hzNotReach : ¬ Reach p z := by
+      intro hzReach
+      have hsegSymm : segment ℝ z y ⊆ C := by
+        intro x hx
+        exact hsegC (by simpa [segment_symm ℝ y z] using hx)
+      exact hyNotReach (extend_reach hzReach hsegSymm)
+    exact ⟨hzC, hzNotReach⟩
+  have hcover : C ⊆ Rset ∪ Nset := by
+    intro y hyC
+    by_cases hyReach : Reach p y
+    · exact Or.inl ⟨hyC, hyReach⟩
+    · exact Or.inr ⟨hyC, hyReach⟩
+  have hRnonempty : (C ∩ Rset).Nonempty := by
+    exact ⟨p, hp, hp, start_reach hp⟩
+  have hNempty : ¬ (C ∩ Nset).Nonempty := by
+    intro hNnonempty
+    have hCconn : IsConnected C := hcomp.2.2.1
+    have hinter :
+        (C ∩ (Rset ∩ Nset)).Nonempty :=
+      hCconn.isPreconnected Rset Nset hRopen hNopen hcover hRnonempty hNnonempty
+    rcases hinter with ⟨x, _hxC, hxR, hxN⟩
+    exact hxN.2 hxR.2
+  have hqReach : Reach p q := by
+    by_contra hqNotReach
+    exact hNempty ⟨q, hq, hq, hqNotReach⟩
+  exact hqReach

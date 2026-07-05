@@ -93,7 +93,7 @@
 | LinearCrossingInequality | proof | - | open |
 | LocalSubdivisionWindowControl | proof | - | closed |
 | NoAdjacentMinimalDrawing | proof | - | open |
-| OpenConnectedComponentPolygonallyConnected | proof | - | open |
+| OpenConnectedComponentPolygonallyConnected | proof | - | closed |
 | OrdinaryDrawingImage | definition | - | closed |
 | OrdinaryDrawingImageCompact | proof | - | closed |
 | OrdinaryDrawingImageComplementOpen | proof | - | open |
@@ -240,4 +240,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 191/235 closed
+**Summary:** 192/235 closed
