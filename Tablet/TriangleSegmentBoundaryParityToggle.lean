@@ -1,5 +1,7 @@
 import Mathlib.Data.Set.Card.Arithmetic
 import Tablet.Preamble
+import Tablet.TriangleAffineBasisBarycentricCoordinates
+import Tablet.TriangleNoncollinearAffineBasis
 import Tablet.TriangleSegmentNoOverlapIntersectionSubsingleton
 import Tablet.TriangleSegmentParametrizationInjective
 
@@ -67,4 +69,32 @@ lemma TriangleSegmentBoundaryParityToggle
   have hfiniteBZ :
       Set.Finite (openSegment ℝ x y ∩ openSegment ℝ b z :
         Set (EuclideanSpace ℝ (Fin 2))) := hBZ.2
+  rcases TriangleNoncollinearAffineBasis z a b hza hncol with ⟨β, hβz, hβa, hβb⟩
+  have hbary := TriangleAffineBasisBarycentricCoordinates β
+  have htriangleInterior :
+      ∀ p : EuclideanSpace ℝ (Fin 2),
+        p ∈
+            convexHull ℝ ({z, a, b} : Set (EuclideanSpace ℝ (Fin 2))) \
+              (segment ℝ z a ∪ segment ℝ a b ∪ segment ℝ b z) ↔
+          0 < β.coord 0 p ∧ 0 < β.coord 1 p ∧ 0 < β.coord 2 p := by
+    intro p
+    simpa [hβz, hβa, hβb] using hbary.1 p
+  have hsideZA :
+      ∀ p : EuclideanSpace ℝ (Fin 2),
+        p ∈ openSegment ℝ z a ↔
+          0 < β.coord 0 p ∧ 0 < β.coord 1 p ∧ β.coord 2 p = 0 := by
+    intro p
+    simpa [hβz, hβa, hβb] using hbary.2.1 p
+  have hsideAB :
+      ∀ p : EuclideanSpace ℝ (Fin 2),
+        p ∈ openSegment ℝ a b ↔
+          β.coord 0 p = 0 ∧ 0 < β.coord 1 p ∧ 0 < β.coord 2 p := by
+    intro p
+    simpa [hβz, hβa, hβb] using hbary.2.2.1 p
+  have hsideBZ :
+      ∀ p : EuclideanSpace ℝ (Fin 2),
+        p ∈ openSegment ℝ b z ↔
+          0 < β.coord 0 p ∧ β.coord 1 p = 0 ∧ 0 < β.coord 2 p := by
+    intro p
+    simpa [hβz, hβa, hβb] using hbary.2.2.2 p
   sorry

@@ -218,12 +218,14 @@
 | SumFaceDegrees | lemma | proof | closed | - | - | PlaneFaceData |
 | SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences, PolygonalReplacementForGeometricArcs |
 | TerminalSectorAccess | definition | definition | closed | - | - | PolygonalArc |
+| TriangleAffineBasisBarycentricCoordinates | helper | proof | closed | - | - | Preamble |
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | definition | closed | - | - | CyclicCurvePresentation |
 | TriangleBoundaryCyclicIntersectionOccurrenceSet | definition | definition | closed | - | - | CyclicCurvePresentation |
 | TriangleBoundaryEvenIntersections | lemma | proof | closed | - | - | CyclicCurvePresentation, CyclicPresentationTriangleGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryMultiplicityEqualsOccurrenceNcard, TriangleBoundaryOccurrenceSetEvenByIntervals |
 | TriangleBoundaryMultiplicityEqualsOccurrenceNcard | helper | proof | closed | - | - | CyclicPresentationTriangleGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryCyclicIntersectionOccurrenceSet |
 | TriangleBoundaryOccurrenceSetEvenByIntervals | helper | proof | closed | - | - | CyclicPresentationTriangleGeneralPosition, CyclicToggleWeightSumEven, TriangleBoundaryCyclicIntersectionOccurrenceSet, TriangleBoundaryMultiplicityEqualsOccurrenceNcard, TriangleSegmentBoundaryParityToggle |
-| TriangleSegmentBoundaryParityToggle | helper | proof | open | - | - | Preamble, TriangleSegmentNoOverlapIntersectionSubsingleton, TriangleSegmentParametrizationInjective |
+| TriangleNoncollinearAffineBasis | helper | proof | closed | - | - | Preamble |
+| TriangleSegmentBoundaryParityToggle | helper | proof | open | - | - | Preamble, TriangleAffineBasisBarycentricCoordinates, TriangleNoncollinearAffineBasis, TriangleSegmentNoOverlapIntersectionSubsingleton, TriangleSegmentParametrizationInjective |
 | TriangleSegmentNoOverlapIntersectionSubsingleton | helper | proof | closed | - | - | Preamble |
 | TriangleSegmentParametrizationInjective | helper | proof | closed | - | - | Preamble |
 | TwoCirclesIntersectionsAtMostTwo | helper | proof | closed | - | Two circles meet in at most two points | Preamble |
@@ -246,4 +248,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 242 nodes | **Closed:** 199 | **Open:** 43
+**Total:** 244 nodes | **Closed:** 201 | **Open:** 43

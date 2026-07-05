@@ -219,11 +219,13 @@
 | SumFaceDegrees | proof | - | closed |
 | SzemerediTrotter | proof | - | open |
 | TerminalSectorAccess | definition | - | closed |
+| TriangleAffineBasisBarycentricCoordinates | proof | - | closed |
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | - | closed |
 | TriangleBoundaryCyclicIntersectionOccurrenceSet | definition | - | closed |
 | TriangleBoundaryEvenIntersections | proof | - | closed |
 | TriangleBoundaryMultiplicityEqualsOccurrenceNcard | proof | - | closed |
 | TriangleBoundaryOccurrenceSetEvenByIntervals | proof | - | closed |
+| TriangleNoncollinearAffineBasis | proof | - | closed |
 | TriangleSegmentBoundaryParityToggle | proof | - | open |
 | TriangleSegmentNoOverlapIntersectionSubsingleton | proof | - | closed |
 | TriangleSegmentParametrizationInjective | proof | - | closed |
@@ -247,4 +249,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 199/242 closed
+**Summary:** 201/244 closed

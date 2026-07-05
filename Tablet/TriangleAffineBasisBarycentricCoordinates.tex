@@ -1,0 +1,58 @@
+\begin{helper}
+Let \(\beta\) be an affine basis of \(\mathbb R^2\) indexed by
+\(\{0,1,2\}\), and write \(\lambda_i(p)\) for the \(i\)-th barycentric
+coordinate of a point \(p\) with respect to \(\beta\).  Then
+\[
+  p\in \operatorname{conv}\{\beta_0,\beta_1,\beta_2\}
+    \setminus\bigl([\beta_0,\beta_1]\cup[\beta_1,\beta_2]\cup[\beta_2,\beta_0]\bigr)
+\]
+if and only if
+\[
+  \lambda_0(p)>0,\qquad \lambda_1(p)>0,\qquad \lambda_2(p)>0.
+\]
+Moreover the three open sides are characterized by
+\[
+\begin{aligned}
+  p\in\relint[\beta_0,\beta_1]
+    &\Longleftrightarrow
+      \lambda_0(p)>0,\ \lambda_1(p)>0,\ \lambda_2(p)=0,\\
+  p\in\relint[\beta_1,\beta_2]
+    &\Longleftrightarrow
+      \lambda_0(p)=0,\ \lambda_1(p)>0,\ \lambda_2(p)>0,\\
+  p\in\relint[\beta_2,\beta_0]
+    &\Longleftrightarrow
+      \lambda_0(p)>0,\ \lambda_1(p)=0,\ \lambda_2(p)>0.
+\end{aligned}
+\]
+\end{helper}
+\begin{proof}
+For an affine basis, a point lies in the convex hull of the basis vertices
+exactly when all barycentric coordinates are nonnegative, and the three
+coordinates always sum to \(1\).
+
+Consider first the closed side \([\beta_0,\beta_1]\).  Its points are
+\((1-t)\beta_0+t\beta_1\) with \(0\le t\le1\).  Applying the affine coordinate
+maps gives
+\[
+  \lambda_0=1-t,\qquad \lambda_1=t,\qquad \lambda_2=0.
+\]
+Conversely, if \(\lambda_0,\lambda_1\ge0\) and \(\lambda_2=0\), then
+\(\lambda_0+\lambda_1=1\), so the point is
+\((1-\lambda_1)\beta_0+\lambda_1\beta_1\).  Thus it lies on the closed side.
+The same argument, with indices cyclically permuted, characterizes the closed
+sides \([\beta_1,\beta_2]\) and \([\beta_2,\beta_0]\).
+
+The corresponding open-side characterizations are identical, replacing
+\(0\le t\le1\) by \(0<t<1\).  Thus an open side is exactly the locus where the
+two endpoint coordinates are positive and the opposite coordinate is zero.
+
+Finally, suppose \(p\) lies in the closed triangle and on none of the three
+closed sides.  The coordinates are nonnegative.  If any coordinate were zero,
+the closed-side characterization above would put \(p\) on the opposite side,
+contrary to assumption.  Hence all three coordinates are positive.  Conversely,
+if all three coordinates are positive, then \(p\) lies in the convex hull by
+nonnegativity, and none of the side characterizations can hold because each
+closed side forces one coordinate to be zero.  Therefore the closed triangle
+minus its three closed sides is exactly the set where all three barycentric
+coordinates are positive.
+\end{proof}

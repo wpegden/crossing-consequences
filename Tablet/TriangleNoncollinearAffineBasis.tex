@@ -1,0 +1,27 @@
+\begin{helper}
+Let \(z,a,b\in\mathbb R^2\).  Assume \(z\ne a\), and assume that
+\(b-a\) is not a scalar multiple of \(z-a\).  Then there is an affine basis
+\(\beta\) of \(\mathbb R^2\), indexed by \(\{0,1,2\}\), such that
+\(\beta_0=z\), \(\beta_1=a\), and \(\beta_2=b\).
+\end{helper}
+\begin{proof}
+It is enough to show that the three points \(z,a,b\) are not collinear.  If
+they were collinear, then since \(a\ne z\), the point \(b\) would lie on the
+affine line through \(a\) and \(z\).  Hence for some real number \(t\),
+\[
+  b=(1-t)a+t z.
+\]
+Subtracting \(a\) gives
+\[
+  b-a=t(z-a),
+\]
+which contradicts the hypothesis that \(b-a\) is not a scalar multiple of
+\(z-a\).  Thus \(z,a,b\) are not collinear.
+
+In \(\mathbb R^2\), three noncollinear points are affinely independent.  An
+affinely independent family of three points in a two-dimensional affine space
+has affine span equal to the whole plane, because its cardinality is one more
+than the dimension.  Therefore the ordered triple \((z,a,b)\) is an affine
+basis of \(\mathbb R^2\).  Taking this basis as \(\beta\) gives
+\(\beta_0=z\), \(\beta_1=a\), and \(\beta_2=b\), as required.
+\end{proof}
