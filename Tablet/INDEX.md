@@ -222,7 +222,8 @@
 | TriangleBoundaryCyclicIntersectionOccurrenceSet | definition | definition | closed | - | - | CyclicCurvePresentation |
 | TriangleBoundaryEvenIntersections | lemma | proof | closed | - | - | CyclicCurvePresentation, CyclicPresentationTriangleGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryMultiplicityEqualsOccurrenceNcard, TriangleBoundaryOccurrenceSetEvenByIntervals |
 | TriangleBoundaryMultiplicityEqualsOccurrenceNcard | helper | proof | closed | - | - | CyclicPresentationTriangleGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryCyclicIntersectionOccurrenceSet |
-| TriangleBoundaryOccurrenceSetEvenByIntervals | helper | proof | open | - | - | CyclicPresentationTriangleGeneralPosition, CyclicToggleWeightSumEven, TriangleBoundaryCyclicIntersectionOccurrenceSet, TriangleBoundaryMultiplicityEqualsOccurrenceNcard |
+| TriangleBoundaryOccurrenceSetEvenByIntervals | helper | proof | closed | - | - | CyclicPresentationTriangleGeneralPosition, CyclicToggleWeightSumEven, TriangleBoundaryCyclicIntersectionOccurrenceSet, TriangleBoundaryMultiplicityEqualsOccurrenceNcard, TriangleSegmentBoundaryParityToggle |
+| TriangleSegmentBoundaryParityToggle | helper | proof | open | - | - | Preamble |
 | TwoCirclesIntersectionsAtMostTwo | helper | proof | closed | - | Two circles meet in at most two points | Preamble |
 | UnitCircle | definition | definition | closed | - | - | Preamble |
 | UnitCircleCyclicAngleArcRealization | helper | proof | closed | - | - | UnitCircle, UnitCircleCyclicAngleData |
@@ -243,4 +244,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 239 nodes | **Closed:** 196 | **Open:** 43
+**Total:** 240 nodes | **Closed:** 197 | **Open:** 43

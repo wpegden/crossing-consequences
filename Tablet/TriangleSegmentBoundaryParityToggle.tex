@@ -1,0 +1,81 @@
+\begin{helper}
+Let \(x,y,z,a,b\in\mathbb R^2\).  Assume \(x\ne y\), \(z\ne a\),
+\(a\ne b\), \(b\ne z\), and \(b-a\) is not a scalar multiple of \(z-a\), so
+the triangle \(T\) with vertices \(z,a,b\) is nondegenerate.  Suppose that
+both endpoints \(x,y\) lie on none of the three closed sides
+\([z,a]\), \([a,b]\), \([b,z]\); that the segment \([x,y]\) contains none of
+the triangle vertices \(z,a,b\); that \([x,y]\) has no nondegenerate overlap
+with any of the three closed sides; and that every relative-interior
+intersection of \([x,y]\) with one of the open sides is transverse, in the
+sense that the side direction is not a scalar multiple of \(y-x\).
+
+Then the sum
+\[
+  \bigl|\relint[x,y]\cap\relint[z,a]\bigr|
+  +\bigl|\relint[x,y]\cap\relint[a,b]\bigr|
+  +\bigl|\relint[x,y]\cap\relint[b,z]\bigr|
+\]
+is odd if and only if exactly one of \(x\) and \(y\) lies in
+\[
+  \operatorname{conv}\{z,a,b\}\setminus([z,a]\cup[a,b]\cup[b,z]),
+\]
+the interior of \(T\).
+\end{helper}
+\begin{proof}
+Parametrize the segment by
+\[
+  \gamma(t)=(1-t)x+t y,\qquad 0\le t\le 1.
+\]
+Because \(x\ne y\), this parametrization is injective on \([0,1]\), and it
+maps \((0,1)\) bijectively onto \(\relint[x,y]\).
+
+Let \(C=\gamma^{-1}(\operatorname{conv}\{z,a,b\})\subset[0,1]\), and let
+\[
+  I=\gamma^{-1}\bigl(\operatorname{conv}\{z,a,b\}
+        \setminus([z,a]\cup[a,b]\cup[b,z])\bigr).
+\]
+The closed triangle is convex, so \(C\) is a convex subset of the interval
+\([0,1]\); hence \(C\) is an interval, possibly empty or a single point.
+The displayed set defining \(I\) is the relative interior of the
+nondegenerate triangle.  Therefore, inside the parameter interval, \(I\) is
+the relative interior of \(C\).  In particular, away from boundary
+parameters, membership in the triangle interior is locally constant.
+
+Let \(B\subset(0,1)\) be the set of parameters whose image lies on
+\(\partial T\).  Since the endpoints \(x,y\) lie on none of the closed sides,
+neither \(0\) nor \(1\) lies in \(B\).  Since the segment \([x,y]\) contains
+none of \(z,a,b\), every point of \(B\) lies on exactly one open side of
+\(T\).  Since \([x,y]\) has no nondegenerate overlap with any side, its
+intersection with a given side is either empty or a single point; hence
+\(B\) is finite.  The injectivity of \(\gamma\) on \((0,1)\) now gives a
+bijection between \(B\) and the disjoint union of the three sets
+\[
+  \relint[x,y]\cap\relint[z,a],\qquad
+  \relint[x,y]\cap\relint[a,b],\qquad
+  \relint[x,y]\cap\relint[b,z].
+\]
+Thus the sum in the statement is exactly \(|B|\).
+
+It remains to compute \(|B|\) modulo \(2\).  Because \(C\) is an interval in
+\([0,1]\), its relative interior changes membership only at the boundary
+points of \(C\).  The endpoint-off-boundary hypotheses imply that \(0\) and
+\(1\) are not boundary points of \(C\): each endpoint is either strictly
+inside \(T\) or outside the closed triangle.  The previous paragraph
+identifies the interior boundary points of \(C\) with \(B\).  The
+transversality hypotheses rule out tangential contact at such a boundary
+point: crossing an open side moves the image from one side of the supporting
+line to the other, so exactly one of the two adjacent parameter germs belongs
+to the triangle interior.
+
+There are now only the interval possibilities for \(C\).  If neither endpoint
+belongs to the interior of \(T\), then either \(C\) is empty, a point, or a
+closed subinterval with two interior boundary parameters; in each case
+\(|B|\) is even.  If both endpoints belong to the interior of \(T\), convexity
+of the interior of a nondegenerate triangle puts the whole open segment
+between them in the interior, so \(B=\varnothing\).  If exactly one endpoint
+belongs to the interior of \(T\), then \(C\) is an interval containing exactly
+one endpoint of \([0,1]\) in its relative interior; it has exactly one
+boundary parameter in \((0,1)\), and that parameter lies in \(B\).
+Consequently \(|B|\) is odd exactly in this last case, which is precisely
+the assertion that the two endpoint interior-membership booleans differ.
+\end{proof}

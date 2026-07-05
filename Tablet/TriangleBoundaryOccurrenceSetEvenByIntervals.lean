@@ -1,5 +1,6 @@
 import Tablet.CyclicPresentationTriangleGeneralPosition
 import Tablet.CyclicToggleWeightSumEven
+import Tablet.TriangleSegmentBoundaryParityToggle
 import Tablet.TriangleBoundaryCyclicIntersectionOccurrenceSet
 import Tablet.TriangleBoundaryMultiplicityEqualsOccurrenceNcard
 
@@ -25,13 +26,29 @@ lemma TriangleBoundaryOccurrenceSetEvenByIntervals
     Set.ncard (openSegment ℝ p.1 (R.successor p).1 ∩ openSegment ℝ z a) +
       Set.ncard (openSegment ℝ p.1 (R.successor p).1 ∩ openSegment ℝ a b) +
         Set.ncard (openSegment ℝ p.1 (R.successor p).1 ∩ openSegment ℝ b z)
+  have hgp_parts := hgp
+  rcases hgp_parts with ⟨hverticesOff, hzCarrier, haCarrier, hbCarrier,
+    hNoOverlapZA, hNoOverlapAB, hNoOverlapBZ, hTransZA, hTransAB, hTransBZ,
+    _hboundaryFinite⟩
+  have hsegmentCarrier :
+      ∀ p : V, segment ℝ p.1 (R.successor p).1 ⊆ J.carrier := by
+    intro p x hx
+    rw [R.cyclic_carrier_eq]
+    exact Set.mem_iUnion.2 ⟨p, hx⟩
   have hlocal :
       ∀ p : V, Odd (edgeBoundaryCount p) ↔ inside p ≠ inside (R.successor p) := by
     intro p
-    -- Remaining geometric step: a single successor segment crosses the triangle
-    -- boundary oddly exactly when its endpoints lie on opposite sides of the
-    -- triangle interior.
-    sorry
+    dsimp [edgeBoundaryCount, inside, triangleInterior]
+    refine TriangleSegmentBoundaryParityToggle p.1 (R.successor p).1 z a b
+      (R.successor_nondegenerate p) hza hab hbz hncol (hverticesOff p)
+      (hverticesOff (R.successor p)) ?_ ?_ ?_ (hNoOverlapZA p) (hNoOverlapAB p)
+      (hNoOverlapBZ p) (hTransZA p) (hTransAB p) (hTransBZ p)
+    · intro hzSeg
+      exact hzCarrier (hsegmentCarrier p hzSeg)
+    · intro haSeg
+      exact haCarrier (hsegmentCarrier p haSeg)
+    · intro hbSeg
+      exact hbCarrier (hsegmentCarrier p hbSeg)
   rw [← TriangleBoundaryMultiplicityEqualsOccurrenceNcard R z a b hgp]
   rw [TriangleBoundaryCyclicIntersectionMultiplicity]
   change Even (R.vertices.attach.sum fun p : V => edgeBoundaryCount p)

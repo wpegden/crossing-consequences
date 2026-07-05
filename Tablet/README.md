@@ -223,7 +223,8 @@
 | TriangleBoundaryCyclicIntersectionOccurrenceSet | definition | - | closed |
 | TriangleBoundaryEvenIntersections | proof | - | closed |
 | TriangleBoundaryMultiplicityEqualsOccurrenceNcard | proof | - | closed |
-| TriangleBoundaryOccurrenceSetEvenByIntervals | proof | - | open |
+| TriangleBoundaryOccurrenceSetEvenByIntervals | proof | - | closed |
+| TriangleSegmentBoundaryParityToggle | proof | - | open |
 | TwoCirclesIntersectionsAtMostTwo | proof | Two circles meet in at most two points | closed |
 | UnitCircle | definition | - | closed |
 | UnitCircleCyclicAngleArcRealization | proof | - | closed |
@@ -244,4 +245,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 196/239 closed
+**Summary:** 197/240 closed
