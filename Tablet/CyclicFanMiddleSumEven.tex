@@ -1,0 +1,61 @@
+\begin{helper}
+Let \(\alpha\) be a finite index type, let \(\sigma\) be a permutation of
+\(\alpha\), and let
+\[
+  I,M,O:\alpha\to\mathbb N
+\]
+be three natural-number weights.  Suppose that for every \(i\in\alpha\) the
+triple contribution
+\[
+  I(i)+M(i)+O(i)
+\]
+is even, and suppose also that the outgoing weight at \(i\) is the incoming
+weight at the next occurrence:
+\[
+  O(i)=I(\sigma i)
+  \qquad\text{for every }i\in\alpha.
+\]
+Then the middle-weight sum
+\[
+  \sum_{i\in\alpha} M(i)
+\]
+is even.
+\end{helper}
+\begin{proof}
+Work modulo \(2\).  For each \(i\), the assumed evenness of
+\(I(i)+M(i)+O(i)\) gives
+\[
+  I(i)+M(i)+O(i)\equiv 0 \pmod 2 .
+\]
+Since subtraction and addition are the same modulo \(2\), this congruence is
+equivalent to
+\[
+  M(i)\equiv I(i)+O(i)\pmod 2.
+\]
+Using \(O(i)=I(\sigma i)\), we get
+\[
+  M(i)\equiv I(i)+I(\sigma i)\pmod 2
+\]
+for every \(i\).
+
+Summing these congruences over all \(i\in\alpha\) gives
+\[
+  \sum_i M(i)
+  \equiv
+  \sum_i I(i)+\sum_i I(\sigma i)
+  \pmod 2.
+\]
+Because \(\sigma\) is a permutation of the finite index type, reindexing by
+\(\sigma\) does not change the sum:
+\[
+  \sum_i I(\sigma i)=\sum_i I(i).
+\]
+Therefore
+\[
+  \sum_i M(i)
+  \equiv
+  2\sum_i I(i)
+  \equiv 0 \pmod 2.
+\]
+Thus \(\sum_i M(i)\) is even.
+\end{proof}

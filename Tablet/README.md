@@ -25,6 +25,7 @@
 | CurveLocalSideSeparation | definition | - | closed |
 | CyclicCurvePresentation | definition | - | closed |
 | CyclicCurvePresentationIntersectionMultiplicity | definition | - | closed |
+| CyclicFanMiddleSumEven | proof | - | closed |
 | CyclicPresentationClosedPathEvenIntersections | proof | - | open |
 | CyclicPresentationTriangleGeneralPosition | definition | - | closed |
 | CyclicToggleWeightSumEven | proof | - | closed |
@@ -258,4 +259,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 211/253 closed
+**Summary:** 212/254 closed
