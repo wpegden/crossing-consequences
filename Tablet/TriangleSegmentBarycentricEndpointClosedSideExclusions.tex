@@ -1,0 +1,39 @@
+\begin{helper}
+Let \(\beta\) be an affine basis of \(\mathbb R^2\) indexed by
+\(\{0,1,2\}\), and let \(p\in\mathbb R^2\).  Suppose that \(p\) lies on none
+of the three closed sides
+\([\beta_0,\beta_1]\), \([\beta_1,\beta_2]\), and \([\beta_2,\beta_0]\).
+Writing \(\lambda_i(p)\) for the \(i\)-th barycentric coordinate of \(p\)
+with respect to \(\beta\), the following three closed-side sign patterns are
+impossible:
+\[
+  \lambda_2(p)=0,\quad \lambda_0(p)\ge 0,\quad \lambda_1(p)\ge 0,
+\]
+\[
+  \lambda_0(p)=0,\quad \lambda_1(p)\ge 0,\quad \lambda_2(p)\ge 0,
+\]
+and
+\[
+  \lambda_1(p)=0,\quad \lambda_0(p)\ge 0,\quad \lambda_2(p)\ge 0.
+\]
+\end{helper}
+\begin{proof}
+We prove the first exclusion; the other two are the same argument with the
+indices cyclically permuted.  A point \(q\) lies on the closed side
+\([\beta_0,\beta_1]\) exactly when its barycentric coordinates satisfy
+\(\lambda_0(q)\ge0\), \(\lambda_1(q)\ge0\), and \(\lambda_2(q)=0\).
+Indeed, if \(q=(1-t)\beta_0+t\beta_1\) with \(0\le t\le1\), then
+\(\lambda_0(q)=1-t\), \(\lambda_1(q)=t\), and \(\lambda_2(q)=0\).  Conversely,
+if these three coordinate relations hold, then
+\(\lambda_0(q)+\lambda_1(q)+\lambda_2(q)=1\) gives
+\(\lambda_0(q)=1-\lambda_1(q)\), so
+\[
+  q=(1-\lambda_1(q))\beta_0+\lambda_1(q)\beta_1
+\]
+with \(0\le\lambda_1(q)\le1\), hence \(q\in[\beta_0,\beta_1]\).
+
+Applying this characterization to \(p\), the first displayed sign pattern
+would put \(p\) on \([\beta_0,\beta_1]\), contrary to the hypothesis.  The
+same closed-side characterization for \([\beta_1,\beta_2]\) and
+\([\beta_2,\beta_0]\) gives the second and third contradictions.
+\end{proof}

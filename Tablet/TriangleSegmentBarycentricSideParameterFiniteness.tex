@@ -1,0 +1,44 @@
+\begin{helper}
+Let \(\beta\) be an affine basis of \(\mathbb R^2\) indexed by
+\(\{0,1,2\}\), and let \(x\ne y\).  Suppose the three geometric side
+intersection sets
+\[
+  \relint[x,y]\cap\relint[\beta_0,\beta_1],\qquad
+  \relint[x,y]\cap\relint[\beta_1,\beta_2],\qquad
+  \relint[x,y]\cap\relint[\beta_2,\beta_0]
+\]
+are finite.  Then the corresponding three parameter sets
+\[
+ \{t\in(0,1):\lambda_0(\gamma(t))>0,\ \lambda_1(\gamma(t))>0,\
+      \lambda_2(\gamma(t))=0\},
+\]
+\[
+ \{t\in(0,1):\lambda_0(\gamma(t))=0,\ \lambda_1(\gamma(t))>0,\
+      \lambda_2(\gamma(t))>0\},
+\]
+and
+\[
+ \{t\in(0,1):\lambda_0(\gamma(t))>0,\ \lambda_1(\gamma(t))=0,\
+      \lambda_2(\gamma(t))>0\}
+\]
+are finite, where \(\gamma(t)=(1-t)x+ty\) and \(\lambda_i\) denotes the
+\(i\)-th barycentric coordinate with respect to \(\beta\).
+\end{helper}
+\begin{proof}
+By \(\noderef{TriangleSegmentParametrizationInjective}\), the map
+\(\gamma(t)=(1-t)x+ty\) is injective on \((0,1)\) and maps \((0,1)\) into
+\(\relint[x,y]\).  By
+\(\noderef{TriangleAffineBasisBarycentricCoordinates}\), the first displayed
+parameter set is exactly the inverse image, under \(\gamma\) restricted to
+\((0,1)\), of
+\(\relint[x,y]\cap\relint[\beta_0,\beta_1]\).  Hence its image under
+\(\gamma\) is contained in that finite geometric intersection set, and
+injectivity of \(\gamma\) on \((0,1)\) implies the parameter set itself is
+finite.
+
+The same argument applies to the other two sides, using the barycentric
+characterizations of \(\relint[\beta_1,\beta_2]\) and
+\(\relint[\beta_2,\beta_0]\) from
+\(\noderef{TriangleAffineBasisBarycentricCoordinates}\).  Therefore all
+three parameter sets are finite.
+\end{proof}

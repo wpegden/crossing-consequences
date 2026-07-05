@@ -228,7 +228,9 @@
 | TriangleBoundaryOccurrenceSetEvenByIntervals | proof | - | closed |
 | TriangleNoncollinearAffineBasis | proof | - | closed |
 | TriangleSegmentBarycentricBoundaryExclusions | proof | - | closed |
+| TriangleSegmentBarycentricEndpointClosedSideExclusions | proof | - | closed |
 | TriangleSegmentBarycentricSideParameterCounts | proof | - | closed |
+| TriangleSegmentBarycentricSideParameterFiniteness | proof | - | closed |
 | TriangleSegmentBoundaryParityToggle | proof | - | open |
 | TriangleSegmentNoOverlapIntersectionSubsingleton | proof | - | closed |
 | TriangleSegmentParametrizationInjective | proof | - | closed |
@@ -252,4 +254,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 204/247 closed
+**Summary:** 206/249 closed

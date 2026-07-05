@@ -4,7 +4,9 @@ import Tablet.Preamble
 import Tablet.TriangleAffineBasisBarycentricCoordinates
 import Tablet.TriangleNoncollinearAffineBasis
 import Tablet.TriangleSegmentBarycentricBoundaryExclusions
+import Tablet.TriangleSegmentBarycentricEndpointClosedSideExclusions
 import Tablet.TriangleSegmentBarycentricSideParameterCounts
+import Tablet.TriangleSegmentBarycentricSideParameterFiniteness
 import Tablet.TriangleSegmentNoOverlapIntersectionSubsingleton
 import Tablet.TriangleSegmentParametrizationInjective
 
@@ -163,6 +165,25 @@ lemma TriangleSegmentBoundaryParityToggle
       (by simpa [hβz] using hzMiss)
       (by simpa [hβa] using haMiss)
       (by simpa [hβb] using hbMiss)
+  have hfiniteZAβ :
+      Set.Finite (openSegment ℝ x y ∩ openSegment ℝ (β 0) (β 1) :
+        Set (EuclideanSpace ℝ (Fin 2))) := by
+    simpa [hβz, hβa] using hfiniteZA
+  have hfiniteABβ :
+      Set.Finite (openSegment ℝ x y ∩ openSegment ℝ (β 1) (β 2) :
+        Set (EuclideanSpace ℝ (Fin 2))) := by
+    simpa [hβa, hβb] using hfiniteAB
+  have hfiniteBZβ :
+      Set.Finite (openSegment ℝ x y ∩ openSegment ℝ (β 2) (β 0) :
+        Set (EuclideanSpace ℝ (Fin 2))) := by
+    simpa [hβb, hβz] using hfiniteBZ
+  have hparameterSetFiniteness :=
+    TriangleSegmentBarycentricSideParameterFiniteness β x y hxy
+      hfiniteZAβ hfiniteABβ hfiniteBZβ
+  have hxClosedSideExclusions :=
+    TriangleSegmentBarycentricEndpointClosedSideExclusions β x hxOffβ
+  have hyClosedSideExclusions :=
+    TriangleSegmentBarycentricEndpointClosedSideExclusions β y hyOffβ
   have hxSideEndpointExclusions := hboundaryExclusions.1
   have hySideEndpointExclusions := hboundaryExclusions.2.1
   have hvertexParameterExclusions := hboundaryExclusions.2.2

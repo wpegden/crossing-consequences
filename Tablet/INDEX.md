@@ -227,8 +227,10 @@
 | TriangleBoundaryOccurrenceSetEvenByIntervals | helper | proof | closed | - | - | CyclicPresentationTriangleGeneralPosition, CyclicToggleWeightSumEven, TriangleBoundaryCyclicIntersectionOccurrenceSet, TriangleBoundaryMultiplicityEqualsOccurrenceNcard, TriangleSegmentBoundaryParityToggle |
 | TriangleNoncollinearAffineBasis | helper | proof | closed | - | - | Preamble |
 | TriangleSegmentBarycentricBoundaryExclusions | helper | proof | closed | - | - | TriangleAffineBasisBarycentricCoordinates |
+| TriangleSegmentBarycentricEndpointClosedSideExclusions | helper | proof | closed | - | - | Preamble |
 | TriangleSegmentBarycentricSideParameterCounts | helper | proof | closed | - | - | TriangleAffineBasisBarycentricCoordinates, TriangleSegmentParametrizationInjective |
-| TriangleSegmentBoundaryParityToggle | helper | proof | open | - | - | AffineInterpolationInteriorZeroParity, Preamble, TriangleAffineBasisBarycentricCoordinates, TriangleNoncollinearAffineBasis, TriangleSegmentBarycentricBoundaryExclusions, TriangleSegmentBarycentricSideParameterCounts, TriangleSegmentNoOverlapIntersectionSubsingleton, TriangleSegmentParametrizationInjective |
+| TriangleSegmentBarycentricSideParameterFiniteness | helper | proof | closed | - | - | TriangleAffineBasisBarycentricCoordinates, TriangleSegmentParametrizationInjective |
+| TriangleSegmentBoundaryParityToggle | helper | proof | open | - | - | AffineInterpolationInteriorZeroParity, Preamble, TriangleAffineBasisBarycentricCoordinates, TriangleNoncollinearAffineBasis, TriangleSegmentBarycentricBoundaryExclusions, TriangleSegmentBarycentricEndpointClosedSideExclusions, TriangleSegmentBarycentricSideParameterCounts, TriangleSegmentBarycentricSideParameterFiniteness, TriangleSegmentNoOverlapIntersectionSubsingleton, TriangleSegmentParametrizationInjective |
 | TriangleSegmentNoOverlapIntersectionSubsingleton | helper | proof | closed | - | - | Preamble |
 | TriangleSegmentParametrizationInjective | helper | proof | closed | - | - | Preamble |
 | TwoCirclesIntersectionsAtMostTwo | helper | proof | closed | - | Two circles meet in at most two points | Preamble |
@@ -251,4 +253,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 247 nodes | **Closed:** 204 | **Open:** 43
+**Total:** 249 nodes | **Closed:** 206 | **Open:** 43
