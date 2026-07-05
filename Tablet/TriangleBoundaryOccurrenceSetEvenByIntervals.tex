@@ -1,0 +1,67 @@
+\begin{helper}
+Let \(R\) be a cyclic curve presentation, and let \(T\) be the nondegenerate
+triangle with vertices \(z,a,b\).  If \(R\) is in general position with the
+boundary of \(T\), then the occurrence set from
+\(\noderef{TriangleBoundaryCyclicIntersectionOccurrenceSet}\) has even
+\(\texttt{Set.ncard}\).
+\end{helper}
+\begin{proof}
+Choose a cyclic vertex \(p_0\).  Such a vertex exists by
+\(\noderef{CyclicCurvePresentation}\).  The successor is a single cycle on the
+finite vertex set, again by \(\noderef{CyclicCurvePresentation}\), so the
+successive iterates
+\[
+  p_0,\sigma(p_0),\sigma^2(p_0),\ldots
+\]
+list every cyclic vertex exactly once before returning to \(p_0\).  Use this
+finite cyclic list to parametrize a circle by mapping consecutive parameter
+arcs linearly onto the corresponding successor segments of \(R\).
+
+Let \(U\) be the inverse image of the interior of \(T\) under this circle
+parametrization.  The hypotheses \(z\ne a\), \(a\ne b\), \(b\ne z\), and
+\(\neg\exists c,\ b-a=c(z-a)\) make \(T\) a nondegenerate triangle, so its
+interior is open.  Therefore \(U\) is an open subset of the circle.  The
+general-position hypothesis
+\(\noderef{CyclicPresentationTriangleGeneralPosition}\) says that no cyclic
+vertex lies on a side of \(T\), no triangle vertex lies on the carrier, no
+successor segment overlaps a side in a nondegenerate subsegment, every
+relative-interior successor-side intersection is transverse, and the total
+carrier intersection with the three sides is finite.  Consequently the
+preimage of \(\partial T\) is a finite set, and every point of this preimage
+lies in the interior of exactly one parameter arc.
+
+Remove the finite boundary-preimage set from the parameter circle.  The
+remaining set is a finite disjoint union of open circular intervals.  On any
+one such interval the image does not meet \(\partial T\).  Since the interval
+is connected and the interior and exterior of the triangle are separated by
+\(\partial T\), the whole interval lies either inside \(T\) or outside \(T\).
+Thus \(U\) is the union of precisely those complementary intervals whose
+images lie inside \(T\).  If no interval lies inside \(T\), then \(U\) is empty
+and the boundary-preimage set is empty, so the occurrence count is \(0\).
+Otherwise every component interval of \(U\) has exactly two endpoints in the
+finite boundary-preimage set.
+
+Conversely, let \(t\) be a boundary-preimage point.  It lies in the interior
+of a unique parameter arc, and its image is a relative-interior point of a
+unique successor segment.  By general position the image lies on exactly one
+side occurrence and the crossing is transverse, so as the parameter passes
+through \(t\) the image changes from the interior side of \(T\) to the
+exterior side, or from exterior to interior.  Hence \(t\) is an endpoint of
+exactly one component interval of \(U\).  Therefore the boundary-preimage
+points are paired by the two endpoints of the inside intervals.  The number of
+boundary-preimage points is twice the number of inside intervals.
+
+Finally compare this finite boundary-preimage set with the occurrence set.
+For a boundary-preimage parameter \(t\), record the unique cyclic segment
+whose parameter arc contains \(t\), the unique side tag of \(T\) containing
+the image point, and the image point itself.  This gives an element of
+\(\noderef{TriangleBoundaryCyclicIntersectionOccurrenceSet}\).  Conversely,
+an occurrence \((p,i,x)\) is realized by the unique parameter value on the
+parameter arc for \(p\) that maps to \(x\); uniqueness follows from the
+nondegeneracy of the successor segment in
+\(\noderef{CyclicCurvePresentation}\) and from the linear parametrization of
+that arc.  These two assignments are inverse to one another.  Thus the
+\(\texttt{Set.ncard}\) of the occurrence set is the finite number of
+boundary-preimage points, which is twice the number of inside intervals and
+therefore even.
+\end{proof}

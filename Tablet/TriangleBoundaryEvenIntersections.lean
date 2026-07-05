@@ -1,6 +1,8 @@
 import Tablet.CyclicCurvePresentation
 import Tablet.CyclicPresentationTriangleGeneralPosition
 import Tablet.TriangleBoundaryCyclicIntersectionMultiplicity
+import Tablet.TriangleBoundaryMultiplicityEqualsOccurrenceNcard
+import Tablet.TriangleBoundaryOccurrenceSetEvenByIntervals
 
 open Classical
 noncomputable section
@@ -15,4 +17,5 @@ lemma TriangleBoundaryEvenIntersections
     (hgp : CyclicPresentationTriangleGeneralPosition R z a b) :
     Even (TriangleBoundaryCyclicIntersectionMultiplicity R z a b) := by
 -- BODY
-  sorry
+  rw [TriangleBoundaryMultiplicityEqualsOccurrenceNcard R z a b hgp]
+  exact TriangleBoundaryOccurrenceSetEvenByIntervals R z a b hza hab hbz hncol hgp

@@ -219,7 +219,10 @@
 | SzemerediTrotter | proof | - | open |
 | TerminalSectorAccess | definition | - | closed |
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | - | closed |
-| TriangleBoundaryEvenIntersections | proof | - | open |
+| TriangleBoundaryCyclicIntersectionOccurrenceSet | definition | - | closed |
+| TriangleBoundaryEvenIntersections | proof | - | closed |
+| TriangleBoundaryMultiplicityEqualsOccurrenceNcard | proof | - | open |
+| TriangleBoundaryOccurrenceSetEvenByIntervals | proof | - | open |
 | TwoCirclesIntersectionsAtMostTwo | proof | Two circles meet in at most two points | closed |
 | UnitCircle | definition | - | closed |
 | UnitCircleCyclicAngleArcRealization | proof | - | closed |
@@ -240,4 +243,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 192/235 closed
+**Summary:** 194/238 closed

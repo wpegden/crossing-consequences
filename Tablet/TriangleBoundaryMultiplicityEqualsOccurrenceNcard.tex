@@ -1,0 +1,38 @@
+\begin{helper}
+Let \(R\) be a cyclic curve presentation, and let \(z,a,b\) be the vertices of
+a triangle.  If \(R\) is in general position with the triangle boundary, then
+the triangle-boundary cyclic intersection multiplicity from
+\(\noderef{TriangleBoundaryCyclicIntersectionMultiplicity}\) is the
+\(\texttt{Set.ncard}\) of the occurrence set from
+\(\noderef{TriangleBoundaryCyclicIntersectionOccurrenceSet}\).
+\end{helper}
+\begin{proof}
+Expand the definition of the multiplicity in
+\(\noderef{TriangleBoundaryCyclicIntersectionMultiplicity}\).  It is the
+finite sum over cyclic vertex occurrences \(p\) of three summands: the
+cardinality of the relative-interior intersection of the successor segment
+\((p,\sigma p)\) with the side \((z,a)\), then with \((a,b)\), then with
+\((b,z)\).
+
+Expand the occurrence set in
+\(\noderef{TriangleBoundaryCyclicIntersectionOccurrenceSet}\).  For a fixed
+cyclic vertex occurrence \(p\), the fiber of the occurrence set over \(p\) is
+the disjoint union of three tagged fibers.  The tag \(0\) fiber is exactly the
+set \( (p,\sigma p)^\circ\cap (z,a)^\circ\), the tag \(1\) fiber is exactly
+\((p,\sigma p)^\circ\cap (a,b)^\circ\), and the tag \(2\) fiber is exactly
+\((p,\sigma p)^\circ\cap (b,z)^\circ\).  The tags are distinct elements of
+\(\{0,1,2\}\), so these three fibers are pairwise disjoint even if two side
+sets had a common geometric point.
+
+It remains only to justify that ordinary finite cardinal addition applies.
+The general-position hypothesis
+\(\noderef{CyclicPresentationTriangleGeneralPosition}\) says that the total
+intersection of the carrier of \(R\) with the three closed sides is finite.
+By the carrier equality in \(\noderef{CyclicCurvePresentation}\), every
+relative-interior successor-side intersection appearing above is a subset of
+that finite set.  Hence each side fiber is finite, each tagged fiber is finite,
+each fiber over \(p\) is finite, and the whole occurrence set is finite because
+there are only finitely many cyclic vertices.  Therefore the cardinality of the
+whole tagged occurrence set is the sum over \(p\) of the three fiber
+cardinalities, which is exactly the displayed multiplicity.
+\end{proof}
