@@ -1,28 +1,41 @@
 \begin{definition}
 Let \(J\) be a simple closed polygonal curve and let \(K\) be a finite
-polygonal set.  A cyclic traversal cut datum for \((J,K)\) consists of:
-a successor permutation \(\sigma\) of the listed points \(K.points\); for
-each listed point \(x\), a carrier subset \(A_x\) of the plane and a
-designated relative-interior subset \(A_x^\circ\); and the following
-properties.
+polygonal set.  A cyclic traversal cut datum for \((J,K)\) consists of a
+successor permutation \(\sigma\) of the listed points \(K.points\); for each
+listed point \(x\), a carrier subset \(A_x\) of the plane and a designated
+relative-interior subset \(A_x^\circ\); and a finite indexed family of
+oriented traversal subpieces.
 
-The successor is a single cycle and has no fixed geometric point:
-for any listed points \(x,y\) some iterate of \(\sigma\) carries \(x\) to
-\(y\), and \(x\ne\sigma(x)\) for every \(x\).  The carrier \(A_x\) contains
-the designated endpoints \(x\) and \(\sigma(x)\), satisfies
+Each traversal subpiece has a parent edge arc \(\gamma\in J.edgeArcs\), a
+consecutive vertex interval \([\gamma_j,\gamma_{j+1}]\) of that polygonal
+arc, source and target parameters \(0\le s<t\le 1\) on the oriented straight
+segment from \(\gamma_j\) to \(\gamma_{j+1}\), source and target points equal
+to the corresponding affine interpolations, and carrier equal to the closed
+straight segment between those two points.  For every listed point \(x\),
+the datum includes a nonempty ordered list \(L_x\) of such subpieces.  The
+first subpiece in \(L_x\) starts at \(x\), the last one ends at
+\(\sigma(x)\), consecutive subpieces meet endpoint-to-endpoint, and the
+transition from one subpiece to the next is one of the three forward moves in
+the oriented decomposition of \(J\): continue along the same elementary
+straight interval, pass from an elementary interval of an edge arc to the next
+elementary interval of the same edge arc, or pass from the last elementary
+interval of an edge arc to the first elementary interval of its successor
+edge arc.  The carrier \(A_x\) is exactly the union of the carriers of the
+subpieces in \(L_x\).
+
+The successor is a single cycle and has no fixed geometric point: for any
+listed points \(x,y\) some iterate of \(\sigma\) carries \(x\) to \(y\), and
+\(x\ne\sigma(x)\) for every \(x\).  The carrier \(A_x\) contains the
+designated endpoints \(x\) and \(\sigma(x)\), satisfies
 \(A_x\subseteq J.carrier\), and the family of carriers covers
 \(J.carrier\).  Its relative interior is
 \[
   A_x^\circ=A_x\setminus\{x,\sigma(x)\}.
 \]
 No listed point of \(K\) lies in any \(A_x^\circ\), and distinct indexed
-relative interiors are disjoint.
-
-The terminology is meant to describe the intended construction obtained by
-walking once around an oriented polygonal traversal of \(J\) and cutting at
-the listed points of \(K\).  The datum itself records only the successor
-permutation, the carrier subsets \(A_x\), the designated interiors
-\(A_x^\circ\), and the set-theoretic endpoint, containment, coverage,
-exclusion, and disjointness properties above; later nodes prove that these
-carriers become straight subsegments of the listed segments of \(K\).
+relative interiors are disjoint.  Thus the successor of \(x\) is recorded as
+the next listed point reached by walking forward along the oriented cyclic
+polygonal traversal of \(J\) after cutting that traversal at the listed
+points of \(K\), rather than as an arbitrary cyclic ordering of the point
+set.
 \end{definition}
