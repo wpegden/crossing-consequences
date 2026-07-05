@@ -202,7 +202,7 @@
 | Preamble | preamble | preamble | closed | - | - | - |
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
 | ScreenedVertexListPolygonalPath | helper | proof | closed | - | Screened vertex-list polygonal path | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
-| SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSet, SimpleClosedPolygonalCurve |
+| SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSet, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
 | SimpleClosedPolygonalCurveComplementOpen | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
 | SingleVertexPolygonalScreening | helper | proof | closed | - | Single moving-vertex screening | FinitePointLineAvoidance, FinitePolygonalSet |
@@ -235,4 +235,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 231 nodes | **Closed:** 185 | **Open:** 46
+**Total:** 231 nodes | **Closed:** 186 | **Open:** 45

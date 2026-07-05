@@ -203,7 +203,7 @@
 | PositiveSeparation | proof | - | closed |
 | RichLinesBound | proof | - | open |
 | ScreenedVertexListPolygonalPath | proof | Screened vertex-list polygonal path | closed |
-| SimpleClosedCurveAsFinitePolygonalSet | proof | - | open |
+| SimpleClosedCurveAsFinitePolygonalSet | proof | - | closed |
 | SimpleClosedPolygonalCurve | definition | - | closed |
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | open |
 | SingleVertexPolygonalScreening | proof | Single moving-vertex screening | closed |
@@ -236,4 +236,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 185/231 closed
+**Summary:** 186/231 closed
