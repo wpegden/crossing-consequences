@@ -87,7 +87,7 @@
 | FinitePolygonalSetCyclicSuccessorPiecesContained | proof | - | open |
 | FinitePolygonalSetCyclicTraversalCuts | definition | - | closed |
 | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | proof | - | closed |
-| FinitePolygonalSetOpenIntersectionPartition | proof | - | open |
+| FinitePolygonalSetOpenIntersectionPartition | proof | - | closed |
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
 | GeometricArcDrawing | definition | - | closed |
@@ -270,4 +270,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 223/265 closed
+**Summary:** 224/265 closed
