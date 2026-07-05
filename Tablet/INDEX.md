@@ -24,7 +24,8 @@
 | CyclicCurvePresentation | definition | definition | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | CyclicCurvePresentationIntersectionMultiplicity | definition | definition | closed | - | - | CyclicCurvePresentation, PolygonalPath |
 | CyclicFanMiddleSumEven | helper | proof | closed | - | - | Preamble |
-| CyclicPresentationClosedPathEvenIntersections | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, CyclicFanMiddleSumEven, CyclicPresentationRetainedSideFanBridge, CyclicPresentationRetainedSideSum, CyclicPresentationTriangleFanMiddleSumEven, CyclicPresentationTriangleGeneralPosition, PolygonalPathInGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryEvenIntersections |
+| CyclicPresentationClosedPathEvenIntersections | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, CyclicFanMiddleSumEven, CyclicPresentationRetainedApexBasicAvoidance, CyclicPresentationRetainedSideFanBridge, CyclicPresentationRetainedSideSum, CyclicPresentationTriangleFanMiddleSumEven, CyclicPresentationTriangleGeneralPosition, PolygonalPathInGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryEvenIntersections |
+| CyclicPresentationRetainedApexBasicAvoidance | helper | proof | closed | - | Basic retained-side apex avoidance | CyclicPresentationRetainedSideFanBridge, FinitePointLineAvoidance |
 | CyclicPresentationRetainedSideFanBridge | helper | proof | closed | - | - | CyclicPresentationRetainedSideSum |
 | CyclicPresentationRetainedSideSum | helper | proof | closed | - | - | CyclicCurvePresentationIntersectionMultiplicity |
 | CyclicPresentationTriangleFanMiddleSumEven | helper | proof | closed | - | - | CyclicCurvePresentation, CyclicFanMiddleSumEven, CyclicPresentationTriangleGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryEvenIntersections |
@@ -261,4 +262,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 257 nodes | **Closed:** 215 | **Open:** 42
+**Total:** 258 nodes | **Closed:** 216 | **Open:** 42

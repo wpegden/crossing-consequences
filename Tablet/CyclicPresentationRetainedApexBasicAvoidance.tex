@@ -1,0 +1,50 @@
+\begin{helper}[Basic retained-side apex avoidance]
+Let \(\Gamma\) be a polygonal path and let \(R\) be a cyclic presentation of
+a simple closed polygonal curve \(J\).  Let \(I\) be the finite set of
+nonzero adjacent side occurrences of \(\Gamma\).  For \(i\in I\), write
+\(s(i)\) for the initial endpoint of the retained side and \(t(i)\) for its
+terminal endpoint.  Suppose \(\sigma\) is a permutation of \(I\) satisfying
+\(s(\sigma i)=t(i)\) for every \(i\).
+
+Then there is a point \(z\) such that \(z\notin J\), \(z\neq s(i)\),
+\(s(\sigma i)\neq z\), \(s(i)\neq s(\sigma i)\), and
+\[
+  s(\sigma i)-s(i) \neq c\,(z-s(i))
+\]
+for every \(i\in I\) and every real number \(c\).
+\end{helper}
+\begin{proof}
+The set \(I\) is finite because it is a subset of the finite range of indices
+of the vertex list of \(\Gamma\), as in the retained-side construction used in
+\(\noderef{CyclicPresentationRetainedSideFanBridge}\).  For every cyclic
+vertex \(p\) of \(R\), the successor side
+\([p,R.successor(p)]\) is nondegenerate by
+\(\noderef{CyclicCurvePresentation}\), so its affine span is a genuine line.
+For every retained occurrence \(i\), the side is nonzero by the definition of
+\(I\), and the identity \(s(\sigma i)=t(i)\) therefore gives
+\(s(i)\neq s(\sigma i)\); hence the affine span of
+\(\{s(i),s(\sigma i)\}\) is also a genuine line.
+
+Apply \(\noderef{FinitePointLineAvoidance}\) in the whole plane to the finite
+set of points \(\{s(i):i\in I\}\) and to the finite family of lines consisting
+of all successor-side carrier lines of \(R\) and all retained-side lines
+\(\operatorname{aff}\{s(i),s(\sigma i)\}\).  We obtain a point \(z\) avoiding
+all these points and lines.  Since \(\noderef{CyclicCurvePresentation}\)
+identifies \(J\) with the union of the cyclic successor segments, any point of
+\(J\) lies on one of the avoided successor carrier lines; hence
+\(z\notin J\).  Avoiding the listed points gives \(z\neq s(i)\) for all \(i\),
+and applying this to \(\sigma i\) gives \(s(\sigma i)\neq z\).
+
+It remains to check the displayed noncollinearity.  If for some \(i\) and
+some real \(c\) one had
+\[
+  s(\sigma i)-s(i)=c\,(z-s(i)),
+\]
+then \(c\neq0\), because \(s(i)\neq s(\sigma i)\).  Thus
+\[
+  z=s(i)+c^{-1}(s(\sigma i)-s(i)),
+\]
+so \(z\) lies on the affine line through \(s(i)\) and \(s(\sigma i)\), one of
+the avoided retained-side lines.  This contradiction proves the claimed
+noncollinearity for every retained side occurrence.
+\end{proof}

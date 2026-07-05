@@ -5,6 +5,7 @@ import Tablet.CyclicPresentationTriangleFanMiddleSumEven
 import Tablet.CyclicPresentationTriangleGeneralPosition
 import Tablet.CyclicPresentationRetainedSideSum
 import Tablet.CyclicPresentationRetainedSideFanBridge
+import Tablet.CyclicPresentationRetainedApexBasicAvoidance
 import Tablet.PolygonalPathInGeneralPosition
 import Tablet.TriangleBoundaryCyclicIntersectionMultiplicity
 import Tablet.TriangleBoundaryEvenIntersections
@@ -24,4 +25,6 @@ lemma CyclicPresentationClosedPathEvenIntersections
   rw [CyclicPresentationRetainedSideSum Γ R]
   obtain ⟨σ, hσ, hsum⟩ := CyclicPresentationRetainedSideFanBridge Γ hΓ R
   rw [hsum]
+  obtain ⟨z, hzJ, hza, hbz, hside, hncol⟩ :=
+    CyclicPresentationRetainedApexBasicAvoidance Γ R σ hσ
   sorry
