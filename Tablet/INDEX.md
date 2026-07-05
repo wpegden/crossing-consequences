@@ -64,8 +64,9 @@
 | EndpointUnitMultiplePointDisks | lemma | proof | closed | - | Isolating the multiple chord-intersection points | EndpointUnitChordMultiplePointControl |
 | EveryFaceIncidentDart | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
+| FinalVertexPolygonalScreening | helper | proof | closed | - | Final moving-vertex screening | FinitePointLineAvoidance, FinitePolygonalSet |
 | FinitePointLineAvoidance | helper | proof | closed | - | Finite point-line avoidance in an open set | Preamble |
-| FinitePolygonalPerturbation | lemma | proof | open | - | - | FinitePointLineAvoidance, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, SingleVertexPolygonalScreening, SingletonPathInGeneralPosition |
+| FinitePolygonalPerturbation | lemma | proof | open | - | - | FinalVertexPolygonalScreening, FinitePointLineAvoidance, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, SingleVertexPolygonalScreening, SingletonPathInGeneralPosition |
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
 | FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | FinitePolygonalSetCyclicCurvePresentation | lemma | proof | open | - | - | CyclicCurvePresentation, FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
@@ -230,4 +231,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 226 nodes | **Closed:** 179 | **Open:** 47
+**Total:** 227 nodes | **Closed:** 180 | **Open:** 47

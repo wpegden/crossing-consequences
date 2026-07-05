@@ -66,6 +66,7 @@
 | EndpointUnitMultiplePointDisks | proof | Isolating the multiple chord-intersection points | closed |
 | EveryFaceIncidentDart | proof | - | open |
 | FaceDegreeLowerBound | proof | - | open |
+| FinalVertexPolygonalScreening | proof | Final moving-vertex screening | closed |
 | FinitePointLineAvoidance | proof | Finite point-line avoidance in an open set | closed |
 | FinitePolygonalPerturbation | proof | - | open |
 | FinitePolygonalSet | definition | - | closed |
@@ -231,4 +232,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 179/226 closed
+**Summary:** 180/227 closed

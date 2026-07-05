@@ -1,0 +1,68 @@
+\begin{helper}[Final moving-vertex screening]
+Let \(K\) be a finite polygonal set in \(\mathbb R^2\), let
+\(a,b\notin K\), and let \(W\subseteq\mathbb R^2\) be a nonempty open set.
+Then there is a point \(x\in W\setminus K\) such that both segments
+\([a,x]\) and \([x,b]\) contain no listed point of \(K\), overlap no listed
+segment of \(K\) in a nondegenerate segment, and have only transverse
+interior meetings with listed segments of \(K\).  More precisely, for every
+listed point \(p\) of \(K\), \(p\notin [a,x]\) and \(p\notin[x,b]\); for
+every listed segment \(S=[r,s]\) of \(K\), no nondegenerate segment is
+contained in either \([a,x]\cap S\) or \([x,b]\cap S\); if
+\(z\in(a,x)\cap(r,s)\), then \(s-r\) is not a scalar multiple of \(x-a\);
+and if \(z\in(x,b)\cap(r,s)\), then \(s-r\) is not a scalar multiple of
+\(b-x\).
+\end{helper}
+\begin{proof}
+Let \(\mathcal P\) and \(\mathcal S\) be the finite listed point and segment
+sets supplied by \(\noderef{FinitePolygonalSet}\).  We form a finite family
+of affine lines to avoid.  For each \(p\in\mathcal P\), include the line
+\(\operatorname{aff}\{a,p\}\) and the line
+\(\operatorname{aff}\{b,p\}\).  These are genuine lines, because
+\(p\in K\) while \(a,b\notin K\).  For each listed segment
+\(S=[r,s]\in\mathcal S\), include its supporting line
+\(\operatorname{aff}\{r,s\}\), the line
+\(\operatorname{aff}\{a,a+(s-r)\}\) through \(a\) parallel to \(S\), and the
+line \(\operatorname{aff}\{b,b+(s-r)\}\) through \(b\) parallel to \(S\).
+These are genuine lines because \(\noderef{FinitePolygonalSet}\) states that
+every listed segment is nondegenerate.  There are finitely many such lines.
+
+Apply \(\noderef{FinitePointLineAvoidance}\) to \(W\), to the finite point
+set \(\mathcal P\), and to this finite family of affine lines.  We obtain a
+point \(x\in W\) which is not a listed point and lies on none of the
+forbidden lines.
+
+First \(x\notin K\).  By the carrier description in
+\(\noderef{FinitePolygonalSet}\), a point of \(K\) is either a listed point
+or lies on a listed segment.  The first case is excluded by the chosen point
+avoidance.  In the second case \(x\) lies on the supporting line of that
+listed segment, one of the forbidden lines.  Hence \(x\notin K\).
+
+Let \(p\in\mathcal P\).  If \(p\in[a,x]\), then \(p\ne a\), since
+\(a\notin K\) but \(p\in K\).  The points \(a,p,x\) are collinear, so \(x\)
+lies on the forbidden line \(\operatorname{aff}\{a,p\}\), a contradiction.
+Thus \(p\notin[a,x]\).  Similarly, if \(p\in[x,b]\), then \(p\ne b\), and
+the collinearity of \(x,p,b\) puts \(x\) on
+\(\operatorname{aff}\{b,p\}\), again impossible.  Therefore neither segment
+contains a listed point of \(K\).
+
+Now let \(S=[r,s]\in\mathcal S\).  Suppose first that a nondegenerate segment
+\([u,v]\) is contained in \([a,x]\cap S\).  Then \(u\ne v\), and both
+\(u\) and \(v\) lie on the line through \(a,x\) and on the supporting line
+of \(S\).  Two distinct common points force those two affine lines to be the
+same, so \(x\) lies on the supporting line of \(S\), a forbidden line.  This
+contradiction rules out nondegenerate overlap for \([a,x]\).  The same
+argument with the line through \(x,b\) rules out a nondegenerate segment in
+\([x,b]\cap S\): equality with the supporting line of \(S\) would again put
+\(x\) on that forbidden supporting line.
+
+Finally consider transversality.  If \(z\in(a,x)\cap(r,s)\) and
+\(s-r=c(x-a)\) for some real \(c\), then \(S\) nondegenerate implies
+\(c\ne0\), and hence \(x=a+c^{-1}(s-r)\).  Thus \(x\) lies on the forbidden
+line through \(a\) parallel to \(S\), contradiction.  If
+\(z\in(x,b)\cap(r,s)\) and \(s-r=c(b-x)\), then again \(c\ne0\), and
+\(x=b-c^{-1}(s-r)\).  This point lies on the same affine line as
+\(b\) and \(b+(s-r)\), namely the forbidden line through \(b\) parallel to
+\(S\).  This contradiction proves the corresponding transversality condition
+for the final segment.  The chosen point \(x\) therefore has all the stated
+properties.
+\end{proof}
