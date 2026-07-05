@@ -1,5 +1,7 @@
 import Tablet.FinitePolygonalSetCyclicSuccessorOrder
 import Tablet.FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments
+import Tablet.FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment
+import Tablet.FinitePolygonalSetCyclicArcCarrierContainedInListedSegment
 import Tablet.FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment
 
 open Classical
@@ -40,46 +42,12 @@ lemma FinitePolygonalSetCyclicSuccessorPiecesContained
           s ∈ K.segments ∧
             segment ℝ p.1 (D.successor p).1 ⊆ segment ℝ s.1 s.2 := by
     intro p
-    have hPieceCoveredBySegments :
-        ∀ i : D.pieceIndex,
-          i ∈ D.arcPieceOrder p →
-            D.pieceCarrier i ⊆
-              ⋃ s : {s // s ∈ K.segments}, segment ℝ s.1.1 s.1.2 := by
-      intro i hi
-      exact
-        FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments
-          J K hKJ D p i hi
-    have hPiecePoint_on_segment :
-        ∀ (i : D.pieceIndex), i ∈ D.arcPieceOrder p →
-          ∀ x : EuclideanSpace ℝ (Fin 2),
-            x ∈ D.pieceCarrier i →
-              ∃ s : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
-                s ∈ K.segments ∧ x ∈ segment ℝ s.1 s.2 := by
-      intro i hi x hx
-      have hxU := hPieceCoveredBySegments i hi hx
-      rcases Set.mem_iUnion.mp hxU with ⟨s, hxs⟩
-      exact ⟨s.1, s.2, hxs⟩
-    have hNonlisted_segment_unique :
-        ∀ x : EuclideanSpace ℝ (Fin 2), x ∉ K.points →
-          ∀ s t : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
-            s ∈ K.segments → t ∈ K.segments →
-              x ∈ segment ℝ s.1 s.2 → x ∈ segment ℝ t.1 t.2 → s = t := by
-      intro x hxnot s t hs ht hxs hxt
-      by_contra hst
-      exact hxnot (K.segment_intersections_listed s t hs ht hst x hxs hxt)
-    have hAdjacentPiecesSameSegment :
-        ∀ n (hn : n + 1 < (D.arcPieceOrder p).length)
-          (s t : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)),
-          s ∈ K.segments → t ∈ K.segments →
-            D.pieceCarrier ((D.arcPieceOrder p)[n]) ⊆ segment ℝ s.1 s.2 →
-            D.pieceCarrier ((D.arcPieceOrder p)[n + 1]) ⊆
-              segment ℝ t.1 t.2 →
-            s = t := by
-      intro n hn s t hs ht hleft hright
-      exact
-        FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment
-          J K D p n hn s t hs ht hleft hright
-    sorry
+    rcases
+      FinitePolygonalSetCyclicArcCarrierContainedInListedSegment J K hKJ D p with
+      ⟨s, hs, hArcSubset⟩
+    refine ⟨s, hs, ?_⟩
+    exact (convex_segment s.1 s.2).segment_subset
+      (hArcSubset (D.arc_start_mem p)) (hArcSubset (D.arc_target_mem p))
   have hcarrier :
       J.carrier =
         ⋃ p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},

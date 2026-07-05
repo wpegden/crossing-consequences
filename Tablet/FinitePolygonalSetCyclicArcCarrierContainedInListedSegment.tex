@@ -1,0 +1,31 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set with \(K.carrier=J.carrier\), and let \(D\) be a cyclic traversal cut
+datum for \((J,K)\).  For every listed point \(x\in K.points\), the closed
+traversal carrier from \(x\) to its successor \(\sigma(x)\) is contained in a
+single listed segment of \(K\).
+\end{helper}
+\begin{proof}
+Fix \(x\in K.points\), and write \(L_x\) for the ordered list of elementary
+pieces whose carriers form the closed traversal carrier \(A_x\).  The list is
+nonempty by \(\noderef{FinitePolygonalSetCyclicTraversalCuts}\).  Choose its
+first elementary piece \(E_0\).  By
+\(\noderef{FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment}\),
+there is a listed segment \(s\in K.segments\) containing the whole carrier of
+\(E_0\).
+
+We prove by induction along the list \(L_x\) that every piece of \(L_x\) is
+contained in the same segment \(s\).  The first piece has this property by the
+choice of \(s\).  Suppose the \(n\)-th piece is contained in \(s\).  The next
+piece, if it exists, is contained in some listed segment \(t\) by
+\(\noderef{FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment}\).
+Since the two pieces are consecutive in \(L_x\), the adjacent-piece consistency
+lemma \(\noderef{FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment}\)
+applies and gives \(s=t\).  Hence the next piece is also contained in \(s\).
+This proves the induction.
+
+Finally, \(\noderef{FinitePolygonalSetCyclicTraversalCuts}\) identifies
+\(A_x\) with the union of the carriers of the pieces in \(L_x\).  Since each
+of those carriers is contained in the same listed segment \(s\), the whole
+arc carrier \(A_x\) is contained in \(s\).
+\end{proof}

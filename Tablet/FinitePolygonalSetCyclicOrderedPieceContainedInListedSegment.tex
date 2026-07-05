@@ -1,0 +1,49 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set with \(K.carrier=J.carrier\), and let \(D\) be a cyclic traversal cut
+datum for \((J,K)\).  Fix a listed point \(x\in K.points\).  If an elementary
+traversal subpiece \(E\) occurs in the ordered list for the successor arc from
+\(x\) to \(\sigma(x)\), then the whole closed carrier of \(E\) is contained in
+one listed segment of \(K\).
+\end{helper}
+\begin{proof}
+Write \(E=[a,b]\).  By
+\(\noderef{FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments}\), the
+carrier of \(E\) is contained in the union of all listed segments of \(K\).
+Let \(m\) be the midpoint of \(E\).  Since \(m\) lies in the open subpiece
+\((a,b)\), the ordered-piece interior field in
+\(\noderef{FinitePolygonalSetCyclicTraversalCuts}\) puts \(m\) in the
+traversal interior of the successor arc.  The no-listed-interior field of the
+same datum therefore gives \(m\notin K.points\).  Choose a listed segment
+\(s\in K.segments\) containing \(m\), using the union-cover statement.
+
+Let
+\[
+  V=\bigcup_{\substack{t\in K.segments\\ t\ne s}} [t_1,t_2].
+\]
+Both \(s\) and \(V\) are closed: \(s\) is a compact segment and \(V\) is a
+finite union of compact segments.  The open segment \((a,b)\) is connected,
+because it is convex.  The union-cover statement gives
+\((a,b)\subseteq s\cup V\).
+
+Moreover,
+\[
+  (a,b)\cap s\cap V=\varnothing .
+\]
+Indeed, if \(y\in(a,b)\cap s\cap V\), then \(y\) lies in \(s\) and in some
+listed segment \(t\ne s\).  The intersection-listing field of
+\(\noderef{FinitePolygonalSet}\) forces \(y\in K.points\).  But the
+ordered-piece interior field puts every point of \((a,b)\) in the traversal
+interior, where the cut datum has no listed point.  This is impossible.
+
+The connected set \((a,b)\) is therefore covered by the two closed sets
+\(s\) and \(V\), and its intersection with \(s\cap V\) is empty.  Hence
+\((a,b)\) is contained in one of them.  It cannot be contained in \(V\), since
+\(m\in s\) and, if \(m\in V\), the preceding intersection-listing argument
+would again force \(m\in K.points\), contradicting \(m\notin K.points\).
+Thus \((a,b)\subseteq s\).
+
+Finally, the closed segment \([a,b]\) lies in the closure of its open segment,
+and \(s\) is closed.  Therefore \([a,b]\subseteq s\).  This listed segment
+\(s\) is the required single segment containing the whole elementary piece.
+\end{proof}
