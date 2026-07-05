@@ -80,6 +80,7 @@
 | FinitePointLineAvoidance | proof | Finite point-line avoidance in an open set | closed |
 | FinitePolygonalPerturbation | proof | - | closed |
 | FinitePolygonalSet | definition | - | closed |
+| FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo | proof | - | closed |
 | FinitePolygonalSetComplementComponents | proof | - | open |
 | FinitePolygonalSetCyclicCurvePresentation | proof | - | open |
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
@@ -263,4 +264,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 218/258 closed
+**Summary:** 219/259 closed

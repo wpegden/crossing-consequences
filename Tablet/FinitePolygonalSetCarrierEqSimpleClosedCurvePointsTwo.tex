@@ -1,0 +1,27 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve and let \(K\) be a finite
+polygonal set.  If \(K.carrier=J.carrier\), then \(K.points\) contains at
+least two points.
+\end{helper}
+\begin{proof}
+Choose an edge arc \(\gamma\) of \(J\), which exists by
+\(\noderef{SimpleClosedPolygonalCurve}\).  By \(\noderef{PolygonalArc}\),
+the vertex list of \(\gamma\) has length at least two, its first vertex is
+\(\gamma.source\), and the vertices are nodup.  Hence \(\gamma.source\) and
+the second listed vertex of \(\gamma\) are distinct.  The carrier formula for
+\(\gamma\) puts both points on \(\gamma.carrier\), and the carrier formula
+for \(J\) puts them in \(J.carrier\).
+
+Suppose, for contradiction, that \(K.points\) has at most one element.  Then
+\(K.segments\) is empty.  Indeed, if \(s\in K.segments\), then the
+endpoint-listing field of \(\noderef{FinitePolygonalSet}\) puts both
+endpoints of \(s\) in \(K.points\).  Since \(K.points\) has at most one
+element, the endpoints of \(s\) are equal, contradicting the nondegeneracy
+field of \(\noderef{FinitePolygonalSet}\).
+
+With \(K.segments=\emptyset\), the carrier formula of
+\(\noderef{FinitePolygonalSet}\) says \(K.carrier\subseteq K.points\).  Since
+\(K.carrier=J.carrier\), the two distinct points of \(J.carrier\) found above
+belong to \(K.points\).  This contradicts the assumption that \(K.points\)
+has at most one element.  Therefore \(2\le |K.points|\).
+\end{proof}
