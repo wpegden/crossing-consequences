@@ -111,6 +111,7 @@
 | PolygonalArcEndpointGluedTailSegmentLift | helper | proof | closed | - | Tail segments lift through an endpoint-glued head | PolygonalArcEndpointGluedVertices |
 | PolygonalArcEndpointGluedVertices | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcEndpointGluedVerticesBasic | lemma | proof | closed | - | - | PolygonalArcEndpointGluedVertices |
+| PolygonalArcFinitePolygonalSet | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArc |
 | PolygonalArcFromCircularOrderedSamples | definition | definition | closed | - | - | CircularOrderedSamplesBasicChordControls, CircularOrderedSamplesNonadjacentChordInteriors |
 | PolygonalArcFromConcatenatedPieces | helper | proof | closed | - | Concatenating checked polygonal pieces | PolygonalArc |
 | PolygonalArcFromEndpointGluedPieces | helper | proof | closed | - | Endpoint-glued polygonal arc from certified pieces | PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcEndpointGluedVerticesBasic, PolygonalArcFromConcatenatedPieces |
@@ -201,7 +202,7 @@
 | Preamble | preamble | preamble | closed | - | - | - |
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
 | ScreenedVertexListPolygonalPath | helper | proof | closed | - | Screened vertex-list polygonal path | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
-| SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedPolygonalCurve |
+| SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSet, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
 | SimpleClosedPolygonalCurveComplementOpen | lemma | proof | open | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
 | SingleVertexPolygonalScreening | helper | proof | closed | - | Single moving-vertex screening | FinitePointLineAvoidance, FinitePolygonalSet |
@@ -234,4 +235,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 230 nodes | **Closed:** 184 | **Open:** 46
+**Total:** 231 nodes | **Closed:** 185 | **Open:** 46

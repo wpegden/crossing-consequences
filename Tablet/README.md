@@ -113,6 +113,7 @@
 | PolygonalArcEndpointGluedTailSegmentLift | proof | Tail segments lift through an endpoint-glued head | closed |
 | PolygonalArcEndpointGluedVertices | definition | - | closed |
 | PolygonalArcEndpointGluedVerticesBasic | proof | - | closed |
+| PolygonalArcFinitePolygonalSet | proof | - | closed |
 | PolygonalArcFromCircularOrderedSamples | definition | - | closed |
 | PolygonalArcFromConcatenatedPieces | proof | Concatenating checked polygonal pieces | closed |
 | PolygonalArcFromEndpointGluedPieces | proof | Endpoint-glued polygonal arc from certified pieces | closed |
@@ -235,4 +236,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 184/230 closed
+**Summary:** 185/231 closed

@@ -1,0 +1,38 @@
+\begin{lemma}
+The carrier of any polygonal arc is the carrier of a finite polygonal set.
+\end{lemma}
+\begin{proof}
+Let \(\Gamma\) be a polygonal arc.  By \(\noderef{PolygonalArc}\), \(\Gamma\)
+has a finite ordered vertex list, its carrier is exactly the union of the
+closed segments between consecutive vertices, the vertex list has no
+repetitions, and distinct constituent segments meet only as prescribed:
+adjacent segments meet in their common endpoint and nonadjacent segments are
+disjoint.
+
+Define the point list of the finite polygonal set to be the finite set of all
+vertices of \(\Gamma\).  Define the segment list to be the finite set of all
+closed segments joining consecutive vertices in the list.  Each listed segment
+is nondegenerate, because its two endpoints are distinct vertices of the
+nodup vertex list.  The endpoints of each listed segment are included in the
+point list by construction.
+
+It remains only to check the intersection and carrier conditions of
+\(\noderef{FinitePolygonalSet}\).  For two distinct listed segments, choose the
+corresponding consecutive-index pairs in the vertex list.  If the first index
+is smaller than the second, \(\noderef{PolygonalArc}\) says that their
+intersection is either the singleton common endpoint in the adjacent case or
+empty in the nonadjacent case.  The common endpoint is a vertex and hence is
+listed as a point.  The case with the indices reversed is identical.  If the
+two indices are equal, the listed segment pairs are equal, contradicting that
+the two listed segments are distinct.  Therefore every intersection point of
+two distinct listed segments is listed.
+
+Finally, \(\noderef{PolygonalArc}\) states that the carrier of \(\Gamma\) is
+the union of precisely the consecutive closed segments in the vertex list.
+This is contained in the union of the listed segments.  Conversely every listed
+segment is one of those consecutive segments, hence is contained in the
+carrier.  The additional listed points are all vertices of \(\Gamma\), and
+each vertex lies on an incident consecutive segment because the vertex list has
+length at least two.  Thus the finite point-and-segment data has carrier
+exactly \(\Gamma\)'s carrier.
+\end{proof}
