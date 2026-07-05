@@ -220,6 +220,7 @@
 | SumFaceDegrees | proof | - | closed |
 | SzemerediTrotter | proof | - | open |
 | TerminalSectorAccess | definition | - | closed |
+| ThreeCoordinateOutsideToOutsideSideCountEven | proof | - | closed |
 | TriangleAffineBasisBarycentricCoordinates | proof | - | closed |
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | - | closed |
 | TriangleBoundaryCyclicIntersectionOccurrenceSet | definition | - | closed |
@@ -254,4 +255,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 206/249 closed
+**Summary:** 207/250 closed

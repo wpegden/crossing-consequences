@@ -1,0 +1,59 @@
+\begin{helper}
+Let \(u,v:\{0,1,2\}\to\mathbb R\), and set
+\[
+  L_i(t)=(1-t)u_i+t v_i .
+\]
+For \(i\in\{0,1,2\}\), let
+\[
+  S_i=\{\,t\in(0,1): L_i(t)=0
+       \text{ and } L_j(t)>0\text{ for every }j\ne i\,\}.
+\]
+Assume that some coordinate of \(u\) is negative and some coordinate of
+\(v\) is negative; that no two distinct coordinates vanish simultaneously at
+any parameter \(t\in(0,1)\); that each \(S_i\) is finite; and that whenever
+\(S_i\) is nonempty, the affine function \(L_i\) is not identically zero
+\((u_i\ne v_i)\).  Then
+\[
+  |S_2|+|S_0|+|S_1|
+\]
+is even.
+\end{helper}
+\begin{proof}
+First fix \(i\).  If two distinct parameters \(s,t\in S_i\) existed, then
+the affine function \(L_i\) would have two zeros, hence would be identically
+zero.  For any parameter strictly between \(s\) and \(t\), the two other
+coordinates are positive by affine interpolation from their positive values
+at \(s\) and \(t\).  Thus the whole open interval between \(s\) and \(t\)
+would lie in \(S_i\), contradicting the assumed finiteness of \(S_i\).
+Therefore each \(S_i\) has at most one point.
+
+Next, the three sets cannot all be nonempty.  If
+\(r_0\in S_0\), \(r_1\in S_1\), and \(r_2\in S_2\), the three parameters are
+pairwise distinct, since at a point of \(S_i\) the other two coordinates are
+positive.  Put the three parameters in increasing order.  The middle
+parameter belongs to some \(S_i\).  The coordinate \(L_i\) is positive at the
+two outer parameters, because those outer parameters lie on the other two
+sides.  By affine interpolation it is positive at the middle parameter as
+well, contradicting the defining equality \(L_i=0\) there.
+
+It remains to rule out the possibility that exactly one \(S_i\) is nonempty.
+Let \(r\in S_i\).  Since \(L_i\) is not identically zero, the equation
+\(L_i(r)=0\) with \(0<r<1\) implies either \(u_i<0<v_i\) or
+\(u_i>0>v_i\).  In the first case the path has just entered the positive
+sign cell after \(r\).  Because some endpoint coordinate of \(v\) is
+negative, choose among all coordinates with \(v_k<0\) one whose zero occurs
+first after \(r\).  The zero parameter of \(L_k\) lies in \((r,1)\); all
+coordinates with negative \(v\)-endpoint are still positive there by the
+minimal choice, all coordinates with nonnegative \(v\)-endpoint remain
+positive by affine interpolation from \(r\) to \(1\), and \(L_i\) is positive
+to the right of its root.  The no-double-zero hypothesis rules out ties.
+Thus this parameter lies in \(S_k\) with \(k\ne i\).  The case
+\(u_i>0>v_i\) is symmetric, using a coordinate with negative \(u\)-endpoint
+whose zero occurs last before \(r\).  Hence every nonempty \(S_i\) forces a
+different \(S_j\) to be nonempty.
+
+Since each \(S_i\) has cardinality \(0\) or \(1\), exactly one nonempty side
+set is impossible, and three nonempty side sets are impossible.  Therefore
+the number of nonempty side sets is either \(0\) or \(2\).  The displayed
+sum is exactly this number, so it is even.
+\end{proof}

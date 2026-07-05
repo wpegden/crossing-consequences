@@ -9,6 +9,7 @@ import Tablet.TriangleSegmentBarycentricSideParameterCounts
 import Tablet.TriangleSegmentBarycentricSideParameterFiniteness
 import Tablet.TriangleSegmentNoOverlapIntersectionSubsingleton
 import Tablet.TriangleSegmentParametrizationInjective
+import Tablet.ThreeCoordinateOutsideToOutsideSideCountEven
 
 open Classical
 noncomputable section
