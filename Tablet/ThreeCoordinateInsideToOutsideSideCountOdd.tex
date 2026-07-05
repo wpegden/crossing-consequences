@@ -1,0 +1,51 @@
+\begin{helper}
+Let \(u,v:\{0,1,2\}\to\mathbb R\), and set
+\[
+  L_i(t)=(1-t)u_i+t v_i .
+\]
+For \(i\in\{0,1,2\}\), let
+\[
+  S_i=\{\,t\in(0,1): L_i(t)=0
+       \text{ and } L_j(t)>0\text{ for every }j\ne i\,\}.
+\]
+Assume that \(u_i>0\) for every \(i\), that some coordinate of \(v\) is
+negative, that no two distinct coordinates vanish simultaneously at any
+parameter \(t\in(0,1)\), and that each \(S_i\) is finite.  Then
+\[
+  |S_2|+|S_0|+|S_1|
+\]
+is odd.
+\end{helper}
+\begin{proof}
+For a coordinate with \(v_i<0\), the affine function \(L_i\) has its unique
+zero at
+\[
+  r_i=\frac{u_i}{u_i-v_i}\in(0,1),
+\]
+because \(u_i>0>v_i\).  Choose \(k\) among the coordinates with \(v_k<0\) so
+that \(r_k\) is minimal.
+
+We first show that \(r_k\in S_k\).  We have \(L_k(r_k)=0\).  If \(j\ne k\)
+and \(v_j<0\), then \(r_k\le r_j\); equality is impossible by the
+no-simultaneous-vanishing hypothesis, so \(r_k<r_j\), and hence
+\(L_j(r_k)>0\).  If \(v_j\ge0\), then \(L_j(t)\) is a positive affine
+combination of \(u_j>0\) and \(v_j\ge0\) for every \(t\in(0,1)\), so again
+\(L_j(r_k)>0\).  Thus \(r_k\in S_k\).
+
+Next, \(S_k=\{r_k\}\).  Indeed, if \(S_k\) contained two distinct parameters,
+then the affine function \(L_k\) would vanish at two points and hence be
+identically zero, contradicting \(u_k>0\).  More generally, the same argument
+with affine interpolation of the two other positive coordinates shows that
+each finite set \(S_i\) has at most one point.
+
+Finally fix \(j\ne k\).  We prove \(S_j=\varnothing\).  If \(v_j\ge0\), then
+\(L_j(t)>0\) for all \(t\in(0,1)\), so it cannot vanish.  If \(v_j<0\), then
+the minimality of \(r_k\) gives \(r_k\le r_j\), and equality is again ruled
+out by no simultaneous vanishing.  Hence \(r_k<r_j\).  At the parameter
+\(r_j\), the coordinate \(L_k\) is already negative, so \(r_j\) is not a
+side event for \(j\).  Since \(L_j\) has no other zero, \(S_j\) is empty.
+
+Thus exactly one of the three side-event sets is nonempty, namely \(S_k\),
+and it has cardinality \(1\).  The displayed sum is therefore \(1\), which
+is odd.
+\end{proof}

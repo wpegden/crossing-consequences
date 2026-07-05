@@ -220,7 +220,9 @@
 | SumFaceDegrees | proof | - | closed |
 | SzemerediTrotter | proof | - | open |
 | TerminalSectorAccess | definition | - | closed |
+| ThreeCoordinateInsideToOutsideSideCountOdd | proof | - | closed |
 | ThreeCoordinateOutsideToOutsideSideCountEven | proof | - | closed |
+| ThreeCoordinateSideEventNonconstantOfFinite | proof | - | closed |
 | TriangleAffineBasisBarycentricCoordinates | proof | - | closed |
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | - | closed |
 | TriangleBoundaryCyclicIntersectionOccurrenceSet | definition | - | closed |
@@ -232,7 +234,7 @@
 | TriangleSegmentBarycentricEndpointClosedSideExclusions | proof | - | closed |
 | TriangleSegmentBarycentricSideParameterCounts | proof | - | closed |
 | TriangleSegmentBarycentricSideParameterFiniteness | proof | - | closed |
-| TriangleSegmentBoundaryParityToggle | proof | - | open |
+| TriangleSegmentBoundaryParityToggle | proof | - | closed |
 | TriangleSegmentNoOverlapIntersectionSubsingleton | proof | - | closed |
 | TriangleSegmentParametrizationInjective | proof | - | closed |
 | TwoCirclesIntersectionsAtMostTwo | proof | Two circles meet in at most two points | closed |
@@ -255,4 +257,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 207/250 closed
+**Summary:** 210/252 closed

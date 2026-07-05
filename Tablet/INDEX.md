@@ -219,7 +219,9 @@
 | SumFaceDegrees | lemma | proof | closed | - | - | PlaneFaceData |
 | SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences, PolygonalReplacementForGeometricArcs |
 | TerminalSectorAccess | definition | definition | closed | - | - | PolygonalArc |
+| ThreeCoordinateInsideToOutsideSideCountOdd | helper | proof | closed | - | - | Preamble |
 | ThreeCoordinateOutsideToOutsideSideCountEven | helper | proof | closed | - | - | Preamble |
+| ThreeCoordinateSideEventNonconstantOfFinite | helper | proof | closed | - | - | Preamble |
 | TriangleAffineBasisBarycentricCoordinates | helper | proof | closed | - | - | Preamble |
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | definition | closed | - | - | CyclicCurvePresentation |
 | TriangleBoundaryCyclicIntersectionOccurrenceSet | definition | definition | closed | - | - | CyclicCurvePresentation |
@@ -231,7 +233,7 @@
 | TriangleSegmentBarycentricEndpointClosedSideExclusions | helper | proof | closed | - | - | Preamble |
 | TriangleSegmentBarycentricSideParameterCounts | helper | proof | closed | - | - | TriangleAffineBasisBarycentricCoordinates, TriangleSegmentParametrizationInjective |
 | TriangleSegmentBarycentricSideParameterFiniteness | helper | proof | closed | - | - | TriangleAffineBasisBarycentricCoordinates, TriangleSegmentParametrizationInjective |
-| TriangleSegmentBoundaryParityToggle | helper | proof | open | - | - | AffineInterpolationInteriorZeroParity, Preamble, ThreeCoordinateOutsideToOutsideSideCountEven, TriangleAffineBasisBarycentricCoordinates, TriangleNoncollinearAffineBasis, TriangleSegmentBarycentricBoundaryExclusions, TriangleSegmentBarycentricEndpointClosedSideExclusions, TriangleSegmentBarycentricSideParameterCounts, TriangleSegmentBarycentricSideParameterFiniteness, TriangleSegmentNoOverlapIntersectionSubsingleton, TriangleSegmentParametrizationInjective |
+| TriangleSegmentBoundaryParityToggle | helper | proof | closed | - | - | AffineInterpolationInteriorZeroParity, Preamble, ThreeCoordinateInsideToOutsideSideCountOdd, ThreeCoordinateOutsideToOutsideSideCountEven, ThreeCoordinateSideEventNonconstantOfFinite, TriangleAffineBasisBarycentricCoordinates, TriangleNoncollinearAffineBasis, TriangleSegmentBarycentricBoundaryExclusions, TriangleSegmentBarycentricEndpointClosedSideExclusions, TriangleSegmentBarycentricSideParameterCounts, TriangleSegmentBarycentricSideParameterFiniteness, TriangleSegmentNoOverlapIntersectionSubsingleton, TriangleSegmentParametrizationInjective |
 | TriangleSegmentNoOverlapIntersectionSubsingleton | helper | proof | closed | - | - | Preamble |
 | TriangleSegmentParametrizationInjective | helper | proof | closed | - | - | Preamble |
 | TwoCirclesIntersectionsAtMostTwo | helper | proof | closed | - | Two circles meet in at most two points | Preamble |
@@ -254,4 +256,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 250 nodes | **Closed:** 207 | **Open:** 43
+**Total:** 252 nodes | **Closed:** 210 | **Open:** 42

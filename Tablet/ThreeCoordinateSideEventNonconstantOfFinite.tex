@@ -1,0 +1,32 @@
+\begin{helper}
+Let \(u,v:\{0,1,2\}\to\mathbb R\), and set
+\[
+  L_i(t)=(1-t)u_i+t v_i .
+\]
+For \(i\in\{0,1,2\}\), let
+\[
+  S_i=\{\,t\in(0,1): L_i(t)=0
+       \text{ and }L_j(t)>0\text{ for every }j\ne i\,\}.
+\]
+Assume that each \(S_i\) is finite.  If \(S_i\) is nonempty, then
+\(u_i\ne v_i\).
+\end{helper}
+\begin{proof}
+Suppose, to the contrary, that \(S_i\) contains a parameter \(r\) and that
+\(u_i=v_i\).  Since \(L_i(r)=0\), the affine function \(L_i\) is identically
+zero.
+
+For every \(j\ne i\), the defining property of \(S_i\) gives
+\(L_j(r)>0\).  Each \(L_j\) is continuous, so the set of parameters where
+all these finitely many inequalities \(L_j(t)>0\) hold is an open
+neighborhood of \(r\).  Intersecting with the open interval \((0,1)\), we
+obtain a nonempty open interval \(J\) containing \(r\) such that
+\[
+  J\subseteq (0,1),\qquad L_i(t)=0,\qquad L_j(t)>0\ \text{for all }j\ne i
+\]
+for every \(t\in J\).  Hence \(J\subseteq S_i\).
+
+But a nonempty open interval in \(\mathbb R\) is infinite, contradicting the
+assumption that \(S_i\) is finite.  Therefore \(u_i\ne v_i\) whenever
+\(S_i\) is nonempty.
+\end{proof}
