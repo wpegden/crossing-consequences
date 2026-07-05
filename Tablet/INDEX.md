@@ -11,7 +11,7 @@
 | CircularArcInteriorSphereBranch | helper | proof | closed | - | Interior sphere cut of an injective circular arc | TwoCirclesIntersectionsAtMostTwo |
 | CircularOrderedSamplesBasicChordControls | helper | proof | closed | - | Basic chord controls for ordered samples on one circle | CircleLineNoThreePoints, PolygonalArc |
 | CircularOrderedSamplesNonadjacentChordInteriors | helper | proof | closed | - | Nonadjacent ordered circular chords have disjoint interiors | CircleLineNoThreePoints |
-| ClosedPolygonalPathEvenIntersections | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, CyclicPresentationTriangleGeneralPosition, FinitePolygonalSet, FinitePolygonalSetCyclicCurvePresentation, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity, PolygonalPathMultiplicityCyclicPresentation, SimpleClosedPolygonalCurve, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryEvenIntersections |
+| ClosedPolygonalPathEvenIntersections | lemma | proof | closed | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, CyclicPresentationClosedPathEvenIntersections, CyclicPresentationTriangleGeneralPosition, FinitePolygonalSet, FinitePolygonalSetCyclicCurvePresentation, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity, PolygonalPathMultiplicityCyclicPresentation, SimpleClosedPolygonalCurve, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryEvenIntersections |
 | ComplementComponent | definition | definition | closed | - | - | Preamble |
 | ComponentSegmentInOpenBall | helper | proof | closed | - | - | ComplementComponent |
 | ConnectedEulerFormula | lemma | proof | open | - | - | DeleteNonbridgeMergesFaces, PlaneFaceData, PlaneTreeOneFace |
@@ -23,6 +23,7 @@
 | CurveLocalSideSeparation | definition | definition | closed | - | - | PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | CyclicCurvePresentation | definition | definition | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | CyclicCurvePresentationIntersectionMultiplicity | definition | definition | closed | - | - | CyclicCurvePresentation, PolygonalPath |
+| CyclicPresentationClosedPathEvenIntersections | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, CyclicPresentationTriangleGeneralPosition, PolygonalPathInGeneralPosition, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryEvenIntersections |
 | CyclicPresentationTriangleGeneralPosition | definition | definition | closed | - | - | CyclicCurvePresentation |
 | CyclicToggleWeightSumEven | helper | proof | closed | - | - | Preamble |
 | DartSuccessorPreservesFace | lemma | proof | open | - | - | PlaneFaceData |
@@ -256,4 +257,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 252 nodes | **Closed:** 210 | **Open:** 42
+**Total:** 253 nodes | **Closed:** 211 | **Open:** 42

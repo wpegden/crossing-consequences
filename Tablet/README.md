@@ -13,7 +13,7 @@
 | CircularArcInteriorSphereBranch | proof | Interior sphere cut of an injective circular arc | closed |
 | CircularOrderedSamplesBasicChordControls | proof | Basic chord controls for ordered samples on one circle | closed |
 | CircularOrderedSamplesNonadjacentChordInteriors | proof | Nonadjacent ordered circular chords have disjoint interiors | closed |
-| ClosedPolygonalPathEvenIntersections | proof | - | open |
+| ClosedPolygonalPathEvenIntersections | proof | - | closed |
 | ComplementComponent | definition | - | closed |
 | ComponentSegmentInOpenBall | proof | - | closed |
 | ConnectedEulerFormula | proof | - | open |
@@ -25,6 +25,7 @@
 | CurveLocalSideSeparation | definition | - | closed |
 | CyclicCurvePresentation | definition | - | closed |
 | CyclicCurvePresentationIntersectionMultiplicity | definition | - | closed |
+| CyclicPresentationClosedPathEvenIntersections | proof | - | open |
 | CyclicPresentationTriangleGeneralPosition | definition | - | closed |
 | CyclicToggleWeightSumEven | proof | - | closed |
 | DartSuccessorPreservesFace | proof | - | open |
@@ -257,4 +258,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 210/252 closed
+**Summary:** 211/253 closed

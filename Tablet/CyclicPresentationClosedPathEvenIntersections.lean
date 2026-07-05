@@ -1,0 +1,20 @@
+import Tablet.CyclicCurvePresentation
+import Tablet.CyclicCurvePresentationIntersectionMultiplicity
+import Tablet.CyclicPresentationTriangleGeneralPosition
+import Tablet.PolygonalPathInGeneralPosition
+import Tablet.TriangleBoundaryCyclicIntersectionMultiplicity
+import Tablet.TriangleBoundaryEvenIntersections
+
+open Classical
+noncomputable section
+
+-- [TABLET NODE: CyclicPresentationClosedPathEvenIntersections]
+lemma CyclicPresentationClosedPathEvenIntersections
+    (J : SimpleClosedPolygonalCurve) (Γ : PolygonalPath)
+    (K : FinitePolygonalSet)
+    (hΓ : Γ.source = Γ.target)
+    (hgp : PolygonalPathInGeneralPosition Γ K)
+    (R : CyclicCurvePresentation J K) :
+    Even (CyclicCurvePresentationIntersectionMultiplicity Γ R) := by
+-- BODY
+  sorry

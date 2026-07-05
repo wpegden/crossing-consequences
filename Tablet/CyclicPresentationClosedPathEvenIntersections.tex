@@ -1,0 +1,109 @@
+\begin{lemma}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite
+polygonal presentation, and let \(R\) be a cyclic presentation of \(J\)
+refined by \(K\).  If the polygonal path \(\Gamma\) is closed and is in
+general position with \(K\), then the occurrence multiplicity
+\[
+  N(\Gamma,R)
+\]
+from \(\noderef{CyclicCurvePresentationIntersectionMultiplicity}\) is even.
+\end{lemma}
+\begin{proof}
+Write the vertices of \(\Gamma\), in their listed order from
+\(\noderef{PolygonalPath}\), as \(v_0,\ldots,v_\ell\).  The hypothesis
+\(\Gamma.source=\Gamma.target\), together with the head and last-vertex
+fields of \(\noderef{PolygonalPath}\), says that this list is closed at its
+ends.  Delete from this cyclic list every zero-length occurrence
+\([v_i,v_{i+1}]\) with \(v_i=v_{i+1}\).  This deletion does not change
+\(N(\Gamma,R)\): in the definition
+\(\noderef{CyclicCurvePresentationIntersectionMultiplicity}\) exactly such
+an occurrence contributes the explicit zero summand, and every nonzero
+occurrence is kept with its original occurrence multiplicity.  If no
+nonzero occurrence remains, every summand is zero, so \(N(\Gamma,R)=0\) and
+the result is immediate.  We may therefore write the remaining closed cyclic
+list as
+\[
+  a_0,a_1,\ldots,a_m=a_0
+\]
+with every side \([a_i,a_{i+1}]\) nondegenerate; repeated geometric vertices
+are kept as repeated occurrences.
+
+Choose a point \(z\) outside the finite union of forbidden points and lines
+determined by this cyclic list and by the finitely many successor segments
+of \(R\).  The forbidden set contains the carrier lines of all successor
+segments of \(R\), the lines through each nonzero path side
+\([a_i,a_{i+1}]\), the lines through each \(a_i\) and each cyclic vertex of
+R, and the lines through each \(a_i\) parallel to each successor segment of
+\(R\).  It also contains the finitely many listed vertices themselves.  A
+finite union of points and lines cannot be the whole plane, so such a point
+\(z\) exists.  Because \(J.carrier\) is the finite union of the successor
+segments of \(R\) by \(\noderef{CyclicCurvePresentation}\), avoiding all
+successor carrier lines gives \(z\notin J.carrier\).  Avoiding the line of
+each nonzero side makes every triangle
+\[
+  T_i=\triangle(z,a_i,a_{i+1})
+\]
+nondegenerate.
+
+For each \(i\), the cyclic presentation \(R\) is in general position with
+the boundary of \(T_i\) in the sense of
+\(\noderef{CyclicPresentationTriangleGeneralPosition}\).  We check the
+conditions.  The side \([a_i,a_{i+1}]\) is a side occurrence of
+\(\Gamma\), so \(\noderef{PolygonalPathInGeneralPosition}\) says that no
+listed point of \(K\) lies on it, that no nondegenerate piece of it overlaps
+a listed segment of \(K\), and that every relative-interior meeting with a
+listed segment of \(K\) is transverse.  The vertex set of \(R\) is
+\(K.points\), and each successor segment of \(R\) is contained in a listed
+segment of \(K\), by \(\noderef{CyclicCurvePresentation}\); hence the same
+avoidance, no-overlap, and transversality conclusions hold for the
+successor segments of \(R\) against the side \([a_i,a_{i+1}]\).  The two
+radial sides \([z,a_i]\) and \([a_{i+1},z]\) avoid cyclic vertices because
+\(z\) was not chosen on a line through the relevant path vertex and a cyclic
+vertex.  They have no nondegenerate overlap with a successor segment, and
+all their relative-interior intersections with successor segments are
+transverse, because \(z\) was not chosen on a line through the relevant path
+vertex parallel to that successor segment.  Finally,
+\(\noderef{PolygonalPathInGeneralPosition}\) puts every path vertex outside
+\(K.carrier\), the field \(R.finite\_set\_carrier\_eq\) identifies
+\(K.carrier\) with \(J.carrier\), and the choice of \(z\) gives
+\(z\notin J.carrier\).  The finiteness clause follows because each side of
+\(T_i\) meets each finitely many successor segment of \(R\) in a finite set:
+overlaps have just been excluded, and two non-overlapping straight segments
+meet in at most one point.
+
+The hypotheses of \(\noderef{TriangleBoundaryEvenIntersections}\) are
+therefore satisfied for \(R,z,a_i,a_{i+1}\).  Thus each triangle-boundary
+quantity
+\[
+  M_i:=N(R,\partial T_i)
+\]
+defined by \(\noderef{TriangleBoundaryCyclicIntersectionMultiplicity}\) is
+even.  Sum these equalities modulo \(2\) over all retained side occurrences
+of \(\Gamma\).  By the definition
+\(\noderef{TriangleBoundaryCyclicIntersectionMultiplicity}\), \(M_i\) is the
+sum over successor segments of \(R\) of the three side contributions from
+\([z,a_i]\), \([a_i,a_{i+1}]\), and \([a_{i+1},z]\).
+
+The radial terms cancel in pairs.  For the vertex occurrence \(a_i\), the
+side \([a_i,z]\) occurs as the third side of \(T_{i-1}\), while the same
+geometric side \([z,a_i]\) occurs as the first side of \(T_i\).  Relative
+interiors of straight segments are independent of orientation, so for each
+successor segment of \(R\) the two corresponding
+\(\texttt{Set.ncard}\) summands are identical.  They therefore contribute
+twice the same integer modulo \(2\).  If the same geometric point occurs
+several times in the closed path, the cancellation is still by occurrence:
+each occurrence has its own incoming and outgoing radial side in the cyclic
+list.
+
+After all radial terms are removed modulo \(2\), the only remaining terms
+are the contributions from the retained nonzero side occurrences
+\([a_i,a_{i+1}]\).  These terms are exactly the nonzero summands in
+\(\noderef{CyclicCurvePresentationIntersectionMultiplicity}\), with the
+same successor-segment occurrence count and the same relative-interior
+intersection sets.  The deleted zero-length occurrences contribute zero in
+that definition, so adding them back does not change the sum.  Hence
+\[
+  N(\Gamma,R)\equiv \sum_i M_i \equiv 0 \pmod 2 .
+\]
+Therefore \(N(\Gamma,R)\) is even.
+\end{proof}

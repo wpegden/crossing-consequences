@@ -7,6 +7,7 @@ import Tablet.CyclicCurvePresentationIntersectionMultiplicity
 import Tablet.CyclicPresentationTriangleGeneralPosition
 import Tablet.FinitePolygonalSetCyclicCurvePresentation
 import Tablet.PolygonalPathMultiplicityCyclicPresentation
+import Tablet.CyclicPresentationClosedPathEvenIntersections
 import Tablet.TriangleBoundaryCyclicIntersectionMultiplicity
 import Tablet.TriangleBoundaryEvenIntersections
 
@@ -22,4 +23,6 @@ lemma ClosedPolygonalPathEvenIntersections
     (hgp : PolygonalPathInGeneralPosition Γ K) :
     Even (PolygonalPathIntersectionMultiplicity Γ K) := by
 -- BODY
-  sorry
+  obtain ⟨R⟩ := FinitePolygonalSetCyclicCurvePresentation J K hKJ
+  rw [PolygonalPathMultiplicityCyclicPresentation J Γ K hKJ hgp R]
+  exact CyclicPresentationClosedPathEvenIntersections J Γ K hΓ hgp R
