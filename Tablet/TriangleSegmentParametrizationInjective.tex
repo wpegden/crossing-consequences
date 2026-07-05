@@ -1,0 +1,22 @@
+\begin{helper}
+Let \(x,y\in\mathbb R^2\) with \(x\ne y\).  The affine parametrization
+\[
+  \gamma(t)=(1-t)x+t y
+\]
+is injective on the parameter interval \([0,1]\).  Moreover, its restriction
+to the open interval \((0,1)\) is a bijection from \((0,1)\) onto the relative
+interior \(\relint[x,y]\) of the segment from \(x\) to \(y\).
+\end{helper}
+\begin{proof}
+For any real parameters \(s,t\), the equality \(\gamma(s)=\gamma(t)\) implies
+\((s-t)(y-x)=0\).  Since \(x\ne y\), the vector \(y-x\) is nonzero, and hence
+\(s=t\).  Therefore the same map is injective after restricting its domain to
+the subtype \([0,1]\).
+
+By the definition of the relative open segment, a point lies in
+\(\relint[x,y]\) exactly when it is \(\gamma(t)\) for some \(t\) with
+\(0<t<1\).  Thus \(\gamma\) maps \((0,1)\) into \(\relint[x,y]\), and every
+point of \(\relint[x,y]\) has such a parameter.  The injectivity just proved
+shows that this parameter is unique, so the restriction of \(\gamma\) to
+\((0,1)\) is bijective onto \(\relint[x,y]\).
+\end{proof}

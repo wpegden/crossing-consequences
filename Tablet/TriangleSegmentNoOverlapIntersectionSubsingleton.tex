@@ -1,0 +1,21 @@
+\begin{helper}
+Let \(x,y,u,v\in\mathbb R^2\).  Suppose that no nondegenerate closed segment is
+contained in the closed intersection \([x,y]\cap[u,v]\).  Then
+\([x,y]\cap[u,v]\) has at most one point.  Consequently
+\(\relint[x,y]\cap\relint[u,v]\) is finite.
+\end{helper}
+\begin{proof}
+Assume that \(p\) and \(q\) are two points of \([x,y]\cap[u,v]\).  If
+\(p\ne q\), then the convexity of the closed segment \([x,y]\) puts every
+point of the closed segment \([p,q]\) in \([x,y]\), and the convexity of
+\([u,v]\) puts every point of \([p,q]\) in \([u,v]\).  Hence
+\([p,q]\subset [x,y]\cap[u,v]\), contradicting the hypothesis that no
+nondegenerate closed segment is contained in this intersection.  Therefore
+any two points of \([x,y]\cap[u,v]\) are equal, so the closed intersection has
+at most one point.
+
+The relative-open intersection
+\(\relint[x,y]\cap\relint[u,v]\) is a subset of
+\([x,y]\cap[u,v]\).  A subset of a set with at most one point is finite, and
+therefore \(\relint[x,y]\cap\relint[u,v]\) is finite.
+\end{proof}

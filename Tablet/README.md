@@ -225,6 +225,8 @@
 | TriangleBoundaryMultiplicityEqualsOccurrenceNcard | proof | - | closed |
 | TriangleBoundaryOccurrenceSetEvenByIntervals | proof | - | closed |
 | TriangleSegmentBoundaryParityToggle | proof | - | open |
+| TriangleSegmentNoOverlapIntersectionSubsingleton | proof | - | closed |
+| TriangleSegmentParametrizationInjective | proof | - | closed |
 | TwoCirclesIntersectionsAtMostTwo | proof | Two circles meet in at most two points | closed |
 | UnitCircle | definition | - | closed |
 | UnitCircleCyclicAngleArcRealization | proof | - | closed |
@@ -245,4 +247,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 197/240 closed
+**Summary:** 199/242 closed
