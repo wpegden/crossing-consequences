@@ -1,0 +1,17 @@
+\begin{helper}
+Let \(C\) be a complement component of \(U^c\).  If \(y\in C\), \(z\in
+B(y,r)\), and \(B(y,r)\subseteq U\), then the straight segment \([y,z]\) is
+contained in \(C\).
+\end{helper}
+\begin{proof}
+By \(\noderef{ComplementComponent}\), \(C\) is a maximal connected subset of
+\((U^c)^c=U\).  Since \(z\in B(y,r)\), the radius \(r\) is positive, so the
+center \(y\) also lies in \(B(y,r)\).  Balls in Euclidean space are convex, so
+the segment \([y,z]\) is contained in \(B(y,r)\), and hence in \(U\).
+
+The segment \([y,z]\) is connected because it is convex and nonempty.  It meets
+\(C\) at \(y\).  Therefore \(C\cup [y,z]\) is connected.  This union is a
+nonempty connected subset of \(U\) which contains \(C\).  The maximality clause
+in \(\noderef{ComplementComponent}\) forces \(C\cup [y,z]\subseteq C\), and
+therefore \([y,z]\subseteq C\).
+\end{proof}

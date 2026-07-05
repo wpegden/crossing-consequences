@@ -14,6 +14,7 @@
 | CircularOrderedSamplesNonadjacentChordInteriors | proof | Nonadjacent ordered circular chords have disjoint interiors | closed |
 | ClosedPolygonalPathEvenIntersections | proof | - | open |
 | ComplementComponent | definition | - | closed |
+| ComponentSegmentInOpenBall | proof | - | closed |
 | ConnectedEulerFormula | proof | - | open |
 | ConnectedPlanarEdgeBound | proof | - | open |
 | CrossingInjectionIntoBranchPairs | proof | Counting crossings by injected branch pairs | closed |
@@ -121,9 +122,12 @@
 | PolygonalArcVertexMemCarrier | proof | Vertices lie in the carrier of a polygonal arc | closed |
 | PolygonalJordanSeparation | proof | - | open |
 | PolygonalPath | definition | - | closed |
+| PolygonalPathConstant | proof | - | closed |
+| PolygonalPathExtendSegment | proof | - | closed |
 | PolygonalPathInGeneralPosition | definition | - | closed |
 | PolygonalPathIntersectionMultiplicity | definition | - | closed |
 | PolygonalPathMultiplicityCyclicPresentation | proof | - | open |
+| PolygonalPathSegment | proof | - | closed |
 | PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | open |
 | PolygonalReplacementBoundaryPointData | definition | - | closed |
 | PolygonalReplacementBoundaryPointDataExists | proof | Finite control-boundary points on the original arcs | closed |
@@ -236,4 +240,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 187/231 closed
+**Summary:** 191/235 closed

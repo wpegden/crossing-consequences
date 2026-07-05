@@ -12,6 +12,7 @@
 | CircularOrderedSamplesNonadjacentChordInteriors | helper | proof | closed | - | Nonadjacent ordered circular chords have disjoint interiors | CircleLineNoThreePoints |
 | ClosedPolygonalPathEvenIntersections | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, CyclicPresentationTriangleGeneralPosition, FinitePolygonalSet, FinitePolygonalSetCyclicCurvePresentation, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity, PolygonalPathMultiplicityCyclicPresentation, SimpleClosedPolygonalCurve, TriangleBoundaryCyclicIntersectionMultiplicity, TriangleBoundaryEvenIntersections |
 | ComplementComponent | definition | definition | closed | - | - | Preamble |
+| ComponentSegmentInOpenBall | helper | proof | closed | - | - | ComplementComponent |
 | ConnectedEulerFormula | lemma | proof | open | - | - | DeleteNonbridgeMergesFaces, PlaneFaceData, PlaneTreeOneFace |
 | ConnectedPlanarEdgeBound | lemma | proof | open | - | - | ConnectedEulerFormula, FaceDegreeLowerBound, PlaneFaceData, PlaneFaceDataExists, SumFaceDegrees |
 | CrossingInjectionIntoBranchPairs | helper | proof | closed | - | Counting crossings by injected branch pairs | GeometricArcDrawing |
@@ -90,7 +91,7 @@
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
 | LocalSubdivisionWindowControl | helper | proof | closed | - | - | PolygonalPath |
 | NoAdjacentMinimalDrawing | lemma | proof | open | - | - | BigonReroute, CrossingNumber, CrossingNumberAttained, OrdinaryPolygonalDrawing, TerminalSectorAccess |
-| OpenConnectedComponentPolygonallyConnected | lemma | proof | open | - | - | ComplementComponent, PolygonalPath, PolygonallyPathConnected |
+| OpenConnectedComponentPolygonallyConnected | lemma | proof | open | - | - | ComplementComponent, ComponentSegmentInOpenBall, PolygonalPath, PolygonalPathConstant, PolygonalPathExtendSegment, PolygonalPathSegment, PolygonallyPathConnected |
 | OrdinaryDrawingImage | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingImageCompact | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryDrawingImageComplementOpen | lemma | proof | open | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
@@ -119,9 +120,12 @@
 | PolygonalArcVertexMemCarrier | lemma | proof | closed | - | Vertices lie in the carrier of a polygonal arc | PolygonalArc |
 | PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
 | PolygonalPath | definition | definition | closed | - | - | Preamble |
+| PolygonalPathConstant | helper | proof | closed | - | - | PolygonalPath |
+| PolygonalPathExtendSegment | helper | proof | closed | - | - | PolygonalPath |
 | PolygonalPathInGeneralPosition | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
 | PolygonalPathIntersectionMultiplicity | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
 | PolygonalPathMultiplicityCyclicPresentation | lemma | proof | open | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity |
+| PolygonalPathSegment | helper | proof | closed | - | - | PolygonalPath |
 | PolygonalPathToPolygonalArc | lemma | proof | open | - | Simple subarc of a polygonal path | PolygonalArc, PolygonalPath |
 | PolygonalReplacementBoundaryPointData | definition | definition | closed | - | - | PolygonalReplacementControlDiskData |
 | PolygonalReplacementBoundaryPointDataExists | helper | proof | closed | - | Finite control-boundary points on the original arcs | PolygonalReplacementBoundaryPointData |
@@ -235,4 +239,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 231 nodes | **Closed:** 187 | **Open:** 44
+**Total:** 235 nodes | **Closed:** 191 | **Open:** 44

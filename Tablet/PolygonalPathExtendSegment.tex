@@ -1,0 +1,19 @@
+\begin{helper}
+Let \(S\subseteq\mathbb R^2\), let \(\gamma\) be a polygonal path whose
+carrier is contained in \(S\), and let \(z\in\mathbb R^2\).  If the straight
+segment from the target of \(\gamma\) to \(z\) is contained in \(S\), then
+there is a polygonal path with the same source as \(\gamma\), target \(z\), and
+carrier contained in \(S\).
+\end{helper}
+\begin{proof}
+Use the representation of \(\noderef{PolygonalPath}\).  Append the new vertex
+\(z\) to the vertex list of \(\gamma\).  The resulting list is still nonempty,
+has the same first vertex as \(\gamma\), and has last vertex \(z\).  Every old
+consecutive pair of vertices contributes one of the old segments of
+\(\gamma\), hence lies in the old carrier and therefore in \(S\).  The only new
+consecutive pair is the old last vertex, which is the target of \(\gamma\),
+followed by \(z\); by hypothesis its segment is contained in \(S\).  The
+endpoint contribution is also contained in \(S\): the source lies in the old
+carrier, and \(z\) lies in the new final segment.  Thus the carrier of the
+appended polygonal path is contained in \(S\).
+\end{proof}

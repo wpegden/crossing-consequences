@@ -1,0 +1,13 @@
+\begin{helper}
+For any two points \(p,q\in\mathbb R^2\), there is a polygonal path from
+\(p\) to \(q\) whose carrier is the straight segment \([p,q]\).
+\end{helper}
+\begin{proof}
+Take the two-vertex list \([p,q]\) in the representation of
+\(\noderef{PolygonalPath}\).  Its first vertex is \(p\) and its last vertex is
+\(q\).  The only consecutive pair of vertices is the pair in positions \(0\)
+and \(1\), so the segment part of the carrier is exactly the segment
+\([p,q]\).  The endpoint set \(\{p,q\}\) is contained in this same segment,
+because a segment contains both endpoints.  Hence the carrier is precisely
+\([p,q]\).
+\end{proof}

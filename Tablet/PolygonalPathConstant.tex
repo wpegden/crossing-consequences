@@ -1,0 +1,11 @@
+\begin{helper}
+For every point \(p\in\mathbb R^2\), there is a polygonal path whose source
+and target are both \(p\), and whose carrier is the singleton \(\{p\}\).
+\end{helper}
+\begin{proof}
+Use the one-vertex list \([p]\) in the polygonal path representation of
+\(\noderef{PolygonalPath}\).  The first and last vertices of this nonempty list
+are both \(p\).  Since there are no consecutive pairs of distinct list
+positions, the union of listed segments is empty, and the carrier prescribed by
+the definition is just the endpoint set \(\{p,p\}=\{p\}\).
+\end{proof}
