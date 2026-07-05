@@ -205,7 +205,7 @@
 | ScreenedVertexListPolygonalPath | proof | Screened vertex-list polygonal path | closed |
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | closed |
 | SimpleClosedPolygonalCurve | definition | - | closed |
-| SimpleClosedPolygonalCurveComplementOpen | proof | - | open |
+| SimpleClosedPolygonalCurveComplementOpen | proof | - | closed |
 | SingleVertexPolygonalScreening | proof | Single moving-vertex screening | closed |
 | SingletonPathInGeneralPosition | proof | - | closed |
 | StraightSegmentEndpointSphereBranch | proof | Endpoint sphere cut of a straight segment | closed |
@@ -236,4 +236,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 186/231 closed
+**Summary:** 187/231 closed
