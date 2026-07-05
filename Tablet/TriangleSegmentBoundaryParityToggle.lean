@@ -3,6 +3,7 @@ import Tablet.AffineInterpolationInteriorZeroParity
 import Tablet.Preamble
 import Tablet.TriangleAffineBasisBarycentricCoordinates
 import Tablet.TriangleNoncollinearAffineBasis
+import Tablet.TriangleSegmentBarycentricBoundaryExclusions
 import Tablet.TriangleSegmentBarycentricSideParameterCounts
 import Tablet.TriangleSegmentNoOverlapIntersectionSubsingleton
 import Tablet.TriangleSegmentParametrizationInjective
@@ -147,4 +148,22 @@ lemma TriangleSegmentBoundaryParityToggle
             β.coord 1 (AffineMap.lineMap x y t) = 0 ∧
             0 < β.coord 2 (AffineMap.lineMap x y t)} := by
     simpa [hβz, hβa, hβb] using hparamCounts.2.2
+  have hxOffβ :
+      x ∉ segment ℝ (β 0) (β 1) ∧
+        x ∉ segment ℝ (β 1) (β 2) ∧
+          x ∉ segment ℝ (β 2) (β 0) := by
+    simpa [hβz, hβa, hβb] using hxOff
+  have hyOffβ :
+      y ∉ segment ℝ (β 0) (β 1) ∧
+        y ∉ segment ℝ (β 1) (β 2) ∧
+          y ∉ segment ℝ (β 2) (β 0) := by
+    simpa [hβz, hβa, hβb] using hyOff
+  have hboundaryExclusions :=
+    TriangleSegmentBarycentricBoundaryExclusions β x y hxOffβ hyOffβ
+      (by simpa [hβz] using hzMiss)
+      (by simpa [hβa] using haMiss)
+      (by simpa [hβb] using hbMiss)
+  have hxSideEndpointExclusions := hboundaryExclusions.1
+  have hySideEndpointExclusions := hboundaryExclusions.2.1
+  have hvertexParameterExclusions := hboundaryExclusions.2.2
   sorry

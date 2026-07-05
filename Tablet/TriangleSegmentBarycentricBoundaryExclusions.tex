@@ -1,0 +1,42 @@
+\begin{helper}
+Let \(\beta\) be an affine basis with vertices
+\(\beta_0,\beta_1,\beta_2\), and write \(\beta_i^\ast\) for the
+\(i\)-th barycentric coordinate.  Let \(x,y\in\mathbb R^2\).  Assume that
+neither \(x\) nor \(y\) lies on any of the three closed sides
+\([\beta_0,\beta_1]\), \([\beta_1,\beta_2]\), \([\beta_2,\beta_0]\), and
+assume that none of the vertices \(\beta_0,\beta_1,\beta_2\) lies on the
+closed segment \([x,y]\).  Then:
+\[
+\begin{gathered}
+\neg(\beta_0^\ast(x)>0,\ \beta_1^\ast(x)>0,\ \beta_2^\ast(x)=0),\quad
+\neg(\beta_0^\ast(x)=0,\ \beta_1^\ast(x)>0,\ \beta_2^\ast(x)>0),\\
+\neg(\beta_0^\ast(x)>0,\ \beta_1^\ast(x)=0,\ \beta_2^\ast(x)>0),
+\end{gathered}
+\]
+and the same three exclusions hold with \(y\) in place of \(x\).  Moreover,
+for every \(t\in(0,1)\), with \(\gamma(t)=(1-t)x+t y\), no two barycentric
+coordinates of \(\gamma(t)\) vanish simultaneously:
+\[
+\neg(\beta_1^\ast(\gamma(t))=0=\beta_2^\ast(\gamma(t))),\quad
+\neg(\beta_0^\ast(\gamma(t))=0=\beta_2^\ast(\gamma(t))),\quad
+\neg(\beta_0^\ast(\gamma(t))=0=\beta_1^\ast(\gamma(t))).
+\]
+\end{helper}
+\begin{proof}
+By \(\noderef{TriangleAffineBasisBarycentricCoordinates}\), a point with the
+first two barycentric coordinates positive and the third equal to zero lies
+on \(\relint[\beta_0,\beta_1]\); similarly, the other two displayed
+one-zero-and-two-positive conditions describe the other two open sides.
+Each open side is contained in the corresponding closed side.  Since \(x\)
+and \(y\) are assumed to lie on none of the closed sides, all six endpoint
+exclusions follow.
+
+Now let \(t\in(0,1)\) and put \(\gamma(t)=(1-t)x+t y\).  Then
+\(\gamma(t)\in[x,y]\).  If, for example,
+\(\beta_1^\ast(\gamma(t))=\beta_2^\ast(\gamma(t))=0\), the barycentric
+coordinates sum to \(1\), so \(\beta_0^\ast(\gamma(t))=1\).  The uniqueness
+of barycentric coordinates therefore gives \(\gamma(t)=\beta_0\), contrary
+to the hypothesis that \(\beta_0\notin[x,y]\).  The two remaining simultaneous
+vanishing cases give \(\gamma(t)=\beta_1\) and \(\gamma(t)=\beta_2\) in the
+same way, contradicting the corresponding vertex-miss hypotheses.
+\end{proof}

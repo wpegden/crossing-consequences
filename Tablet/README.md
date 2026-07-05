@@ -227,6 +227,7 @@
 | TriangleBoundaryMultiplicityEqualsOccurrenceNcard | proof | - | closed |
 | TriangleBoundaryOccurrenceSetEvenByIntervals | proof | - | closed |
 | TriangleNoncollinearAffineBasis | proof | - | closed |
+| TriangleSegmentBarycentricBoundaryExclusions | proof | - | closed |
 | TriangleSegmentBarycentricSideParameterCounts | proof | - | closed |
 | TriangleSegmentBoundaryParityToggle | proof | - | open |
 | TriangleSegmentNoOverlapIntersectionSubsingleton | proof | - | closed |
@@ -251,4 +252,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 203/246 closed
+**Summary:** 204/247 closed
