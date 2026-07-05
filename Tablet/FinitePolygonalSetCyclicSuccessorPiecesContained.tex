@@ -1,0 +1,68 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set with \(K.carrier=J.carrier\), and let
+\(D\) be a \(\noderef{FinitePolygonalSetCyclicTraversalCuts}\) datum.  Then
+the closed successor pieces of \(D\) are straight pieces:
+\[
+  J.carrier
+    =\bigcup_{x\in K.points} [x,\sigma(x)],
+\]
+and for every listed point \(x\in K.points\), the successor segment
+\([x,\sigma(x)]\) is contained in some listed segment of \(K\).
+\end{helper}
+\begin{proof}
+Let \(A_x\) denote the closed traversal arc from \(x\) to \(\sigma(x)\) in the
+cut datum \(D\).  By \(\noderef{FinitePolygonalSetCyclicTraversalCuts}\), the
+relative interior \(A_x^\circ\) contains no listed point of \(K\), the family
+of arcs \(A_x\) covers \(J.carrier\), and each \(A_x\) is a consecutive portion
+of the oriented polygonal traversal of \(J\).
+
+Break \(A_x\) at the old vertices of the polygonal edge arcs of \(J\).  By
+\(\noderef{SimpleClosedPolygonalCurve}\) and \(\noderef{PolygonalArc}\), this
+produces finitely many straight elementary subsegments, consecutive ones
+meeting only at their common endpoint and nonconsecutive ones disjoint.  Every
+point in the relative interior of such an elementary subsegment belongs to
+\(J.carrier=K.carrier\) and is not a listed point of \(K\).  The carrier
+formula in \(\noderef{FinitePolygonalSet}\) therefore places that point on at
+least one listed segment of \(K\).
+
+Fix one elementary subsegment \(E\) inside \(A_x\).  A single listed segment
+of \(K\) covers the relative interior of \(E\).  If two distinct listed
+segments covered two portions of \(E\), then either they would overlap on a
+nondegenerate subinterval of the line segment \(E\), or there would be a first
+transition point of \(E\) lying in both closed listed segments.  In the
+overlap case, the segment-intersection field of
+\(\noderef{FinitePolygonalSet}\) would force every point of a nondegenerate
+interval to be a listed point of \(K\), impossible because \(K.points\) is
+finite and \(A_x^\circ\) has no listed points.  In the transition case the
+same field would force the transition point to be listed, again contradicting
+the absence of listed points from \(A_x^\circ\).  Hence the relative interior
+of \(E\), and therefore \(E\) itself by closedness, is contained in one listed
+segment of \(K\).
+
+The listed segment cannot change when moving from one elementary subsegment
+of \(A_x\) to the next.  If two consecutive elementary subsegments met at an
+old traversal vertex \(b\) and were contained in distinct listed segments
+\(s\) and \(t\), then \(b\in s\cap t\).  Since \(s\ne t\), the
+intersection-listing field of \(\noderef{FinitePolygonalSet}\) would put
+\(b\in K.points\), contradicting that \(b\) lies in \(A_x^\circ\).  Thus all
+elementary subsegments of \(A_x\) lie in one listed segment \(s\) of \(K\), and
+the endpoints \(x\) and \(\sigma(x)\) lie in \(s\) by closedness.
+
+Because \(s\) is a straight segment, \(A_x\) cannot contain an unlisted
+non-collinear bend.  A non-collinear bend would require either one straight
+listed segment \(s\) to contain two non-collinear small subsegments, which is
+impossible, or two distinct listed segments to meet at the bend, in which case
+\(\noderef{FinitePolygonalSet}\) would make the bend a listed point of
+\(K\).  Collinear old vertices merely subdivide the same straight interval.
+Consequently \(A_x\) is exactly the straight segment \([x,\sigma(x)]\), and
+this segment is contained in the listed segment \(s\) just found.
+
+Since the arcs \(A_x\) cover \(J.carrier\) by
+\(\noderef{FinitePolygonalSetCyclicTraversalCuts}\), replacing each \(A_x\) by
+the equal straight segment \([x,\sigma(x)]\) gives
+\[
+  J.carrier=\bigcup_{x\in K.points}[x,\sigma(x)].
+\]
+The containment in a listed segment of \(K\) was proved for each \(x\).
+\end{proof}

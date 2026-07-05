@@ -1,0 +1,24 @@
+\begin{definition}
+Let \(J\) be a simple closed polygonal curve and let \(K\) be a finite
+polygonal set.  A cyclic traversal cut datum for \((J,K)\) consists of:
+a successor permutation \(\sigma\) of the listed points \(K.points\); for
+each listed point \(x\), a closed oriented subarc \(A_x\subseteq J.carrier\)
+and its relative interior \(A_x^\circ\); and the following properties.
+
+The successor is a single cycle and has no fixed geometric point:
+for any listed points \(x,y\) some iterate of \(\sigma\) carries \(x\) to
+\(y\), and \(x\ne\sigma(x)\) for every \(x\).  The arc \(A_x\) contains its
+initial endpoint \(x\) and terminal endpoint \(\sigma(x)\), lies in
+\(J.carrier\), and the family of arcs covers \(J.carrier\).  Its relative
+interior is
+\[
+  A_x^\circ=A_x\setminus\{x,\sigma(x)\}.
+\]
+No listed point of \(K\) lies in any \(A_x^\circ\), and distinct indexed
+relative interiors are disjoint.
+
+Thus the datum records the result of walking once around the oriented
+polygonal traversal of \(J\) and cutting that traversal at the listed points
+of \(K\), before proving that the cut arcs are straight subsegments of the
+listed segments of \(K\).
+\end{definition}

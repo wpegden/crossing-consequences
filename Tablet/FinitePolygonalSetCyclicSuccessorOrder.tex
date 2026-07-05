@@ -1,0 +1,60 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set, and suppose \(K.carrier=J.carrier\).  Then there is a
+\(\noderef{FinitePolygonalSetCyclicTraversalCuts}\) datum for \((J,K)\).
+Equivalently, the listed points of \(K\) admit the cyclic successor order
+obtained by walking once around the oriented edge-arc traversal of \(J\) and
+cutting each polygonal arc at the ordered listed points lying on it.
+\end{helper}
+\begin{proof}
+By \(\noderef{SimpleClosedPolygonalCurve}\), the edge arcs of \(J\) form a
+finite nonempty cyclic family.  Choose one listed edge arc and follow the
+successor permutation of \(J.edgeArcs\).  The single-cycle field of
+\(\noderef{SimpleClosedPolygonalCurve}\) says that every listed edge arc is
+met by this walk before the first return to the chosen edge arc, and no edge
+arc is repeated before that return.  The adjacent-endpoint field identifies
+the terminal point of each edge arc with the initial point of the next one, so
+the resulting finite list is a closed oriented traversal of \(J.carrier\).
+The carrier field of \(\noderef{SimpleClosedPolygonalCurve}\) says that the
+union of the carriers of these listed edge arcs is exactly \(J.carrier\).
+
+Each edge arc is a polygonal arc in the sense of \(\noderef{PolygonalArc}\).
+Its vertex list is finite, starts at its source, ends at its target, and its
+carrier is the union of its consecutive straight pieces.  The nodup and
+intersection fields of \(\noderef{PolygonalArc}\) give a linear order along
+that arc: consecutive pieces meet only at their shared endpoint, and
+nonconsecutive pieces are disjoint.  The vertex-avoidance field prevents an
+old vertex from appearing in the relative interior of a nonincident piece.
+Together with the adjacent-intersection and nonadjacent-disjoint fields of
+\(\noderef{SimpleClosedPolygonalCurve}\), this gives a single cyclic
+one-dimensional traversal of \(J.carrier\) with no branch point.
+
+The equality \(K.carrier=J.carrier\) and the carrier formula in
+\(\noderef{FinitePolygonalSet}\) put every listed point of \(K\) on this
+oriented traversal.  The point set \(K.points\) has at least two elements by
+\(\noderef{FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo}\), so the
+successor to a listed point can be chosen as the next listed point encountered
+after it while walking in the positive direction.  If a listed point is an old
+edge-arc endpoint, it is inserted once at that cyclic vertex; if it lies in
+the relative interior of an old straight piece, that piece is cut at the
+point.  Because \(K.points\) is finite, only finitely many cuts are made.
+
+The successor just defined is a permutation of \(K.points\): each listed point
+has exactly one next listed point and exactly one previous listed point along
+the cyclic traversal.  Since the traversal is connected and cyclic, iterating
+the successor from any listed point visits all listed points before returning
+to the start.  Thus the successor is a single cycle.  The two-point lower
+bound also gives \(x\ne\sigma(x)\) for every listed point \(x\).
+
+For each listed point \(x\), let \(A_x\) be the closed portion of the oriented
+traversal from \(x\) to \(\sigma(x)\), and let \(A_x^\circ\) be the same
+portion with its two endpoints removed.  These arcs lie in \(J.carrier\);
+their closed union is \(J.carrier\), because they partition one full traversal
+between consecutive listed points; \(A_x\) contains \(x\) and \(\sigma(x)\);
+and \(A_x^\circ=A_x\setminus\{x,\sigma(x)\}\) by definition.  No listed point
+lies in any \(A_x^\circ\), since \(\sigma(x)\) was chosen to be the next
+listed point after \(x\).  Distinct relative interiors are disjoint because
+the underlying traversal has no branch point and the cuts occur at every
+listed point.  These data and properties are exactly a
+\(\noderef{FinitePolygonalSetCyclicTraversalCuts}\) datum.
+\end{proof}

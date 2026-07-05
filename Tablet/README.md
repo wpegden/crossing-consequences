@@ -82,7 +82,12 @@
 | FinitePolygonalSet | definition | - | closed |
 | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo | proof | - | closed |
 | FinitePolygonalSetComplementComponents | proof | - | open |
-| FinitePolygonalSetCyclicCurvePresentation | proof | - | open |
+| FinitePolygonalSetCyclicCurvePresentation | proof | - | closed |
+| FinitePolygonalSetCyclicSuccessorOrder | proof | - | open |
+| FinitePolygonalSetCyclicSuccessorPiecesContained | proof | - | open |
+| FinitePolygonalSetCyclicTraversalCuts | definition | - | closed |
+| FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | proof | - | open |
+| FinitePolygonalSetOpenIntersectionPartition | proof | - | open |
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
 | GeometricArcDrawing | definition | - | closed |
@@ -264,4 +269,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 219/259 closed
+**Summary:** 221/264 closed

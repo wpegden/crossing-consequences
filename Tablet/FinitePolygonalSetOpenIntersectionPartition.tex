@@ -1,0 +1,67 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set with \(K.carrier=J.carrier\), and let
+\(D\) be a \(\noderef{FinitePolygonalSetCyclicTraversalCuts}\) datum.  Let
+\((a,b)^\circ\) be an auxiliary open segment which contains no listed point of
+\(K\), and suppose that no listed segment \(s\) of \(K\) has a nondegenerate
+closed subsegment contained in \([a,b]\cap s\).  Then
+\[
+  \sum_{s\in K.segments}
+    \operatorname{ncard}\bigl((a,b)^\circ\cap s^\circ\bigr)
+  =
+  \sum_{x\in K.points}
+    \operatorname{ncard}\bigl((a,b)^\circ\cap (x,\sigma(x))^\circ\bigr).
+\]
+\end{helper}
+\begin{proof}
+The helper \(\noderef{FinitePolygonalSetCyclicSuccessorPiecesContained}\)
+shows that every cyclic successor piece \([x,\sigma(x)]\) lies in a listed
+segment of \(K\).  The helper
+\(\noderef{FinitePolygonalSetListedSegmentsCoveredByCyclicPieces}\) shows the
+converse coverage: each listed segment \(s\) is the union of exactly the
+cyclic successor segments contained in \(s\).
+
+Fix a listed segment \(s\) of \(K\).  Remove the finitely many listed points
+of \(K.points\cap s\) from \(s\).  The remaining relative-open subintervals
+are precisely covered by the relative interiors of cyclic successor pieces
+contained in \(s\).  Indeed, existence is the segment-coverage statement just
+cited, and a point of one such open subinterval is not listed.  If it lay on a
+successor piece contained in a different listed segment \(t\), then it would
+belong to \(s\cap t\), so the intersection-listing field of
+\(\noderef{FinitePolygonalSet}\) would make it a listed point, a contradiction.
+
+The covering is disjoint on relative interiors.  Two distinct successor pieces
+contained in the same listed segment cannot share a point of their relative
+interiors: an interval overlap would give a nondegenerate overlap of two
+successor intervals between consecutive listed cuts, while an isolated
+transition point in both relative interiors would not be a cut point.  Both
+alternatives contradict the cut datum
+\(\noderef{FinitePolygonalSetCyclicTraversalCuts}\), whose relative interiors
+are disjoint and contain no listed point.  If the two successor pieces are
+contained in distinct listed segments, the preceding paragraph and the
+intersection-listing field of \(\noderef{FinitePolygonalSet}\) again force any
+common relative-interior point to be listed, impossible on the auxiliary open
+segment.
+
+Now intersect with the auxiliary open segment \((a,b)^\circ\).  The assumption
+that no listed point of \(K\) lies in \((a,b)^\circ\) removes all subdivision
+endpoints from the count.  The no-overlap hypothesis guarantees finiteness of
+each intersection: if \((a,b)^\circ\cap s^\circ\) contained two points of the
+same listed segment \(s\), then convexity of the two closed line segments
+would put the closed subsegment between those two points inside
+\([a,b]\cap s\), contradicting the hypothesis.  The same finiteness applies
+to every cyclic successor piece because each such piece is contained in a
+listed segment by
+\(\noderef{FinitePolygonalSetCyclicSuccessorPiecesContained}\).
+
+For each listed segment \(s\), the finite set
+\((a,b)^\circ\cap s^\circ\) is therefore the disjoint union of the finite sets
+\((a,b)^\circ\cap (x,\sigma(x))^\circ\) over successor pieces contained in
+\(s\).  Taking ordinary finite cardinalities, which agree with Lean's
+\(\operatorname{Set.ncard}\) for these finite sets, gives equality of the
+cardinality contribution of \(s\) with the sum of the contributions of its
+contained successor pieces.  Finally sum over all listed segments \(s\).  Each
+successor piece is counted exactly once, namely for the listed segment of
+\(K\) that contains it, so the total segment-side sum equals the total
+successor-piece-side sum.
+\end{proof}

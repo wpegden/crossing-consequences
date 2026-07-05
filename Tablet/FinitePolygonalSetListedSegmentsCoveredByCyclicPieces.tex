@@ -1,0 +1,52 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set with \(K.carrier=J.carrier\), and let
+\(D\) be a \(\noderef{FinitePolygonalSetCyclicTraversalCuts}\) datum.  For
+every listed segment \(s=[u,v]\) of \(K\), the closed segment \(s\) is the
+union of exactly those cyclic successor segments \([x,\sigma(x)]\) which are
+contained in \(s\):
+\[
+  [u,v]
+  =
+  \bigcup_{\,[x,\sigma(x)]\subseteq [u,v]\,} [x,\sigma(x)] .
+\]
+\end{helper}
+\begin{proof}
+Fix a listed segment \(s=[u,v]\) of \(K\).  By
+\(\noderef{FinitePolygonalSet}\), its endpoints \(u\) and \(v\) lie in
+\(K.points\), hence are cyclic vertices of the cut datum.  The finite set
+\(K.points\cap s\) cuts the straight segment \(s\) into finitely many closed
+subsegments whose open interiors contain no listed point of \(K\).
+
+First consider a point \(z\in s\) which is not listed in \(K.points\).  Since
+\(z\in s\subseteq K.carrier=J.carrier\), the covering of \(J.carrier\) by
+\(\noderef{FinitePolygonalSetCyclicSuccessorPiecesContained}\) places \(z\) on
+some cyclic successor segment \([x,\sigma(x)]\).  If that successor segment is
+contained in a listed segment \(t\ne s\), then \(z\in s\cap t\).  The
+intersection-listing field of \(\noderef{FinitePolygonalSet}\) would force
+\(z\in K.points\), contradicting the choice of \(z\).  Therefore the successor
+segment containing \(z\) is contained in \(s\).
+
+The same argument applies to every point of every open subinterval of
+\(s\setminus K.points\).  The helper
+\(\noderef{FinitePolygonalSetCyclicSuccessorPiecesContained}\) also says that
+each cyclic successor segment is itself contained in some listed segment of
+\(K\).  Hence a successor segment contributing to one of those open
+subintervals contributes to the displayed union exactly when its containing
+listed segment is \(s\).
+
+It remains only to include the listed points of \(s\).  Let \(w\in K.points\cap
+s\).  If \(w\) lies between two nonlisted subintervals of \(s\), then the
+closed successor pieces covering the adjacent nonlisted points have \(w\) as
+an endpoint, so \(w\) belongs to the displayed union.  If \(w=u\) or \(w=v\),
+the same conclusion follows from the first or last nonempty subinterval of
+the maximal block of the cyclic traversal lying in \(s\).  If a listed point
+of \(s\) is isolated in the finite subdivision, then it is an endpoint of a
+listed segment of \(K\); the traversal entering or leaving that endpoint
+inside \(s\) supplies the adjacent closed successor piece contained in \(s\).
+
+Thus every point of \(s\) lies in the union of the contained cyclic successor
+segments.  The reverse inclusion is immediate from the indexing condition
+\([x,\sigma(x)]\subseteq s\).  Therefore the two closed sets are equal, as
+claimed.
+\end{proof}
