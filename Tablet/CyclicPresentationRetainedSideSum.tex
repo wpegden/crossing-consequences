@@ -1,0 +1,39 @@
+\begin{helper}
+Let \(\Gamma\) be a polygonal path and let \(R\) be a cyclic presentation of
+a simple closed polygonal curve.  Then the cyclic-presentation intersection
+multiplicity \(N(\Gamma,R)\) of
+\(\noderef{CyclicCurvePresentationIntersectionMultiplicity}\) is equal to the
+sum over the retained side indices
+\[
+  i<|\Gamma.\mathrm{vertices}|
+  \quad\text{such that}\quad
+  i+1<|\Gamma.\mathrm{vertices}|
+  \text{ and } \Gamma_i\ne \Gamma_{i+1}.
+\]
+At each retained index \(i\), the summand is the sum over the cyclic vertices
+\(p\) of \(R\) of
+\[
+  \#\bigl((\Gamma_i,\Gamma_{i+1})^\circ
+      \cap (p,R(p))^\circ\bigr),
+\]
+where \(R(p)\) denotes the successor of \(p\) in the cyclic presentation.
+\end{helper}
+\begin{proof}
+Unfold the definition of
+\(\noderef{CyclicCurvePresentationIntersectionMultiplicity}\).  It is a sum
+over all indices \(i\) in the finite range
+\(\{0,\ldots,|\Gamma.\mathrm{vertices}|-1\}\).  For such an index, the
+definition first checks whether \(i+1\) is still a valid vertex index.  If it
+is not valid, the summand is \(0\).  If it is valid, the definition next
+checks whether the adjacent vertices are equal.  When
+\(\Gamma_i=\Gamma_{i+1}\), the summand is again \(0\).  When
+\(\Gamma_i\ne\Gamma_{i+1}\), the summand is exactly the displayed sum over
+cyclic vertices of \(R\).
+
+Filtering the finite range by the condition that \(i+1\) is valid and
+\(\Gamma_i\ne\Gamma_{i+1}\) deletes precisely the two kinds of zero summands
+just described.  The standard finite-sum identity for a filtered finite set
+says that the sum over the filtered range is the same as the original sum in
+which nonretained indices contribute \(0\).  Comparing term by term with the
+unfolded definition gives the claimed equality.
+\end{proof}

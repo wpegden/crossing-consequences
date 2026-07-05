@@ -3,6 +3,7 @@ import Tablet.CyclicCurvePresentationIntersectionMultiplicity
 import Tablet.CyclicFanMiddleSumEven
 import Tablet.CyclicPresentationTriangleFanMiddleSumEven
 import Tablet.CyclicPresentationTriangleGeneralPosition
+import Tablet.CyclicPresentationRetainedSideSum
 import Tablet.PolygonalPathInGeneralPosition
 import Tablet.TriangleBoundaryCyclicIntersectionMultiplicity
 import Tablet.TriangleBoundaryEvenIntersections
@@ -19,4 +20,5 @@ lemma CyclicPresentationClosedPathEvenIntersections
     (R : CyclicCurvePresentation J K) :
     Even (CyclicCurvePresentationIntersectionMultiplicity Γ R) := by
 -- BODY
+  rw [CyclicPresentationRetainedSideSum Γ R]
   sorry
