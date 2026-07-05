@@ -83,6 +83,8 @@
 | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo | proof | - | closed |
 | FinitePolygonalSetComplementComponents | proof | - | open |
 | FinitePolygonalSetCyclicCurvePresentation | proof | - | closed |
+| FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments | proof | - | closed |
+| FinitePolygonalSetCyclicPieceFiniteDeletionDense | proof | - | closed |
 | FinitePolygonalSetCyclicSuccessorOrder | proof | - | open |
 | FinitePolygonalSetCyclicSuccessorPiecesContained | proof | - | open |
 | FinitePolygonalSetCyclicTraversalCuts | definition | - | closed |
@@ -270,4 +272,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 224/265 closed
+**Summary:** 226/267 closed

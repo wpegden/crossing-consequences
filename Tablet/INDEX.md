@@ -81,8 +81,10 @@
 | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo | helper | proof | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | FinitePolygonalSetCyclicCurvePresentation | lemma | proof | closed | - | - | CyclicCurvePresentation, FinitePolygonalSet, FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo, FinitePolygonalSetCyclicSuccessorOrder, FinitePolygonalSetCyclicSuccessorPiecesContained, FinitePolygonalSetListedSegmentsCoveredByCyclicPieces, FinitePolygonalSetOpenIntersectionPartition, PolygonalArc, SimpleClosedPolygonalCurve |
+| FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments | helper | proof | closed | - | - | FinitePolygonalSetCyclicPieceFiniteDeletionDense |
+| FinitePolygonalSetCyclicPieceFiniteDeletionDense | helper | proof | closed | - | - | FinitePolygonalSetCyclicTraversalCuts, SegmentFiniteSetComplementDense |
 | FinitePolygonalSetCyclicSuccessorOrder | helper | proof | open | - | - | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo, FinitePolygonalSetCyclicTraversalCuts |
-| FinitePolygonalSetCyclicSuccessorPiecesContained | helper | proof | open | - | - | FinitePolygonalSetCyclicSuccessorOrder |
+| FinitePolygonalSetCyclicSuccessorPiecesContained | helper | proof | open | - | - | FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments, FinitePolygonalSetCyclicSuccessorOrder |
 | FinitePolygonalSetCyclicTraversalCuts | definition | definition | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | helper | proof | closed | - | - | FinitePolygonalSetCyclicSuccessorPiecesContained, SegmentFiniteSetComplementDense |
 | FinitePolygonalSetOpenIntersectionPartition | helper | proof | closed | - | - | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces |
@@ -269,4 +271,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 265 nodes | **Closed:** 224 | **Open:** 41
+**Total:** 267 nodes | **Closed:** 226 | **Open:** 41

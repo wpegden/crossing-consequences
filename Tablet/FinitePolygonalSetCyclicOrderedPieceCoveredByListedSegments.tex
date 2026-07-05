@@ -1,0 +1,37 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set with \(K.carrier=J.carrier\), and let \(D\) be a cyclic traversal cut
+datum for \((J,K)\).  Fix a listed point \(x\in K.points\).  If an elementary
+traversal subpiece \(E\) occurs in the ordered list of subpieces for the
+successor arc from \(x\) to \(\sigma(x)\), then the carrier of \(E\) is
+contained in the union of the listed segments of \(K\).
+\end{helper}
+\begin{proof}
+Let \(E\) be such an elementary subpiece, and let \(A_x\) be the closed
+successor carrier for \(x\).  By
+\(\noderef{FinitePolygonalSetCyclicTraversalCuts}\), \(A_x\) is the union of
+the carriers of the ordered subpieces in the list for \(x\), and
+\(A_x\subseteq J.carrier\).  Hence every point of the carrier of \(E\) belongs
+to \(J.carrier\), and because \(K.carrier=J.carrier\), it belongs to
+\(K.carrier\).
+
+Let
+\[
+  U=\bigcup_{s\in K.segments} [s_1,s_2].
+\]
+This is a finite union of closed line segments, so it is closed.  If
+\(y\in E\setminus K.points\), then \(y\in K.carrier\).  The carrier formula
+for the finite polygonal set \(K\), from \(\noderef{FinitePolygonalSet}\),
+writes \(K.carrier\) as \(K.points\cup U\).  Since \(y\notin K.points\), it
+follows that \(y\in U\).  Thus
+\[
+  E\setminus K.points\subseteq U.
+\]
+
+By \(\noderef{FinitePolygonalSetCyclicPieceFiniteDeletionDense}\), every
+point of the closed carrier of \(E\) lies in the closure of
+\(E\setminus K.points\).  Since \(E\setminus K.points\subseteq U\), every
+point of \(E\) lies in \(\overline U\).  The set \(U\) is closed, so
+\(\overline U=U\).  Therefore the whole carrier of \(E\) is contained in the
+union of the listed segments of \(K\).
+\end{proof}

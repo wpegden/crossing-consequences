@@ -1,4 +1,5 @@
 import Tablet.FinitePolygonalSetCyclicSuccessorOrder
+import Tablet.FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments
 
 open Classical
 noncomputable section
@@ -38,6 +39,33 @@ lemma FinitePolygonalSetCyclicSuccessorPiecesContained
           s ∈ K.segments ∧
             segment ℝ p.1 (D.successor p).1 ⊆ segment ℝ s.1 s.2 := by
     intro p
+    have hPieceCoveredBySegments :
+        ∀ i : D.pieceIndex,
+          i ∈ D.arcPieceOrder p →
+            D.pieceCarrier i ⊆
+              ⋃ s : {s // s ∈ K.segments}, segment ℝ s.1.1 s.1.2 := by
+      intro i hi
+      exact
+        FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments
+          J K hKJ D p i hi
+    have hPiecePoint_on_segment :
+        ∀ (i : D.pieceIndex), i ∈ D.arcPieceOrder p →
+          ∀ x : EuclideanSpace ℝ (Fin 2),
+            x ∈ D.pieceCarrier i →
+              ∃ s : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
+                s ∈ K.segments ∧ x ∈ segment ℝ s.1 s.2 := by
+      intro i hi x hx
+      have hxU := hPieceCoveredBySegments i hi hx
+      rcases Set.mem_iUnion.mp hxU with ⟨s, hxs⟩
+      exact ⟨s.1, s.2, hxs⟩
+    have hNonlisted_segment_unique :
+        ∀ x : EuclideanSpace ℝ (Fin 2), x ∉ K.points →
+          ∀ s t : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
+            s ∈ K.segments → t ∈ K.segments →
+              x ∈ segment ℝ s.1 s.2 → x ∈ segment ℝ t.1 t.2 → s = t := by
+      intro x hxnot s t hs ht hxs hxt
+      by_contra hst
+      exact hxnot (K.segment_intersections_listed s t hs ht hst x hxs hxt)
     sorry
   have hcarrier :
       J.carrier =

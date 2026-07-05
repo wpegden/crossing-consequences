@@ -1,0 +1,31 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set, and let \(D\) be a cyclic traversal cut datum for \((J,K)\).  For every
+elementary traversal subpiece \(E\) of \(D\), every point of the closed carrier
+of \(E\) lies in the closure of the carrier of \(E\) after deleting the finite
+listed set \(K.points\).
+\end{helper}
+\begin{proof}
+Fix an elementary traversal subpiece \(E\).  By the definition of a cyclic
+traversal cut datum in
+\(\noderef{FinitePolygonalSetCyclicTraversalCuts}\), \(E\) lies on one
+elementary straight interval of a parent polygonal arc \(\gamma\).  Its source
+and target are the affine interpolations at parameters \(s\) and \(t\), with
+\(0\le s<t\le 1\), and its carrier is the closed segment between those two
+points.
+
+The two endpoints of the parent elementary interval of \(\gamma\) are distinct.
+Indeed, \(\gamma\) is a polygonal arc, so by \(\noderef{PolygonalArc}\) its
+vertex list has no repetitions; adjacent vertices in that list therefore
+cannot be equal.  The affine parametrization of this nondegenerate straight
+interval is injective.  Since the source and target parameters of \(E\) satisfy
+\(s<t\), the source and target points of \(E\) are distinct.
+
+Now apply \(\noderef{SegmentFiniteSetComplementDense}\) to the nondegenerate
+segment joining the source and target of \(E\), with the finite set
+\(F=K.points\).  It says exactly that every point of this closed segment is in
+the closure of the same segment after deleting \(K.points\).  Replacing this
+closed segment by the carrier of \(E\), using the carrier equality from
+\(\noderef{FinitePolygonalSetCyclicTraversalCuts}\), gives the claimed
+closure inclusion.
+\end{proof}
