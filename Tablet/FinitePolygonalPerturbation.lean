@@ -5,6 +5,7 @@ import Tablet.SingletonPathInGeneralPosition
 import Tablet.FinitePointLineAvoidance
 import Tablet.SingleVertexPolygonalScreening
 import Tablet.FinalVertexPolygonalScreening
+import Tablet.FiniteAnchorListPolygonalScreening
 import Tablet.ScreenedVertexListPolygonalPath
 import Tablet.LocalSubdivisionWindowControl
 
@@ -203,87 +204,20 @@ lemma FinitePolygonalPerturbation (K : FinitePolygonalSet)
                                 p ∈ openSegment ℝ s.1 s.2 →
                                   ¬ ∃ c : ℝ,
                                     s.2 - s.1 = c • (xs[i + 1] - xs[i])) := by
-        -- Remaining finite induction: choose interior vertices in the
-        -- ρ-balls around the anchors, using SingleVertexPolygonalScreening
-        -- until the last interior choice and FinalVertexPolygonalScreening
-        -- for the final fixed target.
-        by_cases hanchors_three : anchors.length = 3
-        · have hanchors_shape : ∃ a b c : E, anchors = [a, b, c] := by
+        have hclose0 :
+            ∀ _h : 0 < anchors.length, dist γ.source anchors[0] < ρ := by
+          intro hlen_pos
+          have hanchor0 : anchors[0] = γ.source := by
             cases anchors with
             | nil =>
-                simp at hanchors_three
-            | cons a rest =>
-                cases rest with
-                | nil =>
-                    simp at hanchors_three
-                | cons b rest' =>
-                    cases rest' with
-                    | nil =>
-                        simp at hanchors_three
-                    | cons c rest'' =>
-                        cases rest'' with
-                        | nil =>
-                            exact ⟨a, b, c, rfl⟩
-                        | cons d rest''' =>
-                            simp at hanchors_three
-          rcases hanchors_shape with ⟨a, b, c, rfl⟩
-          simp at hanchors_head hanchors_last
-          subst a
-          subst c
-          have hball_nonempty : (Metric.ball b ρ : Set E).Nonempty := by
-            refine ⟨b, ?_⟩
-            rw [Metric.mem_ball, dist_self]
-            exact hρpos
-          obtain ⟨x, hxball, hxK, hpoints_left, hoverlap_left, htrans_left,
-              hpoints_right, hoverlap_right, htrans_right⟩ :=
-            FinalVertexPolygonalScreening K γ.source γ.target (Metric.ball b ρ)
-              hsource.2 htarget.2 Metric.isOpen_ball hball_nonempty
-          refine ⟨[γ.source, x, γ.target], ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-          · simp
-          · simp
-          · simp
-          · intro i hxi _hai
-            have hi3 : i < 3 := by simpa using hxi
-            interval_cases i
-            · change dist γ.source γ.source < ρ
-              rw [dist_self]
-              exact hρpos
-            · simpa [Metric.mem_ball] using hxball
-            · change dist γ.target γ.target < ρ
-              rw [dist_self]
-              exact hρpos
-          · intro v hv
-            simp only [List.mem_cons, List.not_mem_nil] at hv
-            rcases hv with rfl | rfl | hvtarget
-            · exact hsource.2
-            · exact hxK
-            · rcases hvtarget with rfl | hvnil
-              · exact htarget.2
-              · cases hvnil
-          · intro i hi p hpK hpseg
-            have hi2 : i < 2 := by
-              have hi3 : i + 1 < 3 := by simpa using hi
-              omega
-            interval_cases i
-            · exact hpoints_left p hpK (by simpa using hpseg)
-            · exact hpoints_right p hpK (by simpa using hpseg)
-          · intro i hi s hsK hover
-            have hi2 : i < 2 := by
-              have hi3 : i + 1 < 3 := by simpa using hi
-              omega
-            interval_cases i
-            · exact hoverlap_left s hsK (by simpa using hover)
-            · exact hoverlap_right s hsK (by simpa using hover)
-          · intro i hi s hsK p hpopen hpsopen
-            have hi2 : i < 2 := by
-              have hi3 : i + 1 < 3 := by simpa using hi
-              omega
-            interval_cases i
-            · exact htrans_left s hsK p (by simpa using hpopen) hpsopen
-            · exact htrans_right s hsK p (by simpa using hpopen) hpsopen
-        · -- Longer anchor lists require the remaining finite induction over
-          -- the interior anchor balls.
-          sorry
+                simp at hlen_pos
+            | cons anchor0 rest =>
+                simp at hanchors_head
+                simpa using hanchors_head
+          rw [hanchor0, dist_self]
+          exact hρpos
+        exact FiniteAnchorListPolygonalScreening K γ.source γ.target anchors ρ
+          hρpos hsource.2 htarget.2 hclose0 hanchors_last hanchors_len
       obtain ⟨xs, hxs_len, hxs_head, hxs_last, hclose, hvertices, hpoints,
           hoverlap, htransverse⟩ := hfinite_screened
       obtain ⟨hxsU, hxsNear⟩ :=

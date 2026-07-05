@@ -1,0 +1,61 @@
+\begin{helper}
+Let \(K\) be a finite polygonal set, let \(\rho>0\), and let
+\[
+  q_0,q_1,\ldots,q_m
+\]
+be a finite anchor list in the plane with \(m\ge 2\).  Let \(a\) be a point
+with \(\operatorname{dist}(a,q_0)<\rho\), and let the last anchor be a fixed
+endpoint \(t=q_m\).  Suppose \(a\notin K\) and \(t\notin K\).  Then there is
+a finite list
+\[
+  x_0,x_1,\ldots,x_m
+\]
+of the same length as the anchor list, with \(x_0=a\) and \(x_m=t\), such
+that \(\operatorname{dist}(x_i,q_i)<\rho\) for every \(i\), every vertex
+\(x_i\) avoids \(K\), and every consecutive segment
+\([x_i,x_{i+1}]\) satisfies the listed-point avoidance, non-overlap, and
+transversality conditions with the finite point and segment data of \(K\).
+\end{helper}
+\begin{proof}
+We argue by induction on the length of the anchor list.  The list has at least
+three entries, so write it as \(q_0,q_1,\ldots,q_m\) with \(m\ge2\).  The
+induction is slightly shifted: the first new vertex \(x_0=a\) is already
+chosen, is outside \(K\), and is within \(\rho\) of the first anchor \(q_0\).
+
+If \(m=2\), there is exactly one movable interior anchor \(q_1\).  The open
+ball \(B(q_1,\rho)\) is nonempty and open.  Applying
+\(\noderef{FinalVertexPolygonalScreening}\) to the previous vertex \(a\), the
+fixed endpoint \(t=q_2\), and the window \(B(q_1,\rho)\), gives a point
+\(x_1\in B(q_1,\rho)\) outside \(K\) such that both segments
+\([a,x_1]\) and \([x_1,t]\) avoid all listed points of \(K\), have no
+nondegenerate overlap with any listed segment of \(K\), and meet each listed
+segment only transversely in the stated sense.  Taking
+\((x_0,x_1,x_2)=(a,x_1,t)\) gives the required list.  The distance bounds are
+\(\operatorname{dist}(a,q_0)<\rho\) by hypothesis,
+\(\operatorname{dist}(x_1,q_1)<\rho\) because \(x_1\in B(q_1,\rho)\), and
+\(\operatorname{dist}(t,q_2)=0<\rho\).
+
+Now suppose \(m>2\).  The open ball \(B(q_1,\rho)\) is again nonempty and
+open.  Applying \(\noderef{SingleVertexPolygonalScreening}\) to the previous
+vertex \(a\) and the window \(B(q_1,\rho)\), we obtain a point
+\(x_1\in B(q_1,\rho)\) outside \(K\) such that the first segment
+\([a,x_1]\) has the required listed-point avoidance, non-overlap, and
+transversality properties with \(K\).  Since \(x_1\) is outside \(K\) and is
+within \(\rho\) of \(q_1\), the induction hypothesis applies to the shorter
+anchor list \(q_1,q_2,\ldots,q_m\), with \(x_1\) as the already chosen first
+new vertex and the same fixed endpoint \(t=q_m\).  It produces vertices
+\[
+  x_1,x_2,\ldots,x_m
+\]
+of the same length as that shorter anchor list, with \(x_m=t\), with every
+\(x_i\) within \(\rho\) of \(q_i\), with every vertex outside \(K\), and with
+all consecutive segments from \([x_1,x_2]\) onward satisfying the same three
+screening conditions.  Prefixing the already screened first segment by \(a\)
+therefore gives
+\[
+  x_0,x_1,\ldots,x_m
+\]
+with \(x_0=a\), \(x_m=t\), the required same-length and distance properties,
+all vertices outside \(K\), and all consecutive segments screened.  This
+completes the induction.
+\end{proof}

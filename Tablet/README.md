@@ -67,8 +67,9 @@
 | EveryFaceIncidentDart | proof | - | open |
 | FaceDegreeLowerBound | proof | - | open |
 | FinalVertexPolygonalScreening | proof | Final moving-vertex screening | closed |
+| FiniteAnchorListPolygonalScreening | proof | - | closed |
 | FinitePointLineAvoidance | proof | Finite point-line avoidance in an open set | closed |
-| FinitePolygonalPerturbation | proof | - | open |
+| FinitePolygonalPerturbation | proof | - | closed |
 | FinitePolygonalSet | definition | - | closed |
 | FinitePolygonalSetComplementComponents | proof | - | open |
 | FinitePolygonalSetCyclicCurvePresentation | proof | - | open |
@@ -234,4 +235,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 182/229 closed
+**Summary:** 184/230 closed
