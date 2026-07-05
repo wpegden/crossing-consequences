@@ -26,8 +26,8 @@
 | CyclicCurvePresentation | definition | - | closed |
 | CyclicCurvePresentationIntersectionMultiplicity | definition | - | closed |
 | CyclicFanMiddleSumEven | proof | - | closed |
-| CyclicPresentationClosedPathEvenIntersections | proof | - | open |
-| CyclicPresentationRetainedApexBasicAvoidance | proof | Basic retained-side apex avoidance | closed |
+| CyclicPresentationClosedPathEvenIntersections | proof | - | closed |
+| CyclicPresentationRetainedApexBasicAvoidance | proof | Retained-side apex with triangle general position | closed |
 | CyclicPresentationRetainedSideFanBridge | proof | - | closed |
 | CyclicPresentationRetainedSideSum | proof | - | closed |
 | CyclicPresentationTriangleFanMiddleSumEven | proof | - | closed |
@@ -263,4 +263,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 216/258 closed
+**Summary:** 217/258 closed

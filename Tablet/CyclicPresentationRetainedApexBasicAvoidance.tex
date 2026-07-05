@@ -1,7 +1,8 @@
-\begin{helper}[Basic retained-side apex avoidance]
-Let \(\Gamma\) be a polygonal path and let \(R\) be a cyclic presentation of
-a simple closed polygonal curve \(J\).  Let \(I\) be the finite set of
-nonzero adjacent side occurrences of \(\Gamma\).  For \(i\in I\), write
+\begin{helper}[Retained-side apex with triangle general position]
+Let \(\Gamma\) be a polygonal path in general position with a finite
+polygonal set \(K\), and let \(R\) be a cyclic presentation of a simple
+closed polygonal curve \(J\) refined by \(K\).  Let \(I\) be the finite set
+of nonzero adjacent side occurrences of \(\Gamma\).  For \(i\in I\), write
 \(s(i)\) for the initial endpoint of the retained side and \(t(i)\) for its
 terminal endpoint.  Suppose \(\sigma\) is a permutation of \(I\) satisfying
 \(s(\sigma i)=t(i)\) for every \(i\).
@@ -11,7 +12,10 @@ Then there is a point \(z\) such that \(z\notin J\), \(z\neq s(i)\),
 \[
   s(\sigma i)-s(i) \neq c\,(z-s(i))
 \]
-for every \(i\in I\) and every real number \(c\).
+for every \(i\in I\) and every real number \(c\).  Moreover, for every
+\(i\in I\), the cyclic presentation \(R\) is in triangle general position
+with the triangle whose vertices are \(z,s(i),s(\sigma i)\), in the sense of
+\(\noderef{CyclicPresentationTriangleGeneralPosition}\).
 \end{helper}
 \begin{proof}
 The set \(I\) is finite because it is a subset of the finite range of indices
@@ -26,14 +30,24 @@ For every retained occurrence \(i\), the side is nonzero by the definition of
 \(\{s(i),s(\sigma i)\}\) is also a genuine line.
 
 Apply \(\noderef{FinitePointLineAvoidance}\) in the whole plane to the finite
-set of points \(\{s(i):i\in I\}\) and to the finite family of lines consisting
-of all successor-side carrier lines of \(R\) and all retained-side lines
-\(\operatorname{aff}\{s(i),s(\sigma i)\}\).  We obtain a point \(z\) avoiding
-all these points and lines.  Since \(\noderef{CyclicCurvePresentation}\)
-identifies \(J\) with the union of the cyclic successor segments, any point of
-\(J\) lies on one of the avoided successor carrier lines; hence
-\(z\notin J\).  Avoiding the listed points gives \(z\neq s(i)\) for all \(i\),
-and applying this to \(\sigma i\) gives \(s(\sigma i)\neq z\).
+set of points \(\{s(i):i\in I\}\) and to the following finite family of
+lines:
+the carrier line of every cyclic successor side of \(R\); every retained-side
+line \(\operatorname{aff}\{s(i),s(\sigma i)\}\); every line through a retained
+endpoint \(s(i)\) and a cyclic vertex \(p\); and every line through a retained
+endpoint \(s(i)\) parallel to a cyclic successor side
+\([p,R.successor(p)]\).  These are genuine lines.  For the point--vertex
+lines, \(s(i)\) is outside \(K.carrier\) by
+\(\noderef{PolygonalPathInGeneralPosition}\), while the cyclic vertex is a
+listed point of \(K\) by \(\noderef{CyclicCurvePresentation}\).  For the
+parallel lines, the successor side is nondegenerate.  We obtain a point \(z\)
+avoiding all listed points and all listed lines.
+
+Since \(\noderef{CyclicCurvePresentation}\) identifies \(J\) with the union of
+the cyclic successor segments, any point of \(J\) lies on one of the avoided
+successor carrier lines; hence \(z\notin J\).  Avoiding the listed points gives
+\(z\neq s(i)\) for all \(i\), and applying this to \(\sigma i\) gives
+\(s(\sigma i)\neq z\).
 
 It remains to check the displayed noncollinearity.  If for some \(i\) and
 some real \(c\) one had
@@ -47,4 +61,43 @@ then \(c\neq0\), because \(s(i)\neq s(\sigma i)\).  Thus
 so \(z\) lies on the affine line through \(s(i)\) and \(s(\sigma i)\), one of
 the avoided retained-side lines.  This contradiction proves the claimed
 noncollinearity for every retained side occurrence.
+
+We now verify the triangle-general-position conditions for a fixed retained
+occurrence \(i\).  Both endpoints \(s(i)\) and \(s(\sigma i)=t(i)\) are
+vertices of \(\Gamma\), so \(\noderef{PolygonalPathInGeneralPosition}\) and
+the carrier identity in \(\noderef{CyclicCurvePresentation}\) put them outside
+\(J\); we already proved \(z\notin J\).  A cyclic vertex cannot lie on a
+radial segment \([z,s(i)]\) or \([s(\sigma i),z]\), for otherwise \(z\) would
+lie on an avoided line through the retained endpoint and that cyclic vertex.
+A cyclic vertex cannot lie on the middle side \([s(i),s(\sigma i)]\), because
+that side is the retained side occurrence of \(\Gamma\), cyclic vertices are
+listed points of \(K\), and \(\noderef{PolygonalPathInGeneralPosition}\) says
+that listed points of \(K\) do not lie on \(\Gamma.carrier\).
+
+The radial sides have no nondegenerate overlap with a cyclic successor side:
+if two distinct points of such an overlap existed, the radial line and the
+successor-side carrier line would be the same line, forcing \(z\) to lie on an
+avoided successor carrier line.  Their relative-interior intersections are
+transverse, because a parallel intersection would force \(z\) to lie on one of
+the avoided lines through the retained endpoint parallel to that cyclic
+successor side.  The middle side has no nondegenerate overlap with a cyclic
+successor side by the no-overlap clause of
+\(\noderef{PolygonalPathInGeneralPosition}\), using the refinement field of
+\(\noderef{CyclicCurvePresentation}\) to place the cyclic successor side
+inside a listed segment of \(K\).  Its transversality is transferred in the
+same way: an interior point of a cyclic successor subsegment is an interior
+point of the listed \(K\)-segment containing it, and the direction of the
+cyclic subsegment is parallel to that listed segment, so any forbidden
+parallelism with the retained side would contradict the transversality clause
+of \(\noderef{PolygonalPathInGeneralPosition}\).
+
+Finally, the boundary-intersection set in
+\(\noderef{CyclicPresentationTriangleGeneralPosition}\) is finite.  By
+\(\noderef{CyclicCurvePresentation}\), \(J\) is the finite union of cyclic
+successor segments.  For each successor segment and each of the three triangle
+sides, the no-overlap just proved makes the closed intersection a
+subsingleton, hence finite; equivalently this is the closed-intersection part
+of \(\noderef{TriangleSegmentNoOverlapIntersectionSubsingleton}\).  A finite
+union over cyclic successor sides and over the three triangle sides is finite.
+All clauses of \(\noderef{CyclicPresentationTriangleGeneralPosition}\) follow.
 \end{proof}
