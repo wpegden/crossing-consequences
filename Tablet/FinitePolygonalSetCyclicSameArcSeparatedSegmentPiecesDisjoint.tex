@@ -1,0 +1,33 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set, and let \(D\) be a
+\(\noderef{FinitePolygonalSetCyclicTraversalCuts}\) datum.  Fix a listed
+point \(p\in K.points\) and two entries \(i_m,i_n\) of the ordered list
+\(D.arcPieceOrder(p)\).  Suppose the two entries have the same parent
+polygonal edge arc, but the elementary segment of \(i_n\) lies at least one
+full elementary segment after the elementary segment of \(i_m\); in symbols,
+if their elementary segment indices are \(a\) and \(b\), assume \(a+1<b\).
+Then their closed piece carriers are disjoint:
+\[
+  D.pieceCarrier(i_m)\cap D.pieceCarrier(i_n)=\varnothing .
+\]
+\end{helper}
+\begin{proof}
+As in \(\noderef{FinitePolygonalSetCyclicTraversalCuts}\), each traversal
+subpiece is the segment between two affine points on its assigned elementary
+segment of its parent polygonal arc.  Hence the carrier of each subpiece is
+contained in its assigned elementary segment.
+
+Let \(\gamma\) be the common parent polygonal arc, let \(a\) be the elementary
+segment index of \(i_m\), and let \(b\) be the elementary segment index of
+\(i_n\).  The hypothesis \(a+1<b\) says that these two elementary segments
+are not adjacent and that the \(a\)-segment precedes the \(b\)-segment.  The
+segment-intersection field in \(\noderef{PolygonalArc}\) states that two
+elementary segments of the same polygonal arc meet in the shared endpoint
+only in the adjacent case, and otherwise have empty intersection.  Therefore
+the \(a\)-th and \(b\)-th elementary segments of \(\gamma\) are disjoint.
+
+Since \(D.pieceCarrier(i_m)\) is contained in the \(a\)-th elementary segment
+and \(D.pieceCarrier(i_n)\) is contained in the \(b\)-th elementary segment,
+the two piece carriers are disjoint as well.
+\end{proof}
