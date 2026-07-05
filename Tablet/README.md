@@ -221,7 +221,7 @@
 | TriangleBoundaryCyclicIntersectionMultiplicity | definition | - | closed |
 | TriangleBoundaryCyclicIntersectionOccurrenceSet | definition | - | closed |
 | TriangleBoundaryEvenIntersections | proof | - | closed |
-| TriangleBoundaryMultiplicityEqualsOccurrenceNcard | proof | - | open |
+| TriangleBoundaryMultiplicityEqualsOccurrenceNcard | proof | - | closed |
 | TriangleBoundaryOccurrenceSetEvenByIntervals | proof | - | open |
 | TwoCirclesIntersectionsAtMostTwo | proof | Two circles meet in at most two points | closed |
 | UnitCircle | definition | - | closed |
@@ -243,4 +243,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 194/238 closed
+**Summary:** 195/238 closed
