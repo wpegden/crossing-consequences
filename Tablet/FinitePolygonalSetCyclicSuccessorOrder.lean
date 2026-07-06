@@ -5,6 +5,7 @@ import Tablet.FiniteElementarySegmentCutParameterList
 import Tablet.FinitePolygonalSetCyclicElementarySegmentCutList
 import Tablet.SimpleClosedPolygonalCurveEdgeArcTraversalList
 import Tablet.FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily
+import Tablet.FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton
 
 open Classical
 noncomputable section

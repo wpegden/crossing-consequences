@@ -91,6 +91,7 @@
 | FinitePolygonalSetCyclicCurvePresentation | proof | - | closed |
 | FinitePolygonalSetCyclicElementarySegmentCutList | proof | Elementary segment cut list for a cyclic curve | closed |
 | FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily | proof | Elementary segment occurrence family | closed |
+| FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton | proof | Global elementary piece skeleton | closed |
 | FinitePolygonalSetCyclicListedPointOnElementarySegment | proof | - | closed |
 | FinitePolygonalSetCyclicNonadjacentEdgeArcPiecesDisjoint | proof | - | closed |
 | FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment | proof | - | closed |
@@ -286,4 +287,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 241/281 closed
+**Summary:** 242/282 closed
