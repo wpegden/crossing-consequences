@@ -1,32 +1,39 @@
 \begin{helper}
 Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
-set, and suppose \(K.carrier=J.carrier\).  Let \(L\) be a normalized
-traversal-ordered source-occurrence list whose entries are listed points of
-\(K\), with no repetitions, and assume that every listed point of \(K\)
-appears in \(L\).  Then the cyclic permutation obtained by sending each entry
-of \(L\) to the next entry and sending the last entry to the first is a
-successor permutation of the listed points of \(K\).  This successor is a
-single cycle, and no listed point is sent to itself.
+set, and suppose \(K.carrier=J.carrier\).  Let \(L\) be any list whose entries
+are elements of the subtype of points belonging to \(K.points\).  Assume that
+\(L\) has no repeated entries and that every listed point of \(K\) appears in
+\(L\).  Then there exists a permutation \(s\) of the listed points of \(K\)
+such that \(s\) is exactly the standard cyclic list permutation associated to
+\(L\): each entry of \(L\) is sent to the next entry, and the last entry is
+sent to the first.  Moreover, for any two listed points \(p\) and \(q\), some
+iterate of \(s\) sends \(p\) to \(q\), and no listed point has the same
+geometric point as its image under \(s\).
 \end{helper}
 \begin{proof}
-The entries of \(L\) are elements of the subtype of points belonging to
-\(K.points\).  Since \(K.carrier=J.carrier\),
+Since \(K.carrier=J.carrier\),
 \(\noderef{FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo}\) gives
-\(|K.points|\ge 2\).  Thus there are two distinct listed points of \(K\).
-Both appear in \(L\) by the coverage hypothesis, and \(L\) has no repeated
-entries, so \(L\) has length at least two.
+that \(K.points\) has at least two elements.  Hence there are distinct
+geometric points \(a,b\in K.points\).  Regard them as subtype elements
+\(\tilde a,\tilde b\) of the listed-point type.  They are distinct because
+their underlying geometric points are distinct.  By the coverage hypothesis,
+both \(\tilde a\) and \(\tilde b\) occur in \(L\).  Since \(L\) has no repeated
+entries, these two occurrences force \(L\) to have length at least two.
 
-Define the successor to be the standard cyclic permutation associated to the
-finite list \(L\): each element of \(L\) is mapped to the following element,
-with the last element mapped to the first.  Because \(L\) is nodup, this
-cyclic-list construction is a well-defined permutation and preserves the set
-of entries of \(L\).  Since every listed point of \(K\) appears in \(L\), this
-is a permutation of all listed points of \(K\).
+Define \(s\) to be the standard cyclic list permutation associated to \(L\).
+This is precisely the permutation obtained by moving each entry of \(L\) to
+the following entry and moving the last entry to the first.  Thus, by
+definition, \(s\) is equal to the cyclic list permutation of \(L\).
 
-For any two listed points \(p\) and \(q\), both occur in \(L\).  The cyclic
-list permutation on a nodup list of length at least two has all entries in one
-cycle, so some finite iterate of the successor sends \(p\) to \(q\).  This
-gives the single-cycle property.  The same nodup and length-at-least-two facts
-show that an entry of \(L\) is never mapped to itself.  Since every listed
-point of \(K\) is an entry of \(L\), no listed point is fixed by the successor.
+Let \(p\) and \(q\) be listed points of \(K\).  By the coverage hypothesis,
+both \(p\) and \(q\) occur in \(L\).  For a nodup list of length at least two,
+the standard cyclic list permutation has all entries in one cycle.  Therefore
+there is a natural number \(n\) such that the \(n\)-fold iterate of \(s\) sends
+\(p\) to \(q\).  This proves the single-cycle property stated above.  The same
+nodup and length-at-least-two facts also say that any entry of \(L\) is moved
+to a different subtype element.  Since every listed point of \(K\) is an entry
+of \(L\), no listed point is fixed by \(s\).  Equality of subtype elements
+would follow from equality of their underlying geometric points, so the
+underlying geometric point of \(p\) is different from the underlying geometric
+point of \(s(p)\) for every listed point \(p\).
 \end{proof}
