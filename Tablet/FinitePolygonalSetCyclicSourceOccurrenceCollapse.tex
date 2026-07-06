@@ -1,0 +1,66 @@
+\begin{helper}
+Let \(K\) be a finite polygonal set in the sense of
+\(\noderef{FinitePolygonalSet}\).  Let \(L\) be a nonempty cyclically
+ordered list of pieces, with source and target maps \(s,t\) into the plane.
+Assume consecutive pieces satisfy \(t(L_n)=s(L_{n+1})\), and assume the last
+piece and first piece satisfy the same endpoint identity cyclically.  Suppose
+the raw occurrence list obtained by scanning \(L\) and appending every listed
+source \(s(i)\in K.points\) and every listed target \(t(i)\in K.points\)
+contains every listed point of \(K\).
+
+Then the source-only occurrence list obtained by scanning \(L\) and retaining
+only the listed sources \(s(i)\in K.points\), as subtype elements of
+\(\{p\mid p\in K.points\}\), still contains every listed point of \(K\).  Each
+of its entries is the source of a piece of \(L\).  Moreover each entry has a
+boundary certificate: if it is the source at position \(0\), then the target of
+any cyclic last piece is that entry; if it is the source at a positive position
+\(n\), then the target of the previous piece \(L_{n-1}\) is that entry.
+\end{helper}
+\begin{proof}
+The only structure of \(\noderef{FinitePolygonalSet}\) used here is its listed
+point set \(K.points\).  Define the source-only occurrence list \(S\) by
+scanning the stream \(L\) and,
+for each piece \(i\), appending the one-element subtype list
+\([\langle s(i),s(i)\in K.points\rangle]\) exactly when \(s(i)\in K.points\),
+and appending the empty list otherwise.  Every entry of \(S\) is therefore, by
+construction, an element of the subtype \(\{p\mid p\in K.points\}\), so its
+underlying point lies in \(K.points\).
+
+We first prove that every listed point occurs in \(S\).  Let \(p\in K.points\).
+By the raw-coverage hypothesis, the underlying point \(p\) occurs in the raw
+source-target occurrence list.  Thus, for some piece \(i\in L\), this occurrence
+is either the listed source \(s(i)\) or the listed target \(t(i)\).  In the
+source case, the same scan step which placed \(s(i)\) in the raw list also
+places the subtype point \(\langle p,p\in K.points\rangle\) in \(S\).
+
+It remains to handle the target case.  Choose a position \(n\) of the piece
+\(i\) in \(L\).  If \(n+1<|L|\), then the consecutive-endpoint hypothesis gives
+\[
+  t(L_n)=s(L_{n+1}).
+\]
+Since \(p=t(L_n)\), the next source \(s(L_{n+1})\) is the same listed point
+\(p\), and the scan defining \(S\) retains it at the next piece.  If \(n\) is
+the final position of \(L\), then nonemptiness gives a first piece \(L_0\), and
+the cyclic endpoint hypothesis gives
+\[
+  t(L_n)=s(L_0).
+\]
+Again \(p\) is retained in \(S\), now as the first source.  Hence every listed
+point of \(K\) occurs in \(S\).
+
+Next take any entry \(q\in S\).  Unfolding the flat-map definition of \(S\),
+there is a piece \(i\in L\) such that \(q\) is exactly the retained subtype
+source of \(i\).  This proves that every entry of \(S\) is the source of a
+stream piece.
+
+Finally choose a position \(n\) of that source piece \(i\) in \(L\).  If
+\(n=0\), then nonemptiness identifies the head of \(L\) with \(L_0\).  Applying
+the cyclic endpoint hypothesis to any piece which is presented as the last
+piece of \(L\) gives \(t(\text{last})=s(L_0)=q\).  If \(n>0\), then
+\((n-1)+1<|L|\), so the consecutive-endpoint hypothesis applied to the pair
+\((L_{n-1},L_n)\) gives
+\[
+  t(L_{n-1})=s(L_n)=q.
+\]
+These are precisely the two boundary certificates asserted in the statement.
+\end{proof}
