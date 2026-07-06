@@ -1,0 +1,32 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set, and suppose \(K.carrier=J.carrier\).  Let \(L\) be a normalized
+traversal-ordered source-occurrence list whose entries are listed points of
+\(K\), with no repetitions, and assume that every listed point of \(K\)
+appears in \(L\).  Then the cyclic permutation obtained by sending each entry
+of \(L\) to the next entry and sending the last entry to the first is a
+successor permutation of the listed points of \(K\).  This successor is a
+single cycle, and no listed point is sent to itself.
+\end{helper}
+\begin{proof}
+The entries of \(L\) are elements of the subtype of points belonging to
+\(K.points\).  Since \(K.carrier=J.carrier\),
+\(\noderef{FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo}\) gives
+\(|K.points|\ge 2\).  Thus there are two distinct listed points of \(K\).
+Both appear in \(L\) by the coverage hypothesis, and \(L\) has no repeated
+entries, so \(L\) has length at least two.
+
+Define the successor to be the standard cyclic permutation associated to the
+finite list \(L\): each element of \(L\) is mapped to the following element,
+with the last element mapped to the first.  Because \(L\) is nodup, this
+cyclic-list construction is a well-defined permutation and preserves the set
+of entries of \(L\).  Since every listed point of \(K\) appears in \(L\), this
+is a permutation of all listed points of \(K\).
+
+For any two listed points \(p\) and \(q\), both occur in \(L\).  The cyclic
+list permutation on a nodup list of length at least two has all entries in one
+cycle, so some finite iterate of the successor sends \(p\) to \(q\).  This
+gives the single-cycle property.  The same nodup and length-at-least-two facts
+show that an entry of \(L\) is never mapped to itself.  Since every listed
+point of \(K\) is an entry of \(L\), no listed point is fixed by the successor.
+\end{proof}
