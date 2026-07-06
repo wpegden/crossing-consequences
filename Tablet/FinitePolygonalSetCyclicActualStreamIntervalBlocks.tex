@@ -1,0 +1,83 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve and \(K\) a finite polygonal
+set with \(K.carrier=J.carrier\).  Let \(S\) be a finite stream of piece
+indices, with source and target maps \(s,t:S\to\mathbb R^2\).  Let \(R\) be a
+forward-transition relation on piece indices such that \(R(i,j)\) implies
+\(t(i)=s(j)\), such that every adjacent pair in the stream satisfies \(R\),
+and such that the last and first stream entries satisfy \(R\) whenever both
+exist.  Let \(L\) be the list obtained from the stream by retaining exactly
+those entries whose source lies in \(K.points\), recording the retained source
+as an element of \(\{p:p\in K.points\}\).  Assume that \(L\) is nodup and
+contains every listed point of \(K\).
+
+Then there is a successor permutation \(\sigma=L.formPerm\) on
+\(\{p:p\in K.points\}\).  It is a single cycle and has no fixed geometric
+point.  Moreover, for every listed point \(p\) there is a nonempty ordered
+block \(B_p\) of stream pieces such that the first piece of \(B_p\) has source
+\(p\), the last piece of \(B_p\) has target \(\sigma(p)\), adjacent pieces of
+\(B_p\) satisfy \(R\), no piece after the first one in \(B_p\) has source in
+\(K.points\), and every piece of \(B_p\) occurs in the stream.  The block is
+given by one of the two cyclic interval descriptions: either it is the
+ordinary interval from the retained occurrence of \(p\) up to just before the
+next retained occurrence, or it wraps around the end of the stream before
+reaching that next retained occurrence.
+\end{helper}
+\begin{proof}
+Define the retention map \(\rho\) on stream entries by
+\(\rho(i)=\mathrm{some}(s(i))\), as a subtype element of
+\(\{p:p\in K.points\}\), when \(s(i)\in K.points\), and
+\(\rho(i)=\mathrm{none}\) otherwise.  The stated formula for \(L\) is exactly
+the equality \(L=S.\mathrm{filterMap}(\rho)\), since
+\(\mathrm{filterMap}\) is the same as flat-mapping the one-element list
+attached to a retained value and the empty list attached to an unretained
+value.
+
+The lower bound \(|K.points|\ge2\) follows from
+\(\noderef{FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo}\).  Since
+\(L\) is nodup and contains every subtype point of \(K.points\), the two
+distinct listed points give two distinct members of \(L\), so \(|L|\ge2\).
+Apply \(\noderef{FinitePolygonalSetCyclicNormalizedSourceSuccessorOrder}\) to
+\(L\).  This gives the permutation \(\sigma=L.formPerm\), proves that it is a
+single cycle, and proves \(p\ne\sigma(p)\) as geometric points for every
+listed point \(p\).
+
+Fix \(p\in K.points\).  Apply
+\(\noderef{FinitePolygonalSetCyclicFilteredStreamIntervals}\) to the stream
+\(S\), the retention map \(\rho\), and the retained list \(L\).  Because
+\(|L|\ge2\), the retained successor \(L.formPerm(p)\) is different from \(p\),
+and the helper gives exactly one of two decompositions.
+
+In the non-wrapping case,
+\[
+   S=P+(h::M)+(n::Q),
+\]
+where \(\rho(h)=p\), \(\rho(n)=\sigma(p)\), and every entry of \(M\) is
+unretained.  Let \(B_p=h::M\).  This list is nonempty.  Its head has source
+\(p\) because \(\rho(h)=p\).  Every entry in its tail \(M\) has source outside
+\(K.points\), because being unretained by \(\rho\) is exactly the negation of
+having source in \(K.points\).  All entries of \(B_p\) occur in \(S\) by the
+displayed decomposition.  The adjacent-pair hypothesis on \(S\), restricted
+to the contiguous sublist \(B_p\), proves that \(B_p\) is \(R\)-chained.  The
+same restricted chain across the boundary from the last entry of \(B_p\) to
+the following entry \(n\) gives \(R(\mathrm{last}(B_p),n)\); hence the target
+of the last entry of \(B_p\) is \(s(n)=\sigma(p)\).
+
+In the wrapping case,
+\[
+   S=P+(n::M)+(h::Q),
+\]
+where \(\rho(h)=p\), \(\rho(n)=\sigma(p)\), and every entry of \(Q+P\) is
+unretained.  Let \(B_p=h::(Q+P)\).  Again \(B_p\) is nonempty, its head has
+source \(p\), its tail has no source in \(K.points\), and all its entries
+occur in the stream.  The \(R\)-chain on \(h::Q\) comes from the adjacent-pair
+hypothesis on the terminal part of the stream; the \(R\)-chain on \(P\) comes
+from the initial part of the stream; and the cyclic last-to-first hypothesis
+supplies the single transition from the last entry of \(h::Q\) to the first
+entry of \(P\) when \(P\) is nonempty.  Thus \(B_p\) is \(R\)-chained.  If
+\(P\) is nonempty, the last entry of \(B_p\) is the last entry of \(P\), and
+the ordinary adjacent transition from this last entry to \(n\) gives
+target \(s(n)=\sigma(p)\).  If \(P\) is empty, the last entry of \(B_p\) is
+the last stream entry, and the cyclic last-to-first transition gives the same
+conclusion with \(n\) as the first stream entry.  This proves all required
+properties of the chosen block in the wrapping case.
+\end{proof}

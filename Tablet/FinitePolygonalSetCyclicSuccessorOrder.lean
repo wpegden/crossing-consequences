@@ -18,6 +18,7 @@ import Tablet.FinitePolygonalSetCyclicGlobalSourceSeparation
 import Tablet.FinitePolygonalSetCyclicActualNormalizedSourceCycle
 import Tablet.FinitePolygonalSetCyclicNormalizedSourceSuccessorOrder
 import Tablet.FinitePolygonalSetCyclicFilteredStreamIntervals
+import Tablet.FinitePolygonalSetCyclicActualStreamIntervalBlocks
 
 open Classical
 noncomputable section
