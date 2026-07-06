@@ -1,0 +1,32 @@
+\begin{helper}
+In the cyclic elementary-piece skeleton for a simple closed polygonal curve
+\(J\), let \(E\) be a list of edge arcs of \(J\), let the elementary segments
+of each edge arc be cut by lists of parameters in \([0,1]\), and let each
+generated nondegenerate subpiece have source parameter strictly smaller than
+its target parameter.  Then the source of any generated subpiece is not the
+target endpoint of its parent edge arc.
+\end{helper}
+\begin{proof}
+Fix a generated subpiece \(i\), and write \(\gamma\) for its parent edge arc
+and \(n\) for its parent elementary segment.  By
+\(\noderef{FinitePolygonalSetCyclicPieceSourceNotSegmentTarget}\), the source
+of \(i\) is not the terminal endpoint of the elementary segment \(n\).
+
+Suppose for contradiction that the source of \(i\) is \(\gamma.target\).  If
+the segment \(n\) is the last elementary segment of \(\gamma\), then its
+terminal endpoint is exactly \(\gamma.target\), contradicting the preceding
+paragraph.
+
+It remains to consider the case where \(n\) is not the last elementary
+segment.  The source of \(i\) lies on the elementary segment \(n\), while
+\(\gamma.target\) lies on the last elementary segment of \(\gamma\).  Since
+these two points are equal by assumption, \(\gamma.target\) lies in the
+intersection of those two elementary segments.  The
+\(\texttt{segment\_intersections}\) field of \(\noderef{PolygonalArc}\) says
+that if the two segments are nonadjacent, this intersection is empty, which is
+impossible.  If they are adjacent, their intersection is the shared
+intermediate vertex, not the final vertex of the last segment.  The
+\(\texttt{simple\_vertices}\) field of \(\noderef{PolygonalArc}\) makes those
+two vertices distinct.  This is again impossible.  Hence no subpiece source is
+the target endpoint of its parent edge arc.
+\end{proof}

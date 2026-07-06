@@ -1,0 +1,33 @@
+\begin{helper}
+In the global cyclic elementary-piece skeleton for a simple closed polygonal
+curve \(J\), assume the chosen list \(E\) of edge arcs has no repeated edge
+arc.  Then the geometric source map on generated subpieces is injective: if
+two generated pieces have the same source point, then the two piece indices
+are equal.
+\end{helper}
+\begin{proof}
+Let \(i\) and \(j\) be generated pieces with the same source point.  First
+suppose they have the same parent edge arc.  Then
+\(\noderef{FinitePolygonalSetCyclicSameEdgeArcSourceSeparation}\) applies on
+that edge arc and gives \(i=j\).
+
+Now suppose their parent edge arcs are distinct.  Nodupness of the list \(E\)
+ensures that distinct positions in \(E\) really are distinct edge arcs.  The
+source of each piece lies in the carrier of its parent edge arc, so the common
+source point lies in the intersection of the two parent edge-arc carriers.
+
+If the parent edge arc of \(j\) is the successor of the parent edge arc of
+\(i\), then the \(\texttt{adjacent\_intersection}\) field of
+\(\noderef{SimpleClosedPolygonalCurve}\) says that this intersection is the
+single point given by the target of the parent edge arc of \(i\).  That would
+make the source of \(i\) equal to the target of its parent edge arc, contrary
+to \(\noderef{FinitePolygonalSetCyclicPieceSourceNotArcTarget}\).  The
+reverse-adjacent case is identical, with \(i\) and \(j\) interchanged.
+
+In all remaining cases the two parent edge arcs are nonadjacent.  The
+\(\texttt{nonadjacent\_disjoint}\) field of
+\(\noderef{SimpleClosedPolygonalCurve}\) says their carriers are disjoint,
+contradicting the existence of the common source point.  Hence the distinct
+parent-edge case is impossible, and the only possible conclusion is
+\(i=j\).
+\end{proof}

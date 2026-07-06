@@ -96,13 +96,16 @@
 | FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton | proof | Global elementary piece skeleton | closed |
 | FinitePolygonalSetCyclicGlobalPieceStreamEnumeration | proof | Global piece stream enumeration | closed |
 | FinitePolygonalSetCyclicGlobalPieceStreamTransitionStep | proof | Cyclic transition step for global pieces | closed |
+| FinitePolygonalSetCyclicGlobalSourceSeparation | proof | - | closed |
 | FinitePolygonalSetCyclicListedPointOnElementarySegment | proof | - | closed |
 | FinitePolygonalSetCyclicNonadjacentEdgeArcPiecesDisjoint | proof | - | closed |
 | FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment | proof | - | closed |
 | FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments | proof | - | closed |
 | FinitePolygonalSetCyclicPieceFiniteDeletionDense | proof | - | closed |
+| FinitePolygonalSetCyclicPieceSourceNotArcTarget | proof | - | closed |
 | FinitePolygonalSetCyclicPieceSourceNotSegmentTarget | proof | - | closed |
 | FinitePolygonalSetCyclicSameArcSeparatedSegmentPiecesDisjoint | proof | - | closed |
+| FinitePolygonalSetCyclicSameEdgeArcSourceSeparation | proof | - | closed |
 | FinitePolygonalSetCyclicSameElementarySegmentSourceSeparation | proof | - | closed |
 | FinitePolygonalSetCyclicSourceOccurrenceCollapse | proof | - | closed |
 | FinitePolygonalSetCyclicSuccessorOrder | proof | - | open |
@@ -296,4 +299,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 251/291 closed
+**Summary:** 254/294 closed

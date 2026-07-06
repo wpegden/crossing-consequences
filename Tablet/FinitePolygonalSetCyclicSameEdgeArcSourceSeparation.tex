@@ -1,0 +1,26 @@
+\begin{helper}
+In the cyclic elementary-piece skeleton for a fixed edge arc of a simple
+closed polygonal curve, two generated subpieces on that same edge arc with the
+same geometric source are the same generated subpiece.
+\end{helper}
+\begin{proof}
+Let the two subpieces lie on the same edge arc \(\gamma\), with elementary
+segment indices \(m\) and \(n\).  If \(m=n\), then the equality of geometric
+sources is an equality of two source parameters on the same elementary
+segment.  The node
+\(\noderef{FinitePolygonalSetCyclicSameElementarySegmentSourceSeparation}\)
+uses injectivity of the affine parametrization, nodupness of the cut list, and
+injectivity of the local piece-numbering to conclude that the two local
+pieces are equal.
+
+Assume now that \(m\ne n\), and order the indices so that \(m<n\).  The source
+of the first subpiece lies on elementary segment \(m\), and, by the assumed
+source equality, it also lies on elementary segment \(n\).  By the
+\(\texttt{segment\_intersections}\) field of \(\noderef{PolygonalArc}\), two
+separated elementary segments of the same polygonal arc are disjoint, while
+adjacent elementary segments meet only at their common vertex.  The separated
+case is therefore impossible.  In the adjacent case, the common source would
+be the terminal endpoint of the earlier elementary segment, contradicting
+\(\noderef{FinitePolygonalSetCyclicPieceSourceNotSegmentTarget}\).  Thus
+\(m\ne n\) is impossible, and the equal-source pieces are the same piece.
+\end{proof}
