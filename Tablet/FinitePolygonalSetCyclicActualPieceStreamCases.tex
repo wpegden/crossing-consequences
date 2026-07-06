@@ -1,0 +1,73 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite
+polygonal set, and suppose \(K.carrier=J.carrier\).  In the actual cyclic
+subdivision of \(J\) by the listed points of \(K\), there are finite elementary
+pieces, a successor permutation on \(K.points\), ordered piece lists
+\(L_p\) from \(p\) to its successor, and a single cyclic piece stream \(S\)
+such that the usual source, target, carrier, consecutive-transition,
+listed-endpoint, successor-cycle, nondegeneracy, and carrier-coverage
+properties hold.  Moreover \(S\) has no repeated piece, every elementary
+piece occurs in \(S\), every member of every \(L_p\) is a member of \(S\), and
+for each \(p\) the list \(L_p\) is exactly one of the two intervals in \(S\)
+from the retained source occurrence \(p\) to the next retained source
+occurrence \(\sigma(p)\): either a non-wrapping interval
+\[
+  S=P+L_p+(n::Q)
+\]
+whose first piece starts at \(p\), whose following retained source starts at
+\(\sigma(p)\), and whose strict middle pieces have unlisted source; or a
+wrapping interval
+\[
+  S=P+(n::M)+(h::Q),\qquad L_p=h::(Q+P),
+\]
+with the same endpoint-source conditions and with every piece in \(Q+P\)
+having unlisted source.
+\end{helper}
+\begin{proof}
+Use \(\noderef{FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton}\) to
+choose the oriented edge-arc traversal of \(J\), the sorted cut lists on every
+elementary segment, and the elementary pieces between consecutive cut
+parameters.  This gives the finite piece type, the parent edge arc and parent
+elementary segment of each piece, its source and target parameters, its source
+and target points, its closed segment carrier, the affine source and target
+formulas, and the fact that no listed point of \(K\) lies in the relative
+interior of a piece.
+
+Apply \(\noderef{FinitePolygonalSetCyclicActualNormalizedSourceCycle}\) to
+the same choices.  It arranges all elementary pieces into one cyclic stream
+\(S\), proves that \(S\) has no duplicate piece and contains every elementary
+piece, proves consecutive endpoint matching around \(S\), and extracts the
+list of retained source occurrences, namely the entries of \(S\) whose source
+belongs to \(K.points\).  The retained-source list is nodup and contains every
+listed point of \(K\).
+
+Apply \(\noderef{FinitePolygonalSetCyclicActualStreamIntervalBlocks}\) to
+this concrete stream and retained-source list.  The resulting successor is
+the cyclic successor of the retained-source list.  For each listed point
+\(p\), the theorem supplies an ordered block \(L_p\).  Its first piece has
+source \(p\), its last piece targets \(\sigma(p)\), consecutive pieces satisfy
+one of the forward transition alternatives, tail pieces have unlisted source,
+every member of \(L_p\) lies in \(S\), and the block is certified by exactly
+one of the two displayed interval decompositions of \(S\).
+
+The listed-source and listed-target classifications follow from those block
+properties.  A listed source inside \(L_p\) is either the head, hence is \(p\),
+or lies in the tail, contradicting the tail-unlisted property.  A listed
+target of a non-last piece is the source of the following tail piece, again a
+contradiction; a listed target of the last piece is \(\sigma(p)\) by the last
+target property.  The successor-cycle and successor-nondegeneracy statements
+are exactly the corresponding conclusions of
+\(\noderef{FinitePolygonalSetCyclicActualStreamIntervalBlocks}\).
+
+Finally, the carrier-coverage proof is the direct elementary-segment
+argument from the same construction.  Every point of \(J.carrier\) lies on
+some parent elementary segment of the oriented traversal.  By
+\(\noderef{FiniteSortedRealCutListCoversUnitInterval}\), its parameter lies
+in one of the consecutive cut intervals; the surjectivity of the local
+piece-numbering chooses the corresponding elementary piece, and the affine
+image of that cut interval is exactly the carrier of that piece.  Thus the
+piece carriers cover \(J.carrier\).  Keeping the stream \(S\), its nodup and
+exhaustive-membership facts, the block-membership-in-stream facts, and the
+interval decompositions from the construction gives all the claimed extra
+stream-case data.
+\end{proof}
