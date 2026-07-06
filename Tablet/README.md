@@ -85,6 +85,7 @@
 | FinitePolygonalSet | definition | - | closed |
 | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo | proof | - | closed |
 | FinitePolygonalSetComplementComponents | proof | - | open |
+| FinitePolygonalSetCyclicActualArcPieceOrderFacts | proof | - | closed |
 | FinitePolygonalSetCyclicActualNormalizedSourceCycle | proof | - | closed |
 | FinitePolygonalSetCyclicActualStreamAdjacencyBridge | proof | Actual stream adjacency bridge | closed |
 | FinitePolygonalSetCyclicActualStreamEndpointContinuityBridge | proof | Actual stream endpoint-continuity bridge | closed |
@@ -304,4 +305,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 259/299 closed
+**Summary:** 260/300 closed

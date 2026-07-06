@@ -1,0 +1,81 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite
+polygonal set, and suppose \(K.carrier=J.carrier\).  Then the actual global
+elementary-piece construction around \(J\) and \(K\) supplies a finite piece
+type \(I\), a successor permutation \(\sigma\) of
+\(\{p:p\in K.points\}\), parent edge-arc and parent segment data for every
+piece, source and target parameters in \([0,1]\), source and target points,
+closed segment carriers, and for each listed point \(p\) a nonempty ordered
+list \(L_p\) of pieces, with the following properties.
+
+The source and target parameters of each piece are strictly ordered, the
+source and target points are the corresponding affine points on the indicated
+parent elementary segment, and the carrier is the closed segment joining
+them.  No listed point of \(K\) lies in the open segment of any piece.  The
+list \(L_p\) starts at \(p\), ends at \(\sigma(p)\), and every consecutive
+pair in \(L_p\) is one of the three forward traversal transitions: continuing
+inside the same elementary segment, passing to the next elementary segment of
+the same edge arc, or passing from the last elementary segment of an edge arc
+to the first elementary segment of its successor edge arc.  No tail source of
+\(L_p\) is a listed point.  Consequently, if a source of a piece in \(L_p\) is
+listed, it is \(p\), and if a target of a piece in \(L_p\) is listed, it is
+\(\sigma(p)\).  Finally, \(\sigma\) is a single cycle on \(K.points\) and has
+no fixed geometric point.
+\end{helper}
+\begin{proof}
+Apply \(\noderef{FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton}\) to
+\(J\) and \(K\).  This gives the cyclic edge-arc traversal \(E\), the sorted
+cut lists on all elementary edge segments, the global piece type, the finite
+instance for that type, the source and target parameters, source and target
+points, closed segment carriers, and the fact that no listed point lies in
+the open segment of any one piece.  The skeleton states the elementary
+segment index relative to the edge list \(E\).  Since it also identifies the
+parent edge arc of each piece with the corresponding entry of \(E\), we
+transport this segment index along that equality.  After this harmless
+transport, the source and target affine formulas have exactly the
+parent-arc-relative form stated here.
+
+Next apply
+\(\noderef{FinitePolygonalSetCyclicActualNormalizedSourceCycle}\) to the same
+piece data.  It returns the actual stream of all elementary pieces in forward
+cyclic order and the normalized source-occurrence list obtained by retaining
+exactly those stream entries whose source belongs to \(K.points\).  This
+source-occurrence list is nodup and contains every listed point of \(K\).
+
+Define the forward transition relation between two stream pieces to be the
+full endpoint-continuity relation: the target of the first piece is the
+source of the second, and the transition is respectively one of the three
+allowed cases, namely same parent elementary segment with matching cut
+parameter, next elementary segment of the same edge arc with parameters
+\(1\) and \(0\), or first elementary segment of the successor edge arc with
+parameters \(1\) and \(0\).  By
+\(\noderef{FinitePolygonalSetCyclicActualStreamEndpointContinuityBridge}\),
+every adjacent pair in the actual stream satisfies this relation, and the
+last stream entry transitions to the first one by the same relation.
+
+Now apply \(\noderef{FinitePolygonalSetCyclicActualStreamIntervalBlocks}\) to
+the actual stream, this transition relation, and the normalized
+source-occurrence list.  It gives the permutation
+\(\sigma=sourceOccurrenceList.formPerm\), proves that \(\sigma\) is a single
+cycle and has no fixed geometric point, and for each listed point \(p\)
+produces a nonempty block \(L_p\).  The first source of \(L_p\) is \(p\), the
+last target of \(L_p\) is \(\sigma(p)\), the tail sources are unlisted, and
+the block is a chain for the full transition relation.  Reading that chain
+at consecutive indices gives exactly the indexed consecutive-transition
+statement in the helper.
+
+It remains only to record the two listed-endpoint classification consequences
+of the block properties.  If a piece of \(L_p\) has listed source, then either
+it is the head of \(L_p\) or it lies in the tail.  In the head case the
+head-source property gives source \(p\).  In the tail case the no-listed-tail
+property is contradicted.  Thus every listed source in \(L_p\) is \(p\).
+
+Similarly, suppose a piece \(i\in L_p\) has listed target.  If \(i\) is the
+last piece of \(L_p\), the last-target property gives target
+\(\sigma(p)\).  Otherwise there is a next piece \(j\) in \(L_p\).  The
+consecutive endpoint equality gives \(target(i)=source(j)\), so the source of
+\(j\) would be a listed point.  But \(j\) lies in the tail of \(L_p\), which
+contradicts the no-listed-tail property.  Hence the only possible listed
+target of a piece of \(L_p\) is \(\sigma(p)\).  Collecting these data gives
+all asserted facts.
+\end{proof}
