@@ -1,0 +1,85 @@
+\begin{helper}[Actual stream endpoint-continuity bridge]
+Fix the cyclic edge-list and global elementary-piece data used in
+\(\noderef{FinitePolygonalSetCyclicActualStreamAdjacencyBridge}\).  In
+addition to the source and target parameter maps, suppose each global piece
+has its edge arc, elementary segment index, geometric source point, and
+geometric target point, with the skeleton equations
+\[
+  a_i=E_{e(i)},\qquad n_i=\operatorname{seg}(i),
+\]
+and
+\[
+  s(i)=\operatorname{lineMap}(v_{n_i},v_{n_i+1},\alpha_i),\qquad
+  t(i)=\operatorname{lineMap}(v_{n_i},v_{n_i+1},\beta_i),
+\]
+where \(\alpha_i\) and \(\beta_i\) are respectively the source and target
+parameters of \(i\).
+
+Let \(S\) be the actual lexicographic piece stream.  Then \(S\) is nonempty.
+Moreover every adjacent pair \(S_r,S_{r+1}\), and also the cyclic
+last-to-first pair, satisfies
+\[
+  t(S_r)=s(S_{r+1}),
+\]
+together with exactly one of the following three traversal alternatives:
+\[
+\begin{aligned}
+&\text{the two pieces lie on the same edge arc and the same elementary
+segment, and the first target parameter equals the second source parameter;}\\
+&\text{the two pieces lie on the same edge arc, the second piece starts the
+next elementary segment, the first target parameter is \(1\), and the second
+source parameter is \(0\);}\\
+&\text{the second piece starts the first elementary segment of the successor
+edge arc, the first piece is on the last elementary segment of its edge arc,
+the first target parameter is \(1\), and the second source parameter is
+\(0\).}
+\end{aligned}
+\]
+\end{helper}
+\begin{proof}
+Apply \(\noderef{FinitePolygonalSetCyclicActualStreamAdjacencyBridge}\) to
+the same actual stream.  It gives nonemptiness of \(S\), and for every
+ordinary adjacent pair and the cyclic last-to-first pair it gives one of the
+three raw transition alternatives in terms of the edge-list position,
+elementary-segment position, and source/target parameters.
+
+It remains only to prove endpoint continuity and translate the raw positions
+to the declared piece-arc and piece-segment fields.  In the same-segment case,
+the raw edge and segment equalities say that the two geometric line maps use
+the same ordered pair of vertices.  The raw parameter equality says that the
+first target parameter equals the second source parameter.  Substituting these
+three equalities into the target-point and source-point equations gives
+\(t(i)=s(j)\).  The same substitutions give the corresponding
+same-arc and same-segment alternative in the traversal-cuts form.
+
+In the next-segment case, the raw transition says that the edge arc is
+unchanged, that the second elementary segment has index one larger than the
+first, that \(\beta_i=1\), and that \(\alpha_j=0\).  By the target-point
+equation and the identity \(\operatorname{lineMap}(x,y,1)=y\), the target of
+the first piece is the shared vertex \(v_{n+1}\).  By the source-point
+equation and \(\operatorname{lineMap}(y,z,0)=y\), the source of the second
+piece is the same vertex \(v_{n+1}\).  Hence \(t(i)=s(j)\), and the raw
+index identities are exactly the next-elementary-segment alternative after
+rewriting by the piece-arc and piece-segment equations.
+
+In the successor-edge case, the raw transition says that the second edge arc
+is \(J.\operatorname{successor}\) of the first, that the first piece lies on
+the last elementary segment of its edge arc, that the second piece lies on
+segment \(0\), and again that \(\beta_i=1\) and \(\alpha_j=0\).  The
+target-point equation and \(\operatorname{lineMap}(x,y,1)=y\) identify
+\(t(i)\) with the last vertex of the first edge arc; by
+\(\noderef{PolygonalArc}\), this is the target endpoint of that arc.  The
+source-point equation and \(\operatorname{lineMap}(x,y,0)=x\) identify
+\(s(j)\) with the first vertex of the second edge arc; by
+\(\noderef{PolygonalArc}\), this is its source endpoint.  The adjacent
+endpoint field of \(\noderef{SimpleClosedPolygonalCurve}\) identifies the
+target endpoint of an edge arc with the source endpoint of its successor.
+Therefore \(t(i)=s(j)\).  Rewriting the raw edge and segment identities by
+the piece-arc and piece-segment equations gives the successor-edge traversal
+alternative.
+
+These three cases exhaust the alternatives supplied by
+\(\noderef{FinitePolygonalSetCyclicActualStreamAdjacencyBridge}\) for both
+ordinary adjacent entries and the cyclic last-to-first pair, so the claimed
+endpoint-continuity statement holds for the whole actual stream.
+\end{proof}
