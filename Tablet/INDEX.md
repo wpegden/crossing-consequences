@@ -83,6 +83,7 @@
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
 | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo | helper | proof | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
+| FinitePolygonalSetCyclicActualStreamAdjacencyBridge | helper | proof | closed | - | Actual stream adjacency bridge | FinitePolygonalSetCyclicGlobalPieceStreamTransitionStep |
 | FinitePolygonalSetCyclicAdjacentPieceCarriersMeetAtJunction | helper | proof | closed | - | - | CollinearAdjacentSubsegmentsMeetAtEndpoint, FinitePolygonalSetCyclicTraversalCuts |
 | FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment | helper | proof | closed | - | - | FinitePolygonalSetCyclicTraversalCuts |
 | FinitePolygonalSetCyclicArcCarrierContainedInListedSegment | helper | proof | closed | - | - | FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment, FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment |
@@ -98,7 +99,7 @@
 | FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments | helper | proof | closed | - | - | FinitePolygonalSetCyclicPieceFiniteDeletionDense |
 | FinitePolygonalSetCyclicPieceFiniteDeletionDense | helper | proof | closed | - | - | FinitePolygonalSetCyclicTraversalCuts, SegmentFiniteSetComplementDense |
 | FinitePolygonalSetCyclicSameArcSeparatedSegmentPiecesDisjoint | helper | proof | closed | - | - | FinitePolygonalSetCyclicTraversalCuts |
-| FinitePolygonalSetCyclicSuccessorOrder | helper | proof | open | - | - | FiniteElementarySegmentCutParameterList, FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo, FinitePolygonalSetCyclicElementarySegmentCutList, FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton, FinitePolygonalSetCyclicGlobalPieceStreamEnumeration, FinitePolygonalSetCyclicGlobalPieceStreamTransitionStep, FinitePolygonalSetCyclicListedPointOnElementarySegment, FinitePolygonalSetCyclicTraversalCuts, FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences, SimpleClosedPolygonalCurveEdgeArcTraversalList |
+| FinitePolygonalSetCyclicSuccessorOrder | helper | proof | open | - | - | FiniteElementarySegmentCutParameterList, FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo, FinitePolygonalSetCyclicActualStreamAdjacencyBridge, FinitePolygonalSetCyclicElementarySegmentCutList, FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton, FinitePolygonalSetCyclicGlobalPieceStreamEnumeration, FinitePolygonalSetCyclicGlobalPieceStreamTransitionStep, FinitePolygonalSetCyclicListedPointOnElementarySegment, FinitePolygonalSetCyclicTraversalCuts, FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences, SimpleClosedPolygonalCurveEdgeArcTraversalList |
 | FinitePolygonalSetCyclicSuccessorPiecesContained | helper | proof | closed | - | - | CollinearSegmentChainUnion, FinitePolygonalSetCyclicAdjacentPieceCarriersMeetAtJunction, FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment, FinitePolygonalSetCyclicArcCarrierContainedInListedSegment, FinitePolygonalSetCyclicNonadjacentEdgeArcPiecesDisjoint, FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment, FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments, FinitePolygonalSetCyclicSameArcSeparatedSegmentPiecesDisjoint, FinitePolygonalSetCyclicSuccessorOrder |
 | FinitePolygonalSetCyclicTraversalCuts | definition | definition | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences | helper | proof | closed | - | - | FinitePolygonalSetCyclicListedPointOnElementarySegment, FiniteSortedRealCutListEndpointEntries |
@@ -290,4 +291,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 286 nodes | **Closed:** 246 | **Open:** 40
+**Total:** 287 nodes | **Closed:** 247 | **Open:** 40

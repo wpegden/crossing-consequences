@@ -1,0 +1,95 @@
+\begin{helper}[Actual stream adjacency bridge]
+Fix the cyclic edge-list and global elementary-piece data used in
+\(\noderef{FinitePolygonalSetCyclicGlobalPieceStreamEnumeration}\) and
+\(\noderef{FinitePolygonalSetCyclicGlobalPieceStreamTransitionStep}\).  Thus
+we have a nonempty cyclic list \(E\) of edge arcs, cut lists \(L_{e,n}\), a
+global piece type
+\[
+  I=\sum_e\sum_n I_{e,n},
+\]
+source and target parameter maps, and a gap-number map \(q:I\to\mathbb N\).
+Assume the cut lists are sorted, contain \(0\) and \(1\), and have all entries
+in \([0,1]\), and assume the source and target parameter equations with
+respect to consecutive cut-list entries.
+
+Let
+\[
+  O=\sum_e\sum_n \operatorname{Fin}(|L_{e,n}|-1)
+\]
+and let \(O_{\mathrm{list}}\) be the lexicographic list ordered first by edge
+position, then by elementary segment position, then by local gap position.
+Suppose \(\pi:O\to I\) and a piece stream \(S\) are the actual enumeration
+data for this list: \(\pi(e,n,k)\) lies over the same \(e,n\), has gap number
+\(k\), and
+\[
+  S=O_{\mathrm{list}}.\operatorname{map}(\pi).
+\]
+Then \(S\) is nonempty.  Moreover every adjacent pair \(S_r,S_{r+1}\), and
+also the cyclic last-to-first pair, satisfies one of the following three
+transition alternatives:
+\[
+\begin{aligned}
+&\text{the two pieces lie on the same elementary segment and the target
+parameter of the first equals the source parameter of the second;}\\
+&\text{the second piece starts the next elementary segment of the same edge
+arc, the first target parameter is \(1\), and the second source parameter is
+\(0\);}\\
+&\text{the second piece starts the first elementary segment of the successor
+edge arc, the first piece is on the last elementary segment of its edge arc,
+the first target parameter is \(1\), and the second source parameter is
+\(0\).}
+\end{aligned}
+\]
+\end{helper}
+\begin{proof}
+By \(\noderef{FiniteSortedRealCutListEndpointEntries}\), every cut list
+\(L_{e,n}\) has at least two entries, first entry \(0\), and last entry \(1\).
+This applies because the hypotheses say that \(L_{e,n}\) is sorted, contains
+both \(0\) and \(1\), and all its entries lie in \([0,1]\).
+
+Group the lexicographic order-index list into blocks
+\[
+  B_{e,n}=\bigl((e,n,k):k\in\operatorname{Fin}(|L_{e,n}|-1)\bigr).
+\]
+Each block is nonempty by the preceding paragraph.  The stream \(S\) is
+exactly the flattening of the corresponding piece blocks
+\(\pi(B_{e,n})\), ordered by the same edge and segment lexicographic order.
+This is only the associativity of the nested sigma-list construction used in
+\(\noderef{FinitePolygonalSetCyclicGlobalPieceStreamEnumeration}\).
+
+Inside one fixed block \(B_{e,n}\), consecutive order indices are
+\((e,n,k)\) and \((e,n,k+1)\).  The hypotheses on \(\pi\) give
+\(q(\pi(e,n,k))=k\) and \(q(\pi(e,n,k+1))=k+1\).  The target-parameter
+equation for the first piece and the source-parameter equation for the second
+therefore identify both parameters with the same cut-list entry
+\((L_{e,n})_{k+1}\).  This proves the same-elementary-segment transition for
+all adjacent entries within a block.
+
+Now consider the boundary between two consecutive segment blocks in the same
+edge arc.  The last element of \(B_{e,n}\) has \(k+1=|L_{e,n}|-1\), so the
+endpoint-entry result identifies the target parameter of \(\pi(e,n,k)\) with
+the last entry of \(L_{e,n}\), namely \(1\).  The first element of the next
+block \(B_{e,n+1}\) has gap index \(0\), so the source parameter of
+\(\pi(e,n+1,0)\) is the first entry of \(L_{e,n+1}\), namely \(0\).  The edge
+position is unchanged and the elementary segment index increases by one, so
+this is exactly the second transition alternative.
+
+At the boundary between two consecutive edge blocks, the same endpoint
+argument gives target parameter \(1\) on the last gap of the last elementary
+segment of the old edge and source parameter \(0\) on the first gap of the
+first elementary segment of the next edge.  The edge-list successor equation
+identifies that next edge with the successor of the old edge.  Thus the third
+transition alternative holds at every non-wrapping edge boundary.  For the
+cyclic boundary from the last edge block back to the first edge block, the
+wrap equation for \(E\) gives the same successor-edge identity, and the same
+first-entry/last-entry calculation gives the parameters \(0\) and \(1\).
+
+Since \(E\) is nonempty, each edge arc has at least one elementary segment,
+and each cut list has at least one gap, the first block exists and is
+nonempty; hence \(S\) is nonempty.  The preceding paragraphs cover every
+adjacent pair in the flattened piece stream: adjacent entries are either
+inside one gap block, across consecutive segment blocks in one edge, or across
+consecutive edge blocks.  The final paragraph covers the cyclic last-to-first
+pair.  Therefore all claimed stream-adjacency and cyclic-wrap transition
+statements hold.
+\end{proof}
