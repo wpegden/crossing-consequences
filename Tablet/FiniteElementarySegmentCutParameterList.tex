@@ -1,0 +1,62 @@
+\begin{helper}[Finite cut parameters on one elementary segment]
+Let \(A\ne B\) be two points in the Euclidean plane, and let \(T\) be a
+finite set of points.  There is a finite list \(L\) of real parameters such
+that:
+\[
+  L \text{ has no repetitions and is strictly increasing;}
+\]
+\[
+  t\in L
+  \quad\Longleftrightarrow\quad
+  t=0\ \text{or}\ t=1\ \text{or}\
+  \bigl(0\le t\le 1\ \text{and}\ \operatorname{lineMap}(A,B;t)\in T\bigr);
+\]
+\[
+  0,1\in L,\qquad
+  t\in L \Rightarrow 0\le t\le 1;
+\]
+and if \(L_n,L_{n+1}\) are consecutive entries of \(L\), then
+\[
+  L_n<L_{n+1}
+\]
+and no parameter \(t\in[0,1]\) with
+\(\operatorname{lineMap}(A,B;t)\in T\) satisfies
+\[
+  L_n<t<L_{n+1}.
+\]
+\end{helper}
+\begin{proof}
+Let \(f:\mathbb R\to\mathbb R^2\) be the affine line map
+\(f(t)=\operatorname{lineMap}(A,B;t)\).  Since \(A\ne B\), this map is
+injective: two real parameters giving the same point on the affine line from
+\(A\) to \(B\) must be equal.
+
+Pull the finite point set \(T\) back along \(f\).  Thus
+\[
+  P=\{\,t\in\mathbb R: f(t)\in T\,\}
+\]
+is finite, because it is the preimage of the finite set \(T\) under an
+injective map.  Now discard from \(P\) all parameters outside the closed
+interval \([0,1]\), and insert the two endpoint parameters \(0\) and \(1\).
+Call the resulting finite set \(C\):
+\[
+  C=\{0,1\}\cup\{\,t\in P:0\le t\le 1\,\}.
+\]
+Let \(L\) be the increasing sorted list of \(C\).  Sorting a finite set in the
+linear order of the real line gives a list with no repeated entries and with
+strictly increasing entries.  The membership criterion for \(L\) is exactly
+the definition of \(C\): a real number \(t\) occurs in \(L\) precisely when
+\(t=0\), or \(t=1\), or \(0\le t\le 1\) and \(f(t)\in T\).  This also gives
+\(0,1\in L\), and it gives \(0\le t\le 1\) for every \(t\in L\).
+
+It remains only to check the gap property.  Let \(L_n,L_{n+1}\) be
+consecutive entries of \(L\).  Strict sortedness gives \(L_n<L_{n+1}\).
+Suppose, toward a contradiction, that a parameter \(t\in[0,1]\) satisfies
+\(f(t)\in T\) and \(L_n<t<L_{n+1}\).  By the membership criterion just proved,
+\(t\in L\).  Since \(L\) is strictly increasing, any entry of \(L\) at an
+index at most \(n\) is at most \(L_n\), while any entry of \(L\) at an index at
+least \(n+1\) is at least \(L_{n+1}\).  Therefore no entry of \(L\) can lie
+strictly between the two consecutive entries \(L_n\) and \(L_{n+1}\).  This
+contradicts \(t\in L\) and \(L_n<t<L_{n+1}\), proving the claimed absence of
+listed parameters in each open gap.
+\end{proof}

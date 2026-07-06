@@ -77,6 +77,7 @@
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
 | FinalVertexPolygonalScreening | helper | proof | closed | - | Final moving-vertex screening | FinitePointLineAvoidance, FinitePolygonalSet |
 | FiniteAnchorListPolygonalScreening | helper | proof | closed | - | - | FinalVertexPolygonalScreening, SingleVertexPolygonalScreening |
+| FiniteElementarySegmentCutParameterList | helper | proof | closed | - | Finite cut parameters on one elementary segment | Preamble |
 | FinitePointLineAvoidance | helper | proof | closed | - | Finite point-line avoidance in an open set | Preamble |
 | FinitePolygonalPerturbation | lemma | proof | closed | - | - | FinalVertexPolygonalScreening, FiniteAnchorListPolygonalScreening, FinitePointLineAvoidance, FinitePolygonalSet, LocalSubdivisionWindowControl, PolygonalPath, PolygonalPathInGeneralPosition, ScreenedVertexListPolygonalPath, SingleVertexPolygonalScreening, SingletonPathInGeneralPosition |
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
@@ -92,7 +93,7 @@
 | FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments | helper | proof | closed | - | - | FinitePolygonalSetCyclicPieceFiniteDeletionDense |
 | FinitePolygonalSetCyclicPieceFiniteDeletionDense | helper | proof | closed | - | - | FinitePolygonalSetCyclicTraversalCuts, SegmentFiniteSetComplementDense |
 | FinitePolygonalSetCyclicSameArcSeparatedSegmentPiecesDisjoint | helper | proof | closed | - | - | FinitePolygonalSetCyclicTraversalCuts |
-| FinitePolygonalSetCyclicSuccessorOrder | helper | proof | open | - | - | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo, FinitePolygonalSetCyclicListedPointOnElementarySegment, FinitePolygonalSetCyclicTraversalCuts |
+| FinitePolygonalSetCyclicSuccessorOrder | helper | proof | open | - | - | FiniteElementarySegmentCutParameterList, FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo, FinitePolygonalSetCyclicListedPointOnElementarySegment, FinitePolygonalSetCyclicTraversalCuts |
 | FinitePolygonalSetCyclicSuccessorPiecesContained | helper | proof | closed | - | - | CollinearSegmentChainUnion, FinitePolygonalSetCyclicAdjacentPieceCarriersMeetAtJunction, FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment, FinitePolygonalSetCyclicArcCarrierContainedInListedSegment, FinitePolygonalSetCyclicNonadjacentEdgeArcPiecesDisjoint, FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment, FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments, FinitePolygonalSetCyclicSameArcSeparatedSegmentPiecesDisjoint, FinitePolygonalSetCyclicSuccessorOrder |
 | FinitePolygonalSetCyclicTraversalCuts | definition | definition | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | helper | proof | closed | - | - | FinitePolygonalSetCyclicSuccessorPiecesContained, SegmentFiniteSetComplementDense |
@@ -281,4 +282,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 277 nodes | **Closed:** 237 | **Open:** 40
+**Total:** 278 nodes | **Closed:** 238 | **Open:** 40
