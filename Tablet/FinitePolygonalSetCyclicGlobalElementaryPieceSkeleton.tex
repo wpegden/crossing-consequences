@@ -10,35 +10,64 @@ nonempty, satisfying
   J.successor(\gamma_r)=\gamma_{r+1}
 \]
 for each nonlast position and wrapping from the last entry back to the first.
-Moreover, ranging over every position \(r\) of this list, every elementary
-segment index \(n\) with
+
+For every edge-list position \(r\in\operatorname{Fin}(m)\), set
+\(\gamma_r=E_r\).  For every elementary segment index
 \[
-  n+1<|\gamma_r.vertices|,
+  n\in\operatorname{Fin}(|\gamma_r.vertices|-1),
 \]
-and every consecutive cut subpiece supplied by
-\(\noderef{FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily}\), gives
-a finite global piece family.  Concretely, there are a finite type \(I\), a
-position map \(r:I\to\operatorname{Fin}(|E|)\), maps
+there is a proof that \(n+1<|\gamma_r.vertices|\), and there is a cut list
+\(L_{r,n}\) of real parameters.  Each \(L_{r,n}\) is without repetition and
+strictly sorted; a real number \(t\) lies in \(L_{r,n}\) exactly when
 \[
-  \operatorname{arc}:I\to\{\gamma:\gamma\in J.edgeArcs\},\qquad
-  \operatorname{seg}:I\to\{n:n+1<|\operatorname{arc}(i).vertices|\},
+  t=0,\qquad t=1,
 \]
-source and target parameters \(s_i,t_i\in[0,1]\), source and target points
-\(x_i,y_i\), and carriers \(C_i\), such that
+or
 \[
-  \operatorname{arc}(i)=E_{r(i)},\qquad s_i<t_i,
+  0\le t\le 1
+  \quad\hbox{and}\quad
+  \operatorname{lineMap}(\gamma_r.vertices_n,\gamma_r.vertices_{n+1};t)
+    \in K.points.
+\]
+The list contains \(0\) and \(1\), every entry of the list lies in \([0,1]\),
+and consecutive entries are strictly increasing.
+
+For every pair \((r,n)\) there is a finite local type \(I_{r,n}\).  The global
+piece-index type is exactly the dependent sum
+\[
+  I=\sum_{r\in\operatorname{Fin}(m)}
+       \sum_{n\in\operatorname{Fin}(|\gamma_r.vertices|-1)}
+         I_{r,n}.
+\]
+It is finite.  There is a gap-number map \(q:I\to\mathbb N\) such that, for
+each \(i=(r,n,a)\in I\),
+\[
+  q(i)+1<|L_{r,n}|.
+\]
+Moreover, for every \(r,n\) and every \(k\) with \(k+1<|L_{r,n}|\), there is
+some \(a\in I_{r,n}\) with \(q(r,n,a)=k\), and if
+\(a,b\in I_{r,n}\) have \(q(r,n,a)=q(r,n,b)\), then \(a=b\).
+
+Finally, this dependent-sum index family carries global piece data.  Each
+piece \(i=(r,n,a)\) has edge position \(r\), arc \(E_r\), elementary segment
+number \(n\), source and target parameters \(s_i,t_i\in[0,1]\), source and
+target points \(x_i,y_i\), and carrier \(C_i\).  These satisfy
+\[
+  s_i<t_i,\qquad
+  s_i=L_{r,n}[q(i)],\qquad
+  t_i=L_{r,n}[q(i)+1],
 \]
 \[
-  x_i=\operatorname{lineMap}(\gamma.vertices_n,\gamma.vertices_{n+1};s_i),
+  x_i=\operatorname{lineMap}(\gamma_r.vertices_n,\gamma_r.vertices_{n+1};s_i),
   \qquad
-  y_i=\operatorname{lineMap}(\gamma.vertices_n,\gamma.vertices_{n+1};t_i),
+  y_i=\operatorname{lineMap}(\gamma_r.vertices_n,\gamma_r.vertices_{n+1};t_i),
 \]
-where \(\gamma=\operatorname{arc}(i)\) and \(n=\operatorname{seg}(i)\), and
+and
 \[
   C_i=[x_i,y_i].
 \]
-Finally, no point of \(K.points\) lies in the open segment \((x_i,y_i)\) of
-any global piece.
+No point of \(K.points\) lies in the open segment \((x_i,y_i)\) of any global
+piece.
 \end{helper}
 \begin{proof}
 Apply \(\noderef{SimpleClosedPolygonalCurveEdgeArcTraversalList}\) to \(J\).
@@ -47,53 +76,62 @@ every edge arc, of positive length, whose consecutive entries are related by
 \(J.successor\) and whose last entry wraps by \(J.successor\) to the first.
 These are exactly the asserted cyclic traversal-list properties.
 
-For a fixed position \(r\in\operatorname{Fin}(|E|)\), write
-\(\gamma=E_r\).  The elementary segment indices of \(\gamma\) are represented
-by
+Fix \(r\in\operatorname{Fin}(|E|)\), and write \(\gamma=E_r\).  Represent the
+elementary segment indices of \(\gamma\) by
 \[
   \operatorname{Fin}(|\gamma.vertices|-1).
 \]
 If \(n\) belongs to this finite type, then \(n<|\gamma.vertices|-1\).  Since
-\(\gamma\) is a polygonal arc, \(\noderef{PolygonalArc}\) gives
-\(|\gamma.vertices|\ge2\), and therefore \(n+1<|\gamma.vertices|\).  Thus
-\(n\) is a valid elementary segment index for \(\gamma\).
+\(\gamma\) is a polygonal arc, its vertex list has length at least two, and
+therefore \(n+1<|\gamma.vertices|\).  This proves the asserted validity of
+each finite elementary-segment index.
 
 For each pair \((r,n)\), apply
 \(\noderef{FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily}\) to the
-edge arc \(\gamma=E_r\) and the just proved inequality
-\(n+1<|\gamma.vertices|\).  It supplies a finite local type of consecutive
-cut subpieces on that one elementary segment, together with source and target
-parameters in \([0,1]\), source and target points, closed-segment carriers,
-the strict inequality between the source and target parameters, the two
-line-map identities, the carrier identity, and the fact that no listed point
-of \(K\) lies in the open segment of any local subpiece.
+edge arc \(\gamma=E_r\), the natural-number segment index \(n\), and the just
+proved inequality \(n+1<|\gamma.vertices|\).  It supplies a cut list
+\(L_{r,n}\) with no repetitions, strict sortedness, the displayed membership
+characterization, membership of \(0\) and \(1\), the bound that every entry
+lies in \([0,1]\), and strict increase of consecutive entries.
 
-Define the global piece-index type by the dependent sum
+The same application also supplies a finite local type \(I_{r,n}\), a local
+gap-number map \(q_{r,n}:I_{r,n}\to\mathbb N\), the bound
 \[
-  I=\sum_{r\in\operatorname{Fin}(|E|)}
-       \sum_{n\in\operatorname{Fin}(|E_r.vertices|-1)}
-         I_{r,n},
+  q_{r,n}(a)+1<|L_{r,n}|,
 \]
-where \(I_{r,n}\) is the local finite piece type supplied for the elementary
-segment \((E_r,n)\).  This type is finite because it is a finite dependent
-sum of finite types: \(\operatorname{Fin}(|E|)\) is finite, each
-\(\operatorname{Fin}(|E_r.vertices|-1)\) is finite, and each local
-\(I_{r,n}\) is finite by the one-segment occurrence family.
+surjectivity onto every consecutive gap \(k\) of \(L_{r,n}\), and injectivity
+of \(q_{r,n}\).  It further gives local source and target parameters equal to
+the consecutive cut-list entries, local source and target points obtained by
+the corresponding affine line maps, closed-segment carriers, the strict
+parameter inequality, and the fact that no point of \(K.points\) lies in the
+open segment of any local subpiece.
 
-For a global index \(i=(r,n,j)\), set its edge position to \(r\), its arc to
-\(E_r\), and its elementary segment index to the natural-number value of
-\(n\), together with the proof \(n+1<|E_r.vertices|\) from the second
-paragraph.  Define \(s_i,t_i,x_i,y_i,C_i\) to be exactly the source
-parameter, target parameter, source point, target point, and carrier of the
-local subpiece \(j\in I_{r,n}\).  The identity
-\(\operatorname{arc}(i)=E_{r(i)}\) holds by this definition.
+Choose all these local objects for all pairs \((r,n)\).  Define
+\[
+  I=\sum_r\sum_n I_{r,n}.
+\]
+This is finite because \(\operatorname{Fin}(|E|)\) is finite, each
+\(\operatorname{Fin}(|\gamma_r.vertices|-1)\) is finite, and each
+\(I_{r,n}\) is finite.  For \(i=(r,n,a)\), set \(q(i)=q_{r,n}(a)\).  The
+bound \(q(i)+1<|L_{r,n}|\), the existence of a piece over every local gap,
+and uniqueness of the local piece over a fixed local gap are exactly the
+corresponding local fields applied at \((r,n)\).
+
+For \(i=(r,n,a)\), define the edge position to be \(r\), the arc to be
+\(E_r\), and the elementary segment number to be the natural-number value of
+\(n\).  Define \(s_i,t_i,x_i,y_i,C_i\) to be the local source parameter,
+target parameter, source point, target point, and carrier supplied for
+\(a\in I_{r,n}\).  The identities for edge position, arc, and segment number
+hold by construction.
 
 All remaining asserted properties are inherited directly from the local
-occurrence family for the corresponding pair \((r,n)\).  Its strict-parameter
-field gives \(s_i<t_i\).  Its source and target line-map fields give the two
-displayed affine-interpolation identities, because the global arc and segment
-index were defined from the same \(E_r\) and \(n\).  Its carrier field gives
-\(C_i=[x_i,y_i]\).  Finally, its open-piece gap field says that every
-\(p\in K.points\) is outside the open segment \((x_i,y_i)\).  Hence the
-assembled global family has all stated fields.
+occurrence-family data for the same pair \((r,n)\).  The local strict
+parameter field gives \(s_i<t_i\).  The local source- and target-parameter
+fields give \(s_i=L_{r,n}[q(i)]\) and \(t_i=L_{r,n}[q(i)+1]\).  The local
+source and target line-map fields give the two affine-interpolation
+identities, because the global arc and segment index were defined from the
+same \(E_r\) and \(n\).  The local carrier field gives \(C_i=[x_i,y_i]\).
+Finally, the local open-piece gap field says that every \(p\in K.points\) is
+outside the open segment \((x_i,y_i)\).  Hence the assembled global skeleton
+has all stated fields.
 \end{proof}
