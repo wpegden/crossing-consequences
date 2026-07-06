@@ -86,6 +86,9 @@ lemma FinitePolygonalSetCyclicActualPieceStreamCases
           (∀ p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
             p.1 ≠ (successor p).1) ∧
           J.carrier ⊆ ⋃ i : PieceIndex, pieceCarrier i ∧
+          (∀ i : PieceIndex,
+            ∃ p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
+              i ∈ arcPieceOrder p) ∧
           ∃ pieceStream : List PieceIndex,
             pieceStream.Nodup ∧
               (∀ i : PieceIndex, i ∈ pieceStream) ∧
@@ -351,6 +354,145 @@ lemma FinitePolygonalSetCyclicActualPieceStreamCases
     rw [← image_segment ℝ (AffineMap.lineMap A B)
       ((cutList e n)[k]'(Nat.lt_of_succ_lt hk)) ((cutList e n)[k + 1]'hk)]
     exact ⟨t, htk, htx⟩
+  let sourceOption :
+      PieceIndex → Option {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points} :=
+    fun i =>
+      if h : pieceSource i ∈ K.points then
+        some (⟨pieceSource i, h⟩ :
+          {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points})
+      else none
+  have hsource_filter :
+      sourceOccurrenceList = pieceStream.filterMap sourceOption := by
+    rw [hsource_eq, List.filterMap_eq_flatMap_toList]
+    congr 1
+    funext i
+    by_cases h : pieceSource i ∈ K.points
+    · simp [sourceOption, h]
+    · simp [sourceOption, h]
+  have hsource_unique :
+      ∀ {x y : PieceIndex} {p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points}},
+        x ∈ pieceStream → y ∈ pieceStream →
+          sourceOption x = some p →
+          sourceOption y = some p →
+          x = y := by
+    have filterMap_unique_of_nodup :
+        ∀ {stream : List PieceIndex}
+          {retain :
+            PieceIndex →
+              Option {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points}}
+          {x y : PieceIndex}
+          {p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points}},
+          (stream.filterMap retain).Nodup →
+          x ∈ stream → y ∈ stream →
+          retain x = some p → retain y = some p → x = y := by
+      intro stream retain x y p hnodup hx hy hxret hyret
+      induction stream generalizing x y p with
+      | nil =>
+          simp at hx
+      | cons a l ih =>
+          simp only [List.mem_cons] at hx hy
+          cases hreta : retain a with
+          | none =>
+              have hnodup_l : (l.filterMap retain).Nodup := by
+                simpa [hreta] using hnodup
+              rcases hx with hx_eq | hx_l
+              · subst x
+                simp [hreta] at hxret
+              rcases hy with hy_eq | hy_l
+              · subst y
+                simp [hreta] at hyret
+              exact ih hnodup_l hx_l hy_l hxret hyret
+          | some q =>
+              have hnodup_cons : (q :: l.filterMap retain).Nodup := by
+                simpa [hreta] using hnodup
+              have hq_notin : q ∉ l.filterMap retain := hnodup_cons.notMem
+              have hnodup_l : (l.filterMap retain).Nodup := hnodup_cons.of_cons
+              rcases hx with hx_eq | hx_l
+              · subst x
+                simp [hreta] at hxret
+                subst q
+                rcases hy with hy_eq | hy_l
+                · subst y
+                  rfl
+                · have hp_mem : p ∈ l.filterMap retain := by
+                    exact List.mem_filterMap.2 ⟨y, hy_l, hyret⟩
+                  exact False.elim (hq_notin hp_mem)
+              · rcases hy with hy_eq | hy_l
+                · subst y
+                  simp [hreta] at hyret
+                  subst q
+                  have hp_mem : p ∈ l.filterMap retain := by
+                    exact List.mem_filterMap.2 ⟨x, hx_l, hxret⟩
+                  exact False.elim (hq_notin hp_mem)
+                · exact ih hnodup_l hx_l hy_l hxret hyret
+    intro x y p hx hy hxret hyret
+    have hnodup_filter : (pieceStream.filterMap sourceOption).Nodup := by
+      simpa [hsource_filter] using hsource_nodup
+    exact
+      filterMap_unique_of_nodup
+        (stream := pieceStream) (retain := sourceOption)
+        (x := x) (y := y) (p := p)
+        hnodup_filter hx hy hxret hyret
+  have hpiece_mem_arcPieceOrder :
+      ∀ i : PieceIndex,
+        ∃ p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
+          i ∈ arcPieceOrder p := by
+    intro i
+    by_cases hi_source : pieceSource i ∈ K.points
+    · let p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points} :=
+        ⟨pieceSource i, hi_source⟩
+      refine ⟨p, ?_⟩
+      rcases arcPieceOrder_cases p with hcase | hcase
+      · rcases hcase with
+          ⟨pre, head, middle, next, suffix, horder, hstream,
+            hhead_source, _hnext_source, _hmiddle⟩
+        have hhead_mem_stream : head ∈ pieceStream := by
+          rw [hstream]
+          simp [horder]
+        have hi_mem_stream : i ∈ pieceStream := hstream_mem i
+        have hhead_ret :
+            sourceOption head = some p := by
+          have hhead_listed : pieceSource head ∈ K.points := by
+            simp [hhead_source, hi_source]
+          have hp_eq :
+              (⟨pieceSource head, hhead_listed⟩ :
+                {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points}) = p := by
+            exact Subtype.ext hhead_source
+          simp [sourceOption, hhead_listed, hp_eq]
+        have hi_ret :
+            sourceOption i = some p := by
+          simp [sourceOption, p, hi_source]
+        have hhead_eq_i :
+            head = i :=
+          hsource_unique hhead_mem_stream hi_mem_stream hhead_ret hi_ret
+        subst i
+        simp [horder]
+      · rcases hcase with
+          ⟨pre, next, middle, head, suffix, horder, hstream,
+            hhead_source, _hnext_source, _hmiddle⟩
+        have hhead_mem_stream : head ∈ pieceStream := by
+          rw [hstream]
+          simp
+        have hi_mem_stream : i ∈ pieceStream := hstream_mem i
+        have hhead_ret :
+            sourceOption head = some p := by
+          have hhead_listed : pieceSource head ∈ K.points := by
+            simp [hhead_source, hi_source]
+          have hp_eq :
+              (⟨pieceSource head, hhead_listed⟩ :
+                {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points}) = p := by
+            exact Subtype.ext hhead_source
+          simp [sourceOption, hhead_listed, hp_eq]
+        have hi_ret :
+            sourceOption i = some p := by
+          simp [sourceOption, p, hi_source]
+        have hhead_eq_i :
+            head = i :=
+          hsource_unique hhead_mem_stream hi_mem_stream hhead_ret hi_ret
+        subst i
+        simp [horder]
+    ·
+      sorry
   refine
     ⟨PieceIndex, pieceIndexFintype, successor, pieceArc, pieceSegmentIndex,
       pieceSource, pieceTarget, pieceSourceParam, pieceTargetParam,
@@ -360,6 +502,6 @@ lemma FinitePolygonalSetCyclicActualPieceStreamCases
       arcPieceOrder_last_target, arcPieceOrder_consecutive,
       arcPieceOrder_tail_no_source, pieceSource_listed_eq_start,
       pieceTarget_listed_eq_target, hsuccessor_cycle, hsuccessor_nondeg,
-      hpieceCarrier_covers_curve,
+      hpieceCarrier_covers_curve, hpiece_mem_arcPieceOrder,
       ⟨pieceStream, hstream_nodup, hstream_mem, arcPieceOrder_mem_stream,
         arcPieceOrder_cases⟩⟩

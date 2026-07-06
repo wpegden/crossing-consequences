@@ -86,7 +86,7 @@
 | FinitePolygonalSetCyclicActualArcPieceOrderFacts | helper | proof | closed | - | - | FinitePolygonalSetCyclicActualNormalizedSourceCycle, FinitePolygonalSetCyclicActualStreamIntervalBlocks, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton |
 | FinitePolygonalSetCyclicActualNormalizedSourceCycle | helper | proof | closed | - | - | FinitePolygonalSetCyclicActualStreamEndpointContinuityBridge, FinitePolygonalSetCyclicGlobalPieceStreamEnumeration, FinitePolygonalSetCyclicGlobalSourceSeparation, FinitePolygonalSetCyclicSourceOccurrenceCollapse, FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences |
 | FinitePolygonalSetCyclicActualPieceCoverage | helper | proof | closed | - | - | FinitePolygonalSetCyclicActualNormalizedSourceCycle, FinitePolygonalSetCyclicActualStreamIntervalBlocks, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton, FiniteSortedRealCutListCoversUnitInterval |
-| FinitePolygonalSetCyclicActualPieceStreamCases | helper | proof | closed | - | - | FinitePolygonalSetCyclicActualNormalizedSourceCycle, FinitePolygonalSetCyclicActualStreamIntervalBlocks, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton, FiniteSortedRealCutListCoversUnitInterval |
+| FinitePolygonalSetCyclicActualPieceStreamCases | helper | proof | open | - | - | FinitePolygonalSetCyclicActualNormalizedSourceCycle, FinitePolygonalSetCyclicActualStreamIntervalBlocks, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton, FiniteSortedRealCutListCoversUnitInterval |
 | FinitePolygonalSetCyclicActualStreamAdjacencyBridge | helper | proof | closed | - | Actual stream adjacency bridge | FinitePolygonalSetCyclicGlobalPieceStreamTransitionStep |
 | FinitePolygonalSetCyclicActualStreamEndpointContinuityBridge | helper | proof | closed | - | Actual stream endpoint-continuity bridge | FinitePolygonalSetCyclicActualStreamAdjacencyBridge |
 | FinitePolygonalSetCyclicActualStreamIntervalBlocks | helper | proof | closed | - | - | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo, FinitePolygonalSetCyclicFilteredStreamIntervals, FinitePolygonalSetCyclicNormalizedSourceSuccessorOrder |
@@ -307,4 +307,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 303 nodes | **Closed:** 263 | **Open:** 40
+**Total:** 303 nodes | **Closed:** 262 | **Open:** 41

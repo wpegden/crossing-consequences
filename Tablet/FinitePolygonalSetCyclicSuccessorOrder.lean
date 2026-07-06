@@ -41,18 +41,10 @@ lemma FinitePolygonalSetCyclicSuccessorOrder
       hcarrier_eq, hno_listed_open, horder_nonempty, hhead_source,
       hlast_target, hconsecutive, htail_no_source,
       hsource_listed_eq_start, htarget_listed_eq_target, hsuccessor_cycle,
-      hsuccessor_nondeg, hpieceCarrier_covers_curve, pieceStream,
-      hpieceStream_nodup, hpieceStream_mem, horder_mem_stream,
-      horder_cases⟩
+      hsuccessor_nondeg, hpieceCarrier_covers_curve,
+      hpiece_mem_arcPieceOrder, pieceStream, hpieceStream_nodup,
+      hpieceStream_mem, horder_mem_stream, horder_cases⟩
   letI : Fintype PieceIndex := pieceIndex_fintype
-  have hpiece_mem_arcPieceOrder :
-      ∀ i : PieceIndex,
-        ∃ p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
-          i ∈ arcPieceOrder p := by
-    -- Residual fact: every actual stream piece belongs to one of the retained
-    -- source-to-successor blocks.  The concrete stream facts exposed by
-    -- FinitePolygonalSetCyclicActualPieceStreamCases are now available here.
-    sorry
   rcases
     FinitePolygonalSetCyclicArcCarrierInteriorBasics
       J K successor pieceArc pieceSegmentIndex pieceSource pieceTarget

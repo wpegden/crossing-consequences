@@ -8,7 +8,9 @@ such that the usual source, target, carrier, consecutive-transition,
 listed-endpoint, successor-cycle, nondegeneracy, and carrier-coverage
 properties hold.  Moreover \(S\) has no repeated piece, every elementary
 piece occurs in \(S\), every member of every \(L_p\) is a member of \(S\), and
-for each \(p\) the list \(L_p\) is exactly one of the two intervals in \(S\)
+conversely every elementary piece of the actual subdivision belongs to at
+least one of the lists \(L_p\).  For each \(p\), furthermore,
+the list \(L_p\) is exactly one of the two intervals in \(S\)
 from the retained source occurrence \(p\) to the next retained source
 occurrence \(\sigma(p)\): either a non-wrapping interval
 \[
@@ -49,6 +51,28 @@ source \(p\), its last piece targets \(\sigma(p)\), consecutive pieces satisfy
 one of the forward transition alternatives, tail pieces have unlisted source,
 every member of \(L_p\) lies in \(S\), and the block is certified by exactly
 one of the two displayed interval decompositions of \(S\).
+
+It remains to justify the converse ownership assertion.  Let \(i\) be any
+elementary piece.  Since \(S\) contains every elementary piece, \(i\) appears
+in \(S\).  If the source of \(i\) is a listed point \(p\), then \(i\) is the
+unique occurrence in \(S\) whose retained source is \(p\): the retained-source
+list is obtained from \(S\) by filtering the pieces with listed source, and
+that filtered list is nodup.  The block \(L_p\) has a head whose source is
+\(p\), so the same uniqueness forces that head to be \(i\), and hence
+\(i\in L_p\).
+
+If the source of \(i\) is not listed, walk forward in the cyclic stream from
+\(i\) until the first retained source occurrence is met; such an occurrence
+exists because the retained-source list contains every listed point of
+\(K\).  Let that retained source be \(q\), and let \(p\) be the predecessor of
+\(q\) in the retained-source cycle, so \(\sigma(p)=q\).  The interval
+certificate for \(L_p\) says that \(L_p\) consists exactly of the head
+occurrence with source \(p\) followed by all consecutive stream entries up to,
+but not including, the first later retained source occurrence \(q\), with the
+wrapping case interpreted cyclically.  Since \(q\) was chosen as the first
+retained source encountered after \(i\), the unlisted-source piece \(i\) lies
+in that interval.  Thus \(i\in L_p\).  This proves that the lists \(L_p\)
+cover all elementary pieces.
 
 The listed-source and listed-target classifications follow from those block
 properties.  A listed source inside \(L_p\) is either the head, hence is \(p\),
