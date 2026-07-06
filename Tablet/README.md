@@ -88,7 +88,7 @@
 | FinitePolygonalSetCyclicActualArcPieceOrderFacts | proof | - | closed |
 | FinitePolygonalSetCyclicActualNormalizedSourceCycle | proof | - | closed |
 | FinitePolygonalSetCyclicActualPieceCoverage | proof | - | closed |
-| FinitePolygonalSetCyclicActualPieceStreamCases | proof | - | open |
+| FinitePolygonalSetCyclicActualPieceStreamCases | proof | - | closed |
 | FinitePolygonalSetCyclicActualStreamAdjacencyBridge | proof | Actual stream adjacency bridge | closed |
 | FinitePolygonalSetCyclicActualStreamEndpointContinuityBridge | proof | Actual stream endpoint-continuity bridge | closed |
 | FinitePolygonalSetCyclicActualStreamIntervalBlocks | proof | - | closed |
@@ -308,4 +308,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 262/303 closed
+**Summary:** 263/303 closed

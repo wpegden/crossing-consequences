@@ -433,6 +433,62 @@ lemma FinitePolygonalSetCyclicActualPieceStreamCases
         (stream := pieceStream) (retain := sourceOption)
         (x := x) (y := y) (p := p)
         hnodup_filter hx hy hxret hyret
+  have idx_at_cons :
+      ∀ {a : PieceIndex} {pre post : List PieceIndex},
+        pieceStream = pre ++ a :: post →
+          pieceStream.idxOf a = pre.length := by
+    intro a pre post hsplit
+    have hpos : pre.length < pieceStream.length := by
+      rw [hsplit]
+      simp
+    have hidx := List.Nodup.idxOf_getElem hstream_nodup pre.length hpos
+    simpa [hsplit] using hidx
+  have mem_prefix_of_idx_lt :
+      ∀ {x : PieceIndex} {pref suffix : List PieceIndex},
+        pieceStream = pref ++ suffix →
+          pieceStream.idxOf x < pref.length → x ∈ pref := by
+    intro x pref suffix hsplit hlt
+    have hpref : pref <+: pieceStream := by
+      rw [hsplit]
+      exact ⟨suffix, rfl⟩
+    exact (hpref.mem_iff_idxOf_lt_length x).2 hlt
+  have mem_suffix_of_idx_ge :
+      ∀ {x : PieceIndex} {pref suffix : List PieceIndex},
+        pieceStream = pref ++ suffix →
+          x ∈ pieceStream →
+            pref.length ≤ pieceStream.idxOf x → x ∈ suffix := by
+    intro x pref suffix hsplit hx hge
+    have hx_pref_or_suffix : x ∈ pref ∨ x ∈ suffix := by
+      simpa [hsplit] using hx
+    rcases hx_pref_or_suffix with hxpref | hxsuf
+    · have hpref : pref <+: pieceStream := by
+        rw [hsplit]
+        exact ⟨suffix, rfl⟩
+      have hlt := (hpref.mem_iff_idxOf_lt_length x).1 hxpref
+      omega
+    · exact hxsuf
+  have mem_block_of_idx_between :
+      ∀ {x : PieceIndex} {pre block suffix : List PieceIndex},
+        pieceStream = pre ++ block ++ suffix →
+          x ∈ pieceStream →
+            pre.length ≤ pieceStream.idxOf x →
+              pieceStream.idxOf x < pre.length + block.length →
+                x ∈ block := by
+    intro x pre block suffix hsplit hx hge hlt
+    have hprefix :
+        x ∈ pre ++ block := by
+      apply mem_prefix_of_idx_lt
+        (x := x) (pref := pre ++ block) (suffix := suffix)
+      · simpa [List.append_assoc] using hsplit
+      · simpa [List.length_append] using hlt
+    have hx_not_pre : x ∉ pre := by
+      intro hxpre
+      have hpref : pre <+: pieceStream := by
+        rw [hsplit]
+        exact ⟨block ++ suffix, by simp [List.append_assoc]⟩
+      have hlt_pre := (hpref.mem_iff_idxOf_lt_length x).1 hxpre
+      omega
+    simpa [List.mem_append, hx_not_pre] using hprefix
   have hpiece_mem_arcPieceOrder :
       ∀ i : PieceIndex,
         ∃ p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
@@ -492,7 +548,458 @@ lemma FinitePolygonalSetCyclicActualPieceStreamCases
         subst i
         simp [horder]
     ·
-      sorry
+      have hi_none : sourceOption i = none := by
+        simp [sourceOption, hi_source]
+      rcases List.getElem_of_mem (hstream_mem i) with ⟨n, hn, hget_i⟩
+      let preI : List PieceIndex := pieceStream.take n
+      let postI : List PieceIndex := pieceStream.drop (n + 1)
+      have hsplit_i : pieceStream = preI ++ i :: postI := by
+        calc
+          pieceStream = pieceStream.take n ++ pieceStream.drop n := by
+            rw [List.take_append_drop]
+          _ = pieceStream.take n ++ pieceStream[n] :: pieceStream.drop (n + 1) := by
+            rw [List.drop_eq_getElem_cons hn]
+          _ = preI ++ i :: postI := by
+            simp [preI, postI, hget_i]
+      have hidx_i : pieceStream.idxOf i = preI.length :=
+        idx_at_cons hsplit_i
+      have hfilter_split :
+          sourceOccurrenceList =
+            preI.filterMap sourceOption ++ postI.filterMap sourceOption := by
+        rw [hsource_filter, hsplit_i]
+        simp [hi_none]
+      cases hpost_ret : postI.filterMap sourceOption with
+      | cons q qs =>
+          rcases
+            (List.filterMap_eq_cons_iff
+              (f := sourceOption) (l := postI) (b := q) (bs := qs)).1
+              hpost_ret with
+            ⟨noneBefore, nextAfter, after, hpost_decomp, hnoneBefore_filter,
+              hnextAfter_ret, _hafter_filter⟩
+          have hnoneBefore :
+              ∀ x ∈ noneBefore, sourceOption x = none :=
+            hnoneBefore_filter
+          have hsplit_next :
+              pieceStream =
+                (preI ++ [i]) ++ noneBefore ++ (nextAfter :: after) := by
+            rw [hsplit_i, hpost_decomp]
+            simp [List.append_assoc]
+          have hidx_nextAfter :
+              pieceStream.idxOf nextAfter =
+                (preI ++ [i] ++ noneBefore).length := by
+            apply idx_at_cons
+            rw [hsplit_next]
+          have hidx_i_lt_nextAfter :
+              pieceStream.idxOf i < pieceStream.idxOf nextAfter := by
+            rw [hidx_i, hidx_nextAfter]
+            simp
+          let p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points} :=
+            successor.symm q
+          have hsucc_p : successor p = q := by
+            simp [p]
+          refine ⟨p, ?_⟩
+          rcases arcPieceOrder_cases p with hcase | hcase
+          · rcases hcase with
+              ⟨pre, head, middle, next, suffix, horder, hstream,
+                hhead_source, hnext_source, _hmiddle⟩
+            have hhead_mem_stream : head ∈ pieceStream := by
+              rw [hstream]
+              simp [horder]
+            have hnext_mem_stream : next ∈ pieceStream := by
+              rw [hstream]
+              simp
+            have hhead_ret :
+                sourceOption head = some p := by
+              have hhead_listed : pieceSource head ∈ K.points := by
+                simpa [hhead_source] using p.2
+              have hp_eq :
+                  (⟨pieceSource head, hhead_listed⟩ :
+                    {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points}) = p := by
+                exact Subtype.ext hhead_source
+              simp [sourceOption, hhead_listed, hp_eq]
+            have hnext_ret :
+                sourceOption next = some q := by
+              have hnext_listed : pieceSource next ∈ K.points := by
+                have hqmem : (successor p).1 ∈ K.points := (successor p).2
+                simpa [hnext_source] using hqmem
+              have hq_eq :
+                  (⟨pieceSource next, hnext_listed⟩ :
+                    {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points}) = q := by
+                apply Subtype.ext
+                calc
+                  pieceSource next = (successor p).1 := hnext_source
+                  _ = q.1 := by rw [hsucc_p]
+              simp [sourceOption, hnext_listed, hq_eq]
+            have hnext_eq :
+                next = nextAfter :=
+              hsource_unique hnext_mem_stream
+                (by
+                  rw [hsplit_next]
+                  simp)
+                hnext_ret hnextAfter_ret
+            have hstream_head :
+                pieceStream = pre ++ head :: (middle ++ next :: suffix) := by
+              rw [hstream, horder]
+              simp [List.append_assoc]
+            have hidx_head : pieceStream.idxOf head = pre.length :=
+              idx_at_cons hstream_head
+            have hstream_next :
+                pieceStream = (pre ++ head :: middle) ++ next :: suffix := by
+              rw [hstream, horder]
+            have hidx_next : pieceStream.idxOf next =
+                (pre ++ head :: middle).length :=
+              idx_at_cons hstream_next
+            have hi_mem_arc :
+                i ∈ pre ∨ i ∈ arcPieceOrder p ∨ i = next ∨ i ∈ suffix := by
+              have hi_stream : i ∈ pre ++ arcPieceOrder p ++ next :: suffix := by
+                simpa [hstream] using hstream_mem i
+              simpa [List.mem_append, or_assoc] using hi_stream
+            rcases hi_mem_arc with hi_pre | hi_rest
+            · have hidx_i_lt_head : pieceStream.idxOf i < pieceStream.idxOf head := by
+                rw [hidx_head]
+                have hpref : pre <+: pieceStream := by
+                  rw [hstream_head]
+                  exact ⟨head :: (middle ++ next :: suffix), rfl⟩
+                exact (hpref.mem_iff_idxOf_lt_length i).1 hi_pre
+              have hhead_lt_next :
+                  pieceStream.idxOf head < pieceStream.idxOf nextAfter := by
+                rw [← hnext_eq, hidx_head, hidx_next]
+                simp
+              have hhead_in_none :
+                  head ∈ noneBefore := by
+                apply mem_block_of_idx_between
+                  (x := head) (pre := preI ++ [i]) (block := noneBefore)
+                  (suffix := nextAfter :: after)
+                · exact hsplit_next
+                · exact hhead_mem_stream
+                · rw [hidx_i] at hidx_i_lt_head
+                  simpa using hidx_i_lt_head
+                · rw [hidx_nextAfter] at hhead_lt_next
+                  simp [List.length_append] at hhead_lt_next ⊢
+                  omega
+              have hnone := hnoneBefore head hhead_in_none
+              rw [hhead_ret] at hnone
+              simp at hnone
+            · rcases hi_rest with hi_block | hi_rest
+              · exact hi_block
+              · rcases hi_rest with hi_eq_next | hi_suffix
+                · have hnone_next : sourceOption next = none := by
+                    simpa [hi_eq_next] using hi_none
+                  rw [hnext_ret] at hnone_next
+                  simp at hnone_next
+                · have hprefix_len_le_i :
+                      (pre ++ arcPieceOrder p ++ [next]).length ≤
+                        pieceStream.idxOf i := by
+                    apply le_of_not_gt
+                    intro hlt
+                    have hi_pref :
+                        i ∈ pre ++ arcPieceOrder p ++ [next] := by
+                      apply mem_prefix_of_idx_lt
+                        (x := i)
+                        (pref := pre ++ arcPieceOrder p ++ [next])
+                        (suffix := suffix)
+                      · rw [hstream]
+                        simp [List.append_assoc]
+                      · exact hlt
+                    have hnod :
+                        (pre ++ arcPieceOrder p ++ [next] ++ suffix).Nodup := by
+                      simpa [hstream, List.append_assoc] using hstream_nodup
+                    have hdisj :=
+                      List.disjoint_of_nodup_append
+                        (l₁ := pre ++ arcPieceOrder p ++ [next])
+                        (l₂ := suffix) hnod
+                    exact hdisj hi_pref hi_suffix
+                  have hnext_lt_i :
+                      pieceStream.idxOf next < pieceStream.idxOf i := by
+                    rw [horder] at hprefix_len_le_i
+                    rw [hidx_next]
+                    simp [List.length_append] at hprefix_len_le_i ⊢
+                    omega
+                  have hi_lt_next :
+                      pieceStream.idxOf i < pieceStream.idxOf next := by
+                    rw [hnext_eq]
+                    exact hidx_i_lt_nextAfter
+                  omega
+          · rcases hcase with
+              ⟨pre, next, middle, head, suffix, horder, hstream,
+                _hhead_source, hnext_source, _hmiddle⟩
+            have hnext_mem_stream : next ∈ pieceStream := by
+              rw [hstream]
+              simp
+            have hnext_ret :
+                sourceOption next = some q := by
+              have hnext_listed : pieceSource next ∈ K.points := by
+                have hqmem : (successor p).1 ∈ K.points := (successor p).2
+                simpa [hnext_source] using hqmem
+              have hq_eq :
+                  (⟨pieceSource next, hnext_listed⟩ :
+                    {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points}) = q := by
+                apply Subtype.ext
+                calc
+                  pieceSource next = (successor p).1 := hnext_source
+                  _ = q.1 := by rw [hsucc_p]
+              simp [sourceOption, hnext_listed, hq_eq]
+            have hnext_eq :
+                next = nextAfter :=
+              hsource_unique hnext_mem_stream
+                (by
+                  rw [hsplit_next]
+                  simp)
+                hnext_ret hnextAfter_ret
+            have hstream_next :
+                pieceStream = pre ++ next :: (middle ++ head :: suffix) := by
+              rw [hstream]
+              simp [List.append_assoc]
+            have hidx_next : pieceStream.idxOf next = pre.length :=
+              idx_at_cons hstream_next
+            have hi_mem_arc :
+                i ∈ pre ∨ i = next ∨ i ∈ middle ∨ i = head ∨ i ∈ suffix := by
+              have hi_stream :
+                  i ∈ pre ++ (next :: middle) ++ (head :: suffix) := by
+                simpa [hstream] using hstream_mem i
+              simpa [List.mem_append, or_assoc] using hi_stream
+            rcases hi_mem_arc with hi_pre | hi_rest
+            · simp [horder, hi_pre]
+            · rcases hi_rest with hi_eq_next | hi_rest
+              · have hnone_next : sourceOption next = none := by
+                  simpa [hi_eq_next] using hi_none
+                rw [hnext_ret] at hnone_next
+                simp at hnone_next
+              · rcases hi_rest with hi_middle | hi_rest
+                · have hprefix_len_le_i :
+                      (pre ++ [next]).length ≤ pieceStream.idxOf i := by
+                    apply le_of_not_gt
+                    intro hlt
+                    have hi_pref : i ∈ pre ++ [next] := by
+                      apply mem_prefix_of_idx_lt
+                        (x := i) (pref := pre ++ [next])
+                        (suffix := middle ++ head :: suffix)
+                      · rw [hstream_next]
+                        simp [List.append_assoc]
+                      · exact hlt
+                    have hnod :
+                        (pre ++ [next] ++ (middle ++ head :: suffix)).Nodup := by
+                      simpa [hstream_next, List.append_assoc] using hstream_nodup
+                    have hdisj :=
+                      List.disjoint_of_nodup_append
+                        (l₁ := pre ++ [next])
+                        (l₂ := middle ++ head :: suffix) hnod
+                    exact hdisj hi_pref (by simp [hi_middle])
+                  have hnext_lt_i :
+                      pieceStream.idxOf next < pieceStream.idxOf i := by
+                    rw [hidx_next]
+                    simp [List.length_append] at hprefix_len_le_i ⊢
+                    omega
+                  have hi_lt_next :
+                      pieceStream.idxOf i < pieceStream.idxOf next := by
+                    rw [hnext_eq]
+                    exact hidx_i_lt_nextAfter
+                  omega
+                · rcases hi_rest with hi_eq_head | hi_suffix
+                  · rw [hi_eq_head]
+                    simp [horder]
+                  · simp [horder, hi_suffix]
+      | nil =>
+          have hpost_none :
+              ∀ x ∈ postI, sourceOption x = none := by
+            exact
+              (List.filterMap_eq_nil_iff (f := sourceOption) (l := postI)).1
+                hpost_ret
+          have hpoints_two : 1 < K.points.card := by
+            have htwo := FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo J K hKJ
+            omega
+          rcases Finset.one_lt_card.1 hpoints_two with ⟨a, ha, b, hb, hab⟩
+          let qa : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points} :=
+            ⟨a, ha⟩
+          have hsource_nonempty : sourceOccurrenceList ≠ [] := by
+            intro hnil
+            have hmem := hsource_covers qa
+            simp [hnil] at hmem
+          have hpre_filter_nonempty : preI.filterMap sourceOption ≠ [] := by
+            intro hnil
+            apply hsource_nonempty
+            rw [hfilter_split, hpost_ret, hnil]
+            simp
+          cases hpre_ret : preI.filterMap sourceOption with
+          | nil =>
+              exact False.elim (hpre_filter_nonempty hpre_ret)
+          | cons q qs =>
+              rcases
+                (List.filterMap_eq_cons_iff
+                  (f := sourceOption) (l := preI) (b := q) (bs := qs)).1
+                  hpre_ret with
+                ⟨noneBefore, nextAfter, beforeAfter, hpre_decomp,
+                  hnoneBefore_filter, hnextAfter_ret, _hbeforeAfter_filter⟩
+              have hnoneBefore :
+                  ∀ x ∈ noneBefore, sourceOption x = none :=
+                hnoneBefore_filter
+              have hsplit_first :
+                  pieceStream =
+                    noneBefore ++ nextAfter :: (beforeAfter ++ i :: postI) := by
+                rw [hsplit_i, hpre_decomp]
+                simp [List.append_assoc]
+              have hidx_nextAfter :
+                  pieceStream.idxOf nextAfter = noneBefore.length :=
+                idx_at_cons hsplit_first
+              let p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points} :=
+                successor.symm q
+              have hsucc_p : successor p = q := by
+                simp [p]
+              refine ⟨p, ?_⟩
+              rcases arcPieceOrder_cases p with hcase | hcase
+              · rcases hcase with
+                  ⟨pre, head, middle, next, suffix, horder, hstream,
+                    hhead_source, hnext_source, _hmiddle⟩
+                have hhead_mem_stream : head ∈ pieceStream := by
+                  rw [hstream]
+                  simp [horder]
+                have hnext_mem_stream : next ∈ pieceStream := by
+                  rw [hstream]
+                  simp
+                have hhead_ret :
+                    sourceOption head = some p := by
+                  have hhead_listed : pieceSource head ∈ K.points := by
+                    simpa [hhead_source] using p.2
+                  have hp_eq :
+                      (⟨pieceSource head, hhead_listed⟩ :
+                        {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points}) = p := by
+                    exact Subtype.ext hhead_source
+                  simp [sourceOption, hhead_listed, hp_eq]
+                have hnext_ret :
+                    sourceOption next = some q := by
+                  have hnext_listed : pieceSource next ∈ K.points := by
+                    have hqmem : (successor p).1 ∈ K.points := (successor p).2
+                    simpa [hnext_source] using hqmem
+                  have hq_eq :
+                      (⟨pieceSource next, hnext_listed⟩ :
+                        {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points}) = q := by
+                    apply Subtype.ext
+                    calc
+                      pieceSource next = (successor p).1 := hnext_source
+                      _ = q.1 := by rw [hsucc_p]
+                  simp [sourceOption, hnext_listed, hq_eq]
+                have hnext_eq :
+                    next = nextAfter :=
+                  hsource_unique hnext_mem_stream
+                    (by
+                      rw [hsplit_first]
+                      simp)
+                    hnext_ret hnextAfter_ret
+                have hstream_head :
+                    pieceStream = pre ++ head :: (middle ++ next :: suffix) := by
+                  rw [hstream, horder]
+                  simp [List.append_assoc]
+                have hidx_head : pieceStream.idxOf head = pre.length :=
+                  idx_at_cons hstream_head
+                have hstream_next :
+                    pieceStream = (pre ++ head :: middle) ++ next :: suffix := by
+                  rw [hstream, horder]
+                have hidx_next :
+                    pieceStream.idxOf next =
+                      (pre ++ head :: middle).length :=
+                  idx_at_cons hstream_next
+                have hhead_lt_nextAfter :
+                    pieceStream.idxOf head < pieceStream.idxOf nextAfter := by
+                  rw [← hnext_eq, hidx_head, hidx_next]
+                  simp
+                have hhead_in_none :
+                    head ∈ noneBefore := by
+                  apply mem_prefix_of_idx_lt
+                    (x := head) (pref := noneBefore)
+                    (suffix := nextAfter :: (beforeAfter ++ i :: postI))
+                  · exact hsplit_first
+                  · simpa [hidx_nextAfter] using hhead_lt_nextAfter
+                have hnone := hnoneBefore head hhead_in_none
+                rw [hhead_ret] at hnone
+                simp at hnone
+              · rcases hcase with
+                  ⟨pre, next, middle, head, suffix, horder, hstream,
+                    hhead_source, hnext_source, _hmiddle⟩
+                have hhead_mem_stream : head ∈ pieceStream := by
+                  rw [hstream]
+                  simp
+                have hnext_mem_stream : next ∈ pieceStream := by
+                  rw [hstream]
+                  simp
+                have hhead_ret :
+                    sourceOption head = some p := by
+                  have hhead_listed : pieceSource head ∈ K.points := by
+                    simpa [hhead_source] using p.2
+                  have hp_eq :
+                      (⟨pieceSource head, hhead_listed⟩ :
+                        {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points}) = p := by
+                    exact Subtype.ext hhead_source
+                  simp [sourceOption, hhead_listed, hp_eq]
+                have hnext_ret :
+                    sourceOption next = some q := by
+                  have hnext_listed : pieceSource next ∈ K.points := by
+                    have hqmem : (successor p).1 ∈ K.points := (successor p).2
+                    simpa [hnext_source] using hqmem
+                  have hq_eq :
+                      (⟨pieceSource next, hnext_listed⟩ :
+                        {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points}) = q := by
+                    apply Subtype.ext
+                    calc
+                      pieceSource next = (successor p).1 := hnext_source
+                      _ = q.1 := by rw [hsucc_p]
+                  simp [sourceOption, hnext_listed, hq_eq]
+                have hnext_eq :
+                    next = nextAfter :=
+                  hsource_unique hnext_mem_stream
+                    (by
+                      rw [hsplit_first]
+                      simp)
+                    hnext_ret hnextAfter_ret
+                have hstream_head :
+                    pieceStream =
+                      (pre ++ next :: middle) ++ head :: suffix := by
+                  rw [hstream]
+                have hidx_head :
+                    pieceStream.idxOf head =
+                      (pre ++ next :: middle).length :=
+                  idx_at_cons hstream_head
+                have hi_mem_arc :
+                    i ∈ pre ∨ i = next ∨ i ∈ middle ∨ i = head ∨ i ∈ suffix := by
+                  have hi_stream :
+                      i ∈ pre ++ (next :: middle) ++ (head :: suffix) := by
+                    simpa [hstream] using hstream_mem i
+                  simpa [List.mem_append, or_assoc] using hi_stream
+                rcases hi_mem_arc with hi_pre | hi_rest
+                · simp [horder, hi_pre]
+                · rcases hi_rest with hi_eq_next | hi_rest
+                  · have hnone_next : sourceOption next = none := by
+                      simpa [hi_eq_next] using hi_none
+                    rw [hnext_ret] at hnone_next
+                    simp at hnone_next
+                  · rcases hi_rest with hi_middle | hi_rest
+                    · have hprefix_len_le_head :
+                          (preI ++ [i]).length ≤ pieceStream.idxOf head := by
+                        have hidx_i_lt_head :
+                            pieceStream.idxOf i < pieceStream.idxOf head := by
+                          rw [hidx_head]
+                          have hpref : pre ++ next :: middle <+: pieceStream := by
+                            rw [hstream]
+                            exact ⟨head :: suffix, by simp [List.append_assoc]⟩
+                          exact
+                            (hpref.mem_iff_idxOf_lt_length i).1
+                              (by simp [hi_middle])
+                        rw [hidx_i] at hidx_i_lt_head
+                        simp [List.length_append] at hidx_i_lt_head ⊢
+                        omega
+                      have hhead_in_post : head ∈ postI := by
+                        apply mem_suffix_of_idx_ge
+                          (x := head) (pref := preI ++ [i])
+                          (suffix := postI)
+                        · simpa [List.append_assoc] using hsplit_i
+                        · exact hhead_mem_stream
+                        · exact hprefix_len_le_head
+                      have hnone := hpost_none head hhead_in_post
+                      rw [hhead_ret] at hnone
+                      simp at hnone
+                    · rcases hi_rest with hi_eq_head | hi_suffix
+                      · rw [hi_eq_head]
+                        simp [horder]
+                      · simp [horder, hi_suffix]
   refine
     ⟨PieceIndex, pieceIndexFintype, successor, pieceArc, pieceSegmentIndex,
       pieceSource, pieceTarget, pieceSourceParam, pieceTargetParam,
