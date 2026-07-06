@@ -1,0 +1,91 @@
+\begin{helper}
+Let \(S\) be a finite stream of objects of type \(\iota\), let
+\(\rho:\iota\to \mathrm{Option}(\alpha)\) be a retention map, and let
+\(L=S.\mathrm{filterMap}(\rho)\).  Assume that \(L\) has no repeated entries
+and that \(|L|\ge 2\).  Then for every retained value \(p\in L\), the
+successor \(L.\mathrm{formPerm}(p)\) is different from \(p\), and one
+of the following cyclic interval descriptions is available.
+
+First, the successor occurrence may appear after the occurrence of \(p\) in
+the stream.  In that case there are lists \(P,M,Q\) and stream entries
+\(h,n\) such that
+\[
+  S=P+(h::M)+(n::Q),
+\]
+\(\rho(h)=\mathrm{some}(p)\), \(\rho(n)=
+\mathrm{some}(L.\mathrm{formPerm}(p))\), and every entry of \(M\) is
+unretained by \(\rho\).
+
+Second, the successor occurrence may be the first retained occurrence of the
+stream and the interval wraps around the end.  In that case there are lists
+\(P,M,Q\) and stream entries \(n,h\) such that
+\[
+  S=P+(n::M)+(h::Q),
+\]
+\(\rho(h)=\mathrm{some}(p)\), \(\rho(n)=
+\mathrm{some}(L.\mathrm{formPerm}(p))\), and every entry of \(Q+P\) is
+unretained by \(\rho\).
+\end{helper}
+\begin{proof}
+Choose the unique position \(k\) of \(p\) in \(L\).  The standard list-cycle
+fact for \(L.\mathrm{formPerm}\) says that
+\[
+  L.\mathrm{formPerm}(p)=L_{(k+1)\bmod |L|}.
+\]
+Since \(L\) is nodup and has length at least two, the same standard
+\(\mathrm{formPerm}\) fact gives \(L.\mathrm{formPerm}(p)\ne p\).
+
+If \(k+1<|L|\), then the successor is the next retained list entry
+\(L_{k+1}\).  Split the stream \(S\) at the point where the retained output
+splits as
+\[
+  L=(L.\mathrm{take}(k+1))+(L.\mathrm{drop}(k+1)).
+\]
+The characterization of \(\mathrm{filterMap}\) over appended lists gives
+\[
+  S=S_1+S_2,\qquad
+  S_1.\mathrm{filterMap}(\rho)=L.\mathrm{take}(k+1),\qquad
+  S_2.\mathrm{filterMap}(\rho)=L.\mathrm{drop}(k+1).
+\]
+Because \(L.\mathrm{take}(k+1)=L.\mathrm{take}(k)+[p]\), split \(S_1\) again
+at this output append.  The final one-output part has
+\(\mathrm{filterMap}\) equal to \([p]\), so the cons characterization of
+\(\mathrm{filterMap}\) writes it as \(A+h::B\), with all entries of \(A\)
+unretained, \(\rho(h)=\mathrm{some}(p)\), and all entries of \(B\)
+unretained.  Similarly,
+\[
+  L.\mathrm{drop}(k+1)=L_{k+1}::L.\mathrm{drop}(k+2),
+\]
+so the cons characterization applied to \(S_2\) writes
+\(S_2=C+n::Q\), with all entries of \(C\) unretained and
+\(\rho(n)=\mathrm{some}(L_{k+1})=
+\mathrm{some}(L.\mathrm{formPerm}(p))\).  Combining the decompositions gives
+\[
+  S=P+(h::(B+C))+(n::Q),
+\]
+and every entry of the middle list \(B+C\) is unretained.  This is the
+non-wrapping alternative.
+
+It remains to consider the case \(k+1\not<|L|\).  Since \(k<|L|\), this means
+\(k+1=|L|\), so \(p\) is the last retained entry and
+\[
+  L.\mathrm{formPerm}(p)=L_0.
+\]
+Also \(L=L.\mathrm{take}(k)+[p]\).  Splitting \(S\) over this output append
+gives \(S=S_1+S_2\), where \(S_2.\mathrm{filterMap}(\rho)=[p]\).  Hence
+\(S_2=A+h::Q\), with \(\rho(h)=\mathrm{some}(p)\) and every entry of \(Q\)
+unretained.  Since \(|L|\ge2\), we have \(0<k\), so \(L.\mathrm{take}(k)\)
+is nonempty and begins with \(L_0\).  Applying the cons characterization to
+\(S_1.\mathrm{filterMap}(\rho)=L.\mathrm{take}(k)\) gives
+\[
+  S_1=P+n::M,
+\]
+with every entry of \(P\) unretained and
+\(\rho(n)=\mathrm{some}(L_0)=
+\mathrm{some}(L.\mathrm{formPerm}(p))\).  Thus
+\[
+  S=P+(n::(M+A))+(h::Q),
+\]
+and every entry of \(Q+P\), the strict wrapped gap after \(p\) and before its
+successor occurrence, is unretained.  This is the wrapping alternative.
+\end{proof}

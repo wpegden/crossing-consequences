@@ -94,6 +94,7 @@
 | FinitePolygonalSetCyclicCurvePresentation | proof | - | closed |
 | FinitePolygonalSetCyclicElementarySegmentCutList | proof | Elementary segment cut list for a cyclic curve | closed |
 | FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily | proof | Elementary segment occurrence family | closed |
+| FinitePolygonalSetCyclicFilteredStreamIntervals | proof | - | closed |
 | FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton | proof | Global elementary piece skeleton | closed |
 | FinitePolygonalSetCyclicGlobalPieceStreamEnumeration | proof | Global piece stream enumeration | closed |
 | FinitePolygonalSetCyclicGlobalPieceStreamTransitionStep | proof | Cyclic transition step for global pieces | closed |
@@ -301,4 +302,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 256/296 closed
+**Summary:** 257/297 closed
