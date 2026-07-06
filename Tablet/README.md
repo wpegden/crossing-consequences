@@ -15,6 +15,7 @@
 | CircularOrderedSamplesNonadjacentChordInteriors | proof | Nonadjacent ordered circular chords have disjoint interiors | closed |
 | ClosedPolygonalPathEvenIntersections | proof | - | closed |
 | CollinearAdjacentSubsegmentsMeetAtEndpoint | proof | - | closed |
+| CollinearSegmentChainUnion | proof | - | closed |
 | ComplementComponent | definition | - | closed |
 | ComponentSegmentInOpenBall | proof | - | closed |
 | ConnectedEulerFormula | proof | - | open |
@@ -93,7 +94,7 @@
 | FinitePolygonalSetCyclicPieceFiniteDeletionDense | proof | - | closed |
 | FinitePolygonalSetCyclicSameArcSeparatedSegmentPiecesDisjoint | proof | - | closed |
 | FinitePolygonalSetCyclicSuccessorOrder | proof | - | open |
-| FinitePolygonalSetCyclicSuccessorPiecesContained | proof | - | open |
+| FinitePolygonalSetCyclicSuccessorPiecesContained | proof | - | closed |
 | FinitePolygonalSetCyclicTraversalCuts | definition | - | closed |
 | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | proof | - | closed |
 | FinitePolygonalSetOpenIntersectionPartition | proof | - | closed |
@@ -228,6 +229,7 @@
 | PolygonalSideStrips | definition | - | closed |
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | closed |
+| RealSegmentChainUnion | proof | - | closed |
 | RichLinesBound | proof | - | open |
 | ScreenedVertexListPolygonalPath | proof | Screened vertex-list polygonal path | closed |
 | SegmentFiniteSetComplementDense | proof | - | closed |
@@ -279,4 +281,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 233/274 closed
+**Summary:** 236/276 closed

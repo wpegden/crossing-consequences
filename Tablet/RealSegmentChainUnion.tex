@@ -1,0 +1,41 @@
+\begin{helper}
+Let \(L\) be a nonempty finite list of nondegenerate real intervals, written as
+ordered endpoint pairs \(L_n=(a_n,b_n)\).  Suppose consecutive intervals are
+chained, \(b_n=a_{n+1}\), and meet only in their common endpoint:
+\[
+  [a_n,b_n]\cap[a_{n+1},b_{n+1}]=\{b_n\}
+\]
+whenever both intervals occur.  Then the union of all intervals in the list is
+the single interval from the first source to the last target:
+\[
+  \bigcup_{0\le n<|L|} [a_n,b_n]=[a_0,b_{|L|-1}].
+\]
+\end{helper}
+\begin{proof}
+The first interval is nondegenerate, so either \(a_0<b_0\) or \(b_0<a_0\).
+Assume first that \(a_0<b_0\).  We prove by induction on \(n\) that
+\[
+  a_n<b_n,\qquad a_0<b_n,\qquad
+  \bigcup_{0\le k\le n}[a_k,b_k]=[a_0,b_n].
+\]
+The assertion for \(n=0\) is immediate.  For the induction step, write
+\(b_n=a_{n+1}\).  If \(b_{n+1}\le b_n\), then since \(b_{n+1}\ne b_n\) the two
+intervals \([a_n,b_n]\) and \([b_n,b_{n+1}]\) would share a nondegenerate
+subinterval immediately on the left of \(b_n\), contradicting that their
+intersection is exactly \(\{b_n\}\).  Hence \(b_n<b_{n+1}\).  The induction
+hypothesis gives the previous union as \([a_0,b_n]\), and the elementary real
+interval identity
+\[
+  [a_0,b_n]\cup[b_n,b_{n+1}]=[a_0,b_{n+1}]
+\]
+finishes the step.
+
+The case \(b_0<a_0\) is the same argument with the order reversed.  The
+singleton-intersection condition forces each next target to lie strictly to
+the left of the previous junction, and
+\[
+  [a_0,b_n]\cup[b_n,b_{n+1}]=[a_0,b_{n+1}]
+\]
+again holds for nested decreasing endpoints.  Applying the appropriate
+induction at \(n=|L|-1\) gives the claimed union over the whole list.
+\end{proof}

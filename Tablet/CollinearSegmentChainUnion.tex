@@ -1,0 +1,46 @@
+\begin{helper}
+Let \(A\ne B\) be two points in the Euclidean plane, and let
+\(L_0,\ldots,L_{m-1}\) be a nonempty finite chain of nondegenerate closed
+segments \(L_n=[x_n,y_n]\).  Suppose every \(L_n\) is contained in the straight
+segment \([A,B]\), consecutive pieces join by \(y_n=x_{n+1}\), and consecutive
+pieces meet only at that common endpoint:
+\[
+  [x_n,y_n]\cap[x_{n+1},y_{n+1}]=\{y_n\}.
+\]
+Then the union of the chain is the straight segment between the first source
+and the last target:
+\[
+  \bigcup_{0\le n<m}[x_n,y_n]=[x_0,y_{m-1}].
+\]
+\end{helper}
+\begin{proof}
+Because \(A\ne B\), the affine parametrization
+\(t\mapsto (1-t)A+tB\) is injective.  Since every segment \(L_n\) is contained
+in \([A,B]\), each endpoint \(x_n,y_n\) has a unique real coordinate
+\(\alpha_n,\beta_n\) on this parametrized line:
+\[
+  x_n=(1-\alpha_n)A+\alpha_n B,\qquad
+  y_n=(1-\beta_n)A+\beta_n B.
+\]
+The equality \(y_n=x_{n+1}\) transfers by injectivity to
+\(\beta_n=\alpha_{n+1}\).  Likewise, applying the injective affine
+parametrization to the real interval
+\([\alpha_n,\beta_n]\) gives exactly the Euclidean segment \([x_n,y_n]\).
+Therefore the hypothesis
+\([x_n,y_n]\cap[x_{n+1},y_{n+1}]=\{y_n\}\) pulls back to
+\[
+  [\alpha_n,\beta_n]\cap[\alpha_{n+1},\beta_{n+1}]
+    =\{\beta_n\}.
+\]
+The nondegeneracy of \(L_n\) gives \(\alpha_n\ne\beta_n\).
+
+Thus the coordinate intervals satisfy the hypotheses of
+\(\noderef{RealSegmentChainUnion}\).  That node gives
+\[
+  \bigcup_n[\alpha_n,\beta_n]=[\alpha_0,\beta_{m-1}].
+\]
+Applying the affine parametrization to both sides sends the left-hand union to
+\(\bigcup_n[x_n,y_n]\) and the right-hand interval to
+\([x_0,y_{m-1}]\).  Hence the original collinear chain has union exactly
+\([x_0,y_{m-1}]\).
+\end{proof}
