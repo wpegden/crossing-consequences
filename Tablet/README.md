@@ -88,6 +88,7 @@
 | FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment | proof | - | closed |
 | FinitePolygonalSetCyclicArcCarrierContainedInListedSegment | proof | - | closed |
 | FinitePolygonalSetCyclicCurvePresentation | proof | - | closed |
+| FinitePolygonalSetCyclicListedPointOnElementarySegment | proof | - | closed |
 | FinitePolygonalSetCyclicNonadjacentEdgeArcPiecesDisjoint | proof | - | closed |
 | FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment | proof | - | closed |
 | FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments | proof | - | closed |
@@ -281,4 +282,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 236/276 closed
+**Summary:** 237/277 closed

@@ -1,0 +1,28 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set, and suppose \(K.carrier=J.carrier\).  If \(p\) is a listed point of
+\(K\), then \(p\) lies on one elementary straight segment of one oriented edge
+arc of \(J\): there are an edge arc \(\gamma\in J.edgeArcs\), an index \(n\)
+with \(n+1<|\gamma.vertices|\), and
+\[
+  p\in[\gamma.vertices_n,\gamma.vertices_{n+1}].
+\]
+\end{helper}
+\begin{proof}
+Since \(p\in K.points\), the carrier formula in
+\(\noderef{FinitePolygonalSet}\) puts \(p\) in \(K.carrier\): it belongs to
+the point part of the union defining \(K.carrier\).  The assumed equality
+\(K.carrier=J.carrier\) therefore puts \(p\) in \(J.carrier\).
+
+By the carrier formula in \(\noderef{SimpleClosedPolygonalCurve}\),
+\(J.carrier\) is the union of the carriers of the edge arcs
+\(\gamma\in J.edgeArcs\).  Thus \(p\) lies in \(\gamma.carrier\) for at least
+one such edge arc \(\gamma\).  Finally, by the carrier formula in
+\(\noderef{PolygonalArc}\), \(\gamma.carrier\) is the union of its consecutive
+elementary straight segments.  Hence there is an index \(n\) with
+\(n+1<|\gamma.vertices|\) such that
+\[
+  p\in[\gamma.vertices_n,\gamma.vertices_{n+1}],
+\]
+which is the required oriented elementary segment.
+\end{proof}
