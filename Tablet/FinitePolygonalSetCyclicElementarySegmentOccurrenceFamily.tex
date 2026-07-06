@@ -1,0 +1,70 @@
+\begin{helper}[Elementary segment occurrence family]
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set, let \(\gamma\in J.edgeArcs\), and let \(n\) satisfy
+\(n+1<|\gamma.vertices|\).  Put
+\[
+  A=\gamma.vertices_n,\qquad B=\gamma.vertices_{n+1}.
+\]
+Then there is a finite strictly increasing cut list \(L\) of real parameters
+with no repetitions, containing \(0\) and \(1\), such that
+\[
+  t\in L
+  \quad\Longleftrightarrow\quad
+  t=0\ \text{or}\ t=1\ \text{or}\
+  \bigl(0\le t\le 1\ \text{and}\ \operatorname{lineMap}(A,B;t)\in K.points\bigr),
+\]
+and every listed parameter lies in \([0,1]\).  The consecutive pairs of
+entries of \(L\) form a finite family of elementary traversal subpieces:
+there is a finite index type \(I\), an injective map \(r:I\to\mathbb N\)
+hitting every \(k\) with \(k+1<|L|\), source and target parameters
+\(s_i,t_i\in[0,1]\), source and target points \(x_i,y_i\), and carriers
+\(C_i\), such that
+\[
+  r(i)+1<|L|,\quad s_i=L_{r(i)},\quad t_i=L_{r(i)+1},\quad s_i<t_i,
+\]
+\[
+  x_i=\operatorname{lineMap}(A,B;s_i),\qquad
+  y_i=\operatorname{lineMap}(A,B;t_i),\qquad
+  C_i=[x_i,y_i],
+\]
+and no listed point of \(K\) lies in the open segment \((x_i,y_i)\).
+\end{helper}
+\begin{proof}
+Apply \(\noderef{FinitePolygonalSetCyclicElementarySegmentCutList}\) to the
+chosen edge arc \(\gamma\) and elementary segment index \(n\).  It gives a
+list \(L\) with no repetitions, strictly increasing order, the displayed
+membership characterization, \(0,1\in L\), bounds \(0\le t\le1\) for every
+entry \(t\in L\), strict inequalities \(L_k<L_{k+1}\) for consecutive
+entries, and the geometric gap saying that no point of \(K.points\) lies in
+the open segment between
+\(\operatorname{lineMap}(A,B;L_k)\) and
+\(\operatorname{lineMap}(A,B;L_{k+1})\).
+
+Define the finite index type
+\[
+  I=\{0,\ldots,|L|-2\}.
+\]
+Equivalently, in Lean this is \(Fin(|L|-1)\).  For \(i\in I\), set
+\(r(i)=i\).  Then \(r(i)+1<|L|\).  If \(k+1<|L|\), then \(k<|L|-1\), so
+\(k\) itself is an element of \(I\); hence \(r\) hits every consecutive-pair
+index.  Since two elements of \(Fin(|L|-1)\) with the same natural-number
+value are equal, \(r\) is injective.
+
+For each \(i\in I\), define
+\[
+  s_i=L_{r(i)},\qquad t_i=L_{r(i)+1}.
+\]
+The cut-list bounds put both parameters in \([0,1]\).  The consecutive
+strict-increase property gives \(s_i<t_i\).  Now define
+\[
+  x_i=\operatorname{lineMap}(A,B;s_i),\qquad
+  y_i=\operatorname{lineMap}(A,B;t_i),\qquad
+  C_i=[x_i,y_i].
+\]
+These definitions give the asserted source, target, and carrier identities.
+Finally, the geometric gap supplied by
+\(\noderef{FinitePolygonalSetCyclicElementarySegmentCutList}\), applied to
+the consecutive pair \(r(i),r(i)+1\), says exactly that no point of
+\(K.points\) lies in the open segment \((x_i,y_i)\).  This proves all
+claimed fields of the elementary occurrence family.
+\end{proof}
