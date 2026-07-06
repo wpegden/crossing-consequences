@@ -1,0 +1,83 @@
+\begin{helper}[Elementary segment cut list for a cyclic curve]
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite polygonal
+set, let \(\gamma\in J.edgeArcs\), and let \(n\) satisfy
+\(n+1<|\gamma.vertices|\).  Write
+\[
+  A=\gamma.vertices_n,\qquad B=\gamma.vertices_{n+1}.
+\]
+Then there is a finite list \(L\) of real parameters such that \(L\) has no
+repetitions and is strictly increasing,
+\[
+  t\in L
+  \quad\Longleftrightarrow\quad
+  t=0\ \text{or}\ t=1\ \text{or}\
+  \bigl(0\le t\le 1\ \text{and}\ \operatorname{lineMap}(A,B;t)\in K.points\bigr),
+\]
+\[
+  0,1\in L,\qquad t\in L\Rightarrow 0\le t\le 1,
+\]
+and for consecutive entries \(L_k,L_{k+1}\) one has \(L_k<L_{k+1}\) and no
+parameter \(t\in[0,1]\) with
+\(\operatorname{lineMap}(A,B;t)\in K.points\) satisfies
+\[
+  L_k<t<L_{k+1}.
+\]
+Moreover, for every consecutive pair \(L_k,L_{k+1}\), no listed point of
+\(K\) lies in the open subsegment
+\[
+  \bigl(\operatorname{lineMap}(A,B;L_k),
+        \operatorname{lineMap}(A,B;L_{k+1})\bigr).
+\]
+\end{helper}
+\begin{proof}
+The two endpoints \(A\) and \(B\) are distinct.  Indeed, \(\gamma\) is a
+polygonal arc by \(\noderef{SimpleClosedPolygonalCurve}\), and the
+vertex list of a polygonal arc has no repeated vertices by
+\(\noderef{PolygonalArc}\).  Since the indices \(n\) and \(n+1\) are distinct,
+the corresponding vertices cannot be equal.
+
+Apply \(\noderef{FiniteElementarySegmentCutParameterList}\) to these distinct
+endpoints \(A,B\) and to the finite point set \(K.points\) from
+\(\noderef{FinitePolygonalSet}\).  This gives a list \(L\) with no
+repetitions, strictly increasing order, the displayed membership
+characterization, endpoint membership, the bounds \(0\le t\le 1\) for every
+listed parameter, the strict inequality for consecutive entries, and the
+absence of a listed parameter strictly between consecutive entries.  These are
+exactly all the asserted properties except the final geometric open-subsegment
+gap.
+
+It remains to prove that geometric gap.  Fix consecutive entries
+\(u=L_k\) and \(v=L_{k+1}\), and let \(p\in K.points\).  Suppose for a
+contradiction that
+\[
+  p\in
+  \bigl(\operatorname{lineMap}(A,B;u),
+        \operatorname{lineMap}(A,B;v)\bigr).
+\]
+By the standard parametrization of an open segment, there is a real
+\(\theta\) with \(0<\theta<1\) such that
+\[
+  p=\operatorname{lineMap}\bigl(\operatorname{lineMap}(A,B;u),
+        \operatorname{lineMap}(A,B;v);\theta\bigr).
+\]
+Set
+\[
+  t=(1-\theta)u+\theta v.
+\]
+Because the cut list is strictly increasing, \(u<v\), and since
+\(0<\theta<1\), this gives \(u<t<v\).  Also \(u,v\in[0,1]\), so the same
+convex-combination formula gives \(t\in[0,1]\).  Finally, affine-line
+calculus gives
+\[
+  \operatorname{lineMap}(A,B;t)
+  =
+  \operatorname{lineMap}\bigl(\operatorname{lineMap}(A,B;u),
+        \operatorname{lineMap}(A,B;v);\theta\bigr)
+  =
+  p.
+\]
+Thus \(\operatorname{lineMap}(A,B;t)\in K.points\), while \(t\in[0,1]\) and
+\(u<t<v\).  This contradicts the parameter-gap property supplied by
+\(\noderef{FiniteElementarySegmentCutParameterList}\) for the consecutive
+entries \(u,v\).  Hence no such listed point \(p\) exists.
+\end{proof}

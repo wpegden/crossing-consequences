@@ -2,6 +2,7 @@ import Tablet.FinitePolygonalSetCyclicTraversalCuts
 import Tablet.FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo
 import Tablet.FinitePolygonalSetCyclicListedPointOnElementarySegment
 import Tablet.FiniteElementarySegmentCutParameterList
+import Tablet.FinitePolygonalSetCyclicElementarySegmentCutList
 
 open Classical
 noncomputable section
