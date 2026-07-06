@@ -92,6 +92,7 @@
 | FinitePolygonalSetCyclicAdjacentPieceCarriersMeetAtJunction | proof | - | closed |
 | FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment | proof | - | closed |
 | FinitePolygonalSetCyclicArcCarrierContainedInListedSegment | proof | - | closed |
+| FinitePolygonalSetCyclicArcCarrierInteriorBasics | proof | - | closed |
 | FinitePolygonalSetCyclicCurvePresentation | proof | - | closed |
 | FinitePolygonalSetCyclicElementarySegmentCutList | proof | Elementary segment cut list for a cyclic curve | closed |
 | FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily | proof | Elementary segment occurrence family | closed |
@@ -303,4 +304,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 258/298 closed
+**Summary:** 259/299 closed

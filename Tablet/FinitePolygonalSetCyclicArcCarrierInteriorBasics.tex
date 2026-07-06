@@ -1,0 +1,93 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve and \(K\) a finite polygonal
+set.  Suppose we are given a piece type \(I\), a successor permutation
+\(\sigma\) of the listed points \(\{p:p\in K.points\}\), and for every
+\(i\in I\) a parent edge arc of \(J\), a parent elementary segment of that
+arc, source and target parameters in \([0,1]\), source and target points, and
+a carrier, such that the source and target are the corresponding affine
+points on the parent elementary segment and the carrier is the closed segment
+between the source and target.  For every listed point \(p\), let \(L_p\) be a
+nonempty ordered list of pieces whose first source is \(p\), whose last target
+is \(\sigma(p)\), whose consecutive pieces meet target-to-source, and whose
+tail sources are not listed points of \(K\).  Assume also that a listed point
+which occurs as a source of a piece in \(L_p\) is equal to \(p\), a listed point
+which occurs as a target of a piece in \(L_p\) is equal to \(\sigma(p)\), the
+piece carriers cover \(J.carrier\), every piece lies in some \(L_p\), and no
+listed point of \(K\) lies in the open segment of any piece.
+
+Define
+\[
+  A_p=\bigcup_{i\in L_p} C_i,
+  \qquad
+  A_p^\circ=A_p\setminus\{p,\sigma(p)\},
+\]
+where \(C_i\) is the carrier of the piece \(i\).  Then these definitions have
+the carrier and interior properties needed in
+\(\noderef{FinitePolygonalSetCyclicTraversalCuts}\): \(A_p\) is exactly the
+union of the carriers of the pieces in \(L_p\); the open segment of every
+piece of \(L_p\) lies in \(A_p^\circ\); every consecutive junction in \(L_p\)
+lies in \(A_p^\circ\); \(p\in A_p\) and \(\sigma(p)\in A_p\); every \(A_p\) is
+contained in \(J.carrier\); the union of the \(A_p\)'s covers \(J.carrier\);
+\(A_p^\circ=A_p\setminus\{p,\sigma(p)\}\); and no listed point of \(K\) lies
+in any \(A_p^\circ\).
+\end{helper}
+\begin{proof}
+For each listed point \(p\), define \(A_p\) to be the union of the carriers
+\(C_i\) over all pieces \(i\in L_p\), and define
+\(A_p^\circ=A_p\setminus\{p,\sigma(p)\}\).  The asserted formula for
+\(A_p\) and the endpoint-deletion formula for \(A_p^\circ\) are therefore
+immediate from the definitions.
+
+First note that every piece carrier is contained in its parent edge arc, and
+hence in \(J.carrier\).  Indeed, by hypothesis the source and target of a
+piece are affine images of parameters in \([0,1]\) on the parent elementary
+segment.  Thus both endpoints lie on that elementary segment.  Since a closed
+segment is convex, the whole piece carrier, which is the closed segment
+between those endpoints, lies in the parent elementary segment.  The carrier
+formula for \(\noderef{PolygonalArc}\) puts that elementary segment inside the
+parent polygonal arc, and the carrier formula for
+\(\noderef{SimpleClosedPolygonalCurve}\) puts the parent arc inside
+\(J.carrier\).  Taking the union over the pieces in \(L_p\) gives
+\(A_p\subseteq J.carrier\).
+
+Let \(i\in L_p\).  The open segment of \(i\) is contained in the closed piece
+carrier \(C_i\), hence in \(A_p\).  If a point of this open segment were equal
+to \(p\) or to \(\sigma(p)\), it would be a listed point of \(K\) in the open
+segment of the piece, contrary to the no-listed-open-piece hypothesis.
+Therefore the open segment of \(i\) lies in
+\(A_p\setminus\{p,\sigma(p)\}=A_p^\circ\).
+
+Now let the \(n\)-th and \((n+1)\)-st pieces of \(L_p\) be consecutive.  Their
+junction is the target of the \(n\)-th piece, so it lies in that piece's closed
+carrier and hence in \(A_p\).  The consecutive-endpoint hypothesis identifies
+this target with the source of the \((n+1)\)-st piece.  Since the
+\((n+1)\)-st piece lies in the tail of \(L_p\), its source is not a listed
+point of \(K\).  In particular the junction is neither \(p\) nor
+\(\sigma(p)\), because both of those are listed points.  Hence every
+consecutive junction lies in \(A_p^\circ\).
+
+Because \(L_p\) is nonempty, it has a first piece and a last piece.  The first
+source is \(p\), so \(p\) lies in the closed carrier of the first piece and
+therefore in \(A_p\).  The last target is \(\sigma(p)\), so \(\sigma(p)\) lies
+in the closed carrier of the last piece and therefore in \(A_p\).
+
+The covering assertion follows directly from the two global covering
+hypotheses.  If \(x\in J.carrier\), then by assumption \(x\) lies in some
+piece carrier \(C_i\).  By the other assumption, this piece \(i\) lies in some
+list \(L_p\).  Hence \(x\in A_p\), so \(x\) belongs to the union of the
+\(A_p\)'s.
+
+Finally, let \(v\in K.points\) and suppose \(v\in A_p^\circ\).  Then
+\(v\in A_p\), so \(v\) lies in the closed carrier of some piece \(i\);
+equivalently, by the piece-carrier hypothesis, \(v\) lies on the closed
+segment from the source of \(i\) to the target of \(i\).  The standard
+decomposition of a closed segment as its two endpoints together with its open
+segment gives three cases.  If \(v\) is in the open segment, this contradicts
+the no-listed-open-piece hypothesis.  If \(v\) is the source of \(i\), then
+the source-classification hypothesis says that this listed source is equal to
+\(p\), contradicting \(v\in A_p^\circ=A_p\setminus\{p,\sigma(p)\}\).  If
+\(v\) is the target of \(i\), the target-classification hypothesis says that
+this listed target is equal to \(\sigma(p)\), again contradicting the endpoint
+deletion in the definition of \(A_p^\circ\).  Thus no listed point of \(K\) is
+contained in \(A_p^\circ\).
+\end{proof}
