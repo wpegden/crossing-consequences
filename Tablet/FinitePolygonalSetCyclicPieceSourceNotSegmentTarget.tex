@@ -1,0 +1,29 @@
+\begin{helper}
+Fix a simple closed polygonal curve \(J\), a list \(E\) of edge arcs of \(J\),
+and cut-list piece data on the elementary segments of the arcs.  Assume every
+cut-list entry lies in the interval \([0,1]\).  For each piece, assume its
+source and target parameters satisfy \(s<t\), its target parameter is the
+next cut-list entry, and its source point is the affine interpolation point on
+the elementary segment at parameter \(s\).
+
+Then the source point of any piece is not the terminal vertex of its parent
+elementary segment.
+\end{helper}
+\begin{proof}
+Consider a piece whose parent elementary segment has endpoints \(v_n\) and
+\(v_{n+1}\), and write its source and target parameters as \(s\) and \(t\).
+By \(\noderef{PolygonalArc}\), the vertex list of the parent edge arc is
+nodup, so the two consecutive vertices \(v_n\) and \(v_{n+1}\) are distinct.
+
+Suppose, for contradiction, that the source point of the piece were
+\(v_{n+1}\).  The source-point formula identifies this point with the affine
+line map from \(v_n\) to \(v_{n+1}\) evaluated at \(s\).  Since the endpoints
+are distinct, the affine line map reaches \(v_{n+1}\) only at parameter
+\(1\).  Thus \(s=1\).
+
+On the other hand, \(s<t\) by the strict source-target parameter hypothesis.
+The target parameter \(t\) is a cut-list entry, and every cut-list entry lies
+in \([0,1]\), so \(t\le 1\).  Combining \(s=1\), \(s<t\), and \(t\le1\) gives
+\(1< t\le1\), a contradiction.  Therefore the source point is not the terminal
+vertex of its elementary segment.
+\end{proof}

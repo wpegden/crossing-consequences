@@ -101,7 +101,9 @@
 | FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment | proof | - | closed |
 | FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments | proof | - | closed |
 | FinitePolygonalSetCyclicPieceFiniteDeletionDense | proof | - | closed |
+| FinitePolygonalSetCyclicPieceSourceNotSegmentTarget | proof | - | closed |
 | FinitePolygonalSetCyclicSameArcSeparatedSegmentPiecesDisjoint | proof | - | closed |
+| FinitePolygonalSetCyclicSameElementarySegmentSourceSeparation | proof | - | closed |
 | FinitePolygonalSetCyclicSourceOccurrenceCollapse | proof | - | closed |
 | FinitePolygonalSetCyclicSuccessorOrder | proof | - | open |
 | FinitePolygonalSetCyclicSuccessorPiecesContained | proof | - | closed |
@@ -294,4 +296,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 249/289 closed
+**Summary:** 251/291 closed

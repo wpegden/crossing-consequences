@@ -1,0 +1,32 @@
+\begin{helper}
+Fix a simple closed polygonal curve \(J\), a list \(E\) of edge arcs of \(J\),
+and, on each elementary segment \(n\) of each listed edge arc \(E_e\), a nodup
+cut list \(L(e,n)\).  Suppose the local pieces over \((e,n)\) are numbered by
+indices \(k\) with \(k+1<|L(e,n)|\), the numbering is injective for fixed
+\((e,n)\), and the source parameter of a local piece is exactly the
+\(k\)-th entry of \(L(e,n)\).  Suppose also that the source point of the piece
+is obtained by affine interpolation on the elementary segment at that source
+parameter.
+
+Then, for fixed \(e\) and \(n\), two local pieces over \((e,n)\) with the same
+source point are the same local piece.
+\end{helper}
+\begin{proof}
+Let the two local pieces over the fixed elementary segment \((e,n)\) be
+\(a\) and \(b\), and suppose their source points are equal.  By
+\(\noderef{PolygonalArc}\), the vertex list of the edge arc \(E_e\) is nodup.
+Since the elementary segment uses the two distinct positions \(n\) and \(n+1\),
+its two endpoint vertices are distinct.
+
+The source-point formula says that the common source point is obtained by the
+same affine map from this nondegenerate elementary segment, evaluated once at
+the source parameter of \(a\) and once at the source parameter of \(b\).  The
+affine line map on a nondegenerate segment is injective in its parameter, so
+the two source parameters are equal.
+
+By the source-parameter formula, these two parameters are the entries of the
+same nodup cut list \(L(e,n)\) at positions \(k(a)\) and \(k(b)\).  Equality of
+entries in a nodup list forces equality of their positions.  Hence
+\(k(a)=k(b)\).  The fixed-\((e,n)\) injectivity of the local piece numbering
+therefore gives \(a=b\).
+\end{proof}
