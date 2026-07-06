@@ -1,0 +1,82 @@
+\begin{helper}[Global piece stream enumeration]
+Fix a simple closed polygonal curve \(J\), a finite polygonal set \(K\), and
+the global elementary-piece data of the form supplied by
+\(\noderef{FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton}\).  Thus
+there is an edge-arc list \(E\), a cut list \(L_{r,n}\) for each edge-list
+position \(r\) and elementary segment \(n\), a local piece type \(I_{r,n}\),
+and a global piece type
+\[
+  I=\sum_r\sum_n I_{r,n}.
+\]
+Assume also the skeleton gap-number map \(q:I\to\mathbb N\), its bound
+\(q(i)+1<|L_{r,n}|\) for \(i=(r,n,a)\), its surjectivity onto every local gap
+\(k\) with \(k+1<|L_{r,n}|\), its injectivity on each fixed pair
+\((r,n)\), and the skeleton equations identifying source and target
+parameters with consecutive cut-list entries.
+
+Then the global pieces admit an ordered traversal stream.  More precisely,
+let
+\[
+  O=\sum_r\sum_n \operatorname{Fin}(|L_{r,n}|-1)
+\]
+and list \(O\) lexicographically by edge-list position, then elementary
+segment index, then local gap number.  There are a map
+\(\pi:O\to I\) and a list \(S\) of global pieces such that:
+\[
+  S=\pi(O_{\mathrm{list}}),
+\]
+the order-index list \(O_{\mathrm{list}}\) has no repetitions and contains
+every element of \(O\), the map \(\pi\) is injective, \(S\) has no
+repetitions, and every global piece \(i\in I\) occurs in \(S\).  For
+\(o=(r,n,k)\), the chosen piece \(\pi(o)\) lies over the same \(r,n\) and has
+gap number \(k\).  Finally, if \(k+1<|L_{r,n}|-1\), so that
+\(o'=(r,n,k+1)\) is the next local gap on the same elementary segment, then
+the target parameter of \(\pi(o)\) equals the source parameter of
+\(\pi(o')\).
+\end{helper}
+\begin{proof}
+Form the order-index type
+\[
+  O=\sum_r\sum_n \operatorname{Fin}(|L_{r,n}|-1).
+\]
+The order-index list \(O_{\mathrm{list}}\) is the nested sigma list obtained
+by first listing all \(r\in\operatorname{Fin}(|E|)\), then for each \(r\)
+listing all elementary segment indices \(n\), and then for each \((r,n)\)
+listing all gap indices \(k\in\operatorname{Fin}(|L_{r,n}|-1)\).  Each
+component list is a finite range with no repetitions, and the sigma-list
+construction preserves no-repetition when the outer list has no repetitions
+and each fiber list has no repetitions.  Hence \(O_{\mathrm{list}}\) is
+nodup.  Since every element of each finite range belongs to its finite-range
+list, every \(o\in O\) belongs to \(O_{\mathrm{list}}\).
+
+For \(o=(r,n,k)\), the inequality \(k<|L_{r,n}|-1\) implies
+\(k+1<|L_{r,n}|\).  By the assumed local-gap surjectivity, choose
+\(\pi(o)=(r,n,a)\) with \(q(r,n,a)=k\).  This proves the asserted gap-number
+identity for \(\pi(o)\), and it also shows by construction that \(\pi(o)\)
+lies over the same edge position and elementary segment as \(o\).
+
+The map \(\pi\) is injective.  Suppose
+\(\pi(r,n,k)=\pi(r',n',k')\).  Equality of the dependent-sum pieces first
+gives \(r=r'\) and then \(n=n'\).  After transporting to this common fiber,
+apply the gap-number map \(q\) to the equality.  The defining identities for
+\(\pi(r,n,k)\) and \(\pi(r,n,k')\) give \(k=k'\).  Hence the two order
+indices are equal.
+
+Define \(S\) to be the image list of \(O_{\mathrm{list}}\) under \(\pi\).
+Because \(O_{\mathrm{list}}\) is nodup and \(\pi\) is injective, the list
+\(S\) is nodup.  To see that every global piece occurs in \(S\), take
+\(i=(r,n,a)\in I\) and put \(k=q(i)\).  The bound \(q(i)+1<|L_{r,n}|\)
+implies \(k<|L_{r,n}|-1\), so \(o=(r,n,k)\) is an order index.  The element
+\(o\) lies in \(O_{\mathrm{list}}\).  The chosen piece \(\pi(o)\) and the
+given piece \(i\) have the same gap number in the same local fiber; the
+assumed injectivity of \(q\) on that fiber gives \(\pi(o)=i\).  Thus \(i\)
+occurs in the image list \(S\).
+
+It remains to check the local adjacent-gap parameter compatibility.  Let
+\(o=(r,n,k)\) and suppose \(k+1<|L_{r,n}|-1\).  Let
+\(o'=(r,n,k+1)\).  The target-parameter equation for \(\pi(o)\) says that
+its target parameter is the \((k+1)\)-st entry of \(L_{r,n}\), because
+\(q(\pi(o))=k\).  The source-parameter equation for \(\pi(o')\) says that
+its source parameter is the same \((k+1)\)-st entry of \(L_{r,n}\), because
+\(q(\pi(o'))=k+1\).  Therefore these two parameters are equal.
+\end{proof}
