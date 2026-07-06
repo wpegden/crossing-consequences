@@ -1,0 +1,40 @@
+\begin{helper}[Cyclic traversal list of the edge arcs]
+Let \(J\) be a simple closed polygonal curve.  There is a finite list \(E\)
+of the edge arcs of \(J\) such that \(E\) has no repetitions, every edge arc
+of \(J\) occurs in \(E\), \(E\) is nonempty, consecutive entries satisfy
+\[
+  E_{i+1}=J.successor(E_i),
+\]
+and the successor of the last entry of \(E\) is the first entry of \(E\).
+\end{helper}
+\begin{proof}
+By \(\noderef{SimpleClosedPolygonalCurve}\), the finite set \(J.edgeArcs\)
+is nonempty and its edge-arc subtype carries a successor permutation
+\(\sigma=J.successor\).  Choose one edge arc \(a_0\) in this subtype.  Since
+\(\sigma\) is a permutation of a finite type, \(a_0\) is periodic under
+iteration of \(\sigma\).  Let \(m\) be its minimal positive period and define
+\[
+  E=(a_0,\sigma(a_0),\sigma^2(a_0),\ldots,\sigma^{m-1}(a_0)).
+\]
+The minimal period is positive, so \(E\) is nonempty.
+
+The standard minimal-period orbit facts say that the list of iterates up to
+the minimal period has no repeated entries: if two entries before the first
+return were equal, their distance would give a smaller positive return time,
+contradicting minimality.  Hence \(E\) is nodup.  The single-cycle field of
+\(\noderef{SimpleClosedPolygonalCurve}\) states that for every edge arc
+\(\gamma\) there is an iterate \(n\) with \(\sigma^n(a_0)=\gamma\).  Reducing
+\(n\) modulo the minimal period places the same edge arc among the displayed
+entries of \(E\).  Thus every edge arc occurs in \(E\).
+
+For an index \(i\) with \(i+1<|E|\), the definitions give
+\[
+  E_i=\sigma^i(a_0),\qquad E_{i+1}=\sigma^{i+1}(a_0),
+\]
+so \(\sigma(E_i)=E_{i+1}\).  For the final entry,
+\[
+  \sigma(E_{|E|-1})=\sigma^m(a_0)=a_0=E_0,
+\]
+where the middle equality is the minimal-period return.  This proves the
+claimed cyclic traversal list.
+\end{proof}

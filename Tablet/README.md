@@ -239,6 +239,7 @@
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | closed |
 | SimpleClosedPolygonalCurve | definition | - | closed |
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | closed |
+| SimpleClosedPolygonalCurveEdgeArcTraversalList | proof | Cyclic traversal list of the edge arcs | closed |
 | SingleVertexPolygonalScreening | proof | Single moving-vertex screening | closed |
 | SingletonPathInGeneralPosition | proof | - | closed |
 | StraightSegmentEndpointSphereBranch | proof | Endpoint sphere cut of a straight segment | closed |
@@ -284,4 +285,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 239/279 closed
+**Summary:** 240/280 closed
