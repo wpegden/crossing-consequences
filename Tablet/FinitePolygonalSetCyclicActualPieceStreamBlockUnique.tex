@@ -1,0 +1,63 @@
+\begin{helper}
+Let \(K\) be a finite polygonal set.  Let \(S\) be a nodup cyclic stream of
+piece indices with a source map \(s\), a successor permutation \(\sigma\) of
+\(\{p:p\in K.points\}\), and, for each listed point \(p\), an ordered piece
+list \(L_p\).  Suppose that any piece of \(L_p\) whose source is a listed
+point has source \(p\), and suppose that every \(L_p\) is certified by one of
+the two actual-stream interval descriptions: either
+\[
+   S=P+L_p+(n::Q),\qquad L_p=h::M,
+\]
+where \(s(h)=p\), \(s(n)=\sigma(p)\), and every piece of \(M\) has unlisted
+source, or
+\[
+   S=P+(n::M)+(h::Q),\qquad L_p=h::(Q+P),
+\]
+where \(s(h)=p\), \(s(n)=\sigma(p)\), and every piece of \(Q+P\) has
+unlisted source.  Then the blocks are unique: if a piece \(i\) belongs to
+both \(L_p\) and \(L_q\), then \(p=q\).
+\end{helper}
+\begin{proof}
+Write \(\operatorname{pos}(x)\) for the position of a piece \(x\) in the
+stream \(S\).  Since \(S\) has no repeated piece, membership in a displayed
+sublist is equivalent to the corresponding interval condition on
+\(\operatorname{pos}(x)\).  In a non-wrapping decomposition
+\[
+  S=P+B+R,
+\]
+an element of \(B\) has position between \(|P|\) and \(|P|+|B|\), and any
+stream element with position in that half-open interval lies in \(B\).  In a
+wrapping decomposition
+\[
+  S=P+(n::M)+(h::Q),\qquad B=h::(Q+P),
+\]
+an element of \(B\) has either position at least
+\(|P+(n::M)|\), in the terminal part \(h::Q\), or position less than
+\(|P|\), in the initial part \(P\); conversely either of those position
+conditions puts the element in \(B\).  These equivalences use only nodupness
+of \(S\), because the prefix, block, and suffix pieces in any displayed
+decomposition are pairwise disjoint sublists of \(S\).
+
+Now suppose \(i\in L_p\cap L_q\), and assume for contradiction that
+\(p\ne q\).  Let \(h_p\) and \(h_q\) be the heads of the two interval
+certificates.  If \(h_q\) lay in the interval for \(L_p\), then
+\(h_q\in L_p\).  But \(s(h_q)=q\) is a listed point, so the listed-source
+classification for \(L_p\) would give \(s(h_q)=p\), hence \(p=q\), a
+contradiction.  Therefore the head-position of \(L_q\) is not inside the
+cyclic interval for \(L_p\).  Symmetrically, the head-position of \(L_p\) is
+not inside the cyclic interval for \(L_q\).
+
+It remains only to check the four interval-shape cases.  If both intervals
+are non-wrapping, two half-open linear intervals containing the common
+position \(\operatorname{pos}(i)\) must have one left endpoint inside the
+other interval, unless they are disjoint; the latter is impossible because
+they both contain \(\operatorname{pos}(i)\).  If one interval wraps and the
+other does not, the common position lies either in the high terminal part of
+the wrapping interval or in its low initial part.  In the high case, either
+the wrapping head lies inside the non-wrapping interval, or the
+non-wrapping head lies inside the wrapping interval; in the low case the
+same conclusion follows from the lower endpoint inequality.  If both
+intervals wrap, their terminal parts force one of the two head positions to
+lie in the other wrapping interval.  Each alternative contradicts the
+previous paragraph.  Hence \(p=q\), proving uniqueness.
+\end{proof}

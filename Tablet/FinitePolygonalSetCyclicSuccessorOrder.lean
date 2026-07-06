@@ -23,6 +23,7 @@ import Tablet.FinitePolygonalSetCyclicArcCarrierInteriorBasics
 import Tablet.FinitePolygonalSetCyclicActualArcPieceOrderFacts
 import Tablet.FinitePolygonalSetCyclicActualPieceCoverage
 import Tablet.FinitePolygonalSetCyclicActualPieceStreamCases
+import Tablet.FinitePolygonalSetCyclicActualPieceStreamBlockUnique
 
 open Classical
 noncomputable section
@@ -56,6 +57,13 @@ lemma FinitePolygonalSetCyclicSuccessorOrder
     ⟨arcCarrier, arcInterior, harcCarrier_eq, hopen_subset, hjunction_mem,
       hstart_mem, htarget_mem, harc_in_curve, hcurve_covered,
       harcInterior_eq, hno_listed_in_interior⟩
+  have hblock_unique :
+      ∀ p q : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
+        ∀ i : PieceIndex, i ∈ arcPieceOrder p → i ∈ arcPieceOrder q →
+          p = q :=
+    FinitePolygonalSetCyclicActualPieceStreamBlockUnique
+      K successor pieceSource arcPieceOrder pieceStream hpieceStream_nodup
+      hsource_listed_eq_start horder_cases
   have harcInteriors_disjoint :
       ∀ p q : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
         p ≠ q → Disjoint (arcInterior p) (arcInterior q) := by
