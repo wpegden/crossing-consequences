@@ -103,6 +103,7 @@
 | FinitePolygonalSetCyclicSuccessorOrder | proof | - | open |
 | FinitePolygonalSetCyclicSuccessorPiecesContained | proof | - | closed |
 | FinitePolygonalSetCyclicTraversalCuts | definition | - | closed |
+| FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences | proof | - | closed |
 | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | proof | - | closed |
 | FinitePolygonalSetOpenIntersectionPartition | proof | - | closed |
 | FiniteSortedRealCutListEndpointEntries | proof | Endpoint entries of a sorted cut list | closed |
@@ -290,4 +291,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 245/285 closed
+**Summary:** 246/286 closed

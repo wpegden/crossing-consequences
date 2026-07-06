@@ -98,9 +98,10 @@
 | FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments | helper | proof | closed | - | - | FinitePolygonalSetCyclicPieceFiniteDeletionDense |
 | FinitePolygonalSetCyclicPieceFiniteDeletionDense | helper | proof | closed | - | - | FinitePolygonalSetCyclicTraversalCuts, SegmentFiniteSetComplementDense |
 | FinitePolygonalSetCyclicSameArcSeparatedSegmentPiecesDisjoint | helper | proof | closed | - | - | FinitePolygonalSetCyclicTraversalCuts |
-| FinitePolygonalSetCyclicSuccessorOrder | helper | proof | open | - | - | FiniteElementarySegmentCutParameterList, FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo, FinitePolygonalSetCyclicElementarySegmentCutList, FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton, FinitePolygonalSetCyclicGlobalPieceStreamEnumeration, FinitePolygonalSetCyclicGlobalPieceStreamTransitionStep, FinitePolygonalSetCyclicListedPointOnElementarySegment, FinitePolygonalSetCyclicTraversalCuts, SimpleClosedPolygonalCurveEdgeArcTraversalList |
+| FinitePolygonalSetCyclicSuccessorOrder | helper | proof | open | - | - | FiniteElementarySegmentCutParameterList, FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo, FinitePolygonalSetCyclicElementarySegmentCutList, FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton, FinitePolygonalSetCyclicGlobalPieceStreamEnumeration, FinitePolygonalSetCyclicGlobalPieceStreamTransitionStep, FinitePolygonalSetCyclicListedPointOnElementarySegment, FinitePolygonalSetCyclicTraversalCuts, FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences, SimpleClosedPolygonalCurveEdgeArcTraversalList |
 | FinitePolygonalSetCyclicSuccessorPiecesContained | helper | proof | closed | - | - | CollinearSegmentChainUnion, FinitePolygonalSetCyclicAdjacentPieceCarriersMeetAtJunction, FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment, FinitePolygonalSetCyclicArcCarrierContainedInListedSegment, FinitePolygonalSetCyclicNonadjacentEdgeArcPiecesDisjoint, FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment, FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments, FinitePolygonalSetCyclicSameArcSeparatedSegmentPiecesDisjoint, FinitePolygonalSetCyclicSuccessorOrder |
 | FinitePolygonalSetCyclicTraversalCuts | definition | definition | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
+| FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences | helper | proof | closed | - | - | FinitePolygonalSetCyclicListedPointOnElementarySegment, FiniteSortedRealCutListEndpointEntries |
 | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | helper | proof | closed | - | - | FinitePolygonalSetCyclicSuccessorPiecesContained, SegmentFiniteSetComplementDense |
 | FinitePolygonalSetOpenIntersectionPartition | helper | proof | closed | - | - | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces |
 | FiniteSortedRealCutListEndpointEntries | helper | proof | closed | - | Endpoint entries of a sorted cut list | Preamble |
@@ -289,4 +290,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 285 nodes | **Closed:** 245 | **Open:** 40
+**Total:** 286 nodes | **Closed:** 246 | **Open:** 40

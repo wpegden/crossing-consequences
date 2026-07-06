@@ -1,0 +1,65 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite
+polygonal set, and suppose \(K.carrier=J.carrier\).  Fix a finite list
+\(E\) of edge arcs of \(J\) which contains every edge arc.  For each edge
+position \(e\) and elementary segment index \(n\) of \(E_e\), suppose that
+we are given a sorted cut list \(L_{e,n}\) containing \(0\) and \(1\), whose
+members are exactly \(0\), \(1\), and the parameters \(t\in[0,1]\) at which
+the affine point on that elementary segment lies in \(K.points\).  Suppose
+also that the consecutive gaps of these cut lists are represented by a
+piece family: each piece has a local gap number, source and target
+parameters equal to the corresponding consecutive entries of its cut list,
+source and target points given by affine interpolation at those parameters,
+and every local gap number is represented by some piece.  Finally let
+`pieceStream' be a list containing every piece.
+
+Then there is an unnormalized listed-point occurrence list obtained by
+scanning `pieceStream' in order and, for each piece, appending its source if
+the source lies in \(K.points\) and appending its target if the target lies
+in \(K.points\).  Every point in this occurrence list lies in \(K.points\),
+and every \(p\in K.points\) occurs in the list at least once.
+\end{helper}
+\begin{proof}
+Define the occurrence list exactly as stated: for each piece in
+`pieceStream', append the one-term list containing its source when that
+source is in \(K.points\), otherwise append the empty list, and do the same
+for the target.
+
+Every member of this list is listed by construction.  Indeed, membership in
+the flattened list means membership in the source-or-target contribution of
+some piece.  If the member came from the source contribution, that
+contribution was nonempty only under the hypothesis that the source belongs
+to \(K.points\); the one element contributed is precisely that source.  The
+target contribution is identical.  Hence each member of the occurrence list
+belongs to \(K.points\).
+
+It remains to prove that every listed point occurs.  Let
+\(p\in K.points\).  By
+\(\noderef{FinitePolygonalSetCyclicListedPointOnElementarySegment}\), using
+the carrier equality \(K.carrier=J.carrier\), the point \(p\) lies on some
+elementary segment of some edge arc \(\gamma\) of \(J\).  Since \(E\)
+contains every edge arc, choose a position \(e\) of \(E\) with \(E_e=\gamma\),
+and let \(n\) be the corresponding elementary segment index at that
+position.  The closed segment is the image of the affine line-map over
+\([0,1]\), so there is a parameter \(t\in[0,1]\) whose affine image is
+\(p\).
+
+By the defining membership property of \(L_{e,n}\), this parameter \(t\)
+belongs to the cut list \(L_{e,n}\).  Choose an index \(r\) with
+\((L_{e,n})_r=t\).  If \(r=0\), then
+\(\noderef{FiniteSortedRealCutListEndpointEntries}\) gives
+\(|L_{e,n}|\ge 2\), so the first local gap has number \(0\).  By
+surjectivity of the piece-number map, some piece represents this gap.  Its
+source parameter is \((L_{e,n})_0=t\), hence its source point is the affine
+image of \(t\), namely \(p\).  Since `pieceStream' contains every piece, this
+piece appears in `pieceStream', and the construction of the occurrence list
+appends its source.  Therefore \(p\) occurs.
+
+If \(r\ne0\), put \(k=r-1\).  Since \(r<|L_{e,n}|\), the local gap \(k\)
+has target entry \(r\).  Again surjectivity of the piece-number map gives a
+piece with gap number \(k\).  Its target parameter is
+\((L_{e,n})_{k+1}=(L_{e,n})_r=t\), so its target point is \(p\).  This piece
+is in `pieceStream', and the occurrence-list construction appends its target
+because that target is \(p\in K.points\).  Thus \(p\) occurs in this case as
+well.  Therefore every listed point occurs at least once.
+\end{proof}
