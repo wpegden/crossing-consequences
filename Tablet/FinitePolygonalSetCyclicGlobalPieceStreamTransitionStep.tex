@@ -1,0 +1,79 @@
+\begin{helper}[Cyclic transition step for global pieces]
+Fix the global elementary-piece data supplied by
+\(\noderef{FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton}\): a cyclic
+edge-arc list \(E\), cut lists \(L_{e,n}\), local piece types \(I_{e,n}\), the
+global piece type
+\[
+  I=\sum_e\sum_n I_{e,n},
+\]
+the local gap-number map \(q:I\to\mathbb N\), its surjectivity onto every
+local cut gap, and the equations identifying each piece source and target
+parameter with the corresponding consecutive entries of \(L_{e,n}\).  Assume
+also the edge-list successor and wrap equations for \(E\), and the sorted
+cut-list data saying that every \(L_{e,n}\) contains \(0\) and \(1\) and has
+all entries in \([0,1]\).
+
+Let
+\[
+  O=\sum_e\sum_n \operatorname{Fin}(|L_{e,n}|-1)
+\]
+be the order-index type.  There is a map \(\pi:O\to I\), choosing for every
+\((e,n,k)\) a global piece over the same elementary segment whose gap number
+is \(k\), with the following cyclic transition property.  For each order index
+\(o=(e,n,k)\), there is a forward successor order index \(o^+\) such that the
+pieces \(\pi(o)\) and \(\pi(o^+)\) satisfy one of the three forward transition
+cases needed for a traversal-cut datum:
+
+\[
+\begin{aligned}
+&\text{same elementary segment with matching target/source parameter,}\\
+&\text{next elementary segment in the same edge arc, with target parameter }
+  1\text{ and source parameter }0,\\
+&\text{first elementary segment of the successor edge arc, again with target
+  parameter }1\text{ and source parameter }0.
+\end{aligned}
+\]
+\end{helper}
+\begin{proof}
+For each \(o=(e,n,k)\in O\), the inequality \(k<|L_{e,n}|-1\) implies
+\(k+1<|L_{e,n}|\).  By the assumed gap-number surjectivity, choose
+\(\pi(o)=(e,n,a)\) with \(q(e,n,a)=k\).  This immediately gives that
+\(\pi(o)\) lies over the same edge position and elementary segment as \(o\),
+and that its gap number is \(k\).
+
+By \(\noderef{FiniteSortedRealCutListEndpointEntries}\), each sorted cut list
+\(L_{e,n}\) has first entry \(0\) and last entry \(1\).  This applies because
+the hypotheses give \(0,1\in L_{e,n}\) and all entries of \(L_{e,n}\) lie in
+\([0,1]\).
+
+Fix \(o=(e,n,k)\).  If \(k+1<|L_{e,n}|-1\), define
+\[
+  o^+=(e,n,k+1).
+\]
+The target-parameter equation for \(\pi(o)\) identifies its target parameter
+with the \((k+1)\)-st entry of \(L_{e,n}\), while the source-parameter
+equation for \(\pi(o^+)\) identifies its source parameter with the same
+\((k+1)\)-st entry.  Thus the two parameters agree, and this is the same
+elementary-segment case.
+
+Suppose instead that \(k\) is the last local gap, so \(k+1=|L_{e,n}|-1\), and
+that \(n+1\) is still an elementary segment of the same edge arc.  Define
+\[
+  o^+=(e,n+1,0).
+\]
+The target parameter of \(\pi(o)\) is the last entry of \(L_{e,n}\), hence is
+\(1\).  The source parameter of \(\pi(o^+)\) is the first entry of
+\(L_{e,n+1}\), hence is \(0\).  The edge position is unchanged and the
+elementary segment index increases by one, giving the second transition case.
+
+Finally suppose \(k\) is the last local gap and \(n\) is the last elementary
+segment of its edge arc.  If \(e+1<|E|\), define \(o^+=(e+1,0,0)\).  The edge
+successor equation for \(E\) says that \(E_{e+1}=J.successor(E_e)\).  If
+\(e\) is the last edge-list position, define \(o^+=(0,0,0)\); the wrap
+equation says \(E_0=J.successor(E_e)\).  In either subcase the old elementary
+segment is last, so its index \(n\) satisfies \(n+2=|E_e.vertices|\), and the
+new elementary segment index is \(0\).  The endpoint-entry argument from the
+previous paragraph again gives target parameter \(1\) for \(\pi(o)\) and
+source parameter \(0\) for \(\pi(o^+)\).  This is exactly the successor-edge
+transition case.
+\end{proof}

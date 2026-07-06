@@ -93,6 +93,7 @@
 | FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily | proof | Elementary segment occurrence family | closed |
 | FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton | proof | Global elementary piece skeleton | closed |
 | FinitePolygonalSetCyclicGlobalPieceStreamEnumeration | proof | Global piece stream enumeration | closed |
+| FinitePolygonalSetCyclicGlobalPieceStreamTransitionStep | proof | Cyclic transition step for global pieces | closed |
 | FinitePolygonalSetCyclicListedPointOnElementarySegment | proof | - | closed |
 | FinitePolygonalSetCyclicNonadjacentEdgeArcPiecesDisjoint | proof | - | closed |
 | FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment | proof | - | closed |
@@ -104,6 +105,7 @@
 | FinitePolygonalSetCyclicTraversalCuts | definition | - | closed |
 | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | proof | - | closed |
 | FinitePolygonalSetOpenIntersectionPartition | proof | - | closed |
+| FiniteSortedRealCutListEndpointEntries | proof | Endpoint entries of a sorted cut list | closed |
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
 | GeometricArcDrawing | definition | - | closed |
@@ -288,4 +290,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 243/283 closed
+**Summary:** 245/285 closed

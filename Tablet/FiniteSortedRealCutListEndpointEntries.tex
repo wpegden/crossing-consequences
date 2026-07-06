@@ -1,0 +1,23 @@
+\begin{helper}[Endpoint entries of a sorted cut list]
+Let \(L\) be a strictly increasing finite list of real numbers.  Suppose
+\(0\in L\), \(1\in L\), and every entry of \(L\) lies in the interval
+\([0,1]\).  Then \(L\) has length at least \(2\).  Moreover its first entry is
+\(0\), and its last entry is \(1\).
+\end{helper}
+\begin{proof}
+Since \(0\in L\) and \(1\in L\), choose positions \(r\) and \(s\) in the list
+with \(L_r=0\) and \(L_s=1\).  These positions are distinct, because
+\(0\ne 1\).  Hence the list contains at least two entries.
+
+Let \(a\) be the first entry of \(L\).  If the chosen occurrence of \(0\) is
+already first, then \(a=0\).  Otherwise strict increase of the list gives
+\(a<0\), because \(a\) occurs before the chosen occurrence of \(0\).  This
+contradicts the hypothesis that every entry of \(L\) is at least \(0\).
+Therefore the first entry is \(0\).
+
+Let \(b\) be the last entry of \(L\).  If the chosen occurrence of \(1\) is
+already last, then \(b=1\).  Otherwise strict increase gives \(1<b\), because
+the chosen occurrence of \(1\) occurs before the last entry.  This contradicts
+the hypothesis that every entry of \(L\) is at most \(1\).  Therefore the last
+entry is \(1\).
+\end{proof}

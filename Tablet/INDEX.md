@@ -91,17 +91,19 @@
 | FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily | helper | proof | closed | - | Elementary segment occurrence family | FinitePolygonalSetCyclicElementarySegmentCutList |
 | FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton | helper | proof | closed | - | Global elementary piece skeleton | FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily, SimpleClosedPolygonalCurveEdgeArcTraversalList |
 | FinitePolygonalSetCyclicGlobalPieceStreamEnumeration | helper | proof | closed | - | Global piece stream enumeration | FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton |
+| FinitePolygonalSetCyclicGlobalPieceStreamTransitionStep | helper | proof | closed | - | Cyclic transition step for global pieces | FinitePolygonalSetCyclicGlobalPieceStreamEnumeration, FiniteSortedRealCutListEndpointEntries |
 | FinitePolygonalSetCyclicListedPointOnElementarySegment | helper | proof | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | FinitePolygonalSetCyclicNonadjacentEdgeArcPiecesDisjoint | helper | proof | closed | - | - | FinitePolygonalSetCyclicTraversalCuts |
 | FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment | helper | proof | closed | - | - | FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments |
 | FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments | helper | proof | closed | - | - | FinitePolygonalSetCyclicPieceFiniteDeletionDense |
 | FinitePolygonalSetCyclicPieceFiniteDeletionDense | helper | proof | closed | - | - | FinitePolygonalSetCyclicTraversalCuts, SegmentFiniteSetComplementDense |
 | FinitePolygonalSetCyclicSameArcSeparatedSegmentPiecesDisjoint | helper | proof | closed | - | - | FinitePolygonalSetCyclicTraversalCuts |
-| FinitePolygonalSetCyclicSuccessorOrder | helper | proof | open | - | - | FiniteElementarySegmentCutParameterList, FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo, FinitePolygonalSetCyclicElementarySegmentCutList, FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton, FinitePolygonalSetCyclicGlobalPieceStreamEnumeration, FinitePolygonalSetCyclicListedPointOnElementarySegment, FinitePolygonalSetCyclicTraversalCuts, SimpleClosedPolygonalCurveEdgeArcTraversalList |
+| FinitePolygonalSetCyclicSuccessorOrder | helper | proof | open | - | - | FiniteElementarySegmentCutParameterList, FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo, FinitePolygonalSetCyclicElementarySegmentCutList, FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton, FinitePolygonalSetCyclicGlobalPieceStreamEnumeration, FinitePolygonalSetCyclicGlobalPieceStreamTransitionStep, FinitePolygonalSetCyclicListedPointOnElementarySegment, FinitePolygonalSetCyclicTraversalCuts, SimpleClosedPolygonalCurveEdgeArcTraversalList |
 | FinitePolygonalSetCyclicSuccessorPiecesContained | helper | proof | closed | - | - | CollinearSegmentChainUnion, FinitePolygonalSetCyclicAdjacentPieceCarriersMeetAtJunction, FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment, FinitePolygonalSetCyclicArcCarrierContainedInListedSegment, FinitePolygonalSetCyclicNonadjacentEdgeArcPiecesDisjoint, FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment, FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments, FinitePolygonalSetCyclicSameArcSeparatedSegmentPiecesDisjoint, FinitePolygonalSetCyclicSuccessorOrder |
 | FinitePolygonalSetCyclicTraversalCuts | definition | definition | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | helper | proof | closed | - | - | FinitePolygonalSetCyclicSuccessorPiecesContained, SegmentFiniteSetComplementDense |
 | FinitePolygonalSetOpenIntersectionPartition | helper | proof | closed | - | - | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces |
+| FiniteSortedRealCutListEndpointEntries | helper | proof | closed | - | Endpoint entries of a sorted cut list | Preamble |
 | GeometricArcCarrierCompact | helper | proof | closed | - | Compact nonempty geometric edge carriers | GeometricArcDrawing |
 | GeometricArcCarrierEndpointOrInterior | helper | proof | closed | - | Carrier points are endpoints or relative-interior points | GeometricArcDrawing |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
@@ -287,4 +289,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 283 nodes | **Closed:** 243 | **Open:** 40
+**Total:** 285 nodes | **Closed:** 245 | **Open:** 40
