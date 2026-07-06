@@ -1,0 +1,58 @@
+\begin{helper}
+Fix the global elementary-piece data for a simple closed polygonal curve
+\(J\) and a finite polygonal set \(K\) with \(K.carrier=J.carrier\).  For
+the actual ordered piece stream obtained by enumerating the cut pieces in
+cyclic edge-arc order, there is a source-occurrence list of listed points of
+\(K\).  This list is exactly the list obtained by keeping the listed source
+of each stream piece, it has no repetitions, it contains every listed point
+of \(K\), and each of its entries retains both a source-piece certificate and
+the predecessor-target boundary certificate supplied by
+\(\noderef{FinitePolygonalSetCyclicSourceOccurrenceCollapse}\).
+\end{helper}
+\begin{proof}
+Apply \(\noderef{FinitePolygonalSetCyclicGlobalPieceStreamEnumeration}\) to
+the fixed cut data.  It gives the ordered index map from the lexicographic
+edge-arc, elementary-segment, and local-cut-position order to generated piece
+indices, and hence gives the actual stream \(S\) of generated pieces.  The
+same node gives that the order-index list has no repetitions, that every
+order index occurs, that the ordered map preserves edge position, elementary
+segment position, and local cut number, that the map is injective, that
+\(S\) is the image of the order-index list, that \(S\) has no repeated piece,
+and that every generated piece occurs in \(S\).
+
+Use \(\noderef{FinitePolygonalSetCyclicActualStreamEndpointContinuityBridge}\)
+with this actual stream.  The bridge turns the ordered stream transition data
+into geometric endpoint continuity: \(S\) is nonempty, consecutive entries
+of \(S\) meet target-to-source, and the last entry of \(S\) meets the first
+entry target-to-source.  Thus the hypotheses needed for the source-target to
+source-only collapse are available for the actual stream.
+
+Next apply \(\noderef{FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences}\).
+Because \(K.carrier=J.carrier\), every listed point of \(K\) lies on the
+oriented cut traversal.  The cited node expresses this as a raw occurrence
+list formed by scanning every actual stream piece and recording its listed
+source and listed target when present; every listed point of \(K\) occurs in
+that raw list.
+
+Now apply \(\noderef{FinitePolygonalSetCyclicSourceOccurrenceCollapse}\) to
+the actual stream, using the endpoint continuity from the previous paragraph
+and the raw coverage just obtained.  It produces the source-occurrence list:
+precisely the list formed from the actual stream by retaining a source point
+when that source lies in \(K.points\).  The collapse node also gives that
+every entry is listed, that every listed point of \(K\) occurs, that every
+entry has a stream piece whose source is that point, and that every entry has
+the boundary certificate saying either it is the first source and the last
+piece targets it, or the preceding stream piece targets it.
+
+It remains only to prove that the source-occurrence list has no repetitions.
+By \(\noderef{FinitePolygonalSetCyclicGlobalSourceSeparation}\), two
+generated pieces with the same geometric source point are equal.  Since the
+actual stream \(S\) has no repeated piece, filtering \(S\) by the predicate
+"the source lies in \(K.points\)" and replacing each retained piece by its
+source as a subtype of \(K.points\) cannot introduce a duplicate: a duplicate
+subtype point would have equal underlying geometric sources, hence equal
+pieces by global source separation, contradicting nodupness of \(S\).  This
+filtered list is exactly the source-occurrence list produced by the collapse,
+so the source-occurrence list is nodup.  Combining these facts gives all the
+claimed normalized source-cycle data.
+\end{proof}
