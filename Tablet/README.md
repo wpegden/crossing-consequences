@@ -87,6 +87,7 @@
 | FinitePolygonalSetComplementComponents | proof | - | open |
 | FinitePolygonalSetCyclicActualArcPieceOrderFacts | proof | - | closed |
 | FinitePolygonalSetCyclicActualNormalizedSourceCycle | proof | - | closed |
+| FinitePolygonalSetCyclicActualPieceCoverage | proof | - | closed |
 | FinitePolygonalSetCyclicActualStreamAdjacencyBridge | proof | Actual stream adjacency bridge | closed |
 | FinitePolygonalSetCyclicActualStreamEndpointContinuityBridge | proof | Actual stream endpoint-continuity bridge | closed |
 | FinitePolygonalSetCyclicActualStreamIntervalBlocks | proof | - | closed |
@@ -120,6 +121,7 @@
 | FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences | proof | - | closed |
 | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | proof | - | closed |
 | FinitePolygonalSetOpenIntersectionPartition | proof | - | closed |
+| FiniteSortedRealCutListCoversUnitInterval | proof | - | closed |
 | FiniteSortedRealCutListEndpointEntries | proof | Endpoint entries of a sorted cut list | closed |
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
@@ -305,4 +307,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 260/300 closed
+**Summary:** 262/302 closed

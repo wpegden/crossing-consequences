@@ -1,0 +1,89 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve, let \(K\) be a finite
+polygonal set, and suppose \(K.carrier=J.carrier\).  Then the actual global
+elementary-piece construction around \(J\) and \(K\) supplies a finite piece
+type \(I\), a successor permutation \(\sigma\) of
+\(\{p:p\in K.points\}\), parent edge-arc and parent segment data for every
+piece, source and target parameters in \([0,1]\), source and target points,
+closed segment carriers \(C_i\), and for each listed point \(p\) a nonempty
+ordered list \(L_p\) of pieces.  The source and target parameters of each
+piece are strictly ordered, the source and target points are the corresponding
+affine points on the indicated parent elementary segment, and the carrier is
+the closed segment joining them.  No listed point of \(K\) lies in the open
+segment of any piece.
+
+The list \(L_p\) starts at \(p\), ends at \(\sigma(p)\), and every
+consecutive pair in \(L_p\) is one of the three forward traversal
+transitions: continuing inside the same elementary segment, passing to the
+next elementary segment of the same edge arc, or passing from the last
+elementary segment of an edge arc to the first elementary segment of its
+successor edge arc.  No tail source of \(L_p\) is a listed point.  Hence a
+listed source of a piece in \(L_p\) is \(p\), and a listed target of a piece
+in \(L_p\) is \(\sigma(p)\).  The permutation \(\sigma\) is a single cycle on
+\(K.points\) and has no fixed geometric point.  In addition, the closed
+carriers of these actual elementary pieces cover the whole simple closed
+curve:
+\[
+  J.carrier\subseteq \bigcup_{i\in I} C_i .
+\]
+\end{helper}
+\begin{proof}
+Apply \(\noderef{FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton}\) to
+\(J\) and \(K\).  This gives the cyclic edge-arc traversal \(E\), the sorted
+cut list on each elementary edge segment, the global dependent-sum piece
+type, and for every consecutive cut-list gap a generated piece whose source,
+target, and carrier are the affine images of the two consecutive cut
+parameters.
+
+Apply \(\noderef{FinitePolygonalSetCyclicActualNormalizedSourceCycle}\) to
+the same skeleton data.  This gives the actual cyclic stream of all generated
+pieces and the normalized list of retained source occurrences.  Use
+\(\noderef{FinitePolygonalSetCyclicActualStreamEndpointContinuityBridge}\) to
+express adjacent stream transitions by the three forward transition cases,
+and then apply \(\noderef{FinitePolygonalSetCyclicActualStreamIntervalBlocks}\)
+to obtain the successor permutation and, for each listed point, the ordered
+block of pieces from that point to its successor.  The same endpoint
+classification argument is internal to these block properties.  If a piece
+of \(L_p\) has listed source, then either it is the head of \(L_p\), in which
+case the head-source field gives source \(p\), or it lies in the tail, which
+contradicts the no-listed-tail-source field.  If a piece \(i\in L_p\) has
+listed target and is the last piece of the block, the last-target field gives
+target \(\sigma(p)\).  If it is not last, let \(j\) be the next piece of
+\(L_p\).  The consecutive endpoint equality gives
+\(target(i)=source(j)\), so \(source(j)\) would be listed; but \(j\) lies in
+the tail of \(L_p\), again contradicting the no-listed-tail-source field.
+Thus the only listed target in the block is \(\sigma(p)\).  These steps give
+all the piece-order fields quoted in the statement.
+
+It remains to prove the additional covering assertion.  Let
+\(x\in J.carrier\).  By the carrier field of
+\(\noderef{SimpleClosedPolygonalCurve}\), \(x\) lies in the carrier of some
+edge arc \(\gamma\) of \(J\).  Since the skeleton traversal list \(E\)
+contains every edge arc, choose the position \(e\) with \(E_e=\gamma\).  By
+the carrier field of \(\noderef{PolygonalArc}\), the point \(x\) lies on some
+elementary segment
+\[
+  [A,B]=[\gamma.vertices_n,\gamma.vertices_{n+1}].
+\]
+Equivalently, \(x=\operatorname{lineMap}(A,B;t)\) for some
+\(t\in[0,1]\).
+
+For the cut list \(L_{e,n}\) on this elementary segment, the skeleton gives
+strict sortedness, membership of \(0\) and \(1\), and the fact that every
+entry lies in \([0,1]\).  Therefore
+\(\noderef{FiniteSortedRealCutListCoversUnitInterval}\) supplies an index
+\(k\) such that \(t\) lies in the real closed interval
+\([L_{e,n,k},L_{e,n,k+1}]\).  The skeleton's gap-surjectivity field gives a
+generated piece \(i=(e,n,a)\) whose gap number is this \(k\).  The source and
+target parameter identities for that piece identify its source and target as
+\[
+  \operatorname{lineMap}(A,B;L_{e,n,k})
+  \quad\hbox{and}\quad
+  \operatorname{lineMap}(A,B;L_{e,n,k+1}).
+\]
+Affine maps send real segments to the corresponding geometric segments, so
+\(\operatorname{lineMap}(A,B;t)=x\) lies in the closed segment between these
+two endpoints.  That closed segment is exactly the carrier \(C_i\) of the
+generated piece \(i\).  Hence every \(x\in J.carrier\) lies in some
+\(C_i\), proving \(J.carrier\subseteq\bigcup_i C_i\).
+\end{proof}

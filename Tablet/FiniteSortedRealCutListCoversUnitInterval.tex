@@ -1,0 +1,24 @@
+\begin{helper}
+Let \(L\) be a strictly increasing finite list of real numbers.  Suppose
+\(0\in L\), \(1\in L\), and every entry of \(L\) lies in the interval
+\([0,1]\).  Then every \(t\in[0,1]\) lies in one of the closed consecutive
+gaps \([L_k,L_{k+1}]\).
+\end{helper}
+\begin{proof}
+By \(\noderef{FiniteSortedRealCutListEndpointEntries}\), the hypotheses imply
+that \(L\) has length at least two, that its first entry is \(0\), and that
+its last entry is \(1\).  Fix \(t\in[0,1]\).
+
+Consider the set of indices \(n\) with \(n<|L|\) and \(t\le L_n\).  This set
+is nonempty because the last entry of \(L\) is \(1\) and \(t\le1\).  Let \(m\)
+be its least element.  If \(m=0\), then \(t\le L_0=0\), while \(0\le t\), so
+\(t=0\).  Since the list has at least two entries and is strictly increasing,
+\(L_0\le t\le L_1\), and \(t\) lies in the first consecutive gap.
+
+If \(m>0\), put \(k=m-1\).  Minimality of \(m\) says that \(t\le L_k\) is
+false, hence \(L_k\le t\).  The definition of \(m\) gives
+\(t\le L_m=L_{k+1}\).  Because \(L\) is strictly increasing,
+\(L_k<L_{k+1}\), so the real segment between these two entries is exactly
+the closed interval \([L_k,L_{k+1}]\).  Therefore \(t\) lies in the
+consecutive gap indexed by \(k\).
+\end{proof}
