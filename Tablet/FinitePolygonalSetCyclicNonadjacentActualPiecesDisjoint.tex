@@ -1,0 +1,24 @@
+\begin{helper}
+Let two actual elementary pieces of the cyclic subdivision lie on edge arcs
+\(\gamma\) and \(\delta\) of the simple closed polygonal curve.  Assume each
+piece records its parent elementary segment, its source and target are the
+affine points on that elementary segment at its recorded source and target
+parameters, and its carrier is the closed segment between those two endpoints.
+If \(\delta\) is neither \(\gamma\), nor the successor of \(\gamma\), and
+\(\gamma\) is not the successor of \(\delta\), then the two closed piece
+carriers are disjoint.
+\end{helper}
+\begin{proof}
+Each actual piece carrier is the segment joining two points on its parent
+elementary segment.  By the affine source and target formulas, both endpoints
+of such a carrier lie on the corresponding elementary segment of the parent
+edge arc; convexity of that elementary segment therefore places the whole
+piece carrier inside the parent edge-arc carrier.
+
+The hypotheses say exactly that the two parent edge arcs are nonadjacent in
+the cyclic edge-arc order.  The simple closed polygonal curve structure
+\(\noderef{SimpleClosedPolygonalCurve}\) asserts that nonadjacent edge-arc
+carriers are disjoint.  Since the two actual piece carriers are subsets of
+those disjoint parent carriers, the actual piece carriers are disjoint as
+well.
+\end{proof}

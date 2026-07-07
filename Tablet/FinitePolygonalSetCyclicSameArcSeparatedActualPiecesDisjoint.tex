@@ -1,0 +1,25 @@
+\begin{helper}
+Let two actual elementary pieces of the cyclic subdivision lie on the same
+edge arc of the simple closed polygonal curve.  Assume each piece records its
+parent elementary segment, its source and target are the affine points on that
+elementary segment at its recorded source and target parameters, and its
+carrier is the closed segment between those two endpoints.  If the elementary
+segment index of the second piece is more than one step after the elementary
+segment index of the first, then the two closed piece carriers are disjoint.
+\end{helper}
+\begin{proof}
+Let the common edge arc be \(\gamma\), and let the two parent elementary
+segments be the \(a\)-th and \(b\)-th segments of \(\gamma\), with
+\(a+1<b\).  Each actual piece carrier is the segment joining two points on its
+parent elementary segment, so convexity of the parent segment shows that the
+first piece carrier is contained in the \(a\)-th elementary segment and the
+second piece carrier is contained in the \(b\)-th elementary segment.
+
+The polygonal arc structure \(\noderef{PolygonalArc}\) says that two
+elementary segments of the same polygonal arc meet only as prescribed by their
+indices: if the later index is not exactly the successor of the earlier one,
+their closed elementary segments are disjoint.  Since \(a+1<b\), the two
+parent elementary segments are not consecutive, so their intersection is
+empty.  The two piece carriers, being subsets of these empty-intersecting
+parent segments, are therefore disjoint.
+\end{proof}

@@ -24,6 +24,9 @@ import Tablet.FinitePolygonalSetCyclicActualArcPieceOrderFacts
 import Tablet.FinitePolygonalSetCyclicActualPieceCoverage
 import Tablet.FinitePolygonalSetCyclicActualPieceStreamCases
 import Tablet.FinitePolygonalSetCyclicActualPieceStreamBlockUnique
+import Tablet.FinitePolygonalSetCyclicArcInteriorsDisjointOfPieceIntersectionsListed
+import Tablet.FinitePolygonalSetCyclicSameArcSeparatedActualPiecesDisjoint
+import Tablet.FinitePolygonalSetCyclicNonadjacentActualPiecesDisjoint
 
 open Classical
 noncomputable section
@@ -67,8 +70,86 @@ lemma FinitePolygonalSetCyclicSuccessorOrder
   have harcInteriors_disjoint :
       ∀ p q : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
         p ≠ q → Disjoint (arcInterior p) (arcInterior q) := by
-    -- Residual fact: interiors of distinct retained-source blocks are disjoint.
-    sorry
+    have hsame_arc_separated_disjoint :
+        ∀ i j : PieceIndex, pieceArc i = pieceArc j →
+          (pieceSegmentIndex i).1 + 1 < (pieceSegmentIndex j).1 →
+            Disjoint (pieceCarrier i) (pieceCarrier j) := by
+      intro i j hsame hgap
+      exact
+        FinitePolygonalSetCyclicSameArcSeparatedActualPiecesDisjoint
+          J pieceArc pieceSegmentIndex pieceSource pieceTarget
+          pieceSourceParam pieceTargetParam hsource_eq htarget_eq
+          pieceCarrier hcarrier_eq i j hsame hgap
+    have hnonadjacent_piece_disjoint :
+        ∀ i j : PieceIndex, pieceArc j ≠ pieceArc i →
+          pieceArc j ≠ J.successor (pieceArc i) →
+            J.successor (pieceArc j) ≠ pieceArc i →
+              Disjoint (pieceCarrier i) (pieceCarrier j) := by
+      intro i j hneq hnot_succ hnot_pred
+      exact
+        FinitePolygonalSetCyclicNonadjacentActualPiecesDisjoint
+          J pieceArc pieceSegmentIndex pieceSource pieceTarget
+          pieceSourceParam pieceTargetParam hsource_eq htarget_eq
+          pieceCarrier hcarrier_eq i j hneq hnot_succ hnot_pred
+    have hresidual_touching_piece_intersections_listed :
+        ∀ p q : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
+          p ≠ q →
+            ∀ i j : PieceIndex, i ≠ j →
+              i ∈ arcPieceOrder p → j ∈ arcPieceOrder q →
+                ¬ (pieceArc i = pieceArc j ∧
+                  ((pieceSegmentIndex i).1 + 1 < (pieceSegmentIndex j).1 ∨
+                    (pieceSegmentIndex j).1 + 1 < (pieceSegmentIndex i).1)) →
+                ¬ (pieceArc j ≠ pieceArc i ∧
+                  pieceArc j ≠ J.successor (pieceArc i) ∧
+                  J.successor (pieceArc j) ≠ pieceArc i) →
+                ∀ x : EuclideanSpace ℝ (Fin 2),
+                  x ∈ pieceCarrier i → x ∈ pieceCarrier j → x ∈ K.points := by
+      -- Residual geometric cases: overlapping or adjacent pieces on one edge
+      -- arc, and the two oriented adjacent-edge-arc endpoint cases.
+      sorry
+    have hdistinct_piece_intersections_listed :
+        ∀ p q : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
+          p ≠ q →
+            ∀ i j : PieceIndex, i ≠ j →
+              i ∈ arcPieceOrder p → j ∈ arcPieceOrder q →
+                ∀ x : EuclideanSpace ℝ (Fin 2),
+                  x ∈ pieceCarrier i → x ∈ pieceCarrier j → x ∈ K.points := by
+      intro p q hpq i j hij hi hj x hxi hxj
+      by_cases hsame_separated :
+          pieceArc i = pieceArc j ∧
+            ((pieceSegmentIndex i).1 + 1 < (pieceSegmentIndex j).1 ∨
+              (pieceSegmentIndex j).1 + 1 < (pieceSegmentIndex i).1)
+      · rcases hsame_separated with ⟨hsame, hgap | hgap⟩
+        · have hdisj := hsame_arc_separated_disjoint i j hsame hgap
+          exact False.elim ((Set.disjoint_left.mp hdisj) hxi hxj)
+        · have hdisj := hsame_arc_separated_disjoint j i hsame.symm hgap
+          exact False.elim ((Set.disjoint_left.mp hdisj) hxj hxi)
+      · by_cases hnonadjacent :
+            pieceArc j ≠ pieceArc i ∧
+              pieceArc j ≠ J.successor (pieceArc i) ∧
+              J.successor (pieceArc j) ≠ pieceArc i
+        · rcases hnonadjacent with ⟨hneq, hnot_succ, hnot_pred⟩
+          have hdisj := hnonadjacent_piece_disjoint i j hneq hnot_succ hnot_pred
+          exact False.elim ((Set.disjoint_left.mp hdisj) hxi hxj)
+        · exact
+            hresidual_touching_piece_intersections_listed p q hpq i j hij
+              hi hj hsame_separated hnonadjacent x hxi hxj
+    have hpiece_intersections_listed :
+        ∀ p q : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
+          p ≠ q →
+            ∀ i j : PieceIndex, i ∈ arcPieceOrder p → j ∈ arcPieceOrder q →
+              ∀ x : EuclideanSpace ℝ (Fin 2),
+                x ∈ pieceCarrier i → x ∈ pieceCarrier j → x ∈ K.points := by
+      intro p q hpq i j hi hj x hxi hxj
+      by_cases hij : i = j
+      · subst j
+        exact False.elim (hpq (hblock_unique p q i hi hj))
+      · exact hdistinct_piece_intersections_listed p q hpq i j hij hi hj x hxi hxj
+    exact
+      FinitePolygonalSetCyclicArcInteriorsDisjointOfPieceIntersectionsListed
+        K successor pieceCarrier arcPieceOrder arcCarrier arcInterior
+        harcCarrier_eq harcInterior_eq hno_listed_in_interior
+        hpiece_intersections_listed
   exact ⟨{
     successor := successor
     arcCarrier := arcCarrier

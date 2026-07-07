@@ -1,0 +1,25 @@
+\begin{helper}
+Let \(K\) be a finite polygonal set.  Suppose a cyclic construction assigns
+to each listed point \(p\in K.points\) an arc carrier \(A_p\), an arc interior
+\(A_p^\circ\), and an ordered list of elementary pieces whose carriers cover
+\(A_p\).  Assume \(A_p^\circ=A_p\setminus\{p,\sigma(p)\}\), no listed point of
+\(K\) lies in any \(A_p^\circ\), and every intersection between a piece from
+the \(p\)-block and a piece from a distinct \(q\)-block is a listed point of
+\(K\).  Then \(A_p^\circ\cap A_q^\circ=\emptyset\) for all distinct listed
+points \(p\ne q\).
+\end{helper}
+\begin{proof}
+Fix two distinct listed points \(p\) and \(q\), and suppose that a point \(x\)
+lies in both \(A_p^\circ\) and \(A_q^\circ\).  Since
+\(A_p^\circ=A_p\setminus\{p,\sigma(p)\}\), the point \(x\) lies in the carrier
+\(A_p\); similarly it lies in the carrier \(A_q\).  By the assumed carrier
+decompositions, choose a piece \(i\) in the ordered \(p\)-block with
+\(x\in\operatorname{carrier}(i)\), and choose a piece \(j\) in the ordered
+\(q\)-block with \(x\in\operatorname{carrier}(j)\).
+
+The cross-block piece-intersection hypothesis applies because \(p\ne q\), so
+this common point \(x\) is a listed point of \(K\).  But no listed point of
+\(K\) lies in any constructed arc interior.  Applying this to the \(p\)-arc
+contradicts \(x\in A_p^\circ\).  Hence no such common \(x\) exists, and the
+two interiors are disjoint.
+\end{proof}

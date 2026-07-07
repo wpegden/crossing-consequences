@@ -97,6 +97,7 @@
 | FinitePolygonalSetCyclicAdjacentPiecesSameListedSegment | proof | - | closed |
 | FinitePolygonalSetCyclicArcCarrierContainedInListedSegment | proof | - | closed |
 | FinitePolygonalSetCyclicArcCarrierInteriorBasics | proof | - | closed |
+| FinitePolygonalSetCyclicArcInteriorsDisjointOfPieceIntersectionsListed | proof | - | closed |
 | FinitePolygonalSetCyclicCurvePresentation | proof | - | closed |
 | FinitePolygonalSetCyclicElementarySegmentCutList | proof | Elementary segment cut list for a cyclic curve | closed |
 | FinitePolygonalSetCyclicElementarySegmentOccurrenceFamily | proof | Elementary segment occurrence family | closed |
@@ -106,6 +107,7 @@
 | FinitePolygonalSetCyclicGlobalPieceStreamTransitionStep | proof | Cyclic transition step for global pieces | closed |
 | FinitePolygonalSetCyclicGlobalSourceSeparation | proof | - | closed |
 | FinitePolygonalSetCyclicListedPointOnElementarySegment | proof | - | closed |
+| FinitePolygonalSetCyclicNonadjacentActualPiecesDisjoint | proof | - | closed |
 | FinitePolygonalSetCyclicNonadjacentEdgeArcPiecesDisjoint | proof | - | closed |
 | FinitePolygonalSetCyclicNormalizedSourceSuccessorOrder | proof | - | closed |
 | FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment | proof | - | closed |
@@ -113,6 +115,7 @@
 | FinitePolygonalSetCyclicPieceFiniteDeletionDense | proof | - | closed |
 | FinitePolygonalSetCyclicPieceSourceNotArcTarget | proof | - | closed |
 | FinitePolygonalSetCyclicPieceSourceNotSegmentTarget | proof | - | closed |
+| FinitePolygonalSetCyclicSameArcSeparatedActualPiecesDisjoint | proof | - | closed |
 | FinitePolygonalSetCyclicSameArcSeparatedSegmentPiecesDisjoint | proof | - | closed |
 | FinitePolygonalSetCyclicSameEdgeArcSourceSeparation | proof | - | closed |
 | FinitePolygonalSetCyclicSameElementarySegmentSourceSeparation | proof | - | closed |
@@ -309,4 +312,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 264/304 closed
+**Summary:** 267/307 closed
