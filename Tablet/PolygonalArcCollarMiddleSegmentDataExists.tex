@@ -1,0 +1,43 @@
+\begin{helper}[Existence of polygonal-arc collar middle segments]
+Let \(\gamma\) be a polygonal arc, let \(\eta\in\mathbb R\), and let
+\(r_i\) be a polygonal-arc collar control-radius datum for
+\((\gamma,\eta)\).  Then there exists a middle-segment datum for
+\(\gamma\) and these radii in the sense of
+\(\noderef{PolygonalArcCollarMiddleSegmentData}\).
+\end{helper}
+\begin{proof}
+Fix a valid listed segment \([p_j,p_{j+1}]\).  Let
+\(L=|p_j-p_{j+1}|\).  By the adjacent-radius field of
+\(\noderef{PolygonalArcCollarControlRadii}\), \(r_j+r_{j+1}<L\), and both
+radii are positive.  Therefore \(L>0\),
+\[
+  0<r_j/L,\qquad r_j/L<1-r_{j+1}/L,\qquad
+  1-r_{j+1}/L<1.
+\]
+Thus the parameter interval
+\[
+  I_j=\left[r_j/L,\,1-r_{j+1}/L\right]
+\]
+is a nonempty compact interval contained in \([0,1]\).  Define \(M_j\) to
+be the image of \(I_j\) under the affine parametrization of the segment
+from \(p_j\) to \(p_{j+1}\).
+
+The preceding inequalities give the three parameter fields and give
+nonemptiness, since the left endpoint \(r_j/L\) belongs to \(I_j\).
+Compactness follows because \(I_j\) is compact and the affine line map is
+continuous.  If \(z\in M_j\), then \(z\) has the form
+\((1-t)p_j+t p_{j+1}\) for some \(t\in I_j\subseteq[0,1]\), hence
+\(z\in[p_j,p_{j+1}]\).  By the carrier description in
+\(\noderef{PolygonalArc}\), the whole listed segment
+\([p_j,p_{j+1}]\) is contained in the carrier of \(\gamma\), so
+\(M_j\subseteq\gamma.\mathrm{carrier}\).
+
+Finally \(0<\eta\): the endpoint radius \(r_j\) is positive and is also
+strictly smaller than \(\eta\) by
+\(\noderef{PolygonalArcCollarControlRadii}\).  For \(z\in M_j\), take the
+carrier point \(p=z\).  Then \(d(z,p)=0<\eta\), so \(z\) lies within
+distance \(<\eta\) of the carrier.  These constructions for all valid
+indices \(j\) satisfy exactly the fields required by
+\(\noderef{PolygonalArcCollarMiddleSegmentData}\), and hence form the
+required datum.
+\end{proof}
