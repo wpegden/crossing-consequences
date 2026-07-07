@@ -1,0 +1,98 @@
+\begin{helper}[Existence of separated middle tubes]
+Let \(\gamma\) be a polygonal arc, let \((r_i)\) be collar control radii,
+let \((M_j)\) be the associated middle-segment datum, and let \((\mu_j)\) be
+a middle-forbidden-margin datum.  Then there exists a separated
+middle-tube datum for \((\gamma,(r_i),(M_j),(\mu_j))\) in the sense of
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\).
+\end{helper}
+\begin{proof}
+Fix a valid listed segment \([p_j,p_{j+1}]\), and write
+\[
+  a_j=\frac{r_j}{\operatorname{dist}(p_j,p_{j+1})},\qquad
+  b_j=1-\frac{r_{j+1}}{\operatorname{dist}(p_j,p_{j+1})}.
+\]
+By \(\noderef{PolygonalArcCollarMiddleSegmentData}\) one has
+\(0<a_j<b_j<1\), and \(M_j\) is the affine image of the closed interval
+\([a_j,b_j]\).  Let \(D_j=\operatorname{dist}(p_j,p_{j+1})\).  The adjacent
+radius inequality in \(\noderef{PolygonalArcCollarControlRadii}\) and the
+positivity of the two radii imply \(D_j>0\).
+
+Choose the parameter slack
+\[
+  \sigma_j=\min\left\{a_j/2,\ (1-b_j)/2,\ \frac{\mu_j}{8(D_j+1)}\right\}
+\]
+and put \(\ell_j=a_j-\sigma_j\), \(u_j=b_j+\sigma_j\).  Then
+\(\sigma_j>0\), \(0<\ell_j<a_j<b_j<u_j<1\), and
+\[
+  \sigma_jD_j<\mu_j/4.
+\]
+Choose the signed-normal half-width
+\[
+  w_j=\min\left\{\frac{\eta}{4(D_j+1)},\frac{\mu_j}{8(D_j+1)}\right\}.
+\]
+The control radii are \(<\eta\), so \(\eta>0\); hence \(w_j>0\).  Write
+\(d_j=p_{j+1}-p_j=(d_{j,1},d_{j,2})\), and let
+\(n_j=(-d_{j,2},d_{j,1})\) be the quarter-turn of \(d_j\).  Then
+\[
+  \langle d_j,n_j\rangle
+  =d_{j,1}(-d_{j,2})+d_{j,2}d_{j,1}=0.
+\]
+Also
+\[
+  \|n_j\|^2=(-d_{j,2})^2+d_{j,1}^2
+  =d_{j,1}^2+d_{j,2}^2=\|d_j\|^2,
+\]
+so nonnegativity of norms gives \(\|n_j\|=\|d_j\|=D_j\).  The choice of
+\(w_j\) gives both \(w_j\|n_j\|<\eta\) and \(w_j\|n_j\|<\mu_j/4\).
+
+Define
+\[
+  T_j=\{\operatorname{lineMap}(p_j,p_{j+1};t)+s n_j:
+        t\in(\ell_j,u_j),\ -w_j<s<w_j\},
+\]
+and define \(T_j^+\) and \(T_j^-\) by replacing the signed-coordinate
+interval with \(0<s<w_j\) and \(-w_j<s<0\), respectively.  The interval
+\((\ell_j,u_j)\) contains \([a_j,b_j]\), so \(M_j\subseteq T_j\), and each
+half is plainly contained in \(T_j\).  Since every tube parameter lies in
+\((0,1)\), the center point \(\operatorname{lineMap}(p_j,p_{j+1};t)\) lies on
+the carrier of \(\gamma\); its distance from the tube point is
+\(|s|\|n_j\|<w_j\|n_j\|<\eta\).  Thus \(T_j\) lies in the
+\(\eta\)-neighborhood of the carrier.
+
+It remains to record the separation consequences.  If
+\(z=\operatorname{lineMap}(p_j,p_{j+1};t)+s n_j\in T_j\), then
+\(t\in(a_j-\sigma_j,b_j+\sigma_j)\).  Choose
+\(\bar t\in[a_j,b_j]\) by clamping \(t\) to this interval.  Then
+\(|t-\bar t|<\sigma_j\), so the affine center
+\(p=\operatorname{lineMap}(p_j,p_{j+1};\bar t)\) belongs to \(M_j\) and
+\[
+  \operatorname{dist}(z,p)
+  \le |s|\|n_j\|+|t-\bar t|D_j
+  < \mu_j/4+\mu_j/4=\mu_j/2.
+\]
+Thus every tube point is within \(<\mu_j/2\) of \(M_j\).
+
+Now let \(K\) be a nonadjacent listed segment, a nonincident closed control
+disk, or a nonadjacent middle core.  The margin datum
+\(\noderef{PolygonalArcCollarMiddleForbiddenMargins}\) says every point of
+\(M_j\) has distance at least \(\mu_j\) from every point of \(K\).  If a tube
+point \(z\) also lay in \(K\), the preceding paragraph would give a point
+\(p\in M_j\) with
+\(\operatorname{dist}(p,z)<\mu_j/2\), contradicting the lower bound
+\(\mu_j\le\operatorname{dist}(p,z)\).  Hence \(T_j\) is disjoint from each
+such forbidden set.
+
+Finally suppose \(T_j\) and \(T_k\) are tubes over nonadjacent listed
+segments and meet at a point \(z\).  Choose \(p\in M_j\) and \(q\in M_k\)
+within distances \(<\mu_j/2\) and \(<\mu_k/2\) of \(z\).  The margin datum
+gives \(\mu_j\le\operatorname{dist}(p,q)\) and
+\(\mu_k\le\operatorname{dist}(q,p)\).  On the other hand the triangle
+inequality gives
+\[
+  \operatorname{dist}(p,q)
+  <\mu_j/2+\mu_k/2,
+\]
+which is incompatible with the two lower bounds.  Therefore nonadjacent tubes
+are disjoint.  The constructions for all valid \(j\) give exactly the fields
+of \(\noderef{PolygonalArcCollarSeparatedTubeData}\).
+\end{proof}

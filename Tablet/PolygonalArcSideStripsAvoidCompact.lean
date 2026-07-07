@@ -1,6 +1,7 @@
 import Tablet.PolygonalArcCompactAvoidanceScale
 import Tablet.PolygonalArcCarrierCompact
 import Tablet.PolygonalArcCollarMiddleForbiddenMarginsExists
+import Tablet.PolygonalArcCollarSeparatedTubeDataExists
 import Tablet.PolygonalArcCollarMiddleTubeDataExists
 import Tablet.PolygonalArcCollarMiddleSegmentDataExists
 import Tablet.PolygonalArcCollarControlRadiiExists
@@ -24,13 +25,13 @@ lemma PolygonalArcSideStripsAvoidCompact (γ : PolygonalArc)
   obtain ⟨middleSegments⟩ := PolygonalArcCollarMiddleSegmentDataExists γ controlRadii
   obtain ⟨forbiddenMargins⟩ :=
     PolygonalArcCollarMiddleForbiddenMarginsExists γ controlRadii middleSegments
-  obtain ⟨middleTubes⟩ :=
-    PolygonalArcCollarMiddleTubeDataExists γ controlRadii middleSegments
+  obtain ⟨separatedTubes⟩ :=
+    PolygonalArcCollarSeparatedTubeDataExists γ controlRadii middleSegments forbiddenMargins
   have hmiddle_tubes_avoid_F :
       ∀ ⦃j : ℕ⦄ (hj : j + 1 < γ.vertices.length) z,
-        z ∈ middleTubes.tube j hj → z ∉ F := by
+        z ∈ separatedTubes.tube j hj → z ∉ F := by
     intro j hj z hz
-    exact hηavoid z (middleTubes.tube_subset_eta_neighborhood j hj z hz)
+    exact hηavoid z (separatedTubes.tube_subset_eta_neighborhood j hj z hz)
   have hvertex_segment_separation :
       ∀ ⦃i j : ℕ⦄, (hi : i < γ.vertices.length) →
         (hj : j + 1 < γ.vertices.length) → i ≠ j → i ≠ j + 1 →
