@@ -1,0 +1,34 @@
+\begin{definition}
+Fix a polygonal arc \(\gamma\), collar control radii, middle segments,
+forbidden middle margins, compatible oriented middle tubes, and vertex-local
+pieces for the underlying separated tubes.  A
+\emph{collar local-topology datum} consists, for every listed vertex \(p_i\),
+of a vertex collar \(C_i\), a left local side piece \(L_i\), and a right local
+side piece \(R_i\), all subsets of \(\mathbb R^2\), with the following
+properties.
+
+The sets \(C_i,L_i,R_i\) are open, \(L_i\subseteq C_i\), and
+\(R_i\subseteq C_i\).  The collar \(C_i\) is contained in the corresponding
+control disk from \(\noderef{PolygonalArcCollarVertexLocalPieceData}\); at an
+interior listed vertex it is exactly that disk, while at an endpoint it omits
+the endpoint vertex.  Every point of \(C_i\) lies within the prescribed
+\(\eta\)-neighborhood of the carrier, and every carrier point in \(C_i\) lies
+on a segment incident to \(p_i\).  The outgoing and incoming control-disk
+germs supplied by the control radii are contained in the corresponding
+collars.
+
+For each \(i\), the side pieces \(L_i\) and \(R_i\) are connected, disjoint
+from the carrier of \(\gamma\), and disjoint from each other, and they cover
+the collar after deleting the relative interior:
+\[
+  C_i\setminus \gamma.\operatorname{relativeInterior}=L_i\cup R_i .
+\]
+For every valid segment index \(j\), the intersection of the compatible
+positive half-tube with any vertex collar is contained in the corresponding
+left piece, and the intersection of the compatible negative half-tube with any
+vertex collar is contained in the corresponding right piece.  Finally, the
+outgoing and incoming left attachments from
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\) are contained in the
+left pieces at their endpoint vertices, and the outgoing and incoming right
+attachments are contained in the right pieces at their endpoint vertices.
+\end{definition}

@@ -1,0 +1,190 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc.  Fix collar control radii, middle segments,
+forbidden middle margins, a compatible oriented middle-tube datum, and
+vertex-local pieces for the separated tubes underlying that compatible
+datum.  Then there is a collar local-topology datum in the sense of
+\(\noderef{PolygonalArcCollarLocalTopologyData}\).
+\end{helper}
+\begin{proof}
+Write the listed vertices of \(\gamma\) as \(p_0,\ldots,p_m\), and write the
+valid listed segment from \(p_j\) to \(p_{j+1}\) as \(e_j\).  The
+vertex-local piece datum \(\noderef{PolygonalArcCollarVertexLocalPieceData}\)
+gives, for every \(p_i\), the control disk
+\[
+  B_i=B(p_i,r_i),
+\]
+states that \(B_i\) meets the carrier only on segments incident to \(p_i\),
+places \(B_i\) inside the \(\eta\)-neighborhood of the carrier, gives the
+outgoing and incoming radial germs inside the endpoint-punctured disk, and
+identifies the four incident attachment sets as intersections of \(B_i\) with
+the positive and negative half-tubes.
+
+We first treat an interior listed vertex \(p_i\), so \(0<i<m\).  Let \(u_-\)
+be the unit direction from \(p_i\) along the incoming segment toward
+\(p_{i-1}\), and let \(u_+\) be the unit direction from \(p_i\) along the
+outgoing segment toward \(p_{i+1}\).  These two rays are distinct as
+unoriented germs except in the straight-through case, where they are opposite
+rays: if the two adjacent germs pointed in the same direction, then the two
+closed adjacent listed segments would overlap in more than the vertex,
+contrary to the adjacent-intersection clause of \(\noderef{PolygonalArc}\).
+Thus the two radial germs cut the punctured disk \(B_i\setminus\{p_i\}\) into
+exactly two open angular sectors; in the straight-through case these are the
+two open half-disks.  Let \(L_i\) be the sector containing the positive
+quarter-turn side of the two oriented incident segments, and let \(R_i\) be
+the other sector.  Set \(C_i=B_i\).
+
+The sectors \(L_i\) and \(R_i\) are open and connected because in polar
+coordinates about \(p_i\) each is the product of the interval
+\((0,r_i)\) with an open angular interval.  They are disjoint and avoid the
+carrier: the only carrier points in \(B_i\) lie on the two incident radial
+segments by \(\noderef{PolygonalArcCollarVertexLocalPieceData}\), and those
+radial segments are precisely the deleted boundary rays between the sectors.
+Together the two sectors cover \(B_i\) after deleting the local relative
+interior, since inside \(B_i\) the relative interior of \(\gamma\) is exactly
+the union of the vertex \(p_i\) and the two incident open radial germs.
+
+We next check that the signed half-tubes enter the intended sectors.  The
+oriented-tube field of
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\), through
+\(\noderef{PolygonalArcCollarOrientedSeparatedTubeData}\), gives the positive
+quarter-turn formula for the normal vector on each incident segment.  Thus the
+positive normal ray of the incoming segment at its terminal end and the
+positive normal ray of the outgoing segment at its initial end lie in the same
+component of \(B_i\) cut by the two radial germs; call that component \(L_i\).
+The negative normal rays lie in the other component \(R_i\).  This is an
+elementary orientation check: after rotating coordinates so that the incoming
+tangent points along the positive \(x\)-axis, its positive normal points into
+the left side of the oriented arc; the outgoing positive quarter-turn normal
+points into the same side of the broken line, while the two negative normals
+point into the opposite side.  If the two radial germs are opposite, both
+positive normals are the same normal direction and both negative normals are
+the opposite normal direction, so the assertion becomes the two open
+half-disks.
+
+Now let \(z\in B_i\) lie in the positive half of an incident tube.  If the
+incident tube is the outgoing tube \(T_i^+\), the half-tube equation in
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\) gives
+\[
+  z=\operatorname{lineMap}(p_i,p_{i+1})(t)+s\,n_i,\qquad
+  \ell_i<t<u_i,\quad 0<s<w_i .
+\]
+The initial cone inequality in
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\) gives
+\[
+  w_i<\kappa_i^{\rm init}\ell_i .
+\]
+Since \(t>\ell_i\) and the cone bound is positive, \(0<s<w_i<
+\kappa_i^{\rm init}t\).  Hence \(z\) lies in the initial positive cone based
+at \(p_i\).  The signed-cone disjointness field of
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\) says that this
+whole cone is disjoint from the previous segment \(e_{i-1}\), while its
+definition keeps it off the outgoing radial boundary because \(s>0\).  Being
+connected and containing the positive normal ray, it is therefore contained in
+the sector \(L_i\).  If the incident tube is the incoming tube
+\(T_{i-1}^+\), the terminal cone inequality gives
+\[
+  w_{i-1}<\kappa_{i-1}^{\rm term}(1-u_{i-1}).
+\]
+For a point of the half-tube, \(t<u_{i-1}\), so
+\(0<s<w_{i-1}<\kappa_{i-1}^{\rm term}(1-t)\).  Thus \(z\) lies in the
+terminal positive cone at \(p_i\); that cone is disjoint from the next segment
+\(e_i\), avoids the incoming radial boundary because \(s>0\), contains the
+incoming positive normal ray, and hence is also contained in \(L_i\).
+The same argument with \(s<0\), using the corresponding negative signed cones,
+places the incident negative half-tubes in \(R_i\).
+
+If a half-tube from a nonincident segment meets \(C_i=B_i\), then it meets the
+control disk \(B_i\).  The left-half and right-half containment in the
+underlying tube from \(\noderef{PolygonalArcCollarSeparatedTubeData}\), followed
+by the nonincident tube disjointness field of
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\), rules this out.
+Therefore the intersection of any positive half-tube with \(C_i\) is contained
+in \(L_i\), and the intersection of any negative half-tube with \(C_i\) is
+contained in \(R_i\).  Since the outgoing and incoming attachment sets are
+defined as the corresponding intersections of \(B_i\) with the incident
+half-tubes, the same inclusion proves the four attachment-in-sector claims at
+the interior vertex.
+
+Now consider the initial endpoint \(p_0\).  Use product coordinates on the
+first segment:
+\[
+  z=p_0+t(p_1-p_0)+s\,n_0 ,
+\]
+where \(n_0\) is the positive quarter-turn normal supplied by the compatible
+oriented tube datum.  Let \(a=r_0/\operatorname{dist}(p_0,p_1)\), let
+\(\ell_0>0\) be the lower parameter of the first compatible tube, and let
+\(w_0>0\) be its half-width.  Choose a number \(K>w_0/\ell_0\), and define an
+open tapered endpoint collar by
+\[
+  C_0=\{(t,s):0<t<a,\ |s|<\min(Kt,\sqrt{a^2-t^2})\}
+\]
+in these coordinates.  Let
+\[
+  L_0=\{(t,s)\in C_0:0<s\},\qquad
+  R_0=\{(t,s)\in C_0:s<0\}.
+\]
+The square-root bound is exactly the condition that the point remain in the
+control disk \(B_0\), because the normal is orthogonal to the segment
+direction and has length equal to the segment length by
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\).  Thus \(C_0\subseteq
+B_0\).  The condition \(0<t\) makes \(C_0\) omit the endpoint \(p_0\), while
+the inequality \(|s|<Kt\) makes the collar taper to that omitted endpoint.
+The sets \(C_0,L_0,R_0\) are open.  To see that \(L_0\) is connected, write
+\(\phi(t)=\min(Kt,\sqrt{a^2-t^2})\), a positive continuous function on
+\((0,a)\).  Any point \((t,s)\in L_0\) is joined inside \(L_0\) to
+\((t,\phi(t)/2)\) by the vertical segment
+\((t,(1-\lambda)s+\lambda\phi(t)/2)\).  Two midpoint points
+\((t_1,\phi(t_1)/2)\) and \((t_2,\phi(t_2)/2)\) are joined by the path
+\(\tau\mapsto ((1-\tau)t_1+\tau t_2,\phi((1-\tau)t_1+\tau t_2)/2)\).
+Thus \(L_0\) is path-connected, hence connected.  The same argument with
+negative \(s\) proves that \(R_0\) is connected.  The two wedges are disjoint
+from each other and from the carrier germ \(s=0\).  Since the endpoint itself
+is omitted from \(C_0\), deleting the relative interior removes exactly the
+incident open germ \(s=0\), and hence
+\[
+  C_0\setminus\gamma.\operatorname{relativeInterior}=L_0\cup R_0 .
+\]
+The outgoing control germ is contained in \(C_0\), because points with
+\(s=0\) and \(0<t<a\) satisfy both defining inequalities.
+
+The positive attachment at \(p_0\) lies in \(L_0\): if a point is in
+\(B_0\cap T_0^+\), then its tube coordinates have \(t>\ell_0\) and
+\(0<s<w_0\), so \(s<w_0<K\ell_0<Kt\), and membership in \(B_0\) gives the
+square-root bound.  The negative attachment is identical with \(s<0\), so it
+lies in \(R_0\).  A half-tube from a nonincident segment cannot meet
+\(C_0\subseteq B_0\) by the nonincident tube disjointness field of
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\), together with the
+left-half and right-half containment in the underlying tube from
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\).  Therefore the positive
+and negative half-tube intersections with \(C_0\) are contained in \(L_0\)
+and \(R_0\), respectively.
+
+The terminal endpoint \(p_m\) is handled in the same way, using product
+coordinates on the last segment and replacing \(t\) by \(1-t\).  The resulting
+tapered collar \(C_m\) is contained in \(B_m\), omits \(p_m\), contains the
+incoming germ, and splits after deletion of the incident open germ into the
+open connected wedges \(L_m\) and \(R_m\).  The incoming positive and negative
+attachments lie in the corresponding wedges by the terminal cone and
+half-width bounds in
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\), and nonincident
+half-tubes are again excluded by
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\) and
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\).
+
+Collect these choices for all listed vertices.  The containment
+\(C_i\subseteq B_i\), eta-neighborhood property, incident-carrier property,
+and outgoing/incoming germ inclusions are inherited from
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\) for interior disks and
+from the explicit endpoint tapers for endpoints.  The sector and wedge
+constructions give openness, connectedness, disjointness from the carrier,
+mutual disjointness, and the identity
+\[
+  C_i\setminus\gamma.\operatorname{relativeInterior}=L_i\cup R_i
+\]
+at every vertex.  The cone compatibility and nonincident-tube exclusion just
+proved give the positive-half and negative-half intersection inclusions for
+every segment and every vertex collar, and hence also give all four stored
+attachment inclusions.  These are precisely the fields required by
+\(\noderef{PolygonalArcCollarLocalTopologyData}\), so the desired datum
+exists.
+\end{proof}

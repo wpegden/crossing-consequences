@@ -173,6 +173,8 @@
 | PolygonalArcCollarControlRadiiExists | proof | Existence of polygonal-arc collar control radii | closed |
 | PolygonalArcCollarLocalSideData | definition | - | closed |
 | PolygonalArcCollarLocalSideDataExists | proof | - | open |
+| PolygonalArcCollarLocalTopologyData | definition | - | closed |
+| PolygonalArcCollarLocalTopologyDataExists | proof | - | open |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | - | closed |
 | PolygonalArcCollarMiddleForbiddenMarginsExists | proof | Existence of middle forbidden margins | closed |
 | PolygonalArcCollarMiddleSegmentData | definition | - | closed |
@@ -339,4 +341,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 292/334 closed
+**Summary:** 293/336 closed
