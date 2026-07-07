@@ -177,6 +177,8 @@
 | PolygonalArcCollarMiddleTubeDataExists | proof | - | closed |
 | PolygonalArcCollarSeparatedTubeData | definition | - | closed |
 | PolygonalArcCollarSeparatedTubeDataExists | proof | Existence of separated middle tubes | closed |
+| PolygonalArcCollarVertexLocalPieceData | definition | - | closed |
+| PolygonalArcCollarVertexLocalPieceDataExists | proof | - | closed |
 | PolygonalArcCompactAvoidanceScale | proof | Compact avoidance scale for polygonal arc carriers | closed |
 | PolygonalArcEndpointGluedSegmentCertificates | proof | Segment certificates for endpoint-glued polygonal arcs | closed |
 | PolygonalArcEndpointGluedSegmentOccurrence | proof | Occurrence index for endpoint-glued segments | closed |
@@ -331,4 +333,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 286/326 closed
+**Summary:** 288/328 closed

@@ -1,0 +1,72 @@
+\begin{lemma}
+For every polygonal arc \(\gamma\), every collar control-radius datum, every
+middle-segment datum, every middle-forbidden-margin datum, and every separated
+middle-tube datum, there exists a vertex-local-piece datum in the sense of
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\).
+\end{lemma}
+\begin{proof}
+For each listed vertex \(p_i\), take \(B_i\) to be the open ball
+\(B(p_i,r_i)\), and take \(E_i=B_i\setminus\{p_i\}\).  These are the required
+control disk and punctured endpoint-type piece.  The openness of \(B_i\) is
+standard, and \(E_i\) is open because it is the difference of an open ball and
+the closed singleton \(\{p_i\}\).  The point \(p_i\) is not in \(E_i\), and
+\(B_i\subseteq\overline B(p_i,r_i)\).  Since \(p_i\) is a listed vertex,
+\(\noderef{PolygonalArcVertexMemCarrier}\) puts \(p_i\) in the carrier; hence
+every \(z\in B_i\) is within \(r_i<\eta\) of the carrier point \(p_i\).
+
+The avoidance properties are inherited directly from the control-radius and
+separated-tube data.  If a segment \([p_j,p_{j+1}]\) is not incident to
+\(p_i\), then \(\overline B(p_i,r_i)\) is disjoint from that segment by
+\(\noderef{PolygonalArcCollarControlRadii}\), so its subset \(B_i\) is also
+disjoint from the segment.  Since the carrier is the union of the listed
+segments by \(\noderef{PolygonalArc}\), any carrier point in \(B_i\) must
+therefore lie on a listed segment incident to \(p_i\).  The same subset
+argument gives disjointness from every other closed control disk.  Finally, if
+\(T_j\) is a separated tube whose segment is not incident to \(p_i\), then
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\) says that \(T_j\) is
+disjoint from \(\overline B(p_i,r_i)\); again \(B_i\) is a subset of that
+closed disk.
+
+It remains to record the local attachments to the separated tubes.  Fix a
+valid segment \([p_j,p_{j+1}]\) and write
+\[
+  D=\operatorname{dist}(p_j,p_{j+1}),\quad
+  a=\frac{r_j}{D},\quad
+  b=1-\frac{r_{j+1}}{D},\quad
+  \ell=\ell_j,\quad u=u_j .
+\]
+The separated-tube data gives \(\ell<a<b<u\), positive half-width \(w_j\), and
+a normal vector of norm \(D\).  For the initial endpoint \(p_j\), any center
+line point with \(0<t<a\) has distance \(tD<r_j\) from \(p_j\), and because
+\(t>0\) it is not \(p_j\).  Thus the whole initial open germ lies in \(E_j\).
+The terminal germ is identical: if \(b<t<1\), then its distance from
+\(p_{j+1}\) is \((1-t)D<r_{j+1}\), and \(t<1\) keeps the point distinct from
+\(p_{j+1}\).  Hence the terminal open germ lies in \(E_{j+1}\).
+
+For the nonempty side attachments at \(p_j\), choose
+\[
+  t=\frac{\ell+a}{2}
+\]
+and choose \(0<\varepsilon<\min\{w_j,a-t\}\).  The two points
+\[
+  (1-t)p_j+t p_{j+1}+\varepsilon n_j,\qquad
+  (1-t)p_j+t p_{j+1}-\varepsilon n_j
+\]
+belong respectively to \(T_j^+\) and \(T_j^-\).  Their distances from \(p_j\)
+are at most \((t+\varepsilon)D<r_j\), so they lie in \(B_j\).  Therefore
+\(B_j\cap T_j^+\) and \(B_j\cap T_j^-\) are nonempty.  For the terminal
+endpoint \(p_{j+1}\), choose \(t=(b+u)/2\) and
+\(0<\varepsilon<\min\{w_j,t-b\}\).  The analogous two signed-normal points
+belong to \(T_j^+\) and \(T_j^-\), and their distances from \(p_{j+1}\) are at
+most \((1-t+\varepsilon)D<r_{j+1}\).  Hence
+\(B_{j+1}\cap T_j^+\) and \(B_{j+1}\cap T_j^-\) are nonempty.
+
+Define the left local piece at \(p_i\) to be the union of all incident left
+attachments inside \(B_i\), namely the outgoing part \(B_i\cap T_i^+\), when
+segment \(i\) exists, and the incoming part \(B_i\cap T_{i-1}^+\), when segment
+\(i-1\) exists.  Define the right local piece analogously with \(T^-_j\).  By
+definition each local piece is contained in \(B_i\), and each recorded
+attachment is contained in the corresponding left or right local piece.  These
+choices satisfy every field of
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\).
+\end{proof}

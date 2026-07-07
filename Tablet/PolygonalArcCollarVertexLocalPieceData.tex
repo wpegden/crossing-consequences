@@ -1,0 +1,48 @@
+\begin{definition}
+Let \(\gamma\) be a polygonal arc with listed vertices \(p_i\).  Fix collar
+control radii \(r_i\), middle segments, forbidden middle margins, and separated
+middle tubes \(T_j,T_j^+,T_j^-\) as in
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\).  A vertex-local-piece datum
+records, for every listed vertex, the local disk and the side attachments that
+will be used when the middle tubes are glued through endpoint and bend pieces,
+without suppressing collinear listed vertices.
+
+For each listed vertex \(p_i\), the datum contains the open control disk
+\[
+  B_i=B(p_i,r_i)
+\]
+and the punctured endpoint-type piece \(E_i=B_i\setminus\{p_i\}\).  The disks
+and punctured pieces are open, \(E_i\) omits \(p_i\), and \(B_i\) is contained
+in the closed control disk \(\overline B(p_i,r_i)\).  Every point of \(B_i\)
+lies in the \(\eta\)-neighborhood of the carrier of \(\gamma\).  The disk
+\(B_i\) is disjoint from every nonincident listed segment, from every other
+closed control disk, and from every separated tube \(T_j\) whose segment is
+not incident to \(p_i\).  Equivalently, any carrier point lying in \(B_i\)
+belongs to one of the listed segments incident to \(p_i\).  Along each valid
+segment \([p_j,p_{j+1}]\), the
+initial open germ with parameter
+\[
+  0<t<\frac{r_j}{\operatorname{dist}(p_j,p_{j+1})}
+\]
+lies in \(E_j\), and the terminal open germ with parameter
+\[
+  1-\frac{r_{j+1}}{\operatorname{dist}(p_j,p_{j+1})}<t<1
+\]
+lies in \(E_{j+1}\).
+
+The datum also records left and right local pieces at every listed vertex.
+The left local piece at \(p_i\) is exactly the union of the incident portions
+of the left separated half-rectangles inside \(B_i\): the outgoing part
+\(B_i\cap T_i^+\), when segment \(i\) exists, together with the incoming part
+\(B_i\cap T_{i-1}^+\), when segment \(i-1\) exists.  The right local piece is
+defined analogously using \(T_j^-\).  These local pieces are contained in the
+corresponding vertex disk.  For every valid segment, all four attachment sets
+\[
+  B_j\cap T_j^+,\quad B_j\cap T_j^-,\quad
+  B_{j+1}\cap T_j^+,\quad B_{j+1}\cap T_j^-
+\]
+are recorded explicitly and are nonempty; the first and third are assigned to
+the left local pieces at their endpoint vertices, and the second and fourth to
+the right local pieces.  Thus collinear straight-through vertices and genuine
+bends are handled by the same original-list interface.
+\end{definition}
