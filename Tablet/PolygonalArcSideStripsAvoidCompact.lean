@@ -1,5 +1,6 @@
 import Tablet.PolygonalArcCompactAvoidanceScale
 import Tablet.PolygonalArcCarrierCompact
+import Tablet.PolygonalArcCollarControlRadiiExists
 import Tablet.PolygonalArcVertexNonincidentSegmentSeparation
 import Tablet.PolygonalSideStrips
 
@@ -16,6 +17,7 @@ lemma PolygonalArcSideStripsAvoidCompact (γ : PolygonalArc)
   intro hF hFγ
   have hγcompact : IsCompact γ.carrier := PolygonalArcCarrierCompact γ
   obtain ⟨η, hηpos, hηavoid⟩ := PolygonalArcCompactAvoidanceScale γ F hF hFγ
+  obtain ⟨controlRadii⟩ := PolygonalArcCollarControlRadiiExists γ hηpos
   have hvertex_segment_separation :
       ∀ ⦃i j : ℕ⦄, (hi : i < γ.vertices.length) →
         (hj : j + 1 < γ.vertices.length) → i ≠ j → i ≠ j + 1 →

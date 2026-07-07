@@ -1,0 +1,41 @@
+\begin{helper}[Existence of polygonal-arc collar control radii]
+Let \(\gamma\) be a polygonal arc and let \(\eta>0\).  Then there exists a
+polygonal-arc collar control-radius datum for \((\gamma,\eta)\) in the sense
+of \(\noderef{PolygonalArcCollarControlRadii}\).
+\end{helper}
+\begin{proof}
+Write the listed vertices of \(\gamma\) as \(p_0,\ldots,p_m\).  The list is
+finite and has no repetitions by \(\noderef{PolygonalArc}\).  Hence the
+distance between any two distinct listed vertices is positive.  Since there
+are only finitely many ordered pairs of listed vertices, the minimum of the
+positive numbers \(|p_i-p_k|/3\), over \(i\ne k\), together with the harmless
+fallback value \(1\) on the diagonal, is a positive number.
+
+Next consider an ordered pair consisting of a listed vertex \(p_i\) and a
+listed segment \([p_j,p_{j+1}]\).  If \(i\) is neither \(j\) nor \(j+1\), then
+\(\noderef{PolygonalArcVertexNonincidentSegmentSeparation}\) gives a positive
+number \(\delta_{ij}\) such that every point of \([p_j,p_{j+1}]\) has
+distance at least \(\delta_{ij}\) from \(p_i\).  If the segment index is not
+valid, or if \(p_i\) is incident with that segment, assign the fallback value
+\(1\).  Taking the finite minimum of \(\delta_{ij}/2\) over the nonincident
+valid pairs and the fallback values gives another positive number.
+
+Choose a single radius \(\rho>0\) smaller than \(\eta/2\), smaller than half
+of the vertex-pair minimum, and smaller than half of the nonincident
+vertex-segment minimum.  Assign \(r_i=\rho\) to every listed vertex.  Then
+\(0<r_i<\eta\) for all \(i\).  If \(i\ne k\), the choice of the vertex-pair
+minimum gives \(r_i<|p_i-p_k|/3\) and \(r_k<|p_i-p_k|/3\); hence
+\(r_i+r_k<|p_i-p_k|\), so the two closed disks centered at \(p_i\) and
+\(p_k\) are disjoint.  Applying the same estimate to the adjacent pair
+\((p_j,p_{j+1})\) gives \(r_j+r_{j+1}<|p_j-p_{j+1}|\), leaving a nonempty
+middle part on every listed segment.
+
+Finally suppose \(i\) is not incident with the valid segment
+\([p_j,p_{j+1}]\).  By construction \(\rho<\delta_{ij}\).  If a point \(x\)
+lay both in the closed disk \(\overline B(p_i,\rho)\) and in
+\([p_j,p_{j+1}]\), then \(d(p_i,x)\le\rho<\delta_{ij}\), contradicting the
+lower bound \(d(p_i,x)\ge\delta_{ij}\).  Thus each nonincident closed control
+disk is disjoint from the corresponding listed segment.  These properties
+are exactly the fields of
+\(\noderef{PolygonalArcCollarControlRadii}\).
+\end{proof}

@@ -167,6 +167,8 @@
 | PolygonalArc | definition | - | closed |
 | PolygonalArcCarrierCompact | proof | Compactness of polygonal arc carriers | closed |
 | PolygonalArcCollar | proof | - | closed |
+| PolygonalArcCollarControlRadii | definition | - | closed |
+| PolygonalArcCollarControlRadiiExists | proof | Existence of polygonal-arc collar control radii | closed |
 | PolygonalArcCompactAvoidanceScale | proof | Compact avoidance scale for polygonal arc carriers | closed |
 | PolygonalArcEndpointGluedSegmentCertificates | proof | Segment certificates for endpoint-glued polygonal arcs | closed |
 | PolygonalArcEndpointGluedSegmentOccurrence | proof | Occurrence index for endpoint-glued segments | closed |
@@ -321,4 +323,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 276/316 closed
+**Summary:** 278/318 closed
