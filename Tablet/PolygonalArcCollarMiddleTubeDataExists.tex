@@ -1,0 +1,50 @@
+\begin{helper}
+For every polygonal arc \(\gamma\), every collar control-radius datum, and the
+middle-subsegment datum determined by it, there is a middle-tube datum assigning
+to each listed segment a thin product rectangle around the corresponding middle
+subsegment.
+\end{helper}
+\begin{proof}
+For a listed segment \([p_j,p_{j+1}]\), write
+\[
+  a_j=\frac{r_j}{|p_{j+1}-p_j|},\qquad
+  b_j=1-\frac{r_{j+1}}{|p_{j+1}-p_j|}.
+\]
+By \(\noderef{PolygonalArcCollarMiddleSegmentData}\), \(0<a_j<b_j<1\), and
+the middle subsegment is the image of the closed interval \([a_j,b_j]\) under
+the affine parametrization of the segment.  Choose the larger open interval
+\[
+  I_j=(a_j/2,(1+b_j)/2),
+\]
+which still lies in \((0,1)\) and contains \([a_j,b_j]\).
+
+Let \(d_j=p_{j+1}-p_j\) and let \(n_j\) be the vector obtained from \(d_j\) by
+a quarter-turn, \(n_j=(-d_{j,2},d_{j,1})\).  Direct coordinate computation gives
+\(\langle d_j,n_j\rangle=0\) and \(\|n_j\|=\|d_j\|=|p_{j+1}-p_j|\).  Since
+the control radii are positive and their sum is smaller than the segment
+length by \(\noderef{PolygonalArcCollarControlRadii}\), this segment length is
+positive; in particular the direction-normal frame is nondegenerate.
+
+Choose signed-normal half-width
+\[
+  w_j=\frac{\eta}{4(|p_{j+1}-p_j|+1)}.
+\]
+The radius inequalities in \(\noderef{PolygonalArcCollarControlRadii}\) imply
+\(\eta>0\), so \(w_j>0\), and the displayed choice gives
+\(w_j\|n_j\|<\eta\).  Define the tube to be
+\[
+  T_j=\{\ell_j(t)+s n_j:t\in I_j,\ -w_j<s<w_j\},
+\]
+where \(\ell_j\) is the affine parametrization of \([p_j,p_{j+1}]\).  Define
+the left and right halves by replacing the signed-normal condition respectively
+with \(0<s<w_j\) and \(-w_j<s<0\).
+
+The middle subsegment is contained in \(T_j\), because every middle point has
+parameter \(t\in[a_j,b_j]\subset I_j\) and signed-normal coordinate \(s=0\).
+Each half is contained in \(T_j\) because its signed-normal interval is a
+subinterval of \((-w_j,w_j)\).  Finally, if \(z=\ell_j(t)+s n_j\in T_j\), then
+\(t\in(0,1)\), so \(p=\ell_j(t)\) lies on the carrier of \(\gamma\).  Moreover
+\(\operatorname{dist}(z,p)=|s|\|n_j\|<w_j\|n_j\|<\eta\).  Thus every tube point
+lies in the \(\eta\)-neighborhood of the carrier.  These choices supply all
+fields of \(\noderef{PolygonalArcCollarMiddleTubeData}\).
+\end{proof}

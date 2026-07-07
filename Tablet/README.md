@@ -171,6 +171,8 @@
 | PolygonalArcCollarControlRadiiExists | proof | Existence of polygonal-arc collar control radii | closed |
 | PolygonalArcCollarMiddleSegmentData | definition | - | closed |
 | PolygonalArcCollarMiddleSegmentDataExists | proof | Existence of polygonal-arc collar middle segments | closed |
+| PolygonalArcCollarMiddleTubeData | definition | - | closed |
+| PolygonalArcCollarMiddleTubeDataExists | proof | - | closed |
 | PolygonalArcCompactAvoidanceScale | proof | Compact avoidance scale for polygonal arc carriers | closed |
 | PolygonalArcEndpointGluedSegmentCertificates | proof | Segment certificates for endpoint-glued polygonal arcs | closed |
 | PolygonalArcEndpointGluedSegmentOccurrence | proof | Occurrence index for endpoint-glued segments | closed |
@@ -325,4 +327,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 280/320 closed
+**Summary:** 282/322 closed

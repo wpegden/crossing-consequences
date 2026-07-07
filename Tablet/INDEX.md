@@ -169,6 +169,8 @@
 | PolygonalArcCollarControlRadiiExists | helper | proof | closed | - | Existence of polygonal-arc collar control radii | PolygonalArcCollarControlRadii, PolygonalArcVertexNonincidentSegmentSeparation |
 | PolygonalArcCollarMiddleSegmentData | definition | definition | closed | - | - | PolygonalArcCollarControlRadii |
 | PolygonalArcCollarMiddleSegmentDataExists | helper | proof | closed | - | Existence of polygonal-arc collar middle segments | PolygonalArcCollarMiddleSegmentData |
+| PolygonalArcCollarMiddleTubeData | definition | definition | closed | - | - | PolygonalArcCollarMiddleSegmentData |
+| PolygonalArcCollarMiddleTubeDataExists | helper | proof | closed | - | - | PolygonalArcCollarMiddleTubeData |
 | PolygonalArcCompactAvoidanceScale | lemma | proof | closed | - | Compact avoidance scale for polygonal arc carriers | PolygonalArcCarrierCompact, PositiveSeparation |
 | PolygonalArcEndpointGluedSegmentCertificates | helper | proof | closed | - | Segment certificates for endpoint-glued polygonal arcs | PolygonalArcEndpointGluedSegmentOccurrence |
 | PolygonalArcEndpointGluedSegmentOccurrence | helper | proof | closed | - | Occurrence index for endpoint-glued segments | PolygonalArcEndpointGluedVertices |
@@ -181,7 +183,7 @@
 | PolygonalArcFromConcatenatedPieces | helper | proof | closed | - | Concatenating checked polygonal pieces | PolygonalArc |
 | PolygonalArcFromEndpointGluedPieces | helper | proof | closed | - | Endpoint-glued polygonal arc from certified pieces | PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcEndpointGluedVerticesBasic, PolygonalArcFromConcatenatedPieces |
 | PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
-| PolygonalArcSideStripsAvoidCompact | lemma | proof | open | - | - | PolygonalArcCarrierCompact, PolygonalArcCollarControlRadiiExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCompactAvoidanceScale, PolygonalArcVertexNonincidentSegmentSeparation, PolygonalSideStrips |
+| PolygonalArcSideStripsAvoidCompact | lemma | proof | open | - | - | PolygonalArcCarrierCompact, PolygonalArcCollarControlRadiiExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCollarMiddleTubeDataExists, PolygonalArcCompactAvoidanceScale, PolygonalArcVertexNonincidentSegmentSeparation, PolygonalSideStrips |
 | PolygonalArcVertexAvoidsNonincidentSegment | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcVertexMemCarrier | lemma | proof | closed | - | Vertices lie in the carrier of a polygonal arc | PolygonalArc |
 | PolygonalArcVertexNonincidentSegmentSeparation | helper | proof | closed | - | - | PolygonalArcVertexAvoidsNonincidentSegment, PositiveSeparation |
@@ -324,4 +326,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 320 nodes | **Closed:** 280 | **Open:** 40
+**Total:** 322 nodes | **Closed:** 282 | **Open:** 40
