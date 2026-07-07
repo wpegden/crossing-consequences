@@ -1,0 +1,56 @@
+\begin{helper}[Existence of middle forbidden margins]
+Let \(\gamma\) be a polygonal arc, let \((r_i)\) be a collar control-radius
+datum, and let \((M_j)\) be a middle-segment datum for these control radii.
+Then there exists a middle-forbidden-margin datum for
+\((\gamma,(r_i),(M_j))\) in the sense of
+\(\noderef{PolygonalArcCollarMiddleForbiddenMargins}\).
+\end{helper}
+\begin{proof}
+Fix a valid listed segment index \(j\).  The set \(M_j\) is nonempty and
+compact by \(\noderef{PolygonalArcCollarMiddleSegmentData}\).
+
+First let \([p_k,p_{k+1}]\) be a valid listed segment nonadjacent to
+\([p_j,p_{j+1}]\).  The segment \([p_k,p_{k+1}]\) is nonempty and compact.
+Moreover \(M_j\subseteq[p_j,p_{j+1}]\).  Since the two listed segments are
+nonadjacent, the segment-intersection axiom in \(\noderef{PolygonalArc}\)
+says that
+\[
+  [p_j,p_{j+1}]\cap[p_k,p_{k+1}]=\varnothing
+\]
+(using the same assertion with the indices reversed if \(k<j\)).  Therefore
+\(M_j\) and \([p_k,p_{k+1}]\) are disjoint compact nonempty sets.  Applying
+\(\noderef{PositiveSeparation}\) gives a positive number
+\(\delta^{\mathrm{seg}}_{jk}\) which is a lower bound for
+\(\operatorname{dist}(z,q)\) for all \(z\in M_j\) and
+\(q\in[p_k,p_{k+1}]\).
+
+Next let \(p_i\) be a listed vertex which is not \(p_j\) or \(p_{j+1}\).
+The closed disk \(\overline B(p_i,r_i)\) is nonempty and compact.  It is
+disjoint from \([p_j,p_{j+1}]\) by the nonincident-disk field of
+\(\noderef{PolygonalArcCollarControlRadii}\), and \(M_j\) is contained in
+that segment.  Hence \(M_j\) is disjoint from
+\(\overline B(p_i,r_i)\), and another application of
+\(\noderef{PositiveSeparation}\) gives a positive number
+\(\delta^{\mathrm{disk}}_{ji}\) lower-bounding the distance from \(M_j\) to
+that disk.
+
+There are only finitely many listed segment indices and listed vertices.  For
+the fixed \(j\), assign the fallback value \(1\) to invalid or incident
+segment/vertex choices, and take the finite minimum of all the positive
+\(\delta^{\mathrm{seg}}_{jk}\) values together with these fallback values.
+This gives a positive segment bound.  Do the same with the disk separations
+\(\delta^{\mathrm{disk}}_{ji}\), obtaining a positive disk bound.  Let
+\(\mu_j\) be the smaller of these two positive bounds.  Then \(\mu_j>0\).
+By construction, \(\mu_j\) is no larger than every relevant
+\(\delta^{\mathrm{seg}}_{jk}\) and every relevant
+\(\delta^{\mathrm{disk}}_{ji}\), so it has the required lower-bound property
+for nonadjacent listed segments and nonincident control disks.
+
+Finally, if \(M_k\) belongs to a nonadjacent listed segment, then
+\(M_k\subseteq[p_k,p_{k+1}]\) by
+\(\noderef{PolygonalArcCollarMiddleSegmentData}\).  The already obtained
+lower bound from \(M_j\) to the whole segment \([p_k,p_{k+1}]\) therefore
+also lower-bounds the distance from \(M_j\) to \(M_k\).  These choices for all
+valid \(j\) are exactly the fields of
+\(\noderef{PolygonalArcCollarMiddleForbiddenMargins}\).
+\end{proof}

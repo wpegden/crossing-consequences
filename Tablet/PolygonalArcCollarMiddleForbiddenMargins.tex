@@ -1,0 +1,27 @@
+\begin{definition}
+Let \(\gamma\) be a polygonal arc, let \(\eta\in\mathbb R\), let
+\((r_i)\) be a collar control-radius datum for \((\gamma,\eta)\) in the
+sense of \(\noderef{PolygonalArcCollarControlRadii}\), and let
+\((M_j)\) be a middle-segment datum for these control radii in the sense of
+\(\noderef{PolygonalArcCollarMiddleSegmentData}\).  A middle-forbidden-margin
+datum assigns to every valid listed segment index \(j\) a positive number
+\(\mu_j\).  This number is a uniform lower bound for the distance from
+\(M_j\) to each forbidden compact family needed before choosing thinner
+rectangles: if the listed segment \([p_k,p_{k+1}]\) is nonadjacent to
+\([p_j,p_{j+1}]\), then every \(z\in M_j\) and every
+\(q\in[p_k,p_{k+1}]\) satisfy
+\[
+  \mu_j\le \operatorname{dist}(z,q).
+\]
+If \(p_i\) is not one of the two endpoints \(p_j,p_{j+1}\), then every
+\(z\in M_j\) and every
+\(q\in\overline B(p_i,r_i)\) satisfy
+\[
+  \mu_j\le \operatorname{dist}(z,q).
+\]
+Finally, if \(M_k\) is attached to a nonadjacent listed segment, then every
+\(z\in M_j\) and every \(q\in M_k\) satisfy
+\[
+  \mu_j\le \operatorname{dist}(z,q).
+\]
+\end{definition}

@@ -1,5 +1,6 @@
 import Tablet.PolygonalArcCompactAvoidanceScale
 import Tablet.PolygonalArcCarrierCompact
+import Tablet.PolygonalArcCollarMiddleForbiddenMarginsExists
 import Tablet.PolygonalArcCollarMiddleTubeDataExists
 import Tablet.PolygonalArcCollarMiddleSegmentDataExists
 import Tablet.PolygonalArcCollarControlRadiiExists
@@ -21,6 +22,8 @@ lemma PolygonalArcSideStripsAvoidCompact (γ : PolygonalArc)
   obtain ⟨η, hηpos, hηavoid⟩ := PolygonalArcCompactAvoidanceScale γ F hF hFγ
   obtain ⟨controlRadii⟩ := PolygonalArcCollarControlRadiiExists γ hηpos
   obtain ⟨middleSegments⟩ := PolygonalArcCollarMiddleSegmentDataExists γ controlRadii
+  obtain ⟨forbiddenMargins⟩ :=
+    PolygonalArcCollarMiddleForbiddenMarginsExists γ controlRadii middleSegments
   obtain ⟨middleTubes⟩ :=
     PolygonalArcCollarMiddleTubeDataExists γ controlRadii middleSegments
   have hmiddle_tubes_avoid_F :
