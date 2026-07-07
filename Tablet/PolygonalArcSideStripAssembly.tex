@@ -48,10 +48,25 @@ plane.  The three displayed rectangles are therefore open; \(T_j^+\) and
 Indeed the only point of \(T_j\) with \(s=0\) is the corresponding point of
 the open subsegment of \([p_j,p_{j+1}]\), because
 \(\ell_j>0\) and \(u_j<1\); this point belongs to the relative interior of
-\(\gamma\) by \(\noderef{PolygonalArc}\).  Conversely a point with
-\(s\ne0\) is not on the segment \([p_j,p_{j+1}]\), and the separated-tube and
-local attachment data exclude all unintended carrier intersections.  Thus
-the positive and negative halves are disjoint from the carrier.
+\(\gamma\) by \(\noderef{PolygonalArc}\).  Conversely, suppose a point of
+\(T_j^+\) or \(T_j^-\) lay on the carrier.  By the carrier description in
+\(\noderef{PolygonalArc}\), it lies on some listed segment
+\([p_k,p_{k+1}]\).  If \(k=j\), then the product-coordinate expression has
+nonzero normal coordinate \(s\), while every point of the segment
+\([p_j,p_{j+1}]\) has normal coordinate \(0\); the tangent vector and the
+chosen normal are linearly independent because the normal is orthogonal to
+the nonzero segment direction and has the same nonzero norm as that segment.
+Thus the own-segment case is impossible.  If \(j\) and \(k\) are nonadjacent,
+the tube-disjoint-from-nonadjacent-segments field of
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\) excludes the point.  The
+remaining cases are the two adjacent incident segments at the endpoints of
+\([p_j,p_{j+1}]\).  These are exactly the cases not covered by the
+nonadjacent margin field; the collar local-side datum records the required
+angular and endpoint-taper choice by its fields saying that every
+\(T_j^+\) and every \(T_j^-\) is disjoint from the whole carrier.  Thus the
+positive and negative halves are disjoint from the carrier, and the displayed
+identity \(T_j\setminus\gamma.\mathrm{relativeInterior}=T_j^+\cup T_j^-\)
+is justified without leaving an adjacent-segment gap.
 
 The vertex pieces have exactly the local properties needed for gluing.
 By \(\noderef{PolygonalArcCollarLocalSideData}\), each \(C_i,L_i,R_i\) is
@@ -69,6 +84,17 @@ half-rectangle attachments lie in the matching \(L_i\)'s, and the outgoing and
 incoming negative attachments lie in the matching \(R_i\)'s.  The
 vertex-local data of \(\noderef{PolygonalArcCollarVertexLocalPieceData}\)
 says that all four such attachments at every segment end are nonempty.
+Finally, the local-side datum records the no-unwanted-overlap compatibility
+used below: signed middle halves are disjoint from the carrier, every
+positive middle half is disjoint from every negative middle half, and
+\[
+  T_j^+\cap C_i\subseteq L_i,\qquad
+  T_j^-\cap C_i\subseteq R_i
+\]
+for every valid segment \(j\) and every listed vertex \(i\).  These last two
+inclusions are the formal replacement for the informal assertion that an
+adjacent tube can meet a vertex piece only in the side selected by the
+recorded attachment geometry.
 
 The set \(C\) is open as a finite union of the open middle tubes and open
 vertex collar pieces, and \(L\) and \(R\) are open as the corresponding finite
@@ -92,17 +118,26 @@ inclusions \(T_j^\pm\subseteq T_j\) in
 \(\noderef{PolygonalArcCollarSeparatedTubeData}\) and the local inclusions
 \(L_i,R_i\subseteq C_i\) in
 \(\noderef{PolygonalArcCollarLocalSideData}\).  The two side sets are
-disjoint from the carrier: each local side piece is carrier-disjoint by the
-local-side datum, and each half-tube is carrier-disjoint by the product
-coordinate argument above together with the separated-tube exclusion of
-unintended carrier intersections.  The same local and middle descriptions
-show that \(L\cap R=\varnothing\).  On a single middle tube the signs
-\(s>0\) and \(s<0\) are incompatible; on a single vertex collar this is the
-local disjointness \(L_i\cap R_i=\varnothing\); for different nonadjacent
-middle tubes the separated-tube datum gives disjointness; and at adjacent
-ends the only possible overlaps occur in the recorded attachment regions,
-where the local-side datum places positive attachments in \(L_i\) and negative
-attachments in \(R_i\) and keeps the two local pieces disjoint.
+disjoint from the carrier by a union case split.  A point of \(L\) is either
+in some \(T_j^+\) or in some \(L_i\); the first case is excluded by the
+half-tube carrier-disjointness field of
+\(\noderef{PolygonalArcCollarLocalSideData}\), and the second by the local
+side-piece carrier-disjointness field of the same datum.  The proof for
+\(R\), using \(T_j^-\) and \(R_i\), is identical.
+
+We next prove \(L\cap R=\varnothing\), again by splitting according to the
+two unions.  If a point lies in \(L_i\cap R_i\), the local disjointness field
+of \(\noderef{PolygonalArcCollarLocalSideData}\) excludes it.  If it lies in
+some \(T_j^+\cap T_k^-\), the signed-half disjointness field of the same
+datum excludes it; this field includes the adjacent incident half-tube case,
+while the nonadjacent and same-segment cases are respectively the separated
+tube and opposite-sign product-coordinate cases.  If a point lies in
+\(T_j^+\cap R_i\), then \(R_i\subseteq C_i\), so the point lies in
+\(T_j^+\cap C_i\).  The matching-overlap field gives that it lies in \(L_i\),
+contradicting the disjointness of \(L_i\) and \(R_i\).  The case
+\(L_i\cap T_j^-\) is symmetric, using
+\(T_j^-\cap C_i\subseteq R_i\).  These four cases exhaust the intersection
+of the two displayed unions defining \(L\) and \(R\).
 
 The collar identity is obtained by distributing set difference over the
 finite union:

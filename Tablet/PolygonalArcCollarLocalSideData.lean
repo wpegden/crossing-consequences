@@ -61,6 +61,32 @@ structure PolygonalArcCollarLocalSideData (γ : PolygonalArc) {η : ℝ}
     ∀ i, Disjoint (rightSidePiece i) γ.carrier
   local_sidePieces_disjoint :
     ∀ i, Disjoint (leftSidePiece i) (rightSidePiece i)
+  leftHalf_disjoint_carrier :
+    ∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+      Disjoint
+        (orientedTubes.toPolygonalArcCollarSeparatedTubeData.leftHalf j hj)
+        γ.carrier
+  rightHalf_disjoint_carrier :
+    ∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+      Disjoint
+        (orientedTubes.toPolygonalArcCollarSeparatedTubeData.rightHalf j hj)
+        γ.carrier
+  leftHalf_disjoint_rightHalf :
+    ∀ (j : ℕ) (hj : j + 1 < γ.vertices.length)
+      (k : ℕ) (hk : k + 1 < γ.vertices.length),
+        Disjoint
+          (orientedTubes.toPolygonalArcCollarSeparatedTubeData.leftHalf j hj)
+          (orientedTubes.toPolygonalArcCollarSeparatedTubeData.rightHalf k hk)
+  leftHalf_inter_vertexCollar_subset_leftSidePiece :
+    ∀ (j : ℕ) (hj : j + 1 < γ.vertices.length)
+      (i : Fin γ.vertices.length),
+        orientedTubes.toPolygonalArcCollarSeparatedTubeData.leftHalf j hj ∩
+          vertexCollar i ⊆ leftSidePiece i
+  rightHalf_inter_vertexCollar_subset_rightSidePiece :
+    ∀ (j : ℕ) (hj : j + 1 < γ.vertices.length)
+      (i : Fin γ.vertices.length),
+        orientedTubes.toPolygonalArcCollarSeparatedTubeData.rightHalf j hj ∩
+          vertexCollar i ⊆ rightSidePiece i
   vertexCollar_without_arc :
     ∀ i, vertexCollar i \ γ.relativeInterior =
       leftSidePiece i ∪ rightSidePiece i

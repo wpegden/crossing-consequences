@@ -47,7 +47,28 @@ the collinear straight-through case treated as the opposite-ray case.  At an
 endpoint, \(L_i\) and \(R_i\) are the two endpoint wedges in the endpoint
 collar piece after the single incident open germ is deleted.
 
-Finally, the side choice is compatible with the separated half-rectangles.
+The datum also records the no-unwanted-overlap compatibility needed for the
+global side strips.  Every separated positive half-rectangle \(T_j^+\) and
+every separated negative half-rectangle \(T_j^-\) is disjoint from the carrier
+of \(\gamma\).  Moreover no positive separated half-rectangle meets any
+negative separated half-rectangle:
+\[
+  T_j^+\cap T_k^-=\varnothing
+  \qquad\text{for all valid }j,k .
+\]
+Finally, if a separated half-rectangle meets a vertex collar piece, the
+intersection is forced onto the matching local side: for every valid \(j\)
+and every vertex \(i\),
+\[
+  T_j^+\cap C_i\subseteq L_i,
+  \qquad
+  T_j^-\cap C_i\subseteq R_i .
+\]
+These clauses include the adjacent incident cases near a shared vertex; away
+from the appropriate vertex collar there is no hidden passage from a positive
+half-rectangle to the negative side or to the arc.
+
+The side choice is compatible with the separated half-rectangles.
 For each valid segment \(j\), the outgoing attachment
 \(B_j\cap T_j^+\) is contained in \(L_j\), the outgoing attachment
 \(B_j\cap T_j^-\) is contained in \(R_j\), the incoming attachment
