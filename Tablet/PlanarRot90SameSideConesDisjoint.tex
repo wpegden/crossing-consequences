@@ -1,0 +1,55 @@
+\begin{helper}
+Let \(u,d\in\mathbb R^2\) be nonzero, and suppose \(d\) is not a positive
+multiple of \(u\).  Then there exists \(\kappa>0\) such that for all real
+\(a,c,b,r\),
+\[
+  a>0,\quad c>0,\quad br>0,\quad |b|<\kappa a,\quad |r|<\kappa c
+\]
+imply
+\[
+  a\,u+b\,\operatorname{rot}_{90}(u)
+  \ne
+  c\,d+r\,\operatorname{rot}_{90}(d).
+\]
+\end{helper}
+\begin{proof}
+Use \(\noderef{PlanarRot90Decomposition}\) to write
+\[
+  d=A u+B\operatorname{rot}_{90}(u),
+\qquad
+  A=\frac{\langle d,u\rangle}{\|u\|^2},\quad
+  B=\frac{\langle d,\operatorname{rot}_{90}(u)\rangle}{\|u\|^2}.
+\]
+Since \(d\) is not a positive multiple of \(u\), it is not the case that
+\(A>0\) and \(B=0\).  Apply
+\(\noderef{PlanarRot90ScalarSameSideConesDisjoint}\) to these two scalars,
+obtaining \(\kappa>0\).
+
+Assume, toward a contradiction, that
+\[
+  a\,u+b\,\operatorname{rot}_{90}(u)
+  =
+  c\,d+r\,\operatorname{rot}_{90}(d)
+\]
+under the displayed sign and smallness hypotheses.  By
+\(\noderef{PlanarRot90LinearCombination}\),
+\[
+  \operatorname{rot}_{90}(d)
+   =\operatorname{rot}_{90}(Au+B\operatorname{rot}_{90}(u))
+   =-B u+A\operatorname{rot}_{90}(u).
+\]
+Substituting the decompositions of \(d\) and \(\operatorname{rot}_{90}(d)\)
+into the equality gives
+\[
+  a\,u+b\,\operatorname{rot}_{90}(u)
+  =(cA-rB)u+(cB+rA)\operatorname{rot}_{90}(u).
+\]
+Because \(u\ne0\), \(\noderef{PlanarRot90CoefficientUniqueness}\) applied to
+the frame \((u,\operatorname{rot}_{90}(u))\) identifies the two coefficients:
+\[
+  a=cA-rB,\qquad b=cB+rA.
+\]
+These two scalar equations contradict the choice of \(\kappa\) from
+\(\noderef{PlanarRot90ScalarSameSideConesDisjoint}\).  Therefore the two
+signed cones are disjoint for that \(\kappa\).
+\end{proof}

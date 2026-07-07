@@ -1,0 +1,23 @@
+\begin{helper}
+For every \(u\in\mathbb R^2\) and \(A,B\in\mathbb R\),
+\[
+  \operatorname{rot}_{90}\bigl(Au+B\operatorname{rot}_{90}(u)\bigr)
+  =-B\,u+A\operatorname{rot}_{90}(u).
+\]
+\end{helper}
+\begin{proof}
+Write \(u=(x,y)\).  By \(\noderef{PlanarRot90}\),
+\(\operatorname{rot}_{90}(u)=(-y,x)\), so
+\[
+  Au+B\operatorname{rot}_{90}(u)=(Ax-By,Ay+Bx).
+\]
+Applying \(\operatorname{rot}_{90}\) gives
+\[
+  (-(Ay+Bx),Ax-By)=(-B x-Ay,\ A x-B y).
+\]
+The right hand side \(-B\,u+A\operatorname{rot}_{90}(u)\) is
+\[
+  -B(x,y)+A(-y,x)=(-Bx-Ay,\ -By+Ax),
+\]
+which is the same vector.
+\end{proof}

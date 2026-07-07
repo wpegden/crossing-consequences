@@ -156,6 +156,15 @@
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
 | PendantArcComplementConnected | lemma | proof | open | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonallyPathConnected |
 | PlanarEdgeBound | lemma | proof | open | - | - | ConnectedPlanarEdgeBound, OrdinaryPolygonalDrawing |
+| PlanarRot90 | definition | definition | closed | - | - | Preamble |
+| PlanarRot90CoefficientUniqueness | helper | proof | closed | - | - | PlanarRot90Norm, PlanarRot90Orthogonal |
+| PlanarRot90ConeAvoidsRay | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition |
+| PlanarRot90Decomposition | helper | proof | closed | - | - | PlanarRot90 |
+| PlanarRot90LinearCombination | helper | proof | closed | - | - | PlanarRot90 |
+| PlanarRot90Norm | helper | proof | closed | - | - | PlanarRot90 |
+| PlanarRot90Orthogonal | helper | proof | closed | - | - | PlanarRot90 |
+| PlanarRot90SameSideConesDisjoint | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90ScalarSameSideConesDisjoint |
+| PlanarRot90ScalarSameSideConesDisjoint | helper | proof | closed | - | - | Preamble |
 | PlaneDrawingDartSectorCompatibility | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorData, PolygonalArc, PolygonalSideStrips, PositiveSeparation |
 | PlaneDrawingDartSectorData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
 | PlaneDrawingEdgeArcSideStripsAvoidImage | lemma | proof | open | - | - | OrdinaryDrawingImage, PolygonalArcSideStripsAvoidCompact, PositiveSeparation |
@@ -166,7 +175,7 @@
 | PolygonalArcCarrierCompact | lemma | proof | closed | - | Compactness of polygonal arc carriers | PolygonalArc |
 | PolygonalArcCollar | lemma | proof | closed | - | - | ComplementComponent, ConnectedSubsetContainedInUniqueComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneDrawingEdgeArcSideStripsAvoidImage, PolygonalArc, PolygonalArcSideStripsAvoidCompact, PolygonalSideStrips, PositiveSeparation |
 | PolygonalArcCollarCompatibleOrientedTubeData | definition | definition | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData |
-| PolygonalArcCollarCompatibleOrientedTubeDataExists | helper | proof | open | - | Existence of compatible oriented middle tubes | PolygonalArcCollarCompatibleOrientedTubeData, PositiveSeparation |
+| PolygonalArcCollarCompatibleOrientedTubeDataExists | helper | proof | open | - | Existence of compatible oriented middle tubes | PlanarRot90ConeAvoidsRay, PlanarRot90SameSideConesDisjoint, PolygonalArcCollarCompatibleOrientedTubeData, PositiveSeparation |
 | PolygonalArcCollarControlRadii | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcCollarControlRadiiExists | helper | proof | closed | - | Existence of polygonal-arc collar control radii | PolygonalArcCollarControlRadii, PolygonalArcVertexNonincidentSegmentSeparation |
 | PolygonalArcCollarLocalSideData | definition | definition | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData, PolygonalArcCollarVertexLocalPieceData |
@@ -340,4 +349,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 336 nodes | **Closed:** 294 | **Open:** 42
+**Total:** 345 nodes | **Closed:** 303 | **Open:** 42

@@ -1,0 +1,32 @@
+\begin{helper}
+Let \(d\in\mathbb R^2\) be nonzero, and let \(v\in\mathbb R^2\).  Then \(v\)
+has the coordinate decomposition
+\[
+  v=
+  \frac{\langle v,d\rangle}{\|d\|^2}\,d+
+  \frac{\langle v,\operatorname{rot}_{90}(d)\rangle}{\|d\|^2}\,
+    \operatorname{rot}_{90}(d),
+\]
+where \(\operatorname{rot}_{90}\) is the positive quarter-turn from
+\(\noderef{PlanarRot90}\).
+\end{helper}
+\begin{proof}
+Write \(d=(x,y)\) and \(v=(p,q)\).  Since \(d\ne0\), the denominator
+\(\|d\|^2=x^2+y^2\) is nonzero.  By \(\noderef{PlanarRot90}\),
+\(\operatorname{rot}_{90}(d)=(-y,x)\), so
+\[
+  \langle v,d\rangle=px+qy,\qquad
+  \langle v,\operatorname{rot}_{90}(d)\rangle=-py+qx.
+\]
+The first coordinate of the displayed right hand side is
+\[
+  \frac{(px+qy)x+(-py+qx)(-y)}{x^2+y^2}
+  =\frac{p x^2+qxy+py^2-qxy}{x^2+y^2}=p,
+\]
+and the second coordinate is
+\[
+  \frac{(px+qy)y+(-py+qx)x}{x^2+y^2}
+  =\frac{pxy+q y^2-pxy+q x^2}{x^2+y^2}=q.
+\]
+Thus both coordinates agree with \(v\), proving the decomposition.
+\end{proof}

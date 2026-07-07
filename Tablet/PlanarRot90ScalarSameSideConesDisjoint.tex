@@ -1,0 +1,52 @@
+\begin{helper}
+Let \(A,B\in\mathbb R\), and suppose it is not the case that \(A>0\) and
+\(B=0\).  Then there exists \(\kappa>0\) such that for all real
+\(a,c,b,r\), if
+\[
+  a>0,\quad c>0,\quad br>0,\quad |b|<\kappa a,\quad |r|<\kappa c,
+\]
+then the two scalar equations
+\[
+  a=cA-rB,\qquad b=cB+rA
+\]
+cannot hold simultaneously.
+\end{helper}
+\begin{proof}
+First suppose \(B=0\).  The hypothesis then forces \(A\le0\).  Take
+\(\kappa=1\).  If the two scalar equations held, the second equation would
+give \(b=rA\), hence \(br=A r^2\le0\).  This contradicts \(br>0\).
+
+Now suppose \(B\ne0\), and put
+\[
+  \kappa=\min\left\{\frac12,\frac{|B|}{8(|A|+|B|+1)}\right\}.
+\]
+Then \(\kappa>0\).  Assume the displayed equations and inequalities hold.
+From the second scalar equation,
+\[
+  cB=b-rA.
+\]
+Taking absolute values and using the triangle inequality gives
+\[
+  c|B|\le |b|+|r||A|
+       < \kappa a+\kappa c|A|.
+\]
+From the first scalar equation and the triangle inequality,
+\[
+  a=|a|=|cA-rB|\le c|A|+|r||B|<c|A|+\kappa c|B|.
+\]
+Substituting this upper bound for \(a\) into the previous strict inequality
+and dividing by the positive number \(c\) yields
+\[
+  |B|<\kappa(2|A|+\kappa |B|).
+\]
+On the other hand, because \(\kappa\le1/2\) and
+\(\kappa\le |B|/(8(|A|+|B|+1))\),
+\[
+  \kappa(2|A|+\kappa |B|)
+  \le
+  \frac{|B|}{8(|A|+|B|+1)}\,2(|A|+|B|+1)
+  =\frac{|B|}{4}<|B|.
+\]
+This contradicts the preceding strict inequality.  Thus the two scalar
+equations cannot both hold under the stated cone-smallness assumptions.
+\end{proof}

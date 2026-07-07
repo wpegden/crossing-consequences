@@ -1,4 +1,6 @@
 import Tablet.PolygonalArcCollarCompatibleOrientedTubeData
+import Tablet.PlanarRot90ConeAvoidsRay
+import Tablet.PlanarRot90SameSideConesDisjoint
 import Tablet.PositiveSeparation
 
 open Classical

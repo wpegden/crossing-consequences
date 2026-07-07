@@ -1,0 +1,37 @@
+\begin{helper}
+Let \(d\in\mathbb R^2\) be nonzero.  Suppose
+\[
+  v=a\,d+b\,\operatorname{rot}_{90}(d).
+\]
+Then the two coefficients are
+\[
+  a=\frac{\langle v,d\rangle}{\|d\|^2},\qquad
+  b=\frac{\langle v,\operatorname{rot}_{90}(d)\rangle}{\|d\|^2}.
+\]
+\end{helper}
+\begin{proof}
+By \(\noderef{PlanarRot90Orthogonal}\),
+\(\langle \operatorname{rot}_{90}(d),d\rangle=0\), and by
+\(\noderef{PlanarRot90Norm}\), \(\|\operatorname{rot}_{90}(d)\|=\|d\|\).
+Taking the inner product of
+\[
+  v=a\,d+b\,\operatorname{rot}_{90}(d)
+\]
+with \(d\) gives
+\[
+  \langle v,d\rangle
+    =a\langle d,d\rangle
+      +b\langle \operatorname{rot}_{90}(d),d\rangle
+    =a\|d\|^2.
+\]
+Since \(d\ne0\), \(\|d\|^2>0\), so division by \(\|d\|^2\) gives the formula
+for \(a\).  Taking the inner product with \(\operatorname{rot}_{90}(d)\)
+instead gives
+\[
+  \langle v,\operatorname{rot}_{90}(d)\rangle
+    =a\langle d,\operatorname{rot}_{90}(d)\rangle
+      +b\|\operatorname{rot}_{90}(d)\|^2
+    =b\|d\|^2,
+\]
+and division by the same positive number gives the formula for \(b\).
+\end{proof}

@@ -158,6 +158,15 @@
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | PendantArcComplementConnected | proof | - | open |
 | PlanarEdgeBound | proof | - | open |
+| PlanarRot90 | definition | - | closed |
+| PlanarRot90CoefficientUniqueness | proof | - | closed |
+| PlanarRot90ConeAvoidsRay | proof | - | closed |
+| PlanarRot90Decomposition | proof | - | closed |
+| PlanarRot90LinearCombination | proof | - | closed |
+| PlanarRot90Norm | proof | - | closed |
+| PlanarRot90Orthogonal | proof | - | closed |
+| PlanarRot90SameSideConesDisjoint | proof | - | closed |
+| PlanarRot90ScalarSameSideConesDisjoint | proof | - | closed |
 | PlaneDrawingDartSectorCompatibility | proof | - | open |
 | PlaneDrawingDartSectorData | definition | - | closed |
 | PlaneDrawingEdgeArcSideStripsAvoidImage | proof | - | open |
@@ -341,4 +350,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 294/336 closed
+**Summary:** 303/345 closed

@@ -1,0 +1,16 @@
+\begin{helper}
+For every vector \(d\in\mathbb R^2\), the positive quarter-turn from
+\(\noderef{PlanarRot90}\) preserves Euclidean norm:
+\[
+  \|\operatorname{rot}_{90}(d)\|=\|d\|.
+\]
+\end{helper}
+\begin{proof}
+Write \(d=(x,y)\).  Then
+\(\operatorname{rot}_{90}(d)=(-y,x)\).  Hence
+\[
+  \|\operatorname{rot}_{90}(d)\|^2=(-y)^2+x^2=y^2+x^2=x^2+y^2=\|d\|^2.
+\]
+Both norms are nonnegative, so equality of their squares implies equality of
+the norms.
+\end{proof}
