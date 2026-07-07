@@ -177,7 +177,8 @@
 | PolygonalArcFromConcatenatedPieces | helper | proof | closed | - | Concatenating checked polygonal pieces | PolygonalArc |
 | PolygonalArcFromEndpointGluedPieces | helper | proof | closed | - | Endpoint-glued polygonal arc from certified pieces | PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcEndpointGluedVerticesBasic, PolygonalArcFromConcatenatedPieces |
 | PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
-| PolygonalArcSideStripsAvoidCompact | lemma | proof | open | - | - | PolygonalArcCarrierCompact, PolygonalArcCompactAvoidanceScale, PolygonalSideStrips, PositiveSeparation |
+| PolygonalArcSideStripsAvoidCompact | lemma | proof | open | - | - | PolygonalArcCarrierCompact, PolygonalArcCompactAvoidanceScale, PolygonalArcVertexAvoidsNonincidentSegment, PolygonalSideStrips, PositiveSeparation |
+| PolygonalArcVertexAvoidsNonincidentSegment | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcVertexMemCarrier | lemma | proof | closed | - | Vertices lie in the carrier of a polygonal arc | PolygonalArc |
 | PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
 | PolygonalPath | definition | definition | closed | - | - | Preamble |
@@ -318,4 +319,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 314 nodes | **Closed:** 274 | **Open:** 40
+**Total:** 315 nodes | **Closed:** 275 | **Open:** 40

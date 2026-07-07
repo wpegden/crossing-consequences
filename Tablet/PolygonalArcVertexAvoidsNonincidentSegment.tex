@@ -1,0 +1,27 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc with listed vertices \(p_0,\ldots,p_m\).
+If \(p_i\) is a listed vertex and \([p_j,p_{j+1}]\) is a listed segment such
+that \(i\neq j\) and \(i\neq j+1\), then
+\[
+  p_i\notin [p_j,p_{j+1}].
+\]
+\end{helper}
+\begin{proof}
+By \(\noderef{PolygonalArc}\), the listed vertices of \(\gamma\) are pairwise
+distinct, and no listed vertex lies in the relative interior of a nonincident
+listed segment.  Suppose for contradiction that \(p_i\in[p_j,p_{j+1}]\).
+Write the closed segment in affine-line-map form, so there is a parameter
+\(t\in[0,1]\) with
+\[
+  p_i=(1-t)p_j+tp_{j+1}.
+\]
+If \(t=0\), then \(p_i=p_j\), contradicting the pairwise distinctness of
+listed vertices because \(i\neq j\).  If \(t=1\), then \(p_i=p_{j+1}\),
+contradicting pairwise distinctness because \(i\neq j+1\).  In the remaining
+case \(0<t<1\), the displayed affine expression says exactly that \(p_i\) lies
+in the relative interior of the segment \([p_j,p_{j+1}]\).  This contradicts
+the nonincident-vertex avoidance clause of \(\noderef{PolygonalArc}\), since
+the hypotheses \(i\neq j\) and \(i\neq j+1\) say precisely that the listed
+vertex \(p_i\) is not incident to the segment \([p_j,p_{j+1}]\).  Hence no
+such point \(p_i\) lies in the closed segment.
+\end{proof}
