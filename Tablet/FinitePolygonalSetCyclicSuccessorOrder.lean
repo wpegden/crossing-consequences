@@ -47,7 +47,9 @@ lemma FinitePolygonalSetCyclicSuccessorOrder
       hsource_listed_eq_start, htarget_listed_eq_target, hsuccessor_cycle,
       hsuccessor_nondeg, hpieceCarrier_covers_curve,
       hpiece_mem_arcPieceOrder, pieceStream, hpieceStream_nodup,
-      hpieceStream_mem, horder_mem_stream, horder_cases⟩
+      hpieceStream_mem, horder_mem_stream, horder_cases,
+      hpieceStream_consecutive, hpieceStream_cyclic,
+      hretained_source_unique⟩
   letI : Fintype PieceIndex := pieceIndex_fintype
   rcases
     FinitePolygonalSetCyclicArcCarrierInteriorBasics

@@ -1,5 +1,6 @@
 import Tablet.FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton
 import Tablet.FinitePolygonalSetCyclicActualNormalizedSourceCycle
+import Tablet.FinitePolygonalSetCyclicActualStreamEndpointContinuityBridge
 import Tablet.FinitePolygonalSetCyclicActualStreamIntervalBlocks
 import Tablet.FiniteSortedRealCutListCoversUnitInterval
 import Mathlib.Tactic
@@ -94,7 +95,7 @@ lemma FinitePolygonalSetCyclicActualPieceStreamCases
               (∀ i : PieceIndex, i ∈ pieceStream) ∧
                 (∀ (p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points}) i,
                   i ∈ arcPieceOrder p → i ∈ pieceStream) ∧
-                  ∀ p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
+                  (∀ p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
                     ((∃ (pre : List PieceIndex) (head : PieceIndex)
                           (middle : List PieceIndex) (next : PieceIndex)
                           (suffix : List PieceIndex),
@@ -113,7 +114,51 @@ lemma FinitePolygonalSetCyclicActualPieceStreamCases
                           pieceSource head = p.1 ∧
                           pieceSource next = (successor p).1 ∧
                           ∀ i ∈ suffix ++ pre,
-                            pieceSource i ∉ K.points)) := by
+                            pieceSource i ∉ K.points))) ∧
+                    (∀ n (hn : n + 1 < pieceStream.length),
+                      pieceTarget pieceStream[n] =
+                          pieceSource pieceStream[n + 1] ∧
+                        ((pieceArc pieceStream[n] =
+                              pieceArc pieceStream[n + 1] ∧
+                            (pieceSegmentIndex pieceStream[n]).1 =
+                              (pieceSegmentIndex pieceStream[n + 1]).1 ∧
+                            pieceTargetParam pieceStream[n] =
+                              pieceSourceParam pieceStream[n + 1]) ∨
+                          (pieceArc pieceStream[n] =
+                              pieceArc pieceStream[n + 1] ∧
+                            (pieceSegmentIndex pieceStream[n]).1 + 1 =
+                              (pieceSegmentIndex pieceStream[n + 1]).1 ∧
+                            (pieceTargetParam pieceStream[n]).1 = 1 ∧
+                            (pieceSourceParam pieceStream[n + 1]).1 = 0) ∨
+                          (pieceArc pieceStream[n + 1] =
+                              J.successor (pieceArc pieceStream[n]) ∧
+                            (pieceSegmentIndex pieceStream[n]).1 + 2 =
+                              (pieceArc pieceStream[n]).1.vertices.length ∧
+                            (pieceSegmentIndex pieceStream[n + 1]).1 = 0 ∧
+                            (pieceTargetParam pieceStream[n]).1 = 1 ∧
+                            (pieceSourceParam pieceStream[n + 1]).1 = 0))) ∧
+                    (∀ i, pieceStream.getLast? = some i →
+                      ∀ j, pieceStream.head? = some j →
+                        pieceTarget i = pieceSource j ∧
+                          ((pieceArc i = pieceArc j ∧
+                              (pieceSegmentIndex i).1 =
+                                (pieceSegmentIndex j).1 ∧
+                              pieceTargetParam i = pieceSourceParam j) ∨
+                            (pieceArc i = pieceArc j ∧
+                              (pieceSegmentIndex i).1 + 1 =
+                                (pieceSegmentIndex j).1 ∧
+                              (pieceTargetParam i).1 = 1 ∧
+                              (pieceSourceParam j).1 = 0) ∨
+                            (pieceArc j = J.successor (pieceArc i) ∧
+                              (pieceSegmentIndex i).1 + 2 =
+                                (pieceArc i).1.vertices.length ∧
+                              (pieceSegmentIndex j).1 = 0 ∧
+                              (pieceTargetParam i).1 = 1 ∧
+                              (pieceSourceParam j).1 = 0))) ∧
+                    (∀ i j : PieceIndex,
+                      i ∈ pieceStream → j ∈ pieceStream →
+                        pieceSource i ∈ K.points → pieceSource j ∈ K.points →
+                          pieceSource i = pieceSource j → i = j) := by
 -- BODY
   classical
   rcases FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton J K with
@@ -1000,6 +1045,67 @@ lemma FinitePolygonalSetCyclicActualPieceStreamCases
                       · rw [hi_eq_head]
                         simp [horder]
                       · simp [horder, hi_suffix]
+  have hpieceStream_consecutive :
+      ∀ n (hn : n + 1 < pieceStream.length),
+        pieceTarget pieceStream[n] =
+            pieceSource pieceStream[n + 1] ∧
+          ((pieceArc pieceStream[n] =
+                pieceArc pieceStream[n + 1] ∧
+              (pieceSegmentIndex pieceStream[n]).1 =
+                (pieceSegmentIndex pieceStream[n + 1]).1 ∧
+              pieceTargetParam pieceStream[n] =
+                pieceSourceParam pieceStream[n + 1]) ∨
+            (pieceArc pieceStream[n] =
+                pieceArc pieceStream[n + 1] ∧
+              (pieceSegmentIndex pieceStream[n]).1 + 1 =
+                (pieceSegmentIndex pieceStream[n + 1]).1 ∧
+              (pieceTargetParam pieceStream[n]).1 = 1 ∧
+              (pieceSourceParam pieceStream[n + 1]).1 = 0) ∨
+            (pieceArc pieceStream[n + 1] =
+                J.successor (pieceArc pieceStream[n]) ∧
+              (pieceSegmentIndex pieceStream[n]).1 + 2 =
+                (pieceArc pieceStream[n]).1.vertices.length ∧
+              (pieceSegmentIndex pieceStream[n + 1]).1 = 0 ∧
+              (pieceTargetParam pieceStream[n]).1 = 1 ∧
+              (pieceSourceParam pieceStream[n + 1]).1 = 0)) := by
+    intro n hn
+    simpa [ConsecutiveOK] using hstream_consecutive n hn
+  have hpieceStream_cyclic :
+      ∀ i, pieceStream.getLast? = some i →
+        ∀ j, pieceStream.head? = some j →
+          pieceTarget i = pieceSource j ∧
+            ((pieceArc i = pieceArc j ∧
+                (pieceSegmentIndex i).1 = (pieceSegmentIndex j).1 ∧
+                pieceTargetParam i = pieceSourceParam j) ∨
+              (pieceArc i = pieceArc j ∧
+                (pieceSegmentIndex i).1 + 1 = (pieceSegmentIndex j).1 ∧
+                (pieceTargetParam i).1 = 1 ∧
+                (pieceSourceParam j).1 = 0) ∨
+              (pieceArc j = J.successor (pieceArc i) ∧
+                (pieceSegmentIndex i).1 + 2 =
+                  (pieceArc i).1.vertices.length ∧
+                (pieceSegmentIndex j).1 = 0 ∧
+                (pieceTargetParam i).1 = 1 ∧
+                (pieceSourceParam j).1 = 0)) := by
+    intro i hi j hj
+    simpa [ConsecutiveOK] using hstream_cyclic i hi j hj
+  have hretained_source_unique :
+      ∀ i j : PieceIndex,
+        i ∈ pieceStream → j ∈ pieceStream →
+          pieceSource i ∈ K.points → pieceSource j ∈ K.points →
+            pieceSource i = pieceSource j → i = j := by
+    intro i j hi hj hi_source hj_source hsame_source
+    let p : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points} :=
+      ⟨pieceSource i, hi_source⟩
+    have hi_ret : sourceOption i = some p := by
+      simp [sourceOption, p, hi_source]
+    have hj_ret : sourceOption j = some p := by
+      have hp_eq :
+          (⟨pieceSource j, hj_source⟩ :
+            {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points}) = p :=
+        Subtype.ext hsame_source.symm
+      simp [sourceOption, p, hj_source, hp_eq]
+    exact hsource_unique hi hj hi_ret hj_ret
   refine
     ⟨PieceIndex, pieceIndexFintype, successor, pieceArc, pieceSegmentIndex,
       pieceSource, pieceTarget, pieceSourceParam, pieceTargetParam,
@@ -1011,4 +1117,5 @@ lemma FinitePolygonalSetCyclicActualPieceStreamCases
       pieceTarget_listed_eq_target, hsuccessor_cycle, hsuccessor_nondeg,
       hpieceCarrier_covers_curve, hpiece_mem_arcPieceOrder,
       ⟨pieceStream, hstream_nodup, hstream_mem, arcPieceOrder_mem_stream,
-        arcPieceOrder_cases⟩⟩
+        arcPieceOrder_cases, hpieceStream_consecutive, hpieceStream_cyclic,
+        hretained_source_unique⟩⟩

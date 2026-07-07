@@ -9,7 +9,13 @@ listed-endpoint, successor-cycle, nondegeneracy, and carrier-coverage
 properties hold.  Moreover \(S\) has no repeated piece, every elementary
 piece occurs in \(S\), every member of every \(L_p\) is a member of \(S\), and
 conversely every elementary piece of the actual subdivision belongs to at
-least one of the lists \(L_p\).  For each \(p\), furthermore,
+least one of the lists \(L_p\).  The stream \(S\) itself is cyclically
+consecutive: every adjacent pair in \(S\), and also the last-to-first pair,
+satisfies one of the three forward transition alternatives, namely continuing
+on the same elementary segment, moving to the next elementary segment of the
+same edge arc, or moving to the first elementary segment of the successor edge
+arc.  Finally, a listed point of \(K\) occurs as the source of at most one
+piece of \(S\).  For each \(p\), furthermore,
 the list \(L_p\) is exactly one of the two intervals in \(S\)
 from the retained source occurrence \(p\) to the next retained source
 occurrence \(\sigma(p)\): either a non-wrapping interval
@@ -40,8 +46,12 @@ the same choices.  It arranges all elementary pieces into one cyclic stream
 \(S\), proves that \(S\) has no duplicate piece and contains every elementary
 piece, proves consecutive endpoint matching around \(S\), and extracts the
 list of retained source occurrences, namely the entries of \(S\) whose source
-belongs to \(K.points\).  The retained-source list is nodup and contains every
-listed point of \(K\).
+belongs to \(K.points\).  Applying
+\(\noderef{FinitePolygonalSetCyclicActualStreamEndpointContinuityBridge}\) to
+the concrete enumeration upgrades this endpoint matching to the full cyclic
+forward-transition alternatives for adjacent entries of \(S\), including the
+last-to-first transition.  The retained-source list is nodup and contains
+every listed point of \(K\).
 
 Apply \(\noderef{FinitePolygonalSetCyclicActualStreamIntervalBlocks}\) to
 this concrete stream and retained-source list.  The resulting successor is
@@ -73,6 +83,12 @@ wrapping case interpreted cyclically.  Since \(q\) was chosen as the first
 retained source encountered after \(i\), the unlisted-source piece \(i\) lies
 in that interval.  Thus \(i\in L_p\).  This proves that the lists \(L_p\)
 cover all elementary pieces.
+
+The uniqueness of listed-source occurrences follows from the same retained
+source list.  If two pieces of \(S\) have the same source \(v\in K.points\),
+then both contribute the same retained-source element \(v\) to the filtered
+retained-source list.  Since that filtered list is nodup and \(S\) itself is
+nodup, the two contributing stream entries are the same piece.
 
 The listed-source and listed-target classifications follow from those block
 properties.  A listed source inside \(L_p\) is either the head, hence is \(p\),
