@@ -169,12 +169,15 @@
 | PolygonalArcCollar | proof | - | closed |
 | PolygonalArcCollarControlRadii | definition | - | closed |
 | PolygonalArcCollarControlRadiiExists | proof | Existence of polygonal-arc collar control radii | closed |
+| PolygonalArcCollarLocalSideData | definition | - | closed |
+| PolygonalArcCollarLocalSideDataExists | proof | - | open |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | - | closed |
 | PolygonalArcCollarMiddleForbiddenMarginsExists | proof | Existence of middle forbidden margins | closed |
 | PolygonalArcCollarMiddleSegmentData | definition | - | closed |
 | PolygonalArcCollarMiddleSegmentDataExists | proof | Existence of polygonal-arc collar middle segments | closed |
 | PolygonalArcCollarMiddleTubeData | definition | - | closed |
 | PolygonalArcCollarMiddleTubeDataExists | proof | - | closed |
+| PolygonalArcCollarOrientedSeparatedTubeData | definition | - | closed |
 | PolygonalArcCollarSeparatedTubeData | definition | - | closed |
 | PolygonalArcCollarSeparatedTubeDataExists | proof | Existence of separated middle tubes | closed |
 | PolygonalArcCollarVertexLocalPieceData | definition | - | closed |
@@ -333,4 +336,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 288/328 closed
+**Summary:** 290/331 closed

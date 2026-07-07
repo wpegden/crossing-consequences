@@ -167,12 +167,15 @@
 | PolygonalArcCollar | lemma | proof | closed | - | - | ComplementComponent, ConnectedSubsetContainedInUniqueComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneDrawingEdgeArcSideStripsAvoidImage, PolygonalArc, PolygonalArcSideStripsAvoidCompact, PolygonalSideStrips, PositiveSeparation |
 | PolygonalArcCollarControlRadii | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcCollarControlRadiiExists | helper | proof | closed | - | Existence of polygonal-arc collar control radii | PolygonalArcCollarControlRadii, PolygonalArcVertexNonincidentSegmentSeparation |
+| PolygonalArcCollarLocalSideData | definition | definition | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData, PolygonalArcCollarVertexLocalPieceData |
+| PolygonalArcCollarLocalSideDataExists | lemma | proof | open | - | - | PolygonalArcCollarLocalSideData, PolygonalArcCollarSeparatedTubeDataExists, PolygonalArcCollarVertexLocalPieceDataExists |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | definition | closed | - | - | PolygonalArcCollarMiddleSegmentData |
 | PolygonalArcCollarMiddleForbiddenMarginsExists | helper | proof | closed | - | Existence of middle forbidden margins | PolygonalArcCollarMiddleForbiddenMargins, PositiveSeparation |
 | PolygonalArcCollarMiddleSegmentData | definition | definition | closed | - | - | PolygonalArcCollarControlRadii |
 | PolygonalArcCollarMiddleSegmentDataExists | helper | proof | closed | - | Existence of polygonal-arc collar middle segments | PolygonalArcCollarMiddleSegmentData |
 | PolygonalArcCollarMiddleTubeData | definition | definition | closed | - | - | PolygonalArcCollarMiddleSegmentData |
 | PolygonalArcCollarMiddleTubeDataExists | helper | proof | closed | - | - | PolygonalArcCollarMiddleTubeData |
+| PolygonalArcCollarOrientedSeparatedTubeData | definition | definition | closed | - | - | PolygonalArcCollarSeparatedTubeData |
 | PolygonalArcCollarSeparatedTubeData | definition | definition | closed | - | - | PolygonalArcCollarMiddleForbiddenMargins, PolygonalArcCollarMiddleTubeData |
 | PolygonalArcCollarSeparatedTubeDataExists | helper | proof | closed | - | Existence of separated middle tubes | PolygonalArcCollarSeparatedTubeData |
 | PolygonalArcCollarVertexLocalPieceData | definition | definition | closed | - | - | PolygonalArcCollarSeparatedTubeData |
@@ -189,7 +192,7 @@
 | PolygonalArcFromConcatenatedPieces | helper | proof | closed | - | Concatenating checked polygonal pieces | PolygonalArc |
 | PolygonalArcFromEndpointGluedPieces | helper | proof | closed | - | Endpoint-glued polygonal arc from certified pieces | PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcEndpointGluedVerticesBasic, PolygonalArcFromConcatenatedPieces |
 | PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
-| PolygonalArcSideStripsAvoidCompact | lemma | proof | open | - | - | PolygonalArcCarrierCompact, PolygonalArcCollarControlRadiiExists, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCollarMiddleTubeDataExists, PolygonalArcCollarSeparatedTubeDataExists, PolygonalArcCollarVertexLocalPieceDataExists, PolygonalArcCompactAvoidanceScale, PolygonalArcVertexNonincidentSegmentSeparation, PolygonalSideStrips |
+| PolygonalArcSideStripsAvoidCompact | lemma | proof | open | - | - | PolygonalArcCarrierCompact, PolygonalArcCollarControlRadiiExists, PolygonalArcCollarLocalSideDataExists, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCollarMiddleTubeDataExists, PolygonalArcCompactAvoidanceScale, PolygonalArcVertexNonincidentSegmentSeparation, PolygonalSideStrips |
 | PolygonalArcVertexAvoidsNonincidentSegment | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcVertexMemCarrier | lemma | proof | closed | - | Vertices lie in the carrier of a polygonal arc | PolygonalArc |
 | PolygonalArcVertexNonincidentSegmentSeparation | helper | proof | closed | - | - | PolygonalArcVertexAvoidsNonincidentSegment, PositiveSeparation |
@@ -332,4 +335,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 328 nodes | **Closed:** 288 | **Open:** 40
+**Total:** 331 nodes | **Closed:** 290 | **Open:** 41

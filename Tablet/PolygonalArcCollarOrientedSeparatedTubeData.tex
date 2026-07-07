@@ -1,0 +1,22 @@
+\begin{definition}
+Let \(\gamma\) be a polygonal arc, let \((r_i)\) be collar control radii,
+let \((M_j)\) be the corresponding middle-segment datum, and let
+\((\mu_j)\) be a middle-forbidden-margin datum.  An oriented separated
+middle-tube datum is a separated middle-tube datum in the sense of
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\), with the additional
+requirement that every normal vector is chosen by the same positive
+quarter-turn rule.
+
+Concretely, for each valid listed segment index \(j\), if
+\[
+  p_{j+1}-p_j=(x_j,y_j),
+\]
+then the normal vector used in the product coordinates for \(T_j\),
+\(T_j^+\), and \(T_j^-\) is
+\[
+  n_j=(-y_j,x_j).
+\]
+Thus the positive half \(T_j^+\) is uniformly the left side of the oriented
+segment \([p_j,p_{j+1}]\), and the negative half \(T_j^-\) is uniformly the
+right side.
+\end{definition}

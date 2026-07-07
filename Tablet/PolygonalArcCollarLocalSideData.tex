@@ -1,0 +1,58 @@
+\begin{definition}
+Let \(\gamma\) be a polygonal arc with listed vertices \(p_i\).  Fix collar
+control radii \(r_i\), middle segments, forbidden middle margins, oriented
+separated middle tubes \(T_j,T_j^+,T_j^-\) as in
+\(\noderef{PolygonalArcCollarOrientedSeparatedTubeData}\), and the
+vertex-local attachment datum of
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\) formed from the underlying
+separated tubes.  A collar local-side
+datum records the actual local pieces that remain at the listed vertices after
+the relative interior of the arc is removed, still using the original listed
+vertices and not a cleaned collinear subchain.
+
+For every listed vertex \(p_i\), the datum gives an open vertex collar piece
+\(C_i\), an open left local side piece \(L_i\), and an open right local side
+piece \(R_i\).  The collar piece \(C_i\) is contained in the corresponding
+control disk \(B_i\), and every point of \(C_i\) lies in the
+\(\eta\)-neighborhood of the carrier of \(\gamma\).  If \(p_i\) is an
+interior listed vertex, then \(C_i\) is exactly the full open control disk
+\(B_i\).  If \(p_i\) is one of the two endpoints, then \(C_i\) omits \(p_i\);
+this is the formal endpoint-tube condition used here, together with the
+requirements below that \(C_i\) contains the incident open germ and splits into
+two endpoint wedges after that germ is removed.
+
+The only carrier points allowed inside \(C_i\) lie on listed segments incident
+to \(p_i\).  For every valid segment \([p_j,p_{j+1}]\), the outgoing open germ
+\[
+  \{(1-t)p_j+t p_{j+1}:
+      0<t<r_j/\operatorname{dist}(p_j,p_{j+1})\}
+\]
+is contained in \(C_j\), and the incoming open germ
+\[
+  \{(1-t)p_j+t p_{j+1}:
+      1-r_{j+1}/\operatorname{dist}(p_j,p_{j+1})<t<1\}
+\]
+is contained in \(C_{j+1}\).
+
+For each \(i\), the side pieces satisfy \(L_i,R_i\subseteq C_i\), are
+connected, are disjoint from the carrier of \(\gamma\), and are disjoint from
+each other.  They cover exactly the local collar after deleting the relative
+interior:
+\[
+  C_i\setminus\gamma.\mathrm{relativeInterior}=L_i\cup R_i .
+\]
+Thus, at an interior listed vertex, \(L_i\) and \(R_i\) are the two open
+sectors of the full control disk cut by the two incident radial germs, with
+the collinear straight-through case treated as the opposite-ray case.  At an
+endpoint, \(L_i\) and \(R_i\) are the two endpoint wedges in the endpoint
+collar piece after the single incident open germ is deleted.
+
+Finally, the side choice is compatible with the separated half-rectangles.
+For each valid segment \(j\), the outgoing attachment
+\(B_j\cap T_j^+\) is contained in \(L_j\), the outgoing attachment
+\(B_j\cap T_j^-\) is contained in \(R_j\), the incoming attachment
+\(B_{j+1}\cap T_j^+\) is contained in \(L_{j+1}\), and the incoming attachment
+\(B_{j+1}\cap T_j^-\) is contained in \(R_{j+1}\).  These attachment
+conditions are the data that later connect consecutive middle half-rectangles
+through the local sectors and endpoint wedges.
+\end{definition}
