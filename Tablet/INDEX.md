@@ -170,7 +170,7 @@
 | PolygonalArcCollarControlRadii | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcCollarControlRadiiExists | helper | proof | closed | - | Existence of polygonal-arc collar control radii | PolygonalArcCollarControlRadii, PolygonalArcVertexNonincidentSegmentSeparation |
 | PolygonalArcCollarLocalSideData | definition | definition | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData, PolygonalArcCollarVertexLocalPieceData |
-| PolygonalArcCollarLocalSideDataExists | lemma | proof | open | - | - | PolygonalArcCollarCompatibleOrientedTubeDataExists, PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarSeparatedTubeDataExists, PolygonalArcCollarVertexLocalPieceDataExists |
+| PolygonalArcCollarLocalSideDataExists | lemma | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeDataExists, PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarSeparatedTubeDataExists, PolygonalArcCollarVertexLocalPieceDataExists |
 | PolygonalArcCollarLocalTopologyData | definition | definition | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarVertexLocalPieceData |
 | PolygonalArcCollarLocalTopologyDataExists | helper | proof | open | - | - | PolygonalArcCollarLocalTopologyData |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | definition | closed | - | - | PolygonalArcCollarMiddleSegmentData |
@@ -340,4 +340,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 336 nodes | **Closed:** 293 | **Open:** 43
+**Total:** 336 nodes | **Closed:** 294 | **Open:** 42
