@@ -182,6 +182,7 @@
 | PolygonalArcSideStripsAvoidCompact | proof | - | open |
 | PolygonalArcVertexAvoidsNonincidentSegment | proof | - | closed |
 | PolygonalArcVertexMemCarrier | proof | Vertices lie in the carrier of a polygonal arc | closed |
+| PolygonalArcVertexNonincidentSegmentSeparation | proof | - | closed |
 | PolygonalJordanSeparation | proof | - | open |
 | PolygonalPath | definition | - | closed |
 | PolygonalPathConstant | proof | - | closed |
@@ -320,4 +321,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 275/315 closed
+**Summary:** 276/316 closed

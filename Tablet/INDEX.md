@@ -177,9 +177,10 @@
 | PolygonalArcFromConcatenatedPieces | helper | proof | closed | - | Concatenating checked polygonal pieces | PolygonalArc |
 | PolygonalArcFromEndpointGluedPieces | helper | proof | closed | - | Endpoint-glued polygonal arc from certified pieces | PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcEndpointGluedVerticesBasic, PolygonalArcFromConcatenatedPieces |
 | PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
-| PolygonalArcSideStripsAvoidCompact | lemma | proof | open | - | - | PolygonalArcCarrierCompact, PolygonalArcCompactAvoidanceScale, PolygonalArcVertexAvoidsNonincidentSegment, PolygonalSideStrips, PositiveSeparation |
+| PolygonalArcSideStripsAvoidCompact | lemma | proof | open | - | - | PolygonalArcCarrierCompact, PolygonalArcCompactAvoidanceScale, PolygonalArcVertexNonincidentSegmentSeparation, PolygonalSideStrips |
 | PolygonalArcVertexAvoidsNonincidentSegment | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcVertexMemCarrier | lemma | proof | closed | - | Vertices lie in the carrier of a polygonal arc | PolygonalArc |
+| PolygonalArcVertexNonincidentSegmentSeparation | helper | proof | closed | - | - | PolygonalArcVertexAvoidsNonincidentSegment, PositiveSeparation |
 | PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
 | PolygonalPath | definition | definition | closed | - | - | Preamble |
 | PolygonalPathConstant | helper | proof | closed | - | - | PolygonalPath |
@@ -319,4 +320,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 315 nodes | **Closed:** 275 | **Open:** 40
+**Total:** 316 nodes | **Closed:** 276 | **Open:** 40

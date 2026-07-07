@@ -1,0 +1,32 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc with listed vertices \(p_0,\ldots,p_m\).
+Let \(i\) and \(j\) be indices such that \(p_i\) is a listed vertex and
+\([p_j,p_{j+1}]\) is a listed segment.  If \(i\neq j\) and
+\(i\neq j+1\), then there is a number \(\delta>0\) such that every
+\(q\in[p_j,p_{j+1}]\) satisfies
+\[
+  \delta\le \operatorname{dist}(p_i,q).
+\]
+\end{helper}
+\begin{proof}
+Put \(A=\{p_i\}\) and \(B=[p_j,p_{j+1}]\).  The set \(A\) is nonempty and
+compact because it is a singleton.  The set \(B\) is nonempty, since it
+contains \(p_j\), and it is compact because it is the image of the compact
+interval \([0,1]\) under the continuous affine map
+\(t\mapsto (1-t)p_j+tp_{j+1}\).
+
+The two sets are disjoint.  Indeed, if \(x\in A\cap B\), then \(x=p_i\) and
+\(p_i\in[p_j,p_{j+1}]\), contradicting
+\(\noderef{PolygonalArcVertexAvoidsNonincidentSegment}\) with the same
+indices \(i\) and \(j\).  Thus \(A\) and \(B\) are nonempty compact disjoint
+sets.
+
+Apply \(\noderef{PositiveSeparation}\) to \(A\) and \(B\).  It gives a number
+\(\delta>0\) such that
+\[
+  \delta\le \operatorname{dist}(a,b)
+\]
+for every \(a\in A\) and \(b\in B\).  Taking \(a=p_i\) and
+\(b=q\in[p_j,p_{j+1}]\) gives
+\(\delta\le \operatorname{dist}(p_i,q)\), as required.
+\end{proof}
