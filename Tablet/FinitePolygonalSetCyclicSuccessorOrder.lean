@@ -28,6 +28,7 @@ import Tablet.FinitePolygonalSetCyclicActualPieceStreamBlockUnique
 import Tablet.FinitePolygonalSetCyclicArcInteriorsDisjointOfPieceIntersectionsListed
 import Tablet.FinitePolygonalSetCyclicSameArcSeparatedActualPiecesDisjoint
 import Tablet.FinitePolygonalSetCyclicNonadjacentActualPiecesDisjoint
+import Tablet.FinitePolygonalSetCyclicResidualEndpointTouch
 
 open Classical
 noncomputable section
@@ -50,7 +51,8 @@ lemma FinitePolygonalSetCyclicSuccessorOrder
       hpiece_mem_arcPieceOrder, pieceStream, hpieceStream_nodup,
       hpieceStream_mem, horder_mem_stream, horder_cases,
       hpieceStream_consecutive, hpieceStream_cyclic,
-      hretained_source_unique, hsame_elementary_intersections_listed⟩
+      hretained_source_unique, hsource_separation_all,
+      hsame_elementary_intersections_listed⟩
   letI : Fintype PieceIndex := pieceIndex_fintype
   rcases
     FinitePolygonalSetCyclicArcCarrierInteriorBasics
@@ -143,7 +145,106 @@ lemma FinitePolygonalSetCyclicSuccessorOrder
           · have hpq' :=
               hcyclic_predecessor_unlisted_same_block p q i j hi hj hadj hsrcj
             exact False.elim (hpq hpq')
-        sorry
+        have hlisted_of_known_reverse_touch :
+            (((∃ (n : ℕ) (hn : n + 1 < pieceStream.length),
+                pieceStream[n] = j ∧ pieceStream[n + 1] = i) ∨
+              (pieceStream.getLast? = some j ∧ pieceStream.head? = some i)) →
+              x = pieceSource i → x ∈ K.points) := by
+          intro hadj hxsource
+          by_cases hsrci : pieceSource i ∈ K.points
+          · simpa [hxsource] using hsrci
+          · have hqp :=
+              hcyclic_predecessor_unlisted_same_block q p j i hj hi hadj hsrci
+            exact False.elim (hpq hqp.symm)
+        have hlisted_of_forward_endpoint :
+            x = pieceTarget i → x = pieceSource j → x ∈ K.points := by
+          intro hxtarget hxsource
+          rcases List.getElem_of_mem (hpieceStream_mem i) with ⟨n, hn, hgeti⟩
+          by_cases hnnext : n + 1 < pieceStream.length
+          · have hjoin := (hpieceStream_consecutive n hnnext).1
+            have hsame_source :
+                pieceSource pieceStream[n + 1] = pieceSource j := by
+              calc
+                pieceSource pieceStream[n + 1] = pieceTarget pieceStream[n] := hjoin.symm
+                _ = pieceTarget i := by rw [hgeti]
+                _ = x := hxtarget.symm
+                _ = pieceSource j := hxsource
+            have hnext_eq : pieceStream[n + 1] = j :=
+              hsource_separation_all pieceStream[n + 1] j hsame_source
+            exact
+              hlisted_of_known_forward_touch
+                (Or.inl ⟨n, hnnext, hgeti, hnext_eq⟩) hxsource
+          · have hnlast : n + 1 = pieceStream.length := by omega
+            have hlast : pieceStream.getLast? = some i := by
+              rw [List.getLast?_eq_getElem?]
+              have hidx : pieceStream.length - 1 = n := by omega
+              rw [hidx, List.getElem?_eq_getElem hn]
+              exact congrArg some hgeti
+            have hpos : 0 < pieceStream.length := by omega
+            let first : PieceIndex := pieceStream[0]
+            have hhead : pieceStream.head? = some first := by
+              rw [List.head?_eq_getElem?]
+              simp [first, hpos]
+            have hjoin := (hpieceStream_cyclic i hlast first hhead).1
+            have hsame_source : pieceSource first = pieceSource j := by
+              calc
+                pieceSource first = pieceTarget i := hjoin.symm
+                _ = x := hxtarget.symm
+                _ = pieceSource j := hxsource
+            have hfirst_eq : first = j :=
+              hsource_separation_all first j hsame_source
+            exact
+              hlisted_of_known_forward_touch
+                (Or.inr ⟨hlast, by simpa [hfirst_eq] using hhead⟩) hxsource
+        have hlisted_of_reverse_endpoint :
+            x = pieceTarget j → x = pieceSource i → x ∈ K.points := by
+          intro hxtarget hxsource
+          rcases List.getElem_of_mem (hpieceStream_mem j) with ⟨n, hn, hgetj⟩
+          by_cases hnnext : n + 1 < pieceStream.length
+          · have hjoin := (hpieceStream_consecutive n hnnext).1
+            have hsame_source :
+                pieceSource pieceStream[n + 1] = pieceSource i := by
+              calc
+                pieceSource pieceStream[n + 1] = pieceTarget pieceStream[n] := hjoin.symm
+                _ = pieceTarget j := by rw [hgetj]
+                _ = x := hxtarget.symm
+                _ = pieceSource i := hxsource
+            have hnext_eq : pieceStream[n + 1] = i :=
+              hsource_separation_all pieceStream[n + 1] i hsame_source
+            exact
+              hlisted_of_known_reverse_touch
+                (Or.inl ⟨n, hnnext, hgetj, hnext_eq⟩) hxsource
+          · have hnlast : n + 1 = pieceStream.length := by omega
+            have hlast : pieceStream.getLast? = some j := by
+              rw [List.getLast?_eq_getElem?]
+              have hidx : pieceStream.length - 1 = n := by omega
+              rw [hidx, List.getElem?_eq_getElem hn]
+              exact congrArg some hgetj
+            have hpos : 0 < pieceStream.length := by omega
+            let first : PieceIndex := pieceStream[0]
+            have hhead : pieceStream.head? = some first := by
+              rw [List.head?_eq_getElem?]
+              simp [first, hpos]
+            have hjoin := (hpieceStream_cyclic j hlast first hhead).1
+            have hsame_source : pieceSource first = pieceSource i := by
+              calc
+                pieceSource first = pieceTarget j := hjoin.symm
+                _ = x := hxtarget.symm
+                _ = pieceSource i := hxsource
+            have hfirst_eq : first = i :=
+              hsource_separation_all first i hsame_source
+            exact
+              hlisted_of_known_reverse_touch
+                (Or.inr ⟨hlast, by simpa [hfirst_eq] using hhead⟩) hxsource
+        have hendpoint_touch :=
+          FinitePolygonalSetCyclicResidualEndpointTouch
+            J pieceArc pieceSegmentIndex pieceSource pieceTarget
+            pieceSourceParam pieceTargetParam hparam_lt hsource_eq htarget_eq
+            pieceCarrier hcarrier_eq i j hsame_elementary
+            hnot_same_separated hnot_nonadjacent x hxi hxj
+        rcases hendpoint_touch with hforward | hreverse
+        · exact hlisted_of_forward_endpoint hforward.1 hforward.2
+        · exact hlisted_of_reverse_endpoint hreverse.1 hreverse.2
     have hdistinct_piece_intersections_listed :
         ∀ p q : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
           p ≠ q →

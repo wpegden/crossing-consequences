@@ -2,6 +2,7 @@ import Tablet.FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton
 import Tablet.FinitePolygonalSetCyclicActualNormalizedSourceCycle
 import Tablet.FinitePolygonalSetCyclicActualStreamEndpointContinuityBridge
 import Tablet.FinitePolygonalSetCyclicActualStreamIntervalBlocks
+import Tablet.FinitePolygonalSetCyclicGlobalSourceSeparation
 import Tablet.FiniteSortedRealCutListCoversUnitInterval
 import Mathlib.Tactic
 
@@ -159,6 +160,7 @@ lemma FinitePolygonalSetCyclicActualPieceStreamCases
                       i ∈ pieceStream → j ∈ pieceStream →
                         pieceSource i ∈ K.points → pieceSource j ∈ K.points →
                           pieceSource i = pieceSource j → i = j) ∧
+                    (∀ i j : PieceIndex, pieceSource i = pieceSource j → i = j) ∧
                     (∀ i j : PieceIndex, i ≠ j →
                       pieceArc i = pieceArc j →
                         (pieceSegmentIndex i).1 = (pieceSegmentIndex j).1 →
@@ -1112,6 +1114,14 @@ lemma FinitePolygonalSetCyclicActualPieceStreamCases
         Subtype.ext hsame_source.symm
       simp [sourceOption, p, hj_source, hp_eq]
     exact hsource_unique hi hj hi_ret hj_ret
+  have hsource_separation_all :
+      ∀ i j : PieceIndex, pieceSource i = pieceSource j → i = j := by
+    exact
+      FinitePolygonalSetCyclicGlobalSourceSeparation
+        J E hEnodup segmentIndex_lt cutList cutList_nodup cutList_bounds
+        localPieceIndex pieceNumber pieceNumber_lt pieceNumber_injective
+        pieceSourceParam pieceTargetParam pieceSourceParam_lt
+        pieceSourceParam_eq pieceTargetParam_eq pieceSource pieceSource_eq_global
   refine
     ⟨PieceIndex, pieceIndexFintype, successor, pieceArc, pieceSegmentIndex,
       pieceSource, pieceTarget, pieceSourceParam, pieceTargetParam,
@@ -1124,7 +1134,7 @@ lemma FinitePolygonalSetCyclicActualPieceStreamCases
       hpieceCarrier_covers_curve, hpiece_mem_arcPieceOrder,
       ⟨pieceStream, hstream_nodup, hstream_mem, arcPieceOrder_mem_stream,
         arcPieceOrder_cases, hpieceStream_consecutive, hpieceStream_cyclic,
-        hretained_source_unique, ?_⟩⟩
+        hretained_source_unique, hsource_separation_all, ?_⟩⟩
   intro i j hij harc hseg x hxi hxj
   rcases i with ⟨e, n, a⟩
   rcases j with ⟨f, m, b⟩

@@ -15,9 +15,11 @@ satisfies one of the three forward transition alternatives, namely continuing
 on the same elementary segment, moving to the next elementary segment of the
 same edge arc, or moving to the first elementary segment of the successor edge
 arc.  A listed point of \(K\) occurs as the source of at most one piece of
-\(S\).  Also, if two distinct elementary pieces of this actual subdivision
-have the same parent edge arc and the same parent elementary segment, then
-every common point of their carriers belongs to \(K.points\).  For each
+\(S\).  In fact no point of the plane occurs as the source of two distinct
+elementary pieces of the actual subdivision.  Also, if two distinct elementary
+pieces of this actual subdivision have the same parent edge arc and the same
+parent elementary segment, then every common point of their carriers belongs
+to \(K.points\).  For each
 \(p\), furthermore,
 the list \(L_p\) is exactly one of the two intervals in \(S\)
 from the retained source occurrence \(p\) to the next retained source
@@ -92,6 +94,19 @@ source list.  If two pieces of \(S\) have the same source \(v\in K.points\),
 then both contribute the same retained-source element \(v\) to the filtered
 retained-source list.  Since that filtered list is nodup and \(S\) itself is
 nodup, the two contributing stream entries are the same piece.
+
+The stronger all-source uniqueness is
+\(\noderef{FinitePolygonalSetCyclicGlobalSourceSeparation}\) applied to the
+same concrete oriented edge-arc traversal, sorted cut lists, local piece
+numbering, source parameters, and affine source formulas.  On one parent
+elementary segment, strict sortedness and injectivity of the local piece number
+force equal sources to come from the same local interval.  On the same edge
+arc but different elementary segments, a repeated source would put a source at
+the terminal vertex of an earlier elementary segment, contradicting
+nondegeneracy of the cut interval.  On different edge arcs, the simple closed
+curve's adjacent and non-adjacent intersection fields rule out equality except
+at an arc target, and a piece source is never the target of its parent arc.
+Thus two actual elementary pieces with the same source are equal.
 
 The same-elementary-segment intersection assertion is proved directly from
 the sorted cut lists supplied by

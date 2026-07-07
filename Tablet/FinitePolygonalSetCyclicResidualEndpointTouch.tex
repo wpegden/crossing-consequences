@@ -1,0 +1,57 @@
+\begin{helper}
+Let \(J\) be a simple closed polygonal curve.  Suppose a family of
+elementary pieces of \(J\) is given, where each piece has a parent edge arc, a
+parent elementary segment of that arc, source and target parameters
+\(0\le s<t\le 1\), affine source and target points on the parent elementary
+segment, and closed straight carrier between those endpoints.  If two pieces
+\(i\) and \(j\) have a common carrier point \(x\), and the following three
+possibilities have all been excluded:
+they are on the same parent elementary segment; they are on the same edge arc
+with a gap of at least one elementary segment between them; and they are on
+non-adjacent edge arcs, then \(x\) is a forward endpoint touch.  More
+precisely, either \(x\) is the target of \(i\) and the source of \(j\), or
+\(x\) is the target of \(j\) and the source of \(i\).
+\end{helper}
+\begin{proof}
+For any piece \(q\), its source and target are affine images of two parameters
+on its parent elementary segment, and its carrier is the closed segment between
+those two affine images.  Since \(0\le s_q<t_q\le 1\), the carrier of \(q\) is
+contained in the parent elementary segment.  Moreover, if a point of the
+carrier is the right endpoint of the parent elementary segment, then the
+parameter interval for \(q\) must have upper endpoint \(1\), so the point is
+the target of \(q\).  Similarly, if a point of the carrier is the left endpoint
+of the parent elementary segment, then the parameter interval for \(q\) must
+have lower endpoint \(0\), so the point is the source of \(q\).  These
+assertions use injectivity of the affine parametrization of a nondegenerate
+elementary segment, whose nondegeneracy follows from the simple-vertices field
+of \(\noderef{PolygonalArc}\).
+
+First suppose that \(i\) and \(j\) lie on the same edge arc \(\gamma\).  Since
+the same-parent-elementary-segment case is excluded, their elementary segment
+indices are unequal.  Since the separated-same-edge-arc case is excluded, the
+two indices must be consecutive in one order.  The segment-intersection field
+of \(\noderef{PolygonalArc}\) says that two consecutive elementary segments
+of \(\gamma\) meet exactly in their shared vertex.  Thus the common point
+\(x\) is this shared vertex.  If the segment of \(i\) immediately precedes the
+segment of \(j\), the shared vertex is the right endpoint of \(i\)'s parent
+segment and the left endpoint of \(j\)'s parent segment; by the endpoint
+parameter observation above, \(x=\operatorname{target}(i)\) and
+\(x=\operatorname{source}(j)\).  The reverse consecutive order gives
+\(x=\operatorname{target}(j)\) and \(x=\operatorname{source}(i)\).
+
+It remains to consider the case where the parent edge arcs are different.
+The non-adjacent-edge-arc case has been excluded, so one of the two parent
+edge arcs is the successor of the other.  If the parent arc of \(j\) is the
+successor of the parent arc of \(i\), then the adjacent-intersection field of
+\(\noderef{SimpleClosedPolygonalCurve}\) identifies the intersection of the
+two arc carriers with the target endpoint of \(i\)'s parent arc, which is also
+the source endpoint of \(j\)'s parent arc by the adjacent-endpoint field.
+A piece carrier can meet the target endpoint of its parent arc only at its own
+target: otherwise the target vertex would lie on a non-last parent elementary
+segment, contradicting the segment-intersection and simple-vertices fields of
+\(\noderef{PolygonalArc}\); in the last-segment case the preceding endpoint
+parameter observation applies.  The analogous source-endpoint statement holds
+at the first elementary segment.  Therefore \(x\) is the target of \(i\) and
+the source of \(j\).  The opposite successor relation gives the symmetric
+conclusion, with \(i\) and \(j\) interchanged.
+\end{proof}

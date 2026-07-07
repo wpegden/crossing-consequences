@@ -115,13 +115,14 @@
 | FinitePolygonalSetCyclicPieceFiniteDeletionDense | proof | - | closed |
 | FinitePolygonalSetCyclicPieceSourceNotArcTarget | proof | - | closed |
 | FinitePolygonalSetCyclicPieceSourceNotSegmentTarget | proof | - | closed |
+| FinitePolygonalSetCyclicResidualEndpointTouch | proof | - | closed |
 | FinitePolygonalSetCyclicSameArcSeparatedActualPiecesDisjoint | proof | - | closed |
 | FinitePolygonalSetCyclicSameArcSeparatedSegmentPiecesDisjoint | proof | - | closed |
 | FinitePolygonalSetCyclicSameEdgeArcSourceSeparation | proof | - | closed |
 | FinitePolygonalSetCyclicSameElementarySegmentSourceSeparation | proof | - | closed |
 | FinitePolygonalSetCyclicSourceOccurrenceCollapse | proof | - | closed |
 | FinitePolygonalSetCyclicStreamPredecessorUnlistedInBlock | proof | - | closed |
-| FinitePolygonalSetCyclicSuccessorOrder | proof | - | open |
+| FinitePolygonalSetCyclicSuccessorOrder | proof | - | closed |
 | FinitePolygonalSetCyclicSuccessorPiecesContained | proof | - | closed |
 | FinitePolygonalSetCyclicTraversalCuts | definition | - | closed |
 | FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences | proof | - | closed |
@@ -313,4 +314,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 268/308 closed
+**Summary:** 270/309 closed
