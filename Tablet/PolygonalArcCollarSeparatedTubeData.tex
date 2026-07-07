@@ -9,11 +9,43 @@ parameters, a positive half-width, and a perpendicular normal exactly as in
 \(\noderef{PolygonalArcCollarMiddleTubeData}\), but with the parameter slack
 and perpendicular width chosen below the forbidden margin.
 
-Concretely, \(T_j\) is an open product rectangle around \(M_j\), the two
-halves are its positive and negative normal-coordinate subrectangles, and
-\(M_j\subseteq T_j\).  Each tube lies in the \(\eta\)-neighborhood of the
-carrier.  Moreover every point of \(T_j\) is within distance
-\(<\mu_j/2\) of some point of \(M_j\).  Consequently \(T_j\) is disjoint from
-every nonadjacent listed segment, from every nonincident closed control disk,
-from every nonadjacent middle core, and from every nonadjacent separated tube.
+For each valid listed segment index \(j\), write \(p_i\) for the \(i\)-th
+vertex of \(\gamma\),
+\[
+  D_j=\operatorname{dist}(p_j,p_{j+1}),\qquad
+  a_j=\frac{r_j}{D_j},\qquad
+  b_j=1-\frac{r_{j+1}}{D_j}.
+\]
+If \(\ell_j\) and \(u_j\) are the lower and upper parameters, \(w_j\) is the
+half-width, and \(n_j\) is the chosen normal, then
+\[
+  0<\ell_j<a_j,\qquad b_j<u_j<1,\qquad 0<w_j,
+\]
+\(n_j\) is orthogonal to \(p_{j+1}-p_j\), \(\|n_j\|=D_j\), and
+\(w_j\|n_j\|<\eta\).  The margin-quarter bounds are recorded explicitly:
+\[
+  w_j\|n_j\|<\frac{\mu_j}{4},\qquad
+  (a_j-\ell_j)D_j<\frac{\mu_j}{4},\qquad
+  (u_j-b_j)D_j<\frac{\mu_j}{4}.
+\]
+
+Concretely,
+\[
+  T_j=\{(1-t)p_j+t p_{j+1}+s n_j:\ell_j<t<u_j,\ -w_j<s<w_j\},
+\]
+\[
+  T_j^+=\{(1-t)p_j+t p_{j+1}+s n_j:\ell_j<t<u_j,\ 0<s<w_j\},
+\]
+and
+\[
+  T_j^-=\{(1-t)p_j+t p_{j+1}+s n_j:\ell_j<t<u_j,\ -w_j<s<0\}.
+\]
+Thus \(T_j\) is an open product rectangle around \(M_j\), the two halves are
+its positive and negative normal-coordinate subrectangles, and
+\(M_j,T_j^+,T_j^-\subseteq T_j\).  Each tube lies in the
+\(\eta\)-neighborhood of the carrier.  Moreover every point of \(T_j\) is
+within distance \(<\mu_j/2\) of some point of \(M_j\).  Finally, the datum
+records that \(T_j\) is disjoint from every nonadjacent listed segment, from
+every nonincident closed control disk, from every nonadjacent middle core,
+and from every nonadjacent separated tube.
 \end{definition}
