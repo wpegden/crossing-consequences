@@ -1,13 +1,45 @@
 \begin{definition}
-For a polygonal arc \(\gamma\), collar control radii, and the corresponding
-middle subsegments, a middle-tube datum assigns to each listed segment a
-product-shaped thin rectangle around its middle subsegment.  The datum consists
-of an open parameter interval extending the closed middle parameter interval, a
-positive signed-normal half-width, a perpendicular normal vector, the whole
-tube, and its positive and negative signed-normal halves.  The normal vector is
-chosen with norm equal to the length of the corresponding segment, and the
-half-width is small enough that the half-width times this normal norm is less
-than \(\eta\).  The middle subsegment is contained in the tube, the two signed
-halves are contained in the tube, and every tube point lies within the
-prescribed \(\eta\)-neighborhood of the carrier of \(\gamma\).
+Let \(\gamma\) be a polygonal arc, let \(\eta\in\mathbb R\), let
+\((r_i)\) be a collar control-radius datum for \((\gamma,\eta)\) in the
+sense of \(\noderef{PolygonalArcCollarControlRadii}\), and let
+\((M_j)\) be a middle-segment datum for these control radii in the sense of
+\(\noderef{PolygonalArcCollarMiddleSegmentData}\).  Write
+\(p_i\) for the listed vertices of \(\gamma\).  A middle-tube datum assigns
+to each valid listed segment \([p_j,p_{j+1}]\) numbers
+\[
+  \ell_j,\quad u_j,\quad w_j
+\]
+and a vector \(n_j\), together with sets \(T_j,T_j^+,T_j^-\), such that
+\[
+  0<\ell_j<
+    \frac{r_j}{\operatorname{dist}(p_j,p_{j+1})}
+  \quad\text{and}\quad
+  1-\frac{r_{j+1}}{\operatorname{dist}(p_j,p_{j+1})}
+    <u_j<1.
+\]
+Thus the open interval \((\ell_j,u_j)\) strictly contains the closed
+middle parameter interval defining \(M_j\).  The half-width satisfies
+\(w_j>0\).  The normal vector is perpendicular to
+\(p_{j+1}-p_j\), has norm
+\(\operatorname{dist}(p_j,p_{j+1})\), and satisfies
+\(w_j\|n_j\|<\eta\).  Writing
+\(\operatorname{lineMap}(p_j,p_{j+1};t)=(1-t)p_j+t p_{j+1}\), the tube
+and its two signed-normal halves are exactly
+\[
+  T_j=\{\operatorname{lineMap}(p_j,p_{j+1};t)+s n_j:
+        t\in(\ell_j,u_j),\ s\in(-w_j,w_j)\},
+\]
+\[
+  T_j^+=\{\operatorname{lineMap}(p_j,p_{j+1};t)+s n_j:
+        t\in(\ell_j,u_j),\ s\in(0,w_j)\},
+\]
+and
+\[
+  T_j^-=\{\operatorname{lineMap}(p_j,p_{j+1};t)+s n_j:
+        t\in(\ell_j,u_j),\ s\in(-w_j,0)\}.
+\]
+For every valid \(j\), the middle subsegment \(M_j\) is contained in
+\(T_j\), the two signed halves \(T_j^+\) and \(T_j^-\) are contained in
+\(T_j\), and every point of \(T_j\) lies within distance \(<\eta\) of a
+point of the carrier of \(\gamma\).
 \end{definition}
