@@ -165,6 +165,7 @@
 | PlaneFaceDataExists | proof | - | open |
 | PlaneTreeOneFace | proof | - | open |
 | PolygonalArc | definition | - | closed |
+| PolygonalArcCarrierCompact | proof | Compactness of polygonal arc carriers | closed |
 | PolygonalArcCollar | proof | - | closed |
 | PolygonalArcEndpointGluedSegmentCertificates | proof | Segment certificates for endpoint-glued polygonal arcs | closed |
 | PolygonalArcEndpointGluedSegmentOccurrence | proof | Occurrence index for endpoint-glued segments | closed |
@@ -317,4 +318,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 272/312 closed
+**Summary:** 273/313 closed

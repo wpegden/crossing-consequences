@@ -163,6 +163,7 @@
 | PlaneFaceDataExists | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, FinitePolygonalSetComplementComponents, OrdinaryDrawingImage, OrdinaryDrawingImageFinitePolygonalSet, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorCompatibility, PlaneDrawingDartSectorData, PlaneFaceData |
 | PlaneTreeOneFace | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PendantArcComplementConnected, PlaneFaceData, PolygonalArc, PolygonallyPathConnected |
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
+| PolygonalArcCarrierCompact | lemma | proof | closed | - | Compactness of polygonal arc carriers | PolygonalArc |
 | PolygonalArcCollar | lemma | proof | closed | - | - | ComplementComponent, ConnectedSubsetContainedInUniqueComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneDrawingEdgeArcSideStripsAvoidImage, PolygonalArc, PolygonalArcSideStripsAvoidCompact, PolygonalSideStrips, PositiveSeparation |
 | PolygonalArcEndpointGluedSegmentCertificates | helper | proof | closed | - | Segment certificates for endpoint-glued polygonal arcs | PolygonalArcEndpointGluedSegmentOccurrence |
 | PolygonalArcEndpointGluedSegmentOccurrence | helper | proof | closed | - | Occurrence index for endpoint-glued segments | PolygonalArcEndpointGluedVertices |
@@ -175,7 +176,7 @@
 | PolygonalArcFromConcatenatedPieces | helper | proof | closed | - | Concatenating checked polygonal pieces | PolygonalArc |
 | PolygonalArcFromEndpointGluedPieces | helper | proof | closed | - | Endpoint-glued polygonal arc from certified pieces | PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcEndpointGluedVerticesBasic, PolygonalArcFromConcatenatedPieces |
 | PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
-| PolygonalArcSideStripsAvoidCompact | lemma | proof | open | - | - | PolygonalSideStrips, PositiveSeparation |
+| PolygonalArcSideStripsAvoidCompact | lemma | proof | open | - | - | PolygonalArcCarrierCompact, PolygonalSideStrips, PositiveSeparation |
 | PolygonalArcVertexMemCarrier | lemma | proof | closed | - | Vertices lie in the carrier of a polygonal arc | PolygonalArc |
 | PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
 | PolygonalPath | definition | definition | closed | - | - | Preamble |
@@ -316,4 +317,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 312 nodes | **Closed:** 272 | **Open:** 40
+**Total:** 313 nodes | **Closed:** 273 | **Open:** 40

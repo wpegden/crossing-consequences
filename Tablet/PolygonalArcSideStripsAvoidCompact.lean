@@ -1,3 +1,4 @@
+import Tablet.PolygonalArcCarrierCompact
 import Tablet.PolygonalSideStrips
 import Tablet.PositiveSeparation
 
@@ -11,4 +12,6 @@ lemma PolygonalArcSideStripsAvoidCompact (γ : PolygonalArc)
       Disjoint F γ.carrier →
         ∃ S : PolygonalSideStrips γ, Disjoint S.collar F := by
 -- BODY
+  intro hF hFγ
+  have hγcompact : IsCompact γ.carrier := PolygonalArcCarrierCompact γ
   sorry

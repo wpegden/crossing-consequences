@@ -1,0 +1,13 @@
+\begin{lemma}[Compactness of polygonal arc carriers]
+For every polygonal arc \(\gamma\), the carrier of \(\gamma\) is compact.
+\end{lemma}
+\begin{proof}
+By \(\noderef{PolygonalArc}\), the carrier of \(\gamma\) is exactly the union,
+over the finitely many consecutive index pairs in the vertex list, of the
+closed line segments joining those consecutive vertices.  For any two
+vertices \(a\) and \(b\), the segment \([a,b]\) is the image of the compact
+interval \([0,1]\) under the continuous affine map
+\(t\mapsto (1-t)a+tb\).  Hence each such segment is compact.  A finite union
+of compact subsets of \(\mathbb R^2\) is compact, so the carrier of
+\(\gamma\) is compact.
+\end{proof}
