@@ -8,52 +8,126 @@ collar meets the drawing image only along the relative interior of
 \(\mathbb R^2\setminus |D|\).
 \end{lemma}
 \begin{proof}
-Begin with the collar construction of
-\(\noderef{PolygonalArcSideStripsAvoidCompact}\), but impose additional finite
-avoidance conditions coming from the drawing.  The drawing image
-\(|D|\) is, by \(\noderef{OrdinaryDrawingImage}\), the union of finitely many
-vertex placements and finitely many edge-arc carriers.  The definition
-\(\noderef{OrdinaryPolygonalDrawing}\) says that vertex placements are
-injective, no vertex placement lies in an edge interior, intersections of two
-edge interiors are exactly the points recorded by the crossing set, and no two
-distinct edges share a nondegenerate subarc.
+Use the equality \(D.edgeArc(e)=\gamma\) to identify the selected drawn edge
+with \(\gamma\).  By \(\noderef{OrdinaryDrawingImage}\), the drawing image
+\(|D|\) is the union of the finite set of vertex placements and the finitely
+many carriers of the edge arcs of \(D\).  By
+\(\noderef{OrdinaryPolygonalDrawing}\), no vertex placement lies in the
+relative interior of any edge arc, the crossing set is exactly the set of
+points lying in the relative interiors of two distinct edge arcs, and no two
+distinct edge arcs share a nondegenerate subarc.  Since
+\(D.crossingSet.card=0\), the crossing set is empty.  Hence no edge arc
+different from \(e\) meets \(\gamma.relativeInterior\) in its own relative
+interior, and no vertex placement lies in \(\gamma.relativeInterior\).
 
-At each endpoint of \(e\), choose the endpoint control disk so small that it
-contains no nonincident vertex placement and meets no nonincident edge arc.
-For every edge incident with the same endpoint, shrink the disk until that
-edge contributes only its initial straight germ.  Distinct incident germs
-cannot coincide on a nondegenerate initial subarc, by the
-no-shared-nondegenerate-subarc condition in
-\(\noderef{OrdinaryPolygonalDrawing}\).  They also cannot meet again at an
-interior point of the disk: such a point would lie in the relative interiors
-of two distinct edge arcs, hence in the crossing set by the crossing-set
-specification, while the hypothesis \(D.\operatorname{crossingSet}.card=0\)
-means that the crossing set is empty.  Therefore the finitely many incident
-germs determine finitely many angular sectors, and the two sectors immediately
-adjacent to the oriented germ of \(e\) are free of all other edge germs.  Put
-the left and right endpoint wedges inside these two free sectors.
+Choose first a global compact-avoidance scale for \(F\), exactly as follows.
+The carrier of \(\gamma\) is compact by \(\noderef{PolygonalArc}\), since it
+is a finite union of compact line segments.  If \(F\ne\varnothing\), apply
+\(\noderef{PositiveSeparation}\) to the compact disjoint sets
+\(\gamma.carrier\) and \(F\), and choose \(\eta_F>0\) smaller than one third
+of the resulting lower bound.  If \(F=\varnothing\), choose any
+\(\eta_F>0\).  All collar pieces below will be kept in the
+\(\eta_F\)-neighborhood of \(\gamma.carrier\), so they are disjoint from
+\(F\).
 
-Now consider the middle pieces and interior bend disks of \(\gamma\), away from
-the endpoint control disks.  Every vertex placement and every edge-arc piece
-not belonging to \(e\) is compact.  Such a forbidden piece is disjoint from
-the compact middle pieces and bend neighborhoods selected on \(\gamma\): an
-intersection with a nonincident edge interior would be a crossing point, and a
-nondegenerate overlap would violate the no-shared-nondegenerate-subarc
-condition.  Since there are only finitely many forbidden compact pairs,
-\(\noderef{PositiveSeparation}\) gives a positive lower bound for all their
-distances after the endpoint germs have been removed from consideration.
-Choose the rectangles and bend sectors with widths smaller than this lower
-bound and also smaller than the compact-set avoidance scale for \(F\).
+Fix a cleaned vertex list for \(\gamma\), obtained from the vertex list in
+\(\noderef{PolygonalArc}\) by deleting redundant collinear subdivision points
+without changing the carrier or relative interior.
 
-The resulting collar is still the collar described in
-\(\noderef{PolygonalArcSideStripsAvoidCompact}\), so it is disjoint from \(F\)
-and supplies side-strip data in the sense of
-\(\noderef{PolygonalSideStrips}\).  By the additional endpoint-sector and
-middle-piece choices, every point of the collar that belongs to the drawing
-image lies on the relative interior of the selected edge arc \(\gamma\).  The
-left and right side strips are disjoint from the carrier of \(\gamma\) by the
-side-strip definition, so they contain no point of this relative interior.
-Consequently both side strips are subsets of
-\(\mathbb R^2\setminus |D|\), and the asserted drawing-adapted side-strip data
-has been constructed.
+Now isolate the two endpoints of \(\gamma\).  Consider one endpoint \(x\).
+The only vertex placement equal to \(x\) is the corresponding endpoint vertex,
+by injectivity of the vertex placement.  If an edge not incident with that
+vertex had \(x\) on its carrier, then \(x\) would either be a nonincident
+vertex placement or would lie in the relative interior of that edge, both
+forbidden by \(\noderef{OrdinaryPolygonalDrawing}\).  Thus the compact
+carriers of nonincident edges, and the other vertex placements, are disjoint
+from the compact singleton \(\{x\}\).  Applying
+\(\noderef{PositiveSeparation}\) to these finitely many compact pairs gives a
+positive radius within which no nonincident drawing piece appears.
+
+For each edge incident with \(x\), the polygonal arc has a first straight
+germ issuing from \(x\).  Shrink the endpoint disk, using compact separation
+from the remainder of each incident arc after a sufficiently short initial
+subsegment, so that inside the disk every incident edge contributes only its
+initial germ.  Two distinct incident germs cannot contain the same
+nondegenerate initial subarc, by the no-shared-nondegenerate-subarc condition.
+They also cannot meet at a second point in the punctured disk: such a point
+would lie in the relative interiors of two distinct edge arcs and hence in the
+empty crossing set.  Therefore the finitely many incident germs determine
+finitely many angular gaps in the punctured endpoint disk, and there is a
+small angular aperture about the germ of \(\gamma\) that contains no other
+incident germ.  Put the endpoint tube for \(\gamma\) inside this aperture,
+with positive width along the open germ and width tending to zero at \(x\), so
+that the tube contains the relative-interior germ of \(\gamma\), omits \(x\),
+and is disjoint from all other drawing pieces in the endpoint disk.  For the
+selected edge \(\gamma\), also keep this endpoint control radius smaller than
+one third of the length of the adjacent cleaned segment.  Do this at both
+endpoints, choosing the two closed endpoint control disks disjoint.
+
+It remains to choose the collar away from the endpoint disks.  For each
+interior bend point \(p\) of the cleaned list, every drawing piece not
+belonging to \(e\) is disjoint from \(p\): a vertex placement at \(p\) would
+lie in the relative interior of the edge \(e\), and a point of another edge's
+relative interior at \(p\) would be a crossing point.  The finitely many
+forbidden drawing pieces are compact, so applying
+\(\noderef{PositiveSeparation}\) to \(\{p\}\) and each such piece, and also to
+\(\{p\}\) and the nonincident segment pieces of \(\gamma\), lets us choose a
+closed bend control disk, with radius also smaller than one third of the
+length of each incident cleaned segment.  Its open interior lies in the
+\(\eta_F\)-neighborhood of \(\gamma.carrier\), meets \(\gamma.carrier\) only
+in the two incident segment germs, is disjoint from all other drawing pieces,
+and satisfies the one-third radius bounds.  After choosing all bend disks,
+shrink the finitely many control disks if necessary, preserving all the
+preceding strict inequalities, so that they are pairwise disjoint.  The
+one-third radius bounds ensure that each cleaned segment still has a nonempty
+part between its two adjacent control disks.
+
+For every straight segment of \(\gamma\) between the chosen endpoint and bend
+control disks, the remaining middle subsegment is therefore nonempty and
+compact.  It is disjoint from every compact forbidden drawing piece not
+belonging to \(e\), and from all nonincident compact segment pieces of
+\(\gamma\); otherwise the
+intersection would either put a vertex in an edge interior, put two distinct
+edge interiors at a point of the empty crossing set, or create a
+nondegenerate shared subarc, all contrary to
+\(\noderef{OrdinaryPolygonalDrawing}\).  Finitely many applications of
+\(\noderef{PositiveSeparation}\) give a positive minimum distance from this
+middle subsegment to all those compact forbidden sets and, when
+\(F\ne\varnothing\), to \(F\).  Choose a thin open rectangle around the middle
+subsegment with perpendicular half-width smaller than this minimum and smaller
+than \(\eta_F\).
+
+Let \(C\) be the union of the endpoint tubes, the middle rectangles, and the
+whole open interior bend disks.  As in the field-by-field verification of the
+side-strip definition \(\noderef{PolygonalSideStrips}\), removing
+\(\gamma.relativeInterior\) from these local product pieces leaves exactly two
+open connected sides: middle rectangles split into left and right
+half-rectangles, full bend disks split into two sectors after the two incident
+arc germs and the bend point are removed, and endpoint tubes split into two
+tapering endpoint wedges after the endpoint germ is removed.  Let \(L\) and
+\(R\) be the unions of the left and right local pieces.  Then
+\((C,L,R)\) is side-strip data for \(\gamma\), and the initial scale choice
+gives \(C\cap F=\varnothing\).
+
+Finally prove the drawing-image inclusions.  Let \(y\in C\cap |D|\).  By
+\(\noderef{OrdinaryDrawingImage}\), \(y\) is either a vertex placement or lies
+on some edge-arc carrier.  The construction of the endpoint tubes, middle
+rectangles, and bend disks excluded all vertex placements from \(C\), so the
+first case is impossible.  If \(y\) lies on the carrier of the selected edge
+\(e\), then \(D.edgeArc(e)=\gamma\), and the construction makes
+\(C\cap\gamma.carrier=\gamma.relativeInterior\); hence
+\(y\in\gamma.relativeInterior\).  If \(y\) lies on the carrier of another
+edge, then either \(y\) is in an endpoint tube, where the endpoint-sector
+choice excludes every other incident or nonincident drawing piece, or it is in
+a middle rectangle or bend disk, where the compact-separation choices exclude
+every drawing piece not belonging to \(e\).  This is impossible.  Therefore
+\[
+  C\subseteq |D|^c\cup\gamma.relativeInterior .
+\]
+Since \(L\) and \(R\) are side strips, \(\noderef{PolygonalSideStrips}\) gives
+\(L\cap\gamma.carrier=\varnothing\) and
+\(R\cap\gamma.carrier=\varnothing\).  If a point of \(L\) or \(R\) were in
+\(|D|\), the inclusion just proved would put it in
+\(\gamma.relativeInterior\subseteq\gamma.carrier\), a contradiction.  Thus
+\(L\subseteq |D|^c\) and \(R\subseteq |D|^c\), as required.
 \end{proof}

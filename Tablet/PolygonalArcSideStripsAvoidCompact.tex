@@ -4,63 +4,105 @@ set disjoint from the carrier of \(\gamma\).  Then there is side-strip data
 for \(\gamma\) whose collar is disjoint from \(F\).
 \end{lemma}
 \begin{proof}
-Write the vertices of the arc, after deleting redundant collinear subdivision
-points and subdividing at every bend, as \(p_0,\ldots,p_m\).  By
-\(\noderef{PolygonalArc}\), the carrier is the finite union of the consecutive
-segments \([p_i,p_{i+1}]\); adjacent segments meet only in their common listed
-endpoint, nonadjacent segments are disjoint, and no listed vertex lies in the
-relative interior of a nonincident segment.
+Write the vertices supplied by \(\noderef{PolygonalArc}\) as
+\(p_0,\ldots,p_m\).  The carrier is the finite union of the compact segments
+\([p_i,p_{i+1}]\), adjacent segments meet only in their common listed endpoint,
+nonadjacent segments are disjoint, and a listed vertex is not in the relative
+interior of any nonincident segment.  Delete redundant collinear subdivision
+points for which the two incident segments form one straight segment; this
+does not change the carrier or the relative interior.  Thus every interior
+vertex of the cleaned chain is a genuine bend, while each deleted collinear
+point lies in the interior of a cleaned straight segment and will be covered by
+a middle rectangle.
 
-First choose a global scale.  If \(F\) is nonempty, the carrier of
-\(\gamma\) is compact as a finite union of compact segments, and it is
-disjoint from \(F\).  Applying \(\noderef{PositiveSeparation}\) to the carrier
-and \(F\), choose \(\delta>0\) such that every point of \(F\) is at distance at
-least \(\delta\) from every point of the carrier.  Pick
-\(0<\eta<\delta/3\).  If \(F=\varnothing\), choose any \(\eta>0\).  Every
-collar piece below will be contained in the \(\eta\)-neighborhood of the
-carrier, so in the nonempty case it is disjoint from \(F\), and in the empty
-case this is automatic.
+First choose a scale that keeps all later pieces away from \(F\).  The carrier
+of \(\gamma\) is compact, because it is a finite union of compact segments.  If
+\(F\) is nonempty, then the carrier and \(F\) are nonempty compact disjoint
+sets, so \(\noderef{PositiveSeparation}\) gives a number \(\delta_F>0\) such
+that every point of \(F\) has distance at least \(\delta_F\) from every point
+of the carrier.  Choose \(0<\eta<\delta_F/3\).  If \(F=\varnothing\), choose
+any \(\eta>0\).  It will be enough to keep every collar piece inside the
+\(\eta\)-neighborhood of the carrier: then, in the nonempty case, a point of
+both \(F\) and the collar would be within \(\eta\) of a carrier point,
+contradicting the lower bound \(\delta_F\), and in the empty case there is
+nothing to avoid.
 
-Around each interior bend \(p_i\), choose a disk so small that it lies in this
-\(\eta\)-neighborhood, meets the carrier only in the two incident segment
-germs, and meets no nonincident segment.  This is possible because each
-nonincident segment is compact and does not contain \(p_i\), so
-\(\noderef{PositiveSeparation}\) gives a positive lower bound for its distance
-from the one-point set \(\{p_i\}\); there are only finitely many such
-constraints.  Choose endpoint control disks similarly, requiring each endpoint
-disk to meet the carrier only in the one incident germ.  Shrink all control
-disks once more so that they are pairwise disjoint.
+Now choose compact control disks before choosing any open collar pieces.  For
+each remaining interior bend \(p_i\), consider the finite family consisting of
+all nonincident segment carriers and all other listed vertices.  Each member
+of this family is compact and is disjoint from the one-point compact set
+\(\{p_i\}\), by the intersection and vertex-avoidance clauses of
+\(\noderef{PolygonalArc}\).  Applying \(\noderef{PositiveSeparation}\) to
+\(\{p_i\}\) and to each nonempty member of this finite family gives positive
+lower bounds.  Choose a radius smaller than \(\eta\), smaller than half the
+distance to every nonincident segment, smaller than half the distance to every
+other listed vertex, and smaller than one third of the length of each incident
+cleaned segment.  The closed disk of this radius is compact; its interior
+meets the carrier only in the two incident segment germs.  Make the same
+compact-distance choice at the two endpoints, but there requiring the
+corresponding open endpoint disk to meet the carrier only in the one incident
+segment germ and taking its radius smaller than one third of the length of
+that incident cleaned segment.  Because only finitely many disks are involved,
+shrink the radii, still preserving the preceding inequalities, so that the
+closed control disks are pairwise disjoint.  On every cleaned segment, the two
+adjacent control radii therefore have sum strictly smaller than the segment
+length.
 
-For each straight subsegment, remove the two adjacent control disks.  The
-remaining middle part is compact.  It is separated from \(F\), from every
-nonadjacent subsegment, and from all nonadjacent control disks by a positive
-minimum distance, again by finitely many applications of
-\(\noderef{PositiveSeparation}\).  Choose a thin open rectangle around the
-middle part, with long direction parallel to the segment and perpendicular
-half-width smaller than all these positive bounds and smaller than \(\eta\).
-After possibly shrinking the neighboring control disks first, every subsegment
-has such a middle rectangle.  The rectangles meet only the intended adjacent
-control disks and are disjoint from \(F\).
+For each straight segment of the cleaned chain, remove the interiors of the
+two adjacent control disks from that segment.  The remaining middle piece is a
+nonempty compact subsegment.  Compare it only with compact forbidden sets:
+nonincident segment carriers, nonadjacent closed control disks, and, in the
+case \(F\ne\varnothing\), the compact set \(F\).  Each such forbidden compact
+set is disjoint from the middle piece by the previous choices and by the
+hypotheses on \(F\).  Finitely many applications of
+\(\noderef{PositiveSeparation}\) therefore give a positive lower bound for all
+these distances.  Choose an open rectangle about the middle piece, with axis
+parallel to the segment and perpendicular half-width smaller than all of those
+bounds and smaller than \(\eta\).  Then each such rectangle lies in the
+\(\eta\)-neighborhood of the carrier, meets only the two intended neighboring
+control disks, and is disjoint from \(F\) and from all nonincident segment
+pieces.
 
-Inside an endpoint disk, use a tapering open wedge along the single incident
-germ rather than the whole disk; its width tends to zero at the endpoint, so
-the two sides of the arc do not join around the endpoint.  Inside an interior
-bend disk, the two incident radial subarcs divide the disk, after deleting
-those radial arcs, into exactly two open sectors.  The orientation of
-\(\gamma\) identifies one sector with the continuation of the left
-half-rectangles and the other with the continuation of the right
-half-rectangles.
+The collar pieces are now chosen as follows.  Around an interior bend, put the
+whole open bend disk into the collar, not the two sectors obtained after
+deleting the incident arc germs.  This is essential: the bend point itself and
+the adjacent relative-interior germs of the two incident segments belong to
+\(\gamma\)'s relative interior, and the collar must contain them.  Around an
+endpoint, do not use the whole endpoint disk.  Instead use a tapering open
+tube inside the endpoint disk along the single incident germ, with positive
+width at every point of the open germ and width tending to zero at the
+endpoint; this set contains the relative-interior germ but omits the endpoint
+itself.  Together with the middle rectangles, these pieces form an open set
+\(C\).  By construction every point of the relative interior of \(\gamma\) is
+contained in at least one endpoint tube, middle rectangle, or full bend disk,
+so \(\gamma.\mathrm{relativeInterior}\subseteq C\).
 
-Let the collar be the union of all middle rectangles, interior bend sectors,
-and endpoint wedges.  Let the left strip be the union of the left
-half-rectangles, left bend sectors, and left endpoint wedges; define the right
-strip analogously.  These sets are open.  The collar contains the relative
-interior of \(\gamma\), each side strip lies in the collar, each side strip is
-disjoint from the carrier, the two side strips are disjoint, and deleting the
-relative interior of the arc from the collar leaves exactly their union.  Each
-side strip is nonempty and connected because consecutive pieces overlap
-through the corresponding bend sector and attach to the endpoint wedges.  Thus
-the three sets satisfy the side-strip definition
-\(\noderef{PolygonalSideStrips}\), and the collar is disjoint from \(F\) by
-the initial choice of scale.
+Remove the relative interior of the arc from these collar pieces.  In a middle
+rectangle, the removed center segment separates the rectangle into a left
+half-rectangle and a right half-rectangle.  In a full interior bend disk, the
+two incident radial subarcs, including the bend point, are precisely the part
+of \(\gamma.\mathrm{relativeInterior}\) lying in the disk; deleting them leaves
+exactly two open sectors.  The sector met by the left half-rectangles of the
+two oriented incident segments is declared left, and the other sector is
+declared right.  In an endpoint tube, deleting the incident open germ leaves
+two tapering endpoint wedges, one on each side.  Let \(L\) be the union of all
+left half-rectangles, left bend sectors, and left endpoint wedges, and define
+\(R\) analogously on the right.
+
+The sets \(L\) and \(R\) are open, are contained in \(C\), and are disjoint
+from the carrier of \(\gamma\): the only carrier points inside the collar
+pieces are points of the relative interior, and those have been removed when
+forming \(L\) and \(R\).  They are disjoint from each other.  The preceding
+local descriptions also give the exact identity
+\[
+  C\setminus\gamma.\mathrm{relativeInterior}=L\cup R.
+\]
+Each of \(L\) and \(R\) is connected, because consecutive half-rectangles meet
+through the corresponding sector in every full bend disk, and the endpoint
+wedges attach to the adjacent half-rectangles in the endpoint tubes.  Hence
+\(C,L,R\) satisfy all fields in the side-strip definition
+\(\noderef{PolygonalSideStrips}\).  Finally, every collar piece was chosen in
+the \(\eta\)-neighborhood of the carrier, so the initial compact separation
+from \(F\) shows \(C\cap F=\varnothing\).  The side-strip data with collar
+\(C\) is therefore disjoint from \(F\).
 \end{proof}
