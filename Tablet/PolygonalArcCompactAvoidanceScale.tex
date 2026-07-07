@@ -1,0 +1,30 @@
+\begin{lemma}[Compact avoidance scale for polygonal arc carriers]
+Let \(\gamma\) be a polygonal arc and let \(F\subseteq\mathbb R^2\) be a
+compact set disjoint from the carrier of \(\gamma\).  Then there is a number
+\(\eta>0\) such that whenever a point \(z\) is within distance \(<\eta\) of
+some point of the carrier of \(\gamma\), the point \(z\) is not in \(F\).
+\end{lemma}
+\begin{proof}
+If \(F=\varnothing\), take \(\eta=1\).  Then no point \(z\) can belong to
+\(F\), so the asserted avoidance property is immediate.
+
+It remains to consider the case in which \(F\) is nonempty.  The carrier of
+\(\gamma\) is compact by \(\noderef{PolygonalArcCarrierCompact}\).  It is
+also nonempty: by \(\noderef{PolygonalArc}\), the vertex list of \(\gamma\)
+has length at least two, and the first listed vertex lies on the first closed
+segment of the polygonal chain, hence lies in the carrier.  Thus \(F\) and
+\(\gamma.\mathrm{carrier}\) are nonempty compact disjoint sets.
+
+Apply \(\noderef{PositiveSeparation}\) to the ordered pair
+\((F,\gamma.\mathrm{carrier})\).  We obtain a number \(\delta>0\) such that
+\[
+  \delta \le \operatorname{dist}(a,b)
+\]
+for every \(a\in F\) and every \(b\in\gamma.\mathrm{carrier}\).  Set
+\(\eta=\delta\).  Suppose \(z\) is within distance \(<\eta\) of some carrier
+point \(p\), and suppose for contradiction that \(z\in F\).  The separation
+inequality with \(a=z\) and \(b=p\) gives
+\(\eta=\delta\le\operatorname{dist}(z,p)\), while the neighborhood hypothesis
+gives \(\operatorname{dist}(z,p)<\eta\), a contradiction.  Hence \(z\notin F\),
+as required.
+\end{proof}

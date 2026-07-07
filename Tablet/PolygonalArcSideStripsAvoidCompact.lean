@@ -1,3 +1,4 @@
+import Tablet.PolygonalArcCompactAvoidanceScale
 import Tablet.PolygonalArcCarrierCompact
 import Tablet.PolygonalSideStrips
 import Tablet.PositiveSeparation
@@ -14,4 +15,5 @@ lemma PolygonalArcSideStripsAvoidCompact (γ : PolygonalArc)
 -- BODY
   intro hF hFγ
   have hγcompact : IsCompact γ.carrier := PolygonalArcCarrierCompact γ
+  obtain ⟨η, hηpos, hηavoid⟩ := PolygonalArcCompactAvoidanceScale γ F hF hFγ
   sorry
