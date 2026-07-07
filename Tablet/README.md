@@ -20,6 +20,7 @@
 | ComponentSegmentInOpenBall | proof | - | closed |
 | ConnectedEulerFormula | proof | - | open |
 | ConnectedPlanarEdgeBound | proof | - | open |
+| ConnectedSubsetContainedInUniqueComplementComponent | proof | - | closed |
 | CrossingInjectionIntoBranchPairs | proof | Counting crossings by injected branch pairs | closed |
 | CrossingLemma | proof | - | open |
 | CrossingNumber | definition | - | closed |
@@ -159,11 +160,12 @@
 | PlanarEdgeBound | proof | - | open |
 | PlaneDrawingDartSectorCompatibility | proof | - | open |
 | PlaneDrawingDartSectorData | definition | - | closed |
+| PlaneDrawingEdgeArcSideStripsAvoidImage | proof | - | open |
 | PlaneFaceData | definition | - | closed |
 | PlaneFaceDataExists | proof | - | open |
 | PlaneTreeOneFace | proof | - | open |
 | PolygonalArc | definition | - | closed |
-| PolygonalArcCollar | proof | - | open |
+| PolygonalArcCollar | proof | - | closed |
 | PolygonalArcEndpointGluedSegmentCertificates | proof | Segment certificates for endpoint-glued polygonal arcs | closed |
 | PolygonalArcEndpointGluedSegmentOccurrence | proof | Occurrence index for endpoint-glued segments | closed |
 | PolygonalArcEndpointGluedSegmentTransfer | proof | Segment transfer for endpoint-glued pieces | closed |
@@ -175,6 +177,7 @@
 | PolygonalArcFromConcatenatedPieces | proof | Concatenating checked polygonal pieces | closed |
 | PolygonalArcFromEndpointGluedPieces | proof | Endpoint-glued polygonal arc from certified pieces | closed |
 | PolygonalArcReverse | definition | - | closed |
+| PolygonalArcSideStripsAvoidCompact | proof | - | open |
 | PolygonalArcVertexMemCarrier | proof | Vertices lie in the carrier of a polygonal arc | closed |
 | PolygonalJordanSeparation | proof | - | open |
 | PolygonalPath | definition | - | closed |
@@ -314,4 +317,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 270/309 closed
+**Summary:** 272/312 closed

@@ -1,0 +1,14 @@
+import Tablet.PolygonalSideStrips
+import Tablet.PositiveSeparation
+
+open Classical
+noncomputable section
+
+-- [TABLET NODE: PolygonalArcSideStripsAvoidCompact]
+lemma PolygonalArcSideStripsAvoidCompact (γ : PolygonalArc)
+    (F : Set (EuclideanSpace ℝ (Fin 2))) :
+    IsCompact F →
+      Disjoint F γ.carrier →
+        ∃ S : PolygonalSideStrips γ, Disjoint S.collar F := by
+-- BODY
+  sorry

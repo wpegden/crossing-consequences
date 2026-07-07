@@ -1,0 +1,29 @@
+\begin{lemma}
+Let \(K,T\subseteq\mathbb R^2\).  If \(T\) is nonempty, connected, and
+contained in \(\mathbb R^2\setminus K\), then there is a unique complement
+component of \(K\) that contains \(T\).
+\end{lemma}
+\begin{proof}
+Choose \(x\in T\).  Since \(T\subseteq K^c\), the point \(x\) lies in \(K^c\).
+Let \(C_0\) be the connected component of \(x\) inside the subspace \(K^c\),
+viewed as a subset of \(\mathbb R^2\).
+
+The set \(C_0\) is nonempty because it contains \(x\), it is contained in
+\(K^c\), and it is connected by the standard connected-component property.
+It is maximal among connected subsets of \(K^c\) containing it: if
+\(C\subseteq K^c\) is connected and \(C_0\subseteq C\), then \(x\in C\), so the
+maximality of the connected component of \(x\) in \(K^c\) gives
+\(C\subseteq C_0\).  Thus \(C_0\) is a complement component of \(K\) in the
+sense of \(\noderef{ComplementComponent}\).  Because \(T\) is connected,
+contained in \(K^c\), and contains \(x\), the same connected-component
+maximality gives \(T\subseteq C_0\).
+
+Now let \(C\) be any complement component of \(K\) with \(T\subseteq C\).  Then
+\(x\in C\).  Since \(C\) is connected and contained in \(K^c\), the connected
+component property gives \(C\subseteq C_0\).  Conversely, \(C_0\) is connected,
+nonempty, contained in \(K^c\), and contains \(C\) once \(C\subseteq C_0\) is
+known; applying the maximality clause in the definition
+\(\noderef{ComplementComponent}\) for \(C\) gives \(C_0\subseteq C\).  Hence
+\(C=C_0\).  Therefore \(C_0\) is the unique complement component of \(K\)
+containing \(T\).
+\end{proof}

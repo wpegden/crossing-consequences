@@ -1,0 +1,59 @@
+\begin{lemma}
+Let \(D\) be a crossing-free ordinary polygonal drawing of a finite graph, let
+\(e\) be an edge, and suppose the edge arc of \(e\) is the polygonal arc
+\(\gamma\).  If \(F\) is compact and disjoint from the carrier of \(\gamma\),
+then \(\gamma\) has side-strip data whose collar is disjoint from \(F\), whose
+collar meets the drawing image only along the relative interior of
+\(\gamma\), and whose two side strips lie in
+\(\mathbb R^2\setminus |D|\).
+\end{lemma}
+\begin{proof}
+Begin with the collar construction of
+\(\noderef{PolygonalArcSideStripsAvoidCompact}\), but impose additional finite
+avoidance conditions coming from the drawing.  The drawing image
+\(|D|\) is, by \(\noderef{OrdinaryDrawingImage}\), the union of finitely many
+vertex placements and finitely many edge-arc carriers.  The definition
+\(\noderef{OrdinaryPolygonalDrawing}\) says that vertex placements are
+injective, no vertex placement lies in an edge interior, intersections of two
+edge interiors are exactly the points recorded by the crossing set, and no two
+distinct edges share a nondegenerate subarc.
+
+At each endpoint of \(e\), choose the endpoint control disk so small that it
+contains no nonincident vertex placement and meets no nonincident edge arc.
+For every edge incident with the same endpoint, shrink the disk until that
+edge contributes only its initial straight germ.  Distinct incident germs
+cannot coincide on a nondegenerate initial subarc, by the
+no-shared-nondegenerate-subarc condition in
+\(\noderef{OrdinaryPolygonalDrawing}\).  They also cannot meet again at an
+interior point of the disk: such a point would lie in the relative interiors
+of two distinct edge arcs, hence in the crossing set by the crossing-set
+specification, while the hypothesis \(D.\operatorname{crossingSet}.card=0\)
+means that the crossing set is empty.  Therefore the finitely many incident
+germs determine finitely many angular sectors, and the two sectors immediately
+adjacent to the oriented germ of \(e\) are free of all other edge germs.  Put
+the left and right endpoint wedges inside these two free sectors.
+
+Now consider the middle pieces and interior bend disks of \(\gamma\), away from
+the endpoint control disks.  Every vertex placement and every edge-arc piece
+not belonging to \(e\) is compact.  Such a forbidden piece is disjoint from
+the compact middle pieces and bend neighborhoods selected on \(\gamma\): an
+intersection with a nonincident edge interior would be a crossing point, and a
+nondegenerate overlap would violate the no-shared-nondegenerate-subarc
+condition.  Since there are only finitely many forbidden compact pairs,
+\(\noderef{PositiveSeparation}\) gives a positive lower bound for all their
+distances after the endpoint germs have been removed from consideration.
+Choose the rectangles and bend sectors with widths smaller than this lower
+bound and also smaller than the compact-set avoidance scale for \(F\).
+
+The resulting collar is still the collar described in
+\(\noderef{PolygonalArcSideStripsAvoidCompact}\), so it is disjoint from \(F\)
+and supplies side-strip data in the sense of
+\(\noderef{PolygonalSideStrips}\).  By the additional endpoint-sector and
+middle-piece choices, every point of the collar that belongs to the drawing
+image lies on the relative interior of the selected edge arc \(\gamma\).  The
+left and right side strips are disjoint from the carrier of \(\gamma\) by the
+side-strip definition, so they contain no point of this relative interior.
+Consequently both side strips are subsets of
+\(\mathbb R^2\setminus |D|\), and the asserted drawing-adapted side-strip data
+has been constructed.
+\end{proof}

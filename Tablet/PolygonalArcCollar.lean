@@ -5,6 +5,9 @@ import Tablet.DrawingFaceComponent
 import Tablet.ComplementComponent
 import Tablet.OrdinaryDrawingImage
 import Tablet.PositiveSeparation
+import Tablet.PolygonalArcSideStripsAvoidCompact
+import Tablet.PlaneDrawingEdgeArcSideStripsAvoidImage
+import Tablet.ConnectedSubsetContainedInUniqueComplementComponent
 
 open Classical
 noncomputable section
@@ -27,4 +30,16 @@ lemma PolygonalArcCollar (γ : PolygonalArc)
                   (∃! R : Set (EuclideanSpace ℝ (Fin 2)),
                     DrawingFaceComponent G D R ∧ S.rightStrip ⊆ R) := by
 -- BODY
-  sorry
+  intro hF hFγ
+  constructor
+  · exact PolygonalArcSideStripsAvoidCompact γ F hF hFγ
+  · intro V _ G _ _ D hD e hγ
+    obtain ⟨S, hSF, hS_image, hLeft, hRight⟩ :=
+      PlaneDrawingEdgeArcSideStripsAvoidImage G D hD e γ F hF hFγ hγ
+    refine ⟨S, hSF, ?_, ?_⟩
+    · simpa [DrawingFaceComponent] using
+        ConnectedSubsetContainedInUniqueComplementComponent
+          (OrdinaryDrawingImage G D) S.leftStrip S.left_connected.1 hLeft S.left_connected
+    · simpa [DrawingFaceComponent] using
+        ConnectedSubsetContainedInUniqueComplementComponent
+          (OrdinaryDrawingImage G D) S.rightStrip S.right_connected.1 hRight S.right_connected

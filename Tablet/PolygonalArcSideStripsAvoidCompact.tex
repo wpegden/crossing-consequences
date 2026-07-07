@@ -1,0 +1,66 @@
+\begin{lemma}
+Let \(\gamma\) be a polygonal arc in the plane, and let \(F\) be a compact
+set disjoint from the carrier of \(\gamma\).  Then there is side-strip data
+for \(\gamma\) whose collar is disjoint from \(F\).
+\end{lemma}
+\begin{proof}
+Write the vertices of the arc, after deleting redundant collinear subdivision
+points and subdividing at every bend, as \(p_0,\ldots,p_m\).  By
+\(\noderef{PolygonalArc}\), the carrier is the finite union of the consecutive
+segments \([p_i,p_{i+1}]\); adjacent segments meet only in their common listed
+endpoint, nonadjacent segments are disjoint, and no listed vertex lies in the
+relative interior of a nonincident segment.
+
+First choose a global scale.  If \(F\) is nonempty, the carrier of
+\(\gamma\) is compact as a finite union of compact segments, and it is
+disjoint from \(F\).  Applying \(\noderef{PositiveSeparation}\) to the carrier
+and \(F\), choose \(\delta>0\) such that every point of \(F\) is at distance at
+least \(\delta\) from every point of the carrier.  Pick
+\(0<\eta<\delta/3\).  If \(F=\varnothing\), choose any \(\eta>0\).  Every
+collar piece below will be contained in the \(\eta\)-neighborhood of the
+carrier, so in the nonempty case it is disjoint from \(F\), and in the empty
+case this is automatic.
+
+Around each interior bend \(p_i\), choose a disk so small that it lies in this
+\(\eta\)-neighborhood, meets the carrier only in the two incident segment
+germs, and meets no nonincident segment.  This is possible because each
+nonincident segment is compact and does not contain \(p_i\), so
+\(\noderef{PositiveSeparation}\) gives a positive lower bound for its distance
+from the one-point set \(\{p_i\}\); there are only finitely many such
+constraints.  Choose endpoint control disks similarly, requiring each endpoint
+disk to meet the carrier only in the one incident germ.  Shrink all control
+disks once more so that they are pairwise disjoint.
+
+For each straight subsegment, remove the two adjacent control disks.  The
+remaining middle part is compact.  It is separated from \(F\), from every
+nonadjacent subsegment, and from all nonadjacent control disks by a positive
+minimum distance, again by finitely many applications of
+\(\noderef{PositiveSeparation}\).  Choose a thin open rectangle around the
+middle part, with long direction parallel to the segment and perpendicular
+half-width smaller than all these positive bounds and smaller than \(\eta\).
+After possibly shrinking the neighboring control disks first, every subsegment
+has such a middle rectangle.  The rectangles meet only the intended adjacent
+control disks and are disjoint from \(F\).
+
+Inside an endpoint disk, use a tapering open wedge along the single incident
+germ rather than the whole disk; its width tends to zero at the endpoint, so
+the two sides of the arc do not join around the endpoint.  Inside an interior
+bend disk, the two incident radial subarcs divide the disk, after deleting
+those radial arcs, into exactly two open sectors.  The orientation of
+\(\gamma\) identifies one sector with the continuation of the left
+half-rectangles and the other with the continuation of the right
+half-rectangles.
+
+Let the collar be the union of all middle rectangles, interior bend sectors,
+and endpoint wedges.  Let the left strip be the union of the left
+half-rectangles, left bend sectors, and left endpoint wedges; define the right
+strip analogously.  These sets are open.  The collar contains the relative
+interior of \(\gamma\), each side strip lies in the collar, each side strip is
+disjoint from the carrier, the two side strips are disjoint, and deleting the
+relative interior of the arc from the collar leaves exactly their union.  Each
+side strip is nonempty and connected because consecutive pieces overlap
+through the corresponding bend sector and attach to the endpoint wedges.  Thus
+the three sets satisfy the side-strip definition
+\(\noderef{PolygonalSideStrips}\), and the collar is disjoint from \(F\) by
+the initial choice of scale.
+\end{proof}
