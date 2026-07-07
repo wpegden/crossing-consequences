@@ -194,7 +194,8 @@
 | PolygonalArcFromConcatenatedPieces | proof | Concatenating checked polygonal pieces | closed |
 | PolygonalArcFromEndpointGluedPieces | proof | Endpoint-glued polygonal arc from certified pieces | closed |
 | PolygonalArcReverse | definition | - | closed |
-| PolygonalArcSideStripsAvoidCompact | proof | - | open |
+| PolygonalArcSideStripAssembly | proof | - | open |
+| PolygonalArcSideStripsAvoidCompact | proof | - | closed |
 | PolygonalArcVertexAvoidsNonincidentSegment | proof | - | closed |
 | PolygonalArcVertexMemCarrier | proof | Vertices lie in the carrier of a polygonal arc | closed |
 | PolygonalArcVertexNonincidentSegmentSeparation | proof | - | closed |
@@ -336,4 +337,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 290/331 closed
+**Summary:** 291/332 closed
