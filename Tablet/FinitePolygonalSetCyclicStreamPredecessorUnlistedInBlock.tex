@@ -1,0 +1,35 @@
+\begin{helper}
+Let \(S\) be a nodup cyclic stream of elementary pieces, let each retained
+listed point \(p\) have an associated block \(L_p\), and suppose each block
+has one of the two interval descriptions used in the actual cyclic
+subdivision: either \(L_p\) is a non-wrapping interval of \(S\) followed by
+the next retained source, or \(L_p\) wraps around the end of \(S\).  If a
+piece \(j\in L_q\) has unlisted source and \(i\) is the cyclic predecessor of
+\(j\) in \(S\), then \(i\in L_q\).
+\end{helper}
+\begin{proof}
+In the non-wrapping case write
+\[
+  S=P+L_q+(n::R),\qquad L_q=h::M.
+\]
+The head \(h\) has source \(q\), which is listed.  Since the source of \(j\)
+is not listed, \(j\neq h\), so \(j\in M\).  Because \(S\) has no repeated
+piece, the occurrence of \(j\) in \(M\) is its unique occurrence in \(S\).
+Thus its cyclic predecessor cannot occur before \(L_q\), after \(L_q\), or
+across the last-to-first break; it is exactly the previous occurrence inside
+the contiguous list \(h::M=L_q\).  Hence \(i\in L_q\).
+
+In the wrapping case write
+\[
+  S=P+(n::M)+(h::R),\qquad L_q=h::(R+P).
+\]
+Again \(j\neq h\), because \(h\) has the listed source \(q\), so
+\(j\in R+P\).  If \(j\in R\), then \(j\) lies in the contiguous final block
+\(h::R\) of \(S\); nodupness gives, exactly as above, that its cyclic
+predecessor lies in \(h::R\subseteq L_q\).  If \(j\in P\) and the predecessor
+relation is an ordinary adjacent pair in \(S\), then the predecessor is the
+previous element of the prefix \(P\), hence belongs to \(P\subseteq L_q\).  If
+instead \(j\) is reached by the last-to-first cyclic predecessor relation,
+then the predecessor is the last element of \(S\), which lies in the final
+nonempty block \(h::R\).  In all cases \(i\in h::(R+P)=L_q\).
+\end{proof}

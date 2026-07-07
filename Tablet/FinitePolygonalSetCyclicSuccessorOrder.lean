@@ -23,6 +23,7 @@ import Tablet.FinitePolygonalSetCyclicArcCarrierInteriorBasics
 import Tablet.FinitePolygonalSetCyclicActualArcPieceOrderFacts
 import Tablet.FinitePolygonalSetCyclicActualPieceCoverage
 import Tablet.FinitePolygonalSetCyclicActualPieceStreamCases
+import Tablet.FinitePolygonalSetCyclicStreamPredecessorUnlistedInBlock
 import Tablet.FinitePolygonalSetCyclicActualPieceStreamBlockUnique
 import Tablet.FinitePolygonalSetCyclicArcInteriorsDisjointOfPieceIntersectionsListed
 import Tablet.FinitePolygonalSetCyclicSameArcSeparatedActualPiecesDisjoint
@@ -69,6 +70,21 @@ lemma FinitePolygonalSetCyclicSuccessorOrder
     FinitePolygonalSetCyclicActualPieceStreamBlockUnique
       K successor pieceSource arcPieceOrder pieceStream hpieceStream_nodup
       hsource_listed_eq_start horder_cases
+  have hcyclic_predecessor_unlisted_same_block :
+      ∀ p q : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
+        ∀ i j : PieceIndex, i ∈ arcPieceOrder p → j ∈ arcPieceOrder q →
+          ((∃ (n : ℕ) (hn : n + 1 < pieceStream.length),
+              pieceStream[n] = i ∧ pieceStream[n + 1] = j) ∨
+            (pieceStream.getLast? = some i ∧ pieceStream.head? = some j)) →
+            pieceSource j ∉ K.points → p = q := by
+    intro p q i j hi hj hadj hsrcj
+    exact
+      hblock_unique p q i hi
+        (FinitePolygonalSetCyclicStreamPredecessorUnlistedInBlock
+          (points := K.points) (successor := successor)
+          (pieceSource := pieceSource) (arcPieceOrder := arcPieceOrder)
+          (pieceStream := pieceStream) hpieceStream_nodup horder_cases
+          q i j hj hadj hsrcj)
   have harcInteriors_disjoint :
       ∀ p q : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
         p ≠ q → Disjoint (arcInterior p) (arcInterior q) := by
@@ -116,6 +132,17 @@ lemma FinitePolygonalSetCyclicSuccessorOrder
       ·
         -- Remaining residual geometric cases: adjacent elementary segments on
         -- one edge arc, and the two oriented adjacent-edge-arc endpoint cases.
+        have hlisted_of_known_forward_touch :
+            (((∃ (n : ℕ) (hn : n + 1 < pieceStream.length),
+                pieceStream[n] = i ∧ pieceStream[n + 1] = j) ∨
+              (pieceStream.getLast? = some i ∧ pieceStream.head? = some j)) →
+              x = pieceSource j → x ∈ K.points) := by
+          intro hadj hxsource
+          by_cases hsrcj : pieceSource j ∈ K.points
+          · simpa [hxsource] using hsrcj
+          · have hpq' :=
+              hcyclic_predecessor_unlisted_same_block p q i j hi hj hadj hsrcj
+            exact False.elim (hpq hpq')
         sorry
     have hdistinct_piece_intersections_listed :
         ∀ p q : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},

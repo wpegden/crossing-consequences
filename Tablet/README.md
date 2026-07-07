@@ -120,6 +120,7 @@
 | FinitePolygonalSetCyclicSameEdgeArcSourceSeparation | proof | - | closed |
 | FinitePolygonalSetCyclicSameElementarySegmentSourceSeparation | proof | - | closed |
 | FinitePolygonalSetCyclicSourceOccurrenceCollapse | proof | - | closed |
+| FinitePolygonalSetCyclicStreamPredecessorUnlistedInBlock | proof | - | closed |
 | FinitePolygonalSetCyclicSuccessorOrder | proof | - | open |
 | FinitePolygonalSetCyclicSuccessorPiecesContained | proof | - | closed |
 | FinitePolygonalSetCyclicTraversalCuts | definition | - | closed |
@@ -312,4 +313,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 267/307 closed
+**Summary:** 268/308 closed
