@@ -14,8 +14,11 @@ consecutive: every adjacent pair in \(S\), and also the last-to-first pair,
 satisfies one of the three forward transition alternatives, namely continuing
 on the same elementary segment, moving to the next elementary segment of the
 same edge arc, or moving to the first elementary segment of the successor edge
-arc.  Finally, a listed point of \(K\) occurs as the source of at most one
-piece of \(S\).  For each \(p\), furthermore,
+arc.  A listed point of \(K\) occurs as the source of at most one piece of
+\(S\).  Also, if two distinct elementary pieces of this actual subdivision
+have the same parent edge arc and the same parent elementary segment, then
+every common point of their carriers belongs to \(K.points\).  For each
+\(p\), furthermore,
 the list \(L_p\) is exactly one of the two intervals in \(S\)
 from the retained source occurrence \(p\) to the next retained source
 occurrence \(\sigma(p)\): either a non-wrapping interval
@@ -89,6 +92,26 @@ source list.  If two pieces of \(S\) have the same source \(v\in K.points\),
 then both contribute the same retained-source element \(v\) to the filtered
 retained-source list.  Since that filtered list is nodup and \(S\) itself is
 nodup, the two contributing stream entries are the same piece.
+
+The same-elementary-segment intersection assertion is proved directly from
+the sorted cut lists supplied by
+\(\noderef{FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton}\).  Two
+pieces with the same parent edge arc and parent elementary segment correspond
+to two intervals between consecutive entries of the same strictly sorted cut
+list.  If the pieces are distinct, their cut-interval indices are distinct.
+Writing a common carrier point in the affine parameter on the parent segment,
+injectivity of the affine parametrization shows that the same real parameter
+lies in both cut intervals.  Strict sortedness then rules out separated
+indices; the two intervals can meet only at their shared endpoint.  That
+shared endpoint has an index strictly between the first and last entries of
+the cut list, because it is the upper endpoint of one interval and the lower
+endpoint of the other.  Hence the shared endpoint is neither the mandatory
+cut \(0\) nor the mandatory cut \(1\).  The cut-list membership
+classification in
+\(\noderef{FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton}\) therefore
+says that the affine image of this parameter is a listed point of \(K\).  The
+common carrier point is exactly that affine image, so it belongs to
+\(K.points\).
 
 The listed-source and listed-target classifications follow from those block
 properties.  A listed source inside \(L_p\) is either the head, hence is \(p\),

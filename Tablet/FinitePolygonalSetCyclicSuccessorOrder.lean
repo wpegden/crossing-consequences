@@ -49,7 +49,7 @@ lemma FinitePolygonalSetCyclicSuccessorOrder
       hpiece_mem_arcPieceOrder, pieceStream, hpieceStream_nodup,
       hpieceStream_mem, horder_mem_stream, horder_cases,
       hpieceStream_consecutive, hpieceStream_cyclic,
-      hretained_source_unique⟩
+      hretained_source_unique, hsame_elementary_intersections_listed⟩
   letI : Fintype PieceIndex := pieceIndex_fintype
   rcases
     FinitePolygonalSetCyclicArcCarrierInteriorBasics
@@ -106,9 +106,17 @@ lemma FinitePolygonalSetCyclicSuccessorOrder
                   J.successor (pieceArc j) ≠ pieceArc i) →
                 ∀ x : EuclideanSpace ℝ (Fin 2),
                   x ∈ pieceCarrier i → x ∈ pieceCarrier j → x ∈ K.points := by
-      -- Residual geometric cases: overlapping or adjacent pieces on one edge
-      -- arc, and the two oriented adjacent-edge-arc endpoint cases.
-      sorry
+      intro p q hpq i j hij hi hj hnot_same_separated hnot_nonadjacent x hxi hxj
+      by_cases hsame_elementary :
+          pieceArc i = pieceArc j ∧
+            (pieceSegmentIndex i).1 = (pieceSegmentIndex j).1
+      · exact
+          hsame_elementary_intersections_listed i j hij hsame_elementary.1
+            hsame_elementary.2 x hxi hxj
+      ·
+        -- Remaining residual geometric cases: adjacent elementary segments on
+        -- one edge arc, and the two oriented adjacent-edge-arc endpoint cases.
+        sorry
     have hdistinct_piece_intersections_listed :
         ∀ p q : {p : EuclideanSpace ℝ (Fin 2) // p ∈ K.points},
           p ≠ q →

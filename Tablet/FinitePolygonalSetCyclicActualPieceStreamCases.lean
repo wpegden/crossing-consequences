@@ -158,7 +158,13 @@ lemma FinitePolygonalSetCyclicActualPieceStreamCases
                     (∀ i j : PieceIndex,
                       i ∈ pieceStream → j ∈ pieceStream →
                         pieceSource i ∈ K.points → pieceSource j ∈ K.points →
-                          pieceSource i = pieceSource j → i = j) := by
+                          pieceSource i = pieceSource j → i = j) ∧
+                    (∀ i j : PieceIndex, i ≠ j →
+                      pieceArc i = pieceArc j →
+                        (pieceSegmentIndex i).1 = (pieceSegmentIndex j).1 →
+                          ∀ x : EuclideanSpace ℝ (Fin 2),
+                            x ∈ pieceCarrier i → x ∈ pieceCarrier j →
+                              x ∈ K.points) := by
 -- BODY
   classical
   rcases FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton J K with
@@ -1118,4 +1124,167 @@ lemma FinitePolygonalSetCyclicActualPieceStreamCases
       hpieceCarrier_covers_curve, hpiece_mem_arcPieceOrder,
       ⟨pieceStream, hstream_nodup, hstream_mem, arcPieceOrder_mem_stream,
         arcPieceOrder_cases, hpieceStream_consecutive, hpieceStream_cyclic,
-        hretained_source_unique⟩⟩
+        hretained_source_unique, ?_⟩⟩
+  intro i j hij harc hseg x hxi hxj
+  rcases i with ⟨e, n, a⟩
+  rcases j with ⟨f, m, b⟩
+  have hef_get :
+      E[e.1]'e.2 = E[f.1]'f.2 := by
+    calc
+      E[e.1]'e.2 = pieceArc (⟨e, ⟨n, a⟩⟩ : PieceIndex) :=
+        (pieceArc_eq (⟨e, ⟨n, a⟩⟩ : PieceIndex)).symm
+      _ = pieceArc (⟨f, ⟨m, b⟩⟩ : PieceIndex) := harc
+      _ = E[f.1]'f.2 := pieceArc_eq (⟨f, ⟨m, b⟩⟩ : PieceIndex)
+  have hef : e = f := by
+    exact Fin.ext ((hEnodup.getElem_inj_iff).mp hef_get)
+  subst f
+  have hnm : n = m := by
+    apply Fin.ext
+    simpa [pieceSegmentIndex_eq] using hseg
+  subst m
+  let A : EuclideanSpace ℝ (Fin 2) :=
+    (E[e.1]'e.2).1.vertices[n.1]'(Nat.lt_of_succ_lt (segmentIndex_lt e n))
+  let B : EuclideanSpace ℝ (Fin 2) :=
+    (E[e.1]'e.2).1.vertices[n.1 + 1]'(segmentIndex_lt e n)
+  let L : List ℝ := cutList e n
+  have hAB : A ≠ B := by
+    intro hEq
+    have hidx : n.1 = n.1 + 1 := by
+      exact ((E[e.1]'e.2).1.simple_vertices.getElem_inj_iff).mp hEq
+    omega
+  let ii : PieceIndex := ⟨e, ⟨n, a⟩⟩
+  let jj : PieceIndex := ⟨e, ⟨n, b⟩⟩
+  let ki : ℕ := pieceNumber ii
+  let kj : ℕ := pieceNumber jj
+  have hki : ki + 1 < L.length := by
+    simpa [ki, ii, L] using pieceNumber_lt ii
+  have hkj : kj + 1 < L.length := by
+    simpa [kj, jj, L] using pieceNumber_lt jj
+  have hnum_ne : ki ≠ kj := by
+    intro hnum
+    apply hij
+    have hab : a = b := by
+      apply pieceNumber_injective e n a b
+      simpa [ki, kj, ii, jj] using hnum
+    subst b
+    rfl
+  have param_of_piece_mem :
+      ∀ (c : localPieceIndex e n) {y : EuclideanSpace ℝ (Fin 2)},
+        y ∈ pieceCarrier (⟨e, ⟨n, c⟩⟩ : PieceIndex) →
+          ∃ t : ℝ,
+            L[pieceNumber (⟨e, ⟨n, c⟩⟩ : PieceIndex)]'
+                (Nat.lt_of_succ_lt
+                  (by simpa [L] using
+                    (pieceNumber_lt (⟨e, ⟨n, c⟩⟩ : PieceIndex)))) ≤ t ∧
+              t ≤
+                L[pieceNumber (⟨e, ⟨n, c⟩⟩ : PieceIndex) + 1]'
+                  (by simpa [L] using
+                    (pieceNumber_lt (⟨e, ⟨n, c⟩⟩ : PieceIndex))) ∧
+              y = AffineMap.lineMap A B t := by
+    intro c y hy
+    let q : PieceIndex := ⟨e, ⟨n, c⟩⟩
+    let k : ℕ := pieceNumber q
+    have hk : k + 1 < L.length := by
+      simpa [k, q, L] using pieceNumber_lt q
+    have hlt : L[k]'(Nat.lt_of_succ_lt hk) < L[k + 1]'hk := by
+      simpa [L, k, q] using cutList_lt e n k (by simpa [L, k, q] using hk)
+    have hyseg :
+        y ∈ segment ℝ
+            (AffineMap.lineMap A B (L[k]'(Nat.lt_of_succ_lt hk)))
+            (AffineMap.lineMap A B (L[k + 1]'hk)) := by
+      simpa [q, k, A, B, L, pieceCarrier_eq, pieceSource_eq_global,
+        pieceTarget_eq_global, pieceSourceParam_eq, pieceTargetParam_eq] using hy
+    have hseg_image :
+        segment ℝ
+            (AffineMap.lineMap A B (L[k]'(Nat.lt_of_succ_lt hk)))
+            (AffineMap.lineMap A B (L[k + 1]'hk)) =
+          (AffineMap.lineMap A B) '' Set.Icc
+            (L[k]'(Nat.lt_of_succ_lt hk)) (L[k + 1]'hk) := by
+      rw [← image_segment ℝ (AffineMap.lineMap A B)
+        (L[k]'(Nat.lt_of_succ_lt hk)) (L[k + 1]'hk),
+        segment_eq_Icc hlt.le]
+    rw [hseg_image] at hyseg
+    rcases hyseg with ⟨t, ht, hty⟩
+    refine ⟨t, ht.1, ht.2, hty.symm⟩
+  rcases param_of_piece_mem a (y := x) (by simpa [ii] using hxi) with
+    ⟨t, hki_le_t, ht_le_ki, hxt⟩
+  rcases param_of_piece_mem b (y := x) (by simpa [jj] using hxj) with
+    ⟨s, hkj_le_s, hs_le_kj, hxs⟩
+  have hts : t = s := by
+    exact (AffineMap.lineMap_injective ℝ hAB) (by rw [← hxt, ← hxs])
+  subst s
+  have hendpoint :
+      2 ≤ L.length ∧
+        (∀ h : 0 < L.length, L[0]'h = 0) ∧
+          (∀ h : L.length - 1 < L.length,
+            L[L.length - 1]'h = 1) := by
+    simpa [L] using
+      FiniteSortedRealCutListEndpointEntries L (by simpa [L] using cutList_sorted e n)
+        (by simpa [L] using cutList_zero e n)
+        (by simpa [L] using cutList_one e n)
+        (by simpa [L] using cutList_bounds e n)
+  have listed_of_internal_cut :
+      ∀ (r : ℕ) (hr : r < L.length), 0 < r → r + 1 < L.length →
+        x = AffineMap.lineMap A B (L[r]'hr) → x ∈ K.points := by
+    intro r hr hpos hnotlast hxcut
+    have hmem : (L[r]'hr) ∈ L := List.getElem_mem (l := L) (n := r) hr
+    have hcut_mem :
+        (L[r]'hr = 0 ∨ L[r]'hr = 1 ∨
+          (0 ≤ L[r]'hr ∧ L[r]'hr ≤ 1 ∧
+            AffineMap.lineMap A B (L[r]'hr) ∈ K.points)) := by
+      simpa [L, A, B] using (cutList_mem e n (L[r]'hr)).1 (by simpa [L] using hmem)
+    rcases hcut_mem with hzero | hone | hmid
+    · have hfirst : L[0]'(by omega) = 0 := hendpoint.2.1 (by omega)
+      have hget :
+          (cutList e n)[r]'(by simpa [L] using hr) =
+            (cutList e n)[0]'(by simpa [L] using (show 0 < L.length by omega)) := by
+        simpa [L, hfirst] using hzero
+      have hr0 : r = 0 := (cutList_nodup e n).getElem_inj_iff.mp hget
+      omega
+    · have hlast_lt : L.length - 1 < L.length := by omega
+      have hlast : L[L.length - 1]'hlast_lt = 1 := hendpoint.2.2 hlast_lt
+      have hget :
+          (cutList e n)[r]'(by simpa [L] using hr) =
+            (cutList e n)[L.length - 1]'(by simpa [L] using hlast_lt) := by
+        simpa [L, hlast] using hone
+      have hrlast : r = L.length - 1 :=
+        (cutList_nodup e n).getElem_inj_iff.mp hget
+      omega
+    · simpa [hxcut] using hmid.2.2
+  rcases lt_or_gt_of_ne hnum_ne with hlt_num | hgt_num
+  · have hle_adj : kj ≤ ki + 1 := by
+      apply le_of_not_gt
+      intro hgap
+      have hcut_lt :
+          L[ki + 1]'hki < L[kj]'(Nat.lt_of_succ_lt hkj) := by
+        exact (cutList_sorted e n).getElem_lt_getElem_of_lt (by
+          simpa [L] using hgap)
+      nlinarith
+    have hkj_eq : kj = ki + 1 := by omega
+    have ht_eq : t = L[ki + 1]'hki := by
+      have hleft : L[ki + 1]'hki ≤ t := by
+        simpa [ki, kj, ii, jj, hkj_eq] using hkj_le_s
+      exact le_antisymm ht_le_ki hleft
+    apply listed_of_internal_cut (ki + 1) hki
+    · omega
+    · simpa [hkj_eq] using hkj
+    · rw [hxt, ht_eq]
+  · have hle_adj : ki ≤ kj + 1 := by
+      apply le_of_not_gt
+      intro hgap
+      have hcut_lt :
+          L[kj + 1]'hkj < L[ki]'(Nat.lt_of_succ_lt hki) := by
+        exact (cutList_sorted e n).getElem_lt_getElem_of_lt (by
+          simpa [L] using hgap)
+      nlinarith
+    have hki_eq : ki = kj + 1 := by omega
+    have ht_eq : t = L[kj + 1]'hkj := by
+      have hleft : L[kj + 1]'hkj ≤ t := by
+        simpa [ki, kj, ii, jj, hki_eq] using hki_le_t
+      have hright : t ≤ L[kj + 1]'hkj := by
+        simpa [kj, jj] using hs_le_kj
+      exact le_antisymm hright hleft
+    apply listed_of_internal_cut (kj + 1) hkj
+    · omega
+    · simpa [hki_eq] using hki
+    · rw [hxt, ht_eq]
