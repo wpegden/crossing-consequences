@@ -40,9 +40,23 @@ the two incident radial germs as the other positive-normal side; points with
 negative normal coordinate lie in the other component.  This follows by
 writing the two rays in polar angle coordinates: the two open sectors have
 positive angular aperture, so a sufficiently narrow cone around each signed
-side of each incident ray is contained in the intended sector.  There are
-only finitely many listed vertices, so these positive cone constants impose
-only finitely many lower bounds on how thin the incident rectangles must be.
+side of each incident ray is contained in the intended sector.  The same
+choice also makes the corresponding signed cones disjoint from the opposite
+incident ray itself.  There are only finitely many listed vertices, so these
+positive cone constants impose only finitely many upper bounds on how thin the
+incident rectangles must be.
+
+We shall also require ordinary separation away from the common vertex.  For an
+adjacent pair of listed segments, the two closed segments meet only at their
+shared endpoint by \(\noderef{PolygonalArc}\).  After deleting a small open
+ball about the shared endpoint, the remaining compact pieces are disjoint, so
+they have positive distance.  Similarly, for two adjacent middle rectangles,
+once the part controlled by the common endpoint cone is removed, the two
+compact centerline pieces are disjoint and have positive distance.  These
+finitely many positive separations give additional upper bounds on the
+perpendicular half-widths.  They will be used below whenever a possible
+intersection occurs outside the relevant vertex collar; intersections inside
+the collar are handled by the sector or endpoint-wedge descriptions.
 
 Now choose, for every segment \(j\), parameters
 \[
@@ -67,10 +81,11 @@ segment hold:
 \]
 At actual endpoints no angular compatibility with a second segment is needed,
 but the inequalities \(\ell_0>0\) and \(u_{m-1}<1\) will let us build tapered
-endpoint wedges below.  These finitely many strict inequalities are compatible:
-first choose \(\ell_j\) and \(u_j\) satisfying the parameter inequalities, and
-then choose \(w_j>0\) smaller than the positive finite minimum of all relevant
-upper bounds.
+endpoint wedges below.  Include also the adjacent-away-from-the-vertex
+separation bounds just described.  These finitely many strict inequalities are
+compatible: first choose \(\ell_j\) and \(u_j\) satisfying the parameter
+inequalities, and then choose \(w_j>0\) smaller than the positive finite
+minimum of all relevant upper bounds.
 
 Define
 \[
@@ -158,15 +173,109 @@ gives \(C_m,L_m,R_m\).
 For every vertex \(i\), the constructed \(C_i\) is contained in the control
 disk \(B_i\), so eta-neighborhood containment and the assertion that carrier
 points in \(C_i\) lie only on incident segments follow from the vertex-local
-datum.  The interior disk sectors and endpoint wedges give openness,
-connectedness, local disjointness, disjointness from the carrier, and the
-identity
+datum \(\noderef{PolygonalArcCollarVertexLocalPieceData}\).  The interior disk
+sectors and endpoint wedges give openness, connectedness, local disjointness,
+disjointness from the carrier, and the identity
 \[
   C_i\setminus\gamma.\mathrm{relativeInterior}=L_i\cup R_i .
 \]
 The germ inclusions hold by the full disk construction at interior vertices
-and by the endpoint tube construction at endpoints.  The angular and endpoint
-width choices give the four outgoing and incoming attachment inclusions.
+and by the endpoint tube construction at endpoints.
+
+It remains to check the strengthened compatibility fields in
+\(\noderef{PolygonalArcCollarLocalSideData}\).  First fix a valid segment
+\([p_j,p_{j+1}]\) and a point \(z\in T_j^+\).  Suppose, toward a
+contradiction, that \(z\in\gamma.\mathrm{carrier}\).  By
+\(\noderef{PolygonalArc}\), \(z\) lies on some listed segment
+\([p_k,p_{k+1}]\).  If \(k=j\), then the product-coordinate formula for
+\(T_j^+\) writes
+\[
+  z=(1-t)p_j+t p_{j+1}+s n_j,\qquad \ell_j<t<u_j,\quad 0<s<w_j .
+\]
+The normal \(n_j\) is perpendicular to \(p_{j+1}-p_j\) and has positive norm,
+so orthogonal projection onto \(n_j\) recovers the signed normal coordinate.
+Every point of the own center segment has normal coordinate \(0\), whereas
+\(z\) has normal coordinate \(s\|n_j\|^2>0\), a contradiction.  If
+\([p_k,p_{k+1}]\) is nonadjacent to \([p_j,p_{j+1}]\), then
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\) says \(T_j\), and hence
+the subset \(T_j^+\), is disjoint from that segment.  If the carrier point is
+a nonincident listed vertex or lies in a nonincident control disk, the
+nonincident-control-disk disjointness field of
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\), together with the
+closed-control-disk containment from
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\), gives the same
+contradiction.
+
+The only remaining carrier case is an adjacent incident segment sharing
+\(p_j\) or \(p_{j+1}\).  Consider the initial endpoint \(p_j\); the terminal
+endpoint is identical with the parameter \(1-t\).  If \(p_j\) is an interior
+listed vertex and \(z\) lies in the collar \(C_j=B_j\), then the angular
+smallness inequality \(w_j<\kappa_j\ell_j\) gives
+\(|s|/t<\kappa_j\).  Thus \(z\) lies in the positive sector \(L_j\), while
+the adjacent incoming radial segment is one of the deleted boundary rays of
+the sector decomposition.  Hence \(z\) is not on that adjacent segment.  If
+\(z\notin C_j\), then either the same cone inequality still keeps \(z\) in
+the signed cone disjoint from the adjacent ray, or \(z\) lies in the compact
+away-from-the-vertex part; in the latter case the extra finite separation
+bound on \(w_j\) keeps the rectangle away from the adjacent segment.  At an
+actual endpoint there is no second incident segment, and the endpoint taper
+inequality \(|s|<Kt\) puts \(B_j\cap T_j^+\) in the endpoint wedge \(L_j\),
+which is disjoint from the carrier germ.  Thus \(T_j^+\) is disjoint from the
+whole carrier.  The proof for \(T_j^-\) is the same, replacing the positive
+sector or wedge by \(R_i\) and using \(s<0\).  This proves
+\texttt{leftHalf\_disjoint\_carrier} and
+\texttt{rightHalf\_disjoint\_carrier}.
+
+Next prove that no positive half-rectangle meets any negative half-rectangle.
+Take \(z\in T_j^+\cap T_k^-\).  If \(j=k\), uniqueness of the same product
+coordinates just used would give a single signed normal coordinate which is
+both \(>0\) and \(<0\), impossible.  If the segments are nonadjacent, the
+nonadjacent-tube disjointness field of
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\) rules out the intersection
+because \(T_j^+\subseteq T_j\) and \(T_k^-\subseteq T_k\).  It remains to
+handle adjacent segments sharing an interior vertex \(p_i\).  If the common
+point \(z\) is in \(C_i=B_i\), then the incident positive half is contained
+in the sector \(L_i\) and the incident negative half is contained in the
+sector \(R_i\); these sectors are disjoint.  If \(z\notin C_i\), then the
+same signed cone inequalities still put the positive and negative halves in
+opposite cones about the two incident rays, and the away-from-the-vertex
+separation bounds handle the compact remainder.  Therefore
+\(T_j^+\cap T_k^-=\varnothing\) for all valid \(j,k\).  This is precisely the
+field \texttt{leftHalf\_disjoint\_rightHalf}.
+
+Finally check the routing of half-rectangles through vertex collars.  Fix a
+valid segment \(j\), a vertex \(i\), and a point
+\(z\in T_j^+\cap C_i\).  Since \(C_i\subseteq B_i\), if \(i\) is not one of
+the endpoints \(j,j+1\) of the segment, then \(z\in T_j\cap B_i\), contrary
+to the nonincident-tube/nonincident-control-disk disjointness recorded in
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\) and
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\).  Hence only the two
+incident cases can occur.  If \(i=j\) is the initial endpoint and is an
+interior vertex, the inequality \(w_j<\kappa_j\ell_j\) puts all of
+\(T_j^+\cap C_i\) in the sector \(L_i\).  If \(i=j+1\) is the terminal
+endpoint and is interior, the inequality
+\(w_j<\kappa_{j+1}(1-u_j)\) gives the same conclusion using the terminal
+parameter \(1-t\).  If \(i\) is an actual endpoint, the endpoint construction
+showed directly that every point of \(B_i\cap T_j^+\), and therefore every
+point of \(C_i\cap T_j^+\), lies in the endpoint wedge \(L_i\).  Thus
+\[
+  T_j^+\cap C_i\subseteq L_i
+\]
+for every \(i\).  The identical argument with the negative normal-coordinate
+inequalities gives
+\[
+  T_j^-\cap C_i\subseteq R_i .
+\]
+These are the fields
+\texttt{leftHalf\_inter\_vertexCollar\_subset\_leftSidePiece} and
+\texttt{rightHalf\_inter\_vertexCollar\_subset\_rightSidePiece}.  In the incident cases
+the same inclusions also give the four outgoing and incoming attachment
+inclusions, because the attachment sets supplied by
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\) are exactly
+\(B_j\cap T_j^+\), \(B_j\cap T_j^-\), \(B_{j+1}\cap T_j^+\), and
+\(B_{j+1}\cap T_j^-\), while the endpoint wedge construction has already
+shown these full disk attachments lie in the corresponding endpoint wedges.
+
 Thus all fields of \(\noderef{PolygonalArcCollarLocalSideData}\) are
 satisfied for the chosen oriented tubes and vertex-local attachment datum.
 \end{proof}
