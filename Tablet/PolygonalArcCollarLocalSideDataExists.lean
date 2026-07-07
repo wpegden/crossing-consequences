@@ -1,4 +1,5 @@
 import Tablet.PolygonalArcCollarLocalSideData
+import Tablet.PolygonalArcCollarCompatibleOrientedTubeDataExists
 import Tablet.PolygonalArcCollarSeparatedTubeDataExists
 import Tablet.PolygonalArcCollarVertexLocalPieceDataExists
 
@@ -21,4 +22,15 @@ lemma PolygonalArcCollarLocalSideDataExists (γ : PolygonalArc) {η : ℝ}
           (PolygonalArcCollarLocalSideData γ controlRadii middleSegments
             forbiddenMargins orientedTubes vertexLocalPieces) := by
 -- BODY
+  rcases PolygonalArcCollarCompatibleOrientedTubeDataExists γ controlRadii
+      middleSegments forbiddenMargins with
+    ⟨compatibleTubes⟩
+  let orientedTubes :
+      PolygonalArcCollarOrientedSeparatedTubeData γ controlRadii middleSegments
+        forbiddenMargins :=
+    compatibleTubes.orientedTubes
+  rcases PolygonalArcCollarVertexLocalPieceDataExists γ controlRadii middleSegments
+      forbiddenMargins orientedTubes.toPolygonalArcCollarSeparatedTubeData with
+    ⟨vertexLocalPieces⟩
+  refine ⟨orientedTubes, vertexLocalPieces, ?_⟩
   sorry

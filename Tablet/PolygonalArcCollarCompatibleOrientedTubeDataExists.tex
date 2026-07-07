@@ -1,0 +1,275 @@
+\begin{helper}[Existence of compatible oriented middle tubes]
+Let \(\gamma\) be a polygonal arc, let \((r_i)\) be collar control radii,
+let \((M_j)\) be the associated middle-segment datum, and let \((\mu_j)\) be a
+middle-forbidden-margin datum.  Then there exists a compatible oriented
+middle-tube datum in the sense of
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).
+\end{helper}
+\begin{proof}
+Write the listed vertices of \(\gamma\) as \(p_0,\ldots,p_m\).  For each
+valid segment \(j\), set
+\[
+  D_j=\operatorname{dist}(p_j,p_{j+1}),\qquad
+  a_j=\frac{r_j}{D_j},\qquad
+  b_j=1-\frac{r_{j+1}}{D_j}.
+\]
+By \(\noderef{PolygonalArcCollarMiddleSegmentData}\), one has
+\(0<a_j<b_j<1\).  The adjacent-radius field of
+\(\noderef{PolygonalArcCollarControlRadii}\), together with positivity of the
+two endpoint radii, gives \(D_j>0\).  The same control-radius datum also gives
+\(\eta>0\): since \(\gamma\) has at least two listed vertices, it has some
+listed vertex \(p_i\), and \(0<r_i<\eta\).  Finally
+\(\noderef{PolygonalArcCollarMiddleForbiddenMargins}\) gives
+\(\mu_j>0\) for every valid \(j\).  Let
+\[
+  n_j=(-y_j,x_j)\quad\text{when }p_{j+1}-p_j=(x_j,y_j).
+\]
+Then \(n_j\) is orthogonal to \(p_{j+1}-p_j\), has norm \(D_j\), and is the
+positive quarter-turn normal required by
+\(\noderef{PolygonalArcCollarOrientedSeparatedTubeData}\).
+
+We first choose angular cone constants.  Consider an interior listed vertex
+\(p_i\), with incoming segment \([p_{i-1},p_i]\) and outgoing segment
+\([p_i,p_{i+1}]\).  The adjacent case of the segment-intersection axiom in
+\(\noderef{PolygonalArc}\) says that these two closed segments meet exactly in
+\(\{p_i\}\).  Therefore the two rays from \(p_i\) in the directions
+\(p_{i-1}-p_i\) and \(p_{i+1}-p_i\) are distinct.  Indeed, if they were the
+same ray, the two adjacent segments would share a nontrivial subsegment
+starting at \(p_i\); in the collinear case the only remaining possibility is
+that they are opposite rays.
+
+Translate \(p_i\) to the origin and identify \(\mathbb R^2\setminus\{0\}\)
+with polar coordinates.  The two incident rays determine two open angular
+intervals on the unit circle; in the opposite-ray case these intervals are the
+two open semicircles.  For each boundary ray, the positive quarter-turn side
+of the corresponding oriented segment points into one of these intervals, and
+the negative side points into the other.  The positive sides of the incoming
+and outgoing oriented segments point into the same interval: both are the left
+side of the oriented traversal through \(p_i\).  The two negative sides point
+into the other interval.  Since each interval has positive angular aperture,
+choose \(\varepsilon_i>0\) smaller than half of every aperture measured from a
+boundary ray into the sector on the relevant signed side.
+
+There is then a number \(\kappa_i>0\) with the following elementary
+coordinate property.  Let \(r\) be either incident ray direction, measured
+outward from \(p_i\), and let \(N\) be the signed normal direction that points
+to one chosen side of that ray.  For every \(a>0\) and every \(b\) with
+\(0<|b|<\kappa_i a\), the vector \(ar+bN\) has polar angle within
+\(\varepsilon_i\) of the ray \(r\), on the side determined by the sign of
+\(b\).  This follows because the angle of \(r+(b/a)N\) is a continuous
+function of \(b/a\), equal to the ray direction when \(b/a=0\), and the two
+one-sided angular neighborhoods of radius \(\varepsilon_i\) lie inside the
+prescribed sectors.  Consequently the signed cone with positive normal
+coordinate is contained in the positive sector, the signed cone with negative
+normal coordinate is contained in the negative sector, each signed cone is
+disjoint from the other incident segment except possibly at the common
+endpoint, and positive cones are disjoint from negative cones.  The common
+endpoint itself is not in any of these cones because the ray parameter is
+positive and the signed normal coordinate is nonzero.  At a true endpoint
+there is no adjacent segment, so choose any positive cone constant.  Assign to
+each valid segment \(j\) the constant \(\kappa_j^-\) from its initial endpoint
+and \(\kappa_j^+\) from its terminal endpoint.  These constants give exactly
+the four signed-cone disjointness fields in
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).
+
+Next choose the centerline separations used away from the common vertex.  For
+an initial endpoint \(p_j\) with \(j>0\), let
+\[
+  A_j^-=\{\operatorname{lineMap}(p_j,p_{j+1};t):a_j\le t\le1\},
+  \qquad
+  B_j^-=[p_{j-1},p_j].
+\]
+Both sets are nonempty compact segments.  They are disjoint: any intersection
+would be an intersection of the adjacent segments \([p_{j-1},p_j]\) and
+\([p_j,p_{j+1}]\); by \(\noderef{PolygonalArc}\) the only such point is
+\(p_j\), but \(p_j\notin A_j^-\) because \(a_j>0\).  By
+\(\noderef{PositiveSeparation}\), there is \(\delta_j^->0\) such that every
+point of \(A_j^-\) is at distance at least \(\delta_j^-\) from every point of
+\(B_j^-\).
+
+Similarly, for a terminal endpoint \(p_{j+1}\) with a next segment, define
+\[
+  A_j^+=\{\operatorname{lineMap}(p_j,p_{j+1};t):0\le t\le b_j\},
+  \qquad
+  B_j^+=[p_{j+1},p_{j+2}].
+\]
+These compact sets are disjoint because the only intersection of the adjacent
+segments is \(p_{j+1}\), while \(p_{j+1}\notin A_j^+\) since \(b_j<1\).  Hence
+\(\noderef{PositiveSeparation}\) gives a positive lower bound
+\(\delta_j^+\) for their mutual distances.
+
+For a successive pair \(j,j+1\), define the two centerline subsegments outside
+the shared control disk by
+\[
+  C_j^+=\{\operatorname{lineMap}(p_j,p_{j+1};t):0\le t\le b_j\},
+  \qquad
+  C_{j+1}^-=\{\operatorname{lineMap}(p_{j+1},p_{j+2};u):a_{j+1}\le u\le1\}.
+\]
+Again the sets are nonempty compact and disjoint: an intersection would be an
+intersection of the two adjacent listed segments, hence would be \(p_{j+1}\),
+but that point is excluded by \(b_j<1\) and \(a_{j+1}>0\).  Applying
+\(\noderef{PositiveSeparation}\) gives \(\Delta_j>0\) with
+\[
+  \Delta_j\le
+  \operatorname{dist}(\operatorname{lineMap}(p_j,p_{j+1};t),
+    \operatorname{lineMap}(p_{j+1},p_{j+2};u))
+\]
+for all \(0\le t\le b_j\) and \(a_{j+1}\le u\le1\).  There are only finitely
+many valid initial, terminal, and successive cases, so these separations give
+only finitely many positive upper bounds for the widths chosen below.
+
+Now choose the actual product rectangles.  Let
+\[
+  \sigma_j=\min\left\{a_j/2,\ (1-b_j)/2,\ \frac{\mu_j}{8(D_j+1)}\right\},
+  \qquad
+  \ell_j=a_j-\sigma_j,\qquad u_j=b_j+\sigma_j .
+\]
+Then \(\sigma_j>0\), \(0<\ell_j<a_j<b_j<u_j<1\), and
+\(\sigma_jD_j<\mu_j/4\).  Choose \(w_j>0\) smaller than all of the following
+positive upper bounds:
+\[
+  \frac{\eta}{4(D_j+1)},\qquad
+  \frac{\mu_j}{8(D_j+1)},\qquad
+  \kappa_j^-\ell_j,\qquad
+  \kappa_j^+(1-u_j),
+\]
+and also the following adjacent-away upper bounds whenever the corresponding
+adjacent segment exists:
+\[
+  \frac{\delta_j^-}{8(D_j+1)},\qquad
+  \frac{\delta_j^+}{8(D_j+1)},\qquad
+  \frac{\Delta_{j-1}}{16(D_j+1)},\qquad
+  \frac{\Delta_j}{16(D_j+1)} .
+\]
+Terms involving nonexistent adjacent segments are omitted.  Such a choice is
+possible because the list of upper bounds for each segment is finite and every
+listed upper bound is positive.
+
+Define
+\[
+  T_j=\{\operatorname{lineMap}(p_j,p_{j+1};t)+s n_j:
+        \ell_j<t<u_j,\ -w_j<s<w_j\},
+\]
+and define \(T_j^+\) and \(T_j^-\) by replacing the signed-coordinate interval
+with \(0<s<w_j\) and \(-w_j<s<0\), respectively.  Since
+\([a_j,b_j]\subset(\ell_j,u_j)\), the middle core \(M_j\) is contained in
+\(T_j\), and the two signed halves are contained in \(T_j\).  The orthogonality
+and norm computation for \(n_j\), together with the first two upper bounds on
+\(w_j\), give
+\[
+  w_j\|n_j\|<\eta,\qquad w_j\|n_j\|<\mu_j/4.
+\]
+Now prove the separated-tube fields.  Let
+\[
+  z=\operatorname{lineMap}(p_j,p_{j+1};t)+s n_j\in T_j .
+\]
+Clamp \(t\in(\ell_j,u_j)=(a_j-\sigma_j,b_j+\sigma_j)\) to
+\([a_j,b_j]\), obtaining \(\bar t\in[a_j,b_j]\) with
+\(|t-\bar t|<\sigma_j\).  The point
+\[
+  p=\operatorname{lineMap}(p_j,p_{j+1};\bar t)
+\]
+belongs to \(M_j\) by \(\noderef{PolygonalArcCollarMiddleSegmentData}\).
+The affine centerline changes at speed \(D_j\), and the normal displacement
+has length \(|s|\|n_j\|\).  Hence
+\[
+  \operatorname{dist}(z,p)
+  \le |s|\|n_j\|+|t-\bar t|D_j
+  < w_jD_j+\sigma_jD_j
+  < \mu_j/4+\mu_j/4=\mu_j/2 .
+\]
+Thus every point of \(T_j\) is within \(<\mu_j/2\) of \(M_j\).
+
+Let \(K\) be a nonadjacent listed segment, a nonincident closed control disk,
+or a nonadjacent middle core.  The corresponding field of
+\(\noderef{PolygonalArcCollarMiddleForbiddenMargins}\) says that every point
+of \(M_j\) is at distance at least \(\mu_j\) from every point of \(K\).  If
+\(z\in T_j\cap K\), the preceding paragraph gives \(p\in M_j\) with
+\(\operatorname{dist}(p,z)<\mu_j/2\), contradicting
+\(\mu_j\le\operatorname{dist}(p,z)\).  Therefore \(T_j\) is disjoint from all
+nonadjacent listed segments, nonincident control disks, and nonadjacent middle
+cores.
+
+Finally suppose \(T_j\) and \(T_k\) are tubes over nonadjacent listed segments
+and meet at \(z\).  Choose \(p\in M_j\) and \(q\in M_k\) with
+\[
+  \operatorname{dist}(p,z)<\mu_j/2,\qquad
+  \operatorname{dist}(q,z)<\mu_k/2 .
+\]
+The middle-core separation fields give
+\(\mu_j\le\operatorname{dist}(p,q)\) and
+\(\mu_k\le\operatorname{dist}(q,p)\).  The triangle inequality gives
+\[
+  \operatorname{dist}(p,q)
+  \le \operatorname{dist}(p,z)+\operatorname{dist}(z,q)
+  < \mu_j/2+\mu_k/2 .
+\]
+This is incompatible with the two lower bounds: if \(\mu_j\le\mu_k\), then
+\((\mu_j+\mu_k)/2\le\mu_k\), contradicting
+\(\mu_k\le\operatorname{dist}(p,q)\); the case \(\mu_k\le\mu_j\) is
+symmetric.  Therefore nonadjacent tubes are disjoint.  The displayed formulae
+for \(T_j,T_j^+,T_j^-\), the
+containments \(M_j\subseteq T_j\) and \(T_j^\pm\subseteq T_j\), the
+\(\eta\)-neighborhood estimate \(w_j\|n_j\|<\eta\), and the separation
+arguments above give all fields of
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\).  Since the normal is the
+positive quarter-turn \(n_j\), the separated datum is an oriented separated
+middle-tube datum in the sense of
+\(\noderef{PolygonalArcCollarOrientedSeparatedTubeData}\).
+
+It remains only to check the added compatibility fields.  The choice of
+\(w_j\) gives
+\[
+  w_j<\kappa_j^-\ell_j,\qquad
+  w_j<\kappa_j^+(1-u_j),
+\]
+which are the two recorded cone-width inequalities.  If a point of a signed
+half-tube is written with parameter \(t\), then \(t>\ell_j\) at the initial
+end and \(1-t>1-u_j\) at the terminal end.  Hence
+\[
+  |s|<w_j<\kappa_j^-t
+  \quad\text{near the initial end},\qquad
+  |s|<w_j<\kappa_j^+(1-t)
+  \quad\text{near the terminal end}.
+\]
+The angular-cone constants chosen above therefore put all positive signed
+points into the positive sector and all negative signed points into the
+negative sector at every interior shared vertex.  Consequently the initial
+signed cone is disjoint from the previous segment, the terminal signed cone
+is disjoint from the next segment, and the positive terminal cone of one
+segment is disjoint from the negative initial cone of the next, with the
+analogous negative-positive statement.
+
+The constants \(\delta_j^-\), \(\delta_j^+\), and \(\Delta_j\) are exactly
+the adjacent-away separation constants required in
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).  Their positivity
+was supplied by \(\noderef{PositiveSeparation}\), and their lower-bound
+properties are precisely the three centerline separation inequalities proved
+above: \(A_j^-\) is the current centerline for
+\(a_j\le t\le1\), \(A_j^+\) is the current centerline for \(0\le t\le b_j\),
+and \(C_j^+,C_{j+1}^-\) are the two centerlines outside the shared control
+disk for a successive pair.
+
+The width choices give the remaining away-smallness inequalities.  Since
+\(\|n_j\|=D_j<D_j+1\), the bound
+\[
+  w_j<\frac{\delta_j^-}{8(D_j+1)}
+\]
+implies \(w_j\|n_j\|<\delta_j^-/8<\delta_j^-/4\), and the same argument gives
+\(w_j\|n_j\|<\delta_j^+/4\) at a terminal endpoint.  For a successive pair
+\((j,j+1)\), the choices
+\[
+  w_j<\frac{\Delta_j}{16(D_j+1)},\qquad
+  w_{j+1}<\frac{\Delta_j}{16(D_{j+1}+1)}
+\]
+give
+\[
+  w_j\|n_j\|+w_{j+1}\|n_{j+1}\|
+  < \Delta_j/16+\Delta_j/16
+  = \Delta_j/8 < \Delta_j/4 .
+\]
+These are exactly the final finite smallness fields of
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).  The construction
+over all valid segments gives the required compatible oriented middle-tube
+datum.
+\end{proof}

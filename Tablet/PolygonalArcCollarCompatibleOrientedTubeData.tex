@@ -1,0 +1,72 @@
+\begin{definition}
+Let \(\gamma\) be a polygonal arc, let \((r_i)\) be collar control radii,
+let \((M_j)\) be the associated middle-segment datum, and let
+\((\mu_j)\) be a middle-forbidden-margin datum.  A compatible oriented
+middle-tube datum consists first of an oriented separated middle-tube datum in
+the sense of \(\noderef{PolygonalArcCollarOrientedSeparatedTubeData}\).
+Thus its rectangles use the positive quarter-turn normal and satisfy all
+separated-tube margin fields of
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\).
+
+It also records two positive cone constants for each valid segment \(j\):
+\(\kappa_j^-\) at the initial vertex \(p_j\) and \(\kappa_j^+\) at the
+terminal vertex \(p_{j+1}\).  If \(\ell_j,u_j,w_j,n_j\) are respectively the
+lower parameter, upper parameter, half-width, and positive quarter-turn normal
+of the oriented tube, these constants satisfy
+\[
+  w_j<\kappa_j^-\ell_j,\qquad
+  w_j<\kappa_j^+(1-u_j).
+\]
+The corresponding signed cones in the product coordinates are required to be
+compatible with adjacent listed segments: at an initial endpoint, the cone
+\[
+  \{\operatorname{lineMap}(p_j,p_{j+1};t)+s n_j:
+      0<t<1,\ s\ne 0,\ |s|<\kappa_j^-t\}
+\]
+is disjoint from the previous listed segment when that segment exists; at a
+terminal endpoint, the cone
+\[
+  \{\operatorname{lineMap}(p_j,p_{j+1};t)+s n_j:
+      0<t<1,\ s\ne 0,\ |s|<\kappa_j^+(1-t)\}
+\]
+is disjoint from the next listed segment when that segment exists.  For every
+successive pair of listed segments, the terminal positive cone of the first
+segment is disjoint from the initial negative cone of the second, and the
+terminal negative cone of the first is disjoint from the initial positive cone
+of the second.
+
+Finally the datum records the away-from-the-common-vertex separations needed
+for adjacent pieces.  At an initial endpoint with a previous listed segment it
+gives a positive number \(\delta_j^-\) such that every centerline point
+\(\operatorname{lineMap}(p_j,p_{j+1};t)\) with
+\[
+  \frac{r_j}{\operatorname{dist}(p_j,p_{j+1})}\le t\le 1
+\]
+has distance at least \(\delta_j^-\) from every point of the previous segment.
+At a terminal endpoint with a next listed segment it gives a positive number
+\(\delta_j^+\) such that every centerline point with
+\[
+  0\le t\le
+  1-\frac{r_{j+1}}{\operatorname{dist}(p_j,p_{j+1})}
+\]
+has distance at least \(\delta_j^+\) from every point of the next segment.
+For each successive pair of segments \(j,j+1\), it gives a positive number
+\(\Delta_j\) separating the two centerline subsegments outside the shared
+control disk:
+\[
+  0\le t\le
+  1-\frac{r_{j+1}}{\operatorname{dist}(p_j,p_{j+1})},\qquad
+  \frac{r_{j+1}}{\operatorname{dist}(p_{j+1},p_{j+2})}\le u\le 1 .
+\]
+The tube half-widths are chosen small relative to these separations:
+\[
+  w_j\|n_j\|<\delta_j^-/4,\qquad
+  w_j\|n_j\|<\delta_j^+/4,
+\]
+whenever the corresponding adjacent segment exists, and
+\[
+  w_j\|n_j\|+w_{j+1}\|n_{j+1}\|<\Delta_j/4
+\]
+for every successive pair.  These are the finite adjacent-away bounds used
+later to keep narrow rectangles from meeting outside the local vertex collars.
+\end{definition}
