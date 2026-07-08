@@ -1,0 +1,20 @@
+\begin{helper}
+In an ordinary polygonal drawing, let two distinct drawn edge arcs contain
+listed segments \(S_e\) and \(S_f\).  Suppose both segments start, as
+oriented germs, at the same point \(x\), with direction vectors \(d\) and
+\(v\), and \(d\ne0\).  Then \(v\) is not a positive scalar multiple of
+\(d\).
+\end{helper}
+\begin{proof}
+Assume instead that \(v=a d\) with \(a>0\).  By
+\(\noderef{SegmentSameRayInitialSubsegment}\), the two segments
+\([x,x+d]\) and \([x,x+a d]=[x,x+v]\) contain a common nondegenerate
+initial subsegment \([x,q]\) with \(q\ne x\).
+
+The hypotheses identify these two geometric segments with the listed
+segments \(S_e\) and \(S_f\) of the two drawn edge arcs.  Hence the
+distinct edge arcs share a nondegenerate subarc.  This contradicts the
+`no_shared_nondegenerate_subarc` field of
+\(\noderef{OrdinaryPolygonalDrawing}\).  Therefore no such positive
+scalar \(a\) exists.
+\end{proof}

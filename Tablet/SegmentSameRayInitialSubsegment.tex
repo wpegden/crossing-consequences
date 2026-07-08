@@ -1,0 +1,21 @@
+\begin{helper}
+Let \(x,d\in\mathbb R^2\), with \(d\ne 0\), and let \(a>0\).
+Then the two segments from \(x\) in the directions \(d\) and \(a d\)
+share a nondegenerate initial subsegment: there is a point \(q\ne x\)
+such that
+\[
+  [x,q]\subseteq [x,x+d]\cap [x,x+a d].
+\]
+\end{helper}
+\begin{proof}
+Set \(c=\min(1,a)/2\) and \(q=x+c d\).  Since \(a>0\), also
+\(c>0\), \(c\le 1\), and \(c\le a\).  Because \(d\ne0\) and \(c>0\),
+we have \(q\ne x\).
+
+The point \(q\) lies on \([x,x+d]\), with parameter \(c\).  It also
+lies on \([x,x+a d]\), with parameter \(c/a\); this parameter is in
+\([0,1]\) because \(0\le c\le a\) and \(a>0\).  Both ambient segments
+are convex.  Therefore the whole segment \([x,q]\) is contained in
+\([x,x+d]\), and also in \([x,x+a d]\).  Hence
+\([x,q]\subseteq [x,x+d]\cap[x,x+a d]\).
+\end{proof}

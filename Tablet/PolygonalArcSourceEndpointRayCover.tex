@@ -1,0 +1,24 @@
+\begin{helper}
+For every polygonal arc \(\gamma\), there is a positive radius \(r\)
+such that every point of \(\gamma.carrier\) in \(B(\gamma.source,r)\)
+lies on the ray from \(\gamma.source\) through the second listed vertex:
+\[
+  B(\gamma.source,r)\cap\gamma.carrier
+  \subseteq
+  \{\gamma.source+c(\gamma.vertices_1-\gamma.source):c\ge0\}.
+\]
+\end{helper}
+\begin{proof}
+Apply \(\noderef{PolygonalArcEndpointIsolationExists}\) to \(\gamma\).
+It gives a positive source radius whose closed ball around
+\(\gamma.source\), intersected with the carrier, is contained in the
+first listed segment of \(\gamma\).  The open ball is contained in this
+closed ball.  Thus any carrier point in the open ball lies on the
+segment from \(\gamma.source\) to the second listed vertex.
+
+Writing a point of that segment in line-map form gives
+\((1-t)\gamma.source+t\gamma.vertices_1\) for some \(0\le t\le1\).
+This is exactly
+\(\gamma.source+t(\gamma.vertices_1-\gamma.source)\), so the point lies
+on the asserted nonnegative ray.
+\end{proof}

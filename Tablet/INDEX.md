@@ -155,6 +155,7 @@
 | OrdinaryDrawingImageComplementOpen | lemma | proof | open | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryDrawingImageFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryDrawingImageWithoutEdge | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
+| OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | helper | proof | closed | - | - | OrdinaryPolygonalDrawing, SegmentSameRayInitialSubsegment |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
 | PendantArcComplementConnected | lemma | proof | open | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonallyPathConnected |
 | PlanarEdgeBound | lemma | proof | open | - | - | ConnectedPlanarEdgeBound, OrdinaryPolygonalDrawing |
@@ -171,7 +172,7 @@
 | PlaneDrawingDartSectorCompatibility | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorData, PolygonalArc, PolygonalSideStrips, PositiveSeparation |
 | PlaneDrawingDartSectorData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
 | PlaneDrawingEdgeArcSideStripsAvoidImage | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryDrawingImageWithoutEdge, OrdinaryPolygonalDrawing, PlaneDrawingSelectedEdgeAwayFromEndpointCompact, PlaneDrawingSelectedEdgeEndpointGermApertures, PolygonalArc, PolygonalArcSideStripsAvoidCompactWithEndpointConeCaps, PolygonalSideStrips |
-| PlaneDrawingEndpointLocalGermCover | helper | proof | open | - | - | CrossingFreeEdgeInteriorDisjoint, OrdinaryDrawingImageWithoutEdge, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcCarrierCompact |
+| PlaneDrawingEndpointLocalGermCover | helper | proof | closed | - | - | CrossingFreeEdgeInteriorDisjoint, OrdinaryDrawingImageWithoutEdge, OrdinaryDrawingSegmentDirectionsNotSamePositiveRay, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcCarrierCompact, PolygonalArcSourceEndpointRayCover, PolygonalArcTargetEndpointRayCover |
 | PlaneDrawingSelectedEdgeAwayFromEndpointCompact | helper | proof | open | - | - | CrossingFreeEdgeInteriorDisjoint, OrdinaryDrawingImageCompact, OrdinaryDrawingImageWithoutEdge, OrdinaryPolygonalDrawing, PolygonalArcCarrierCompact |
 | PlaneDrawingSelectedEdgeEndpointGermApertures | helper | proof | open | - | - | CrossingFreeEdgeInteriorDisjoint, OrdinaryDrawingImageWithoutEdge, PlanarRot90ConeAvoidsFiniteRays, PlaneDrawingEndpointLocalGermCover, PolygonalArcEndpointDiskCappedTaperChartTransport, PolygonalArcEndpointIsolation, PolygonalArcEndpointIsolationExists, PolygonalArcInitialEndpointCone, PolygonalArcInitialEndpointSegmentLength, PolygonalArcTerminalEndpointCone, PolygonalArcTerminalEndpointSegmentLength |
 | PlaneFaceData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
@@ -243,6 +244,8 @@
 | PolygonalArcSideStripSetAlgebra | helper | proof | closed | - | - | PolygonalArcMiddleTubeWithoutRelativeInterior |
 | PolygonalArcSideStripsAvoidCompact | lemma | proof | closed | - | - | PolygonalArcCollarControlRadiiExists, PolygonalArcCollarLocalSideDataExists, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCollarMiddleTubeDataExists, PolygonalArcCompactAvoidanceScale, PolygonalArcSideStripAssembly |
 | PolygonalArcSideStripsAvoidCompactWithEndpointConeCaps | helper | proof | closed | - | - | PolygonalArcCappedCollarAssemblyExists, PolygonalArcCompactAvoidanceScale, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointCone, PolygonalArcInitialEndpointSegmentLength, PolygonalArcTerminalEndpointCone, PolygonalArcTerminalEndpointSegmentLength |
+| PolygonalArcSourceEndpointRayCover | helper | proof | closed | - | - | PolygonalArcEndpointIsolationExists |
+| PolygonalArcTargetEndpointRayCover | helper | proof | closed | - | - | PolygonalArcEndpointIsolationExists |
 | PolygonalArcTerminalEndpointCone | definition | definition | closed | - | - | PlanarRot90, PolygonalArc |
 | PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening | helper | proof | closed | - | - | PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling |
 | PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling | helper | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcEndpointDiskCappedTaperChartTransport |
@@ -340,6 +343,7 @@
 | RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
 | ScreenedVertexListPolygonalPath | helper | proof | closed | - | Screened vertex-list polygonal path | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
 | SegmentFiniteSetComplementDense | helper | proof | closed | - | - | Preamble |
+| SegmentSameRayInitialSubsegment | helper | proof | closed | - | - | Preamble |
 | SimpleClosedCurveAsFinitePolygonalSet | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSet, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurve | definition | definition | closed | - | - | PolygonalArc |
 | SimpleClosedPolygonalCurveComplementOpen | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
@@ -389,4 +393,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 385 nodes | **Closed:** 344 | **Open:** 41
+**Total:** 389 nodes | **Closed:** 349 | **Open:** 40

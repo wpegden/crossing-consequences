@@ -157,6 +157,7 @@
 | OrdinaryDrawingImageComplementOpen | proof | - | open |
 | OrdinaryDrawingImageFinitePolygonalSet | proof | - | open |
 | OrdinaryDrawingImageWithoutEdge | definition | - | closed |
+| OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | proof | - | closed |
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | PendantArcComplementConnected | proof | - | open |
 | PlanarEdgeBound | proof | - | open |
@@ -173,7 +174,7 @@
 | PlaneDrawingDartSectorCompatibility | proof | - | open |
 | PlaneDrawingDartSectorData | definition | - | closed |
 | PlaneDrawingEdgeArcSideStripsAvoidImage | proof | - | closed |
-| PlaneDrawingEndpointLocalGermCover | proof | - | open |
+| PlaneDrawingEndpointLocalGermCover | proof | - | closed |
 | PlaneDrawingSelectedEdgeAwayFromEndpointCompact | proof | - | open |
 | PlaneDrawingSelectedEdgeEndpointGermApertures | proof | - | open |
 | PlaneFaceData | definition | - | closed |
@@ -245,6 +246,8 @@
 | PolygonalArcSideStripSetAlgebra | proof | - | closed |
 | PolygonalArcSideStripsAvoidCompact | proof | - | closed |
 | PolygonalArcSideStripsAvoidCompactWithEndpointConeCaps | proof | - | closed |
+| PolygonalArcSourceEndpointRayCover | proof | - | closed |
+| PolygonalArcTargetEndpointRayCover | proof | - | closed |
 | PolygonalArcTerminalEndpointCone | definition | - | closed |
 | PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening | proof | - | closed |
 | PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling | proof | - | closed |
@@ -341,6 +344,7 @@
 | RichLinesBound | proof | - | open |
 | ScreenedVertexListPolygonalPath | proof | Screened vertex-list polygonal path | closed |
 | SegmentFiniteSetComplementDense | proof | - | closed |
+| SegmentSameRayInitialSubsegment | proof | - | closed |
 | SimpleClosedCurveAsFinitePolygonalSet | proof | - | closed |
 | SimpleClosedPolygonalCurve | definition | - | closed |
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | closed |
@@ -390,4 +394,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 344/385 closed
+**Summary:** 349/389 closed
