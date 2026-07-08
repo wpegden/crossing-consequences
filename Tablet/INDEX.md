@@ -221,7 +221,8 @@
 | PolygonalArcMiddleTubeWithoutRelativeInterior | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData, PolygonalArcOpenSegmentSubsetRelativeInterior |
 | PolygonalArcOpenSegmentSubsetRelativeInterior | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
-| PolygonalArcSideStripAssembly | helper | proof | open | - | - | PolygonalArcCollarLocalSideData, PolygonalArcMiddleTubeBasicTopology, PolygonalArcMiddleTubeWithoutRelativeInterior, PolygonalSideStrips |
+| PolygonalArcSideStripAssembly | helper | proof | open | - | - | PolygonalArcCollarLocalSideData, PolygonalArcMiddleTubeBasicTopology, PolygonalArcMiddleTubeWithoutRelativeInterior, PolygonalArcSideStripRelativeInteriorCoverage, PolygonalSideStrips |
+| PolygonalArcSideStripRelativeInteriorCoverage | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData |
 | PolygonalArcSideStripsAvoidCompact | lemma | proof | closed | - | - | PolygonalArcCollarControlRadiiExists, PolygonalArcCollarLocalSideDataExists, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCollarMiddleTubeDataExists, PolygonalArcCompactAvoidanceScale, PolygonalArcSideStripAssembly |
 | PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening | helper | proof | closed | - | - | PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling |
 | PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling | helper | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcEndpointDiskCappedTaperChartTransport |
@@ -367,4 +368,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 363 nodes | **Closed:** 323 | **Open:** 40
+**Total:** 364 nodes | **Closed:** 324 | **Open:** 40

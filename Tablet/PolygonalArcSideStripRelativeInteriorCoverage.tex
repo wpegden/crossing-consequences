@@ -1,0 +1,66 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc, and fix collar control radii, middle
+segments, forbidden margins, oriented separated middle tubes, vertex-local
+pieces, and local side data.  Then
+\[
+  \gamma.\operatorname{relativeInterior}
+  \subseteq
+  \Bigl(\bigcup_j T_j\Bigr)\cup\Bigl(\bigcup_i C_i\Bigr),
+\]
+where \(T_j\) is the separated middle tube over the \(j\)-th listed segment
+and \(C_i\) is the vertex collar at the \(i\)-th listed vertex.
+\end{helper}
+\begin{proof}
+Let \(z\in\gamma.\operatorname{relativeInterior}\).  By the
+relative-interior formula in \(\noderef{PolygonalArc}\), \(z\) lies in
+\(\gamma.\operatorname{carrier}\) and is not one of the two endpoints.  By the
+carrier formula in the same node, there are a listed segment index \(j\) and a
+closed parameter \(t\in[0,1]\) such that
+\[
+  z=(1-t)\gamma_j+t\gamma_{j+1}.
+\]
+
+Put
+\[
+  a_j=\frac{r_j}{\operatorname{dist}(\gamma_j,\gamma_{j+1})},
+  \qquad
+  b_j=1-\frac{r_{j+1}}{\operatorname{dist}(\gamma_j,\gamma_{j+1})},
+\]
+the two cut parameters from \(\noderef{PolygonalArcCollarMiddleSegmentData}\).
+If \(a_j\le t\le b_j\), then \(z\) lies in the middle core of the segment, by
+the displayed description of that core in
+\(\noderef{PolygonalArcCollarMiddleSegmentData}\).  The middle-core inclusion
+field of \(\noderef{PolygonalArcCollarSeparatedTubeData}\) then gives
+\(z\in T_j\).
+
+Suppose next that \(t<a_j\).  If \(0<t\), then \(z\) lies in the outgoing
+initial germ of the \(j\)-th segment, so the outgoing germ inclusion in
+\(\noderef{PolygonalArcCollarLocalSideData}\) gives
+\[
+  z\in C_j.
+\]
+If instead \(t=0\), then \(z=\gamma_j\).  When \(j=0\), this is the source
+vertex, contradicting that \(z\) belongs to the relative interior as described
+in \(\noderef{PolygonalArc}\).  When \(j>0\), the valid segment \(j\) shows
+that \(j\) is an interior listed vertex.  The interior-vertex collar identity
+in \(\noderef{PolygonalArcCollarLocalSideData}\) identifies \(C_j\) with the
+full vertex disk, and the vertex-disk formula in
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\) shows that this disk
+contains its center \(\gamma_j\), since the corresponding control radius is
+positive by \(\noderef{PolygonalArcCollarControlRadii}\).  Hence again
+\(z\in C_j\).
+
+It remains to consider \(b_j<t\).  If \(t<1\), then \(z\) lies in the incoming
+terminal germ of the \(j\)-th segment, and the incoming germ inclusion in
+\(\noderef{PolygonalArcCollarLocalSideData}\) gives
+\[
+  z\in C_{j+1}.
+\]
+If \(t=1\), then \(z=\gamma_{j+1}\).  If \(j+1\) is still followed by another
+listed vertex, it is an interior vertex, so the same interior-vertex collar
+identity and positive-radius argument put \(z\) in \(C_{j+1}\).  If it is not
+followed by another listed vertex, then it is the last listed vertex and hence
+the target by \(\noderef{PolygonalArc}\), contradicting membership in the
+relative interior.  Thus every possible parameter case puts \(z\) either in a
+middle tube \(T_j\) or in a vertex collar \(C_i\), proving the inclusion.
+\end{proof}

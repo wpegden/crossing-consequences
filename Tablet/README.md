@@ -224,6 +224,7 @@
 | PolygonalArcOpenSegmentSubsetRelativeInterior | proof | - | closed |
 | PolygonalArcReverse | definition | - | closed |
 | PolygonalArcSideStripAssembly | proof | - | open |
+| PolygonalArcSideStripRelativeInteriorCoverage | proof | - | closed |
 | PolygonalArcSideStripsAvoidCompact | proof | - | closed |
 | PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening | proof | - | closed |
 | PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling | proof | - | closed |
@@ -368,4 +369,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 323/363 closed
+**Summary:** 324/364 closed
