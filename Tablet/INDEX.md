@@ -182,7 +182,7 @@
 | PolygonalArcCollarLocalSideData | definition | definition | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData, PolygonalArcCollarVertexLocalPieceData |
 | PolygonalArcCollarLocalSideDataExists | lemma | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeDataExists, PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarSeparatedTubeDataExists, PolygonalArcCollarVertexLocalPieceDataExists |
 | PolygonalArcCollarLocalTopologyData | definition | definition | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarVertexLocalPieceData |
-| PolygonalArcCollarLocalTopologyDataExists | helper | proof | open | - | - | PolygonalArcCollarLocalTopologyData, PolygonalArcEndpointDiskCappedTaperModel, PolygonalArcEndpointTaperedWedgeModel, PolygonalArcInteriorTwoRaySectorModel |
+| PolygonalArcCollarLocalTopologyDataExists | helper | proof | open | - | - | PolygonalArcCollarLocalTopologyData, PolygonalArcEndpointDiskCappedTaperChartTransport, PolygonalArcEndpointDiskCappedTaperModel, PolygonalArcEndpointTaperedWedgeModel, PolygonalArcInteriorTwoRaySectorModel |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | definition | closed | - | - | PolygonalArcCollarMiddleSegmentData |
 | PolygonalArcCollarMiddleForbiddenMarginsExists | helper | proof | closed | - | Existence of middle forbidden margins | PolygonalArcCollarMiddleForbiddenMargins, PositiveSeparation |
 | PolygonalArcCollarMiddleSegmentData | definition | definition | closed | - | - | PolygonalArcCollarControlRadii |
@@ -195,6 +195,7 @@
 | PolygonalArcCollarVertexLocalPieceData | definition | definition | closed | - | - | PolygonalArcCollarSeparatedTubeData |
 | PolygonalArcCollarVertexLocalPieceDataExists | lemma | proof | closed | - | - | PolygonalArcCollarVertexLocalPieceData, PolygonalArcVertexMemCarrier |
 | PolygonalArcCompactAvoidanceScale | lemma | proof | closed | - | Compact avoidance scale for polygonal arc carriers | PolygonalArcCarrierCompact, PositiveSeparation |
+| PolygonalArcEndpointDiskCappedTaperChartTransport | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PolygonalArcEndpointDiskCappedTaperModel |
 | PolygonalArcEndpointDiskCappedTaperModel | helper | proof | closed | - | - | Preamble |
 | PolygonalArcEndpointGluedSegmentCertificates | helper | proof | closed | - | Segment certificates for endpoint-glued polygonal arcs | PolygonalArcEndpointGluedSegmentOccurrence |
 | PolygonalArcEndpointGluedSegmentOccurrence | helper | proof | closed | - | Occurrence index for endpoint-glued segments | PolygonalArcEndpointGluedVertices |
@@ -353,4 +354,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 349 nodes | **Closed:** 308 | **Open:** 41
+**Total:** 350 nodes | **Closed:** 309 | **Open:** 41

@@ -1,0 +1,95 @@
+\begin{helper}
+Let \(p_0,p_1\in\mathbb R^2\) with \(p_1\ne p_0\), let \(r>0\), and let
+\(K>0\).  Put \(d=p_1-p_0\), let \(n=\operatorname{rot}_{90}(d)\) as in
+\(\noderef{PlanarRot90}\), and define
+\[
+  \Phi(x,y)=p_0+x\,d+y\,n,\qquad
+  a=\frac{r}{\operatorname{dist}(p_0,p_1)} .
+\]
+Let
+\[
+  C=\{(x,y):0<x,\ x^2+y^2<a^2,\ -Kx<y<Kx\},
+\]
+\[
+  L=\{(x,y):0<x,\ x^2+y^2<a^2,\ 0<y<Kx\},
+  \qquad
+  R=\{(x,y):0<x,\ x^2+y^2<a^2,\ -Kx<y<0\},
+\]
+and \(G=\{(x,0):0<x<a\}\).  Then \(a>0\); \(C,L,R\) are open;
+\(L\) and \(R\), and also \(\Phi(L)\) and \(\Phi(R)\), are connected;
+\(L\) and \(R\) are disjoint, as are \(\Phi(L)\) and \(\Phi(R)\);
+\(0\notin C\), \(G\subset C\), and \(C\setminus G=L\cup R\).  Moreover
+every point satisfying \(x^2+y^2<a^2\) maps into \(B(p_0,r)\), so
+\(\Phi(C)\subset B(p_0,r)\); \(p_0\notin\Phi(C)\); if \(t>0\), then
+\(\Phi(t,0)\ne p_0\); the segment germ
+\(\operatorname{lineMap}(p_0,p_1)((0,a))\) is contained in \(\Phi(G)\); and
+\[
+  \Phi(C)\setminus\Phi(G)=\Phi(L)\cup\Phi(R).
+\]
+\end{helper}
+\begin{proof}
+Since \(p_1\ne p_0\), \(d=p_1-p_0\ne0\), and
+\(\operatorname{dist}(p_0,p_1)>0\).  Hence \(a=r/\operatorname{dist}(p_0,p_1)\)
+is positive.  The coordinate model
+\(\noderef{PolygonalArcEndpointDiskCappedTaperModel}\), applied with this
+positive \(a\) and with \(K>0\), gives that \(C,L,R\) are open, that \(L\)
+and \(R\) are connected and disjoint, that \(0\notin C\), that \(G\subset C\),
+and that \(C\setminus G=L\cup R\).
+
+We next compute the size of the transported coordinate vector.  By
+\(\noderef{PlanarRot90Orthogonal}\), \(d\) is orthogonal to
+\(\operatorname{rot}_{90}(d)\), and by \(\noderef{PlanarRot90Norm}\) these
+two vectors have the same norm.  Thus Pythagoras gives
+\[
+  \|x\,d+y\,\operatorname{rot}_{90}(d)\|^2=(x^2+y^2)\|d\|^2 .
+\]
+Also \(\|d\|=\operatorname{dist}(p_0,p_1)\).  Therefore, if \(x^2+y^2<a^2\),
+then
+\[
+  \|\Phi(x,y)-p_0\|^2
+  =(x^2+y^2)\|d\|^2
+  <a^2\|d\|^2=r^2 .
+\]
+Since \(r>0\), this implies \(\operatorname{dist}(\Phi(x,y),p_0)<r\).
+Consequently every point with \(x^2+y^2<a^2\) maps into \(B(p_0,r)\), and in
+particular \(\Phi(C)\subset B(p_0,r)\).
+
+The map \(\Phi\) is continuous because it is an affine map in the coordinates
+\((x,y)\).  Hence the connected sets \(L\) and \(R\) have connected images
+\(\Phi(L)\) and \(\Phi(R)\).  The map is also injective.  Indeed, if
+\[
+  \Phi(x,y)=\Phi(x',y'),
+\]
+then
+\[
+  0=(x-x')d+(y-y')\operatorname{rot}_{90}(d).
+\]
+Applying the coefficient uniqueness statement
+\(\noderef{PlanarRot90CoefficientUniqueness}\) in the nonzero frame
+\((d,\operatorname{rot}_{90}(d))\) gives \(x-x'=0\) and \(y-y'=0\), so
+\((x,y)=(x',y')\).  Injectivity transports disjointness from \(L,R\) to
+\(\Phi(L),\Phi(R)\): a common image point would have the same preimage in
+both \(L\) and \(R\), impossible.
+
+Because \(\Phi(0,0)=p_0\) and \(\Phi\) is injective, any point of \(\Phi(C)\)
+equal to \(p_0\) would have preimage \((0,0)\).  But every point of \(C\) has
+first coordinate \(x>0\), so \((0,0)\notin C\); hence \(p_0\notin\Phi(C)\).
+The same injectivity proves that \(\Phi(t,0)\ne p_0\) whenever \(t>0\).
+
+For \(0<t<a\), the coordinate point \((t,0)\) lies in \(G\), and
+\[
+  \Phi(t,0)=p_0+t(p_1-p_0)=\operatorname{lineMap}(p_0,p_1)(t).
+\]
+Thus the line-map image of \((0,a)\) is contained in \(\Phi(G)\).
+
+Finally we transport the split \(C\setminus G=L\cup R\).  If
+\(q\in\Phi(C)\setminus\Phi(G)\), write \(q=\Phi(z)\) with \(z\in C\).  The
+condition \(q\notin\Phi(G)\) and injectivity imply \(z\notin G\), so
+\(z\in C\setminus G=L\cup R\), and therefore
+\(q\in\Phi(L)\cup\Phi(R)\).  Conversely, if \(q=\Phi(z)\) with
+\(z\in L\) or \(z\in R\), then \(z\in C\setminus G\).  Hence
+\(q\in\Phi(C)\); if also \(q\in\Phi(G)\), injectivity would force
+\(z\in G\), contradiction.  Thus
+\(\Phi(C)\setminus\Phi(G)=\Phi(L)\cup\Phi(R)\).
+\end{proof}
+
