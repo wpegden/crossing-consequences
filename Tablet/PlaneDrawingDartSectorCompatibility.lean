@@ -4,6 +4,7 @@ import Tablet.OrdinaryDrawingImage
 import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PlaneDrawingDartSectorData
 import Tablet.PolygonalArc
+import Tablet.PolygonalArcSideStripAssembly
 import Tablet.PolygonalSideStrips
 import Tablet.PositiveSeparation
 

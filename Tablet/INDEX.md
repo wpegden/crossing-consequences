@@ -171,7 +171,7 @@
 | PlanarRot90Orthogonal | helper | proof | closed | - | - | PlanarRot90 |
 | PlanarRot90SameSideConesDisjoint | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90ScalarSameSideConesDisjoint |
 | PlanarRot90ScalarSameSideConesDisjoint | helper | proof | closed | - | - | Preamble |
-| PlaneDrawingDartSectorCompatibility | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorData, PolygonalArc, PolygonalSideStrips, PositiveSeparation |
+| PlaneDrawingDartSectorCompatibility | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorData, PolygonalArc, PolygonalArcSideStripAssembly, PolygonalSideStrips, PositiveSeparation |
 | PlaneDrawingDartSectorData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
 | PlaneDrawingEdgeArcSideStripsAvoidImage | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryDrawingImageWithoutEdge, OrdinaryPolygonalDrawing, PlaneDrawingSelectedEdgeAwayFromEndpointCompact, PlaneDrawingSelectedEdgeEndpointGermApertures, PolygonalArc, PolygonalArcSideStripsAvoidCompactWithEndpointConeCaps, PolygonalSideStrips |
 | PlaneDrawingEndpointLocalGermCover | helper | proof | closed | - | - | CrossingFreeEdgeInteriorDisjoint, OrdinaryDrawingImageWithoutEdge, OrdinaryDrawingSegmentDirectionsNotSamePositiveRay, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcCarrierCompact, PolygonalArcSourceEndpointRayCover, PolygonalArcTargetEndpointRayCover |

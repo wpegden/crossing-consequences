@@ -93,34 +93,77 @@ then the one-germ rule gives \(\phi(d)=\bar d\).
 
 It remains to choose side strips compatible with these sectors.  We do this
 after the radii and cyclic orders have been fixed.  For every oriented dart
-arc, choose a polygonal collar of its relative interior as follows.  Around
-each interior bend choose a small disk that meets the arc only in the two
-incident radial subarcs; by \(\noderef{PolygonalArc}\), nonincident subsegments
-are compact and disjoint, so \(\noderef{PositiveSeparation}\) lets these bend
-disks be pairwise disjoint and disjoint from all nonincident pieces.  Around
-each endpoint use a disk contained in the already chosen vertex ball.  Inside
-an endpoint disk, the incident germs divide the punctured disk into the
-clockwise sectors described above.  The endpoint wedge for the left side of a
-dart is chosen in the sector immediately on the left of the oriented germ:
-at the tail this is the sector just counterclockwise from the outgoing germ,
-and at the head this is the sector just clockwise from the reverse germ.
-The right endpoint wedge is chosen in the opposite adjacent sector.  Along the
-middle of each straight subsegment, choose a sufficiently thin rectangle; at an
-interior bend, join the incoming and outgoing left rectangles through the bend
-sector on the left, and similarly on the right.  Because there are only
-finitely many pieces, all rectangle widths and bend disks can be chosen small
-enough to avoid all vertex placements and all edge carriers not belonging to
-the dart arc.
+arc \(\gamma\), choose a polygonal collar of its relative interior as follows.
+Around each interior bend choose a small disk that meets the arc only in the
+two incident radial subarcs; by \(\noderef{PolygonalArc}\), nonincident
+subsegments are compact and disjoint, so \(\noderef{PositiveSeparation}\)
+lets these bend disks be pairwise disjoint and disjoint from all nonincident
+pieces.  Around each endpoint use a tapered endpoint disk contained in the
+already chosen vertex ball.  Inside such an endpoint disk, the relevant
+incident germs divide the punctured disk into the clockwise sectors described
+above, and the taper removes the actual endpoint from the collar while keeping
+a two-sided wedge along every nonendpoint point of the incident germ.
 
-The union of the left half-rectangles, left bend sectors, and left endpoint
-wedges is an open connected set disjoint from the dart arc; the analogous
-right union is also open and connected, the two are disjoint, and their union
-is exactly the collar with the open arc removed.  Hence these sets give
-\(\noderef{PolygonalSideStrips}\) for the oriented dart arc.  Reversing an
-edge arc only reverses the order of the same finite list of subsegments; the
-carrier is unchanged, and the endpoint rule above automatically swaps the
-geometric side that would be called left when the orientation is reversed.
-Thus both orientations of an edge are handled by the same construction.
+The endpoint wedge for the left side of a dart is chosen in the sector
+immediately on the left of the oriented germ: at the tail this is the sector
+just counterclockwise from the outgoing germ, and at the head this is the
+sector just clockwise from the reverse germ.  The right endpoint wedge is
+chosen in the opposite adjacent sector.  Along the middle of each straight
+subsegment, choose a sufficiently thin rectangle; its two open half-rectangles
+are labelled left and right using the orientation of \(\gamma\).  At an
+interior bend, join the incoming and outgoing left half-rectangles through the
+bend sector on the left, and join the right half-rectangles through the other
+bend sector.  Because there are only finitely many pieces, all endpoint
+tapers, rectangle widths, and bend disks can be chosen small enough to avoid
+all vertex placements and all edge carriers not belonging to the dart arc.
+
+These choices are precisely the middle-tube, vertex-local, and local-side
+data assembled in \(\noderef{PolygonalArcSideStripAssembly}\).  Applying that
+node to the fixed choices gives side-strip data \(S\) for \(\gamma\).  Its
+collar is the union of the middle rectangles, bend disks, and endpoint
+tapers; its left strip is the union of all left half-rectangles, left bend
+sectors, and left endpoint wedges; and its right strip is the analogous right
+union.  Therefore the fields of \(\noderef{PolygonalSideStrips}\) give that
+the collar and both side strips are open, that the two side strips are
+connected, disjoint from the carrier and from each other, and that the collar
+with \(\gamma.\mathrm{relativeInterior}\) removed is exactly the union of the
+two strips.
+
+We spell out the side-attachment fields of
+\(\noderef{PolygonalSideStrips}\), since these are the point needed later.
+Let \(x\in\gamma.\mathrm{relativeInterior}\).  The collar pieces cover
+\(\gamma.\mathrm{relativeInterior}\), so there are three cases.  First suppose
+\(x\) lies in the middle rectangle over a straight subsegment.  In the product
+coordinates of that rectangle, \(x\) has coordinates \((t,0)\) with \(t\) in
+the open middle interval.  Points \((t,s)\) with \(0<s\) sufficiently small
+lie in the left half-rectangle, and points \((t,-s)\) with \(0<s\)
+sufficiently small lie in the right half-rectangle; as \(s\to0^+\), both
+families converge to \(x\).  Hence \(x\) lies in the closure of both side
+strips.  Second suppose \(x\) is an interior bend or lies on one of the two
+incident germ portions inside a bend disk.  The two incident radial subarcs
+cut the disk into exactly two open sectors, and the local-side choice puts the
+left sector in the left strip and the right sector in the right strip.  Every
+point of either radial boundary germ, including the bend point itself, is a
+limit of points from each of the two sectors.  Thus \(x\) is again in the
+closure of both side strips.  Third suppose \(x\) lies on the initial or
+terminal endpoint germ inside an endpoint taper.  The actual endpoint is not
+in \(\gamma.\mathrm{relativeInterior}\); at every other point of that germ the
+taper has positive width on both sides of the germ.  Approaching \(x\) through
+the left endpoint wedge and through the right endpoint wedge gives points of
+the left and right strips converging to \(x\).  Thus every point of
+\(\gamma.\mathrm{relativeInterior}\) lies in both
+\(\overline{S.\mathrm{leftStrip}}\) and
+\(\overline{S.\mathrm{rightStrip}}\), as required by
+\(\noderef{PolygonalSideStrips}\).
+
+The avoidance choices above also put both side strips in \(K^c\): on the dart
+edge they are disjoint from \(\gamma.\mathrm{carrier}\), and all other edge
+carriers and vertex placements were avoided when the finitely many collar
+pieces were chosen.  Reversing an edge arc only reverses the order of the same
+finite list of subsegments; the carrier is unchanged, and the endpoint rule
+above automatically swaps the geometric side that would be called left when
+the orientation is reversed.  Thus both orientations of an edge are handled
+by the same construction.
 
 Each side strip lies in a unique complement face component.  Let \(T\) be one
 of the side strips.  The previous paragraph gives \(T\neq\varnothing\),
