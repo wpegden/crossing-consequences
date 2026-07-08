@@ -1,0 +1,19 @@
+\begin{lemma}
+Let \(D\) be an ordinary polygonal drawing of a finite graph.  If
+\(D.crossingSet.card=0\), then no point lies simultaneously in the relative
+interiors of two distinct drawn edge arcs.
+\end{lemma}
+\begin{proof}
+By \(\noderef{OrdinaryPolygonalDrawing}\), a point belongs to
+\(D.crossingSet\) exactly when it belongs to the relative interiors of two
+distinct edge arcs of \(D\).  Since \(D.crossingSet.card=0\), the finite set
+\(D.crossingSet\) is empty.  Thus if distinct edges \(e_1,e_2\) and a point
+\(p\) satisfied
+\[
+  p\in (D.edgeArc(e_1)).relativeInterior
+  \quad\text{and}\quad
+  p\in (D.edgeArc(e_2)).relativeInterior,
+\]
+the defining equivalence for \(D.crossingSet\) would put \(p\) in the empty
+set \(D.crossingSet\), a contradiction.
+\end{proof}

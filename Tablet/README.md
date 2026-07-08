@@ -21,6 +21,7 @@
 | ConnectedEulerFormula | proof | - | open |
 | ConnectedPlanarEdgeBound | proof | - | open |
 | ConnectedSubsetContainedInUniqueComplementComponent | proof | - | closed |
+| CrossingFreeEdgeInteriorDisjoint | proof | - | closed |
 | CrossingInjectionIntoBranchPairs | proof | Counting crossings by injected branch pairs | closed |
 | CrossingLemma | proof | - | open |
 | CrossingNumber | definition | - | closed |
@@ -370,4 +371,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 326/365 closed
+**Summary:** 327/366 closed
