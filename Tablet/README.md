@@ -174,6 +174,7 @@
 | PlaneFaceDataExists | proof | - | open |
 | PlaneTreeOneFace | proof | - | open |
 | PolygonalArc | definition | - | closed |
+| PolygonalArcAdjacentOutwardDirectionsNotSameRay | proof | Adjacent outward directions are not the same positive ray | closed |
 | PolygonalArcCarrierCompact | proof | Compactness of polygonal arc carriers | closed |
 | PolygonalArcCollar | proof | - | closed |
 | PolygonalArcCollarCompatibleOrientedTubeData | definition | - | closed |
@@ -350,4 +351,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 303/345 closed
+**Summary:** 304/346 closed

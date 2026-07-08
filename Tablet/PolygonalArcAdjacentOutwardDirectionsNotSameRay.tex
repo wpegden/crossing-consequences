@@ -1,0 +1,47 @@
+\begin{helper}[Adjacent outward directions are not the same positive ray]
+Let \(\gamma\) be a polygonal arc with listed vertices \(p_0,\ldots,p_m\).
+If \(0<i<m\), then the two outward vectors at the listed vertex \(p_i\),
+namely \(p_{i-1}-p_i\) and \(p_{i+1}-p_i\), are not positive scalar multiples
+of one another.  Equivalently, neither vector is a positive scalar multiple
+of the other.
+\end{helper}
+\begin{proof}
+By \(\noderef{PolygonalArc}\), the adjacent closed segments
+\([p_{i-1},p_i]\) and \([p_i,p_{i+1}]\) meet exactly in the singleton
+\(\{p_i\}\).  Also, the listed vertices are pairwise distinct, so
+\(p_i\ne p_{i+1}\).
+
+Suppose first, for a contradiction, that
+\[
+  p_{i+1}-p_i=a(p_{i-1}-p_i)
+\]
+for some \(a>0\).  Set
+\[
+  \tau=\min\{1/2,\ 1/(2a)\}.
+\]
+Then \(0<\tau\le 1\), and \(0\le a\tau\le 1\).  Define
+\[
+  q=(1-\tau)p_i+\tau p_{i+1}.
+\]
+The bounds on \(\tau\) put \(q\) on the segment \([p_i,p_{i+1}]\).  Using the
+assumed vector equality,
+\[
+  q=p_i+\tau(p_{i+1}-p_i)
+   =p_i+a\tau(p_{i-1}-p_i)
+   =(1-a\tau)p_i+a\tau p_{i-1},
+\]
+so the bounds on \(a\tau\) also put \(q\) on \([p_{i-1},p_i]\).  Hence \(q\)
+belongs to the intersection of the two adjacent segments, and therefore
+\(q=p_i\).  But \(q\) is the affine point at the positive parameter
+\(\tau\) on the nondegenerate segment from \(p_i\) to \(p_{i+1}\), so
+\(q\ne p_i\).  This contradiction proves that \(p_{i+1}-p_i\) is not a
+positive scalar multiple of \(p_{i-1}-p_i\).
+
+The reverse positive-multiple relation is impossible as well.  Indeed, if
+\(p_{i-1}-p_i=a(p_{i+1}-p_i)\) with \(a>0\), then multiplying by
+\(a^{-1}>0\) would express \(p_{i+1}-p_i\) as a positive scalar multiple of
+\(p_{i-1}-p_i\), contradicting the case just proved.  Thus neither outward
+direction is a positive scalar multiple of the other.  The straight-through
+collinear case is included: there the two vectors may be negative scalar
+multiples, which is not excluded by this statement.
+\end{proof}
