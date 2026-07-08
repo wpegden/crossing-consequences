@@ -162,7 +162,7 @@
 | PlanarEdgeBound | proof | - | open |
 | PlanarRot90 | definition | - | closed |
 | PlanarRot90CoefficientUniqueness | proof | - | closed |
-| PlanarRot90ConeAvoidsFiniteRays | proof | - | open |
+| PlanarRot90ConeAvoidsFiniteRays | proof | - | closed |
 | PlanarRot90ConeAvoidsRay | proof | - | closed |
 | PlanarRot90Decomposition | proof | - | closed |
 | PlanarRot90LinearCombination | proof | - | closed |
@@ -390,4 +390,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 343/385 closed
+**Summary:** 344/385 closed

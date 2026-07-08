@@ -160,7 +160,7 @@
 | PlanarEdgeBound | lemma | proof | open | - | - | ConnectedPlanarEdgeBound, OrdinaryPolygonalDrawing |
 | PlanarRot90 | definition | definition | closed | - | - | Preamble |
 | PlanarRot90CoefficientUniqueness | helper | proof | closed | - | - | PlanarRot90Norm, PlanarRot90Orthogonal |
-| PlanarRot90ConeAvoidsFiniteRays | helper | proof | open | - | - | PlanarRot90ConeAvoidsRay |
+| PlanarRot90ConeAvoidsFiniteRays | helper | proof | closed | - | - | PlanarRot90ConeAvoidsRay |
 | PlanarRot90ConeAvoidsRay | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition |
 | PlanarRot90Decomposition | helper | proof | closed | - | - | PlanarRot90 |
 | PlanarRot90LinearCombination | helper | proof | closed | - | - | PlanarRot90 |
@@ -389,4 +389,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 385 nodes | **Closed:** 343 | **Open:** 42
+**Total:** 385 nodes | **Closed:** 344 | **Open:** 41
