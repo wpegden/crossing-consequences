@@ -1,0 +1,105 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc with collar control radii, middle segments,
+forbidden margins, and compatible oriented tube data.  Fix a listed segment
+\([p_j,p_{j+1}]\), and let \(S\) be the underlying separated-tube datum.  At
+the terminal endpoint use the reversed chart
+\[
+  d=p_j-p_{j+1},\qquad K=\kappa^{\rm term}_j,\qquad
+  \Phi(z)=p_{j+1}+z_0d+z_1\operatorname{rot}_{90}(d),
+\]
+and put
+\[
+  a=\frac{r_{j+1}}{\operatorname{dist}(p_{j+1},p_j)}.
+\]
+Let
+\[
+  L=\{0<z_0,\ z_0^2+z_1^2<a^2,\ 0<z_1<Kz_0\},
+  \qquad
+  R=\{0<z_0,\ z_0^2+z_1^2<a^2,\ -Kz_0<z_1<0\}.
+\]
+Then the signed half-tube portions inside the terminal endpoint control ball satisfy the reversed
+labels
+\[
+  S.\operatorname{leftHalf}_j\cap B(p_{j+1},r_{j+1})\subseteq \Phi(R),
+  \qquad
+  S.\operatorname{rightHalf}_j\cap B(p_{j+1},r_{j+1})\subseteq \Phi(L).
+\]
+\end{helper}
+\begin{proof}
+The adjacent radius inequality and positivity from
+\(\noderef{PolygonalArcCollarControlRadii}\) imply
+\[
+  0<\operatorname{dist}(p_j,p_{j+1}).
+\]
+Hence \(d=p_j-p_{j+1}\ne0\) and
+\(\operatorname{dist}(p_{j+1},p_j)=\|d\|\).  The terminal cone bound
+\(K\) is positive by \(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).
+
+As in the initial endpoint case, if \(\Phi(z)\in B(p_{j+1},r_{j+1})\), then
+\[
+  \Phi(z)-p_{j+1}=z_0d+z_1\operatorname{rot}_{90}(d).
+\]
+Using \(\noderef{PlanarRot90Orthogonal}\) and \(\noderef{PlanarRot90Norm}\),
+we get
+\[
+  \|\Phi(z)-p_{j+1}\|^2=(z_0^2+z_1^2)\|d\|^2.
+\]
+Since \(a=r_{j+1}/\|d\|\), the ball condition gives
+\[
+  z_0^2+z_1^2<a^2.
+\]
+
+Let \(x\in S.\operatorname{leftHalf}_j\cap B(p_{j+1},r_{j+1})\).  By
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\), there are \(t,s\) with
+\[
+  S.\operatorname{lowerParam}_j<t<S.\operatorname{upperParam}_j,\qquad
+  0<s<S.\operatorname{halfWidth}_j,
+\]
+and
+\[
+  x=\operatorname{lineMap}(p_j,p_{j+1})(t)+s\,n_j.
+\]
+The normal field satisfies
+\[
+  n_j=\operatorname{rot}_{90}(p_{j+1}-p_j)
+\]
+by \(\noderef{PolygonalArcCollarOrientedSeparatedTubeData}\).  Since the
+terminal chart uses \(d=p_j-p_{j+1}\), the same point is
+\[
+  x=\Phi(1-t,-s).
+\]
+The ball estimate gives
+\[
+  (1-t)^2+(-s)^2<a^2.
+\]
+Moreover \(S.\operatorname{upperParam}_j<1\), and the terminal compatibility
+inequality from \(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\)
+is
+\[
+  S.\operatorname{halfWidth}_j<K(1-S.\operatorname{upperParam}_j).
+\]
+Because \(t<S.\operatorname{upperParam}_j\), we have
+\[
+  1-S.\operatorname{upperParam}_j<1-t,
+\]
+so \(s<K(1-t)\).  Thus
+\[
+  -K(1-t)<-s<0.
+\]
+Together with \(0<1-t\) and the disk inequality, this says
+\((1-t,-s)\in R\), and therefore \(x\in\Phi(R)\).
+
+For \(x\in S.\operatorname{rightHalf}_j\cap B(p_{j+1},r_{j+1})\), the same
+coordinate identity gives \(x=\Phi(1-t,-s)\), but now
+\[
+  -S.\operatorname{halfWidth}_j<s<0.
+\]
+Hence \(0<-s<S.\operatorname{halfWidth}_j<K(1-t)\).  The ball estimate again
+supplies the disk inequality, so \((1-t,-s)\in L\).  Thus
+\[
+  x\in\Phi(L).
+\]
+This proves the claimed terminal label reversal: original left lands in the
+lower wedge of the reversed chart, while original right lands in the upper
+wedge.
+\end{proof}

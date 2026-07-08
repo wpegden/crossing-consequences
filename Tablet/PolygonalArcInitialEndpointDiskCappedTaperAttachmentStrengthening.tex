@@ -1,0 +1,85 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc with collar control radii, middle segments,
+forbidden margins, and compatible oriented tube data.  Fix a listed segment
+\([p_j,p_{j+1}]\), and let \(S\) be the underlying separated-tube datum.  Put
+\[
+  d=p_{j+1}-p_j,\qquad K=\kappa^{\rm init}_j,\qquad
+  \Phi(z)=p_j+z_0d+z_1\operatorname{rot}_{90}(d),
+\]
+and
+\[
+  a=\frac{r_j}{\operatorname{dist}(p_j,p_{j+1})}.
+\]
+Let
+\[
+  L=\{0<z_0,\ z_0^2+z_1^2<a^2,\ 0<z_1<Kz_0\},
+  \qquad
+  R=\{0<z_0,\ z_0^2+z_1^2<a^2,\ -Kz_0<z_1<0\}.
+\]
+Then the signed half-tube portions inside the initial endpoint control ball satisfy
+\[
+  S.\operatorname{leftHalf}_j\cap B(p_j,r_j)\subseteq \Phi(L),
+  \qquad
+  S.\operatorname{rightHalf}_j\cap B(p_j,r_j)\subseteq \Phi(R).
+\]
+\end{helper}
+\begin{proof}
+By \(\noderef{PolygonalArcCollarControlRadii}\), the adjacent endpoint radii
+are positive and satisfy
+\[
+  r_j+r_{j+1}<\operatorname{dist}(p_j,p_{j+1}).
+\]
+Thus \(\operatorname{dist}(p_j,p_{j+1})>0\), so \(d\ne0\), and
+\(\operatorname{dist}(p_j,p_{j+1})=\|d\|\).  The initial cone bound
+\(K\) is positive by \(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).
+
+We first record the ball-to-coordinate estimate used in both inclusions.
+For any coordinate point \(z\),
+\[
+  \Phi(z)-p_j=z_0d+z_1\operatorname{rot}_{90}(d).
+\]
+The rotation is orthogonal to \(d\) and preserves its norm by
+\(\noderef{PlanarRot90Orthogonal}\) and \(\noderef{PlanarRot90Norm}\).  Hence
+\[
+  \|\Phi(z)-p_j\|^2=(z_0^2+z_1^2)\|d\|^2.
+\]
+Since \(a=r_j/\|d\|\), membership \(\Phi(z)\in B(p_j,r_j)\) implies
+\[
+  z_0^2+z_1^2<a^2.
+\]
+
+Let \(x\in S.\operatorname{leftHalf}_j\cap B(p_j,r_j)\).  By the left-half
+formula in \(\noderef{PolygonalArcCollarSeparatedTubeData}\), there are
+parameters \(t,s\) with
+\[
+  S.\operatorname{lowerParam}_j<t<S.\operatorname{upperParam}_j,\qquad
+  0<s<S.\operatorname{halfWidth}_j,
+\]
+and
+\[
+  x=\operatorname{lineMap}(p_j,p_{j+1})(t)+s\,n_j.
+\]
+The oriented-tube normal is \(n_j=\operatorname{rot}_{90}(d)\) by
+\(\noderef{PolygonalArcCollarOrientedSeparatedTubeData}\), so
+\[
+  x=\Phi(t,s).
+\]
+The ball-to-coordinate estimate gives \(t^2+s^2<a^2\).  Also
+\(t>S.\operatorname{lowerParam}_j>0\), and the initial compatibility
+inequality from \(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\)
+gives
+\[
+  S.\operatorname{halfWidth}_j<K\,S.\operatorname{lowerParam}_j<Kt.
+\]
+Thus \(0<s<Kt\), so \((t,s)\in L\), and hence \(x\in\Phi(L)\).
+
+The proof for the right half is the same with the sign of \(s\) reversed.
+If \(x\in S.\operatorname{rightHalf}_j\cap B(p_j,r_j)\), then
+\[
+  x=\operatorname{lineMap}(p_j,p_{j+1})(t)+s\,n_j=\Phi(t,s)
+\]
+with \(S.\operatorname{lowerParam}_j<t<S.\operatorname{upperParam}_j\) and
+\(-S.\operatorname{halfWidth}_j<s<0\).  The ball estimate again gives
+\(t^2+s^2<a^2\), while the same initial compatibility inequality gives
+\(-Kt<s<0\).  Therefore \((t,s)\in R\), and \(x\in\Phi(R)\).
+\end{proof}

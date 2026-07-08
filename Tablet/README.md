@@ -210,6 +210,7 @@
 | PolygonalArcFromCircularOrderedSamples | definition | - | closed |
 | PolygonalArcFromConcatenatedPieces | proof | Concatenating checked polygonal pieces | closed |
 | PolygonalArcFromEndpointGluedPieces | proof | Endpoint-glued polygonal arc from certified pieces | closed |
+| PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening | proof | - | closed |
 | PolygonalArcInitialEndpointDiskCappedTaperSideLabelling | proof | - | closed |
 | PolygonalArcInteriorIncomingFramePositiveHalfTubeSectorRouting | proof | - | closed |
 | PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting | proof | - | closed |
@@ -220,6 +221,7 @@
 | PolygonalArcReverse | definition | - | closed |
 | PolygonalArcSideStripAssembly | proof | - | open |
 | PolygonalArcSideStripsAvoidCompact | proof | - | closed |
+| PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening | proof | - | closed |
 | PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling | proof | - | closed |
 | PolygonalArcVertexAvoidsNonincidentSegment | proof | - | closed |
 | PolygonalArcVertexMemCarrier | proof | Vertices lie in the carrier of a polygonal arc | closed |
@@ -362,4 +364,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 316/357 closed
+**Summary:** 318/359 closed
