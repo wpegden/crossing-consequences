@@ -37,7 +37,7 @@
 | CyclicToggleWeightSumEven | helper | proof | closed | - | - | Preamble |
 | DartSuccessorPreservesFace | lemma | proof | closed | - | - | PlaneFaceData |
 | DeleteEdgeInheritedFaceData | lemma | proof | open | - | - | ComplementComponent, DeletedEdgeComplementComponents, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArc, PolygonalArcCollar, PolygonalSideStrips |
-| DeleteEdgeOldFaceMap | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData |
+| DeleteEdgeOldFaceMap | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData |
 | DeleteNonbridgeMergesFaces | lemma | proof | open | - | - | DeleteEdgeInheritedFaceData, DeleteEdgeOldFaceMap, DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArcCollar, PolygonalJordanSeparation |
 | DeletedEdgeComplementComponents | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalArcCollar, PolygonalSideStrips |
 | DrawingFaceComponent | definition | definition | closed | - | - | ComplementComponent, OrdinaryDrawingImage |
@@ -393,4 +393,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 389 nodes | **Closed:** 352 | **Open:** 37
+**Total:** 389 nodes | **Closed:** 353 | **Open:** 36

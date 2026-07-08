@@ -39,7 +39,7 @@
 | CyclicToggleWeightSumEven | proof | - | closed |
 | DartSuccessorPreservesFace | proof | - | closed |
 | DeleteEdgeInheritedFaceData | proof | - | open |
-| DeleteEdgeOldFaceMap | proof | - | open |
+| DeleteEdgeOldFaceMap | proof | - | closed |
 | DeleteNonbridgeMergesFaces | proof | - | open |
 | DeletedEdgeComplementComponents | proof | - | open |
 | DrawingFaceComponent | definition | - | closed |
@@ -394,4 +394,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 352/389 closed
+**Summary:** 353/389 closed
