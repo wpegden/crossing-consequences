@@ -153,7 +153,7 @@
 | OpenConnectedComponentPolygonallyConnected | lemma | proof | closed | - | - | ComplementComponent, ComponentSegmentInOpenBall, PolygonalPath, PolygonalPathConstant, PolygonalPathExtendSegment, PolygonalPathSegment, PolygonallyPathConnected |
 | OrdinaryDrawingImage | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingImageCompact | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
-| OrdinaryDrawingImageComplementOpen | lemma | proof | open | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
+| OrdinaryDrawingImageComplementOpen | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryDrawingImageFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryDrawingImageWithoutEdge | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | helper | proof | closed | - | - | OrdinaryPolygonalDrawing, SegmentSameRayInitialSubsegment |
@@ -394,4 +394,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 390 nodes | **Closed:** 354 | **Open:** 36
+**Total:** 390 nodes | **Closed:** 355 | **Open:** 35

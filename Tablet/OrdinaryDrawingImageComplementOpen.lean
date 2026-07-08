@@ -1,4 +1,5 @@
 import Tablet.OrdinaryDrawingImage
+import Tablet.OrdinaryDrawingImageCompact
 import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArc
 
@@ -10,4 +11,4 @@ lemma OrdinaryDrawingImageComplementOpen {V : Type*} [Fintype V]
     (G : SimpleGraph V) [Fintype G.edgeSet] (D : OrdinaryPolygonalDrawing G) :
     IsOpen (OrdinaryDrawingImage G D)ᶜ := by
 -- BODY
-  sorry
+  exact (OrdinaryDrawingImageCompact G D).isClosed.isOpen_compl

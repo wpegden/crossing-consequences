@@ -155,7 +155,7 @@
 | OpenConnectedComponentPolygonallyConnected | proof | - | closed |
 | OrdinaryDrawingImage | definition | - | closed |
 | OrdinaryDrawingImageCompact | proof | - | closed |
-| OrdinaryDrawingImageComplementOpen | proof | - | open |
+| OrdinaryDrawingImageComplementOpen | proof | - | closed |
 | OrdinaryDrawingImageFinitePolygonalSet | proof | - | open |
 | OrdinaryDrawingImageWithoutEdge | definition | - | closed |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | proof | - | closed |
@@ -395,4 +395,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 354/390 closed
+**Summary:** 355/390 closed
