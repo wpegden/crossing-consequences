@@ -1,0 +1,97 @@
+\begin{helper}[Coordinate two-ray sector model]
+Let \(r>0\), and let the first radial germ be the positive \(x\)-axis in
+\(\mathbb R^2\).  Let the second germ have direction \((c,s)\), where either
+\(s>0\), or \(s=0\) and \(c<0\).  Put
+\[
+  C=B(0,r),
+\]
+let
+\[
+  G_0=\{(x,0)\in C:x>0\},
+\]
+and let
+\[
+  G_v=\{t(c,s)\in C:t>0\}.
+\]
+Writing
+\[
+  \Delta(x,y)=cy-sx,
+\]
+define
+\[
+  L=\{(x,y)\in C:y>0,\ \Delta(x,y)<0\}
+\]
+and
+\[
+  R=\{(x,y)\in C:y<0\text{ or }\Delta(x,y)>0\}.
+\]
+Then \(C,L,R\) are open, \(L\) and \(R\) are connected, \(L\) and \(R\) are
+disjoint, both \(L\) and \(R\) are disjoint from
+\(G_0\cup G_v\cup\{0\}\), and
+\[
+  C\setminus(G_0\cup G_v\cup\{0\})=L\cup R .
+\]
+\end{helper}
+\begin{proof}
+The disk \(C\) is open.  The set \(L\) is the intersection of \(C\) with the
+two strict linear half-planes \(y>0\) and \(\Delta<0\), so \(L\) is open.
+The set \(R\) is the union of the two open sets
+\[
+  R_-=\{(x,y)\in C:y<0\},\qquad
+  R_\Delta=\{(x,y)\in C:\Delta(x,y)>0\},
+\]
+and hence is open.
+
+The disk \(C\) is convex.  Since strict half-planes are convex, \(L\),
+\(R_-\), and \(R_\Delta\) are convex.  The set \(L\) is nonempty: if
+\(s>0\), a sufficiently small positive multiple of \((c+1,s)\) lies in
+\(C\), has \(y>0\), and has determinant
+\(\Delta(c+1,s)=-s<0\); if \(s=0\) and \(c<0\), a sufficiently small positive
+multiple of \((0,1)\) lies in \(C\), has \(y>0\), and has determinant
+\(c<0\).  Thus \(L\) is connected because it is nonempty and convex.
+
+The set \(R_-\) is nonempty, for instance by taking a sufficiently small
+negative \(y\)-axis point.  The set \(R_\Delta\) is nonempty: if \(s>0\), take
+a sufficiently small positive multiple of \((-1,0)\), whose determinant is
+\(s>0\); if \(s=0\) and \(c<0\), take a sufficiently small positive multiple
+of \((0,-1)\), whose determinant is \(-c>0\).  Moreover
+\(R_-\cap R_\Delta\) is nonempty.  In the case \(s>0\), a sufficiently small
+positive multiple of \((-(c+1),-s)\) has negative \(y\)-coordinate and
+determinant \(s>0\).  In the case \(s=0\) and \(c<0\), the same negative
+\(y\)-axis point lies in both.  Therefore \(R=R_-\cup R_\Delta\) is connected
+as the union of two connected sets with nonempty intersection.
+
+The two sectors are disjoint.  A point of \(L\) has \(y>0\) and
+\(\Delta<0\), while a point of \(R\) has either \(y<0\) or \(\Delta>0\).
+These alternatives are incompatible.
+
+The positive \(x\)-axis germ \(G_0\) has \(y=0\), so it cannot meet \(L\).
+On \(G_v\) the determinant \(\Delta\) is zero, so \(G_v\) cannot meet \(L\);
+the origin also cannot meet \(L\) because points of \(L\) have \(y>0\).
+For \(R\), a point of \(G_0\) has \(y=0\) and
+\(\Delta=-sx\le 0\), using either \(s>0\) and \(x>0\), or \(s=0\).  A point
+of \(G_v\) has determinant zero, and its \(y\)-coordinate is nonnegative:
+it is positive when \(s>0\), and zero when \(s=0\).  Thus \(G_v\) cannot
+meet \(R\).  The origin cannot meet \(R\), since it has \(y=0\) and
+\(\Delta=0\).
+
+It remains to prove the cover identity.  Let \(z=(x,y)\in
+C\setminus(G_0\cup G_v\cup\{0\})\).  If \(y<0\), then \(z\in R\).  If
+\(y=0\), then \(x>0\) would put \(z\in G_0\), and \(x=0\) would make
+\(z=0\).  Hence \(x<0\).  When \(s>0\), this gives
+\(\Delta=-sx>0\), so \(z\in R\).  When \(s=0\) and \(c<0\), the same point
+with \(x<0\) is a positive multiple of \((c,0)\), and hence lies in \(G_v\),
+which is excluded.  Finally suppose \(y>0\).  If \(\Delta<0\), then
+\(z\in L\); if \(\Delta>0\), then \(z\in R\).  If \(\Delta=0\), then in the
+case \(s>0\) the point is the positive multiple \((y/s)(c,s)\), so it lies
+in \(G_v\), while in the case \(s=0\) and \(c<0\) the equality
+\(\Delta=cy=0\) contradicts \(c<0<y\).  Thus every point of the left-hand
+side lies in \(L\cup R\).
+
+Conversely, every point of \(L\) or \(R\) lies in \(C\) by definition.  The
+disjointness from \(G_0\cup G_v\cup\{0\}\), proved above, shows that no point
+of \(L\cup R\) lies in the deleted set.  Therefore
+\[
+  C\setminus(G_0\cup G_v\cup\{0\})=L\cup R .
+\]
+\end{proof}
