@@ -1,0 +1,51 @@
+\begin{helper}
+Let \(X\) be a finite type and let \(L,R\in X\).  Put
+\[
+  S(x)\quad\Longleftrightarrow\quad
+  x=\ast \ \text{or}\ x=L\ \text{or}\ x=R
+\]
+for \(x\in \{\ast\}\sqcup X\), where \(\ast\) denotes the extra
+\(\operatorname{none}\) atom.  There is a finite type
+\(\operatorname{Face}_{\rm del}\) and a surjective map
+\[
+  q:\{\ast\}\sqcup X\to \operatorname{Face}_{\rm del}
+\]
+such that, for all \(x,y\in \{\ast\}\sqcup X\),
+\[
+  q(x)=q(y)
+  \quad\Longleftrightarrow\quad
+  x=y\ \text{or}\ \bigl(S(x)\ \text{and}\ S(y)\bigr).
+\]
+\end{helper}
+\begin{proof}
+Let
+\[
+  T=(\{\ast\}\sqcup X)\setminus\{\ast,L,R\}.
+\]
+Since \(X\) is finite, \(\{\ast\}\sqcup X\) is finite, and therefore the
+subtype \(T\) is finite.  Define
+\[
+  \operatorname{Face}_{\rm del}=T\sqcup\{\bullet\},
+\]
+where \(\bullet\) is one additional point.  Define \(q\) by sending every
+atom in \(\{\ast,L,R\}\) to \(\bullet\), and by sending every atom outside
+\(\{\ast,L,R\}\) to its own element of \(T\).
+
+The codomain is finite because it is a finite disjoint union of the finite
+type \(T\) and a singleton.  The map \(q\) is surjective: the singleton point
+\(\bullet\) is the image of \(\ast\), while an element \(t\in T\) is the
+image of its underlying atom in \(\{\ast\}\sqcup X\).
+
+It remains to prove the stated equality criterion.  If \(q(x)=q(y)\) and
+both \(x\) and \(y\) lie in \(\{\ast,L,R\}\), then the right-hand side holds
+by the second alternative.  If exactly one of \(x,y\) lies in
+\(\{\ast,L,R\}\), then one image lies in the singleton summand and the other
+lies in the \(T\)-summand, impossible.  If neither lies in
+\(\{\ast,L,R\}\), then both images are in the \(T\)-summand; equality in that
+summand forces the underlying atoms to be equal, so \(x=y\).
+
+Conversely, if \(x=y\), then \(q(x)=q(y)\).  If both \(x\) and \(y\) lie in
+\(\{\ast,L,R\}\), then both are sent to the singleton point \(\bullet\), so
+again \(q(x)=q(y)\).  These two implications give exactly the displayed
+equivalence.
+\end{proof}

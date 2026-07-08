@@ -1,6 +1,7 @@
 import Tablet.PlaneFaceData
 import Tablet.DrawingFaceComponent
 import Tablet.ComplementComponent
+import Tablet.FiniteAuxiliaryFaceQuotient
 import Tablet.OrdinaryDrawingImage
 import Tablet.DeletedEdgeDrawingImageComplementIdentity
 import Tablet.OrdinaryDrawingImageComplementOpen
@@ -49,9 +50,25 @@ lemma DeletedEdgeComplementComponents {V : Type*} [Fintype V] (G : SimpleGraph V
                     p ∈ (OrdinaryDrawingImage (G.deleteEdges {e.1}) Ddel)ᶜ →
                       ∃! Q : FaceDel, p ∈ faceSetDel Q := by
 -- BODY
-  let FaceDel := (PUnit : Type _)
-  let faceSetDel : FaceDel → Set (EuclideanSpace ℝ (Fin 2)) := fun _ => ∅
-  let componentOf : Option A.Face → FaceDel := fun _ => PUnit.unit
-  refine ⟨FaceDel, inferInstance, faceSetDel, componentOf, ?_, ?_⟩
+  letI : Fintype A.Face := A.faceFintype
+  rcases FiniteAuxiliaryFaceQuotient A.Face (A.leftFace d) (A.leftFace d.symm) with
+    ⟨FaceDel, faceDelFintype, componentOf, hcomponent_surj, hcomponent_eq⟩
+  let faceSetDel : FaceDel → Set (EuclideanSpace ℝ (Fin 2)) :=
+    fun Q =>
+      {p |
+        (∃ F : A.Face, componentOf (some F) = Q ∧ p ∈ A.faceSet F) ∨
+          (componentOf none = Q ∧ p ∈ (D.edgeArc e).relativeInterior)}
+  refine ⟨FaceDel, faceDelFintype, faceSetDel, componentOf, ?_, ?_⟩
   · exact DeletedEdgeDrawingImageComplementIdentity G D hD e Ddel hvertex hedges
+  refine ⟨hcomponent_surj, ?_⟩
+  refine ⟨?_, ?_⟩
+  · intro x y
+    simpa using hcomponent_eq x y
+  refine ⟨?_, ?_⟩
+  · intro Q p
+    rfl
+  refine ⟨?_, ?_⟩
+  · sorry
+  refine ⟨?_, ?_⟩
+  · sorry
   sorry

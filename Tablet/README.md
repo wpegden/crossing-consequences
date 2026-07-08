@@ -82,6 +82,7 @@
 | FaceDegreeLowerBound | proof | - | open |
 | FinalVertexPolygonalScreening | proof | Final moving-vertex screening | closed |
 | FiniteAnchorListPolygonalScreening | proof | - | closed |
+| FiniteAuxiliaryFaceQuotient | proof | - | closed |
 | FiniteElementarySegmentCutParameterList | proof | Finite cut parameters on one elementary segment | closed |
 | FinitePointLineAvoidance | proof | Finite point-line avoidance in an open set | closed |
 | FinitePolygonalPerturbation | proof | - | closed |
@@ -395,4 +396,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 355/390 closed
+**Summary:** 356/391 closed
