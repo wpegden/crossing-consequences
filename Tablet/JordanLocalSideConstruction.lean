@@ -2,6 +2,7 @@ import Tablet.SimpleClosedPolygonalCurve
 import Tablet.JordanLocalSideData
 import Tablet.PolygonalArc
 import Tablet.PolygonalSideStrips
+import Tablet.FinitePolygonalSet
 import Tablet.PositiveSeparation
 
 open Classical

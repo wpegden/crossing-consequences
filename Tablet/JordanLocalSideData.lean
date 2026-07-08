@@ -1,5 +1,6 @@
 import Tablet.SimpleClosedPolygonalCurve
 import Tablet.PolygonalSideStrips
+import Tablet.FinitePolygonalSet
 
 open Classical
 noncomputable section
@@ -39,6 +40,35 @@ structure JordanLocalSideData (J : SimpleClosedPolygonalCurve) where
             (U ∩ (edge_strips γ).1.rightStrip).Nonempty ∧
               (U ∩ (edge_strips (J.successor γ)).1.rightStrip).Nonempty ∧
                 γ.1.target ∈ closure U
+  transverse_segment :
+    ∃ γ : {γ // γ ∈ J.edgeArcs},
+      ∃ K : FinitePolygonalSet,
+        K.carrier = J.carrier ∧
+          ∃ s : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
+            s ∈ K.segments ∧
+              ∃ a b x : EuclideanSpace ℝ (Fin 2),
+                a ∈ leftRegion ∧ b ∈ rightRegion ∧ a ≠ b ∧
+                  x ∈ γ.1.relativeInterior ∧
+                    x ∈ openSegment ℝ a b ∧ x ∈ openSegment ℝ s.1 s.2 ∧
+                      segment ℝ a b ∩ J.carrier = {x} ∧
+                        (∀ p : EuclideanSpace ℝ (Fin 2),
+                          p ∈ K.points → p ∉ segment ℝ a b) ∧
+                          (∀ t : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
+                            t ∈ K.segments →
+                              ¬ ∃ p q : EuclideanSpace ℝ (Fin 2),
+                                p ≠ q ∧
+                                  segment ℝ p q ⊆
+                                    segment ℝ a b ∩ segment ℝ t.1 t.2) ∧
+                            (∀ t : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
+                              t ∈ K.segments →
+                                ∀ p : EuclideanSpace ℝ (Fin 2),
+                                  p ∈ openSegment ℝ a b →
+                                    p ∈ openSegment ℝ t.1 t.2 →
+                                      ¬ ∃ c : ℝ, t.2 - t.1 = c • (b - a)) ∧
+                          (∀ t : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
+                            t ∈ K.segments →
+                              Set.ncard (openSegment ℝ a b ∩ openSegment ℝ t.1 t.2) =
+                                if t = s then 1 else 0)
   exterior_ray_access :
     ∃ w u : EuclideanSpace ℝ (Fin 2),
       u ≠ 0 ∧ (w ∈ leftRegion ∨ w ∈ rightRegion) ∧

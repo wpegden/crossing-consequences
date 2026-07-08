@@ -14,59 +14,37 @@ construction, so it is a complement component in the sense of
 \(\noderef{ComplementComponent}\).  Construct the component containing
 \(R(J)\) in the same way.
 
-Suppose for contradiction that these two components are equal.  Choose an
-edge arc \(\gamma\) of \(J\), which exists because
-\(\noderef{SimpleClosedPolygonalCurve}\) gives a nonempty finite set of edge
-arcs.  Before choosing the crossing segment, fix a finite polygonal
-presentation \(K\) of the same carrier as \(J\).  We take \(K\) to be the
-presentation obtained from the actual edge-arc data of \(J\): by
-\(\noderef{PolygonalArc}\), each edge arc is a finite list of nondegenerate
-straight subsegments, and we list all of these subsegments and all their
-endpoints, subdividing at the finitely many common endpoint contacts.  This is
-the presentation whose existence is recorded by
-\(\noderef{SimpleClosedCurveAsFinitePolygonalSet}\), and
-\(\noderef{FinitePolygonalSet}\) gives its finite listed point set, finite
-listed nondegenerate segment set, endpoint-listing condition, and the rule
-that two distinct listed segments meet only at listed points.  In particular
-\(|K|=J\).
-
-Choose one listed segment \(s_0=[u,v]\) lying on the chosen edge arc
-\(\gamma\).  The segment is nondegenerate, so its relative interior is
-infinite, while \(K\) has only finitely many listed points.  Choose
+Suppose for contradiction that these two components are equal.  Use the
+transverse-segment field of \(\noderef{JordanLocalSideData}\).  It supplies an
+oriented edge arc \(\gamma\), a finite polygonal presentation \(K\) with
+\(|K|=J\), a listed segment \(s_0\in K.segments\), and points \(a,b,x\) such
+that
 \[
-  x\in \operatorname{relint}(s_0)
+  a\in L(J),\qquad b\in R(J),\qquad a\ne b,
 \]
-which is not a listed point of \(K\).  Since all listed segment endpoints are
-listed points, \(x\) is not an endpoint of any listed segment.  Moreover, if a
-distinct listed segment of \(K\) contained \(x\), then the
-segment-intersection condition in \(\noderef{FinitePolygonalSet}\) would force
-\(x\) to be a listed point, contrary to the choice of \(x\).  Hence \(s_0\) is
-the unique listed segment of \(K\) containing \(x\).  The point \(x\) is not an
-endpoint of the edge arc, so \(x\in\gamma.relativeInterior\).
-
-Apply the local-side data to the edge arc \(\gamma\).  We obtain side-strip
-data \(\Sigma\) as in \(\noderef{PolygonalSideStrips}\), with
-\(\Sigma.leftStrip\subseteq L(J)\) and
-\(\Sigma.rightStrip\subseteq R(J)\).  Because
-\(\gamma.relativeInterior\subseteq\Sigma.collar\) and the collar is open,
-choose a small disk \(B\) centered at \(x\), contained in the collar, whose
-closure avoids every listed point of \(K\) and every listed segment of \(K\)
-except \(s_0\).  This is possible because the excluded list is finite and none
-of those closed sets contains \(x\).  Shrink \(B\) also so that
-\(B\cap J=B\cap s_0\), using \(|K|=J\).
-
-Choose a line through \(x\) that is not parallel to \(s_0\), and take a short
-closed segment \(\tau=[a,b]\) on this line, centered at \(x\), contained in
-\(B\).  The two endpoints lie in the collar and not on \(J\).  The two
-half-segments of \(\tau\setminus\{x\}\) lie on the two sides of the oriented
-edge; by the collar decomposition in \(\noderef{PolygonalSideStrips}\), one
-endpoint lies in \(\Sigma.leftStrip\) and the other lies in
-\(\Sigma.rightStrip\).  Name them so that
-\(a\in\Sigma.leftStrip\subseteq L(J)\) and
-\(b\in\Sigma.rightStrip\subseteq R(J)\).  The segment \(\tau\) meets \(K\),
-and hence \(J\), exactly in the single point \(x\); this meeting is in the
-relative interiors of both \(\tau\) and \(s_0\), is transverse, avoids all
-listed points, and involves no listed segment other than \(s_0\).
+\[
+  x\in\gamma.relativeInterior,\qquad
+  x\in(a,b),\qquad x\in\operatorname{relint}(s_0),
+\]
+the closed segment \(\tau=[a,b]\) satisfies
+\[
+  \tau\cap J=\{x\},
+\]
+no listed point of \(K\) lies on \(\tau\), no listed segment of \(K\) has a
+nondegenerate overlap with \(\tau\), every relative-interior meeting of
+\(\tau\) with a listed segment is transverse, and the exact segment-summand
+count is
+\[
+  \operatorname{ncard}\bigl((a,b)\cap\operatorname{relint}(t)\bigr)
+  =
+  \begin{cases}
+  1,&t=s_0,\\
+  0,&t\ne s_0
+  \end{cases}
+\]
+for every \(t\in K.segments\).  Since the component containing \(L(J)\) is the
+same as the component containing \(R(J)\), the inclusions already proved put
+both \(a\) and \(b\) in this common component.
 
 The common component is an open connected component of the open set
 \(\mathbb R^2\setminus J\), using
@@ -93,21 +71,34 @@ position with \(K\): the \(\beta'\)-segments are in general position by
 \(\noderef{FinitePolygonalPerturbation}\) and have no contact with \(K\),
 because \(|\beta'|\subseteq \mathbb R^2\setminus J
 =\mathbb R^2\setminus |K|\); the new segment
-\(\tau\) has no endpoint on \(K\), contains no listed point of \(K\), has no
-overlap with any listed segment, and has exactly one transverse
-relative-interior meeting with the single listed segment \(s_0\).
+\(\tau\) has no endpoint on \(K\), because
+\(a\in L(J)\subseteq \mathbb R^2\setminus J\),
+\(b\in R(J)\subseteq \mathbb R^2\setminus J\), and \(|K|=J\).  It contains no
+listed point of \(K\), has no overlap with any listed segment, and has exactly
+one transverse relative-interior meeting with the single listed segment
+\(s_0\), all by the transverse-segment field.
 
 Now compute the multiplicity of \(\Gamma\) with \(K\), using
 \(\noderef{PolygonalPathIntersectionMultiplicity}\).  Every segment occurrence
 coming from \(\beta'\) contributes zero to every summand, since its carrier is
-disjoint from \(|K|\).  For the final segment occurrence \(\tau\), every
-listed segment other than \(s_0\) contributes zero because \(\tau\) was chosen
-inside \(B\), which misses those listed segments.  The \(s_0\)-summand is
+disjoint from \(|K|\).  For the final segment occurrence \(\tau\), the
+transverse-segment field gives the summand value
+\[
+  \operatorname{ncard}
+  \bigl(\operatorname{relint}(\tau)\cap\operatorname{relint}(t)\bigr)
+  =
+  \begin{cases}
+  1,&t=s_0,\\
+  0,&t\ne s_0
+  \end{cases}
+\]
+for every listed segment \(t\in K.segments\).  By
+\(\noderef{FinitePolygonalSet}\), \(K.segments\) is a finset, and \(s_0\) is a
+member of it.  Hence the sum over all listed segments is exactly the single
+\(s_0\)-summand, namely
 \[
   \operatorname{ncard}
   \bigl(\operatorname{relint}(\tau)\cap\operatorname{relint}(s_0)\bigr)
-  =
-  \operatorname{ncard}\{x\}
   =1 .
 \]
 Thus \(N(\Gamma,K)=1\).  On the other hand, \(|K|=J\), \(\Gamma\) is

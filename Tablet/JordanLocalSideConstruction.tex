@@ -214,6 +214,65 @@ vector \(u\) with \(\ell(u)>0\).  The whole ray \(w+tu\), \(t\ge0\), has
 
 The sets \(L(J)\) and \(R(J)\), the chosen side strips on every edge arc, the
 vertex-sector witnesses, and the exterior ray satisfy all fields in the
-definition of \(\noderef{JordanLocalSideData}\).  Hence \(J\) admits Jordan
-local-side data.
+definition of \(\noderef{JordanLocalSideData}\), except for the transverse
+crossing certificate, which we now record explicitly.
+
+Choose any original edge arc \(\gamma\), and choose one nondegenerate straight
+subsegment \(s=[u,v]\) in the subdivided vertex list of \(\gamma\).  Such a
+subsegment exists by the nonempty edge-arc condition in
+\(\noderef{SimpleClosedPolygonalCurve}\) and the length condition in
+\(\noderef{PolygonalArc}\).  Let \(K\) be the finite polygonal presentation
+whose listed segments are exactly all straight subsegments in the cyclic
+subdivision and whose listed points are all subdivision vertices, as in the
+opening paragraph; this is a \(\noderef{FinitePolygonalSet}\) presentation and
+has carrier \(J\).  The middle core \(M_s\) of \(s\) was chosen nonempty and
+away from all control-disk boundaries.  Pick
+\(x\in\operatorname{relint}(M_s)\).  Then \(x\in\gamma.relativeInterior\),
+because \(x\) lies in the open part of a straight subsegment of \(\gamma\) and
+is not an endpoint of \(\gamma\).
+
+Let \(n\) be a left-pointing normal to the oriented subsegment \(s\).  Since
+the left and right half-rectangles around \(M_s\) are open and have positive
+width, choose \(\varepsilon>0\) so small that
+\[
+  a=x+\varepsilon n,\qquad b=x-\varepsilon n
+\]
+both lie in the same rectangle, with \(a\) in the left half-rectangle and
+\(b\) in the right half-rectangle.  Shrink \(\varepsilon\) further below the
+positive safety margins used to choose the rectangles.  Then the whole closed
+segment \([a,b]\) is contained in that rectangle, no listed point of \(K\) lies
+on \([a,b]\), and no listed segment of \(K\) other than \(s\) meets \([a,b]\).
+For the segment \(s\), the line through \(a,b\) is perpendicular to the line
+through \(u,v\), so it is not parallel to \(s\), and by the choice of \(a\) and
+\(b\) it crosses \(s\) exactly at the interior point \(x\).  Consequently no
+listed segment has a nondegenerate overlap with \([a,b]\): for \(t\ne s\)
+there is no intersection at all, while for \(t=s\) the two supporting lines are
+not parallel and meet in the single point \(x\).  The same dichotomy gives the
+transversality clause for every relative-interior meeting of \((a,b)\) with a
+listed segment: it is vacuous for \(t\ne s\), and for \(t=s\) it says exactly
+that the direction \(v-u\) is not a scalar multiple of \(b-a\).  Therefore
+\[
+  [a,b]\cap J=\{x\},\qquad
+  x\in(a,b)\cap\operatorname{relint}(s),
+\]
+and for every listed segment \(t\in K.segments\),
+\[
+  \operatorname{ncard}\bigl((a,b)\cap\operatorname{relint}(t)\bigr)
+  =
+  \begin{cases}
+  1,&t=s,\\
+  0,&t\ne s.
+  \end{cases}
+\]
+The first equality follows because \(K.carrier=J\) and the rectangle was
+chosen to avoid every other piece of the finite subdivision; the displayed
+cardinality statement follows from the same avoidance for \(t\ne s\), and from
+the singleton transverse intersection \(\{x\}\) for \(t=s\).  Thus the points
+\(a\in L(J)\), \(b\in R(J)\), the crossing point \(x\), the presentation \(K\),
+and the listed segment \(s\) supply the transverse-segment field of
+\(\noderef{JordanLocalSideData}\).
+
+Together with the exterior-access witness from the preceding paragraph, all
+fields in the definition of \(\noderef{JordanLocalSideData}\) are satisfied.
+Hence \(J\) admits Jordan local-side data.
 \end{proof}

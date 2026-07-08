@@ -11,10 +11,39 @@ an open connected left vertex sector contained in \(L(J)\) and in the
 complement of \(J\), meeting both the chosen left strip of \(\gamma\) and the
 chosen left strip of \(\sigma(\gamma)\), with the common vertex in its closure;
 and it includes the analogous right vertex sector contained in \(R(J)\).
-Finally, the data includes an exterior-access ray: a point of one of the two
+The data also includes a certified transverse crossing segment for the parity
+argument.  Namely, it includes an oriented edge arc \(\gamma\), a finite
+polygonal presentation \(K\) with \(|K|=J\), a listed segment
+\(s\in K.segments\), and points \(a,b,x\) such that
+\[
+  a\in L(J),\qquad b\in R(J),\qquad a\ne b,
+\]
+\[
+  x\in \gamma.relativeInterior,\qquad
+  x\in (a,b),\qquad x\in \operatorname{relint}(s),
+\]
+the closed segment \([a,b]\) meets \(J\) exactly in the singleton \(\{x\}\), no
+listed point of \(K\) lies on \([a,b]\), no listed segment of \(K\) has a
+nondegenerate subsegment in common with \([a,b]\), and every relative-interior
+meeting of \((a,b)\) with a listed segment of \(K\) is transverse: if
+\[
+  p\in(a,b)\cap \operatorname{relint}(t),
+\]
+then the direction of \(t\) is not a scalar multiple of \(b-a\).  The
+certificate also records the exact summand count needed for the parity
+argument: for every listed segment \(t\in K.segments\),
+\[
+  \operatorname{ncard}\bigl((a,b)\cap\operatorname{relint}(t)\bigr)
+  =
+  \begin{cases}
+  1,&t=s,\\
+  0,&t\ne s.
+  \end{cases}
+\]
+The data includes an exterior-access ray as well: a point of one of the two
 local-side regions and a nonzero vector such that the forward ray from that
 point stays in \(\mathbb R^2\setminus J\).  Thus the definition records not
 only the two globally connected local sides, but also the vertex-sector
-gluings and the ray-to-infinity access used later in the Jordan separation
-argument.
+gluings, the certified local crossing used in the parity contradiction, and
+the ray-to-infinity access used later in the Jordan separation argument.
 \end{definition}
