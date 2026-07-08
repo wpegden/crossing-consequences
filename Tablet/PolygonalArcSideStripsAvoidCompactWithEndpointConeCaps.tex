@@ -1,0 +1,39 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc.  Let \(F\) and \(A\) be compact sets
+disjoint from \(\gamma.carrier\), let \(r_0,r_1\) be endpoint-isolating radii
+for \(\gamma\), and let \(K_0,K_1\) be positive.
+Then \(\gamma\) has side-strip data \(S\) such that \(S.collar\) is disjoint
+from both \(F\) and \(A\), the endpoints \(\gamma.source\) and
+\(\gamma.target\) are not in \(S.collar\), and the non-arc part of the collar
+inside the two endpoint balls is contained respectively in
+\[
+  \mathrm{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0)
+  \quad\text{and}\quad
+  \mathrm{PolygonalArcTerminalEndpointCone}(\gamma,r_1,K_1).
+\]
+\end{helper}
+\begin{proof}
+The union \(F\cup A\) is compact, because \(F\) and \(A\) are compact.  It is
+also disjoint from \(\gamma.carrier\): a point of
+\((F\cup A)\cap\gamma.carrier\) lies either in \(F\cap\gamma.carrier\) or in
+\(A\cap\gamma.carrier\), contradicting the corresponding disjointness
+hypothesis.
+
+Apply \(\noderef{PolygonalArcCompactAvoidanceScale}\) to \(F\cup A\).  We get
+a number \(\eta>0\) such that every point within distance \(\eta\) of
+\(\gamma.carrier\) avoids \(F\cup A\).  Now apply
+\(\noderef{PolygonalArcCappedCollarAssemblyExists}\) with this \(\eta\), the
+endpoint-isolating radii \(r_0,r_1\), and the prescribed aperture caps
+\(K_0,K_1\).  It gives side-strip data \(S\) whose collar lies in the
+\(\eta\)-neighborhood of
+\(\gamma.carrier\), omits \(\gamma.source\) and \(\gamma.target\), and has the
+two stated endpoint-cone containments.
+
+Since \(S.collar\) lies in the \(\eta\)-neighborhood of \(\gamma.carrier\),
+the avoidance property from \(\noderef{PolygonalArcCompactAvoidanceScale}\)
+implies \(S.collar\cap(F\cup A)=\varnothing\).  Hence
+\(S.collar\cap F=\varnothing\) and \(S.collar\cap A=\varnothing\).  Together
+with the endpoint omission and endpoint-cone containments supplied by
+\(\noderef{PolygonalArcCappedCollarAssemblyExists}\), these are exactly the
+required conclusions.
+\end{proof}

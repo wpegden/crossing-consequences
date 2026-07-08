@@ -1,0 +1,33 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc, and suppose the control radii, middle
+segments, and middle forbidden margins have been fixed.  For any
+\(K_0,K_1>0\), there is compatible oriented tube data whose initial cone bound
+on the first listed segment is \(<K_0\) and whose terminal cone bound on the
+last listed segment is \(<K_1\).
+\end{helper}
+\begin{proof}
+The construction is the finite-width compatible-tube construction with two
+extra endpoint upper bounds.  For every valid listed segment, use the positive
+quarter-turn normal.  At each interior listed vertex, the two incident listed
+rays are distinct by \(\noderef{PolygonalArc}\).  The one-ray cone avoidance
+node \(\noderef{PlanarRot90ConeAvoidsRay}\) gives positive cone bounds making
+signed cones avoid the adjacent listed segment, and
+\(\noderef{PlanarRot90SameSideConesDisjoint}\) gives positive bounds making
+the successive positive and negative cones disjoint.  These are finitely many
+positive bounds.
+
+Add \(K_0\) to the finite list of upper bounds for the initial cone at the
+first listed segment, and add \(K_1\) to the finite list of upper bounds for
+the terminal cone at the last listed segment.  Choose all cone constants
+positive and below their corresponding finite minima.  Then all signed-cone
+disjointness fields in
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\) hold, and the two
+endpoint cone constants satisfy the asserted inequalities.
+
+Finally choose each tube half-width below the finitely many positive bounds
+required by the already chosen cone constants, the middle forbidden margins,
+and the away-from-adjacent-segment separations.  This gives the oriented
+separated tube fields and the cone-width inequalities in
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).  Therefore the
+resulting compatible oriented tube data has the required endpoint bounds.
+\end{proof}

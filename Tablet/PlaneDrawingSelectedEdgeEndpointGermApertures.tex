@@ -1,0 +1,84 @@
+\begin{helper}
+Let \(D\) be a crossing-free ordinary polygonal drawing of a finite graph, let
+\(e\) be an edge, and suppose \(D.edgeArc(e)=\gamma\).  There are
+endpoint-isolating radii \(r_0,r_1\) for \(\gamma\) and positive aperture
+constants \(K_0,K_1\) such that the initial endpoint cone
+\(\mathrm{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0)\) is disjoint from
+\(\mathrm{OrdinaryDrawingImageWithoutEdge}(G,D,e)\), and the terminal endpoint
+cone \(\mathrm{PolygonalArcTerminalEndpointCone}(\gamma,r_1,K_1)\) is
+disjoint from \(\mathrm{OrdinaryDrawingImageWithoutEdge}(G,D,e)\).
+\end{helper}
+\begin{proof}
+Let \(d_0\) be the direction from \(\gamma.source\) to the second listed
+vertex of \(\gamma\), and let \(d_1\) be the direction from \(\gamma.target\)
+to the penultimate listed vertex.  These two vectors are nonzero because the
+listed vertices of \(\noderef{PolygonalArc}\) are nodup and the list has
+length at least two.
+
+Apply \(\noderef{PlaneDrawingEndpointLocalGermCover}\).  We obtain positive
+local radii \(\rho_0,\rho_1\) and finite direction sets \(Q_0,Q_1\) such that
+inside \(B(\gamma.source,\rho_0)\), respectively
+\(B(\gamma.target,\rho_1)\), the drawing image with the selected edge removed
+is contained in the endpoint itself together with the radial half-lines in
+the directions \(Q_0\), respectively \(Q_1\).  The same node also says that no
+direction in \(Q_0\) is a positive scalar multiple of \(d_0\), and no direction
+in \(Q_1\) is a positive scalar multiple of \(d_1\).
+
+Apply \(\noderef{PlanarRot90ConeAvoidsFiniteRays}\) to the finite family
+\(Q_0\) and the base direction \(d_0\).  This gives \(\kappa_0>0\) such that
+no ray in \(Q_0\) meets a cone
+\[
+  \{t d_0+s\operatorname{rot}_{90}(d_0):t>0,\ |s|<\kappa_0 t\}.
+\]
+Apply the same node to \(Q_1,d_1\), obtaining \(\kappa_1>0\).  Choose
+apertures \(K_0,K_1\) with \(0<K_0<\kappa_0\) and \(0<K_1<\kappa_1\).
+
+Independently, apply \(\noderef{PolygonalArcEndpointIsolationExists}\) to
+\(\gamma\).  This gives endpoint-isolating radii \(R_0,R_1\) in the sense of
+\(\noderef{PolygonalArcEndpointIsolation}\): their closed endpoint balls meet
+the selected carrier only in the first and last listed segments, they are
+smaller than the corresponding selected segment lengths, and the two closed
+endpoint balls are disjoint.
+
+Now choose endpoint radii \(r_0,r_1>0\) small enough that
+\[
+  r_0\le \rho_0,\quad r_1\le \rho_1,\quad
+  r_0\le R_0,\quad r_1\le R_1 .
+\]
+Shrinking preserves endpoint isolation: positivity is retained by the choice
+\(r_i>0\), the segment-length inequalities are inherited from \(r_i\le R_i\),
+the closed endpoint balls remain disjoint because they are subsets of the
+larger closed endpoint balls, and the two carrier-containment clauses are
+inherited from
+\(\overline B(\gamma.source,r_0)\subseteq\overline B(\gamma.source,R_0)\) and
+\(\overline B(\gamma.target,r_1)\subseteq\overline B(\gamma.target,R_1)\).
+Thus \(r_0,r_1\) are endpoint-isolating radii for \(\gamma\), and they also
+lie inside the local drawing-germ radii.
+
+The transport theorem
+\(\noderef{PolygonalArcEndpointDiskCappedTaperChartTransport}\), together
+with the definitions \(\noderef{PolygonalArcInitialEndpointCone}\) and
+\(\noderef{PolygonalArcTerminalEndpointCone}\), says that the initial cone is
+contained in \(B(\gamma.source,r_0)\), the terminal cone is contained in
+\(B(\gamma.target,r_1)\), and both endpoint cones omit their endpoint because
+their forward coordinate satisfies \(t>0\).
+
+Suppose a point \(y\) of the initial endpoint cone also lies in
+\(\mathrm{OrdinaryDrawingImageWithoutEdge}(G,D,e)\).  Since the cone is
+contained in \(B(\gamma.source,r_0)\subseteq B(\gamma.source,\rho_0)\), the
+local germ cover puts \(y\) either at the endpoint \(\gamma.source\) or on a
+ray \(\gamma.source+c v\) with \(v\in Q_0\) and \(c\ge0\).  The endpoint case
+is impossible because the cone omits \(\gamma.source\).  In the ray case,
+writing \(y\) in the selected endpoint chart gives
+\[
+  c v=t d_0+s\operatorname{rot}_{90}(d_0),\qquad
+  t>0,\qquad |s|<K_0t<\kappa_0t,
+\]
+contradicting \(\noderef{PlanarRot90ConeAvoidsFiniteRays}\).  Hence the
+initial endpoint cone is disjoint from
+\(\mathrm{OrdinaryDrawingImageWithoutEdge}(G,D,e)\).  The terminal argument is
+identical, using \(Q_1,d_1,K_1,r_1\) and
+\(\noderef{PolygonalArcTerminalEndpointCone}\).  Combining these two
+disjointness conclusions with the endpoint-isolation of \(r_0,r_1\) and the
+positivity of \(K_0,K_1\) gives all asserted conclusions.
+\end{proof}

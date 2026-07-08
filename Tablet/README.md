@@ -156,11 +156,13 @@
 | OrdinaryDrawingImageCompact | proof | - | closed |
 | OrdinaryDrawingImageComplementOpen | proof | - | open |
 | OrdinaryDrawingImageFinitePolygonalSet | proof | - | open |
+| OrdinaryDrawingImageWithoutEdge | definition | - | closed |
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | PendantArcComplementConnected | proof | - | open |
 | PlanarEdgeBound | proof | - | open |
 | PlanarRot90 | definition | - | closed |
 | PlanarRot90CoefficientUniqueness | proof | - | closed |
+| PlanarRot90ConeAvoidsFiniteRays | proof | - | open |
 | PlanarRot90ConeAvoidsRay | proof | - | closed |
 | PlanarRot90Decomposition | proof | - | closed |
 | PlanarRot90LinearCombination | proof | - | closed |
@@ -170,20 +172,27 @@
 | PlanarRot90ScalarSameSideConesDisjoint | proof | - | closed |
 | PlaneDrawingDartSectorCompatibility | proof | - | open |
 | PlaneDrawingDartSectorData | definition | - | closed |
-| PlaneDrawingEdgeArcSideStripsAvoidImage | proof | - | open |
+| PlaneDrawingEdgeArcSideStripsAvoidImage | proof | - | closed |
+| PlaneDrawingEndpointLocalGermCover | proof | - | open |
+| PlaneDrawingSelectedEdgeAwayFromEndpointCompact | proof | - | open |
+| PlaneDrawingSelectedEdgeEndpointGermApertures | proof | - | open |
 | PlaneFaceData | definition | - | closed |
 | PlaneFaceDataExists | proof | - | open |
 | PlaneTreeOneFace | proof | - | open |
 | PolygonalArc | definition | - | closed |
 | PolygonalArcAdjacentOutwardDirectionsNotSameRay | proof | Adjacent outward directions are not the same positive ray | closed |
+| PolygonalArcCappedCollarAssemblyExists | proof | - | open |
 | PolygonalArcCarrierCompact | proof | Compactness of polygonal arc carriers | closed |
 | PolygonalArcCollar | proof | - | closed |
 | PolygonalArcCollarCompatibleOrientedTubeData | definition | - | closed |
 | PolygonalArcCollarCompatibleOrientedTubeDataExists | proof | Existence of compatible oriented middle tubes | closed |
+| PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow | proof | - | open |
 | PolygonalArcCollarControlRadii | definition | - | closed |
 | PolygonalArcCollarControlRadiiExists | proof | Existence of polygonal-arc collar control radii | closed |
+| PolygonalArcCollarControlRadiiExistsBelow | proof | - | open |
 | PolygonalArcCollarLocalSideData | definition | - | closed |
 | PolygonalArcCollarLocalSideDataExists | proof | - | closed |
+| PolygonalArcCollarLocalSideDataExistsWithEndpointCaps | proof | - | open |
 | PolygonalArcCollarLocalTopologyData | definition | - | closed |
 | PolygonalArcCollarLocalTopologyDataExists | proof | - | closed |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | - | closed |
@@ -206,13 +215,17 @@
 | PolygonalArcEndpointGluedTailSegmentLift | proof | Tail segments lift through an endpoint-glued head | closed |
 | PolygonalArcEndpointGluedVertices | definition | - | closed |
 | PolygonalArcEndpointGluedVerticesBasic | proof | - | closed |
+| PolygonalArcEndpointIsolation | definition | - | closed |
+| PolygonalArcEndpointIsolationExists | proof | - | open |
 | PolygonalArcEndpointTaperedWedgeModel | proof | - | closed |
 | PolygonalArcFinitePolygonalSet | proof | - | closed |
 | PolygonalArcFromCircularOrderedSamples | definition | - | closed |
 | PolygonalArcFromConcatenatedPieces | proof | Concatenating checked polygonal pieces | closed |
 | PolygonalArcFromEndpointGluedPieces | proof | Endpoint-glued polygonal arc from certified pieces | closed |
+| PolygonalArcInitialEndpointCone | definition | - | closed |
 | PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening | proof | - | closed |
 | PolygonalArcInitialEndpointDiskCappedTaperSideLabelling | proof | - | closed |
+| PolygonalArcInitialEndpointSegmentLength | definition | - | closed |
 | PolygonalArcInteriorIncomingFramePositiveHalfTubeSectorRouting | proof | - | closed |
 | PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting | proof | - | closed |
 | PolygonalArcInteriorOutgoingFrameSignedHalfTubeSectorRouting | proof | - | closed |
@@ -228,8 +241,11 @@
 | PolygonalArcSideStripRelativeInteriorCoverage | proof | - | closed |
 | PolygonalArcSideStripSetAlgebra | proof | - | closed |
 | PolygonalArcSideStripsAvoidCompact | proof | - | closed |
+| PolygonalArcSideStripsAvoidCompactWithEndpointConeCaps | proof | - | closed |
+| PolygonalArcTerminalEndpointCone | definition | - | closed |
 | PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening | proof | - | closed |
 | PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling | proof | - | closed |
+| PolygonalArcTerminalEndpointSegmentLength | definition | - | closed |
 | PolygonalArcVertexAvoidsNonincidentSegment | proof | - | closed |
 | PolygonalArcVertexMemCarrier | proof | Vertices lie in the carrier of a polygonal arc | closed |
 | PolygonalArcVertexNonincidentSegmentSeparation | proof | - | closed |
@@ -371,4 +387,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 327/366 closed
+**Summary:** 335/382 closed

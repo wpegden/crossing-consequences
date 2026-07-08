@@ -1,0 +1,83 @@
+\begin{helper}
+Let \(D\) be a crossing-free ordinary polygonal drawing, let \(e\) be an edge,
+and suppose \(D.edgeArc(e)=\gamma\).  At the source of \(\gamma\), let
+\(d_0\) be the direction from \(\gamma.source\) to the second listed vertex of
+\(\gamma\); at the target, let \(d_1\) be the direction from \(\gamma.target\)
+to the penultimate listed vertex.  There are positive radii \(r_0,r_1\) and
+finite direction sets \(Q_0,Q_1\) such that:
+\[
+  B(\gamma.source,r_0)\cap
+  \mathrm{OrdinaryDrawingImageWithoutEdge}(G,D,e)
+  \subseteq
+  \{\gamma.source\}\cup
+  \bigcup_{v\in Q_0}\{\gamma.source+c v:c\ge0\},
+\]
+\[
+  B(\gamma.target,r_1)\cap
+  \mathrm{OrdinaryDrawingImageWithoutEdge}(G,D,e)
+  \subseteq
+  \{\gamma.target\}\cup
+  \bigcup_{v\in Q_1}\{\gamma.target+c v:c\ge0\},
+\]
+and no direction in \(Q_0\), respectively \(Q_1\), is a positive scalar
+multiple of \(d_0\), respectively \(d_1\).
+\end{helper}
+\begin{proof}
+We prove the source statement; the target statement is the same argument
+applied to the reversed endpoint of the selected polygonal arc.
+
+Let \(x=\gamma.source\).  From \(D.edgeArc(e)=\gamma\) and the endpoint field
+of \(\noderef{OrdinaryPolygonalDrawing}\), \(x\) is the placement of one of
+the two graph vertices incident with \(e\).  Vertex placements are injective by
+\(\noderef{OrdinaryPolygonalDrawing}\), so no other graph vertex is placed at
+\(x\).
+
+Consider any edge \(f\ne e\).  If \(x\notin (D.edgeArc(f)).carrier\), then the
+compactness of the polygonal carrier, supplied by
+\(\noderef{PolygonalArcCarrierCompact}\), gives a positive distance from
+\(x\) to that carrier.  Since there are only finitely many such edges, one
+positive radius avoids all of their carriers.  If
+\(x\in(D.edgeArc(f)).carrier\), then \(x\) cannot lie in
+\((D.edgeArc(f)).relativeInterior\): it is a graph vertex placement, and the
+no-vertex-in-edge-interior field of \(\noderef{OrdinaryPolygonalDrawing}\)
+forbids every graph vertex placement from lying in the relative interior of
+any edge arc.  Hence, by the relative-interior identity in
+\(\noderef{PolygonalArc}\), \(x\) is an endpoint of \(D.edgeArc(f)\).
+
+For each such incident edge \(f\ne e\), choose the listed segment adjacent to
+the endpoint \(x\).  If \(x\) is the source of \(D.edgeArc(f)\), use the first
+listed segment; if \(x\) is the target, use the last listed segment.  In both
+cases the adjacent listed vertex is distinct from \(x\), because the vertex
+list of a \(\noderef{PolygonalArc}\) is nodup and has length at least two.
+Let \(v_f\) be the corresponding nonzero direction vector.  By shrinking the
+radius, the carrier of \(D.edgeArc(f)\) inside the punctured ball about \(x\)
+is contained in the radial half-line
+\(\{x+c v_f:c\ge0\}\): all nonadjacent listed segments and all nonadjacent
+listed vertices of \(D.edgeArc(f)\) have positive distance from \(x\), using
+the segment-intersection and nonincident-vertex fields of
+\(\noderef{PolygonalArc}\).
+
+Let \(Q_0\) be the finite set of these directions \(v_f\) over all
+nonselected edges \(f\ne e\) incident with \(x\).  Shrink the radius once more
+to avoid every non-\(x\) vertex placement; this is possible because there are
+finitely many vertices and the placement is injective.  Then the displayed
+source-ball containment follows directly from
+\(\noderef{OrdinaryDrawingImageWithoutEdge}\): inside the ball, the
+image-without-\(e\) consists only of the vertex \(x\) and the radial germs of
+the finitely many incident nonselected edges.
+
+It remains to check that no \(v_f\in Q_0\) is a positive scalar multiple of
+the selected direction \(d_0\).  If \(v_f=a d_0\) with \(a>0\), then the
+selected edge and \(f\) share a nondegenerate initial subsegment starting at
+\(x\).  That is exactly a common nondegenerate subarc of two distinct drawn
+edge arcs, contradicting the no-shared-nondegenerate-subarc field of
+\(\noderef{OrdinaryPolygonalDrawing}\).  Thus the source direction condition
+holds.
+
+The target proof is identical, except that the selected direction is the
+vector from \(\gamma.target\) to the penultimate listed vertex and an incident
+edge germ may again be either the first or the last listed segment of that
+edge, depending on which endpoint is placed at \(\gamma.target\).  Taking the
+minimum of the positive source and target radii gives the asserted pair of
+local germ covers.
+\end{proof}

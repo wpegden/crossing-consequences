@@ -1,0 +1,16 @@
+\begin{definition}
+For a polygonal arc \(\gamma\) and positive parameters \(r,K\), the terminal
+endpoint cone is the transported disk-capped taper at the target of
+\(\gamma\), written in the reversed coordinate frame along the last listed
+segment.  If \(p_0=\gamma.target\), \(p_1\) is the penultimate listed vertex of
+\(\gamma\), \(d=p_1-p_0\), and
+\[
+  \Phi(z)=p_0+z_0d+z_1\operatorname{rot}_{90}(d),
+\]
+then \(\mathrm{PolygonalArcTerminalEndpointCone}(\gamma,r,K)\) is the image
+under \(\Phi\) of the set of all \(z\in\mathbb R^2\) satisfying
+\[
+  z_0>0,\qquad z_0^2+z_1^2<(r/\operatorname{dist}(p_0,p_1))^2,\qquad
+  -Kz_0<z_1<Kz_0 .
+\]
+\end{definition}

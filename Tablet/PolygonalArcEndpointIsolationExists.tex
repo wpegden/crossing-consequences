@@ -1,0 +1,40 @@
+\begin{helper}
+Every polygonal arc \(\gamma\) admits endpoint-isolating radii \(r_0,r_1\).
+\end{helper}
+\begin{proof}
+Let the listed vertices of \(\gamma\) be \(p_0,\ldots,p_m\), with
+\(p_0=\gamma.source\) and \(p_m=\gamma.target\).  By
+\(\noderef{PolygonalArc}\), the list has length at least two and is nodup, so
+the first segment length \(\operatorname{dist}(p_0,p_1)\), the last segment
+length \(\operatorname{dist}(p_m,p_{m-1})\), and the endpoint distance
+\(\operatorname{dist}(p_0,p_m)\) are all positive.
+
+At the source \(p_0\), every listed segment other than the first is disjoint
+from \(p_0\).  For nonadjacent segments this is one of the segment-disjointness
+clauses in \(\noderef{PolygonalArc}\); for later adjacent segments it follows
+from nodupness of the vertex list and the nonincident-vertex avoidance clause.
+There are finitely many such compact segments, and \(p_0\) is disjoint from
+each of them.  Applying \(\noderef{PositiveSeparation}\) to the compact
+singleton \(\{p_0\}\) and each non-first segment, and taking the finite
+minimum of the resulting positive distances, gives a positive number
+\(\rho_0\) such that
+\[
+  \overline B(p_0,\rho_0)\cap\gamma.carrier
+  \subseteq [p_0,p_1].
+\]
+Shrink \(\rho_0\), if necessary, so that it is also smaller than
+\(\operatorname{dist}(p_0,p_1)\) and smaller than one third of
+\(\operatorname{dist}(p_0,p_m)\).
+
+The same argument at the target gives \(\rho_1>0\) such that
+\[
+  \overline B(p_m,\rho_1)\cap\gamma.carrier
+  \subseteq [p_m,p_{m-1}],
+\]
+with \(\rho_1<\operatorname{dist}(p_m,p_{m-1})\) and
+\(\rho_1<\operatorname{dist}(p_0,p_m)/3\).  The two closed endpoint balls are
+then disjoint by the triangle inequality, because the sum of their radii is
+strictly smaller than \(\operatorname{dist}(p_0,p_m)\).  Thus
+\(r_0=\rho_0\) and \(r_1=\rho_1\) satisfy every field of
+\(\noderef{PolygonalArcEndpointIsolation}\).
+\end{proof}

@@ -1,0 +1,44 @@
+\begin{helper}
+Suppose compatible oriented tube data for a polygonal arc \(\gamma\) has
+initial and terminal endpoint cone bounds below prescribed positive constants
+\(K_0,K_1\), and suppose the source and target control radii are below
+prescribed positive radii \(r_0,r_1\).  Then one can choose vertex-local pieces
+and local side data so that the source and target vertex collars omit their
+endpoints, and their non-arc parts are contained in
+\(\mathrm{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0)\) and
+\(\mathrm{PolygonalArcTerminalEndpointCone}(\gamma,r_1,K_1)\), respectively.
+\end{helper}
+\begin{proof}
+Use \(\noderef{PolygonalArcCollarVertexLocalPieceDataExists}\) with the
+separated tube data underlying the given compatible oriented tube data.  This
+gives the endpoint disks, endpoint pieces, and the attachment pieces for the
+middle half-tubes.
+
+Now apply \(\noderef{PolygonalArcCollarLocalTopologyDataExists}\) to the same
+compatible tube data and vertex-local pieces.  At the source, the local
+topology construction uses the disk-capped taper transported by the first
+listed segment.  The source control radius is \(<r_0\), and the compatible
+initial cone bound on the first segment is \(<K_0\).  Therefore the chart
+transport statement \(\noderef{PolygonalArcEndpointDiskCappedTaperChartTransport}\)
+and the side labelling statement
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\) put every
+source endpoint-collar point outside \(\gamma.relativeInterior\) into
+\(\mathrm{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0)\).  The same
+transport statement also shows that the endpoint itself is omitted, because
+the taper has positive forward coordinate.
+
+The target endpoint is identical, using the reversed last-segment chart,
+\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\), and
+\(\noderef{PolygonalArcTerminalEndpointCone}\).  The target control radius is
+\(<r_1\), and the compatible terminal cone bound on the last segment is
+\(<K_1\), so the target non-arc collar lies in the prescribed terminal cone
+and the target endpoint is omitted.
+
+Finally, the local side data is obtained from the local topology data by the
+sector-routing construction in \(\noderef{PolygonalArcCollarLocalSideDataExists}\):
+interior listed vertices use the two-sector model, while the endpoint
+containments just proved are preserved because the source and target local
+side pieces are subsets of the corresponding endpoint vertex collars.  Hence
+the produced local side data has the asserted endpoint omissions and
+endpoint-cone containments.
+\end{proof}

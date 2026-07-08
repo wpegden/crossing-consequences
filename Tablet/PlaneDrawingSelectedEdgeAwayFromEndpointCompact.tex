@@ -1,0 +1,55 @@
+\begin{helper}
+Let \(D\) be a crossing-free ordinary polygonal drawing of a finite graph, let
+\(e\) be an edge, and suppose \(D.edgeArc(e)=\gamma\).  For every pair of
+positive radii \(r_0,r_1\), the part of
+\(\mathrm{OrdinaryDrawingImageWithoutEdge}(G,D,e)\) outside the two endpoint
+balls
+\[
+  B(\gamma.source,r_0)\cup B(\gamma.target,r_1)
+\]
+is compact and is disjoint from \(\gamma.carrier\).
+\end{helper}
+\begin{proof}
+By \(\noderef{OrdinaryDrawingImageWithoutEdge}\), the set in question is the
+union of all vertex placements and all carriers of edge arcs other than \(e\),
+with the two open endpoint balls removed.
+
+First consider disjointness from \(\gamma.carrier\).  Let \(x\) lie in
+\(\gamma.carrier\) and in \(\mathrm{OrdinaryDrawingImageWithoutEdge}(G,D,e)\).
+If \(x\) is a vertex placement, then \(x\notin\gamma.relativeInterior\) by the
+no-vertex-in-edge-interior field of \(\noderef{OrdinaryPolygonalDrawing}\),
+applied to the selected edge and the equality \(D.edgeArc(e)=\gamma\).  Since
+\(\noderef{PolygonalArc}\) identifies
+\(\gamma.relativeInterior\) with \(\gamma.carrier\setminus\{\gamma.source,
+\gamma.target\}\), such a point of \(\gamma.carrier\) must be one of the two
+endpoints.
+
+If instead \(x\) lies on the carrier of another drawn edge \(f\ne e\), then
+there are three possibilities.  If \(x\in\gamma.relativeInterior\) and
+\(x\in(D.edgeArc(f)).relativeInterior\), then
+\(\noderef{CrossingFreeEdgeInteriorDisjoint}\) contradicts the
+crossing-free hypothesis.  If \(x\in\gamma.relativeInterior\) but \(x\) is an
+endpoint of \(D.edgeArc(f)\), then \(x\) is a graph vertex lying in the
+relative interior of the selected edge, again forbidden by
+\(\noderef{OrdinaryPolygonalDrawing}\).  Finally, if
+\(x\notin\gamma.relativeInterior\), then the same relative-interior identity
+from \(\noderef{PolygonalArc}\) says that \(x\) is \(\gamma.source\) or
+\(\gamma.target\).  Thus every common point of \(\gamma.carrier\) with the
+image-without-\(e\) is one of the two selected endpoints.
+
+Both endpoint balls have positive radius, so they contain the corresponding
+endpoint.  Therefore, after removing their union, no point remains in the
+intersection with \(\gamma.carrier\).  This proves the required disjointness.
+
+It remains to prove compactness.  The full drawing image is compact by
+\(\noderef{OrdinaryDrawingImageCompact}\), and
+\(\mathrm{OrdinaryDrawingImageWithoutEdge}(G,D,e)\) is a closed subset of it:
+removing the one compact edge carrier from the finite union leaves the finite
+union of the remaining compact edge carriers together with the finite vertex
+set.  Equivalently, each remaining edge carrier is compact because
+\(\noderef{PolygonalArcCarrierCompact}\) applies to every drawn polygonal arc,
+and a finite union of compact sets is compact.  The complement of
+\(B(\gamma.source,r_0)\cup B(\gamma.target,r_1)\) is closed because the balls
+are open.  Hence the displayed set is a closed subset of a compact finite
+union, and is compact.
+\end{proof}

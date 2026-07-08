@@ -1,0 +1,18 @@
+\begin{definition}
+For a polygonal arc \(\gamma\), positive radii \(r_0,r_1\) are endpoint
+isolating if \(r_0\) is smaller than the first listed segment length,
+\(r_1\) is smaller than the last listed segment length, the closed endpoint
+balls \(\overline B(\gamma.source,r_0)\) and
+\(\overline B(\gamma.target,r_1)\) are disjoint, and these closed balls meet
+\(\gamma.carrier\) only in the corresponding first and last listed segments:
+\[
+  \overline B(\gamma.source,r_0)\cap\gamma.carrier
+  \subseteq [\gamma.source,\gamma.vertices_1],
+\]
+\[
+  \overline B(\gamma.target,r_1)\cap\gamma.carrier
+  \subseteq [\gamma.target,\gamma.vertices_{m-1}],
+\]
+where \(\gamma.vertices_1\) is the second listed vertex and
+\(\gamma.vertices_{m-1}\) is the penultimate listed vertex.
+\end{definition}

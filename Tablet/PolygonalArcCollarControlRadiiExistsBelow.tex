@@ -1,0 +1,19 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc and let \(\eta,r_0,r_1>0\).  There are
+control radii for \(\gamma\) at scale \(\eta\) whose source radius is
+smaller than \(r_0\) and whose target radius is smaller than \(r_1\).
+\end{helper}
+\begin{proof}
+Let
+\[
+  \eta' < \min(\eta,r_0,r_1)
+\]
+be positive.  Apply \(\noderef{PolygonalArcCollarControlRadiiExists}\) with
+the scale \(\eta'\).  This gives control radii satisfying all fields of
+\(\noderef{PolygonalArcCollarControlRadii}\) and, in particular, every radius
+is \(<\eta'\).  Since \(\eta'<\eta\), the same radii also satisfy the
+scale-\(\eta\) radius bound.  Since \(\eta'<r_0\) and \(\eta'<r_1\), the
+source radius is \(<r_0\) and the target radius is \(<r_1\).  All disjointness
+and adjacent-radius fields are unchanged, so these are the desired control
+radii.
+\end{proof}
