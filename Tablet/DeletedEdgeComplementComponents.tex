@@ -151,28 +151,23 @@ shows that
 are connected.  They are subsets of the deleted complement by the image
 identity above: old face points lie in \(\mathbb R^2\setminus |D|\), and
 \(\gamma^\circ\) is precisely the new part added to the complement after
-deleting \(e\).  The same local side-strip statement says that no old face
-other than \(F_L\) or \(F_R\) locally meets \(\gamma^\circ\).  More explicitly,
-let \(x\in\gamma^\circ\).  If \(x\) is in the middle of a listed straight
-subsegment, choose the product rectangle from the collar around \(x\), small
-enough to avoid the adjacent vertex collars.  Removing the arc cuts this
-rectangle into exactly its two open half-rectangles.  The half-rectangle on
-the left of the oriented dart lies in the recorded left strip and hence in
-\(A.\operatorname{faceSet}(F_L)\); the half-rectangle on the other side is,
-with the reversed dart orientation, the corresponding recorded left side for
-\(d^{\rm symm}\) and hence lies in \(A.\operatorname{faceSet}(F_R)\).  If
-\(x\) is an interior bend, take the control disk small enough inside the
-vertex collar.  The two incident radial germs cut the disk into the two
-recorded open sectors, and the matching-overlap clauses in the side data place
-the incoming and outgoing half-rectangles on the same side in the same sector;
-there is no third sector in the disk.  If \(x\) lies in an endpoint germ, the
-endpoint collar is tapered: its two wedges approach the deleted edge from the
-two sides but do not join around the endpoint, and the endpoint itself is not
-in \(\gamma^\circ\).  In each case a sufficiently small neighborhood of \(x\)
-inside the old complement is contained in the union of the two old faces
-\(F_L\) and \(F_R\), with the arc itself as the deleted middle set.  Thus a
-path crossing the deleted edge at \(x\) can enter or leave only these two old
-faces.
+deleting \(e\).  The local no-third-face assertion is supplied by
+\(\noderef{DeletedEdgeLocalIncidentFaces}\).  For every
+\(x\in\gamma^\circ\), that node gives an open neighborhood \(U_x\) of \(x\)
+such that
+\[
+  U_x\cap(\mathbb R^2\setminus |D|)
+  \subseteq
+  A.\operatorname{faceSet}(F_L)\cup A.\operatorname{faceSet}(F_R).
+\]
+Its proof is local and separates the three geometric possibilities for
+\(x\): a product rectangle around a straight segment interior, a two-sector
+control disk at an interior bend, and a shrunken endpoint taper along an
+endpoint germ.  In each case the old drawing has, inside the chosen
+neighborhood, only the deleted edge germ as the separating middle set, and the
+two complementary local sides are contained in the two old faces \(F_L\) and
+\(F_R\).  Thus a path crossing the deleted edge at \(x\) can enter or leave
+only these two old faces.
 
 Now follow an auxiliary path inside \(Q\).  Consecutive old-face vertices in
 \(\Lambda\) can only be connected through \(\ast\), and the preceding paragraph
@@ -203,12 +198,16 @@ is outside \(|D_{\rm del}|\), the image identity says it is outside
 \(|D|\).  Its carrier is connected, and the
 \(\operatorname{complement\_point\_face}\) field of \(\noderef{PlaneFaceData}\)
 therefore places that whole subpath in a single old face set.  At a transverse
-meeting with \(\gamma^\circ\), the local collar rectangle just described says
-that the path passes from one of the two side faces \(F_L,F_R\) to the other
-side face, or enters or leaves the \(\ast\)-piece.  There is no local route
-from \(\gamma^\circ\) to any third old face.  Hence the ordered list of atoms
-along the path changes only by equality inside one old face, by motion along
-\(\ast\), or by one of the two auxiliary adjacencies
+meeting \(x\) with \(\gamma^\circ\), choose the neighborhood \(U_x\) from
+\(\noderef{DeletedEdgeLocalIncidentFaces}\).  For sufficiently small one-sided
+parameter intervals around the meeting, the path points off \(\gamma^\circ\)
+lie in \(U_x\cap(\mathbb R^2\setminus |D|)\), while the meeting point itself
+is in the new \(\ast\)-piece \(\gamma^\circ\).  The local classification
+therefore says that the old-face atoms adjacent to the meeting are among
+\(F_L\) and \(F_R\); there is no local route from \(\gamma^\circ\) to any third
+old face.  Hence the ordered list of atoms along the path changes only by
+equality inside one old face, by motion along \(\ast\), or by one of the two
+auxiliary adjacencies
 \(\ast\)--\(F_L\) and \(\ast\)--\(F_R\).  All atoms encountered by \(\pi\) are
 therefore in one connected component of \(\Lambda\).
 

@@ -43,6 +43,7 @@
 | DeleteNonbridgeMergesFaces | proof | - | open |
 | DeletedEdgeComplementComponents | proof | - | open |
 | DeletedEdgeDrawingImageComplementIdentity | proof | - | closed |
+| DeletedEdgeLocalIncidentFaces | proof | - | open |
 | DrawingFaceComponent | definition | - | closed |
 | EndpointDiskAffineReduction | proof | Affine reduction from a disk to the unit disk | closed |
 | EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | closed |
@@ -396,4 +397,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 355/391 closed
+**Summary:** 355/392 closed

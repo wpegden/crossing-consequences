@@ -9,6 +9,7 @@ import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArc
 import Tablet.PolygonalArcCollar
 import Tablet.PolygonalSideStrips
+import Tablet.DeletedEdgeLocalIncidentFaces
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.FinitePolygonalPerturbation
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
