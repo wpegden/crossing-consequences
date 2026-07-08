@@ -125,19 +125,25 @@ half-tube carrier-disjointness field of
 side-piece carrier-disjointness field of the same datum.  The proof for
 \(R\), using \(T_j^-\) and \(R_i\), is identical.
 
-We next prove \(L\cap R=\varnothing\), again by splitting according to the
-two unions.  If a point lies in \(L_i\cap R_i\), the local disjointness field
-of \(\noderef{PolygonalArcCollarLocalSideData}\) excludes it.  If it lies in
-some \(T_j^+\cap T_k^-\), the signed-half disjointness field of the same
-datum excludes it; this field includes the adjacent incident half-tube case,
-while the nonadjacent and same-segment cases are respectively the separated
-tube and opposite-sign product-coordinate cases.  If a point lies in
-\(T_j^+\cap R_i\), then \(R_i\subseteq C_i\), so the point lies in
-\(T_j^+\cap C_i\).  The matching-overlap field gives that it lies in \(L_i\),
-contradicting the disjointness of \(L_i\) and \(R_i\).  The case
-\(L_i\cap T_j^-\) is symmetric, using
-\(T_j^-\cap C_i\subseteq R_i\).  These four cases exhaust the intersection
-of the two displayed unions defining \(L\) and \(R\).
+We next prove \(L\cap R=\varnothing\).  The displayed definitions of \(C,L,R\)
+are exactly the three unions used in
+\(\noderef{PolygonalArcSideStripSetAlgebra}\), with the same fixed control
+radii, middle segments, forbidden margins, oriented separated tubes,
+vertex-local pieces, and local-side data.  Therefore the mutual-disjointness
+conclusion of that node applies directly and gives \(L\cap R=\varnothing\).
+This cited set-algebra statement covers all union cases in the intersection:
+positive half-tube against negative half-tube, positive half-tube against a
+right vertex piece, a left vertex piece against negative half-tube, and left
+vertex piece against right vertex piece.  For the last case explicitly,
+suppose \(z\in L_i\cap R_k\).  If \(i=k\), the local disjointness of \(L_i\)
+and \(R_i\) in \(\noderef{PolygonalArcCollarLocalSideData}\) is contradicted.
+If \(i\ne k\), then \(\noderef{PolygonalArcCollarLocalSideData}\) gives
+\(L_i\subseteq C_i\subseteq B_i\) and
+\(R_k\subseteq C_k\subseteq B_k\).  The vertex-local disk separation in
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\) says that \(B_k\) is
+contained in the closed control disk around \(p_k\) and that \(B_i\) is
+disjoint from that closed control disk when \(i\ne k\).  Hence no such
+\(z\) exists.
 
 The collar identity is obtained by distributing set difference over the
 finite union:
