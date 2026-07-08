@@ -184,7 +184,7 @@
 | PolygonalArcCollarLocalSideData | definition | - | closed |
 | PolygonalArcCollarLocalSideDataExists | proof | - | closed |
 | PolygonalArcCollarLocalTopologyData | definition | - | closed |
-| PolygonalArcCollarLocalTopologyDataExists | proof | - | open |
+| PolygonalArcCollarLocalTopologyDataExists | proof | - | closed |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | - | closed |
 | PolygonalArcCollarMiddleForbiddenMarginsExists | proof | Existence of middle forbidden margins | closed |
 | PolygonalArcCollarMiddleSegmentData | definition | - | closed |
@@ -366,4 +366,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 320/361 closed
+**Summary:** 321/361 closed
