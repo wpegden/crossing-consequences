@@ -182,7 +182,7 @@
 | PolygonalArcCollarLocalSideData | definition | definition | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData, PolygonalArcCollarVertexLocalPieceData |
 | PolygonalArcCollarLocalSideDataExists | lemma | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeDataExists, PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarSeparatedTubeDataExists, PolygonalArcCollarVertexLocalPieceDataExists |
 | PolygonalArcCollarLocalTopologyData | definition | definition | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarVertexLocalPieceData |
-| PolygonalArcCollarLocalTopologyDataExists | helper | proof | open | - | - | PolygonalArcCollarLocalTopologyData, PolygonalArcEndpointDiskCappedTaperChartTransport, PolygonalArcEndpointDiskCappedTaperModel, PolygonalArcEndpointTaperedWedgeModel, PolygonalArcInteriorTwoRaySectorChartTransport, PolygonalArcInteriorTwoRaySectorModel, PolygonalArcInteriorTwoRaySectorOrientationChoice |
+| PolygonalArcCollarLocalTopologyDataExists | helper | proof | open | - | - | PolygonalArcCollarLocalTopologyData, PolygonalArcEndpointDiskCappedTaperChartTransport, PolygonalArcEndpointDiskCappedTaperModel, PolygonalArcEndpointTaperedWedgeModel, PolygonalArcInitialEndpointDiskCappedTaperSideLabelling, PolygonalArcInteriorTwoRaySectorChartTransport, PolygonalArcInteriorTwoRaySectorModel, PolygonalArcInteriorTwoRaySectorOrientationChoice, PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | definition | closed | - | - | PolygonalArcCollarMiddleSegmentData |
 | PolygonalArcCollarMiddleForbiddenMarginsExists | helper | proof | closed | - | Existence of middle forbidden margins | PolygonalArcCollarMiddleForbiddenMargins, PositiveSeparation |
 | PolygonalArcCollarMiddleSegmentData | definition | definition | closed | - | - | PolygonalArcCollarControlRadii |
@@ -208,12 +208,14 @@
 | PolygonalArcFromCircularOrderedSamples | definition | definition | closed | - | - | CircularOrderedSamplesBasicChordControls, CircularOrderedSamplesNonadjacentChordInteriors |
 | PolygonalArcFromConcatenatedPieces | helper | proof | closed | - | Concatenating checked polygonal pieces | PolygonalArc |
 | PolygonalArcFromEndpointGluedPieces | helper | proof | closed | - | Endpoint-glued polygonal arc from certified pieces | PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcEndpointGluedVerticesBasic, PolygonalArcFromConcatenatedPieces |
+| PolygonalArcInitialEndpointDiskCappedTaperSideLabelling | helper | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcEndpointDiskCappedTaperChartTransport |
 | PolygonalArcInteriorTwoRaySectorChartTransport | helper | proof | closed | - | Transported interior two-ray sector | PlanarRot90CoefficientUniqueness, PolygonalArcInteriorTwoRaySectorModel, PolygonalArcInteriorTwoRaySectorOrientationChoice |
 | PolygonalArcInteriorTwoRaySectorModel | helper | proof | closed | - | Coordinate two-ray sector model | Preamble |
 | PolygonalArcInteriorTwoRaySectorOrientationChoice | helper | proof | closed | - | Two-ray orientation choice | PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90Orthogonal |
 | PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcSideStripAssembly | helper | proof | open | - | - | PolygonalArcCollarLocalSideData, PolygonalSideStrips |
 | PolygonalArcSideStripsAvoidCompact | lemma | proof | closed | - | - | PolygonalArcCollarControlRadiiExists, PolygonalArcCollarLocalSideDataExists, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCollarMiddleTubeDataExists, PolygonalArcCompactAvoidanceScale, PolygonalArcSideStripAssembly |
+| PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling | helper | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcEndpointDiskCappedTaperChartTransport |
 | PolygonalArcVertexAvoidsNonincidentSegment | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcVertexMemCarrier | lemma | proof | closed | - | Vertices lie in the carrier of a polygonal arc | PolygonalArc |
 | PolygonalArcVertexNonincidentSegmentSeparation | helper | proof | closed | - | - | PolygonalArcVertexAvoidsNonincidentSegment, PositiveSeparation |
@@ -356,4 +358,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 352 nodes | **Closed:** 311 | **Open:** 41
+**Total:** 354 nodes | **Closed:** 313 | **Open:** 41

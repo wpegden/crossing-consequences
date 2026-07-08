@@ -1,0 +1,87 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc with collar control radii, middle segments,
+forbidden margins, and compatible oriented tube data.  Fix a listed segment
+\([p_j,p_{j+1}]\), and let \(S\) be the underlying separated-tube datum.  Put
+\[
+  d=p_{j+1}-p_j,\qquad K=\kappa^{\rm init}_j,\qquad
+  \Phi(z)=p_j+z_0d+z_1\operatorname{rot}_{90}(d),
+\]
+and
+\[
+  a=\frac{r_j}{\operatorname{dist}(p_j,p_{j+1})}.
+\]
+Define
+\[
+  C=\{0<z_0,\ z_0^2+z_1^2<a^2,\ -Kz_0<z_1<Kz_0\},
+\]
+\[
+  L=\{0<z_0,\ z_0^2+z_1^2<a^2,\ 0<z_1<Kz_0\},
+  \qquad
+  R=\{0<z_0,\ z_0^2+z_1^2<a^2,\ -Kz_0<z_1<0\},
+\]
+and \(G=\{0<z_0<a,\ z_1=0\}\).  Then \(a>0\); \(C,L,R\) are open;
+\(L,R,\Phi(L),\Phi(R)\) are connected; \(L\) and \(R\), and also
+\(\Phi(L)\) and \(\Phi(R)\), are disjoint; \(0\notin C\);
+\(G\subseteq C\); \(C\setminus G=L\cup R\); every coordinate point with
+\(z_0^2+z_1^2<a^2\) maps into the control ball \(B(p_j,r_j)\); in particular
+\(\Phi(C)\subseteq B(p_j,r_j)\); \(p_j\notin\Phi(C)\); every point
+\(\Phi(t,0)\) with \(t>0\) is distinct from \(p_j\); the outgoing germ
+\(\operatorname{lineMap}(p_j,p_{j+1})((0,a))\) is contained in
+\(\Phi(G)\); and
+\[
+  \Phi(C)\setminus\Phi(G)=\Phi(L)\cup\Phi(R).
+\]
+Moreover the positive half-tube satisfies
+\[
+  S.\operatorname{leftHalf}_j\cap\Phi(C)\subseteq \Phi(L),
+\]
+and the negative half-tube satisfies
+\[
+  S.\operatorname{rightHalf}_j\cap\Phi(C)\subseteq \Phi(R).
+\]
+\end{helper}
+\begin{proof}
+The adjacent control radii satisfy \(r_j+r_{j+1}<
+\operatorname{dist}(p_j,p_{j+1})\), and both radii are positive by
+\(\noderef{PolygonalArcCollarControlRadii}\).  Hence
+\(\operatorname{dist}(p_j,p_{j+1})>0\), so \(p_{j+1}\ne p_j\).  The initial
+cone bound \(K\) is positive by
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).  Therefore
+\(\noderef{PolygonalArcEndpointDiskCappedTaperChartTransport}\), applied to
+the chart based at \(p_j\) and pointing toward \(p_{j+1}\), gives all the
+displayed topological facts about \(a,C,L,R,G,\Phi\), including containment in
+the control ball, omission of \(p_j\), inclusion of the outgoing germ, and the
+split \(\Phi(C)\setminus\Phi(G)=\Phi(L)\cup\Phi(R)\).
+
+It remains to prove the two signed half-tube inclusions.  The chart \(\Phi\)
+is injective: if
+\(\Phi(z)=\Phi(w)\), then
+\[
+  0=(z_0-w_0)d+(z_1-w_1)\operatorname{rot}_{90}(d),
+\]
+and \(\noderef{PlanarRot90CoefficientUniqueness}\) forces both coefficients
+to be zero because \(d\ne0\).
+
+Let \(x\in S.\operatorname{leftHalf}_j\cap\Phi(C)\).  By the
+left-half formula in \(\noderef{PolygonalArcCollarSeparatedTubeData}\),
+\[
+  x=\operatorname{lineMap}(p_j,p_{j+1})(t)+s\,n_j
+\]
+with \(S.\operatorname{lowerParam}_j<t<S.\operatorname{upperParam}_j\) and
+\(0<s<S.\operatorname{halfWidth}_j\).  By the oriented-tube field in
+\(\noderef{PolygonalArcCollarOrientedSeparatedTubeData}\),
+\(n_j=\operatorname{rot}_{90}(d)\), so \(x=\Phi(t,s)\).  Since also
+\(x\in\Phi(C)\), injectivity gives \((t,s)\in C\).  The compatible initial
+slope inequality gives
+\[
+  S.\operatorname{halfWidth}_j < K\,S.\operatorname{lowerParam}_j.
+\]
+As \(K>0\) and \(t>S.\operatorname{lowerParam}_j\), we have
+\(s<Kt\).  Together with \(0<s\) and the disk inequality inherited from
+\((t,s)\in C\), this says \((t,s)\in L\).  Hence \(x\in\Phi(L)\).
+
+The right-half case is identical except that
+\(-S.\operatorname{halfWidth}_j<s<0\).  From the same slope inequality and
+\(t>S.\operatorname{lowerParam}_j\) we get \(-Kt<s\), while \(s<0\).  Thus
+\((t,s)\in R\), and \(x\in\Phi(R)\).  This proves both signed inclusions.
+\end{proof}

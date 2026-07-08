@@ -210,12 +210,14 @@
 | PolygonalArcFromCircularOrderedSamples | definition | - | closed |
 | PolygonalArcFromConcatenatedPieces | proof | Concatenating checked polygonal pieces | closed |
 | PolygonalArcFromEndpointGluedPieces | proof | Endpoint-glued polygonal arc from certified pieces | closed |
+| PolygonalArcInitialEndpointDiskCappedTaperSideLabelling | proof | - | closed |
 | PolygonalArcInteriorTwoRaySectorChartTransport | proof | Transported interior two-ray sector | closed |
 | PolygonalArcInteriorTwoRaySectorModel | proof | Coordinate two-ray sector model | closed |
 | PolygonalArcInteriorTwoRaySectorOrientationChoice | proof | Two-ray orientation choice | closed |
 | PolygonalArcReverse | definition | - | closed |
 | PolygonalArcSideStripAssembly | proof | - | open |
 | PolygonalArcSideStripsAvoidCompact | proof | - | closed |
+| PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling | proof | - | closed |
 | PolygonalArcVertexAvoidsNonincidentSegment | proof | - | closed |
 | PolygonalArcVertexMemCarrier | proof | Vertices lie in the carrier of a polygonal arc | closed |
 | PolygonalArcVertexNonincidentSegmentSeparation | proof | - | closed |
@@ -357,4 +359,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 311/352 closed
+**Summary:** 313/354 closed
