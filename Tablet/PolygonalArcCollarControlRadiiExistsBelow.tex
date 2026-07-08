@@ -1,19 +1,63 @@
 \begin{helper}
-Let \(\gamma\) be a polygonal arc and let \(\eta,r_0,r_1>0\).  There are
-control radii for \(\gamma\) at scale \(\eta\) whose source radius is
-smaller than \(r_0\) and whose target radius is smaller than \(r_1\).
+Let \(\gamma\) be a polygonal arc, let \(\eta,r_0,r_1>0\), and assume
+\(r_0,r_1\) are endpoint-isolating radii for \(\gamma\).  There are control
+radii for \(\gamma\) at scale \(\eta\) whose source radius is smaller than
+\(r_0\), whose target radius is smaller than \(r_1\), such that every
+non-source control ball is disjoint from \(B(\gamma.source,r_0)\) and every
+non-target control ball is disjoint from \(B(\gamma.target,r_1)\).
 \end{helper}
 \begin{proof}
-Let
+Write the listed vertices as \(p_0,\ldots,p_m\), so \(p_0=\gamma.source\) and
+\(p_m=\gamma.target\).  First note that endpoint isolation separates every
+other listed vertex from the corresponding closed endpoint ball.  If \(i>0\),
+then \(r_0<\operatorname{dist}(p_i,p_0)\).  For \(i=1\) this is exactly the
+initial-length inequality in \(\noderef{PolygonalArcEndpointIsolation}\).  For
+\(i>1\), if \(p_i\) lay in \(\overline B(p_0,r_0)\), then
+\(\noderef{PolygonalArcVertexMemCarrier}\) and the source carrier-isolation
+field of \(\noderef{PolygonalArcEndpointIsolation}\) would put \(p_i\) on the
+first listed segment.  Since the vertex list is nodup and \(i\ne0,1\), this
+would put \(p_i\) in the open first segment, contradicting the nonincident
+vertex-avoidance field of \(\noderef{PolygonalArc}\).  Thus the displayed
+strict inequality holds.  The same argument at the target gives
 \[
-  \eta' < \min(\eta,r_0,r_1)
+  r_1<\operatorname{dist}(p_i,p_m)
 \]
-be positive.  Apply \(\noderef{PolygonalArcCollarControlRadiiExists}\) with
-the scale \(\eta'\).  This gives control radii satisfying all fields of
-\(\noderef{PolygonalArcCollarControlRadii}\) and, in particular, every radius
-is \(<\eta'\).  Since \(\eta'<\eta\), the same radii also satisfy the
-scale-\(\eta\) radius bound.  Since \(\eta'<r_0\) and \(\eta'<r_1\), the
-source radius is \(<r_0\) and the target radius is \(<r_1\).  All disjointness
-and adjacent-radius fields are unchanged, so these are the desired control
-radii.
+for every non-target index \(i<m\).
+
+For each listed vertex define two positive endpoint margins:
+\[
+  a_i=\begin{cases}
+    1, & i=0,\\
+    (\operatorname{dist}(p_i,p_0)-r_0)/2, & i>0,
+  \end{cases}
+  \qquad
+  b_i=\begin{cases}
+    1, & i=m,\\
+    (\operatorname{dist}(p_i,p_m)-r_1)/2, & i<m.
+  \end{cases}
+\]
+The previous paragraph shows all these numbers are positive.  Choose a
+positive number \(\eta'\) smaller than \(\eta,r_0,r_1\) and smaller than every
+\(a_i\) and every \(b_i\); equivalently take half of the minimum of this
+finite positive list.
+
+Apply \(\noderef{PolygonalArcCollarControlRadiiExists}\) at scale \(\eta'\).
+It gives control radii whose every radius is \(<\eta'\).  Since
+\(\eta'<\eta\), the same radii satisfy the scale-\(\eta\) radius bound, and
+all remaining fields of \(\noderef{PolygonalArcCollarControlRadii}\) are
+unchanged.  Since \(\eta'<r_0,r_1\), the source and target radii are smaller
+than \(r_0\) and \(r_1\).
+
+If \(i>0\), then \(\rho_i<a_i\), so
+\[
+  \rho_i+r_0<\operatorname{dist}(p_i,p_0).
+\]
+By the triangle inequality the open balls \(B(p_i,\rho_i)\) and
+\(B(p_0,r_0)\) are disjoint.  The target estimate is identical: for \(i<m\),
+\(\rho_i<b_i\) gives
+\[
+  \rho_i+r_1<\operatorname{dist}(p_i,p_m),
+\]
+so \(B(p_i,\rho_i)\cap B(p_m,r_1)=\varnothing\).  These are exactly the two
+endpoint-ball disjointness families required.
 \end{proof}

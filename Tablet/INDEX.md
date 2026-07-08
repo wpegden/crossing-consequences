@@ -187,7 +187,7 @@
 | PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow | helper | proof | open | - | - | PlanarRot90ConeAvoidsRay, PlanarRot90SameSideConesDisjoint, PolygonalArcCollarCompatibleOrientedTubeDataExists, PolygonalArcEndpointIsolation, PositiveSeparation |
 | PolygonalArcCollarControlRadii | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcCollarControlRadiiExists | helper | proof | closed | - | Existence of polygonal-arc collar control radii | PolygonalArcCollarControlRadii, PolygonalArcVertexNonincidentSegmentSeparation |
-| PolygonalArcCollarControlRadiiExistsBelow | helper | proof | open | - | - | PolygonalArcCollarControlRadiiExists |
+| PolygonalArcCollarControlRadiiExistsBelow | helper | proof | closed | - | - | PolygonalArcCollarControlRadiiExists, PolygonalArcEndpointIsolation, PolygonalArcVertexMemCarrier |
 | PolygonalArcCollarLocalSideData | definition | definition | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData, PolygonalArcCollarVertexLocalPieceData |
 | PolygonalArcCollarLocalSideDataExists | lemma | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeDataExists, PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarSeparatedTubeDataExists, PolygonalArcCollarVertexLocalPieceDataExists |
 | PolygonalArcCollarLocalSideDataExistsWithEndpointCaps | helper | proof | open | - | - | PolygonalArcCollarLocalSideDataExists, PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarVertexLocalPieceDataExists, PolygonalArcEndpointDiskCappedTaperChartTransport, PolygonalArcInitialEndpointCone, PolygonalArcInitialEndpointDiskCappedTaperSideLabelling, PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting, PolygonalArcInteriorOutgoingFrameSignedHalfTubeSectorRouting, PolygonalArcInteriorTwoRaySectorChartTransport, PolygonalArcOpenSegmentSubsetRelativeInterior, PolygonalArcTerminalEndpointCone, PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling |
@@ -386,4 +386,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 382 nodes | **Closed:** 336 | **Open:** 46
+**Total:** 382 nodes | **Closed:** 337 | **Open:** 45

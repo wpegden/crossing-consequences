@@ -189,7 +189,7 @@
 | PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow | proof | - | open |
 | PolygonalArcCollarControlRadii | definition | - | closed |
 | PolygonalArcCollarControlRadiiExists | proof | Existence of polygonal-arc collar control radii | closed |
-| PolygonalArcCollarControlRadiiExistsBelow | proof | - | open |
+| PolygonalArcCollarControlRadiiExistsBelow | proof | - | closed |
 | PolygonalArcCollarLocalSideData | definition | - | closed |
 | PolygonalArcCollarLocalSideDataExists | proof | - | closed |
 | PolygonalArcCollarLocalSideDataExistsWithEndpointCaps | proof | - | open |
@@ -387,4 +387,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 336/382 closed
+**Summary:** 337/382 closed
