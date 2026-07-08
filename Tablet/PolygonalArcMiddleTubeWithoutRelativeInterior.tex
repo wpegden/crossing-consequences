@@ -1,0 +1,67 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc, and fix collar control radii, middle
+segments, forbidden middle margins, oriented separated middle tubes, vertex
+local pieces, and collar local-side data.  For a valid listed segment \(j\),
+write the underlying separated tube and its two signed halves as
+\[
+  T_j,\qquad T_j^+,\qquad T_j^- .
+\]
+Then
+\[
+  T_j\setminus\gamma.\mathrm{relativeInterior}=T_j^+\cup T_j^- .
+\]
+\end{helper}
+\begin{proof}
+Let \(p_i\) denote the listed vertices of \(\gamma\), and let
+\(\ell_j,u_j,w_j,n_j\) be the lower parameter, upper parameter, half-width,
+and normal for the underlying separated tube.  By
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\),
+\[
+  T_j=\{(1-t)p_j+t p_{j+1}+s n_j:
+        \ell_j<t<u_j,\ -w_j<s<w_j\},
+\]
+\[
+  T_j^+=\{(1-t)p_j+t p_{j+1}+s n_j:
+        \ell_j<t<u_j,\ 0<s<w_j\},
+\]
+and
+\[
+  T_j^-=\{(1-t)p_j+t p_{j+1}+s n_j:
+        \ell_j<t<u_j,\ -w_j<s<0\}.
+\]
+The same separated-tube datum also gives \(0<\ell_j\) and \(u_j<1\), and
+gives \(T_j^+,T_j^-\subseteq T_j\).
+
+First take \(z\in T_j\setminus\gamma.\mathrm{relativeInterior}\).  Using the
+displayed formula for \(T_j\), write
+\[
+  z=(1-t)p_j+t p_{j+1}+s n_j
+\]
+with \(\ell_j<t<u_j\) and \(-w_j<s<w_j\).  If \(s=0\), then
+\[
+  z=(1-t)p_j+t p_{j+1}.
+\]
+Since \(0<\ell_j<t<u_j<1\), this point lies in the open listed subsegment
+\(\operatorname{openSegment}(p_j,p_{j+1})\).  By
+\(\noderef{PolygonalArcOpenSegmentSubsetRelativeInterior}\), that open
+subsegment is contained in \(\gamma.\mathrm{relativeInterior}\), contradicting
+the choice of \(z\).  Thus \(s\ne0\).  If \(0<s\), then the displayed formula
+for \(T_j^+\) puts \(z\in T_j^+\).  If \(s<0\), then the displayed formula for
+\(T_j^-\) puts \(z\in T_j^-\).  Hence
+\[
+  T_j\setminus\gamma.\mathrm{relativeInterior}\subseteq T_j^+\cup T_j^- .
+\]
+
+Conversely, let \(z\in T_j^+\cup T_j^-\).  If \(z\in T_j^+\), then
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\) gives \(z\in T_j\), while
+\(\noderef{PolygonalArcCollarLocalSideData}\) says that \(T_j^+\) is disjoint
+from the whole carrier of \(\gamma\).  Since
+\(\gamma.\mathrm{relativeInterior}\subseteq\gamma.\mathrm{carrier}\) by the
+relative-interior formula in \(\noderef{PolygonalArc}\), \(z\) cannot lie in
+\(\gamma.\mathrm{relativeInterior}\).  Thus \(z\in
+T_j\setminus\gamma.\mathrm{relativeInterior}\).  The case \(z\in T_j^-\) is
+identical, using the local-side datum's disjointness of \(T_j^-\) from the
+carrier.
+
+The two inclusions prove the claimed equality.
+\end{proof}

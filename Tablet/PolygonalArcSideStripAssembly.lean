@@ -1,4 +1,5 @@
 import Tablet.PolygonalArcCollarLocalSideData
+import Tablet.PolygonalArcMiddleTubeWithoutRelativeInterior
 import Tablet.PolygonalSideStrips
 
 open Classical

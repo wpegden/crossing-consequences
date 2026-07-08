@@ -219,6 +219,7 @@
 | PolygonalArcInteriorTwoRaySectorModel | proof | Coordinate two-ray sector model | closed |
 | PolygonalArcInteriorTwoRaySectorOrientationChoice | proof | Two-ray orientation choice | closed |
 | PolygonalArcInteriorVertexMemRelativeInterior | proof | - | closed |
+| PolygonalArcMiddleTubeWithoutRelativeInterior | proof | - | closed |
 | PolygonalArcOpenSegmentSubsetRelativeInterior | proof | - | closed |
 | PolygonalArcReverse | definition | - | closed |
 | PolygonalArcSideStripAssembly | proof | - | open |
@@ -366,4 +367,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 321/361 closed
+**Summary:** 322/362 closed
