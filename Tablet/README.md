@@ -176,7 +176,7 @@
 | PlaneDrawingEdgeArcSideStripsAvoidImage | proof | - | closed |
 | PlaneDrawingEndpointLocalGermCover | proof | - | closed |
 | PlaneDrawingSelectedEdgeAwayFromEndpointCompact | proof | - | closed |
-| PlaneDrawingSelectedEdgeEndpointGermApertures | proof | - | open |
+| PlaneDrawingSelectedEdgeEndpointGermApertures | proof | - | closed |
 | PlaneFaceData | definition | - | closed |
 | PlaneFaceDataExists | proof | - | open |
 | PlaneTreeOneFace | proof | - | open |
@@ -394,4 +394,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 350/389 closed
+**Summary:** 351/389 closed
