@@ -37,7 +37,7 @@
 | CyclicPresentationTriangleFanMiddleSumEven | proof | - | closed |
 | CyclicPresentationTriangleGeneralPosition | definition | - | closed |
 | CyclicToggleWeightSumEven | proof | - | closed |
-| DartSuccessorPreservesFace | proof | - | open |
+| DartSuccessorPreservesFace | proof | - | closed |
 | DeleteEdgeInheritedFaceData | proof | - | open |
 | DeleteEdgeOldFaceMap | proof | - | open |
 | DeleteNonbridgeMergesFaces | proof | - | open |
@@ -394,4 +394,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 351/389 closed
+**Summary:** 352/389 closed
