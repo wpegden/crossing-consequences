@@ -178,7 +178,7 @@
 | PolygonalArcCarrierCompact | proof | Compactness of polygonal arc carriers | closed |
 | PolygonalArcCollar | proof | - | closed |
 | PolygonalArcCollarCompatibleOrientedTubeData | definition | - | closed |
-| PolygonalArcCollarCompatibleOrientedTubeDataExists | proof | Existence of compatible oriented middle tubes | open |
+| PolygonalArcCollarCompatibleOrientedTubeDataExists | proof | Existence of compatible oriented middle tubes | closed |
 | PolygonalArcCollarControlRadii | definition | - | closed |
 | PolygonalArcCollarControlRadiiExists | proof | Existence of polygonal-arc collar control radii | closed |
 | PolygonalArcCollarLocalSideData | definition | - | closed |
@@ -351,4 +351,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 304/346 closed
+**Summary:** 305/346 closed

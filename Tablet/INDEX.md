@@ -176,7 +176,7 @@
 | PolygonalArcCarrierCompact | lemma | proof | closed | - | Compactness of polygonal arc carriers | PolygonalArc |
 | PolygonalArcCollar | lemma | proof | closed | - | - | ComplementComponent, ConnectedSubsetContainedInUniqueComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneDrawingEdgeArcSideStripsAvoidImage, PolygonalArc, PolygonalArcSideStripsAvoidCompact, PolygonalSideStrips, PositiveSeparation |
 | PolygonalArcCollarCompatibleOrientedTubeData | definition | definition | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData |
-| PolygonalArcCollarCompatibleOrientedTubeDataExists | helper | proof | open | - | Existence of compatible oriented middle tubes | PlanarRot90ConeAvoidsRay, PlanarRot90SameSideConesDisjoint, PolygonalArcAdjacentOutwardDirectionsNotSameRay, PolygonalArcCollarCompatibleOrientedTubeData, PositiveSeparation |
+| PolygonalArcCollarCompatibleOrientedTubeDataExists | helper | proof | closed | - | Existence of compatible oriented middle tubes | PlanarRot90ConeAvoidsRay, PlanarRot90SameSideConesDisjoint, PolygonalArcAdjacentOutwardDirectionsNotSameRay, PolygonalArcCollarCompatibleOrientedTubeData, PositiveSeparation |
 | PolygonalArcCollarControlRadii | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcCollarControlRadiiExists | helper | proof | closed | - | Existence of polygonal-arc collar control radii | PolygonalArcCollarControlRadii, PolygonalArcVertexNonincidentSegmentSeparation |
 | PolygonalArcCollarLocalSideData | definition | definition | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData, PolygonalArcCollarVertexLocalPieceData |
@@ -350,4 +350,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 346 nodes | **Closed:** 304 | **Open:** 42
+**Total:** 346 nodes | **Closed:** 305 | **Open:** 41
