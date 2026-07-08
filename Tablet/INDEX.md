@@ -221,8 +221,9 @@
 | PolygonalArcMiddleTubeWithoutRelativeInterior | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData, PolygonalArcOpenSegmentSubsetRelativeInterior |
 | PolygonalArcOpenSegmentSubsetRelativeInterior | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
-| PolygonalArcSideStripAssembly | helper | proof | open | - | - | PolygonalArcCollarLocalSideData, PolygonalArcMiddleTubeBasicTopology, PolygonalArcMiddleTubeWithoutRelativeInterior, PolygonalArcSideStripRelativeInteriorCoverage, PolygonalSideStrips |
+| PolygonalArcSideStripAssembly | helper | proof | open | - | - | PolygonalArcCollarLocalSideData, PolygonalArcMiddleTubeBasicTopology, PolygonalArcMiddleTubeWithoutRelativeInterior, PolygonalArcSideStripRelativeInteriorCoverage, PolygonalArcSideStripSetAlgebra, PolygonalSideStrips |
 | PolygonalArcSideStripRelativeInteriorCoverage | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData |
+| PolygonalArcSideStripSetAlgebra | helper | proof | closed | - | - | PolygonalArcMiddleTubeWithoutRelativeInterior |
 | PolygonalArcSideStripsAvoidCompact | lemma | proof | closed | - | - | PolygonalArcCollarControlRadiiExists, PolygonalArcCollarLocalSideDataExists, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCollarMiddleTubeDataExists, PolygonalArcCompactAvoidanceScale, PolygonalArcSideStripAssembly |
 | PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening | helper | proof | closed | - | - | PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling |
 | PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling | helper | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcEndpointDiskCappedTaperChartTransport |
@@ -368,4 +369,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 364 nodes | **Closed:** 324 | **Open:** 40
+**Total:** 365 nodes | **Closed:** 325 | **Open:** 40

@@ -2,6 +2,7 @@ import Tablet.PolygonalArcCollarLocalSideData
 import Tablet.PolygonalArcMiddleTubeBasicTopology
 import Tablet.PolygonalArcMiddleTubeWithoutRelativeInterior
 import Tablet.PolygonalArcSideStripRelativeInteriorCoverage
+import Tablet.PolygonalArcSideStripSetAlgebra
 import Tablet.PolygonalSideStrips
 
 open Classical
@@ -50,6 +51,9 @@ lemma PolygonalArcSideStripAssembly (γ : PolygonalArc) {η : ℝ}
   have htop :=
     PolygonalArcMiddleTubeBasicTopology γ controlRadii middleSegments forbiddenMargins
       orientedTubes
+  have hset :=
+    PolygonalArcSideStripSetAlgebra γ controlRadii middleSegments forbiddenMargins
+      orientedTubes vertexLocalPieces localSideData
   refine ⟨
     { collar := C
       leftStrip := L
@@ -62,10 +66,14 @@ lemma PolygonalArcSideStripAssembly (γ : PolygonalArc) {η : ℝ}
       right_subset_collar := ?_
       left_connected := by sorry
       right_connected := by sorry
-      left_disjoint_arc := by sorry
-      right_disjoint_arc := by sorry
-      side_strips_disjoint := by sorry
-      collar_without_arc := by sorry },
+      left_disjoint_arc := by
+        exact hset.1
+      right_disjoint_arc := by
+        exact hset.2.1
+      side_strips_disjoint := by
+        exact hset.2.2.1
+      collar_without_arc := by
+        exact hset.2.2.2 },
     ?_, ?_, ?_, ?_⟩
   · dsimp [C]
     exact IsOpen.union

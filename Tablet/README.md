@@ -225,6 +225,7 @@
 | PolygonalArcReverse | definition | - | closed |
 | PolygonalArcSideStripAssembly | proof | - | open |
 | PolygonalArcSideStripRelativeInteriorCoverage | proof | - | closed |
+| PolygonalArcSideStripSetAlgebra | proof | - | closed |
 | PolygonalArcSideStripsAvoidCompact | proof | - | closed |
 | PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening | proof | - | closed |
 | PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling | proof | - | closed |
@@ -369,4 +370,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 324/364 closed
+**Summary:** 325/365 closed

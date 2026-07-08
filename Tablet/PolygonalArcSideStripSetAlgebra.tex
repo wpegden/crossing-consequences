@@ -1,0 +1,97 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc, and fix collar control radii, middle
+segments, forbidden middle margins, oriented separated middle tubes,
+vertex-local pieces, and collar local-side data.  Write the separated middle
+tube over a listed segment \(j\) as \(T_j\), with signed halves
+\(T_j^+\) and \(T_j^-\).  Write the local vertex collar and side pieces at a
+listed vertex \(i\) as \(C_i,L_i,R_i\).  Define
+\[
+  C=\Bigl(\bigcup_j T_j\Bigr)\cup\Bigl(\bigcup_i C_i\Bigr),\qquad
+  L=\Bigl(\bigcup_j T_j^+\Bigr)\cup\Bigl(\bigcup_i L_i\Bigr),\qquad
+  R=\Bigl(\bigcup_j T_j^-\Bigr)\cup\Bigl(\bigcup_i R_i\Bigr).
+\]
+Then
+\[
+  L\cap\gamma.\mathrm{carrier}=\varnothing,\qquad
+  R\cap\gamma.\mathrm{carrier}=\varnothing,\qquad
+  L\cap R=\varnothing,
+\]
+and
+\[
+  C\setminus\gamma.\mathrm{relativeInterior}=L\cup R .
+\]
+\end{helper}
+\begin{proof}
+The proof is a direct set decomposition using the middle-tube and local-side
+interfaces already constructed for the collar.
+
+First, \(L\) is disjoint from the carrier.  If \(z\in L\), then either
+\(z\in T_j^+\) for some valid listed segment \(j\), or \(z\in L_i\) for some
+listed vertex \(i\).  In the first case
+\(\noderef{PolygonalArcCollarLocalSideData}\) states that \(T_j^+\) is
+disjoint from the carrier.  In the second case the same node states that
+\(L_i\) is disjoint from the carrier.  Thus no point of \(L\) lies in
+\(\gamma.\mathrm{carrier}\).  The argument for \(R\) is identical, using the
+fields saying that every \(T_j^-\) and every \(R_i\) is disjoint from the
+carrier.
+
+Next we prove \(L\cap R=\varnothing\) by splitting both unions.  If
+\(z\in T_j^+\cap T_k^-\), the signed half-tube disjointness field of
+\(\noderef{PolygonalArcCollarLocalSideData}\) gives a contradiction.  If
+\(z\in T_j^+\cap R_i\), then \(R_i\subseteq C_i\), so
+\(z\in T_j^+\cap C_i\); the positive half-tube routing field in
+\(\noderef{PolygonalArcCollarLocalSideData}\) puts \(z\in L_i\), contradicting
+the local disjointness of \(L_i\) and \(R_i\).  The case
+\(z\in L_i\cap T_k^-\) is symmetric: from \(L_i\subseteq C_i\), the negative
+half-tube routing field puts \(z\in R_i\), again contradicting the local
+disjointness of \(L_i\) and \(R_i\).
+
+It remains in this disjointness proof to handle \(z\in L_i\cap R_k\).  If
+\(i=k\), local disjointness of \(L_i\) and \(R_i\) applies directly.  If
+\(i\ne k\), then \(\noderef{PolygonalArcCollarLocalSideData}\) gives
+\(L_i\subseteq C_i\subseteq B_i\), where \(B_i\) is the vertex disk, and
+\(R_k\subseteq C_k\subseteq B_k\).  The vertex-local data
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\) says \(B_k\) is contained
+in the corresponding closed control disk and that \(B_i\) is disjoint from
+that closed control disk whenever \(i\ne k\).  Hence the different-vertex
+piece-piece case is impossible as well.  These four cases exhaust
+\(L\cap R\).
+
+Finally we prove the collar identity.  For the inclusion from left to right,
+take \(z\in C\setminus\gamma.\mathrm{relativeInterior}\).  If \(z\in T_j\),
+then \(\noderef{PolygonalArcMiddleTubeWithoutRelativeInterior}\) gives
+\[
+  T_j\setminus\gamma.\mathrm{relativeInterior}=T_j^+\cup T_j^-,
+\]
+so \(z\) lies in the middle part of \(L\) or in the middle part of \(R\).  If
+\(z\in C_i\), the local deletion field of
+\(\noderef{PolygonalArcCollarLocalSideData}\) gives
+\[
+  C_i\setminus\gamma.\mathrm{relativeInterior}=L_i\cup R_i,
+\]
+so \(z\) lies in the vertex part of \(L\) or in the vertex part of \(R\).
+This proves
+\[
+  C\setminus\gamma.\mathrm{relativeInterior}\subseteq L\cup R.
+\]
+
+Conversely, let \(z\in L\cup R\).  If \(z\in L\), then \(z\in C\): a point of
+\(T_j^+\) lies in \(T_j\) by \(\noderef{PolygonalArcCollarSeparatedTubeData}\),
+and a point of \(L_i\) lies in \(C_i\) by
+\(\noderef{PolygonalArcCollarLocalSideData}\).  Also \(z\notin
+\gamma.\mathrm{relativeInterior}\), because the relative interior is contained
+in the carrier by the relative-interior description in \(\noderef{PolygonalArc}\),
+while we have already proved \(L\) is carrier-disjoint.  Thus
+\(z\in C\setminus\gamma.\mathrm{relativeInterior}\).  The case \(z\in R\) is
+the same, using \(T_j^-\subseteq T_j\), \(R_i\subseteq C_i\), and the
+carrier-disjointness of \(R\).  Therefore
+\[
+  L\cup R\subseteq C\setminus\gamma.\mathrm{relativeInterior}.
+\]
+
+The two inclusions prove
+\[
+  C\setminus\gamma.\mathrm{relativeInterior}=L\cup R,
+\]
+and the three disjointness statements were proved above.
+\end{proof}
