@@ -1,0 +1,64 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc with collar control radii, middle-segment
+data, forbidden middle margins, and oriented separated middle-tube data.  For
+each listed segment \(j\), write the associated separated tube and signed
+halves as
+\[
+  T_j,\qquad T_j^+,\qquad T_j^- .
+\]
+Then \(T_j,T_j^+\), and \(T_j^-\) are open subsets of the plane for every
+valid \(j\).  Moreover \(T_j^+\) and \(T_j^-\) are connected for every valid
+\(j\).
+\end{helper}
+\begin{proof}
+Fix a valid segment \(j\).  By
+\(\noderef{PolygonalArcCollarOrientedSeparatedTubeData}\), the oriented
+middle-tube datum has an underlying separated middle-tube datum.  Let
+\(p=\gamma.\mathrm{vertices}[j]\), \(q=\gamma.\mathrm{vertices}[j+1]\), let
+\(v=q-p\), and let \(n\) be the normal vector supplied by this separated tube
+datum.  By
+\(\noderef{PolygonalArcCollarControlRadii}\), the sum of the two adjacent
+control radii is positive and is strictly smaller than \(\operatorname{dist}(p,q)\).
+Hence \(\operatorname{dist}(p,q)>0\), so \(v\neq 0\).  By
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\),
+\(\|n\|=\operatorname{dist}(p,q)\), so \(n\neq 0\), and \(v\) is orthogonal to
+\(n\).
+
+The two nonzero orthogonal vectors \(v,n\) are linearly independent.  Since
+the ambient space is \(\mathbb R^2\), this two-element linearly independent
+family is a basis.  Therefore the linear map
+\[
+  L:\mathbb R^2\to\mathbb R^2,\qquad L(t,s)=t v+s n
+\]
+is surjective.  The finite-dimensional open mapping theorem applied to \(L\),
+followed by translation by \(p\), shows that
+\[
+  A(t,s)=p+t(q-p)+s n
+\]
+is an open map from the \((t,s)\)-plane to the ambient plane.
+
+The product-coordinate identities in
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\) express \(T_j,T_j^+\), and
+\(T_j^-\) as the images under \(A\) of the rectangles
+\[
+  (\ell_j,u_j)\times(-w_j,w_j),\qquad
+  (\ell_j,u_j)\times(0,w_j),\qquad
+  (\ell_j,u_j)\times(-w_j,0),
+\]
+respectively.  These source rectangles are open because they are products of
+open intervals, and the inequalities \(w_j>0\) are fields of
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\).  Their images under the
+open map \(A\) are therefore open, proving openness of \(T_j,T_j^+\), and
+\(T_j^-\).
+
+For connectedness, the middle-parameter interval \((\ell_j,u_j)\) is
+nonempty and connected: \(\ell_j<u_j\) follows by combining the lower
+parameter bound, the strict middle-interval inequality from
+\(\noderef{PolygonalArcCollarMiddleSegmentData}\), and the upper parameter
+bound in \(\noderef{PolygonalArcCollarSeparatedTubeData}\).  The intervals
+\((0,w_j)\) and \((-w_j,0)\) are connected because \(w_j>0\).  Hence the two
+source half-rectangles are connected products of connected intervals.  The
+coordinate map \(A\) is continuous, so its images \(T_j^+\) and \(T_j^-\) are
+connected.  Since \(j\) was arbitrary, all stated facts hold for every valid
+segment.
+\end{proof}
