@@ -3,9 +3,12 @@ import Tablet.PlaneFaceData
 import Tablet.DrawingFaceComponent
 import Tablet.ComplementComponent
 import Tablet.OrdinaryDrawingImage
+import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArc
 import Tablet.PolygonalArcCollar
 import Tablet.PolygonalSideStrips
+import Tablet.PlaneDrawingDartSectorCompatibility
+import Tablet.PlaneDrawingDartSectorData
 import Tablet.OrdinaryDrawingImageComplementOpen
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Mathlib.Combinatorics.SimpleGraph.Acyclic

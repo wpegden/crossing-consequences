@@ -15,124 +15,151 @@ the vertex placement of \(D\).  If \(a\) is an edge of \(G_{\rm del}\), then
 \(a\) is an edge of \(G\) and \(a\ne e\); draw \(a\) in \(D_{\rm del}\) by the
 same polygonal arc \(D(a)\).  This gives the asserted edge-arc comparison.
 
-We verify the ordinary-drawing fields from \(\noderef{OrdinaryPolygonalDrawing}\).
-Injectivity of the vertex placement is inherited because the placement has not
-changed.  The endpoint condition for a remaining edge is the endpoint
-condition of the same edge in \(D\).  No vertex lies in the relative interior
-of a remaining edge arc because this is true for every edge of \(D\).  If three
-remaining edge interiors met, if two remaining edge interiors met
-nontransversely, or if two remaining edge arcs shared a nondegenerate subarc,
-the same forbidden configuration would already occur in \(D\).  Thus all local
-ordinary-drawing conditions are inherited by restriction.
+We verify the ordinary-drawing fields from
+\(\noderef{OrdinaryPolygonalDrawing}\).  Injectivity of the vertex placement
+is inherited because the placement has not changed.  The endpoint condition
+for a remaining edge is the endpoint condition of the same edge in \(D\).  No
+vertex lies in the relative interior of a remaining edge arc because this is
+true for every edge of \(D\).  If three remaining edge interiors met, if two
+remaining edge interiors met nontransversely, or if two remaining edge arcs
+shared a nondegenerate subarc, the same forbidden configuration would already
+occur in \(D\).  The crossing set of \(D_{\rm del}\) is defined by the
+crossing-set specification for pairs of remaining edges, equivalently by
+filtering \(D.\operatorname{crossingSet}\) to those points with two remaining
+edge witnesses.  Indeed, a point with two such remaining-edge witnesses has
+the same two witnesses in \(D\), so it lies in \(D.\operatorname{crossingSet}\);
+conversely, a point of the filtered old crossing set comes with two
+non-\(e\) edge witnesses, and the same polygonal arcs give the corresponding
+witnesses in \(D_{\rm del}\).  The adjacent-edge crossing count is then
+defined as the cardinality of the specified adjacent-edge subfilter, so its
+required equality holds by definition.  Thus all ordinary-drawing conditions
+are inherited by restriction.
 
 The crossing set of \(D_{\rm del}\) is the subset of the crossing set of \(D\)
 coming from pairs of remaining edges.  More explicitly, the specification of
-the crossing set in \(\noderef{OrdinaryPolygonalDrawing}\) says that a point of
-\(D_{\rm del}.\operatorname{crossingSet}\) is witnessed by two distinct
+the crossing set in \(\noderef{OrdinaryPolygonalDrawing}\) says that a point
+of \(D_{\rm del}.\operatorname{crossingSet}\) is witnessed by two distinct
 remaining edges whose relative interiors contain that point.  The same two
 edges, viewed as edges of \(G\), witness membership in
 \(D.\operatorname{crossingSet}\).  Since \(D\) is crossing-free, the latter
 set is empty, and therefore \(D_{\rm del}\) is crossing-free.
 
-It remains to assemble face data for \(D_{\rm del}\).  Choose one orientation
-\(d\) of the deleted edge \(e\).  Apply
-\(\noderef{DeletedEdgeComplementComponents}\) to \(D\), \(A\), \(e\), the
-restricted drawing \(D_{\rm del}\), and this orientation.  The restriction
-hypotheses required there are exactly the same vertex-placement equality and
-edge-arc comparison just built into \(D_{\rm del}\).  The lemma supplies a
-finite new face type \(\operatorname{Face}_{\rm del}\), a map
+We now assemble the face data.  Choose endpoints \(u,v\) of the graph edge
+\(e\), and orient \(e\) as the dart \(d=(u,v)\); then the underlying unordered
+edge of \(d\) is \(e\).  Apply \(\noderef{DeletedEdgeComplementComponents}\) to
+\(D\), \(A\), \(e\), the restricted drawing \(D_{\rm del}\), and \(d\).  The
+restriction hypotheses required there are exactly the vertex-placement
+equality and edge-arc comparison just built into \(D_{\rm del}\).  The lemma
+supplies a finite type \(\operatorname{Face}_{\rm del}\), a function
 \[
   \operatorname{faceSet}_{\rm del}:
   \operatorname{Face}_{\rm del}\to\mathcal P(\mathbb R^2),
 \]
-and a quotient map from the old faces together with the deleted open arc to
-\(\operatorname{Face}_{\rm del}\).  Its conclusion says that these sets are
-exactly the connected components of
-\(\mathbb R^2\setminus |D_{\rm del}|\), that every component occurs uniquely,
-and that every point of the deleted complement belongs to a unique one of
-them.  We use these supplied objects as the
+and an auxiliary quotient map from the old faces together with the deleted
+open edge arc to \(\operatorname{Face}_{\rm del}\).  Its component conclusions
+say precisely that the sets \(\operatorname{faceSet}_{\rm del}(Q)\) are the
+connected components of
+\(\mathbb R^2\setminus |D_{\rm del}|\), that every such component occurs for a
+unique \(Q\), and that every point of the deleted complement belongs to a
+unique one of them.  We use these supplied objects for the
 \(\operatorname{Face}\), \(\operatorname{faceSet}\),
 \(\operatorname{face\_component}\), \(\operatorname{faces\_complete}\), and
 \(\operatorname{complement\_point\_face}\) fields of \(A_{\rm del}\).
 
-The dart, arc, side-strip, and left-face fields are inherited for all
-remaining darts.  A dart of \(G_{\rm del}\) is a dart of \(G\) whose underlying
-edge is not \(e\).  For such a dart, use the same underlying edge in \(G\), the
-same oriented polygonal arc, and the same side-strip data as in
-\(\noderef{PlaneFaceData}\).  The source, target, and carrier equalities are
-the old equalities, transported through the edge-arc comparison for
-\(D_{\rm del}\).  The side-strip data remains valid because
-\(\noderef{PolygonalSideStrips}\) is attached to the same oriented arc.  The
-old left strip is contained in an old face set; the quotient and membership
-formula supplied by \(\noderef{DeletedEdgeComplementComponents}\) place that
-old face set inside the corresponding new face set.  This gives the new
-\(\operatorname{leftFace}\) and the containment of the left side strip in its
-new face.
+It remains to fill the dart, side-strip, successor, local-sector, and degree
+fields of \(\noderef{PlaneFaceData}\).  Because \(D_{\rm del}\) is a
+crossing-free ordinary polygonal drawing, \(\noderef{PlaneDrawingDartSectorCompatibility}\)
+applied to \(G_{\rm del}\), \(D_{\rm del}\), and the crossing-free equality
+above gives local dart-sector data \(\mathcal B\) in the sense of
+\(\noderef{PlaneDrawingDartSectorData}\).  Copy from \(\mathcal B\) the
+underlying-edge map, oriented dart arcs, carrier and endpoint identities, left
+and right side strips, side-strip certificates, local radii, germ directions,
+radial germs, the local drawing identity in each disk, the clockwise-next
+permutations, the clockwise-turn functions, the global successor, the
+successor-sector certificates, and the vertex-sector coverage certificates.
+These fields have the same quantifiers and conclusions in
+\(\noderef{PlaneFaceData}\) as in \(\noderef{PlaneDrawingDartSectorData}\), so
+they may be copied verbatim.
 
-At a vertex not incident with \(e\), all incident darts are unchanged.  Use the
-same local disk radius, radial germs, nonzero germ directions, clockwise order,
-clockwise turn function, successor, and successor sectors as in
-\(\noderef{PlaneFaceData}\).  The local identity saying that the drawing in
-the disk is exactly the vertex point together with the incident radial germs is
-literally the old identity, because neither the vertex nor any incident edge
-has been removed.
+This use of \(\mathcal B\) is exactly what is needed at the endpoints of the
+deleted edge.  A dart of \(G_{\rm del}\) is a dart of \(G\) whose underlying edge is
+not \(e\), so at an endpoint of \(e\) the incident-germ subtype for
+\(G_{\rm del}\) is the old incident-germ subtype with the single deleted germ
+removed and with no new germ added.  The fields of \(\mathcal B\) are indexed
+by this surviving subtype.  Therefore
+\(\mathcal B.\operatorname{clockwiseNext}\) is already a permutation of the
+remaining germs; its first-after field says that, among all remaining
+competitors different from a given germ, the chosen successor has minimal
+positive clockwise turn; its turn fields give positivity, the one-full-turn
+upper bound, and the characterization of a full turn by equality; and its
+isolated-germ field says that the successor is fixed exactly when the
+remaining subtype has only that germ.  Thus deleting the one \(e\)-germ gives a
+valid new clockwise-next structure without requiring any deleted germ to remain
+as a competitor.
 
-At an endpoint of \(e\), shrink the old local disk if necessary and remove
-from the finite list of incident germs the single germ belonging to the
-deleted dart with that tail.  No new germ is introduced.  The remaining germs
-are pairwise disjoint away from the vertex and are still exactly the drawing
-inside the smaller disk, because the only removed part of the drawing in that
-disk is the deleted germ.  The new germ-direction and radial-germ fields are
-the old ones restricted to the remaining incident darts.  The equality with an
-open segment, the containment in the dart arc, and nonzero direction all follow
-from the corresponding old fields in \(\noderef{PlaneFaceData}\).
+The successor fields copied from \(\mathcal B\) also give the required
+enlarged sectors after deletion.  For each remaining dart \(a=(u,v)\), the global successor is
+obtained by applying the new local clockwise-next permutation at \(v\) to the
+reverse germ \(\bar a\).  If \(\bar a\) is the only remaining incident germ at
+\(v\), the single-incident field gives successor \(\bar a\).  In all cases
+the successor-sector field of \(\mathcal B\) supplies an open connected sector
+contained in the local disk around \(D_{\rm del}(v)\) and contained in
+\(\mathbb R^2\setminus |D_{\rm del}|\), disjoint from every remaining radial
+germ at \(v\), and meeting both the left side strip of \(a\) and the left side
+strip of its successor inside that disk.  If \(v\) is an endpoint of \(e\) and
+the deleted germ lay between two remaining germs in the old drawing, this field
+is the formal replacement for the intuitive enlarged sector swept across the
+missing germ; its containment is in the deleted complement, so the removed germ
+is not treated as an obstacle.
 
-The clockwise order at such an endpoint is the old finite cyclic order with
-the deleted germ omitted.  The new next-germ map sends a remaining germ to the
-first remaining germ encountered after it in the old clockwise order.  If it is
-the only remaining germ, it is fixed.  Otherwise the first-after property,
-positivity of turns, the upper bound by one full turn, and the characterization
-of a full turn are inherited from the old finite cyclic order by deleting one
-element: every remaining competitor is also an old competitor, and any old
-germs skipped by the new next-germ map are precisely the deleted germ.  Thus
-the \(\operatorname{clockwiseNext}\), \(\operatorname{clockwiseTurn}\), and
-single-incident clauses in \(A_{\rm del}\) are obtained from the corresponding
-clauses of \(A\).
+Likewise, the vertex-sector coverage field of \(\mathcal B\) handles all
+points in the punctured local complement of the deleted drawing.  Let \(v\) be the head of a
+remaining dart and let
+\[
+  y\in B(D_{\rm del}(v),\rho_v)\setminus\{D_{\rm del}(v)\},
+  \qquad y\notin |D_{\rm del}|.
+\]
+The coverage field gives a remaining incoming dart \(a\) with head \(v\) and a
+sector containing \(y\) that is open, connected, contained in the same local
+disk and in \(\mathbb R^2\setminus |D_{\rm del}|\), disjoint from every
+remaining radial germ at \(v\), and meeting the two left side strips attached
+to \(a\) and to its successor.  Thus points that used to lie on the deleted
+germ, as well as points that were already in old sectors adjacent to it, are
+covered by sectors for the remaining dart set.
 
-The global successor of a remaining dart is then defined from this new local
-clockwise-next map at its head, exactly as in \(\noderef{PlaneFaceData}\).  If
-the reverse germ is now the only remaining incident germ, the single-incident
-successor clause gives the reverse dart.  Otherwise, the successor sector is
-the open sector in the shrunken local disk between the reverse germ and the
-next remaining germ.  If the deleted germ is not between these two remaining
-germs in the old order, this is one of the old successor sectors.  If the
-deleted germ is between them, the new sector is the finite union of the old
-sectors swept across while passing over the deleted germ, together with the
-deleted radial-germ region itself.  Deleting \(e\) puts that radial-germ region
-in \(\mathbb R^2\setminus |D_{\rm del}|\), and the image identity from
-\(\noderef{DeletedEdgeComplementComponents}\) keeps every old sector in the
-new complement.  Hence the new sector is open, connected, contained in the
-local disk and in the deleted complement, disjoint from every remaining radial
-germ, and it meets the two left side strips required by the successor-sector
-field.
+We still have to define the new left-face map, since \(\mathcal B\) supplies
+local side strips but not indices in the particular finite face type supplied by
+\(\noderef{DeletedEdgeComplementComponents}\).  Fix a remaining dart \(a\).
+The field
+\(\operatorname{leftSide\_unique\_face\_component}\) of
+\(\noderef{PlaneDrawingDartSectorData}\) gives a unique drawing face component
+\(L_a\) of \(D_{\rm del}\) containing
+\(\mathcal B.\operatorname{leftSideStrip}(a)\).
+The \(\operatorname{faces\_complete}\) conclusion supplied by
+\(\noderef{DeletedEdgeComplementComponents}\) gives a unique index
+\(Q_a\in\operatorname{Face}_{\rm del}\) with
+\(\operatorname{faceSet}_{\rm del}(Q_a)=L_a\).  Define
+\[
+  A_{\rm del}.\operatorname{leftFace}(a)=Q_a .
+\]
+Since \(\mathcal B.\operatorname{leftSideStrip}(a)\subseteq L_a\) and
+\(L_a=\operatorname{faceSet}_{\rm del}(Q_a)\), the
+\(\operatorname{leftFace\_contains}\) field of
+\(\noderef{PlaneFaceData}\) follows.  Uniqueness in the component listing makes
+the definition independent of the representative of the component.
 
-The vertex-sector coverage field is checked in the same local cases.  Let
-\(y\) be a point of the punctured local complement of the deleted drawing near
-a non-isolated vertex.  If the vertex is not incident with \(e\), the old
-coverage field applies unchanged.  If the vertex is an endpoint of \(e\) and
-\(y\) was already outside the old drawing, the old coverage field places
-\(y\) in an old sector.  If that sector does not use the deleted germ, keep it.
-If it abuts the deleted germ, enlarge it across the deleted germ until the next
-remaining germ, as in the previous paragraph.  If \(y\) lies on the deleted
-germ itself, then \(y\) lies in exactly that enlarged sector.  In all cases the
-sector is contained in the deleted complement, meets the two appropriate side
-strips, and is disjoint from all remaining radial germs.
-
-Finally define the face degree of a new face to be the number of remaining
-darts whose new left face is that face.  The equality between this number and
-the cardinality of the corresponding subtype of darts is then true by
-definition.  Combining the face-component fields supplied by
-\(\noderef{DeletedEdgeComplementComponents}\) with the inherited and rebuilt
-dart, local-order, successor-sector, coverage, and degree fields gives the
-desired \(A_{\rm del}:\operatorname{PlaneFaceData}(G_{\rm del},D_{\rm del})\).
+Finally define the face degree of a new face \(Q\) to be the number of
+remaining darts whose new left face is \(Q\):
+\[
+  \deg_{\rm del}(Q)
+  =
+  \bigl|\{a:\text{\(a\) is a dart of \(G_{\rm del}\) and }
+       A_{\rm del}.\operatorname{leftFace}(a)=Q\}\bigr|.
+\]
+The required equality between the recorded degree and this cardinality is true
+by definition.  Combining the component fields supplied by
+\(\noderef{DeletedEdgeComplementComponents}\), the local dart-sector package
+supplied by \(\noderef{PlaneDrawingDartSectorCompatibility}\), the left-face
+assignment just described, and this degree definition gives the desired
+\(A_{\rm del}:\operatorname{PlaneFaceData}(G_{\rm del},D_{\rm del})\).
 \end{proof}
