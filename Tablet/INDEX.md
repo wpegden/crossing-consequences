@@ -182,7 +182,7 @@
 | PolygonalArcCollarLocalSideData | definition | definition | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData, PolygonalArcCollarVertexLocalPieceData |
 | PolygonalArcCollarLocalSideDataExists | lemma | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeDataExists, PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarSeparatedTubeDataExists, PolygonalArcCollarVertexLocalPieceDataExists |
 | PolygonalArcCollarLocalTopologyData | definition | definition | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarVertexLocalPieceData |
-| PolygonalArcCollarLocalTopologyDataExists | helper | proof | open | - | - | PolygonalArcCollarLocalTopologyData |
+| PolygonalArcCollarLocalTopologyDataExists | helper | proof | open | - | - | PolygonalArcCollarLocalTopologyData, PolygonalArcEndpointTaperedWedgeModel |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | definition | closed | - | - | PolygonalArcCollarMiddleSegmentData |
 | PolygonalArcCollarMiddleForbiddenMarginsExists | helper | proof | closed | - | Existence of middle forbidden margins | PolygonalArcCollarMiddleForbiddenMargins, PositiveSeparation |
 | PolygonalArcCollarMiddleSegmentData | definition | definition | closed | - | - | PolygonalArcCollarControlRadii |
@@ -201,6 +201,7 @@
 | PolygonalArcEndpointGluedTailSegmentLift | helper | proof | closed | - | Tail segments lift through an endpoint-glued head | PolygonalArcEndpointGluedVertices |
 | PolygonalArcEndpointGluedVertices | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcEndpointGluedVerticesBasic | lemma | proof | closed | - | - | PolygonalArcEndpointGluedVertices |
+| PolygonalArcEndpointTaperedWedgeModel | helper | proof | closed | - | - | Preamble |
 | PolygonalArcFinitePolygonalSet | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArc |
 | PolygonalArcFromCircularOrderedSamples | definition | definition | closed | - | - | CircularOrderedSamplesBasicChordControls, CircularOrderedSamplesNonadjacentChordInteriors |
 | PolygonalArcFromConcatenatedPieces | helper | proof | closed | - | Concatenating checked polygonal pieces | PolygonalArc |
@@ -350,4 +351,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 346 nodes | **Closed:** 305 | **Open:** 41
+**Total:** 347 nodes | **Closed:** 306 | **Open:** 41

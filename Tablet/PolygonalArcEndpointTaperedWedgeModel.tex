@@ -1,0 +1,59 @@
+\begin{helper}
+Fix positive real numbers \(a\) and \(K\).  In product coordinates
+\((x,y)\in \mathbb R^2\), let
+\[
+  C=\{(x,y):0<x<a,\ -Kx<y<Kx\},
+\]
+let
+\[
+  L=\{(x,y):0<x<a,\ 0<y<Kx\},\qquad
+  R=\{(x,y):0<x<a,\ -Kx<y<0\},
+\]
+and let
+\[
+  G=\{(x,0):0<x<a\}.
+\]
+Then \(C,L,R\) are open, \(L\) and \(R\) are connected and disjoint, the
+origin is not in \(C\), the germ \(G\) is contained in \(C\), and
+\[
+  C\setminus G=L\cup R .
+\]
+\end{helper}
+\begin{proof}
+The inequalities defining \(C,L,R\) are finite systems of strict linear
+inequalities in the coordinates \(x\) and \(y\): \(0<x\), \(x<a\),
+\(-Kx<y\), \(y<Kx\), and, for the side pieces, \(y>0\) or \(y<0\).  Therefore
+each of \(C,L,R\) is open.
+
+The set \(L\) is the intersection of the four open half-planes
+\[
+  x>0,\qquad x<a,\qquad y>0,\qquad y-Kx<0.
+\]
+Each half-plane is convex because it is the inverse image of an interval under
+a linear functional, and finite intersections of convex sets are convex.  The
+point \((a/2,Ka/4)\) belongs to \(L\), since \(a>0\) and \(K>0\).  Hence \(L\)
+is a nonempty convex subset of \(\mathbb R^2\), and so it is connected.  The
+same argument applies to \(R\): it is the intersection of
+\[
+  x>0,\qquad x<a,\qquad y+Kx>0,\qquad y<0,
+\]
+and it contains \((a/2,-Ka/4)\).  Thus \(R\) is connected.
+
+The sets \(L\) and \(R\) are disjoint because a point cannot have both
+\(y>0\) and \(y<0\).  The origin is not in \(C\), since points of \(C\) must
+have \(x>0\).  If \((x,0)\in G\), then \(0<x<a\); since \(K>0\), we have
+\(-Kx<0<Kx\), so \((x,0)\in C\).  Thus \(G\subset C\).
+
+It remains to prove the decomposition.  Let \((x,y)\in C\setminus G\).  From
+membership in \(C\) we know \(0<x<a\) and \(-Kx<y<Kx\).  Since the point is
+not in \(G\), its second coordinate is not zero.  Hence either \(y>0\) or
+\(y<0\).  In the first case the point lies in \(L\), and in the second case it
+lies in \(R\).  This proves \(C\setminus G\subseteq L\cup R\).
+
+Conversely, if a point lies in \(L\), then it satisfies \(0<x<a\), \(0<y\),
+and \(y<Kx\).  Because \(Kx>0\), it also satisfies \(-Kx<y\), so it lies in
+\(C\); and \(y>0\) keeps it out of \(G\).  Thus \(L\subseteq C\setminus G\).
+The argument for \(R\) is symmetric: \(0<x<a\), \(-Kx<y<0\), and \(Kx>0\)
+imply \(y<Kx\), so \(R\subseteq C\), while \(y<0\) keeps the point out of
+\(G\).  Therefore \(C\setminus G=L\cup R\).
+\end{proof}
