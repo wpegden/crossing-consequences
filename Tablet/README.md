@@ -243,7 +243,7 @@
 | PolygonalArcMiddleTubeWithoutRelativeInterior | proof | - | closed |
 | PolygonalArcOpenSegmentSubsetRelativeInterior | proof | - | closed |
 | PolygonalArcReverse | definition | - | closed |
-| PolygonalArcSideStripAssembly | proof | - | closed |
+| PolygonalArcSideStripAssembly | proof | - | open |
 | PolygonalArcSideStripRelativeInteriorCoverage | proof | - | closed |
 | PolygonalArcSideStripSetAlgebra | proof | - | closed |
 | PolygonalArcSideStripsAvoidCompact | proof | - | closed |
@@ -396,4 +396,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 356/391 closed
+**Summary:** 355/391 closed

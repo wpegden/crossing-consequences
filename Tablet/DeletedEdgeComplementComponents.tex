@@ -124,24 +124,55 @@ unintended breaks.
 It remains to check that the star piece attaches to exactly the two old side
 faces.  The side-strip data in \(\noderef{PlaneFaceData}\), together with
 \(\noderef{PolygonalSideStrips}\), gives a collar of the oriented arc \(d\)
-whose left strip is contained in \(A.\operatorname{faceSet}(F_L)\).  Applying
-the same data to \(d^{\rm symm}\) gives the opposite side, contained in
-\(A.\operatorname{faceSet}(F_R)\).  At an interior point of a straight segment
-of \(\gamma\), a sufficiently small rectangle from the collar is split by the
-arc into two open half-rectangles, one lying in the \(F_L\) side and one in
-the \(F_R\) side.  At an interior bend point, the bend sector in the collar
-joins the incoming and outgoing half-rectangles on the same side, so the left
-side remains attached to \(F_L\) and the right side remains attached to
-\(F_R\) through the bend.  Near the endpoints, the tapering endpoint wedges of
-the collar approach the endpoint but do not pass around it, so no third face is
-introduced at the endpoint.  Thus
+whose left strip is contained in \(A.\operatorname{faceSet}(F_L)\).  The
+side-attachment fields of \(\noderef{PolygonalSideStrips}\) say that every
+point of the relative interior of this dart arc lies in the closure of that
+left strip; since the left strip is contained in \(A.\operatorname{faceSet}
+(F_L)\), monotonicity of closure gives
+\[
+  \gamma^\circ\subseteq
+  \overline{A.\operatorname{faceSet}(F_L)} .
+\]
+Applying the same argument to \(d^{\rm symm}\) gives
+\[
+  \gamma^\circ\subseteq
+  \overline{A.\operatorname{faceSet}(F_R)} .
+\]
+The dart arc and the edge arc have the same carrier and the same two endpoint
+vertices, so their relative interiors agree.  Since each old face set is
+connected by \(\noderef{PlaneFaceData}\), the elementary connectedness fact
+that a connected set remains connected after adjoining points from its closure
+shows that
 \[
   A.\operatorname{faceSet}(F_L)\cup\gamma^\circ
   \quad\text{and}\quad
   A.\operatorname{faceSet}(F_R)\cup\gamma^\circ
 \]
-are connected subsets of the deleted complement, and no old face other than
-\(F_L\) or \(F_R\) locally meets \(\gamma^\circ\).
+are connected.  They are subsets of the deleted complement by the image
+identity above: old face points lie in \(\mathbb R^2\setminus |D|\), and
+\(\gamma^\circ\) is precisely the new part added to the complement after
+deleting \(e\).  The same local side-strip statement says that no old face
+other than \(F_L\) or \(F_R\) locally meets \(\gamma^\circ\).  More explicitly,
+let \(x\in\gamma^\circ\).  If \(x\) is in the middle of a listed straight
+subsegment, choose the product rectangle from the collar around \(x\), small
+enough to avoid the adjacent vertex collars.  Removing the arc cuts this
+rectangle into exactly its two open half-rectangles.  The half-rectangle on
+the left of the oriented dart lies in the recorded left strip and hence in
+\(A.\operatorname{faceSet}(F_L)\); the half-rectangle on the other side is,
+with the reversed dart orientation, the corresponding recorded left side for
+\(d^{\rm symm}\) and hence lies in \(A.\operatorname{faceSet}(F_R)\).  If
+\(x\) is an interior bend, take the control disk small enough inside the
+vertex collar.  The two incident radial germs cut the disk into the two
+recorded open sectors, and the matching-overlap clauses in the side data place
+the incoming and outgoing half-rectangles on the same side in the same sector;
+there is no third sector in the disk.  If \(x\) lies in an endpoint germ, the
+endpoint collar is tapered: its two wedges approach the deleted edge from the
+two sides but do not join around the endpoint, and the endpoint itself is not
+in \(\gamma^\circ\).  In each case a sufficiently small neighborhood of \(x\)
+inside the old complement is contained in the union of the two old faces
+\(F_L\) and \(F_R\), with the arc itself as the deleted middle set.  Thus a
+path crossing the deleted edge at \(x\) can enter or leave only these two old
+faces.
 
 Now follow an auxiliary path inside \(Q\).  Consecutive old-face vertices in
 \(\Lambda\) can only be connected through \(\ast\), and the preceding paragraph

@@ -17,5 +17,9 @@ structure PolygonalSideStrips (γ : PolygonalArc) where
   left_disjoint_arc : Disjoint leftStrip γ.carrier
   right_disjoint_arc : Disjoint rightStrip γ.carrier
   side_strips_disjoint : Disjoint leftStrip rightStrip
+  relativeInterior_subset_closure_left :
+    γ.relativeInterior ⊆ closure leftStrip
+  relativeInterior_subset_closure_right :
+    γ.relativeInterior ⊆ closure rightStrip
   collar_without_arc :
     collar \ γ.relativeInterior = leftStrip ∪ rightStrip

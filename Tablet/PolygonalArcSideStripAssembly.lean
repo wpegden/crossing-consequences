@@ -305,6 +305,10 @@ lemma PolygonalArcSideStripAssembly (γ : PolygonalArc) {η : ℝ}
         exact hset.2.1
       side_strips_disjoint := by
         exact hset.2.2.1
+      relativeInterior_subset_closure_left := by
+        sorry
+      relativeInterior_subset_closure_right := by
+        sorry
       collar_without_arc := by
         exact hset.2.2.2 },
     ?_, ?_, ?_, ?_⟩
