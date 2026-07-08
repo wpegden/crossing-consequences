@@ -104,6 +104,46 @@ because adjacent pieces overlap in the intended annular part of a control disk,
 or both meet the same bend sector, and the endpoint wedges overlap the first
 and last half-rectangles.
 
+We now check the two closure fields required of this particular
+\(\noderef{PolygonalSideStrips}\) object, before passing to the global regions.
+Fix \(x\in\gamma.relativeInterior\).  The construction covers the relative
+interior of \(\gamma\) by the same local pieces used to define
+\(C_\gamma\), so \(x\) has one of the following local descriptions.  If \(x\)
+lies over the middle part of a directed straight subsegment, choose a unit
+tangent \(t\) in the orientation of the subsegment and let \(n\) be the
+left-pointing unit normal.  Since the rectangle around the middle piece is
+open and has positive width, for all sufficiently small \(\delta>0\) the
+points \(x+\delta n\) and \(x-\delta n\) lie respectively in the left and
+right open half-rectangles assigned to that subsegment.  These two families of
+points converge to \(x\), so \(x\in\overline{L_\gamma}\cap
+\overline{R_\gamma}\) in this case.  If \(x\) lies on an endpoint-adjacent
+open germ inside one of the punctured tapered endpoint wedges, use the
+coordinates in which the germ is the positive \(x\)-axis.  Writing
+\(x=(a,0)\) with \(0<a<r\), choose a sequence
+\(\delta_k>0\) with \(\delta_k\to0\) and
+\(\delta_k<\varepsilon a\).  Then \((a,\delta_k)\) and
+\((a,-\delta_k)\) lie in the two side wedges of the taper, one assigned to
+\(L_\gamma\) and the other to \(R_\gamma\), and both sequences converge to
+\(x\).  Thus such a germ point is also in the closures of both side strips.
+Finally suppose that \(x\) lies in an internal bend disk.  If \(x\) is on one
+of the two incident open radial germs, take the same small normal offsets into
+the two sectors of the disk cut out by the incident germs; the offsets remain
+inside the corresponding left and right bend sectors and converge to \(x\).
+If \(x\) is the bend vertex itself, take points on short radial segments in
+the interiors of the left and right bend sectors, tending to the vertex.  The
+two sectors are open and nonempty, so these points lie respectively in
+\(L_\gamma\) and \(R_\gamma\) and converge to \(x\).  Points lying in the
+overlap annuli between a middle rectangle and an adjacent bend disk or endpoint
+taper are covered by either of the compatible local descriptions above,
+because the overlaps were chosen inside the same labelled side.  Hence every
+point of \(\gamma.relativeInterior\) belongs to both
+\(\overline{L_\gamma}\) and \(\overline{R_\gamma}\); equivalently,
+\[
+  \gamma.relativeInterior\subseteq \overline{L_\gamma}
+  \quad\text{and}\quad
+  \gamma.relativeInterior\subseteq \overline{R_\gamma}.
+\]
+
 Moreover,
 \[
   C_\gamma\setminus \gamma.relativeInterior = L_\gamma\cup R_\gamma .
