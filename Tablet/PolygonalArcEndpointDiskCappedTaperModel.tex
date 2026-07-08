@@ -1,0 +1,82 @@
+\begin{helper}
+Let \(a>0\) and \(K>0\).  In Euclidean coordinates
+\((x,y)\in\mathbb R^2\), define
+\[
+  C=\{(x,y):0<x,\ x^2+y^2<a^2,\ -Kx<y<Kx\},
+\]
+\[
+  L=\{(x,y):0<x,\ x^2+y^2<a^2,\ 0<y<Kx\},
+  \qquad
+  R=\{(x,y):0<x,\ x^2+y^2<a^2,\ -Kx<y<0\},
+\]
+and
+\[
+  G=\{(x,0):0<x<a\}.
+\]
+Then \(C,L,R\) are open, \(L\) and \(R\) are connected, \(L\) and \(R\)
+are disjoint, the origin is not in \(C\), \(G\subset C\), and
+\[
+  C\setminus G=L\cup R .
+\]
+\end{helper}
+\begin{proof}
+The coordinate functions \((x,y)\mapsto x\) and \((x,y)\mapsto y\) are
+continuous, hence so are \(x^2+y^2\), \(-Kx-y\), and \(y-Kx\).  Therefore
+each of \(C,L,R\) is an intersection of finitely many inverse images of open
+intervals under continuous functions, so each is open.
+
+We next prove connectedness.  The disk inequality \(x^2+y^2<a^2\) is the
+Euclidean open ball \(B(0,a)\).  This ball is convex.  The inequalities
+\(x>0\), \(y>0\), \(y-Kx<0\), \(-Kx-y<0\), and \(y<0\) define open
+half-planes, hence convex sets.  Thus
+\[
+  L=B(0,a)\cap\{x>0\}\cap\{y>0\}\cap\{y-Kx<0\}
+\]
+is convex, and
+\[
+  R=B(0,a)\cap\{x>0\}\cap\{-Kx-y<0\}\cap\{y<0\}
+\]
+is convex.
+
+It remains only to note that these two convex sets are nonempty.  Put
+\[
+  y_0=\frac{Ka}{4(K+1)}.
+\]
+Since \(a>0\) and \(K>0\), we have \(0<y_0\),
+\[
+  y_0<\frac a4,\qquad y_0<K\frac a2 .
+\]
+The point \((a/2,y_0)\) lies in \(L\): its first coordinate is positive,
+its second coordinate is positive, the inequality \(y_0<K(a/2)\) gives the
+upper wedge bound, and
+\[
+  (a/2)^2+y_0^2 < (a/2)^2+(a/4)^2 < a^2 .
+\]
+Similarly \((a/2,-y_0)\) lies in \(R\).  Consequently \(L\) and \(R\) are
+nonempty convex subsets of Euclidean space, and therefore connected.
+
+The sets \(L\) and \(R\) are disjoint because a point cannot satisfy both
+\(y>0\) and \(y<0\).  The origin is not in \(C\), since every point of \(C\)
+has \(x>0\).  If \((x,0)\in G\), then \(0<x<a\).  Hence
+\[
+  x^2+0^2<a^2
+\]
+and, because \(K>0\), also \(-Kx<0<Kx\).  Thus \((x,0)\in C\), proving
+\(G\subset C\).
+
+Finally let \((x,y)\in C\setminus G\).  From membership in \(C\) we know
+\(0<x\), \(x^2+y^2<a^2\), and \(-Kx<y<Kx\).  The disk inequality and
+\(x>0\) imply \(x<a\), since \(x^2<a^2\) and \(a>0\).  If \(y=0\), then the
+point is in \(G\), contradicting membership in \(C\setminus G\).  Hence
+either \(y>0\) or \(y<0\).  In the first case the point lies in \(L\); in the
+second case it lies in \(R\).  Therefore \(C\setminus G\subseteq L\cup R\).
+
+Conversely, if a point lies in \(L\), then it satisfies all defining
+inequalities of \(C\), because \(y>0\) and \(Kx>0\) imply \(-Kx<y\); it is
+not in \(G\), because \(y>0\).  Hence \(L\subseteq C\setminus G\).  The same
+argument for \(R\) uses \(y<0\) and \(Kx>0\) to get \(y<Kx\), while \(y<0\)
+keeps the point out of \(G\).  Thus \(R\subseteq C\setminus G\), and
+\[
+  C\setminus G=L\cup R .
+\]
+\end{proof}

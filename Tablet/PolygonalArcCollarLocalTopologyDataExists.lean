@@ -1,5 +1,6 @@
 import Tablet.PolygonalArcInteriorTwoRaySectorModel
 import Tablet.PolygonalArcEndpointTaperedWedgeModel
+import Tablet.PolygonalArcEndpointDiskCappedTaperModel
 import Tablet.PolygonalArcCollarLocalTopologyData
 
 open Classical

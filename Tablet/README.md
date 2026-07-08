@@ -197,6 +197,7 @@
 | PolygonalArcCollarVertexLocalPieceData | definition | - | closed |
 | PolygonalArcCollarVertexLocalPieceDataExists | proof | - | closed |
 | PolygonalArcCompactAvoidanceScale | proof | Compact avoidance scale for polygonal arc carriers | closed |
+| PolygonalArcEndpointDiskCappedTaperModel | proof | - | closed |
 | PolygonalArcEndpointGluedSegmentCertificates | proof | Segment certificates for endpoint-glued polygonal arcs | closed |
 | PolygonalArcEndpointGluedSegmentOccurrence | proof | Occurrence index for endpoint-glued segments | closed |
 | PolygonalArcEndpointGluedSegmentTransfer | proof | Segment transfer for endpoint-glued pieces | closed |
@@ -353,4 +354,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 307/348 closed
+**Summary:** 308/349 closed
