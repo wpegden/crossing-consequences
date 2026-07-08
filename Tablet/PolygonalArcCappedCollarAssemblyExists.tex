@@ -10,115 +10,183 @@ inside the initial, respectively terminal, endpoint ball and outside
 \(\mathrm{PolygonalArcTerminalEndpointCone}(\gamma,r_1,K_1)\).
 \end{helper}
 \begin{proof}
-Write the vertices of \(\gamma\) in their original listed order.  No listed
-vertex is deleted; redundant collinear subdivision vertices are treated as
-ordinary control-disk vertices, exactly as in the local-side construction for
-\(\noderef{PolygonalArcSideStripAssembly}\).
+Work with the original listed vertices of \(\gamma\); no cleaned or shortened
+vertex list is introduced.  The endpoint-isolation hypothesis
+\(\noderef{PolygonalArcEndpointIsolation}\) says that the closed source ball
+meets \(\gamma.carrier\) only on the first listed segment, the closed target
+ball meets \(\gamma.carrier\) only on the last listed segment, and
+\(r_0,r_1\) are strictly shorter than the corresponding endpoint segment
+lengths.
 
-The endpoint-isolation hypothesis \(\noderef{PolygonalArcEndpointIsolation}\)
-is used throughout this proof.  It says not merely that \(r_0,r_1\) are
-shorter than the adjacent selected segments, but also that the closed source
-ball meets \(\gamma.carrier\) only in the first listed segment and the closed
-target ball meets \(\gamma.carrier\) only in the last listed segment.  This is
-the condition that prevents later pieces of the same polygonal arc from
-entering the endpoint balls.
+First choose control radii directly.  For each listed vertex \(p_i\), form a
+finite list of positive upper bounds as follows.
 
-Choose the control radii by the same finite-minimum construction as
-\(\noderef{PolygonalArcCollarControlRadiiExistsBelow}\), but include the
-following additional positive upper bounds.  At the source and target take the
-source and target radii below \(r_0\) and \(r_1\).  For every other listed
-vertex \(p_i\), the endpoint-isolation condition and nodupness in
-\(\noderef{PolygonalArc}\) put \(p_i\) outside the relevant closed endpoint
-ball unless \(p_i\) is on the corresponding incident endpoint segment.  Taking
-finite positive distances from those vertices to the endpoint closed balls and
-shrinking the corresponding control radii keeps all non-endpoint control
-disks out of the wrong endpoint ball.  These extra inequalities are compatible
-with the fields of \(\noderef{PolygonalArcCollarControlRadii}\), because only
-finitely many positive upper bounds are being added to the existing
-finite-minimum choice.
+Include \(\eta/2\).  For every other listed vertex \(p_k\), include
+\(\operatorname{dist}(p_i,p_k)/3\), which is positive because the vertex list
+is nodup by \(\noderef{PolygonalArc}\).  For every listed segment
+\([p_j,p_{j+1}]\) not incident with \(p_i\), apply
+\(\noderef{PolygonalArcVertexNonincidentSegmentSeparation}\) and include half
+of the resulting positive separation.  For every adjacent listed segment
+incident with \(p_i\), include one third of that segment length; this segment
+length is positive because its two endpoints are distinct listed vertices.
+For \(i=0\), also include \(r_0/2\); for the target index \(i=m\), also
+include \(r_1/2\).
 
-Using these radii, apply
-\(\noderef{PolygonalArcCollarMiddleSegmentDataExists}\).  This gives the
-middle subsegment data of \(\noderef{PolygonalArcCollarMiddleSegmentData}\):
-on each listed segment, the two endpoint intervals cut off by the adjacent
-control radii are removed, leaving a nonempty compact subsegment of the listed
-segment lying in the \(\eta\)-neighborhood of \(\gamma.carrier\).  Then apply
-\(\noderef{PolygonalArcCollarMiddleForbiddenMarginsExists}\) to obtain the
-middle forbidden margins for these middle segments.
+Now add the endpoint-ball bounds.  If \(i\ne0\), then
+\(p_i\notin\overline B(\gamma.source,r_0)\).  For \(i=1\), this follows from
+the strict inequality
+\(r_0<\operatorname{dist}(p_0,p_1)\) in
+\(\noderef{PolygonalArcEndpointIsolation}\).  For \(i>1\), if \(p_i\) were in
+the closed source ball, then the source carrier-isolation field of
+\(\noderef{PolygonalArcEndpointIsolation}\) would put \(p_i\) on the first
+listed segment.  The segment-intersection and nonincident-vertex clauses of
+\(\noderef{PolygonalArc}\), together with nodupness, exclude that.  Therefore
+the singleton \(\{p_i\}\) and the compact closed source ball are disjoint; by
+\(\noderef{PositiveSeparation}\) they have a positive separation.  Include
+half of that separation in the upper-bound list for \(p_i\).  If \(i\) is not
+the target index, include the analogous half-separation from the compact
+closed target ball, using the target carrier-isolation field.
 
-Choose the compatible oriented tubes using the finite-width construction of
-\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\).  In the
-finite list of upper bounds for the first listed segment include \(K_0\), and
-in the finite list for the last listed segment include \(K_1\).  For every
-other middle segment, also include the positive distance from its middle
-subsegment to the source and target closed endpoint balls whenever that
-middle segment is not the corresponding endpoint segment.  Endpoint isolation
-and compactness of the middle subsegments make these distances positive.
-Choosing the half-widths below these additional bounds keeps every non-first
-middle tube out of \(B(\gamma.source,r_0)\) and every non-last middle tube out
-of \(B(\gamma.target,r_1)\).  The resulting compatible oriented tube data
-satisfies the fields of
-\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\), with initial cone
-bound on the first segment \(<K_0\) and terminal cone bound on the last segment
-\(<K_1\).
-
-Construct the vertex-local pieces and local side data using
-\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointCaps}\).  The
-source and target radius bounds built into the strengthened control-radius
-choice, together with the two endpoint cone bounds built into the compatible
-tube choice, are exactly its hypotheses.  Its conclusion gives endpoint
-vertex collars omitting the two endpoints and places their non-arc parts in
-the two prescribed endpoint cones.
-
-Finally apply the assembly theorem \(\noderef{PolygonalArcSideStripAssembly}\)
-to the control radii, middle segments, forbidden margins, oriented tubes,
-vertex-local pieces, and local side data just chosen.  Its statement gives
-side-strip data \(S\), identifies the collar as the union of the middle tubes
-and vertex collars, and gives the \(\eta\)-neighborhood bound
+Let \(\rho_i\) be half of the minimum of this finite nonempty list.  Then
+\(\rho_i>0\) and \(\rho_i<\eta\).  The pairwise vertex-distance bounds give
 \[
-  \forall z\in S.collar\;\exists p\in\gamma.carrier,\quad
-  \operatorname{dist}(z,p)<\eta .
+  \rho_i+\rho_k<\operatorname{dist}(p_i,p_k)
 \]
-The endpoint omission follows from the endpoint part of the local side data.
-It remains to check the endpoint-cone containments for the assembled collar.
-We do the source; the target is identical.  Let
+for \(i\ne k\), so the closed control disks at distinct vertices are disjoint
+by the triangle inequality.  The adjacent segment-length bounds give
+\[
+  \rho_j+\rho_{j+1}<\operatorname{dist}(p_j,p_{j+1})
+\]
+for every listed segment.  The nonincident vertex-segment separation bounds
+make the closed disk at \(p_i\) disjoint from every nonincident listed
+segment.  Thus these radii satisfy every field of
+\(\noderef{PolygonalArcCollarControlRadii}\).  The endpoint-ball bounds also
+give
+\[
+  \rho_0<r_0,\quad \rho_m<r_1,
+\]
+every non-source control disk is disjoint from \(B(\gamma.source,r_0)\), and
+every non-target control disk is disjoint from \(B(\gamma.target,r_1)\).
+
+Apply \(\noderef{PolygonalArcCollarMiddleSegmentDataExists}\) to these control
+radii, and then apply
+\(\noderef{PolygonalArcCollarMiddleForbiddenMarginsExists}\).  We obtain the
+middle subsegments and middle forbidden margins for the fixed original listed
+segments.
+
+Next apply the strengthened
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\) with
+the endpoint-isolating radii \(r_0,r_1\) and aperture caps \(K_0,K_1\).  It
+returns compatible oriented tube data such that the initial cone bound on the
+first listed segment is \(<K_0\), the terminal cone bound on the last listed
+segment is \(<K_1\), every non-first tube is disjoint from
+\(B(\gamma.source,r_0)\), and every non-last tube is disjoint from
+\(B(\gamma.target,r_1)\).
+
+Now apply
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointCaps}\).  Its
+hypotheses are precisely the source and target control-radius bounds, the two
+endpoint cone-bound inequalities, and the non-endpoint control-disk
+disjointness just arranged.  We get vertex-local pieces and local side data.
+At the source and target, the local-side conclusion gives
+\[
+  \text{source vertex collar}\setminus\gamma.relativeInterior
+    \subseteq \mathrm{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0)
+\]
+and
+\[
+  \text{target vertex collar}\setminus\gamma.relativeInterior
+    \subseteq \mathrm{PolygonalArcTerminalEndpointCone}(\gamma,r_1,K_1).
+\]
+It also says that every non-source vertex collar is disjoint from
+\(B(\gamma.source,r_0)\), and every non-target vertex collar is disjoint from
+\(B(\gamma.target,r_1)\).
+
+Finally apply \(\noderef{PolygonalArcSideStripAssembly}\) to the fixed control
+radii, middle segments, forbidden margins, compatible oriented tubes,
+vertex-local pieces, and local side data.  It produces side-strip data \(S\),
+identifies
+\[
+  S.collar=
+  \Big(\bigcup_j \text{tube}_j\Big)\cup
+  \Big(\bigcup_i \text{vertexCollar}_i\Big),
+\]
+and gives the asserted \(\eta\)-neighborhood estimate for every point of
+\(S.collar\).
+
+The two endpoints are not in \(S.collar\).  Indeed, \(\gamma.source\) and
+\(\gamma.target\) belong to \(\gamma.carrier\) by the carrier description in
+\(\noderef{PolygonalArc}\), but neither endpoint belongs to
+\(\gamma.relativeInterior\).  If an endpoint lay in \(S.collar\), the
+collar-without-arc field of \(\noderef{PolygonalSideStrips}\) would place
+it in \(S.leftStrip\cup S.rightStrip\).  Both side strips are disjoint from
+\(\gamma.carrier\), contradiction.
+
+It remains to prove the source cone containment; the target proof is the same
+with the terminal definitions.  Let
 \[
   z\in (S.collar\cap B(\gamma.source,r_0))\setminus\gamma.relativeInterior .
 \]
-By the collar identity from \(\noderef{PolygonalArcSideStripAssembly}\), \(z\)
-lies either in a vertex collar or in a middle tube.  The extra control-radius
-bounds above exclude every vertex collar except the source vertex collar from
-the source ball; if a non-source vertex collar could meet the source ball,
-then its underlying control disk would meet the source ball, contradicting the
-chosen distance bound.  For the source vertex collar itself,
-\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointCaps}\) puts
-\(z\), outside \(\gamma.relativeInterior\), in
-\(\mathrm{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0)\).
+Using the collar identity from \(\noderef{PolygonalArcSideStripAssembly}\),
+there are two cases.
 
-If \(z\) lies in a middle tube, the extra half-width bounds exclude every tube
-except the first one from the source ball.  Thus \(z\) lies in the tube around
-the first listed segment.  The part of that tube on the center line is exactly
-the selected relative-interior segment and has been removed by the condition
-\(z\notin\gamma.relativeInterior\).  Therefore \(z\) lies in one of the two
-signed halves of the first tube.  In product coordinates it has the form
+First suppose \(z\) lies in a vertex collar.  If this is not the source vertex
+collar, the non-source vertex-collar disjointness from
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointCaps}\) contradicts
+\(z\in B(\gamma.source,r_0)\).  Hence \(z\) is in the source vertex collar,
+and the source endpoint-cone containment from that same node gives
 \[
-  \gamma.source+t d+s n,\qquad t>0,\quad s\ne0,
+  z\in\mathrm{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0).
 \]
-where \(d\) is the first segment direction, \(n\) is the positive quarter-turn
-normal, and \(z\in B(\gamma.source,r_0)\).  The ball condition gives the
-disk-cap inequality in the definition
-\(\noderef{PolygonalArcInitialEndpointCone}\).  The compatible-tube
-half-width inequality
-\[
-  w_0 < \kappa^{\rm init}_0\,\ell_0
-\]
-from \(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\), together
-with \(t>\ell_0\) and \(\kappa^{\rm init}_0<K_0\), gives
-\(|s|<K_0 t\).  Hence \(z\) lies in
-\(\mathrm{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0)\).
 
-The terminal endpoint proof uses the last tube, the terminal cone bound, and
-\(\noderef{PolygonalArcTerminalEndpointCone}\).  Thus the assembled \(S\) has
-the endpoint omissions, endpoint-cone containments, and
-\(\eta\)-neighborhood property asserted in the statement.
+Second suppose \(z\) lies in a middle tube.  If the tube is not the first
+listed tube, the non-first tube disjointness supplied by
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\)
+contradicts \(z\in B(\gamma.source,r_0)\).  Thus \(z\) lies in the first tube.
+Write the first segment direction as \(d=p_1-p_0\), its normal as
+\(n=\operatorname{PlanarRot90}(d)\), and write the tube point in product
+coordinates:
+\[
+  z=p_0+t d+s n,\qquad
+  t\in(\mathrm{lower}_0,\mathrm{upper}_0),\quad |s|<w_0 .
+\]
+The lower parameter is positive.  If \(s=0\), then \(z\) is on the open
+middle subsegment of the first listed segment and hence lies in
+\(\gamma.relativeInterior\), contradicting the assumption on \(z\).  Thus
+\(s\ne0\).  The half-width field of
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\) gives
+\[
+  w_0<\kappa^{init}_0\,\mathrm{lower}_0,
+\]
+where \(\kappa^{init}_0<K_0\) is the initial cone bound on the first segment.
+Since \(t>\mathrm{lower}_0>0\), we get
+\[
+  |s|<w_0<\kappa^{init}_0\,\mathrm{lower}_0
+     <K_0 t .
+\]
+The ball condition \(z\in B(p_0,r_0)\), together with orthogonality and equal
+norm of \(d\) and \(n\), gives
+\[
+  t^2+s^2<(r_0/\operatorname{dist}(p_0,p_1))^2 .
+\]
+Thus the source coordinates of \(z\) satisfy
+\[
+  0<t,\qquad
+  t^2+s^2<(r_0/\operatorname{dist}(p_0,p_1))^2,\qquad
+  -K_0t<s<K_0t,
+\]
+which are exactly the defining inequalities of
+\(\noderef{PolygonalArcInitialEndpointCone}\).  Hence \(z\) lies in the
+initial endpoint cone.
+
+For the target containment, one uses the last tube, the non-last tube
+exclusion, the target vertex-collar exclusion, the terminal half-width
+inequality
+\[
+  w_{last}<\kappa^{term}_{last}(1-\mathrm{upper}_{last}),
+\]
+and the definition \(\noderef{PolygonalArcTerminalEndpointCone}\) in the
+reversed last-segment chart.  This proves the terminal endpoint-cone
+containment.  Together with the endpoint omission and the
+\(\eta\)-neighborhood estimate, these are all conclusions of the theorem.
 \end{proof}

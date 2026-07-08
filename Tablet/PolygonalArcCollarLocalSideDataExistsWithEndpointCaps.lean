@@ -5,6 +5,10 @@ import Tablet.PolygonalArcCollarVertexLocalPieceDataExists
 import Tablet.PolygonalArcEndpointDiskCappedTaperChartTransport
 import Tablet.PolygonalArcInitialEndpointDiskCappedTaperSideLabelling
 import Tablet.PolygonalArcInitialEndpointCone
+import Tablet.PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting
+import Tablet.PolygonalArcInteriorOutgoingFrameSignedHalfTubeSectorRouting
+import Tablet.PolygonalArcInteriorTwoRaySectorChartTransport
+import Tablet.PolygonalArcOpenSegmentSubsetRelativeInterior
 import Tablet.PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling
 import Tablet.PolygonalArcTerminalEndpointCone
 
@@ -45,6 +49,14 @@ lemma PolygonalArcCollarLocalSideDataExistsWithEndpointCaps (γ : PolygonalArc)
               controlRadii.radius ⟨itarget, htarget⟩ < r₁ →
                 compatibleTubes.initialConeBound 0 hfirst < K₀ →
                   compatibleTubes.terminalConeBound jlast hlast < K₁ →
+                    (∀ i : Fin γ.vertices.length, i.1 ≠ 0 →
+                      Disjoint
+                        (Metric.ball γ.vertices[i.1] (controlRadii.radius i))
+                        (Metric.ball γ.source r₀)) →
+                      (∀ i : Fin γ.vertices.length, i.1 + 1 ≠ γ.vertices.length →
+                        Disjoint
+                          (Metric.ball γ.vertices[i.1] (controlRadii.radius i))
+                          (Metric.ball γ.target r₁)) →
                     ∃ vertexLocalPieces :
                         PolygonalArcCollarVertexLocalPieceData γ controlRadii
                           middleSegments forbiddenMargins
@@ -60,7 +72,14 @@ lemma PolygonalArcCollarLocalSideDataExistsWithEndpointCaps (γ : PolygonalArc)
                               PolygonalArcInitialEndpointCone γ r₀ K₀) ∧
                               (localSideData.vertexCollar ⟨itarget, htarget⟩ \
                                   γ.relativeInterior ⊆
-                                PolygonalArcTerminalEndpointCone γ r₁ K₁) := by
+                                PolygonalArcTerminalEndpointCone γ r₁ K₁) ∧
+                                (∀ i : Fin γ.vertices.length, i.1 ≠ 0 →
+                                  Disjoint (localSideData.vertexCollar i)
+                                    (Metric.ball γ.source r₀)) ∧
+                                  (∀ i : Fin γ.vertices.length,
+                                    i.1 + 1 ≠ γ.vertices.length →
+                                      Disjoint (localSideData.vertexCollar i)
+                                        (Metric.ball γ.target r₁)) := by
 -- BODY
   intro hr₀ hr₁ hK₀ hK₁
   sorry

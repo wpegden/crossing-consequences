@@ -2,43 +2,154 @@
 Suppose compatible oriented tube data for a polygonal arc \(\gamma\) has
 initial and terminal endpoint cone bounds below prescribed positive constants
 \(K_0,K_1\), and suppose the source and target control radii are below
-prescribed positive radii \(r_0,r_1\).  Then one can choose vertex-local pieces
-and local side data so that the source and target vertex collars omit their
-endpoints, and their non-arc parts are contained in
+prescribed positive radii \(r_0,r_1\).  Assume also that every non-source
+control disk is disjoint from \(B(\gamma.source,r_0)\) and every non-target
+control disk is disjoint from \(B(\gamma.target,r_1)\).  Then one can choose
+vertex-local pieces and local side data so that the source and target vertex
+collars omit their endpoints, their non-arc parts are contained in
 \(\mathrm{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0)\) and
-\(\mathrm{PolygonalArcTerminalEndpointCone}(\gamma,r_1,K_1)\), respectively.
+\(\mathrm{PolygonalArcTerminalEndpointCone}(\gamma,r_1,K_1)\), respectively,
+and the non-source, respectively non-target, vertex collars are disjoint from
+the corresponding endpoint balls.
 \end{helper}
 \begin{proof}
-Use \(\noderef{PolygonalArcCollarVertexLocalPieceDataExists}\) with the
-separated tube data underlying the given compatible oriented tube data.  This
-gives the endpoint disks, endpoint pieces, and the attachment pieces for the
-middle half-tubes.
+Let \(T\) be the separated tube data underlying the given compatible oriented
+tube data.  Apply
+\(\noderef{PolygonalArcCollarVertexLocalPieceDataExists}\) to \(T\).  This
+produces vertex disks, endpoint pieces, and the incoming and outgoing
+attachment pieces for the fixed tubes.  Its vertex-disk field says
+\[
+  V_i=B(\gamma.vertices_i,\rho_i),
+\]
+where \(\rho_i\) is the already fixed control radius at \(i\).
 
-Now apply \(\noderef{PolygonalArcCollarLocalTopologyDataExists}\) to the same
-compatible tube data and vertex-local pieces.  At the source, the local
-topology construction uses the disk-capped taper transported by the first
-listed segment.  The source control radius is \(<r_0\), and the compatible
-initial cone bound on the first segment is \(<K_0\).  Therefore the chart
-transport statement \(\noderef{PolygonalArcEndpointDiskCappedTaperChartTransport}\)
-and the side labelling statement
-\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\) put every
-source endpoint-collar point outside \(\gamma.relativeInterior\) into
-\(\mathrm{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0)\).  The same
-transport statement also shows that the endpoint itself is omitted, because
-the taper has positive forward coordinate.
+We now define the local collars and side pieces for these fixed data.  At an
+interior listed vertex, the collar is the whole vertex disk \(V_i\).  The two
+side pieces are the two sectors of \(V_i\setminus\gamma.relativeInterior\)
+given by the transported two-ray sector model
+\(\noderef{PolygonalArcInteriorTwoRaySectorChartTransport}\).  The incoming
+and outgoing signed half-tubes are routed into those two sectors by
+\(\noderef{PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting}\) and
+\(\noderef{PolygonalArcInteriorOutgoingFrameSignedHalfTubeSectorRouting}\);
+the hypotheses needed by those routing nodes are precisely the compatible-tube
+cone-disjointness fields of
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).
 
-The target endpoint is identical, using the reversed last-segment chart,
-\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\), and
-\(\noderef{PolygonalArcTerminalEndpointCone}\).  The target control radius is
-\(<r_1\), and the compatible terminal cone bound on the last segment is
-\(<K_1\), so the target non-arc collar lies in the prescribed terminal cone
-and the target endpoint is omitted.
+At the source, let \(p_0=\gamma.source\), let \(p_1\) be the second listed
+vertex, and write \(d=p_1-p_0\).  Use the coordinate chart
+\[
+  (x,y)\longmapsto p_0+x d+y\,\operatorname{PlanarRot90}(d).
+\]
+Let
+\[
+  a_0=\rho_0/\operatorname{dist}(p_0,p_1),\qquad
+  \kappa_0=\text{the initial cone bound of the compatible data on the first
+  segment}.
+\]
+The source collar is the chart image of the disk-capped taper
+\[
+  C_0=\{(x,y):0<x,\ x^2+y^2<a_0^2,\ -\kappa_0x<y<\kappa_0x\}.
+\]
+The left and right source side pieces are the corresponding subsets with
+\(y>0\) and \(y<0\).  The statement
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\), which
+is the chart-transported form of
+\(\noderef{PolygonalArcEndpointDiskCappedTaperChartTransport}\), gives all
+local facts needed for this source model: the collar is open, the two side
+pieces are open and connected, the endpoint \(p_0\) is not in the collar, the
+axis germ is contained in the collar, and
+\[
+  C_0\setminus\{y=0\}=C_0^+\cup C_0^- .
+\]
+It also routes the intersections of the fixed signed half-tubes with the
+source collar into the correct source side pieces.
 
-Finally, the local side data is obtained from the local topology data by the
-sector-routing construction in \(\noderef{PolygonalArcCollarLocalSideDataExists}\):
-interior listed vertices use the two-sector model, while the endpoint
-containments just proved are preserved because the source and target local
-side pieces are subsets of the corresponding endpoint vertex collars.  Hence
-the produced local side data has the asserted endpoint omissions and
-endpoint-cone containments.
+The source cone containment follows directly from the inequalities.  A point
+of the source collar outside \(\gamma.relativeInterior\) is not on the
+transported axis germ: the axis germ is an open subsegment of the first listed
+segment and is contained in \(\gamma.relativeInterior\) by
+\(\noderef{PolygonalArcOpenSegmentSubsetRelativeInterior}\).  Thus in source
+coordinates the point has \(0<x\), \(x^2+y^2<a_0^2\), and
+\(-\kappa_0x<y<\kappa_0x\).  The radius hypothesis \(\rho_0<r_0\) gives
+\[
+  x^2+y^2<a_0^2=(\rho_0/\operatorname{dist}(p_0,p_1))^2
+    <(r_0/\operatorname{dist}(p_0,p_1))^2,
+\]
+and the cone-bound hypothesis \(\kappa_0<K_0\) gives
+\[
+  -K_0x<y<K_0x .
+\]
+These are exactly the defining inequalities of
+\(\noderef{PolygonalArcInitialEndpointCone}\).  Hence the source collar
+outside \(\gamma.relativeInterior\) is contained in
+\(\mathrm{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0)\).
+
+At the target, repeat the same construction using the reversed last-segment
+chart based at \(\gamma.target\), the target control radius \(\rho_m\), and
+the terminal cone bound on the last segment.  The statement
+\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\) gives
+the target analogue of all source local facts, and the inequalities
+\(\rho_m<r_1\) and \(\kappa_m<K_1\) give the containment in
+\(\noderef{PolygonalArcTerminalEndpointCone}\).  The target endpoint is
+omitted for the same reason as the source: every taper point has positive
+forward coordinate in the target chart.
+
+Collecting the interior, source, and target collars gives local topology data
+for the fixed compatible tubes and the fixed vertex-local pieces.  The
+construction just described verifies the fields listed in
+\(\noderef{PolygonalArcCollarLocalTopologyData}\): openness, connectedness of
+the two side pieces, disjointness from the carrier off the axis, the germ
+inclusions, the half-tube attachment inclusions, and the identity
+\[
+  \text{vertex collar}\setminus\gamma.relativeInterior
+    =\text{left side piece}\cup\text{right side piece}.
+\]
+We now check the extra fields required by
+\(\noderef{PolygonalArcCollarLocalSideData}\).  A point of a left or right
+half-tube has product coordinates
+\[
+  \operatorname{lineMap}(p_j,p_{j+1})(t)+s\,n_j
+\]
+with \(s>0\), respectively \(s<0\).  Such a point is not on its own listed
+segment, because the segment has normal coordinate \(0\) and the frame
+\((p_{j+1}-p_j,\operatorname{PlanarRot90}(p_{j+1}-p_j))\) has unique
+coordinates.  It is not on a previous or next adjacent listed segment by the
+initial and terminal signed-cone disjointness fields of
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).  It is not on any
+nonadjacent listed segment by the separated-tube disjointness fields of the
+underlying oriented separated tube data.  Since
+\(\noderef{PolygonalArc}\) writes the carrier as the union of all listed
+segments, each left half and each right half is disjoint from
+\(\gamma.carrier\).
+
+The left-half/right-half disjointness fields are checked similarly.  On the
+same listed segment, the two halves have normal coordinates of opposite signs,
+so they cannot meet.  On nonadjacent listed segments, the underlying separated
+tube data makes the full tubes disjoint, hence their halves are disjoint.  On
+successive listed segments, the positive-negative and negative-positive cone
+disjointness fields of
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\) exclude the two
+possible adjacent meetings.  These three cases cover all pairs of half-tubes.
+Together with the local topology fields already verified, this supplies every
+field of \(\noderef{PolygonalArcCollarLocalSideData}\) for the fixed oriented
+tube data.
+
+Finally consider the added endpoint-ball disjointness conclusions.  If
+\(i\ne0\), then the \(i\)-th vertex collar is contained in the \(i\)-th vertex
+disk by \(\noderef{PolygonalArcCollarLocalTopologyData}\), and that disk is
+the open control disk \(B(\gamma.vertices_i,\rho_i)\) by
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\).  The assumed
+non-source control-disk disjointness therefore gives
+\[
+  \text{vertexCollar}_i\cap B(\gamma.source,r_0)=\varnothing .
+\]
+The target statement is identical: for \(i\) not the target index, the
+vertex-collar-subset-vertex-disk field and the assumed non-target
+control-disk disjointness give
+\[
+  \text{vertexCollar}_i\cap B(\gamma.target,r_1)=\varnothing .
+\]
+Thus the produced vertex-local pieces and local side data satisfy every
+asserted endpoint omission, endpoint-cone containment, and non-endpoint
+vertex-collar separation property.
 \end{proof}

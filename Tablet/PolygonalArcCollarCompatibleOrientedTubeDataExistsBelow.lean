@@ -2,6 +2,8 @@ import Mathlib.Tactic
 import Tablet.PlanarRot90ConeAvoidsRay
 import Tablet.PlanarRot90SameSideConesDisjoint
 import Tablet.PolygonalArcCollarCompatibleOrientedTubeDataExists
+import Tablet.PolygonalArcEndpointIsolation
+import Tablet.PositiveSeparation
 
 open Classical
 noncomputable section
@@ -12,8 +14,9 @@ lemma PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow (γ : PolygonalArc
     (middleSegments : PolygonalArcCollarMiddleSegmentData γ controlRadii)
     (forbiddenMargins :
       PolygonalArcCollarMiddleForbiddenMargins γ controlRadii middleSegments)
-    (K₀ K₁ : ℝ) :
-    0 < K₀ →
+    (r₀ r₁ K₀ K₁ : ℝ) :
+    PolygonalArcEndpointIsolation γ r₀ r₁ →
+      0 < K₀ →
       0 < K₁ →
         let hfirst : 0 + 1 < γ.vertices.length := by
           have hlen := γ.length_ge_two
@@ -27,7 +30,17 @@ lemma PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow (γ : PolygonalArc
           PolygonalArcCollarCompatibleOrientedTubeData γ controlRadii
             middleSegments forbiddenMargins,
           compatibleTubes.initialConeBound 0 hfirst < K₀ ∧
-            compatibleTubes.terminalConeBound jlast hlast < K₁ := by
+            compatibleTubes.terminalConeBound jlast hlast < K₁ ∧
+              (∀ (j : ℕ) (hj : j + 1 < γ.vertices.length), j ≠ 0 →
+                Disjoint
+                  (compatibleTubes.orientedTubes.toPolygonalArcCollarSeparatedTubeData.tube
+                    j hj)
+                  (Metric.ball γ.source r₀)) ∧
+                (∀ (j : ℕ) (hj : j + 1 < γ.vertices.length), j ≠ jlast →
+                  Disjoint
+                    (compatibleTubes.orientedTubes.toPolygonalArcCollarSeparatedTubeData.tube
+                      j hj)
+                    (Metric.ball γ.target r₁)) := by
 -- BODY
-  intro hK₀ hK₁
+  intro hIso hK₀ hK₁
   sorry

@@ -3,38 +3,59 @@ Every polygonal arc \(\gamma\) admits endpoint-isolating radii \(r_0,r_1\).
 \end{helper}
 \begin{proof}
 Let the listed vertices of \(\gamma\) be \(p_0,\ldots,p_m\), with
-\(p_0=\gamma.source\) and \(p_m=\gamma.target\).  By
-\(\noderef{PolygonalArc}\), the list has length at least two and is nodup, so
-the first segment length \(\operatorname{dist}(p_0,p_1)\), the last segment
-length \(\operatorname{dist}(p_m,p_{m-1})\), and the endpoint distance
-\(\operatorname{dist}(p_0,p_m)\) are all positive.
+\(p_0=\gamma.source\) and \(p_m=\gamma.target\).  Since
+\(\noderef{PolygonalArc}\) gives \(m\ge 1\), the first listed segment
+\([p_0,p_1]\) and the last listed segment \([p_{m-1},p_m]\) exist.
 
-At the source \(p_0\), every listed segment other than the first is disjoint
-from \(p_0\).  For nonadjacent segments this is one of the segment-disjointness
-clauses in \(\noderef{PolygonalArc}\); for later adjacent segments it follows
-from nodupness of the vertex list and the nonincident-vertex avoidance clause.
-There are finitely many such compact segments, and \(p_0\) is disjoint from
-each of them.  Applying \(\noderef{PositiveSeparation}\) to the compact
-singleton \(\{p_0\}\) and each non-first segment, and taking the finite
-minimum of the resulting positive distances, gives a positive number
-\(\rho_0\) such that
+Apply \(\noderef{PolygonalArcCollarControlRadiiExists}\) at any positive
+scale, say scale \(1\).  We get positive control radii
+\(\rho_i\) at all listed vertices.  Put
 \[
-  \overline B(p_0,\rho_0)\cap\gamma.carrier
-  \subseteq [p_0,p_1].
+  r_0=\rho_0,\qquad r_1=\rho_m .
 \]
-Shrink \(\rho_0\), if necessary, so that it is also smaller than
-\(\operatorname{dist}(p_0,p_1)\) and smaller than one third of
-\(\operatorname{dist}(p_0,p_m)\).
+The positivity fields of \(\noderef{PolygonalArcCollarControlRadii}\) give
+\(r_0>0\) and \(r_1>0\).
 
-The same argument at the target gives \(\rho_1>0\) such that
+The adjacent-radius field applied to the first listed segment gives
 \[
-  \overline B(p_m,\rho_1)\cap\gamma.carrier
-  \subseteq [p_m,p_{m-1}],
+  \rho_0+\rho_1<\operatorname{dist}(p_0,p_1).
 \]
-with \(\rho_1<\operatorname{dist}(p_m,p_{m-1})\) and
-\(\rho_1<\operatorname{dist}(p_0,p_m)/3\).  The two closed endpoint balls are
-then disjoint by the triangle inequality, because the sum of their radii is
-strictly smaller than \(\operatorname{dist}(p_0,p_m)\).  Thus
-\(r_0=\rho_0\) and \(r_1=\rho_1\) satisfy every field of
-\(\noderef{PolygonalArcEndpointIsolation}\).
+Because \(\rho_1>0\), this implies
+\(r_0<\operatorname{dist}(p_0,p_1)\), which is the initial endpoint segment
+length.  Applying the same adjacent-radius field to the last listed segment
+gives
+\[
+  \rho_{m-1}+\rho_m<\operatorname{dist}(p_{m-1},p_m),
+\]
+and \(\rho_{m-1}>0\) gives
+\(r_1<\operatorname{dist}(p_m,p_{m-1})\).
+
+The control disks at distinct listed vertices are pairwise disjoint by
+\(\noderef{PolygonalArcCollarControlRadii}\).  The source and target are
+distinct listed vertices because the vertex list is nodup and has length at
+least two, so
+\[
+  \overline B(\gamma.source,r_0)\cap
+  \overline B(\gamma.target,r_1)=\varnothing .
+\]
+
+It remains to check the two carrier-intersection inclusions.  Let
+\(z\in \overline B(\gamma.source,r_0)\cap\gamma.carrier\).  By the carrier
+description in \(\noderef{PolygonalArc}\), \(z\) lies on some listed segment
+\([p_j,p_{j+1}]\).  If \(j=0\), then \(z\in[p_0,p_1]\), which is the desired
+initial segment.  If \(j\ne0\), then the source index \(0\) is incident with
+neither endpoint \(j\) nor \(j+1\) of that segment.  The
+nonincident-segment-disjointness field of
+\(\noderef{PolygonalArcCollarControlRadii}\) says that the closed control disk
+at \(p_0\) is disjoint from \([p_j,p_{j+1}]\), contradicting the two
+memberships of \(z\).  Hence only the first listed segment can occur.
+
+The target argument is identical.  If
+\(z\in \overline B(\gamma.target,r_1)\cap\gamma.carrier\), write \(z\) on a
+listed segment \([p_j,p_{j+1}]\).  When \(j=m-1\), segment symmetry gives
+\(z\in[p_m,p_{m-1}]\).  When \(j\ne m-1\), the target index \(m\) is incident
+with neither endpoint of \([p_j,p_{j+1}]\); otherwise \(j=m-1\).  The same
+nonincident-segment-disjointness field excludes this case.  Therefore the
+target closed ball meets the carrier only in the terminal segment.  These are
+exactly the fields of \(\noderef{PolygonalArcEndpointIsolation}\).
 \end{proof}

@@ -24,6 +24,7 @@ import Tablet.PolygonalArcVertexNonincidentSegmentSeparation
 import Tablet.PlanarRot90ConeAvoidsRay
 import Tablet.PlanarRot90SameSideConesDisjoint
 import Tablet.PolygonalSideStrips
+import Tablet.PositiveSeparation
 
 open Classical
 noncomputable section

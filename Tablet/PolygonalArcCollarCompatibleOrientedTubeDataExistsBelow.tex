@@ -1,33 +1,155 @@
 \begin{helper}
 Let \(\gamma\) be a polygonal arc, and suppose the control radii, middle
-segments, and middle forbidden margins have been fixed.  For any
-\(K_0,K_1>0\), there is compatible oriented tube data whose initial cone bound
-on the first listed segment is \(<K_0\) and whose terminal cone bound on the
-last listed segment is \(<K_1\).
+segments, and middle forbidden margins have been fixed.  Let \(r_0,r_1\) be
+endpoint-isolating radii for \(\gamma\).  For any \(K_0,K_1>0\), there is
+compatible oriented tube data whose initial cone bound on the first listed
+segment is \(<K_0\), whose terminal cone bound on the last listed segment is
+\(<K_1\), whose non-first tubes are disjoint from
+\(B(\gamma.source,r_0)\), and whose non-last tubes are disjoint from
+\(B(\gamma.target,r_1)\).
 \end{helper}
 \begin{proof}
-The construction is the finite-width compatible-tube construction with two
-extra endpoint upper bounds.  For every valid listed segment, use the positive
-quarter-turn normal.  At each interior listed vertex, the two incident listed
-rays are distinct by \(\noderef{PolygonalArc}\).  The one-ray cone avoidance
-node \(\noderef{PlanarRot90ConeAvoidsRay}\) gives positive cone bounds making
-signed cones avoid the adjacent listed segment, and
-\(\noderef{PlanarRot90SameSideConesDisjoint}\) gives positive bounds making
-the successive positive and negative cones disjoint.  These are finitely many
-positive bounds.
+We construct the data directly, using the same listed vertices of
+\(\gamma\).  For a listed segment \(j\), let
+\[
+  \ell_j=\operatorname{dist}(\gamma.vertices_j,\gamma.vertices_{j+1}).
+\]
+The adjacent-radius field in \(\noderef{PolygonalArcCollarControlRadii}\)
+implies \(\ell_j>0\).  Put the lower and upper middle parameters equal to the
+usual cut parameters, slightly enlarged away from the endpoints, exactly as in
+\(\noderef{PolygonalArcCollarMiddleSegmentData}\): the lower parameter is
+positive, the upper parameter is \(<1\), and the middle subsegment lies in the
+listed segment.
 
-Add \(K_0\) to the finite list of upper bounds for the initial cone at the
-first listed segment, and add \(K_1\) to the finite list of upper bounds for
-the terminal cone at the last listed segment.  Choose all cone constants
-positive and below their corresponding finite minima.  Then all signed-cone
-disjointness fields in
-\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\) hold, and the two
-endpoint cone constants satisfy the asserted inequalities.
+For every listed segment use the positive quarter-turn normal
+\[
+  n_j=\operatorname{PlanarRot90}(\gamma.vertices_{j+1}-\gamma.vertices_j).
+\]
+At an interior listed vertex, the previous and next outward directions are not
+the same positive ray by \(\noderef{PolygonalArc}\), since otherwise the two
+incident listed segments would share more than the common endpoint.  Therefore
+\(\noderef{PlanarRot90ConeAvoidsRay}\) gives a positive initial cone bound
+which makes the signed cone at the beginning of segment \(j\) avoid the
+previous listed segment, and it gives a positive terminal cone bound which
+makes the signed cone at the end of segment \(j\) avoid the next listed
+segment.  Likewise \(\noderef{PlanarRot90SameSideConesDisjoint}\) gives
+positive bounds making the two successive signed cones at an interior vertex
+disjoint on the positive/negative side and on the negative/positive side.
 
-Finally choose each tube half-width below the finitely many positive bounds
-required by the already chosen cone constants, the middle forbidden margins,
-and the away-from-adjacent-segment separations.  This gives the oriented
-separated tube fields and the cone-width inequalities in
-\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).  Therefore the
-resulting compatible oriented tube data has the required endpoint bounds.
+Now add the prescribed endpoint caps to these finite lists of positive cone
+upper bounds.  For the initial cone of the first listed segment include
+\(K_0\), and for the terminal cone of the last listed segment include \(K_1\).
+For indices to which a condition does not apply, use the harmless positive
+bound \(1\); this handles the empty endpoint families uniformly.  Taking half
+of the finite minimum of the applicable positive bounds gives positive cone
+constants.  Thus every cone-disjointness field required by
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\) holds, and the
+first initial cone constant is \(<K_0\) while the last terminal cone constant
+is \(<K_1\).
+
+It remains to choose the tube half-widths.  First record the ordinary positive
+separations.  The centerline portions which must stay away from adjacent
+segments are the compact closed images used in the away fields: for example,
+the initial-away portion of segment \(j\) starts at the positive left cut
+parameter and ends at the far endpoint, while the terminal-away portion ends
+at the right cut parameter \(<1\).  The successive-away case uses the
+terminal-away portion of one segment and the initial-away portion of the next.
+These compact centerline portions and the adjacent listed segments they avoid
+are disjoint by the segment-intersection clauses of \(\noderef{PolygonalArc}\)
+and by the strict endpoint cut parameters in
+\(\noderef{PolygonalArcCollarMiddleSegmentData}\).  Applying
+\(\noderef{PositiveSeparation}\) gives positive away-separation numbers for
+the initial, terminal, and successive centerline cases.  These are the
+away-separation fields of
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).
+
+Second, record the endpoint-ball separations required by the present
+strengthening.  These separations are taken from the actual tube centerline
+intervals, not merely from the originally cut middle subsegments.  For segment
+\(j\), the tube centerline is the compact image
+\[
+  M_j=\operatorname{lineMap}(\gamma.vertices_j,\gamma.vertices_{j+1})
+        ([\mathrm{lower}_j,\mathrm{upper}_j]).
+\]
+The construction above chose \(0<\mathrm{lower}_j\) and
+\(\mathrm{upper}_j<1\), so \(M_j\) is contained in the relative interior of
+the listed segment \([p_j,p_{j+1}]\).  If \(j\ne0\), then \(M_j\) is disjoint
+from the closed source ball \(\overline B(\gamma.source,r_0)\).  Indeed, a
+point of \(M_j\) lies in \(\gamma.carrier\).  If it also lay in the closed
+source ball, the endpoint-isolation hypothesis
+\(\noderef{PolygonalArcEndpointIsolation}\) would put it on the first listed
+segment.  For \(j=1\), the first and second listed segments meet only at their
+common endpoint, and \(M_1\) omits that endpoint because
+\(\mathrm{lower}_1>0\); for \(j>1\), the segment-intersection field of
+\(\noderef{PolygonalArc}\) makes the intersection empty.  Hence the compact
+centerline \(M_j\) and the compact closed source ball are disjoint, so
+\(\noderef{PositiveSeparation}\) gives a positive distance
+\(\delta^{source}_j\) between them.  The target argument uses the compact
+centerline \(M_j\), the inequality \(\mathrm{upper}_j<1\), and the terminal
+endpoint-isolation field to get a positive distance \(\delta^{target}_j\)
+between every non-last tube centerline and
+\(\overline B(\gamma.target,r_1)\).
+
+Choose each half-width \(w_j>0\) below all of the following finitely many
+positive upper bounds: the ordinary \(\eta\)-neighborhood bound, the middle
+forbidden margin from
+\(\noderef{PolygonalArcCollarMiddleForbiddenMargins}\), the two cone-width
+bounds
+\[
+  w_j<\kappa^{init}_j\,\mathrm{lower}_j,\qquad
+  w_j<\kappa^{term}_j(1-\mathrm{upper}_j),
+\]
+the adjacent and successive away-separation bounds just described, and, when
+applicable, the endpoint-ball bounds
+\[
+  w_j\|n_j\|<\delta^{source}_j/2,\qquad
+  w_j\|n_j\|<\delta^{target}_j/2 .
+\]
+All listed bounds are positive, and there are only finitely many of them, so a
+strictly positive \(w_j\) exists for every listed segment.
+
+With these choices, the tube, left half, and right half are the product sets
+around \(M_j\) using normal \(n_j\) and half-width \(w_j\).  The fields of
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\) are then checked as
+follows.  Positivity of the cone bounds and half-widths was built into the
+finite minima.  The inequalities
+\[
+  w_j<\kappa^{init}_j\,\mathrm{lower}_j,\qquad
+  w_j<\kappa^{term}_j(1-\mathrm{upper}_j)
+\]
+are exactly the two cone-width fields.  The one-ray cone-avoidance bounds give
+the initial-cone/previous-segment and terminal-cone/next-segment disjointness
+fields, because every point in the relevant signed cone has the coordinate
+form appearing in \(\noderef{PlanarRot90ConeAvoidsRay}\).  The two
+same-side cone bounds give the successive positive-negative and
+negative-positive cone-disjointness fields through
+\(\noderef{PlanarRot90SameSideConesDisjoint}\).  The ordinary
+away-separation numbers, together with the bounds
+\[
+  w_j\|n_j\|<\delta/4
+\]
+and the triangle inequality, give the three centerline-away and
+half-width-away fields.  The forbidden-margin bounds give the separated-tube
+avoidance of the compact forbidden margins.  These verifications are exactly
+the clauses listed in
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).
+
+Finally, let \(j\ne0\) and suppose a point \(z\) of the \(j\)-th tube lay in
+\(B(\gamma.source,r_0)\).  Write
+\[
+  z=c+s n_j
+\]
+with \(c\in M_j\) and \(|s|<w_j\).  Since
+\(B(\gamma.source,r_0)\subseteq
+\overline B(\gamma.source,r_0)\), the source separation gives
+\(\delta^{source}_j\le \operatorname{dist}(c,z)\), while the width choice gives
+\[
+  \operatorname{dist}(c,z)\le |s|\,\|n_j\|
+    < w_j\|n_j\|<\delta^{source}_j/2,
+\]
+a contradiction.  Thus every non-first tube is disjoint from the source
+endpoint ball.  The target endpoint-ball disjointness is identical, using the
+\(\delta^{target}_j\) bounds and the condition \(j\ne\) the last segment.
+The constructed compatible tube data therefore satisfies all asserted
+properties.
 \end{proof}
