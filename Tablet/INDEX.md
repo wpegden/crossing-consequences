@@ -182,7 +182,7 @@
 | PolygonalArcCollarLocalSideData | definition | definition | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData, PolygonalArcCollarVertexLocalPieceData |
 | PolygonalArcCollarLocalSideDataExists | lemma | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeDataExists, PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarSeparatedTubeDataExists, PolygonalArcCollarVertexLocalPieceDataExists |
 | PolygonalArcCollarLocalTopologyData | definition | definition | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarVertexLocalPieceData |
-| PolygonalArcCollarLocalTopologyDataExists | helper | proof | open | - | - | PolygonalArcCollarLocalTopologyData, PolygonalArcEndpointDiskCappedTaperChartTransport, PolygonalArcEndpointDiskCappedTaperModel, PolygonalArcEndpointTaperedWedgeModel, PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening, PolygonalArcInitialEndpointDiskCappedTaperSideLabelling, PolygonalArcInteriorIncomingFramePositiveHalfTubeSectorRouting, PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting, PolygonalArcInteriorOutgoingFrameSignedHalfTubeSectorRouting, PolygonalArcInteriorTwoRaySectorChartTransport, PolygonalArcInteriorTwoRaySectorModel, PolygonalArcInteriorTwoRaySectorOrientationChoice, PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening, PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling |
+| PolygonalArcCollarLocalTopologyDataExists | helper | proof | open | - | - | PolygonalArcCollarLocalTopologyData, PolygonalArcEndpointDiskCappedTaperChartTransport, PolygonalArcEndpointDiskCappedTaperModel, PolygonalArcEndpointTaperedWedgeModel, PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening, PolygonalArcInitialEndpointDiskCappedTaperSideLabelling, PolygonalArcInteriorIncomingFramePositiveHalfTubeSectorRouting, PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting, PolygonalArcInteriorOutgoingFrameSignedHalfTubeSectorRouting, PolygonalArcInteriorTwoRaySectorChartTransport, PolygonalArcInteriorTwoRaySectorModel, PolygonalArcInteriorTwoRaySectorOrientationChoice, PolygonalArcInteriorVertexMemRelativeInterior, PolygonalArcOpenSegmentSubsetRelativeInterior, PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening, PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | definition | closed | - | - | PolygonalArcCollarMiddleSegmentData |
 | PolygonalArcCollarMiddleForbiddenMarginsExists | helper | proof | closed | - | Existence of middle forbidden margins | PolygonalArcCollarMiddleForbiddenMargins, PositiveSeparation |
 | PolygonalArcCollarMiddleSegmentData | definition | definition | closed | - | - | PolygonalArcCollarControlRadii |
@@ -216,6 +216,8 @@
 | PolygonalArcInteriorTwoRaySectorChartTransport | helper | proof | closed | - | Transported interior two-ray sector | PlanarRot90CoefficientUniqueness, PolygonalArcInteriorTwoRaySectorModel, PolygonalArcInteriorTwoRaySectorOrientationChoice |
 | PolygonalArcInteriorTwoRaySectorModel | helper | proof | closed | - | Coordinate two-ray sector model | Preamble |
 | PolygonalArcInteriorTwoRaySectorOrientationChoice | helper | proof | closed | - | Two-ray orientation choice | PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90Orthogonal |
+| PolygonalArcInteriorVertexMemRelativeInterior | helper | proof | closed | - | - | PolygonalArc |
+| PolygonalArcOpenSegmentSubsetRelativeInterior | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcSideStripAssembly | helper | proof | open | - | - | PolygonalArcCollarLocalSideData, PolygonalSideStrips |
 | PolygonalArcSideStripsAvoidCompact | lemma | proof | closed | - | - | PolygonalArcCollarControlRadiiExists, PolygonalArcCollarLocalSideDataExists, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCollarMiddleTubeDataExists, PolygonalArcCompactAvoidanceScale, PolygonalArcSideStripAssembly |
@@ -363,4 +365,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 359 nodes | **Closed:** 318 | **Open:** 41
+**Total:** 361 nodes | **Closed:** 320 | **Open:** 41

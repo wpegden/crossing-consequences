@@ -1,0 +1,29 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc with listed vertices
+\(p_0,\ldots,p_m\).  If \(i\) is a listed vertex index with
+\(0<i\) and \(i+1<m+1\), then
+\[
+  p_i\in\gamma.\operatorname{relativeInterior}.
+\]
+\end{helper}
+\begin{proof}
+The hypothesis \(i+1<m+1\) means that the segment
+\([p_i,p_{i+1}]\) is one of the listed segments.  Therefore the carrier
+formula in \(\noderef{PolygonalArc}\) puts \(p_i\) in
+\(\gamma.\operatorname{carrier}\), because \(p_i\) is the left endpoint of
+that closed segment.
+
+By the relative-interior formula in \(\noderef{PolygonalArc}\), it remains to
+show that \(p_i\) is neither the source nor the target.  The source is
+\(p_0\) by the head formula in \(\noderef{PolygonalArc}\).  If \(p_i\) were
+the source, then \(p_0=p_i\); since the listed vertices are noduplicate, the
+index-injectivity consequence of \(\noderef{PolygonalArc}\) would give
+\(0=i\), contradicting \(0<i\).
+
+Likewise, the target is the last listed vertex \(p_m\) by the last-vertex
+formula in \(\noderef{PolygonalArc}\).  If \(p_i\) were the target, then
+noduplicity of the listed vertices would give \(m=i\).  But the assumption
+that \(i+1\) is still a valid listed index says exactly that \(i<m\), a
+contradiction.  Hence \(p_i\) lies in the carrier and is neither endpoint, so
+it lies in \(\gamma.\operatorname{relativeInterior}\).
+\end{proof}

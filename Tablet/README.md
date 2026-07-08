@@ -218,6 +218,8 @@
 | PolygonalArcInteriorTwoRaySectorChartTransport | proof | Transported interior two-ray sector | closed |
 | PolygonalArcInteriorTwoRaySectorModel | proof | Coordinate two-ray sector model | closed |
 | PolygonalArcInteriorTwoRaySectorOrientationChoice | proof | Two-ray orientation choice | closed |
+| PolygonalArcInteriorVertexMemRelativeInterior | proof | - | closed |
+| PolygonalArcOpenSegmentSubsetRelativeInterior | proof | - | closed |
 | PolygonalArcReverse | definition | - | closed |
 | PolygonalArcSideStripAssembly | proof | - | open |
 | PolygonalArcSideStripsAvoidCompact | proof | - | closed |
@@ -364,4 +366,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 318/359 closed
+**Summary:** 320/361 closed
