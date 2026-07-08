@@ -1,0 +1,97 @@
+\begin{helper}[Transported interior two-ray sector]
+Let \(p\in\mathbb R^2\), let \(\rho>0\), and let \(u,v\in\mathbb R^2\) be
+nonzero directions such that \(v\) is not a positive scalar multiple of
+\(u\).  Then one can choose one of the two ordered frames \((u,v)\) or
+\((v,u)\).  Writing the second direction in the chosen frame as
+\[
+  \mathrm{other}=c\,\mathrm{base}+s\,\operatorname{rot}_{90}(\mathrm{base}),
+\]
+we have either \(s>0\), or \(s=0\) and \(c<0\).  Put
+\[
+  a=\rho/\|\mathrm{base}\|,\qquad
+  \Phi(x,y)=p+x\,\mathrm{base}
+      +y\,\operatorname{rot}_{90}(\mathrm{base}).
+\]
+Let \(C=B(0,a)\), let \(G_{\mathrm{base}}\) be the positive \(x\)-axis germ
+inside \(C\), let \(G_{\mathrm{other}}\) be the positive germ in direction
+\((c,s)\) inside \(C\), and define the coordinate sectors
+\[
+  L=\{(x,y)\in C:y>0,\ cy-sx<0\},
+  \qquad
+  R=\{(x,y)\in C:y<0\text{ or }cy-sx>0\}.
+\]
+Then \(a>0\), \(\Phi(C)=B(p,\rho)\), and \(\Phi(G_{\mathrm{base}})\) and
+\(\Phi(G_{\mathrm{other}})\) are exactly the two corresponding positive
+radial germs in \(B(p,\rho)\).  Moreover \(\Phi(L)\) and \(\Phi(R)\) are
+open connected disjoint subsets of the actual disk, both are disjoint from
+the two transported germs and from \(p\), and
+\[
+  B(p,\rho)\setminus
+    \bigl(\Phi(G_{\mathrm{base}})\cup\Phi(G_{\mathrm{other}})\cup\{p\}\bigr)
+  =
+  \Phi(L)\cup\Phi(R).
+\]
+\end{helper}
+\begin{proof}
+By the orientation-choice lemma \(\noderef{PolygonalArcInteriorTwoRaySectorOrientationChoice}\),
+either the \(u\)-frame writes \(v=c u+s\operatorname{rot}_{90}(u)\) with
+\(s>0\) or \(s=0,c<0\), or the swapped \(v\)-frame writes
+\(u=c'v+s'\operatorname{rot}_{90}(v)\) with \(s'>0\).  Choose the
+corresponding ordered pair \((\mathrm{base},\mathrm{other})\).  Since the
+base vector is nonzero, \(\|\mathrm{base}\|>0\), and therefore
+\(a=\rho/\|\mathrm{base}\|>0\).
+
+The coordinate sector facts are those of
+\(\noderef{PolygonalArcInteriorTwoRaySectorModel}\): for the chosen
+\((c,s)\), the coordinate ball \(C\) is split by the two deleted positive
+rays \(G_{\mathrm{base}}\) and \(G_{\mathrm{other}}\) into the two open
+connected sectors \(L\) and \(R\), the sectors are disjoint, and they avoid
+the deleted rays and the origin.
+
+It remains to transport this statement by \(\Phi\).  The vectors
+\(\mathrm{base}\) and \(\operatorname{rot}_{90}(\mathrm{base})\) are
+orthogonal by \(\noderef{PlanarRot90Orthogonal}\), and they have equal norm
+by \(\noderef{PlanarRot90Norm}\).  Hence
+\[
+ \|x\,\mathrm{base}+y\,\operatorname{rot}_{90}(\mathrm{base})\|^2
+ =(x^2+y^2)\|\mathrm{base}\|^2.
+\]
+Thus \(x^2+y^2<a^2\) is equivalent, after applying \(\Phi\), to being at
+distance \(<\rho\) from \(p\), so \(\Phi(C)=B(p,\rho)\).
+
+The map \(\Phi\) is a continuous affine bijection with continuous inverse.
+Injectivity follows from \(\noderef{PlanarRot90CoefficientUniqueness}\): if
+\(\Phi(x,y)=\Phi(x',y')\), then
+\[
+  0=(x-x')\,\mathrm{base}
+      +(y-y')\,\operatorname{rot}_{90}(\mathrm{base}),
+\]
+so both coefficients vanish.  Surjectivity onto the plane follows from
+\(\noderef{PlanarRot90Decomposition}\), which expands every vector
+\(q-p\) in the same frame.  More explicitly, define
+\[
+  \Psi(q)=\left(
+    \frac{\langle q-p,\mathrm{base}\rangle}{\|\mathrm{base}\|^2},
+    \frac{\langle q-p,\operatorname{rot}_{90}(\mathrm{base})\rangle}
+         {\|\mathrm{base}\|^2}\right).
+\]
+The formula is continuous in \(q\).  The coefficient uniqueness statement
+gives \(\Psi(\Phi(x,y))=(x,y)\), and the decomposition statement gives
+\(\Phi(\Psi(q))=q\).  Hence for every coordinate set \(S\),
+\(\Phi(S)=\Psi^{-1}(S)\).  Therefore the images of the open coordinate
+sets \(C,L,R\) are open.  Since \(\Phi\) is continuous, the images of the
+connected coordinate sectors \(L\) and \(R\) are connected.
+
+The positive \(x\)-axis germ transports to
+\(\{p+t\,\mathrm{base}:0<t,\ p+t\,\mathrm{base}\in B(p,\rho)\}\), and the
+\((c,s)\)-germ transports to
+\(\{p+t\,\mathrm{other}:0<t,\ p+t\,\mathrm{other}\in B(p,\rho)\}\), because
+\(\mathrm{other}=c\,\mathrm{base}+s\operatorname{rot}_{90}(\mathrm{base})\).
+Injectivity also transports disjointness from the coordinate sectors to their
+images and transports the coordinate identity
+\[
+  C\setminus(G_{\mathrm{base}}\cup G_{\mathrm{other}}\cup\{0\})=L\cup R
+\]
+to the displayed identity in \(B(p,\rho)\).  This proves all the asserted
+transported sector properties.
+\end{proof}

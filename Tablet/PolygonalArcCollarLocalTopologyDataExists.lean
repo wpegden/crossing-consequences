@@ -3,6 +3,7 @@ import Tablet.PolygonalArcEndpointTaperedWedgeModel
 import Tablet.PolygonalArcEndpointDiskCappedTaperModel
 import Tablet.PolygonalArcEndpointDiskCappedTaperChartTransport
 import Tablet.PolygonalArcInteriorTwoRaySectorOrientationChoice
+import Tablet.PolygonalArcInteriorTwoRaySectorChartTransport
 import Tablet.PolygonalArcCollarLocalTopologyData
 
 open Classical

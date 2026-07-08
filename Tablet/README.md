@@ -210,6 +210,7 @@
 | PolygonalArcFromCircularOrderedSamples | definition | - | closed |
 | PolygonalArcFromConcatenatedPieces | proof | Concatenating checked polygonal pieces | closed |
 | PolygonalArcFromEndpointGluedPieces | proof | Endpoint-glued polygonal arc from certified pieces | closed |
+| PolygonalArcInteriorTwoRaySectorChartTransport | proof | Transported interior two-ray sector | closed |
 | PolygonalArcInteriorTwoRaySectorModel | proof | Coordinate two-ray sector model | closed |
 | PolygonalArcInteriorTwoRaySectorOrientationChoice | proof | Two-ray orientation choice | closed |
 | PolygonalArcReverse | definition | - | closed |
@@ -356,4 +357,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 310/351 closed
+**Summary:** 311/352 closed
