@@ -211,6 +211,7 @@
 | PolygonalArcFromConcatenatedPieces | proof | Concatenating checked polygonal pieces | closed |
 | PolygonalArcFromEndpointGluedPieces | proof | Endpoint-glued polygonal arc from certified pieces | closed |
 | PolygonalArcInteriorTwoRaySectorModel | proof | Coordinate two-ray sector model | closed |
+| PolygonalArcInteriorTwoRaySectorOrientationChoice | proof | Two-ray orientation choice | closed |
 | PolygonalArcReverse | definition | - | closed |
 | PolygonalArcSideStripAssembly | proof | - | open |
 | PolygonalArcSideStripsAvoidCompact | proof | - | closed |
@@ -355,4 +356,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 309/350 closed
+**Summary:** 310/351 closed

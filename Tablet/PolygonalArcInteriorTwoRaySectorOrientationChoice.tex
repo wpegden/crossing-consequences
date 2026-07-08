@@ -1,0 +1,58 @@
+\begin{helper}[Two-ray orientation choice]
+Let \(u,v\in\mathbb R^2\) be nonzero vectors, and suppose that \(v\) is not
+a positive scalar multiple of \(u\).  Write
+\[
+  v=c\,u+s\,\operatorname{rot}_{90}(u)
+\]
+using the orthogonal frame \((u,\operatorname{rot}_{90}(u))\), with
+\[
+  c=\frac{\langle v,u\rangle}{\|u\|^2},\qquad
+  s=\frac{\langle v,\operatorname{rot}_{90}(u)\rangle}{\|u\|^2}.
+\]
+Then either this \(u\)-frame already has the second ray in the upper or
+straight-through-opposite position,
+\[
+  s>0\quad\text{or}\quad (s=0\text{ and }c<0),
+\]
+or, after swapping the two rays and writing
+\[
+  u=c'\,v+s'\,\operatorname{rot}_{90}(v),
+\]
+one has \(s'>0\).
+\end{helper}
+\begin{proof}
+The coefficient formula and decomposition of
+\(\noderef{PlanarRot90Decomposition}\) give
+\[
+  v=c\,u+s\,\operatorname{rot}_{90}(u)
+\]
+with the displayed values of \(c\) and \(s\).  If \(s>0\), the first
+alternative holds immediately.
+
+Suppose \(s=0\).  Then \(v=c\,u\).  Since \(v\ne0\) and \(u\ne0\), we have
+\(c\ne0\).  The hypothesis that \(v\) is not a positive scalar multiple of
+\(u\) rules out \(c>0\).  Therefore \(c<0\).  This is exactly the
+straight-through opposite-ray case in the first alternative.
+
+It remains to treat the case \(s<0\).  Decompose \(u\) in the frame
+\((v,\operatorname{rot}_{90}(v))\) using
+\(\noderef{PlanarRot90Decomposition}\):
+\[
+  u=c'v+s'\operatorname{rot}_{90}(v),\qquad
+  s'=\frac{\langle u,\operatorname{rot}_{90}(v)\rangle}{\|v\|^2}.
+\]
+By \(\noderef{PlanarRot90LinearCombination}\), applying \(\operatorname{rot}_{90}\)
+to \(v=c\,u+s\,\operatorname{rot}_{90}(u)\) gives
+\[
+  \operatorname{rot}_{90}(v)=-s\,u+c\,\operatorname{rot}_{90}(u).
+\]
+Taking the inner product with \(u\), and using
+\(\noderef{PlanarRot90Orthogonal}\), yields
+\[
+  \langle u,\operatorname{rot}_{90}(v)\rangle
+    =-s\,\|u\|^2.
+\]
+Because \(s<0\) and \(u\ne0\), the numerator \(-s\|u\|^2\) is positive; and
+because \(v\ne0\), the denominator \(\|v\|^2\) is positive.  Hence
+\(s'>0\), which is the swapped-frame alternative.
+\end{proof}
