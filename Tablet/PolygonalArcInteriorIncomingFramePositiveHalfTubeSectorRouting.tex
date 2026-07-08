@@ -1,0 +1,92 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc with collar control radii, middle segments,
+forbidden margins, and compatible oriented tube data.  Fix consecutive
+segments
+\([p_j,p_{j+1}]\) and \([p_{j+1},p_{j+2}]\).  Put
+\[
+  p=p_{j+1},\qquad u=p_j-p_{j+1}.
+\]
+Assume that, in the incoming outward frame, the outgoing direction satisfies
+\[
+  p_{j+2}-p_{j+1}
+    =c\,u+s\,\operatorname{rot}_{90}(u),
+  \qquad s>0\quad\text{or}\quad (s=0\text{ and }c<0).
+\]
+Let
+\[
+  \Phi(z)=p+z_0u+z_1\operatorname{rot}_{90}(u),
+  \qquad
+  C=B\!\left(0,\frac{r_{j+1}}{\|u\|}\right),
+\]
+and let
+\[
+  R=\{z\in C:\ z_1<0
+      \text{ or } c z_1-s z_0>0\}.
+\]
+Then the positive half-tube on the incoming segment and the positive
+half-tube on the outgoing segment, wherever they lie in \(\Phi(C)\), both
+lie in the transported sector \(\Phi(R)\):
+\[
+  S.\operatorname{leftHalf}_j\cap\Phi(C)\subseteq \Phi(R),
+  \qquad
+  S.\operatorname{leftHalf}_{j+1}\cap\Phi(C)\subseteq \Phi(R),
+\]
+where \(S\) is the separated-tube datum underlying the compatible oriented
+tubes.
+\end{helper}
+\begin{proof}
+The datum \(S\) is the separated-tube component of the compatible oriented
+tube data, as provided by
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).  The adjacent
+control radii are positive and have sum smaller than
+\(\operatorname{dist}(p_j,p_{j+1})\), by
+\(\noderef{PolygonalArcCollarControlRadii}\).  Hence \(u\ne0\).  Therefore
+the chart \(\Phi\) is injective: if \(\Phi(z)=\Phi(w)\), then
+\[
+  0=(z_0-w_0)u+(z_1-w_1)\operatorname{rot}_{90}(u),
+\]
+and \(\noderef{PlanarRot90CoefficientUniqueness}\) forces both coefficients
+to vanish.
+
+Let \(x\in S.\operatorname{leftHalf}_j\cap\Phi(C)\).  By the left-half
+formula in \(\noderef{PolygonalArcCollarSeparatedTubeData}\),
+\[
+  x=\operatorname{lineMap}(p_j,p_{j+1})(t)+r\,n_j
+\]
+with \(0<r\).  The compatible oriented-tube field
+\(\noderef{PolygonalArcCollarOrientedSeparatedTubeData}\) says
+\[
+  n_j=\operatorname{rot}_{90}(p_{j+1}-p_j)
+      =-\operatorname{rot}_{90}(u).
+\]
+Thus \(x=\Phi(1-t,-r)\).  Since \(x\in\Phi(C)\) and \(\Phi\) is injective,
+\((1-t,-r)\in C\).  Its second coordinate is negative, so
+\((1-t,-r)\in R\), and therefore \(x\in\Phi(R)\).
+
+Now let \(x\in S.\operatorname{leftHalf}_{j+1}\cap\Phi(C)\).  Again by
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\),
+\[
+  x=\operatorname{lineMap}(p_{j+1},p_{j+2})(t)+r\,n_{j+1}
+\]
+with \(0<r\).  The oriented normal is
+\[
+  n_{j+1}=\operatorname{rot}_{90}(p_{j+2}-p_{j+1}).
+\]
+Using the displayed decomposition of \(p_{j+2}-p_{j+1}\) and
+\(\noderef{PlanarRot90LinearCombination}\), we have
+\[
+  n_{j+1}=-s\,u+c\,\operatorname{rot}_{90}(u).
+\]
+Consequently
+\[
+  x=\Phi(t c-r s,\ t s+r c).
+\]
+As before, injectivity and \(x\in\Phi(C)\) show that this coordinate point is
+in \(C\).  Its sector determinant is
+\[
+  c(t s+r c)-s(t c-r s)=r(c^2+s^2).
+\]
+The hypothesis \(s>0\) or \(s=0,c<0\) implies \(c^2+s^2>0\); since \(r>0\),
+the displayed determinant is positive.  Hence the coordinate point is in
+\(R\), and \(x\in\Phi(R)\).  This proves both inclusions.
+\end{proof}
