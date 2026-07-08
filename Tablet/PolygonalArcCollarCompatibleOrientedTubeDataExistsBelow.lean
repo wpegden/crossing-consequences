@@ -1,9 +1,6 @@
 import Mathlib.Tactic
-import Tablet.PlanarRot90ConeAvoidsRay
-import Tablet.PlanarRot90SameSideConesDisjoint
+import Tablet.PolygonalArcCollarCompatibleOrientedTubeDataEndpointRefinement
 import Tablet.PolygonalArcCollarCompatibleOrientedTubeDataExists
-import Tablet.PolygonalArcEndpointIsolation
-import Tablet.PositiveSeparation
 
 open Classical
 noncomputable section
@@ -43,4 +40,12 @@ lemma PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow (γ : PolygonalArc
                     (Metric.ball γ.target r₁)) := by
 -- BODY
   intro hIso hK₀ hK₁
-  sorry
+  obtain ⟨base⟩ :=
+    PolygonalArcCollarCompatibleOrientedTubeDataExists γ controlRadii middleSegments
+      forbiddenMargins
+  exact
+    PolygonalArcCollarCompatibleOrientedTubeDataEndpointRefinement
+      (γ := γ) (controlRadii := controlRadii) (middleSegments := middleSegments)
+      (forbiddenMargins := forbiddenMargins) (base := base)
+      (r₀ := r₀) (r₁ := r₁) (K₀ := K₀) (K₁ := K₁)
+      hIso hK₀ hK₁

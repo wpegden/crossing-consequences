@@ -183,8 +183,9 @@
 | PolygonalArcCarrierCompact | lemma | proof | closed | - | Compactness of polygonal arc carriers | PolygonalArc |
 | PolygonalArcCollar | lemma | proof | closed | - | - | ComplementComponent, ConnectedSubsetContainedInUniqueComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneDrawingEdgeArcSideStripsAvoidImage, PolygonalArc, PolygonalArcSideStripsAvoidCompact, PolygonalSideStrips, PositiveSeparation |
 | PolygonalArcCollarCompatibleOrientedTubeData | definition | definition | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData |
+| PolygonalArcCollarCompatibleOrientedTubeDataEndpointRefinement | helper | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcEndpointIsolation, PositiveSeparation |
 | PolygonalArcCollarCompatibleOrientedTubeDataExists | helper | proof | closed | - | Existence of compatible oriented middle tubes | PlanarRot90ConeAvoidsRay, PlanarRot90SameSideConesDisjoint, PolygonalArcAdjacentOutwardDirectionsNotSameRay, PolygonalArcCollarCompatibleOrientedTubeData, PositiveSeparation |
-| PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow | helper | proof | open | - | - | PlanarRot90ConeAvoidsRay, PlanarRot90SameSideConesDisjoint, PolygonalArcCollarCompatibleOrientedTubeDataExists, PolygonalArcEndpointIsolation, PositiveSeparation |
+| PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow | helper | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeDataEndpointRefinement, PolygonalArcCollarCompatibleOrientedTubeDataExists |
 | PolygonalArcCollarControlRadii | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcCollarControlRadiiExists | helper | proof | closed | - | Existence of polygonal-arc collar control radii | PolygonalArcCollarControlRadii, PolygonalArcVertexNonincidentSegmentSeparation |
 | PolygonalArcCollarControlRadiiExistsBelow | helper | proof | closed | - | - | PolygonalArcCollarControlRadiiExists, PolygonalArcEndpointIsolation, PolygonalArcVertexMemCarrier |
@@ -386,4 +387,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 382 nodes | **Closed:** 337 | **Open:** 45
+**Total:** 383 nodes | **Closed:** 339 | **Open:** 44

@@ -1,0 +1,45 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc with fixed control radii, middle segments,
+middle forbidden margins, and compatible oriented tube data.  If
+\(r_0,r_1\) are endpoint-isolating radii and \(K_0,K_1>0\), then the
+compatible tube data can be refined so that the initial cone bound on the
+first segment is \(<K_0\), the terminal cone bound on the last segment is
+\(<K_1\), every non-first tube is disjoint from \(B(\gamma.source,r_0)\), and
+every non-last tube is disjoint from \(B(\gamma.target,r_1)\).
+\end{helper}
+\begin{proof}
+Keep the old lower and upper tube parameters and the old positive
+quarter-turn normals.  For each segment, replace the old cone bound by a
+smaller one: on the first initial end also bound it by \(K_0/2\), on the last
+terminal end also bound it by \(K_1/2\), and elsewhere keep the old bound.
+All cone-disjointness statements are inherited because the new cones are
+subsets of the old cones.
+
+It remains to choose smaller half-widths.  For a non-first segment, its closed
+centerline interval is compact and is disjoint from the closed source ball.
+Indeed, any common point would lie in the carrier and in the source closed
+ball, hence endpoint isolation puts it on the first segment.  The
+polygonal-arc segment-intersection axiom then gives either an empty
+intersection with the first segment, or, for the second listed segment, only
+the shared vertex; the positive lower parameter excludes that vertex.
+Thus \(\noderef{PositiveSeparation}\) gives a positive distance from this
+centerline interval to the source closed ball.  The terminal argument is the
+same, using the last segment and the upper parameter \(<1\).
+
+Choose each new half-width positive and smaller than the old half-width, the
+new initial and terminal cone-width products, and the appropriate endpoint
+separation divided by a harmless multiple of the normal length plus \(1\).
+The old separated-tube, eta-neighborhood, forbidden-margin, nonadjacent
+disjointness, and away-separation fields are inherited by subset and by the
+strict old inequalities.  Middle-core containment is preserved because the
+middle core uses transverse coordinate \(0\), while the new half-widths remain
+positive.
+
+Finally, if a non-first refined tube met \(B(\gamma.source,r_0)\), write the
+point as \(c+s n\), where \(c\) lies on the compact centerline interval.  The
+endpoint separation gives a lower bound on \(\operatorname{dist}(c,c+s n)\),
+but the half-width choice gives
+\(\operatorname{dist}(c,c+s n)\le |s|\|n\|\) smaller than half that separation,
+a contradiction.  The target endpoint is identical.  The resulting refined
+datum has the required endpoint cone bounds and endpoint-ball disjointness.
+\end{proof}
