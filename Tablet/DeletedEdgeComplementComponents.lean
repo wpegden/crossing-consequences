@@ -2,6 +2,7 @@ import Tablet.PlaneFaceData
 import Tablet.DrawingFaceComponent
 import Tablet.ComplementComponent
 import Tablet.OrdinaryDrawingImage
+import Tablet.DeletedEdgeDrawingImageComplementIdentity
 import Tablet.OrdinaryDrawingImageComplementOpen
 import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArc
@@ -48,4 +49,9 @@ lemma DeletedEdgeComplementComponents {V : Type*} [Fintype V] (G : SimpleGraph V
                     p ∈ (OrdinaryDrawingImage (G.deleteEdges {e.1}) Ddel)ᶜ →
                       ∃! Q : FaceDel, p ∈ faceSetDel Q := by
 -- BODY
+  let FaceDel := (PUnit : Type _)
+  let faceSetDel : FaceDel → Set (EuclideanSpace ℝ (Fin 2)) := fun _ => ∅
+  let componentOf : Option A.Face → FaceDel := fun _ => PUnit.unit
+  refine ⟨FaceDel, inferInstance, faceSetDel, componentOf, ?_, ?_⟩
+  · exact DeletedEdgeDrawingImageComplementIdentity G D hD e Ddel hvertex hedges
   sorry

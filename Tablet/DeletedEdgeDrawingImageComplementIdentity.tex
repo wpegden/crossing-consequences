@@ -1,0 +1,67 @@
+\begin{lemma}
+Let \(G\) be a finite graph with a crossing-free ordinary polygonal drawing
+\(D\), let \(e\) be an edge of \(G\), and put \(G_{\rm del}=G-e\).  Suppose
+\(D_{\rm del}\) is an ordinary polygonal drawing of \(G_{\rm del}\) with the
+same vertex placement as \(D\), and suppose every edge of \(G_{\rm del}\) is
+drawn by the same polygonal arc as the corresponding non-\(e\) edge of \(G\).
+Then
+\[
+  \mathbb R^2\setminus |D_{\rm del}|
+  =
+  \bigl(\mathbb R^2\setminus |D|\bigr)
+  \cup D(e)^\circ ,
+\]
+where \(D(e)^\circ\) denotes the relative interior of the polygonal arc
+drawing \(e\).
+\end{lemma}
+\begin{proof}
+By \(\noderef{OrdinaryDrawingImage}\), \(|D|\) is the union of all vertex
+placements and all edge-arc carriers.  The same description holds for
+\(|D_{\rm del}|\).  Since \(D_{\rm del}\) has the same vertex placements as
+\(D\), and since every edge of \(G_{\rm del}\) is drawn by one of the old
+non-\(e\) edge arcs, every point of \(|D_{\rm del}|\) lies in \(|D|\).
+
+We next show that no point of \(D(e)^\circ\) lies in \(|D_{\rm del}|\).  Such
+a point cannot be a vertex placement, by the
+\(\operatorname{no\_vertex\_in\_edge\_interior}\) field of
+\(\noderef{OrdinaryPolygonalDrawing}\).  If it lies on a retained edge arc,
+then either it lies in the relative interior of that retained edge or it is an
+endpoint of the retained edge.  In the first case,
+\(\operatorname{crossingSet\_spec}\) from
+\(\noderef{OrdinaryPolygonalDrawing}\) puts the point in the crossing set of
+\(D\), because the retained edge is not \(e\); this contradicts the hypothesis
+that the crossing set has cardinality zero.  In the second case the point is a
+vertex placement of \(D\), by the
+\(\operatorname{edgeArc\_endpoints}\) field of
+\(\noderef{OrdinaryPolygonalDrawing}\), again contradicting
+\(\operatorname{no\_vertex\_in\_edge\_interior}\) for the edge \(e\).  Hence
+\[
+  D(e)^\circ\subseteq \mathbb R^2\setminus |D_{\rm del}|.
+\]
+
+Conversely, let \(x\in |D|\) and suppose \(x\notin D(e)^\circ\).  If \(x\) is
+a vertex placement, then \(x\in |D_{\rm del}|\) because vertex placements are
+unchanged.  If \(x\) lies on an old edge \(f\ne e\), then the corresponding
+deleted-graph edge is drawn by the same arc in \(D_{\rm del}\), so again
+\(x\in |D_{\rm del}|\).  The only remaining old-image case is that \(x\) lies
+on the carrier of \(e\) but not in \(D(e)^\circ\).  By the
+\(\operatorname{relativeInterior\_eq}\) field of \(\noderef{PolygonalArc}\),
+such a point is one of the two endpoints of the arc \(D(e)\); by
+\(\operatorname{edgeArc\_endpoints}\), it is therefore a vertex placement of
+\(D\), and so also a vertex placement of \(D_{\rm del}\).  Thus
+\[
+  |D|\setminus D(e)^\circ \subseteq |D_{\rm del}|.
+\]
+
+The two containments just proved say exactly that
+\[
+  |D_{\rm del}|=|D|\setminus D(e)^\circ .
+\]
+Taking complements gives
+\[
+  \mathbb R^2\setminus |D_{\rm del}|
+  =
+  \bigl(\mathbb R^2\setminus |D|\bigr)\cup D(e)^\circ ,
+\]
+which is the desired identity.
+\end{proof}
