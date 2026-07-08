@@ -1,0 +1,51 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc with control radii, middle segments,
+forbidden margins, compatible oriented tube data, vertex-local pieces, and a
+local-topology datum for those fixed choices.  Then these data determine a
+\(\operatorname{PolygonalArcCollarLocalSideData}\) datum for the same fixed
+compatible oriented tubes and vertex-local pieces whose vertex collar at each
+listed vertex is exactly the vertex collar in the given local-topology datum.
+\end{helper}
+\begin{proof}
+Write \(S\) for the separated tube datum underlying the compatible oriented
+tubes.  The local-topology datum already supplies the vertex collars, left and
+right side pieces, their openness and connectedness, their local disjointness,
+their containment in the vertex disks, the germ and attachment inclusions, and
+the local identity
+\[
+  \operatorname{vertexCollar}_i\setminus\gamma.relativeInterior
+  =\operatorname{leftSidePiece}_i\cup\operatorname{rightSidePiece}_i .
+\]
+Thus only the global fields involving the signed half-tubes must be added.
+
+First consider a point of \(S.leftHalf_j\) or \(S.rightHalf_j\).  Such a point
+has the form
+\[
+  \operatorname{lineMap}(\gamma_j,\gamma_{j+1})(t)+s n_j
+\]
+with \(s>0\) for the left half and \(s<0\) for the right half.  If this point
+lay on the same segment \([\gamma_j,\gamma_{j+1}]\), coefficient uniqueness in
+the frame \((\gamma_{j+1}-\gamma_j,n_j)\), using the orthogonality and
+nonzero norm of the compatible normal, would force \(s=0\), a contradiction.
+If it lay on a nonadjacent listed segment, the nonadjacent tube-segment
+disjointness field of the separated tube datum would be contradicted.  If it
+lay on an adjacent previous or next segment, the compatible tube datum places
+the point in the corresponding initial or terminal signed cone, and the
+previous-segment or next-segment cone-disjointness field excludes it.  Hence
+every left half and every right half is disjoint from \(\gamma.carrier\).
+
+It remains to see that no left half meets a right half.  On the same segment,
+the same coefficient-uniqueness argument gives equality of the normal
+coordinates, impossible for one positive and one negative coordinate.  For
+nonadjacent segments, the separated tube datum gives tube-tube disjointness.
+For successive segments, the possible intersections are exactly the two
+successive signed-cone configurations; these are ruled out by the compatible
+oriented tube datum's positive-negative and negative-positive
+successive-cone disjointness fields.
+
+Combining these three global disjointness families with all the fields already
+present in the fixed local-topology datum gives the required local-side datum.
+It is defined using the same vertex collar function as the local-topology
+datum, so the asserted equality of vertex collars holds for every index by
+construction.
+\end{proof}

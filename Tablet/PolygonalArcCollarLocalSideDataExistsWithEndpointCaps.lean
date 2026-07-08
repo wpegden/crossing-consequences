@@ -1,5 +1,7 @@
 import Mathlib.Tactic
+import Tablet.PolygonalArcCollarLocalSideDataOfLocalTopologyData
 import Tablet.PolygonalArcCollarLocalSideDataExists
+import Tablet.PolygonalArcCollarLocalTopologyDataWithEndpointCaps
 import Tablet.PolygonalArcCollarLocalTopologyDataExists
 import Tablet.PolygonalArcCollarVertexLocalPieceDataExists
 import Tablet.PolygonalArcEndpointDiskCappedTaperChartTransport
@@ -82,4 +84,36 @@ lemma PolygonalArcCollarLocalSideDataExistsWithEndpointCaps (γ : PolygonalArc)
                                         (Metric.ball γ.target r₁)) := by
 -- BODY
   intro hr₀ hr₁ hK₀ hK₁
-  sorry
+  dsimp
+  intro hρ0_lt hρT_lt hKinit_lt hKterm_lt hsourceBalls htargetBalls
+  rcases PolygonalArcCollarLocalTopologyDataWithEndpointCaps γ controlRadii
+      middleSegments forbiddenMargins compatibleTubes r₀ r₁ K₀ K₁
+      hr₀ hr₁ hK₀ hK₁ hρ0_lt hρT_lt hKinit_lt hKterm_lt with
+    ⟨vertexLocalPieces, localTopology, hsource_omit, htarget_omit,
+      hsource_cone, htarget_cone⟩
+  rcases PolygonalArcCollarLocalSideDataOfLocalTopologyData γ controlRadii
+      middleSegments forbiddenMargins compatibleTubes vertexLocalPieces
+      localTopology with
+    ⟨localSideData, hvertexCollar_eq⟩
+  refine
+    ⟨vertexLocalPieces, localSideData, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simpa [hvertexCollar_eq] using hsource_omit
+  · simpa [hvertexCollar_eq] using htarget_omit
+  · simpa [hvertexCollar_eq] using hsource_cone
+  · simpa [hvertexCollar_eq] using htarget_cone
+  · intro i hi
+    rw [Set.disjoint_left]
+    intro x hx hball
+    have hxdisk : x ∈ Metric.ball γ.vertices[i.1] (controlRadii.radius i) := by
+      simpa [vertexLocalPieces.vertexDisk_eq i] using
+        localSideData.vertexCollar_subset_vertexDisk i hx
+    exact (Set.disjoint_left.mp (hsourceBalls i hi))
+      hxdisk hball
+  · intro i hi
+    rw [Set.disjoint_left]
+    intro x hx hball
+    have hxdisk : x ∈ Metric.ball γ.vertices[i.1] (controlRadii.radius i) := by
+      simpa [vertexLocalPieces.vertexDisk_eq i] using
+        localSideData.vertexCollar_subset_vertexDisk i hx
+    exact (Set.disjoint_left.mp (htargetBalls i hi))
+      hxdisk hball

@@ -1,0 +1,49 @@
+\begin{helper}
+Suppose \(\gamma\) has fixed control radii, middle segments, forbidden
+margins, and compatible oriented tube data.  If the source and target control
+radii are below prescribed positive radii \(r_0,r_1\), and if the initial and
+terminal endpoint cone bounds of the compatible tube datum are below prescribed
+positive constants \(K_0,K_1\), then one can choose vertex-local pieces and a
+local-topology datum whose source and target endpoint collars omit the
+corresponding endpoints and whose endpoint-collar complements of
+\(\gamma.relativeInterior\) lie in
+\(\operatorname{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0)\) and
+\(\operatorname{PolygonalArcTerminalEndpointCone}(\gamma,r_1,K_1)\).
+\end{helper}
+\begin{proof}
+Choose vertex-local pieces by
+\(\noderef{PolygonalArcCollarVertexLocalPieceDataExists}\), and choose an
+auxiliary local-topology datum by
+\(\noderef{PolygonalArcCollarLocalTopologyDataExists}\).  For all interior
+vertices keep the collars and side pieces from this auxiliary datum.
+
+At the source, replace the auxiliary endpoint collar by the disk-capped
+initial taper from
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\), with
+the unswapped labels: the left half-tube attaches to the upper model side and
+the right half-tube attaches to the lower model side.  The attachment
+strengthening used in the local-topology construction shows that the full
+source control-disk intersections with the two signed half-tubes lie in those
+two side pieces.  Since the source control radius is \(<r_0\) and the initial
+cone bound is \(<K_0\), every model point satisfying the taper inequalities
+also satisfies the defining inequalities of
+\(\operatorname{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0)\).  The
+same side-labelling node gives omission of the source endpoint.
+
+At the target, replace the endpoint collar by the terminal disk-capped taper
+from \(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\).
+Here the global labels are swapped: the incoming left half-tube attaches to
+the terminal model's lower side and the incoming right half-tube attaches to
+the upper side.  The terminal attachment strengthening gives the required
+attachment inclusions, and the inequalities
+\(\rho_m<r_1\) and \(\kappa_m<K_1\) compare the terminal taper with
+\(\operatorname{PolygonalArcTerminalEndpointCone}(\gamma,r_1,K_1)\).  The
+terminal labelling node gives omission of the target endpoint.
+
+For non-endpoint vertices, all local-topology fields are inherited unchanged
+from the auxiliary datum.  For the two endpoints, the endpoint taper
+labelling and attachment-strengthening arguments verify the same fields as in
+the auxiliary local-topology construction.  Therefore these endpoint
+replacements and inherited interior pieces assemble into the asserted
+local-topology datum with the two endpoint cone-containment conclusions.
+\end{proof}
