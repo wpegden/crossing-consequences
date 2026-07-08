@@ -175,7 +175,7 @@
 | PlaneDrawingDartSectorData | definition | - | closed |
 | PlaneDrawingEdgeArcSideStripsAvoidImage | proof | - | closed |
 | PlaneDrawingEndpointLocalGermCover | proof | - | closed |
-| PlaneDrawingSelectedEdgeAwayFromEndpointCompact | proof | - | open |
+| PlaneDrawingSelectedEdgeAwayFromEndpointCompact | proof | - | closed |
 | PlaneDrawingSelectedEdgeEndpointGermApertures | proof | - | open |
 | PlaneFaceData | definition | - | closed |
 | PlaneFaceDataExists | proof | - | open |
@@ -394,4 +394,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 349/389 closed
+**Summary:** 350/389 closed

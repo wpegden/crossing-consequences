@@ -173,7 +173,7 @@
 | PlaneDrawingDartSectorData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
 | PlaneDrawingEdgeArcSideStripsAvoidImage | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryDrawingImageWithoutEdge, OrdinaryPolygonalDrawing, PlaneDrawingSelectedEdgeAwayFromEndpointCompact, PlaneDrawingSelectedEdgeEndpointGermApertures, PolygonalArc, PolygonalArcSideStripsAvoidCompactWithEndpointConeCaps, PolygonalSideStrips |
 | PlaneDrawingEndpointLocalGermCover | helper | proof | closed | - | - | CrossingFreeEdgeInteriorDisjoint, OrdinaryDrawingImageWithoutEdge, OrdinaryDrawingSegmentDirectionsNotSamePositiveRay, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcCarrierCompact, PolygonalArcSourceEndpointRayCover, PolygonalArcTargetEndpointRayCover |
-| PlaneDrawingSelectedEdgeAwayFromEndpointCompact | helper | proof | open | - | - | CrossingFreeEdgeInteriorDisjoint, OrdinaryDrawingImageCompact, OrdinaryDrawingImageWithoutEdge, OrdinaryPolygonalDrawing, PolygonalArcCarrierCompact |
+| PlaneDrawingSelectedEdgeAwayFromEndpointCompact | helper | proof | closed | - | - | CrossingFreeEdgeInteriorDisjoint, OrdinaryDrawingImageCompact, OrdinaryDrawingImageWithoutEdge, OrdinaryPolygonalDrawing, PolygonalArcCarrierCompact |
 | PlaneDrawingSelectedEdgeEndpointGermApertures | helper | proof | open | - | - | CrossingFreeEdgeInteriorDisjoint, OrdinaryDrawingImageWithoutEdge, PlanarRot90ConeAvoidsFiniteRays, PlaneDrawingEndpointLocalGermCover, PolygonalArcEndpointDiskCappedTaperChartTransport, PolygonalArcEndpointIsolation, PolygonalArcEndpointIsolationExists, PolygonalArcInitialEndpointCone, PolygonalArcInitialEndpointSegmentLength, PolygonalArcTerminalEndpointCone, PolygonalArcTerminalEndpointSegmentLength |
 | PlaneFaceData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
 | PlaneFaceDataExists | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, FinitePolygonalSetComplementComponents, OrdinaryDrawingImage, OrdinaryDrawingImageFinitePolygonalSet, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorCompatibility, PlaneDrawingDartSectorData, PlaneFaceData |
@@ -393,4 +393,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 389 nodes | **Closed:** 349 | **Open:** 40
+**Total:** 389 nodes | **Closed:** 350 | **Open:** 39
