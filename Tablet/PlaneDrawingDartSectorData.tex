@@ -9,7 +9,22 @@ polygonal arc with the same carrier as the drawn edge and with source and
 target equal to the placed tail and head of \(d\), and left and right side
 strips for that oriented arc.  Each chosen left side strip and each chosen
 right side strip lies in a unique complement face component of
-\(\mathbb R^2\setminus K\).
+\(\mathbb R^2\setminus K\).  The side labels are coherent under reversing the
+dart: the right side strip of \(d\) is the left side strip of the reverse dart
+\(\bar d\).
+
+The side strips also own the local complement along the dart.  For every dart
+\(d\) and every point \(x\) of the relative interior of the oriented dart arc,
+there is an open neighborhood \(U_x\) of \(x\) such that
+\[
+  U_x\cap(\mathbb R^2\setminus K)
+  \subseteq
+  \operatorname{leftSideStrip}(d)\cup
+  \operatorname{leftSideStrip}(\bar d).
+\]
+Thus, near any non-endpoint point of a drawn edge, the old drawing complement
+is locally contained in the two side strips assigned to the two orientations
+of that edge.
 
 For each vertex \(v\), the data chooses a positive radius \(\rho_v\).  In the
 ball \(B(D(v),\rho_v)\), the drawing is exactly the vertex point \(D(v)\)

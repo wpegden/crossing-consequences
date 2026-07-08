@@ -12,9 +12,19 @@ point of \(K^c\) belongs to a unique listed face.
 Second, for each dart \(d\) of \(G\), the data records the underlying edge, an
 oriented polygonal arc whose source is the placement of the tail of \(d\) and
 whose target is the placement of the head of \(d\), and left and right side
-strips for that oriented arc.  The map \(F_L(d)\) records the face lying on the
-left side of \(d\); concretely, the whole left side strip of \(d\) is contained
-in \(\operatorname{faceSet}(F_L(d))\).
+strips for that oriented arc.  These labels are coherent under reversing the
+dart: the right side strip of \(d\) is the left side strip of the reverse dart
+\(\bar d\).  Moreover, for every point \(x\) of the relative interior of the
+dart arc, there is an open neighborhood \(U_x\) of \(x\) such that
+\[
+  U_x\cap(\mathbb R^2\setminus K)
+  \subseteq
+  \operatorname{leftSideStrip}(d)\cup
+  \operatorname{leftSideStrip}(\bar d).
+\]
+The map \(F_L(d)\) records the face lying on the left side of \(d\);
+concretely, the whole left side strip of \(d\) is contained in
+\(\operatorname{faceSet}(F_L(d))\).
 
 Third, at every vertex \(v\) there is a positive local radius \(\rho_v\).  In
 the disk \(B(D(v),\rho_v)\), the drawing consists exactly of the vertex point

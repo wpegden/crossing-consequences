@@ -36,6 +36,15 @@ structure PlaneFaceData {V : Type*} [Fintype V] (G : SimpleGraph V)
   sideStripData :
     ∀ d : G.Dart, ∃ S : PolygonalSideStrips (dartArc d),
       leftSideStrip d = S.leftStrip ∧ rightSideStrip d = S.rightStrip
+  rightSideStrip_eq_leftSideStrip_symm :
+    ∀ d : G.Dart, rightSideStrip d = leftSideStrip d.symm
+  localComplement_subset_sideStrips :
+    ∀ (d : G.Dart) (x : EuclideanSpace ℝ (Fin 2)),
+      x ∈ (dartArc d).relativeInterior →
+        ∃ U : Set (EuclideanSpace ℝ (Fin 2)),
+          IsOpen U ∧ x ∈ U ∧
+            U ∩ (OrdinaryDrawingImage G D)ᶜ ⊆
+              leftSideStrip d ∪ leftSideStrip d.symm
   leftFace : G.Dart → Face
   leftFace_contains :
     ∀ d : G.Dart, leftSideStrip d ⊆ faceSet (leftFace d)

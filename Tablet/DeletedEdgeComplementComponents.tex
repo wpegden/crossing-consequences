@@ -160,14 +160,9 @@ such that
   \subseteq
   A.\operatorname{faceSet}(F_L)\cup A.\operatorname{faceSet}(F_R).
 \]
-Its proof is local and separates the three geometric possibilities for
-\(x\): a product rectangle around a straight segment interior, a two-sector
-control disk at an interior bend, and a shrunken endpoint taper along an
-endpoint germ.  In each case the old drawing has, inside the chosen
-neighborhood, only the deleted edge germ as the separating middle set, and the
-two complementary local sides are contained in the two old faces \(F_L\) and
-\(F_R\).  Thus a path crossing the deleted edge at \(x\) can enter or leave
-only these two old faces.
+Thus a path crossing the deleted edge at \(x\) can enter or leave only these
+two old faces; the local geometric classification itself is part of the stored
+face-data interface used by \(\noderef{DeletedEdgeLocalIncidentFaces}\).
 
 Now follow an auxiliary path inside \(Q\).  Consecutive old-face vertices in
 \(\Lambda\) can only be connected through \(\ast\), and the preceding paragraph

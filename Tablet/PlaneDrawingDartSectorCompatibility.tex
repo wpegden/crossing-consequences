@@ -159,11 +159,56 @@ the left and right strips converging to \(x\).  Thus every point of
 The avoidance choices above also put both side strips in \(K^c\): on the dart
 edge they are disjoint from \(\gamma.\mathrm{carrier}\), and all other edge
 carriers and vertex placements were avoided when the finitely many collar
-pieces were chosen.  Reversing an edge arc only reverses the order of the same
-finite list of subsegments; the carrier is unchanged, and the endpoint rule
-above automatically swaps the geometric side that would be called left when
-the orientation is reversed.  Thus both orientations of an edge are handled
-by the same construction.
+pieces were chosen.  We make the choices coherently for the two orientations
+of one edge.  Choose the collar and its two geometric sides once for the
+underlying unoriented edge.  When the orientation is reversed, the carrier is
+unchanged and the order of the same finite list of subsegments is reversed, so
+the geometric side that was right for \(d\) is exactly the geometric side that
+is left for \(\bar d\), and conversely.  We therefore record the reverse
+orientation with the two labels swapped.  This proves the compatibility field
+\[
+  \operatorname{rightSideStrip}(d)
+  =
+  \operatorname{leftSideStrip}(\bar d).
+\]
+
+The same local collar choices prove the local side-ownership field.  Fix a
+dart \(d\), write \(\gamma\) for its dart arc, and let
+\(x\in\gamma.\mathrm{relativeInterior}\).  We choose an open neighborhood
+\(U_x\) inside the collar piece containing \(x\), small enough that the
+avoidance choices above exclude every part of \(K\) except the relevant part
+of \(\gamma\).  There are again three cases.  If \(x\) lies in the interior of
+a straight elementary segment, use a smaller product rectangle around \(x\).
+Inside that rectangle the drawing is exactly the central subsegment of
+\(\gamma\), and the complement of that subsegment in the rectangle is the
+union of the positive and negative half-rectangles.  These half-rectangles are
+the left and right side strips of \(d\), hence, by the just-proved reversal
+compatibility, the left side strips of \(d\) and \(\bar d\).
+
+If \(x\) is an interior bend, or lies on one of the two incident germs inside a
+bend disk, use a smaller bend disk.  The two incident radial subarcs of
+\(\gamma\) are the only drawing points in this disk, and they divide the
+punctured disk into the two local sectors selected by the collar data.  The
+left local sector is in the left strip of \(d\), and the other sector is the
+right strip of \(d\), hence the left strip of \(\bar d\).  Thus every
+old-complement point of this disk lies in the union of those two left strips.
+
+Finally, suppose \(x\) lies on the initial or terminal endpoint germ, but not
+at the endpoint itself.  Choose a still smaller open taper neighborhood inside
+the vertex disk, away from the endpoint and from all other incident germs.  By
+the vertex-disk identity already proved, the only drawing points in that
+neighborhood are the selected germ of \(\gamma\).  The two sides of the taper
+are precisely the endpoint wedges belonging to the left and right strips of
+\(d\), and the right wedge is the left endpoint wedge for \(\bar d\).  Hence
+again
+\[
+  U_x\cap K^c
+  \subseteq
+  \operatorname{leftSideStrip}(d)\cup
+  \operatorname{leftSideStrip}(\bar d).
+\]
+These three alternatives cover \(\gamma.\mathrm{relativeInterior}\), so the
+local side-ownership field is established.
 
 Each side strip lies in a unique complement face component.  Let \(T\) be one
 of the side strips.  The previous paragraph gives \(T\neq\varnothing\),

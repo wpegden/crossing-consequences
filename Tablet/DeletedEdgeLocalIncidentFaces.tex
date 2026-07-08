@@ -20,85 +20,38 @@ has no incident face except the two faces recorded by the two orientations of
 \end{lemma}
 \begin{proof}
 Write \(K=|D|\).  The dart-arc fields in \(\noderef{PlaneFaceData}\) say that
-the dart arcs of \(d\) and \(d^{\rm symm}\) have the same carrier as
-\(\gamma\), with the two endpoint placements in the two possible orders.
-Hence their relative interiors are \(\gamma.\operatorname{relativeInterior}\),
-using the carrier-and-endpoint description in \(\noderef{PolygonalArc}\).
-The side-strip fields of \(\noderef{PlaneFaceData}\), together with
-\(\noderef{PolygonalSideStrips}\), give a collar for each oriented dart arc.
-The left strip of \(d\) is contained in
-\(A.\operatorname{faceSet}(F_L)\), and the left strip of \(d^{\rm symm}\) is
-contained in \(A.\operatorname{faceSet}(F_R)\).
+the dart arc of \(d\) has the same carrier as \(\gamma=D(e)\), and its two
+endpoints are the two endpoint placements of \(e\).  Since \(d\) is an
+orientation of \(e\), the endpoint pair is the same pair, possibly in the
+opposite order.  The carrier-and-endpoint description of relative interior in
+\(\noderef{PolygonalArc}\) therefore gives
+\[
+  A.\operatorname{dartArc}(d).\operatorname{relativeInterior}
+  =
+  \gamma.\operatorname{relativeInterior}.
+\]
 
-Fix \(x\in\gamma.\operatorname{relativeInterior}\).  We use the local collar
-construction exposed by
-\(\noderef{PolygonalArcCollarOrientedSeparatedTubeData}\),
-\(\noderef{PolygonalArcCollarLocalSideData}\), and
-\(\noderef{PolygonalArcSideStripAssembly}\).  The drawing-avoidance part is
-the selected-edge collar statement \(\noderef{PlaneDrawingEdgeArcSideStripsAvoidImage}\),
-whose hypotheses are supplied here by \(\noderef{OrdinaryPolygonalDrawing}\)
-and \(D.\operatorname{crossingSet}.\operatorname{card}=0\).  Thus, after
-shrinking the relevant local collar piece around \(x\), no other edge carrier
-or vertex placement enters it, except for the prescribed endpoint germs when
-the collar piece is an endpoint taper.  We distinguish the three possible
-local positions of \(x\) on the polygonal arc.
-
-First suppose that \(x\) lies in the interior of one straight elementary
-segment and outside the vertex-control pieces.  Choose the product rectangle
-from the collar construction so small that it meets \(K\) exactly in the
-central subsegment of \(\gamma\).  Removing this central subsegment leaves
-exactly two open half-rectangles.  In the notation of
-\(\noderef{PolygonalArcCollarOrientedSeparatedTubeData}\), the positive
-half-tube is uniformly the left side of the oriented segment and the negative
-half-tube is uniformly the right side.  The assembly statement
-\(\noderef{PolygonalArcSideStripAssembly}\) puts the positive halves into the
-left strip of the oriented dart.  Hence one half-rectangle lies in the left
-strip of \(d\) and therefore in \(A.\operatorname{faceSet}(F_L)\).  Reversing
-the dart reverses the longitudinal direction and interchanges the two signed
-halves, so the other half-rectangle is the left side for \(d^{\rm symm}\) and
-lies in \(A.\operatorname{faceSet}(F_R)\).  Therefore every old-complement
-point of this rectangle lies in one of the two displayed face sets.
-
-Next suppose that \(x\) is an interior bend of the polygonal arc, or lies on
-one of the two short incident straight germs inside such a bend disk.  The bend
-disk in \(\noderef{PolygonalArcCollar}\) is chosen disjoint from all
-nonincident pieces of the drawing; the only drawing points in the disk are the
-two incident subarc germs of \(\gamma\).  These two germs divide the punctured
-disk into exactly two open sectors.  The local-side datum
-\(\noderef{PolygonalArcCollarLocalSideData}\) says that the vertex collar
-minus \(\gamma.\operatorname{relativeInterior}\) is exactly the union of its
-left and right local pieces, and its attachment fields place the incoming and
-outgoing positive half-rectangles in the same left piece and the incoming and
-outgoing negative half-rectangles in the same right piece.  Thus the sector on
-the left of the oriented dart \(d\) is part of the left strip of \(d\), while
-the opposite sector is the left side for the reversed dart \(d^{\rm symm}\).
-By the containment fields in \(\noderef{PlaneFaceData}\), those sectors lie in
-\(A.\operatorname{faceSet}(F_L)\) and
-\(A.\operatorname{faceSet}(F_R)\), respectively.  Thus no third old face is
-present in a sufficiently small bend disk.
-
-Finally suppose that \(x\) lies in the initial or terminal endpoint germ of
-\(\gamma\), but \(x\) is not the endpoint itself, since endpoints are not in
-\(\gamma.\operatorname{relativeInterior}\).  Take the endpoint taper whose
-existence and two-wedge decomposition are part of
-\(\noderef{PolygonalArcCollarLocalSideData}\), and shrink it inside the local
-disk supplied by \(\noderef{PlaneFaceData}\).  In that disk, the
-\(\operatorname{localDisk\_meets\_drawing\_only\_incident\_germs}\) field says
-that the old drawing consists only of the endpoint and the radial germs of
-incident darts.  The taper occupies only the two sectors adjacent to the germ
-of \(e\), and its width tends to zero at the endpoint; after shrinking around
-the fixed point \(x\), these two tapered wedges do not wrap around the endpoint
-and meet no other incident germ.  The vertex-sector fields of
-\(\noderef{PlaneFaceData}\) identify the two adjacent complement sectors with
-the left side of the incoming orientation and the left side of the reversed
-orientation; equivalently, by \(\noderef{DartSuccessorPreservesFace}\), moving
-within such a sector does not change the recorded left-face label.  Hence the
-two endpoint wedges lie in \(A.\operatorname{faceSet}(F_L)\) and
-\(A.\operatorname{faceSet}(F_R)\), and there is again no third local old face.
-
-In all three cases we have found an open neighborhood \(U_x\) of \(x\), namely
-the chosen rectangle, bend disk, or shrunken endpoint taper neighborhood, such
-that every point of \(U_x\cap K^c\) lies in one of the two old face sets
-\(A.\operatorname{faceSet}(F_L)\) and \(A.\operatorname{faceSet}(F_R)\).  This
-is the required local classification.
+Fix \(x\in\gamma.\operatorname{relativeInterior}\).  By the equality just
+proved, \(x\) is in the relative interior of the recorded dart arc for \(d\).
+Apply the local side-ownership field of \(\noderef{PlaneFaceData}\) to this
+dart and this point.  It gives an open neighborhood \(U_x\) of \(x\) such that
+\[
+  U_x\cap K^c
+  \subseteq
+  A.\operatorname{leftSideStrip}(d)\cup
+  A.\operatorname{leftSideStrip}(d^{\rm symm}).
+\]
+The containment field \(\operatorname{leftFace\_contains}\) in
+\(\noderef{PlaneFaceData}\) sends the first strip into
+\(A.\operatorname{faceSet}(A.\operatorname{leftFace}(d))\) and, applied to
+\(d^{\rm symm}\), sends the second strip into
+\(A.\operatorname{faceSet}(A.\operatorname{leftFace}(d^{\rm symm}))\).
+Combining these two inclusions gives exactly
+\[
+  U_x\cap(\mathbb R^2\setminus |D|)
+  \subseteq
+  A.\operatorname{faceSet}(F_L)\cup A.\operatorname{faceSet}(F_R).
+\]
+No fresh collar is constructed here; the needed local no-third-face
+information is part of the face-data interface.
 \end{proof}
