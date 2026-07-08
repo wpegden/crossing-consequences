@@ -1,0 +1,119 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc with collar control radii, middle
+segments, forbidden margins, and compatible oriented tube data.  Fix
+consecutive listed segments
+\([p_j,p_{j+1}]\) and \([p_{j+1},p_{j+2}]\).  Put
+\[
+  p=p_{j+1},\qquad v=p_{j+2}-p_{j+1},
+\]
+and suppose that the incoming outward direction is represented in the
+outgoing frame by
+\[
+  p_j-p_{j+1}=c\,v+s\,\operatorname{rot}_{90}(v),\qquad s>0.
+\]
+Let
+\[
+  \Phi(z)=p+z_0v+z_1\operatorname{rot}_{90}(v),\qquad
+  C=B\!\left(0,\frac{r_{j+1}}{\|v\|}\right),
+\]
+and assume that \(\Phi(C)=B(p,r_{j+1})\), as supplied by the transported
+two-ray sector chart.  Define
+\[
+  L=\{z\in C:\ 0<z_1,\ c z_1-sz_0<0\},\qquad
+  R=\{z\in C:\ z_1<0\ {\rm or}\ 0<c z_1-sz_0\}.
+\]
+Then, after intersecting with the bend ball \(B(p,r_{j+1})\), the positive
+half-tubes on the incoming and outgoing incident segments lie in
+\(\Phi(L)\), and the negative half-tubes on the incoming and outgoing
+incident segments lie in \(\Phi(R)\).
+\end{helper}
+\begin{proof}
+Let \(S\) be the separated-tube datum underlying the compatible oriented
+tubes.  The chart \(\Phi\) is injective by
+\(\noderef{PlanarRot90CoefficientUniqueness}\), since \(v\ne0\); the nonzero
+condition follows from the adjacent-radius inequality in
+\(\noderef{PolygonalArcCollarControlRadii}\).  Hence a tube point in
+\(B(p,r_{j+1})=\Phi(C)\) has a unique coordinate point in \(C\).
+
+Write \(u=p_j-p_{j+1}=c v+s\operatorname{rot}_{90}(v)\).  By
+\(\noderef{PlanarRot90LinearCombination}\),
+\[
+  \operatorname{rot}_{90}(u)=-s\,v+c\,\operatorname{rot}_{90}(v).
+\]
+The positive quarter-turn normal field in
+\(\noderef{PolygonalArcCollarOrientedSeparatedTubeData}\) gives the incoming
+normal as \(-\operatorname{rot}_{90}(u)\) and the outgoing normal as
+\(\operatorname{rot}_{90}(v)\).
+
+First take a point of the positive half of the incoming tube.  By the
+left-half formula in \(\noderef{PolygonalArcCollarSeparatedTubeData}\) it is
+\[
+  x=\operatorname{lineMap}(p_j,p_{j+1})(t)+r\,n_j,\qquad r>0.
+\]
+In the outgoing frame this has coordinates
+\[
+  z=((1-t)c+rs,\ (1-t)s-rc).
+\]
+Its sector determinant is
+\[
+  c z_1-s z_0=-r(c^2+s^2)<0.
+\]
+It remains to prove \(z_1>0\).  If \(z_1\le0\), then necessarily \(c>0\);
+otherwise \((1-t)s-rc>0\) because \(1-t>0\), \(s>0\), and \(r>0\).  Put
+\[
+  b_0=\frac{(1-t)s}{c}.
+\]
+Then \(0<b_0\le r\).  Replacing \(r\) by \(b_0\) gives the coordinate point
+\[
+  y_0=((1-t)c+b_0s,0)\in C,
+\]
+because the squared coordinate norm decreases from
+\(((1-t)c+rs)^2+((1-t)s-rc)^2=((1-t)^2+r^2)(c^2+s^2)\) to
+\(((1-t)^2+b_0^2)(c^2+s^2)\).  The point \(\Phi(y_0)\) lies on the outgoing
+radial ray.  Since it is in \(B(p,r_{j+1})\) and \(r_{j+1}\) is smaller than
+the length of the outgoing listed segment, its ray parameter is at most
+\(1\), so it lies on the outgoing segment.  On the other hand, the terminal
+cone bound in \(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\),
+together with \(b_0\le r<S.\operatorname{halfWidth}_j\), puts the same point
+in the terminal signed cone of the incoming segment.  This contradicts the
+terminal signed-cone disjointness field of
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).  Thus \(z_1>0\),
+and the incoming positive half-tube lies in \(\Phi(L)\).
+
+Now take a point of the positive half of the outgoing tube:
+\[
+  x=\operatorname{lineMap}(p_{j+1},p_{j+2})(t)+r\,n_{j+1},\qquad r>0.
+\]
+Its outgoing-frame coordinates are simply \(z=(t,r)\).  If
+\[
+  cr-st\ge0,
+\]
+then \(c>0\).  With \(b_0=ts/c\) we have \(0<b_0\le r\).  The point
+\((t,b_0)\) lies in \(C\), because replacing \(r\) by the smaller positive
+number \(b_0\) decreases the squared coordinate norm.  It equals
+\[
+  \Phi(t,b_0)=p+\frac{t}{c}\,u,
+\]
+so it lies on the incoming radial ray; the ball bound and the fact that
+\(r_{j+1}\) is smaller than the incoming segment length put it on the
+incoming segment.  The initial cone bound for the outgoing segment puts the
+same point in the outgoing initial signed cone, contradicting the initial
+signed-cone disjointness field of
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\).  Therefore
+\(cr-st<0\), and since \(r>0\), the outgoing positive half-tube lies in
+\(\Phi(L)\).
+
+The negative cases are immediate from the same coordinates.  For a point of
+the negative half of the incoming tube the coordinates are again
+\[
+  z=((1-t)c+rs,\ (1-t)s-rc),
+\]
+but now \(r<0\), so
+\[
+  c z_1-s z_0=-r(c^2+s^2)>0;
+\]
+therefore \(z\in R\).  For a point of the negative half of the outgoing tube
+the coordinates are \(z=(t,r)\) with \(r<0\), so \(z_1<0\) and again
+\(z\in R\).  These four inclusions are exactly the asserted signed routing
+for the outgoing-frame sector labelling.
+\end{proof}
