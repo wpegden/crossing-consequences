@@ -1,0 +1,29 @@
+\begin{helper}
+Let \(G\) be a finite simple graph, let \(D\) be an ordinary polygonal drawing
+of \(G\), and let \(A\) be dart-arc data
+\(\noderef{PlaneDrawingDartArcData}\).  For every outgoing dart \(d\) at a
+vertex \(v\), there is a positive radius around \(D(v)\) on which the carrier
+of the corresponding drawn edge lies on the source ray determined by the first
+segment of the dart arc \(A.dartArc(d)\).
+\end{helper}
+\begin{proof}
+Fix a vertex \(v\) and an outgoing dart \(d\) with tail \(v\), and write
+\(\gamma=A.dartArc(d)\).  By \(\noderef{PlaneDrawingDartArcData}\), the source
+of \(\gamma\) is \(D(v)\), and the carrier of \(\gamma\) is the carrier of the
+stored drawn edge \(D.edgeArc(A.dartEdge(d))\).  Apply
+\(\noderef{PolygonalArcSourceEndpointRayCover}\) to \(\gamma\).  It gives a
+positive radius \(r\) such that every point of
+\[
+  B(\gamma.source,r)\cap \gamma.carrier
+\]
+has the form
+\[
+  \gamma.source+c(\gamma.vertices_1-\gamma.source)
+  \quad\text{with }c\ge 0 .
+\]
+Replacing \(\gamma.source\) by \(D(v)\), and replacing \(\gamma.carrier\) by
+the carrier of \(D.edgeArc(A.dartEdge(d))\), gives exactly the asserted
+radius and ray-containment statement for the dart \(d\).  Doing this
+independently for each outgoing dart defines the requested radius function,
+and each radius is positive by the cited source endpoint ray-cover lemma.
+\end{proof}

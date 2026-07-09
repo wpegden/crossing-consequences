@@ -188,6 +188,7 @@
 | PlaneDrawingDartSectorData | definition | - | closed |
 | PlaneDrawingDartSectorWitnessData | definition | - | closed |
 | PlaneDrawingDartSideStripData | definition | - | closed |
+| PlaneDrawingDartSourceEndpointRayCovers | proof | - | closed |
 | PlaneDrawingDartVertexStarData | definition | - | closed |
 | PlaneDrawingEdgeArcSideStripsAvoidImage | proof | - | closed |
 | PlaneDrawingEndpointLocalGermCover | proof | - | closed |
@@ -411,4 +412,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 373/406 closed
+**Summary:** 374/407 closed
