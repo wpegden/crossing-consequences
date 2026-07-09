@@ -1,0 +1,49 @@
+\begin{helper}
+Let \(G\) be a finite simple graph, let \(D\) be an ordinary polygonal drawing
+of \(G\), and let \(A\) be oriented dart-arc data
+\(\noderef{PlaneDrawingDartArcData}\).  Suppose a positive radius bound
+\(R_v>0\) is chosen for every vertex \(v\).  Then one can choose, for every
+outgoing dart \(d\) at \(v\), a nonzero germ direction \(q_{v,d}\) and a
+radial germ \(G_{v,d}\) such that
+\[
+  G_{v,d}=\operatorname{openSegment}
+    \bigl(D(v),D(v)+r_{v,d}q_{v,d}\bigr)
+\]
+for some \(0<r_{v,d}\le R_v\), and
+\[
+  G_{v,d}\subseteq (D.edgeArc(A.dartEdge(d))).carrier .
+\]
+\end{helper}
+\begin{proof}
+Fix an outgoing dart \(d\) at \(v\), and write
+\(\gamma=A.dartArc(d)\).  By the source field of
+\(\noderef{PlaneDrawingDartArcData}\), \(\gamma.source=D(v)\).  By
+\(\noderef{PolygonalArc}\), the first listed vertex of \(\gamma\) is
+\(\gamma.source\), the list has length at least two, and the list has no
+repeated vertices.  Therefore the second listed vertex is different from the
+first.  Hence
+\[
+  q_{v,d}=\gamma.vertices_1-D(v)
+\]
+is nonzero.
+
+Set
+\[
+  r_v=\min(R_v/2,1/2).
+\]
+Since \(R_v>0\), this number is positive; it is also at most \(R_v\) and at
+most \(1\).  Define
+\[
+  G_{v,d}=\operatorname{openSegment}\bigl(D(v),D(v)+r_v q_{v,d}\bigr).
+\]
+The endpoint \(D(v)+r_v q_{v,d}\) lies on the closed first segment of
+\(\gamma\), because \(0\le r_v\le1\).  The whole closed segment from \(D(v)\)
+to this endpoint is therefore contained in the first closed segment of
+\(\gamma\) by convexity.  Thus the open segment \(G_{v,d}\) is contained in
+that first closed segment.  The carrier equation in \(\noderef{PolygonalArc}\)
+puts the first closed segment in \(\gamma.carrier\), and the carrier field of
+\(\noderef{PlaneDrawingDartArcData}\) identifies \(\gamma.carrier\) with the
+carrier of \(D.edgeArc(A.dartEdge(d))\).  This proves the required
+containment for every outgoing dart, so the displayed choices give the
+claimed direction and radial-germ functions.
+\end{proof}

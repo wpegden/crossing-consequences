@@ -182,6 +182,7 @@
 | PlanarRot90ScalarSameSideConesDisjoint | proof | - | closed |
 | PlaneDrawingDartArcData | definition | - | closed |
 | PlaneDrawingDartArcDataExists | proof | - | closed |
+| PlaneDrawingDartFirstGermsForRadii | proof | - | closed |
 | PlaneDrawingDartLocalGeometryDataExists | proof | - | open |
 | PlaneDrawingDartSectorCompatibility | proof | - | closed |
 | PlaneDrawingDartSectorData | definition | - | closed |
@@ -410,4 +411,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 372/405 closed
+**Summary:** 373/406 closed

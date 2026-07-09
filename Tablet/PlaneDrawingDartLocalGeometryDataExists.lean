@@ -7,6 +7,7 @@ import Tablet.OrdinaryDrawingImageWithoutEdge
 import Tablet.OrdinaryDrawingSegmentDirectionsNotSamePositiveRay
 import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PlaneDrawingDartArcData
+import Tablet.PlaneDrawingDartFirstGermsForRadii
 import Tablet.PlaneDrawingDartSectorWitnessData
 import Tablet.PlaneDrawingDartSideStripData
 import Tablet.PlaneDrawingDartVertexStarData
@@ -56,4 +57,23 @@ lemma PlaneDrawingDartLocalGeometryDataExists {V : Type*} [Fintype V]
                   successor d = d.symm) := by
     intro clockwiseNext hnext
     exact DartSuccessorFromLocalClockwiseNext G clockwiseNext hnext
+  have hFirstGermsForRadii :
+      ∀ (R : V → ℝ), (∀ v : V, 0 < R v) →
+        ∃ germDirection :
+            ∀ v : V, {d : G.Dart // d.toProd.1 = v} →
+              EuclideanSpace ℝ (Fin 2),
+          ∃ radialGerm :
+            ∀ v : V, {d : G.Dart // d.toProd.1 = v} →
+              Set (EuclideanSpace ℝ (Fin 2)),
+            (∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
+              germDirection v d ≠ 0) ∧
+            (∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
+              ∃ r : ℝ, 0 < r ∧ r ≤ R v ∧
+                radialGerm v d =
+                  openSegment ℝ (D.vertexPlacement v)
+                    (D.vertexPlacement v + r • germDirection v d)) ∧
+            (∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
+              radialGerm v d ⊆ (D.edgeArc (A.dartEdge d.1)).carrier) := by
+    intro R hR
+    exact PlaneDrawingDartFirstGermsForRadii G D A R hR
   sorry
