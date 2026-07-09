@@ -1,0 +1,47 @@
+\begin{lemma}
+Let \(G\) be a finite simple graph.  Suppose that for every vertex \(v\) we
+are given a permutation \(c_v\) of the darts whose tail is \(v\), and suppose
+that \(c_v\) fixes a dart exactly when that dart is the only dart with tail
+\(v\).  Then there is a permutation \(\operatorname{succ}\) of all darts such
+that, for every dart \(d\), the tail of \(\operatorname{succ}(d)\) is the head
+of \(d\), and
+\[
+  \operatorname{succ}(d)=c_{\operatorname{head}(d)}(\bar d),
+\]
+where \(\bar d\) is the reversed dart.  Moreover, if the only dart with tail
+\(\operatorname{head}(d)\) is \(\bar d\), then
+\(\operatorname{succ}(d)=\bar d\).
+\end{lemma}
+\begin{proof}
+Let \(\iota\) be the dart-reversal map \(d\mapsto \bar d\).  Since reversing a
+dart twice gives the original dart, \(\iota\) is a permutation of the set of
+all darts.
+
+Let
+\[
+  T=\coprod_v \{e:\operatorname{tail}(e)=v\}.
+\]
+The map sending a dart \(e\) to
+\((\operatorname{tail}(e),e)\) is a bijection from the set of all darts to
+\(T\), with inverse given by forgetting the displayed tail certificate.  The
+local permutations \(c_v\) assemble to a permutation \(C\) of \(T\) by
+\[
+  C(v,e)=(v,c_v(e)).
+\]
+Its inverse is obtained by applying \(c_v^{-1}\) in the same fiber, so \(C\)
+is indeed a permutation.
+
+Define \(\operatorname{succ}\) as the composition: first reverse the dart,
+then identify the result with its tail fiber in \(T\), then apply \(C\), and
+finally forget the tail-fiber certificate.  This is a composition of
+permutations and bijections, hence is a permutation of all darts.
+
+For a dart \(d\), the reversed dart \(\bar d\) has tail equal to the head of
+\(d\).  Therefore the displayed composition sends \(d\) exactly to
+\(c_{\operatorname{head}(d)}(\bar d)\), and this dart has tail
+\(\operatorname{head}(d)\), proving the formula and the tail assertion.  If
+\(\bar d\) is the only dart with tail \(\operatorname{head}(d)\), the
+assumption on \(c_{\operatorname{head}(d)}\) says that
+\(c_{\operatorname{head}(d)}(\bar d)=\bar d\).  The same formula then gives
+\(\operatorname{succ}(d)=\bar d\).
+\end{proof}

@@ -37,6 +37,7 @@
 | CyclicPresentationTriangleFanMiddleSumEven | proof | - | closed |
 | CyclicPresentationTriangleGeneralPosition | definition | - | closed |
 | CyclicToggleWeightSumEven | proof | - | closed |
+| DartSuccessorFromLocalClockwiseNext | proof | - | closed |
 | DartSuccessorPreservesFace | proof | - | closed |
 | DeleteEdgeInheritedFaceData | proof | - | closed |
 | DeleteEdgeOldFaceMap | proof | - | closed |
@@ -409,4 +410,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 371/404 closed
+**Summary:** 372/405 closed

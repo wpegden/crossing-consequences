@@ -1,5 +1,6 @@
 import Tablet.ConnectedSubsetContainedInUniqueComplementComponent
 import Tablet.CrossingFreeEdgeInteriorDisjoint
+import Tablet.DartSuccessorFromLocalClockwiseNext
 import Tablet.DrawingFaceComponent
 import Tablet.OrdinaryDrawingImage
 import Tablet.OrdinaryDrawingImageWithoutEdge
@@ -38,4 +39,21 @@ lemma PlaneDrawingDartLocalGeometryDataExists {V : Type*} [Fintype V]
       ∃ S : PlaneDrawingDartSideStripData G D A B,
         Nonempty (PlaneDrawingDartSectorWitnessData G D A B S) := by
 -- BODY
+  classical
+  have hSuccessorAssembly :
+      ∀ (clockwiseNext : ∀ v : V, Equiv.Perm {d : G.Dart // d.toProd.1 = v}),
+        (∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
+          clockwiseNext v d = d ↔
+            ∀ e : {d : G.Dart // d.toProd.1 = v}, e = d) →
+          ∃ successor : Equiv.Perm G.Dart,
+            (∀ d : G.Dart, (successor d).toProd.1 = d.toProd.2) ∧
+              (∀ d : G.Dart,
+                successor d =
+                  (clockwiseNext d.toProd.2
+                    ⟨d.symm, by simp [SimpleGraph.Dart.symm]⟩).1) ∧
+              (∀ d : G.Dart,
+                (∀ e : {e : G.Dart // e.toProd.1 = d.toProd.2}, e.1 = d.symm) →
+                  successor d = d.symm) := by
+    intro clockwiseNext hnext
+    exact DartSuccessorFromLocalClockwiseNext G clockwiseNext hnext
   sorry
