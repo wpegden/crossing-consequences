@@ -32,6 +32,8 @@ Let
   I_e=\mathrm{OrdinaryDrawingImageWithoutEdge}(G,D,e)
       \setminus\bigl(B(\gamma.source,r_0)\cup B(\gamma.target,r_1)\bigr).
 \]
+Here \(\mathrm{OrdinaryDrawingImageWithoutEdge}\) is the deleted-edge drawing
+image of \(\noderef{OrdinaryDrawingImageWithoutEdge}\).
 By \(\noderef{PlaneDrawingSelectedEdgeAwayFromEndpointCompact}\), after
 identifying the stored edge arc with \(\gamma\), this set is compact and
 disjoint from \(\gamma.carrier\).  If \(I_e\) is nonempty, apply
@@ -75,8 +77,13 @@ strips lie in \(|D|^c\).
 For the reverse dart, use the same geometric collar and swap the strip labels.
 All \(\noderef{PolygonalSideStrips}\) fields are invariant under this swap
 because the carrier and relative interior are the same and the two side
-strips simply exchange roles.  Doing this for every unoriented edge defines
-left and right side strips for all darts, and immediately gives the
+strips simply exchange roles.  We retain the oriented collar record for each
+dart: for the chosen representative it is the record just constructed, and
+for the reverse dart it is the same collar read with the opposite orientation
+and with left and right interchanged.  Thus the initial and terminal
+left-attachment sets named by that oriented record are subsets of the global
+left strip assigned to that dart.  Doing this for every unoriented edge
+defines left and right side strips for all darts, and immediately gives the
 reversal-compatibility field \(rightSideStrip(d)=leftSideStrip(\bar d)\).
 
 The local complement ownership field follows from the collar identity.  If
@@ -102,25 +109,150 @@ the definition \(\noderef{DrawingFaceComponent}\), gives the two unique-face
 fields.  This completes the construction of
 \(\noderef{PlaneDrawingDartSideStripData}\); call it \(S\).
 
-For the sector-witness data, use the sector \(C.successorSector(d)\) for each
-dart \(d\).  Its openness, connectedness, local-disk containment, complement
-containment, and disjointness from all radial germs are exactly fields of
-\(\noderef{PlaneDrawingDartVertexSectorGeometry}\).  The nonempty
-intersection with \(S.leftSideStrip(d)\) is witnessed by a point in the
-terminal endpoint access set for \(d\): the terminal endpoint
-side-labelling theorem
-\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\) places
-the terminal left endpoint piece of \(d\) in the chosen terminal cone, and the
-side-strip assembly includes that piece in the global left strip.  The
-nonempty intersection with \(S.leftSideStrip(C.star.successor(d))\) is proved
-the same way from the successor-initial access set and
-\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\).
-Both points lie in the local vertex-star ball by the local-disk containment
-field of the sector.
+For the sector-witness data, fix a dart \(d\) and put
+\(\Sigma_d=C.successorSector(d)\).  The fields
+\[
+ C.successorSector\_isOpen,\quad C.successorSector\_isConnected,\quad
+ C.successorSector\_subset\_localDisk,\quad
+ C.successorSector\_subset\_complement,\quad
+ C.successorSector\_disjoint\_radialGerm
+\]
+of \(\noderef{PlaneDrawingDartVertexSectorGeometry}\) give, respectively,
+the openness, connectedness, local-ball containment, drawing-complement
+containment, and radial-germ disjointness required for the sector in
+\(\noderef{PlaneDrawingDartSectorWitnessData}\).  It remains only to name
+the two nonempty side-strip intersections.
 
-Finally, the vertex-sector coverage field of \(C\) is exactly the coverage
-clause required by \(\noderef{PlaneDrawingDartSectorWitnessData}\), with the
-additional side-strip intersection, openness, connectedness, complement, and
-radial-disjointness properties supplied in the previous paragraph.  Thus
-\(S\) has sector-witness data, as required.
+First witness
+\[
+ \Sigma_d\cap S.leftSideStrip(d)\cap
+ B(D(d.toProd.2),C.star.localDiskRadius(d.toProd.2))
+\]
+using the terminal attachment of the actual collar chosen for
+\(\gamma=A.dartArc(d)\).  In that collar construction let
+\[
+  j_T=\gamma.vertices.length-2,\qquad h_T:j_T+1<\gamma.vertices.length
+\]
+be the last segment index, and write \(P_T\) and \(L_T\) for the corresponding
+vertex-local-piece data and local-side data.  The nonemptiness field
+\[
+  P_T.incomingLeftAttachment\_nonempty(j_T,h_T)
+\]
+of \(\noderef{PolygonalArcCollarVertexLocalPieceData}\) gives a point
+\(x_d\in P_T.incomingLeftAttachment(j_T,h_T)\).  The inclusion
+\[
+  L_T.incomingLeftAttachment\_subset\_leftSidePiece(j_T,h_T)
+\]
+from \(\noderef{PolygonalArcCollarLocalSideData}\) puts \(x_d\) in the
+terminal local left side piece \(L_T.leftSidePiece\langle j_T+1,h_T\rangle\).
+The equality for the assembled left strip in
+\(\noderef{PolygonalArcSideStripAssembly}\) says that the assembled left
+strip is the union of all left half-tubes and all local left side pieces.
+Therefore \(x_d\) lies in the assembled polygonal left strip for
+\(\gamma\), and by the definition of the dart side-strip data just
+constructed this assembled strip is exactly \(S.leftSideStrip(d)\).
+
+The same point also lies in \(\Sigma_d\).  From
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\), the defining equality
+for \(P_T.incomingLeftAttachment(j_T,h_T)\) says that \(x_d\) lies both in
+the terminal vertex disk and in the terminal left half-tube.  The vertex-disk
+equality identifies this disk with the metric ball of radius
+\(controlRadii.radius\langle j_T+1,h_T\rangle\) about \(\gamma.target\).
+Applying
+\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening}\)
+to this half-tube-and-ball membership gives
+\[
+ x_d\in
+ PolygonalArcTerminalEndpointLeftCone(\gamma,\rho_T,K_T),
+\]
+where \(\rho_T=controlRadii.radius\langle j_T+1,h_T\rangle\) and
+\(K_T\) is the terminal cone bound of the compatible oriented tubes.  In the
+construction these satisfy \(\rho_T<r_T\) and \(K_T<K_T'\), where
+\[
+  PolygonalArcTerminalEndpointLeftCone(\gamma,r_T,K_T')
+     \subseteq \Sigma_d
+\]
+is the cone-containment clause chosen from
+\(C.terminal\_left\_endpoint\_sector\_access(d)\).  The formula defining
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\) is monotone in both
+parameters: enlarging \(r\) enlarges the radial inequality
+\((z_0^2+z_1^2< (r/\operatorname{dist})^2)\), and enlarging \(K\) enlarges
+the wedge inequality \(-Kz_0<z_1<0\) because \(z_0>0\).  Hence
+\[
+ x_d\in PolygonalArcTerminalEndpointLeftCone(\gamma,r_T,K_T')
+   \subseteq \Sigma_d .
+\]
+Finally, since \(x_d\in\Sigma_d\), the local-ball containment field of
+\(C\) puts \(x_d\) in
+\[
+ B(D(d.toProd.2),C.star.localDiskRadius(d.toProd.2)).
+\]
+Thus \(x_d\) is an explicit member of the first required triple
+intersection.
+
+Second witness
+\[
+ \Sigma_d\cap S.leftSideStrip(C.star.successor(d))\cap
+ B(D(d.toProd.2),C.star.localDiskRadius(d.toProd.2))
+\]
+using the initial attachment of the successor dart.  Put
+\(s=C.star.successor(d)\) and \(\gamma_s=A.dartArc(s)\).  By the
+successor-tail field of \(\noderef{PlaneDrawingDartVertexStarData}\),
+\(s.toProd.1=d.toProd.2\), so the source endpoint of \(\gamma_s\) is the
+same placed vertex \(D(d.toProd.2)\).  In the collar construction for
+\(\gamma_s\), let \(h_0:0+1<\gamma_s.vertices.length\), and let \(P_s\) and
+\(L_s\) be its vertex-local-piece and local-side data.  The nonemptiness
+field
+\[
+  P_s.outgoingLeftAttachment\_nonempty(0,h_0)
+\]
+chooses a point \(y_d\in P_s.outgoingLeftAttachment(0,h_0)\).  The inclusion
+\[
+  L_s.outgoingLeftAttachment\_subset\_leftSidePiece(0,h_0)
+\]
+puts \(y_d\) in \(L_s.leftSidePiece\langle0,\_\rangle\), and the left-strip
+equality from \(\noderef{PolygonalArcSideStripAssembly}\) includes this
+local left side piece in the assembled left strip for \(\gamma_s\).  By the
+definition of the global dart side-strip data, that assembled strip is
+\(S.leftSideStrip(s)=S.leftSideStrip(C.star.successor(d))\).
+
+The cone membership is parallel to the terminal case.  The equality defining
+\(P_s.outgoingLeftAttachment(0,h_0)\) gives membership in the source vertex
+disk and in the initial left half-tube.  The vertex-disk equality converts
+the disk membership to the metric ball of radius
+\(controlRadii_s.radius\langle0,\_\rangle\) about \(\gamma_s.source\).
+Then
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening}\)
+places \(y_d\) in
+\[
+  PolygonalArcInitialEndpointLeftCone(\gamma_s,\rho_0,K_0),
+\]
+where \(\rho_0\) is the source control radius and \(K_0\) is the initial cone
+bound of the compatible oriented tubes for \(\gamma_s\).  These parameters
+were chosen below the radius and aperture supplied by
+\[
+ C.successor\_initial\_left\_endpoint\_sector\_access(d):
+ \quad
+ PolygonalArcInitialEndpointLeftCone(\gamma_s,r_0,K_0')
+   \subseteq \Sigma_d .
+\]
+By the same direct monotonicity of the defining inequalities in
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\), \(y_d\) lies in this
+larger initial left cone and therefore in \(\Sigma_d\).  The local-ball
+containment of \(\Sigma_d\) again puts \(y_d\) in the ball centered at
+\(D(d.toProd.2)\).  Hence \(y_d\) is an explicit member of the second
+required triple intersection.
+
+These two constructions are uniform in \(d\).  Therefore, for every dart
+\(d\), the sector \(\Sigma_d=C.successorSector(d)\) supplies the full
+\(successor\_clockwise\_sector\) field of
+\(\noderef{PlaneDrawingDartSectorWitnessData}\).  For the coverage field,
+take a vertex \(v\) and a point \(y\) in the punctured local ball and in the
+drawing complement.  The field
+\(C.vertex\_sector\_coverage\) gives a dart \(d\) with \(d.toProd.2=v\) and
+\(y\in\Sigma_d\).  Combining this membership with the sector properties and
+the two intersection witnesses just constructed for the same dart \(d\)
+gives exactly the coverage clause of
+\(\noderef{PlaneDrawingDartSectorWitnessData}\).  Thus \(S\) has
+sector-witness data, as required.
 \end{proof}
