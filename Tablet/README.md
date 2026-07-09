@@ -42,7 +42,7 @@
 | DeleteEdgeOldFaceMap | proof | - | closed |
 | DeleteNonbridgeMergesFaces | proof | - | open |
 | DeletedEdgeCandidateFaceSetBasic | proof | - | closed |
-| DeletedEdgeCandidateFaceSetMaximal | proof | - | open |
+| DeletedEdgeCandidateFaceSetMaximal | proof | - | closed |
 | DeletedEdgeCandidateFacesComplete | proof | - | open |
 | DeletedEdgeCandidatePointUnique | proof | - | open |
 | DeletedEdgeComplementComponents | proof | - | closed |
@@ -403,4 +403,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 361/398 closed
+**Summary:** 362/398 closed
