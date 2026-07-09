@@ -11,6 +11,7 @@ import Tablet.PlaneDrawingDartFirstGermsForRadii
 import Tablet.PlaneDrawingDartSectorWitnessData
 import Tablet.PlaneDrawingDartSideStripData
 import Tablet.PlaneDrawingDartSourceEndpointRayCovers
+import Tablet.PlaneDrawingDartUnitFirstGermsForRadii
 import Tablet.PlaneDrawingDartVertexStarData
 import Tablet.PlaneDrawingSelectedEdgeAwayFromEndpointCompact
 import Tablet.PolygonalArc
@@ -58,8 +59,12 @@ lemma PlaneDrawingDartLocalGeometryDataExists {V : Type*} [Fintype V]
                   successor d = d.symm) := by
     intro clockwiseNext hnext
     exact DartSuccessorFromLocalClockwiseNext G clockwiseNext hnext
-  have hFirstGermsForRadii :
+  have hUnitFirstGermsForRadii :
       ∀ (R : V → ℝ), (∀ v : V, 0 < R v) →
+        (∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
+          R v ≤ ‖(A.dartArc d.1).vertices[1]'(Nat.lt_of_succ_le
+              (A.dartArc d.1).length_ge_two) -
+            D.vertexPlacement v‖) →
         ∃ germDirection :
             ∀ v : V, {d : G.Dart // d.toProd.1 = v} →
               EuclideanSpace ℝ (Fin 2),
@@ -74,19 +79,62 @@ lemma PlaneDrawingDartLocalGeometryDataExists {V : Type*} [Fintype V]
                   openSegment ℝ (D.vertexPlacement v)
                     (D.vertexPlacement v + r • germDirection v d)) ∧
             (∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
-              radialGerm v d ⊆ (D.edgeArc (A.dartEdge d.1)).carrier) := by
-    intro R hR
-    exact PlaneDrawingDartFirstGermsForRadii G D A R hR
+              radialGerm v d ⊆ (D.edgeArc (A.dartEdge d.1)).carrier) ∧
+            (∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
+              radialGerm v d ⊆ Metric.ball (D.vertexPlacement v) (R v)) := by
+    intro R hR hRle
+    exact PlaneDrawingDartUnitFirstGermsForRadii G D A R hR hRle
   obtain ⟨sourceRayRadius, sourceRayRadius_pos, sourceRayRadius_cover⟩ :=
     PlaneDrawingDartSourceEndpointRayCovers G D A
+  let firstSegmentNorm :
+      ∀ v : V, {d : G.Dart // d.toProd.1 = v} → ℝ :=
+    fun v d =>
+      ‖(A.dartArc d.1).vertices[1]'(Nat.lt_of_succ_le
+          (A.dartArc d.1).length_ge_two) - D.vertexPlacement v‖
+  have firstSegmentNorm_pos :
+      ∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
+        0 < firstSegmentNorm v d := by
+    intro v d
+    dsimp [firstSegmentNorm]
+    apply norm_pos_iff.mpr
+    let γ : PolygonalArc := A.dartArc d.1
+    have hfirst : 1 < γ.vertices.length := Nat.lt_of_succ_le γ.length_ge_two
+    have hzero : 0 < γ.vertices.length := by
+      have hlen := γ.length_ge_two
+      omega
+    have hsource_vertex : γ.vertices[0] = γ.source := by
+      have hget : γ.vertices[0]? = some γ.vertices[0] :=
+        List.getElem?_eq_getElem hzero
+      rw [← List.head?_eq_getElem?, γ.source_eq_head] at hget
+      exact Option.some.inj hget.symm
+    have hsource_v : γ.source = D.vertexPlacement v := by
+      simpa [γ, d.2] using A.dartArc_source d.1
+    have hzero_vertex : γ.vertices[0] = D.vertexPlacement v := by
+      simpa [hsource_v] using hsource_vertex
+    intro hq
+    have h1eq0 : γ.vertices[1] = γ.vertices[0] := by
+      have h1eqv : γ.vertices[1] = D.vertexPlacement v := by
+        have htmp : γ.vertices[1] - D.vertexPlacement v = 0 := by
+          simpa [γ] using hq
+        exact sub_eq_zero.mp htmp
+      exact h1eqv.trans hzero_vertex.symm
+    have hidx : (1 : ℕ) = 0 := by
+      exact γ.simple_vertices.getElem_inj_iff.mp h1eq0
+    omega
   let localDiskRadius : V → ℝ := fun v =>
     if h : Nonempty {d : G.Dart // d.toProd.1 = v} then
       min 1
-        (Finset.univ.inf'
-          (show (Finset.univ : Finset {d : G.Dart // d.toProd.1 = v}).Nonempty from by
-            rcases h with ⟨d⟩
-            exact ⟨d, Finset.mem_univ d⟩)
-          (sourceRayRadius v))
+        (min
+          (Finset.univ.inf'
+            (show (Finset.univ : Finset {d : G.Dart // d.toProd.1 = v}).Nonempty from by
+              rcases h with ⟨d⟩
+              exact ⟨d, Finset.mem_univ d⟩)
+            (sourceRayRadius v))
+          (Finset.univ.inf'
+            (show (Finset.univ : Finset {d : G.Dart // d.toProd.1 = v}).Nonempty from by
+              rcases h with ⟨d⟩
+              exact ⟨d, Finset.mem_univ d⟩)
+            (firstSegmentNorm v)))
     else
       1
   have localDiskRadius_pos : ∀ v : V, 0 < localDiskRadius v := by
@@ -95,9 +143,13 @@ lemma PlaneDrawingDartLocalGeometryDataExists {V : Type*} [Fintype V]
     · dsimp [localDiskRadius]
       rw [dif_pos hv]
       refine lt_min zero_lt_one ?_
-      exact (Finset.lt_inf'_iff _).2 (by
-        intro d _hd
-        exact sourceRayRadius_pos v d)
+      refine lt_min ?_ ?_
+      · exact (Finset.lt_inf'_iff _).2 (by
+          intro d _hd
+          exact sourceRayRadius_pos v d)
+      · exact (Finset.lt_inf'_iff _).2 (by
+          intro d _hd
+          exact firstSegmentNorm_pos v d)
     · dsimp [localDiskRadius]
       rw [dif_neg hv]
       norm_num
@@ -109,7 +161,18 @@ lemma PlaneDrawingDartLocalGeometryDataExists {V : Type*} [Fintype V]
     dsimp [localDiskRadius]
     rw [dif_pos hv]
     exact (min_le_right 1 _).trans
-      (Finset.inf'_le (f := sourceRayRadius v) (Finset.mem_univ d))
+      ((min_le_left _ _).trans
+        (Finset.inf'_le (f := sourceRayRadius v) (Finset.mem_univ d)))
+  have localDiskRadius_le_firstSegmentNorm :
+      ∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
+        localDiskRadius v ≤ firstSegmentNorm v d := by
+    intro v d
+    have hv : Nonempty {d : G.Dart // d.toProd.1 = v} := ⟨d⟩
+    dsimp [localDiskRadius]
+    rw [dif_pos hv]
+    exact (min_le_right 1 _).trans
+      ((min_le_right _ _).trans
+        (Finset.inf'_le (f := firstSegmentNorm v) (Finset.mem_univ d)))
   have localDisk_sourceRay_cover :
       ∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
         let γ := A.dartArc d.1
@@ -130,8 +193,11 @@ lemma PlaneDrawingDartLocalGeometryDataExists {V : Type*} [Fintype V]
           (localDiskRadius_le_sourceRayRadius v d))
     exact sourceRayRadius_cover v d ⟨hxball, hx.2⟩
   obtain ⟨germDirection, radialGerm, germDirection_ne_zero,
-      radialGerm_eq_openSegment, radialGerm_subset_dartArc⟩ :=
-    hFirstGermsForRadii localDiskRadius localDiskRadius_pos
+      radialGerm_eq_openSegment, radialGerm_subset_dartArc,
+      radialGerm_subset_localDisk⟩ :=
+    hUnitFirstGermsForRadii localDiskRadius localDiskRadius_pos (by
+      intro v d
+      simpa [firstSegmentNorm] using localDiskRadius_le_firstSegmentNorm v d)
   have hLocalCyclicPerm :
       ∀ v : V,
         ∃ p : Equiv.Perm {d : G.Dart // d.toProd.1 = v},
@@ -246,7 +312,23 @@ lemma PlaneDrawingDartLocalGeometryDataExists {V : Type*} [Fintype V]
       radialGerm_subset_dartArc := radialGerm_subset_dartArc
       localDisk_meets_drawing_only_incident_germs := by
         intro v
-        sorry
+        apply Set.Subset.antisymm
+        · intro x hx
+          sorry
+        · intro x hx
+          rcases hx with hxcenter | hxgerm
+          · rcases hxcenter with rfl
+            constructor
+            · exact Metric.mem_ball_self (x := D.vertexPlacement v)
+                (ε := localDiskRadius v) (localDiskRadius_pos v)
+            · rw [OrdinaryDrawingImage]
+              exact Or.inl ⟨v, rfl⟩
+          · rcases Set.mem_iUnion.mp hxgerm with ⟨d, hxd⟩
+            constructor
+            · exact radialGerm_subset_localDisk v d hxd
+            · rw [OrdinaryDrawingImage]
+              exact Or.inr
+                (Set.mem_iUnion.2 ⟨A.dartEdge d.1, radialGerm_subset_dartArc v d hxd⟩)
       clockwiseNext := clockwiseNext
       fullClockwiseTurn := fullClockwiseTurn
       fullClockwiseTurn_pos := fullClockwiseTurn_pos

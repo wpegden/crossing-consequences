@@ -1,0 +1,55 @@
+\begin{lemma}
+Let \(G\) be a finite simple graph, let \(D\) be an ordinary polygonal drawing
+of \(G\), and let \(A\) be dart-arc data.  Let \(R_v>0\) be a positive radius at
+each vertex, and suppose that for every outgoing dart \(d\) with tail \(v\), the
+radius \(R_v\) is at most the length of the first segment vector of
+\(A.dartArc(d)\) at \(D(v)\).  Then there are nonzero germ directions and radial
+germs for all outgoing darts such that each radial germ has the form
+\[
+  \operatorname{openSegment}(D(v),D(v)+r_{v,d}u_{v,d})
+\]
+for its chosen germ direction \(u_{v,d}\) and some \(0<r_{v,d}\le R_v\), is
+contained in the corresponding drawn edge carrier, and is contained in the
+metric ball \(B(D(v),R_v)\).
+\end{lemma}
+\begin{proof}
+Fix an outgoing dart \(d\) with tail \(v\), and write
+\(\gamma=A.dartArc(d)\).  The first segment vector is
+\[
+  q_{v,d}=\gamma.vertices_1-D(v),
+\]
+where the index \(1\) is valid because every polygonal arc has at least two
+listed vertices.  The source field in \(\noderef{PlaneDrawingDartArcData}\)
+identifies \(\gamma.source\) with \(D(v)\).  Since \(\gamma.vertices_0\) is
+\(\gamma.source\), if \(q_{v,d}=0\) then the zeroth and first listed vertices of
+\(\gamma\) would be equal.  This contradicts the noduplicate vertex list in
+\(\noderef{PolygonalArc}\).  Thus \(q_{v,d}\ne0\).
+
+Define the germ direction to be the normalized vector
+\[
+  u_{v,d}=\|q_{v,d}\|^{-1}q_{v,d}.
+\]
+It is nonzero because \(q_{v,d}\ne0\).  Define the radial germ to be
+\[
+  R_{v,d}=\operatorname{openSegment}(D(v),D(v)+R_vu_{v,d}).
+\]
+This has the required open-segment form with parameter \(r=R_v\), and
+\(0<R_v\) by hypothesis.
+
+It remains to check the two containments.  Since \(R_v\le \|q_{v,d}\|\), the
+endpoint \(D(v)+R_vu_{v,d}\) lies on the closed first segment from \(D(v)\) to
+\(\gamma.vertices_1\): it is the affine point with coefficient
+\(R_v/\|q_{v,d}\|\in[0,1]\).  Therefore the whole open segment
+\(R_{v,d}\) is contained in that first closed segment.  The carrier formula in
+\(\noderef{PolygonalArc}\) puts this first segment inside \(\gamma.carrier\),
+and the carrier field of \(\noderef{PlaneDrawingDartArcData}\) identifies
+\(\gamma.carrier\) with the stored edge carrier \(D.edgeArc(A.dartEdge(d))\).
+
+Finally, \(u_{v,d}\) has norm \(1\), so the second endpoint
+\(D(v)+R_vu_{v,d}\) lies in the closed ball of radius \(R_v\) centered at
+\(D(v)\), while \(D(v)\) itself is also in that closed ball.  The two endpoints
+are distinct because \(R_v>0\) and \(u_{v,d}\ne0\).  Euclidean balls are
+strictly convex, so the open segment between two distinct points of the closed
+ball is contained in the open ball.  Hence \(R_{v,d}\subset B(D(v),R_v)\).
+These constructions are uniform in \(v\) and \(d\), giving all asserted fields.
+\end{proof}
