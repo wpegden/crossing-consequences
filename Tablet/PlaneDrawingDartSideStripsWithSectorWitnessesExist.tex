@@ -17,11 +17,9 @@ relative-interior description in \(\noderef{PolygonalArc}\).
 Choose endpoint-isolating radii for \(\gamma\) using
 \(\noderef{PolygonalArcEndpointIsolationExists}\).  Shrink the source and
 target radii so that the corresponding endpoint balls are contained in the
-local vertex-star balls supplied by \(C.star\), and also so that the terminal
-left endpoint cone of \(d\) and the initial left endpoint cone of the
-successor dart are among the cone apertures contained in the corresponding
-sectors by \(C.terminal\_left\_endpoint\_sector\_access\) and
-\(C.successor\_initial\_left\_endpoint\_sector\_access\).  The endpoint-isolation
+local vertex-star balls supplied by \(C.star\), and below the sector-access
+radii that will be chosen for the two orientations of this edge in the next
+paragraph.  The endpoint-isolation
 conclusion is preserved under shrinking: positivity remains, the inequalities
 with the first and last segment lengths remain true by monotonicity, the two
 closed endpoint balls remain disjoint as subsets of the original disjoint
@@ -43,36 +41,59 @@ between \(I_e\) and \(\gamma.carrier\); if \(I_e\) is empty, choose any
 positive bound.  Let \(\eta>0\) be smaller than this separation and smaller
 than the endpoint and vertex-star radii already fixed.
 
-Use the endpoint access in \(C\) to choose positive aperture constants
-\(K_0,K_1\) so that the initial and terminal left endpoint cones selected for
-the collar lie inside the appropriate adjacent sectors \(\Sigma\).  Apply
-\(\noderef{PolygonalArcCollarControlRadiiExistsBelow}\) with
+For each oriented dart \(q\) we choose the endpoint apertures with the later
+left-strip complement proof already in mind.  At the terminal endpoint of
+\(q\), use
+\[
+  C.terminal\_left\_endpoint\_sector\_access(q)
+\]
+to choose a positive terminal radius and aperture whose terminal left cone is
+contained in \(C.successorSector(q)\).  At the initial endpoint of \(q\), let
+\[
+  p=C.star.successor^{-1}(q).
+\]
+Then \(C.star.successor(p)=q\), and
+\(\noderef{PlaneDrawingDartVertexStarData}\) gives
+\(q.toProd.1=p.toProd.2\).  Hence
+\[
+  C.successor\_initial\_left\_endpoint\_sector\_access(p)
+\]
+chooses a positive initial radius and aperture for the initial left cone of
+\(q\), contained in \(C.successorSector(p)\).  Shrink the endpoint-isolating
+radii so that they are below these sector-access radii and below the local
+vertex-star radii at the two endpoints.  This preserves endpoint isolation by
+the monotonicity noted above.  For the fixed unoriented edge there are only
+the two orientations \(d\) and \(\bar d\); at each physical endpoint we take
+the finite minimum of the positive access radii and apertures required by the
+two oriented records.  Thus the same geometric collar can later be read in
+either orientation and still satisfy the initial-left and terminal-left
+sector-access bounds for that orientation.
+
+Apply \(\noderef{PolygonalArcCollarControlRadiiExistsBelow}\) with
 \(\gamma,\eta,r_0,r_1\), then
 \(\noderef{PolygonalArcCollarMiddleSegmentDataExists}\) and
 \(\noderef{PolygonalArcCollarMiddleForbiddenMarginsExists}\).  Apply
 \(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\) with the
 chosen endpoint apertures.  It gives oriented tube data whose endpoint cone
-bounds are smaller than \(K_0,K_1\) and whose nonendpoint control balls avoid
-the opposite endpoint balls.  Now
-\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointCaps}\) supplies
-the vertex-local pieces and local-side data, with endpoint non-arc pieces
-contained in the selected endpoint cones.  Finally
+bounds are smaller than the chosen apertures, whose non-first tubes avoid the
+source endpoint ball, and whose non-last tubes avoid the target endpoint ball.
+Choose the vertex-local pieces and local-side data using the endpoint-capped
+construction of
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointCaps}\).  At the
+source endpoint we use explicitly the model of
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\), so the
+source left side piece is the transported upper wedge, and
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening}\)
+puts every point of the first left half-tube inside the source control ball in
+the same initial left wedge.  At the target endpoint we use explicitly the
+reversed model of
+\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\), so the
+target left side piece is the transported lower wedge, and
+\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening}\)
+puts every point of the last left half-tube inside the target control ball in
+that same terminal left wedge.  Finally
 \(\noderef{PolygonalArcSideStripAssembly}\) assembles these local and middle
 pieces into \(\noderef{PolygonalSideStrips}\) for \(\gamma\).
-
-The assembled collar avoids the rest of the drawing.  Away from endpoint
-balls, every collar point is within distance \(<\eta\) of \(\gamma.carrier\),
-so it misses \(I_e\).  Inside an endpoint ball, the endpoint-cap theorem
-places the relevant left endpoint collar pieces in the chosen left endpoint
-cones, and the remaining endpoint pieces in the opposite side strips.  The
-left endpoint cones were chosen inside the sectors from \(C\), and those
-sectors are contained in the complement of the drawing image and are disjoint
-from all radial germs.  The local drawing identity in \(C.star\) lists every
-drawing point in the
-endpoint ball as the vertex together with the radial germs; the endpoint
-collars omit the vertex, and \(\noderef{PolygonalSideStrips}\) already makes
-each side strip disjoint from the selected edge carrier.  Hence both side
-strips lie in \(|D|^c\).
 
 For the reverse dart, use the same geometric collar and swap the strip labels.
 All \(\noderef{PolygonalSideStrips}\) fields are invariant under this swap
@@ -85,6 +106,103 @@ left-attachment sets named by that oriented record are subsets of the global
 left strip assigned to that dart.  Doing this for every unoriented edge
 defines left and right side strips for all darts, and immediately gives the
 reversal-compatibility field \(rightSideStrip(d)=leftSideStrip(\bar d)\).
+Call this candidate dart side-strip assignment \(S\); the next paragraphs
+verify the remaining fields of
+\(\noderef{PlaneDrawingDartSideStripData}\).
+
+We now prove the two drawing-complement subset fields pointwise.  It is enough
+first to prove the left-strip field for every dart \(q\), because the right
+field for \(q\) follows from
+\[
+  S.rightSideStrip(q)=S.leftSideStrip(\bar q)
+\]
+and the left-strip field applied to \(\bar q\).
+
+Fix \(q\), put \(\gamma_q=A.dartArc(q)\), and let
+\(x\in S.leftSideStrip(q)\).  Use the equality supplied by
+\(\noderef{PolygonalArcSideStripAssembly}\): the assembled left strip is the
+union of all positive middle half-tubes and all local left side pieces.  Thus
+\(x\) is in some left half-tube or in some local left side piece.  Suppose, for
+contradiction, that \(x\in OrdinaryDrawingImage(G,D)\).
+
+First assume \(x\) is outside both endpoint balls chosen for \(\gamma_q\).
+Since the left strip is contained in the assembled collar, the final
+eta-neighborhood clause of \(\noderef{PolygonalArcSideStripAssembly}\) gives a
+point \(a\in\gamma_q.carrier\) with \(\operatorname{dist}(x,a)<\eta\).  The
+side-strip datum \(\noderef{PolygonalSideStrips}\) gives
+\[
+  S.leftSideStrip(q)\cap\gamma_q.carrier=\varnothing,
+\]
+so \(x\) is not on the selected edge carrier.  Because \(x\) is nevertheless
+in the drawing image, it lies in
+\(\mathrm{OrdinaryDrawingImageWithoutEdge}(G,D,e)\), where \(e\) is the
+unoriented edge underlying \(q\), and being outside the two endpoint balls
+puts \(x\in I_e\).  But \(I_e\) was separated from \(\gamma_q.carrier\) by at
+least \(\eta\), contradicting \(\operatorname{dist}(x,a)<\eta\).
+
+Now suppose \(x\) lies in the initial endpoint ball of \(\gamma_q\).  The
+endpoint-ball separation fields chosen above eliminate every non-source local
+vertex collar and every non-first middle tube from this ball.  Therefore the
+assembly equality leaves only two possible left-strip pieces at the source:
+the source local left side piece and the first left half-tube.  In the first
+case, the explicit source endpoint labelling from
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\) says
+that \(x\) lies in the transported initial left wedge.  In the second case,
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening}\)
+puts \(x\) in the same wedge.  Since the control radius and aperture were
+chosen below those supplied by
+\[
+  C.successor\_initial\_left\_endpoint\_sector\_access(p),
+  \qquad p=C.star.successor^{-1}(q),
+\]
+monotonicity of the defining inequalities of
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\) gives
+\[
+  x\in C.successorSector(p).
+\]
+Also the endpoint ball was chosen inside the local ball at \(q.toProd.1\),
+which equals \(p.toProd.2\).  The local drawing identity in
+\(\noderef{PlaneDrawingDartVertexStarData}\) says that any drawing point in
+this local ball is either the vertex itself or lies in a radial germ at that
+vertex.  The endpoint taper omits the vertex by
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\), and
+the selected side-strip point is not on the selected carrier by
+\(\noderef{PolygonalSideStrips}\).  For every radial germ, including the
+selected one, \(C.successorSector(p)\) is disjoint from that germ by
+\(\noderef{PlaneDrawingDartVertexSectorGeometry}\).  This contradicts
+\(x\in OrdinaryDrawingImage(G,D)\).
+
+The terminal endpoint case is the same, with the orientation bookkeeping
+reversed.  Endpoint-ball separation leaves only the target local left side
+piece or the last left half-tube.  The target local left side piece is the
+lower wedge in the reversed chart of
+\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\), and
+\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening}\)
+puts the part of the last left half-tube inside the target ball in that same
+lower wedge.  This lower wedge is precisely
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\).  Its parameters are below
+the radius and aperture chosen from
+\[
+  C.terminal\_left\_endpoint\_sector\_access(q),
+\]
+so monotonicity gives \(x\in C.successorSector(q)\).  The target endpoint ball
+is contained in the local ball at \(q.toProd.2\), and the same local drawing
+identity of \(\noderef{PlaneDrawingDartVertexStarData}\) reduces a possible
+drawing point there to the endpoint vertex or a radial germ.  The terminal
+taper omits the endpoint, the left strip is disjoint from the selected carrier
+by \(\noderef{PolygonalSideStrips}\), and
+\(\noderef{PlaneDrawingDartVertexSectorGeometry}\) makes
+\(C.successorSector(q)\) disjoint from every radial germ at \(q.toProd.2\).
+Again \(x\notin OrdinaryDrawingImage(G,D)\), a contradiction.
+
+The three cases exhaust all points of \(S.leftSideStrip(q)\): a point is
+outside both endpoint balls, in the source endpoint ball, or in the target
+endpoint ball; the endpoint balls are disjoint by endpoint isolation.  Hence
+\[
+  S.leftSideStrip(q)\subseteq OrdinaryDrawingImage(G,D)^c
+\]
+for every dart \(q\), and the reversal identity gives the corresponding
+right-strip subset field.
 
 The local complement ownership field follows from the collar identity.  If
 \(x\in(A.dartArc(d)).relativeInterior\), the side-strip data for \(d\) gives
@@ -107,7 +225,7 @@ strip is nonempty.  Applying
 \(\noderef{ConnectedSubsetContainedInUniqueComplementComponent}\), and then
 the definition \(\noderef{DrawingFaceComponent}\), gives the two unique-face
 fields.  This completes the construction of
-\(\noderef{PlaneDrawingDartSideStripData}\); call it \(S\).
+\(\noderef{PlaneDrawingDartSideStripData}\).
 
 For the sector-witness data, fix a dart \(d\) and put
 \(\Sigma_d=C.successorSector(d)\).  The fields
