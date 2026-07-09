@@ -77,21 +77,23 @@ Apply \(\noderef{PolygonalArcCollarControlRadiiExistsBelow}\) with
 chosen endpoint apertures.  It gives oriented tube data whose endpoint cone
 bounds are smaller than the chosen apertures, whose non-first tubes avoid the
 source endpoint ball, and whose non-last tubes avoid the target endpoint ball.
-Choose the vertex-local pieces and local-side data using the endpoint-capped
-construction of
-\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointCaps}\).  At the
-source endpoint we use explicitly the model of
-\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\), so the
-source left side piece is the transported upper wedge, and
+Choose the vertex-local pieces and local-side data using
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\).
+Besides the endpoint omission, endpoint-collar containment, and endpoint-ball
+separation fields, this helper records the two one-sided facts needed later:
+the source local left side piece lies in the chosen
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\), and the target local left
+side piece lies in the chosen
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\).  These facts are attached
+to the oriented collar record, so when the same geometric collar is read with
+the reverse orientation they apply to that reverse-oriented source and target
+as well.  The half-tube endpoint cases remain separate:
 \(\noderef{PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening}\)
 puts every point of the first left half-tube inside the source control ball in
-the same initial left wedge.  At the target endpoint we use explicitly the
-reversed model of
-\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\), so the
-target left side piece is the transported lower wedge, and
+the corresponding initial left wedge, and
 \(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening}\)
 puts every point of the last left half-tube inside the target control ball in
-that same terminal left wedge.  Finally
+the corresponding terminal left wedge.  Finally
 \(\noderef{PolygonalArcSideStripAssembly}\) assembles these local and middle
 pieces into \(\noderef{PolygonalSideStrips}\) for \(\gamma\).
 
@@ -144,29 +146,29 @@ Now suppose \(x\) lies in the initial endpoint ball of \(\gamma_q\).  The
 endpoint-ball separation fields chosen above eliminate every non-source local
 vertex collar and every non-first middle tube from this ball.  Therefore the
 assembly equality leaves only two possible left-strip pieces at the source:
-the source local left side piece and the first left half-tube.  In the first
-case, the explicit source endpoint labelling from
-\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\) says
-that \(x\) lies in the transported initial left wedge.  In the second case,
-\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening}\)
-puts \(x\) in the same wedge.  Since the control radius and aperture were
-chosen below those supplied by
+the source local left side piece and the first left half-tube.  In the local
+side-piece case,
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\)
+puts \(x\) directly in the initial left cone whose parameters were chosen
+from
 \[
   C.successor\_initial\_left\_endpoint\_sector\_access(p),
   \qquad p=C.star.successor^{-1}(q),
 \]
-monotonicity of the defining inequalities of
-\(\noderef{PolygonalArcInitialEndpointLeftCone}\) gives
-\[
-  x\in C.successorSector(p).
-\]
+so \(x\in C.successorSector(p)\).  In the first-left-half-tube case,
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening}\)
+places \(x\) in a smaller initial left cone, and monotonicity of the defining
+inequalities of \(\noderef{PolygonalArcInitialEndpointLeftCone}\) gives the
+same conclusion \(x\in C.successorSector(p)\).
 Also the endpoint ball was chosen inside the local ball at \(q.toProd.1\),
 which equals \(p.toProd.2\).  The local drawing identity in
 \(\noderef{PlaneDrawingDartVertexStarData}\) says that any drawing point in
 this local ball is either the vertex itself or lies in a radial germ at that
-vertex.  The endpoint taper omits the vertex by
-\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\), and
-the selected side-strip point is not on the selected carrier by
+vertex.  In the local side-piece branch, endpoint omission follows from
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\) and
+the side-piece containment in its vertex collar; in the half-tube branch, the
+initial left cone has positive forward coordinate and therefore omits the
+source vertex.  The selected side-strip point is not on the selected carrier by
 \(\noderef{PolygonalSideStrips}\).  For every radial germ, including the
 selected one, \(C.successorSector(p)\) is disjoint from that germ by
 \(\noderef{PlaneDrawingDartVertexSectorGeometry}\).  This contradicts
@@ -174,23 +176,27 @@ selected one, \(C.successorSector(p)\) is disjoint from that germ by
 
 The terminal endpoint case is the same, with the orientation bookkeeping
 reversed.  Endpoint-ball separation leaves only the target local left side
-piece or the last left half-tube.  The target local left side piece is the
-lower wedge in the reversed chart of
-\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\), and
-\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening}\)
-puts the part of the last left half-tube inside the target ball in that same
-lower wedge.  This lower wedge is precisely
-\(\noderef{PolygonalArcTerminalEndpointLeftCone}\).  Its parameters are below
-the radius and aperture chosen from
+piece or the last left half-tube.  In the local side-piece case,
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\)
+places \(x\) directly in the terminal left cone whose parameters were chosen
+from
 \[
   C.terminal\_left\_endpoint\_sector\_access(q),
 \]
-so monotonicity gives \(x\in C.successorSector(q)\).  The target endpoint ball
-is contained in the local ball at \(q.toProd.2\), and the same local drawing
-identity of \(\noderef{PlaneDrawingDartVertexStarData}\) reduces a possible
-drawing point there to the endpoint vertex or a radial germ.  The terminal
-taper omits the endpoint, the left strip is disjoint from the selected carrier
-by \(\noderef{PolygonalSideStrips}\), and
+so \(x\in C.successorSector(q)\).  In the last-left-half-tube case,
+\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening}\)
+places \(x\) in a smaller terminal left cone, and monotonicity of
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\) gives the same sector
+membership.  The target endpoint ball is contained in the local ball at
+\(q.toProd.2\), and the same local drawing identity of
+\(\noderef{PlaneDrawingDartVertexStarData}\) reduces a possible drawing point
+there to the endpoint vertex or a radial germ.  In the local side-piece
+branch, endpoint omission follows from
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\) and
+the side-piece containment in its vertex collar; in the half-tube branch, the
+terminal left cone has positive reversed-forward coordinate and so omits the
+target endpoint.  The left strip is disjoint from the selected carrier by
+\(\noderef{PolygonalSideStrips}\), and
 \(\noderef{PlaneDrawingDartVertexSectorGeometry}\) makes
 \(C.successorSector(q)\) disjoint from every radial germ at \(q.toProd.2\).
 Again \(x\notin OrdinaryDrawingImage(G,D)\), a contradiction.

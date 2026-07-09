@@ -1,0 +1,126 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc with fixed collar control radii, middle
+segments, forbidden margins, and compatible oriented tube data.  Let
+\(r_0,r_1,K_0,K_1\) be positive.  Suppose the source and target control radii
+are respectively \(<r_0\) and \(<r_1\), the initial and terminal endpoint cone
+bounds of the compatible tube datum are respectively \(<K_0\) and \(<K_1\),
+every non-source control disk is disjoint from \(B(\gamma.source,r_0)\), and
+every non-target control disk is disjoint from \(B(\gamma.target,r_1)\).
+Then one can choose vertex-local pieces and local side data such that the
+source and target vertex collars omit \(\gamma.source\) and \(\gamma.target\),
+the source endpoint collar away from \(\gamma.relativeInterior\) is contained
+in \(PolygonalArcInitialEndpointCone(\gamma,r_0,K_0)\), the target endpoint
+collar away from \(\gamma.relativeInterior\) is contained in
+\(PolygonalArcTerminalEndpointCone(\gamma,r_1,K_1)\), every non-source vertex
+collar is disjoint from \(B(\gamma.source,r_0)\), every non-target vertex
+collar is disjoint from \(B(\gamma.target,r_1)\), and in addition
+\[
+  localSideData.leftSidePiece(0)
+    \subseteq PolygonalArcInitialEndpointLeftCone(\gamma,r_0,K_0),
+\]
+\[
+  localSideData.leftSidePiece(\gamma.vertices.length-1)
+    \subseteq PolygonalArcTerminalEndpointLeftCone(\gamma,r_1,K_1).
+\]
+\end{helper}
+\begin{proof}
+We construct the same endpoint-capped local side datum as in the collar
+construction, but keep track of the one-sided endpoint pieces.  Let \(S\) be
+the separated tube datum underlying the compatible oriented tubes, and choose
+vertex-local pieces by
+\(\noderef{PolygonalArcCollarVertexLocalPieceDataExists}\).  At non-endpoint
+vertices use the ordinary local two-sector construction supplied by
+\(\noderef{PolygonalArcCollarLocalTopologyDataExists}\).  At the two endpoints
+replace the ordinary vertex disks by the disk-capped tapered endpoint collars
+described below.  The attachment inclusions for half-tubes are the strengthened
+endpoint attachment inclusions from
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening}\)
+and
+\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening}\).
+Together with the unchanged interior pieces and the compatible-tube
+disjointness fields, these choices verify the fields of
+\(\noderef{PolygonalArcCollarLocalSideData}\): the endpoint collars are open,
+the local side pieces are open and connected, the endpoint collars lie in their
+control disks, all prescribed left and right attachments enter the
+corresponding local side pieces, left and right pieces are disjoint, signed
+half-tubes avoid \(\gamma.carrier\), and deleting \(\gamma.relativeInterior\)
+from each vertex collar leaves exactly the union of the two local side pieces.
+
+The two endpoint omissions and the two endpoint collar-minus-arc containments
+follow directly from the disk-capped endpoint models.  At the source, the
+source model omits \(p_0=\gamma.source\); because the source control radius is
+\(<r_0\) and the initial cone bound is \(<K_0\), the whole source collar away
+from the outgoing germ lies in
+\(PolygonalArcInitialEndpointCone(\gamma,r_0,K_0)\).  At the target, the
+terminal model omits \(p_m=\gamma.target\); the inequalities
+\(\rho_m<r_1\) and \(\kappa_m<K_1\) similarly put the target collar away from
+the incoming germ inside
+\(PolygonalArcTerminalEndpointCone(\gamma,r_1,K_1)\).  The non-source and
+non-target endpoint-ball disjointness fields are exactly the assumed
+disjointness of non-endpoint control disks, because every vertex collar is a
+subset of its corresponding control disk.  Thus all fields listed in the
+statement before the final two one-sided inclusions hold.
+
+It remains to record those two one-sided inclusions.  At the source, write
+\(p_0=\gamma.source\), \(p_1=\gamma.vertices_1\), \(\rho_0\) for the source
+control radius, and \(\kappa_0\) for the initial cone bound of the first
+oriented tube.  The source endpoint model in
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\) uses the
+chart
+\[
+  \Phi_0(z)=p_0+z_0(p_1-p_0)+z_1\operatorname{rot}_{90}(p_1-p_0)
+\]
+and labels the source local left side piece by the transported upper wedge
+\[
+  0<z_0,\qquad z_0^2+z_1^2<
+       \left(\frac{\rho_0}{\operatorname{dist}(p_0,p_1)}\right)^2,\qquad
+  0<z_1<\kappa_0 z_0 .
+\]
+This is the side of the disk-capped source taper to which the positive
+oriented half-tube attaches.
+
+Let \(x\) be in the source local left side piece.  Then
+\(x=\Phi_0(z)\) for a \(z\) satisfying the displayed upper-wedge
+inequalities.  Since \(\rho_0<r_0\), the disk inequality strengthens to
+\[
+  z_0^2+z_1^2<
+       \left(\frac{r_0}{\operatorname{dist}(p_0,p_1)}\right)^2 .
+\]
+Since \(\kappa_0<K_0\) and \(z_0>0\), the transverse inequality strengthens
+to \(0<z_1<K_0z_0\).  These are exactly the defining inequalities of
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\) with parameters
+\((r_0,K_0)\).  Hence the whole source local left side piece is contained in
+\(PolygonalArcInitialEndpointLeftCone(\gamma,r_0,K_0)\).
+
+At the target, let \(p_m=\gamma.target\), let \(p_{m-1}\) be the previous
+listed vertex, let \(\rho_m\) be the target control radius, and let
+\(\kappa_m\) be the terminal cone bound of the last oriented tube.  The
+terminal endpoint model in
+\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\) uses
+the reversed chart
+\[
+  \Phi_m(z)=p_m+z_0(p_{m-1}-p_m)+
+       z_1\operatorname{rot}_{90}(p_{m-1}-p_m).
+\]
+For the original orientation the endpoint labels are swapped: the terminal
+local left side piece is the transported lower wedge
+\[
+  0<z_0,\qquad z_0^2+z_1^2<
+       \left(\frac{\rho_m}{\operatorname{dist}(p_m,p_{m-1})}\right)^2,\qquad
+  -\kappa_m z_0<z_1<0 .
+\]
+If \(x=\Phi_m(z)\) lies in that target local left side piece, then
+\(\rho_m<r_1\) gives the larger terminal radial inequality with \(r_1\), and
+\(\kappa_m<K_1\), together with \(z_0>0\), gives
+\(-K_1z_0<z_1<0\).  These are precisely the defining inequalities of
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\) with parameters
+\((r_1,K_1)\).  Therefore the whole target local left side piece is contained
+in \(PolygonalArcTerminalEndpointLeftCone(\gamma,r_1,K_1)\).
+
+All assertions are orientation-local.  If the same geometric collar is read
+with the reverse orientation, the source and target charts above are simply
+the source and target charts for that reversed polygonal arc, and the local
+left label is the one selected by that oriented reading.  Thus the same
+argument supplies the corresponding initial and terminal left-cone inclusions
+for the reverse dart as well.
+\end{proof}
