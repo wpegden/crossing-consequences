@@ -182,7 +182,7 @@
 | PlanarRot90ScalarSameSideConesDisjoint | proof | - | closed |
 | PlaneDrawingDartArcData | definition | - | closed |
 | PlaneDrawingDartArcDataExists | proof | - | closed |
-| PlaneDrawingDartArcEndpointAwaySeparation | proof | - | open |
+| PlaneDrawingDartArcEndpointAwaySeparation | proof | - | closed |
 | PlaneDrawingDartCollarChoiceData | definition | - | closed |
 | PlaneDrawingDartCollarChoiceDataExists | proof | - | open |
 | PlaneDrawingDartFirstGermsForRadii | proof | - | closed |
@@ -190,9 +190,9 @@
 | PlaneDrawingDartSectorCompatibility | proof | - | closed |
 | PlaneDrawingDartSectorData | definition | - | closed |
 | PlaneDrawingDartSectorWitnessData | definition | - | closed |
-| PlaneDrawingDartSectorWitnessDataFromCollarChoices | proof | - | open |
+| PlaneDrawingDartSectorWitnessDataFromCollarChoices | proof | - | closed |
 | PlaneDrawingDartSideStripData | definition | - | closed |
-| PlaneDrawingDartSideStripDataFromCollarChoices | proof | - | open |
+| PlaneDrawingDartSideStripDataFromCollarChoices | proof | - | closed |
 | PlaneDrawingDartSideStripsWithSectorWitnessesExist | proof | - | closed |
 | PlaneDrawingDartSourceEndpointRayCovers | proof | - | closed |
 | PlaneDrawingDartUnitFirstGermsForRadii | proof | - | closed |
@@ -425,4 +425,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 382/420 closed
+**Summary:** 385/420 closed

@@ -1,3 +1,4 @@
+import Tablet.OrdinaryDrawingImage
 import Tablet.OrdinaryDrawingImageWithoutEdge
 import Tablet.PlaneDrawingDartVertexSectorGeometry
 import Tablet.PolygonalArcCollarCompatibleOrientedTubeData
@@ -168,23 +169,27 @@ structure PlaneDrawingDartCollarChoiceData {V : Type*} [Fintype V]
           PolygonalArcTerminalEndpointLeftCone (A.dartArc d)
             (targetRadius d) (targetAperture d)
   sideStrips : ∀ d : G.Dart, PolygonalSideStrips (A.dartArc d)
-  sideStrips_collar_eq :
+  leftStrip_nonempty :
+    ∀ d : G.Dart, ((sideStrips d).leftStrip).Nonempty
+  leftStrip_subset_complement :
     ∀ d : G.Dart,
-      (sideStrips d).collar =
-        (⋃ j, ⋃ (hj : j + 1 < (A.dartArc d).vertices.length),
-            (compatibleTubes d).orientedTubes.tube j hj) ∪
-          ⋃ i, (localSideData d).vertexCollar i
-  sideStrips_left_eq :
-    ∀ d : G.Dart,
-      (sideStrips d).leftStrip =
-        (⋃ j, ⋃ (hj : j + 1 < (A.dartArc d).vertices.length),
-            (compatibleTubes d).orientedTubes.leftHalf j hj) ∪
-          ⋃ i, (localSideData d).leftSidePiece i
-  sideStrips_right_eq :
-    ∀ d : G.Dart,
-      (sideStrips d).rightStrip =
-        (⋃ j, ⋃ (hj : j + 1 < (A.dartArc d).vertices.length),
-            (compatibleTubes d).orientedTubes.rightHalf j hj) ∪
-          ⋃ i, (localSideData d).rightSidePiece i
+      (sideStrips d).leftStrip ⊆ (OrdinaryDrawingImage G D)ᶜ
+  localComplement_subset_sideStrips :
+    ∀ (d : G.Dart) (x : EuclideanSpace ℝ (Fin 2)),
+      x ∈ (A.dartArc d).relativeInterior →
+        ∃ U : Set (EuclideanSpace ℝ (Fin 2)),
+          IsOpen U ∧ x ∈ U ∧
+            U ∩ (OrdinaryDrawingImage G D)ᶜ ⊆
+              (sideStrips d).leftStrip ∪ (sideStrips d.symm).leftStrip
   rightStrip_eq_leftStrip_symm :
     ∀ d : G.Dart, (sideStrips d).rightStrip = (sideStrips d.symm).leftStrip
+  successorSector_meets_leftStrip :
+    ∀ d : G.Dart,
+      (C.successorSector d ∩ (sideStrips d).leftStrip ∩
+        Metric.ball (D.vertexPlacement d.toProd.2)
+          (C.star.localDiskRadius d.toProd.2)).Nonempty
+  successorSector_meets_successor_leftStrip :
+    ∀ d : G.Dart,
+      (C.successorSector d ∩ (sideStrips (C.star.successor d)).leftStrip ∩
+        Metric.ball (D.vertexPlacement d.toProd.2)
+          (C.star.localDiskRadius d.toProd.2)).Nonempty

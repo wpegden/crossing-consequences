@@ -11,27 +11,48 @@ has distance at least \(\delta\) from every point of the carrier of
 \(A.dartArc(d)\).
 \end{lemma}
 \begin{proof}
-Apply \(\noderef{PlaneDrawingSelectedEdgeAwayFromEndpointCompact}\) first to
-the stored drawn edge arc \(D.edgeArc(A.dartEdge(d))\).  Its hypotheses are
-met because \(r_0,r_1>0\), and it gives compactness of the deleted-edge image
-away from the two endpoint balls of that stored edge arc, together with
-disjointness from the stored edge carrier.
+Let \(e=A.dartEdge(d)\), let \(\gamma=A.dartArc(d)\), and let
+\(\alpha=D.edgeArc(e)\).  By \(\noderef{PlaneDrawingDartArcData}\), the
+carrier of \(\gamma\) is the carrier of \(\alpha\), the source of \(\gamma\)
+is \(D.vertexPlacement(d.toProd.1)\), and the target of \(\gamma\) is
+\(D.vertexPlacement(d.toProd.2)\).
+The edge-endpoint field of \(\noderef{OrdinaryPolygonalDrawing}\), together
+with \(A.dartEdge(d).1=d.edge\), says that the stored arc \(\alpha\) has
+these two vertex placements as its endpoints, in one of two orders.
 
-The dart-arc data \(\noderef{PlaneDrawingDartArcData}\) identifies the carrier
-of \(A.dartArc(d)\) with the carrier of this stored edge arc, and identifies
-the source and target of \(A.dartArc(d)\) with the placements of the two
-endpoints of the dart.  The endpoint description in
-\(\noderef{OrdinaryPolygonalDrawing}\) says that the stored edge arc has the
-same two placed endpoints, possibly in the opposite order.  Therefore the
-union of the two endpoint balls is unchanged, and the compact deleted-edge set
-above is exactly the compact deleted-edge set obtained from the stored edge
-arc.  The same carrier identity transfers the disjointness conclusion to
-\((A.dartArc(d)).carrier\).
+If \(\alpha.source=\gamma.source\) and \(\alpha.target=\gamma.target\), apply
+\(\noderef{PlaneDrawingSelectedEdgeAwayFromEndpointCompact}\) to the stored
+edge arc \(\alpha\) with the radii \((r_0,r_1)\).  The hypotheses are
+\(r_0,r_1>0\).  The resulting compact set is exactly
+\[
+  \noderef{OrdinaryDrawingImageWithoutEdge}(G,D,e)
+    \setminus\bigl(B(\gamma.source,r_0)\cup B(\gamma.target,r_1)\bigr),
+\]
+and it is disjoint from \(\gamma.carrier\), using the carrier identity from
+\(\noderef{PlaneDrawingDartArcData}\).
+
+In the other endpoint order, \(\alpha.source=\gamma.target\) and
+\(\alpha.target=\gamma.source\).  Apply
+\(\noderef{PlaneDrawingSelectedEdgeAwayFromEndpointCompact}\) with the swapped
+radii \((r_1,r_0)\).  Its deleted endpoint balls are then
+\[
+  B(\alpha.source,r_1)\cup B(\alpha.target,r_0)
+    =B(\gamma.target,r_1)\cup B(\gamma.source,r_0),
+\]
+which is the same union as
+\(B(\gamma.source,r_0)\cup B(\gamma.target,r_1)\).  Thus, in this reversed
+case as well, the compact deleted-edge set is exactly the set displayed in
+the statement, and the stored-arc carrier disjointness transfers to
+\(\gamma.carrier\) by the carrier identity.
 
 If this compact set is empty, take \(\delta=1\).  Otherwise,
 \(\noderef{PolygonalArcCarrierCompact}\) gives compactness of
-\((A.dartArc(d)).carrier\), and \(\noderef{PositiveSeparation}\) applied to
-the two nonempty compact disjoint sets gives a positive lower bound
-\(\delta\) for all distances between them.  This \(\delta\) has exactly the
-claimed property.
+\(\gamma.carrier\).  The set \(\gamma.carrier\) is nonempty because
+\(\gamma\) is a polygonal arc with at least two listed vertices: its first
+listed segment is nondegenerate, and the midpoint of that segment lies in the
+carrier by the carrier description in \(\noderef{PolygonalArc}\).  Therefore
+the deleted compact set and \(\gamma.carrier\) are two nonempty compact
+disjoint sets.  Applying \(\noderef{PositiveSeparation}\) gives a positive
+lower bound \(\delta\) for all distances between them.  This \(\delta\) has
+exactly the claimed property.
 \end{proof}

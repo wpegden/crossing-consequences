@@ -12,16 +12,17 @@ Use the collar-choice package supplied by
 \(\noderef{PlaneDrawingDartCollarChoiceDataExists}\).  This package retains,
 for every dart, the actual endpoint isolation radii, sector-access radii and
 apertures, control radii, compatible oriented tubes, vertex-local pieces,
-local side data with endpoint left-cone inclusions, and the side-strip
-assembly equalities described in
+local side data with endpoint left-cone inclusions, coherent exported
+side strips, complement/local-ownership facts, and the sector-meeting facts
+described in
 \(\noderef{PlaneDrawingDartCollarChoiceData}\).
 
 Apply \(\noderef{PlaneDrawingDartSideStripDataFromCollarChoices}\) to this
 package.  It constructs dart side-strip data \(S\) whose left and right strips
-are exactly the assembled strips retained in the package.  Then apply
+are exactly the exported strips retained in the package.  Then apply
 \(\noderef{PlaneDrawingDartSectorWitnessDataFromCollarChoices}\) to the same
 package and to \(S\).  That lemma uses the retained terminal and
-successor-initial attachment points of the chosen collars to construct the two
-nonempty intersections in the swept sector.  Therefore \(S\), together with
-these sector witnesses, proves the claim.
+successor-initial sector-meeting facts of the chosen coherent side strips to
+construct the two nonempty intersections in the swept sector.  Therefore
+\(S\), together with these sector witnesses, proves the claim.
 \end{proof}

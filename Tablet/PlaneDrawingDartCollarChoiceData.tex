@@ -58,11 +58,20 @@ and the local target left side piece is contained in
   PolygonalArcTerminalEndpointLeftCone(A.dartArc(d),r_1(d),K_1(d)).
 \]
 
-Finally, it contains assembled polygonal side strips for \(A.dartArc(d)\).
-Their collar, left strip, and right strip are exactly the unions of,
-respectively, all oriented tubes with all vertex collars, all left half-tubes
-with all local left side pieces, and all right half-tubes with all local right
-side pieces, as in \(\noderef{PolygonalArcSideStripAssembly}\).  The assembled
-right strip of \(d\) is the assembled left strip of the reverse dart
-\(\bar d\).
+Finally, it contains polygonal side strips for \(A.dartArc(d)\), in the sense
+of \(\noderef{PolygonalSideStrips}\).  The exported left strip is nonempty and
+is contained in the complement of the whole drawing image
+\(\noderef{OrdinaryDrawingImage}\).  Near every point of the relative interior
+of \(A.dartArc(d)\), the drawing complement inside a sufficiently small open
+neighborhood is contained in the union of the exported left strip of \(d\) and
+the exported left strip of the reverse dart \(\bar d\).  The side labels are
+coherent under reversal: the exported right strip of \(d\) is the exported
+left strip of \(\bar d\).
+
+The package also records the two endpoint access facts actually used in the
+successor-sector argument.  For every dart \(d\), the sector
+\(C.successorSector(d)\), the exported left strip of \(d\), and the local
+disk at the head of \(d\) have nonempty triple intersection.  The same sector,
+the exported left strip of the successor dart \(C.star.successor(d)\), and
+that local disk also have nonempty triple intersection.
 \end{definition}
