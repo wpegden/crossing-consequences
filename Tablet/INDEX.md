@@ -199,7 +199,7 @@
 | PolygonalArcCollarLocalSideDataOfLocalTopologyData | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalTopologyData |
 | PolygonalArcCollarLocalTopologyData | definition | definition | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarVertexLocalPieceData |
 | PolygonalArcCollarLocalTopologyDataExists | helper | proof | closed | - | - | PolygonalArcAdjacentOutwardDirectionsNotSameRay, PolygonalArcCollarLocalTopologyData, PolygonalArcEndpointDiskCappedTaperChartTransport, PolygonalArcEndpointDiskCappedTaperModel, PolygonalArcEndpointTaperedWedgeModel, PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening, PolygonalArcInitialEndpointDiskCappedTaperSideLabelling, PolygonalArcInteriorIncomingFramePositiveHalfTubeSectorRouting, PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting, PolygonalArcInteriorOutgoingFrameSignedHalfTubeSectorRouting, PolygonalArcInteriorTwoRaySectorChartTransport, PolygonalArcInteriorTwoRaySectorModel, PolygonalArcInteriorTwoRaySectorOrientationChoice, PolygonalArcInteriorVertexMemRelativeInterior, PolygonalArcOpenSegmentSubsetRelativeInterior, PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening, PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling |
-| PolygonalArcCollarLocalTopologyDataWithEndpointCaps | helper | proof | open | - | - | PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarVertexLocalPieceDataExists, PolygonalArcInitialEndpointCone, PolygonalArcTerminalEndpointCone |
+| PolygonalArcCollarLocalTopologyDataWithEndpointCaps | helper | proof | closed | - | - | PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarVertexLocalPieceDataExists, PolygonalArcInitialEndpointCone, PolygonalArcTerminalEndpointCone |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | definition | closed | - | - | PolygonalArcCollarMiddleSegmentData |
 | PolygonalArcCollarMiddleForbiddenMarginsExists | helper | proof | closed | - | Existence of middle forbidden margins | PolygonalArcCollarMiddleForbiddenMargins, PositiveSeparation |
 | PolygonalArcCollarMiddleSegmentData | definition | definition | closed | - | - | PolygonalArcCollarControlRadii |
@@ -396,4 +396,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 392 nodes | **Closed:** 356 | **Open:** 36
+**Total:** 392 nodes | **Closed:** 357 | **Open:** 35

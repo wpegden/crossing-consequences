@@ -158,6 +158,24 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
     fin_cases k
     · exact hz0
     · exact hz1
+  have chart_continuous (p d : E) :
+      Continuous (fun z : E => p + z 0 • d + z 1 • PlanarRot90 d) := by
+    have h0 : Continuous fun z : E => z 0 :=
+      PiLp.continuous_apply (p := (2 : ENNReal)) (β := fun _ : Fin 2 => ℝ) 0
+    have h1 : Continuous fun z : E => z 1 :=
+      PiLp.continuous_apply (p := (2 : ENNReal)) (β := fun _ : Fin 2 => ℝ) 1
+    have hp : Continuous fun _ : E => p := continuous_const
+    have hd : Continuous fun _ : E => d := continuous_const
+    have hrot : Continuous fun _ : E => PlanarRot90 d := continuous_const
+    simpa [add_assoc] using hp.add ((h0.smul hd).add (h1.smul hrot))
+  have chart_mem_closure_image (p d : E) {S : Set E} {z : E}
+      (hz : z ∈ closure S) :
+      p + z 0 • d + z 1 • PlanarRot90 d ∈
+        closure ((fun z : E => p + z 0 • d + z 1 • PlanarRot90 d) '' S) := by
+    exact
+      (image_closure_subset_closure_image
+        (f := fun z : E => p + z 0 • d + z 1 • PlanarRot90 d)
+        (s := S) (chart_continuous p d)) ⟨z, hz, rfl⟩
   have image_disjoint_of_injective {f : E → E} (hf : Function.Injective f)
       {A B : Set E} (hAB : Disjoint A B) :
       Disjoint (f '' A) (f '' B) := by
@@ -184,6 +202,107 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
     fin_cases k <;>
       simp [AffineMap.lineMap_apply_module] <;>
       ring
+  have endpoint_germ_subset_closure_left (a K : ℝ) (ha : 0 < a) (hK : 0 < K) :
+      let L : Set E :=
+        {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < a ^ 2 ∧ 0 < z 1 ∧
+          z 1 < K * z 0}
+      let G : Set E :=
+        {z | 0 < z 0 ∧ z 0 < a ∧ z 1 = 0}
+      G ⊆ closure L := by
+    intro L G z hzG
+    rw [Metric.mem_closure_iff]
+    intro ε hε
+    have hz0 : 0 < z 0 := by simpa [G] using hzG.1
+    have hza : z 0 < a := by simpa [G] using hzG.2.1
+    have hz1 : z 1 = 0 := by simpa [G] using hzG.2.2
+    have hmargin : 0 < a ^ 2 - z 0 ^ 2 := by nlinarith
+    let δ : ℝ :=
+      min (min (ε / 2) (K * z 0 / 2)) (min (1 / 2) ((a ^ 2 - z 0 ^ 2) / 2))
+    have hδ_pos : 0 < δ := by
+      dsimp [δ]
+      positivity
+    have hδ_eps : δ < ε := by
+      have hδ_le : δ ≤ ε / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_left _ _) (min_le_left _ _)
+      linarith
+    have hδ_K : δ < K * z 0 := by
+      have hδ_le : δ ≤ K * z 0 / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_left _ _) (min_le_right _ _)
+      nlinarith [mul_pos hK hz0]
+    have hδ_sq : δ ^ 2 < a ^ 2 - z 0 ^ 2 := by
+      have hδ_le_half : δ ≤ (a ^ 2 - z 0 ^ 2) / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_right _ _) (min_le_right _ _)
+      have hδ_le_one : δ ≤ 1 / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_right _ _) (min_le_left _ _)
+      nlinarith [hδ_pos, hδ_le_half, hδ_le_one, hmargin]
+    let y : E := WithLp.toLp 2 (fun i : Fin 2 => if i = 0 then z 0 else δ)
+    refine ⟨y, ?_, ?_⟩
+    · dsimp [L, y]
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · simpa using hz0
+      · nlinarith
+      · simp [hδ_pos]
+      · simp [hδ_K]
+    · rw [EuclideanSpace.dist_eq]
+      rw [Fin.sum_univ_two]
+      simp [y, hz1, Real.dist_eq]
+      rw [Real.sqrt_sq_eq_abs, abs_of_pos hδ_pos]
+      exact hδ_eps
+  have endpoint_germ_subset_closure_right (a K : ℝ) (ha : 0 < a) (hK : 0 < K) :
+      let R : Set E :=
+        {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < a ^ 2 ∧ -K * z 0 < z 1 ∧
+          z 1 < 0}
+      let G : Set E :=
+        {z | 0 < z 0 ∧ z 0 < a ∧ z 1 = 0}
+      G ⊆ closure R := by
+    intro R G z hzG
+    rw [Metric.mem_closure_iff]
+    intro ε hε
+    have hz0 : 0 < z 0 := by simpa [G] using hzG.1
+    have hza : z 0 < a := by simpa [G] using hzG.2.1
+    have hz1 : z 1 = 0 := by simpa [G] using hzG.2.2
+    have hmargin : 0 < a ^ 2 - z 0 ^ 2 := by nlinarith
+    let δ : ℝ :=
+      min (min (ε / 2) (K * z 0 / 2)) (min (1 / 2) ((a ^ 2 - z 0 ^ 2) / 2))
+    have hδ_pos : 0 < δ := by
+      dsimp [δ]
+      positivity
+    have hδ_eps : δ < ε := by
+      have hδ_le : δ ≤ ε / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_left _ _) (min_le_left _ _)
+      linarith
+    have hδ_K : δ < K * z 0 := by
+      have hδ_le : δ ≤ K * z 0 / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_left _ _) (min_le_right _ _)
+      nlinarith [mul_pos hK hz0]
+    have hδ_sq : δ ^ 2 < a ^ 2 - z 0 ^ 2 := by
+      have hδ_le_half : δ ≤ (a ^ 2 - z 0 ^ 2) / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_right _ _) (min_le_right _ _)
+      have hδ_le_one : δ ≤ 1 / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_right _ _) (min_le_left _ _)
+      nlinarith [hδ_pos, hδ_le_half, hδ_le_one, hmargin]
+    let y : E := WithLp.toLp 2 (fun i : Fin 2 => if i = 0 then z 0 else -δ)
+    refine ⟨y, ?_, ?_⟩
+    · dsimp [R, y]
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · simpa using hz0
+      · nlinarith
+      · simp
+        nlinarith
+      · simp [hδ_pos]
+    · rw [EuclideanSpace.dist_eq]
+      rw [Fin.sum_univ_two]
+      simp [y, hz1, Real.dist_eq, abs_of_pos hδ_pos]
+      rw [Real.sqrt_sq_eq_abs, abs_of_pos hδ_pos]
+      exact hδ_eps
   have leftHalf_inter_subset_of_nonincident
       (i : Fin γ.vertices.length) (C L : Set E)
       (hCsub : C ⊆ vertexLocalPieces.vertexDisk i)
@@ -252,6 +371,35 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
       (∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
         i = ⟨j + 1, hj⟩ →
           vertexLocalPieces.incomingRightAttachment j hj ⊆ R)
+      ∧
+      (∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+        i = ⟨j, Nat.lt_of_succ_lt hj⟩ →
+          (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1]) ''
+              Set.Ioo (0 : ℝ)
+                (controlRadii.radius ⟨j, Nat.lt_of_succ_lt hj⟩ /
+                  dist γ.vertices[j] γ.vertices[j + 1]) ⊆ closure L) ∧
+      (∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+        i = ⟨j, Nat.lt_of_succ_lt hj⟩ →
+          (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1]) ''
+              Set.Ioo (0 : ℝ)
+                (controlRadii.radius ⟨j, Nat.lt_of_succ_lt hj⟩ /
+                  dist γ.vertices[j] γ.vertices[j + 1]) ⊆ closure R) ∧
+      (∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+        i = ⟨j + 1, hj⟩ →
+          (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1]) ''
+              Set.Ioo
+                (1 - controlRadii.radius ⟨j + 1, hj⟩ /
+                  dist γ.vertices[j] γ.vertices[j + 1]) (1 : ℝ) ⊆ closure L) ∧
+      (∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+        i = ⟨j + 1, hj⟩ →
+          (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1]) ''
+              Set.Ioo
+                (1 - controlRadii.radius ⟨j + 1, hj⟩ /
+                  dist γ.vertices[j] γ.vertices[j + 1]) (1 : ℝ) ⊆ closure R) ∧
+      (0 < i.1 → i.1 + 1 < γ.vertices.length →
+        γ.vertices[i.1] ∈ closure L) ∧
+      (0 < i.1 → i.1 + 1 < γ.vertices.length →
+        γ.vertices[i.1] ∈ closure R)
   have hlen_two : 2 ≤ γ.vertices.length := γ.length_ge_two
   have hlen_pos : 0 < γ.vertices.length := by omega
   have hj0 : 0 + 1 < γ.vertices.length := by omega
@@ -494,6 +642,7 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
     refine ⟨chart0 '' C0, chart0 '' L0, chart0 '' R0, ?_, ?_, ?_⟩
     refine ⟨?_, ?_, ?_, hCsub_disk, ?_, ?_, hLsubC, hRsubC,
       hchartL0conn, hchartR0conn, ?_, ?_, hchartLR0disj, ?_, ?_, ?_,
+      ?_, ?_, ?_, ?_, ?_, ?_,
       ?_, ?_, ?_, ?_, ?_, ?_⟩
     · exact chart_image_open γ.vertices[0] d0 hd0 C0 hC0open
     · exact chart_image_open γ.vertices[0] d0 hd0 L0 hL0open
@@ -574,6 +723,36 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
     · intro j hj hij
       have hval := congrArg Fin.val hij
       have : (0 : ℕ) = j + 1 := by simpa using hval
+      omega
+    · intro j hj hij x hx
+      have hj_eq : j = 0 := by
+        have hval := congrArg Fin.val hij
+        simpa using hval.symm
+      subst j
+      rcases hgerm0 hx with ⟨z, hzG, rfl⟩
+      exact chart_mem_closure_image γ.vertices[0] d0
+        ((endpoint_germ_subset_closure_left a0 K0 ha0 hK0) hzG)
+    · intro j hj hij x hx
+      have hj_eq : j = 0 := by
+        have hval := congrArg Fin.val hij
+        simpa using hval.symm
+      subst j
+      rcases hgerm0 hx with ⟨z, hzG, rfl⟩
+      exact chart_mem_closure_image γ.vertices[0] d0
+        ((endpoint_germ_subset_closure_right a0 K0 ha0 hK0) hzG)
+    · intro j hj hij
+      have hval := congrArg Fin.val hij
+      have : (0 : ℕ) = j + 1 := by simpa using hval
+      omega
+    · intro j hj hij
+      have hval := congrArg Fin.val hij
+      have : (0 : ℕ) = j + 1 := by simpa using hval
+      omega
+    · intro hpos _
+      have : (0 : ℕ) < 0 := by simpa using hpos
+      omega
+    · intro hpos _
+      have : (0 : ℕ) < 0 := by simpa using hpos
       omega
     · intro _ x hx
       exact hchartC0_subset_initialCone hx.1
@@ -885,6 +1064,7 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
     refine ⟨chartT '' CT, chartT '' RT, chartT '' LT, ?_, ?_, ?_⟩
     refine ⟨?_, ?_, ?_, hCsub_disk, ?_, ?_, hRmodel_subC, hLmodel_subC,
       hchartRTconn, hchartLTconn, ?_, ?_, hchartLRTdisj.symm, ?_, ?_, ?_,
+      ?_, ?_, ?_, ?_, ?_, ?_,
       ?_, ?_, ?_, ?_, ?_, ?_⟩
     · exact chart_image_open γ.vertices[lastJ + 1] dT hdT CT hCTopen
     · exact chart_image_open γ.vertices[lastJ + 1] dT hdT RT hRTopen
@@ -974,6 +1154,44 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
       exact hrightT_ball ⟨hx.2, by
         rw [vertexLocalPieces.vertexDisk_eq] at hx
         simpa using hx.1⟩
+    · intro j hj hij
+      have hval := congrArg Fin.val hij
+      have : lastJ + 1 = j := by simpa using hval
+      have : j + 1 = γ.vertices.length := by omega
+      omega
+    · intro j hj hij
+      have hval := congrArg Fin.val hij
+      have : lastJ + 1 = j := by simpa using hval
+      have : j + 1 = γ.vertices.length := by omega
+      omega
+    · intro j hj hij x hx
+      have hj_eq : j = lastJ := by
+        have hval := congrArg Fin.val hij
+        have : lastJ + 1 = j + 1 := by simpa using hval
+        omega
+      subst j
+      rcases hgermT hx with ⟨z, hzG, rfl⟩
+      exact chart_mem_closure_image γ.vertices[lastJ + 1] dT
+        ((endpoint_germ_subset_closure_right aT KT haT hKT) hzG)
+    · intro j hj hij x hx
+      have hj_eq : j = lastJ := by
+        have hval := congrArg Fin.val hij
+        have : lastJ + 1 = j + 1 := by simpa using hval
+        omega
+      subst j
+      rcases hgermT hx with ⟨z, hzG, rfl⟩
+      exact chart_mem_closure_image γ.vertices[lastJ + 1] dT
+        ((endpoint_germ_subset_closure_left aT KT haT hKT) hzG)
+    · intro hpos hnext
+      exfalso
+      have hnext' : lastJ + 2 < γ.vertices.length := by
+        simpa [Nat.add_assoc] using hnext
+      omega
+    · intro hpos hnext
+      exfalso
+      have hnext' : lastJ + 2 < γ.vertices.length := by
+        simpa [Nat.add_assoc] using hnext
+      omega
     · intro hzero
       change lastJ + 1 = 0 at hzero
       omega
@@ -1016,6 +1234,7 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
             baseTopology.local_sidePieces_disjoint i,
             ?_, ?_,
             baseTopology.vertexCollar_without_arc i,
+            ?_, ?_, ?_, ?_, ?_, ?_,
             ?_, ?_, ?_, ?_, ?_, ?_⟩
           · exact baseTopology.endpoint_vertexCollar_omits_vertex i
           · intro j hj
@@ -1034,6 +1253,22 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
             simpa [hij] using baseTopology.incomingLeftAttachment_subset_leftSidePiece j hj
           · intro j hj hij
             simpa [hij] using baseTopology.incomingRightAttachment_subset_rightSidePiece j hj
+          · intro j hj hij
+            simpa [hij] using
+              baseTopology.outgoing_germ_subset_closure_leftSidePiece j hj
+          · intro j hj hij
+            simpa [hij] using
+              baseTopology.outgoing_germ_subset_closure_rightSidePiece j hj
+          · intro j hj hij
+            simpa [hij] using
+              baseTopology.incoming_germ_subset_closure_leftSidePiece j hj
+          · intro j hj hij
+            simpa [hij] using
+              baseTopology.incoming_germ_subset_closure_rightSidePiece j hj
+          · intro hpos hnext
+            exact baseTopology.interior_vertex_mem_closure_leftSidePiece i hpos hnext
+          · intro hpos hnext
+            exact baseTopology.interior_vertex_mem_closure_rightSidePiece i hpos hnext
         · intro h0
           exact (hi0 h0).elim
         · intro hlast
@@ -1135,17 +1370,35 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
         ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hin, _⟩
       exact hin j hj rfl
     · intro j hj x hx
-      sorry
+      rcases hGoodCoreSpec ⟨j, Nat.lt_of_succ_lt hj⟩ with
+        ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+          houtClL, _, _, _, _, _⟩
+      exact houtClL j hj rfl hx
     · intro j hj x hx
-      sorry
+      rcases hGoodCoreSpec ⟨j, Nat.lt_of_succ_lt hj⟩ with
+        ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+          _, houtClR, _, _, _, _⟩
+      exact houtClR j hj rfl hx
     · intro j hj x hx
-      sorry
+      rcases hGoodCoreSpec ⟨j + 1, hj⟩ with
+        ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+          _, _, hinClL, _, _, _⟩
+      exact hinClL j hj rfl hx
     · intro j hj x hx
-      sorry
+      rcases hGoodCoreSpec ⟨j + 1, hj⟩ with
+        ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+          _, _, _, hinClR, _, _⟩
+      exact hinClR j hj rfl hx
     · intro i hi_pos hi_next
-      sorry
+      rcases hGoodCoreSpec i with
+        ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+          _, _, _, _, hvClL, _⟩
+      exact hvClL hi_pos hi_next
     · intro i hi_pos hi_next
-      sorry
+      rcases hGoodCoreSpec i with
+        ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+          _, _, _, _, _, hvClR⟩
+      exact hvClR hi_pos hi_next
     · intro i
       rcases hGoodCoreSpec i with ⟨_, _, _, _, _, _, hLsub, _⟩
       exact hLsub
@@ -1193,7 +1446,7 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
       exact hinLeft j hj rfl
     · intro j hj
       rcases hGoodCoreSpec ⟨j + 1, hj⟩ with
-        ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hinRight⟩
+        ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hinRight, _⟩
       exact hinRight j hj rfl
 
   refine ⟨vertexLocalPieces, localTopology, ?_, ?_, ?_, ?_⟩
