@@ -39,7 +39,7 @@
 | DeleteEdgeInheritedFaceData | lemma | proof | open | - | - | ComplementComponent, DeletedEdgeComplementComponents, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorCompatibility, PlaneDrawingDartSectorData, PlaneFaceData, PolygonalArc, PolygonalArcCollar, PolygonalSideStrips |
 | DeleteEdgeOldFaceMap | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData |
 | DeleteNonbridgeMergesFaces | lemma | proof | open | - | - | DeleteEdgeInheritedFaceData, DeleteEdgeOldFaceMap, DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArcCollar, PolygonalJordanSeparation |
-| DeletedEdgeCandidateFaceSetBasic | lemma | proof | open | - | - | DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
+| DeletedEdgeCandidateFaceSetBasic | lemma | proof | closed | - | - | DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | DeletedEdgeCandidateFaceSetMaximal | lemma | proof | open | - | - | DeletedEdgeCandidateFaceSetBasic, DeletedEdgePathAtomClassification, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen |
 | DeletedEdgeCandidateFacesComplete | lemma | proof | open | - | - | DeletedEdgeCandidateFaceSetBasic, DeletedEdgeCandidateFaceSetMaximal, DeletedEdgePathAtomClassification, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen |
 | DeletedEdgeCandidatePointUnique | lemma | proof | open | - | - | DeletedEdgeCandidateFacesComplete, DeletedEdgeDrawingImageComplementIdentity, DrawingFaceComponent |
@@ -401,4 +401,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 397 nodes | **Closed:** 358 | **Open:** 39
+**Total:** 397 nodes | **Closed:** 359 | **Open:** 38
