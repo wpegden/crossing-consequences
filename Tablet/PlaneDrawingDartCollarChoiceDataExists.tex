@@ -120,182 +120,28 @@ left cones.  Thus all low-level collar fields in
 \(\noderef{PlaneDrawingDartCollarChoiceData}\) have been chosen for every
 dart.
 
-It remains to choose the exported side strips.  We do this one unordered edge
-at a time and choose the two orientations simultaneously.  For the two darts
-\(d\) and \(\bar d=d.symm\) of that edge, use one geometric collar of their
-common carrier and label its two sides coherently: the geometric right side
-for \(d\) is, by definition, the geometric left side for \(\bar d\).  The
-low-level tube and local-side choices for the two orientations are made as
-this same collar with the labels reversed.  Thus the local left half-tubes,
-left endpoint pieces, and terminal or initial left attachments for each
-orientation are chosen as subsets of that orientation's assigned high-level
-left side.  This is a construction choice, not a consequence of arbitrary
-independent dart collars.
-
-Applying \(\noderef{PolygonalArcSideStripAssembly}\) to the \(d\)-oriented
-collar gives polygonal side-strip data \(S_d\) for \(\gamma_d\), with
-left and right strips equal to the two chosen geometric sides.  The carrier
-and endpoint fields of \(\noderef{PlaneDrawingDartArcData}\) identify
-\(\gamma_{\bar d}\) with the same carrier and the endpoints interchanged.
-Therefore \(\noderef{PolygonalSideStripsReverseOfSameCarrier}\) certifies the
-same two high-level sets as side-strip data \(S_{\bar d}\) for
-\(\gamma_{\bar d}\), with
+The exported high-level side strips are chosen independently of these
+low-level collar choices.  Apply
+\(\noderef{PlaneDrawingDartCoherentSideStripsExist}\) to \(G,D,hD,A,C\).  It
+constructs a family \(S_d\) of polygonal side-strip data for the dart arcs
+such that the left strips are nonempty and lie in
+\((\noderef{OrdinaryDrawingImage}(G,D))^c\), the local complement near the
+relative interior of \(A.dartArc(d)\) is contained in
 \[
-  S_{\bar d}.leftStrip=S_d.rightStrip,\qquad
-  S_{\bar d}.rightStrip=S_d.leftStrip .
+  S_d.leftStrip\cup S_{d.symm}.leftStrip,
 \]
-Record the two high-level side-strip data simultaneously.  The package only
-stores this high-level reversal equality; it does not require a public field
-saying that a transported reverse strip is the union of the reverse dart's
-low-level pieces.  Nevertheless, the endpoint attachments used below are
-valid because those particular reverse local pieces were chosen as part of
-the same paired collar and lie in the assigned high-level left side by
-construction.
-
-We next verify that the exported left strips lie in the complement of the
-whole drawing.  Fix an orientation \(a\), which may be either member of its
-edge pair, and prove the claim for the geometric side assigned to
-\(S_a.leftStrip\).  The paired collar was built at the common scale
-\(\eta(a)=\eta(a.symm)\).  Outside the two endpoint balls for \(\gamma_a\), a
-point of this side lies in the paired collar and has distance \(<\eta(a)\)
-from \(\gamma_a.carrier\) by the eta-neighborhood conclusion of
-\(\noderef{PolygonalArcSideStripAssembly}\), transferred through the same
-high-level reversal equality when \(a\) is the reverse orientation.  If such a
-point were also in the drawing away from the selected edge, the separation
-bound from \(\noderef{PlaneDrawingDartArcEndpointAwaySeparation}\) would
-force distance at least \(\delta(a)>\eta(a)\), a contradiction.  Inside an
-endpoint ball of \(\gamma_a\), the endpoint disjointness fields for the
-control balls and tubes leave only the incident endpoint pieces on the side
-assigned to \(a\).  Those pieces are the left endpoint pieces for the
-\(a\)-oriented collar by the paired choice above.  The endpoint-piece and
-half-tube inclusions place them in the corresponding initial or terminal
-endpoint left cone of \(\gamma_a\).  By monotonicity in the defining
-inequalities of \(\noderef{PolygonalArcInitialEndpointLeftCone}\) and
-\(\noderef{PolygonalArcTerminalEndpointLeftCone}\), the smaller cones with
-parameters \(r_0(a),K_0(a)\) or \(r_1(a),K_1(a)\) lie in the appropriate
-larger sector-access cones.  Those access cones are contained in successor
-sectors by \(\noderef{PlaneDrawingDartVertexSectorGeometry}\), and the same
-node says every successor sector is contained in the drawing complement.
-Equivalently, using the local disk identity of
-\(\noderef{PlaneDrawingDartVertexStarData}\), any drawing point in the
-endpoint disk is either the vertex or an incident radial germ; endpoint
-omission and the positive cone coordinate exclude the vertex, and the
-sector-disjointness field excludes all incident radial germs.  Hence
-\(S_a.leftStrip\subseteq(\noderef{OrdinaryDrawingImage}(G,D))^c\) for every
-dart \(a\).
-
-The local complement field follows from the collar identity in
-\(\noderef{PolygonalSideStrips}\).  Fix \(d\) and
-\(x\in\gamma_d.relativeInterior\).  The side-strip datum for \(d\) contains
-an open collar of \(\gamma_d.relativeInterior\), so choose an open
-neighborhood \(U\) of \(x\) inside that collar.  If
-\(y\in U\cap(\noderef{OrdinaryDrawingImage}(G,D))^c\), then \(y\) is not on
-the selected edge carrier, because \(\noderef{OrdinaryDrawingImage}\)
-contains every drawn edge carrier and
-\(\noderef{PlaneDrawingDartArcData}\) identifies that carrier with
-\(\gamma_d.carrier\).  Hence
+the side labels satisfy
 \[
-  y\in S_d.collar\setminus\gamma_d.relativeInterior .
+  S_d.rightStrip=S_{d.symm}.leftStrip,
 \]
-The collar-minus-relative-interior field of
-\(\noderef{PolygonalSideStrips}\) puts \(y\) in \(S_d.leftStrip\) or
-\(S_d.rightStrip\).  In the second case the recorded reversal equality
-identifies \(S_d.rightStrip\) with \(S_{d.symm}.leftStrip\).  Therefore
-\[
-  U\cap(\noderef{OrdinaryDrawingImage}(G,D))^c
-    \subseteq S_d.leftStrip\cup S_{d.symm}.leftStrip,
-\]
-which is precisely the local ownership field.
-
-The exported left strips are nonempty.  For any dart \(d\), choose a point in
-the first listed open segment of \(\gamma_d\).  Such a point exists because
-\(\noderef{PolygonalArc}\) gives at least two listed vertices, and
-\(\noderef{PolygonalArcOpenSegmentSubsetRelativeInterior}\) puts the open
-segment in \(\gamma_d.relativeInterior\).  The closure fields of
-\(\noderef{PolygonalSideStrips}\) put every relative-interior point in the
-closure of both high-level sides.  The closure of the empty set is empty, so
-both sides are nonempty; after the reversal swap this proves nonemptiness of
-the left strip for every dart.
-
-It remains to record the two sector-meeting fields.  First fix \(d\).  Use
-the terminal incoming-left attachment of the oriented collar for
-\(\gamma_d\).  Its nonemptiness is one of the attachment fields in
-\(\noderef{PolygonalArcCollarVertexLocalPieceData}\).  The corresponding
-compatibility field in \(\noderef{PolygonalArcCollarLocalSideData}\) puts
-this attachment in the terminal local left side piece.  By the paired
-construction of the preceding paragraphs, that local left side piece was
-chosen as a subset of the high-level side assigned to \(d\).  If \(d\) is the
-chosen orientation this containment is the left-strip equality in
-\(\noderef{PolygonalArcSideStripAssembly}\); if \(d\) is the reverse
-orientation it is the same high-level side after the label swap certified by
-\(\noderef{PolygonalSideStripsReverseOfSameCarrier}\).  Hence the attachment
-lies in the exported left strip \(S_d.leftStrip\).  The terminal
-endpoint strengthening
-\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening}\)
-and the endpoint-left-piece conclusion of
-\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\) put
-the same attachment in
-\[
-  PolygonalArcTerminalEndpointLeftCone(\gamma_d,r_1(d),K_1(d)).
-\]
-Since \(r_1(d)<R_T(d)\) and \(K_1(d)<K_T(d)\), the inequalities defining
-\(\noderef{PolygonalArcTerminalEndpointLeftCone}\) give an inclusion of this
-smaller cone into the terminal access cone with parameters \(R_T(d),K_T(d)\).
-That access cone is contained in \(C.successorSector(d)\) by
-\(\noderef{PlaneDrawingDartVertexSectorGeometry}\).  Finally, the attachment
-lies in the target endpoint ball of radius \(r_1(d)\); the inequality
-\(r_1(d)<C.star.localDiskRadius(d.toProd.2)\), together with the target
-endpoint identity in \(\noderef{PlaneDrawingDartArcData}\), puts it in
-\[
-  B(D.vertexPlacement(d.toProd.2), C.star.localDiskRadius(d.toProd.2)).
-\]
-Thus
-\[
-  C.successorSector(d)\cap S_d.leftStrip\cap
-  B(D.vertexPlacement(d.toProd.2),C.star.localDiskRadius(d.toProd.2))
-\]
-is nonempty.
-
-For the successor-left-strip field, put \(s=C.star.successor(d)\).  The
-successor-tail field of \(\noderef{PlaneDrawingDartVertexStarData}\) says
-\(s.toProd.1=d.toProd.2\), so the source endpoint of \(\gamma_s\) is the
-same vertex at which \(C.successorSector(d)\) is based.  Take the initial
-outgoing-left attachment of the oriented collar for \(\gamma_s\).  Its
-nonemptiness is again supplied by
-\(\noderef{PolygonalArcCollarVertexLocalPieceData}\), its containment in the
-source local left side piece is a field of
-\(\noderef{PolygonalArcCollarLocalSideData}\).  The paired construction
-chooses this source local left side piece as a subset of the high-level side
-assigned to \(s\); this is certified by
-\(\noderef{PolygonalArcSideStripAssembly}\) in the chosen orientation and by
-the label-swapped high-level equality of
-\(\noderef{PolygonalSideStripsReverseOfSameCarrier}\) in the reverse
-orientation.  Therefore the point lies in \(S_s.leftStrip\).  The initial endpoint strengthening
-\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening}\)
-and the source endpoint-left-piece field from
-\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\) put
-the point in
-\[
-  PolygonalArcInitialEndpointLeftCone(\gamma_s,r_0(s),K_0(s)).
-\]
-The chosen inequalities
-\[
-  r_0(s)<R_I(d),\qquad K_0(s)<K_I(d)
-\]
-and the defining inequalities of
-\(\noderef{PolygonalArcInitialEndpointLeftCone}\) put this smaller cone in
-the successor-initial access cone with parameters \(R_I(d),K_I(d)\).  That
-cone is contained in \(C.successorSector(d)\) by
-\(\noderef{PlaneDrawingDartVertexSectorGeometry}\).  The point lies in the
-source endpoint ball of \(\gamma_s\), whose center is
-\(D.vertexPlacement(s.toProd.1)=D.vertexPlacement(d.toProd.2)\) by
-\(\noderef{PlaneDrawingDartArcData}\) and the successor-tail field, and the
-radius \(r_0(s)\) is below the same local disk radius.  Hence
-\[
-  C.successorSector(d)\cap S_{C.star.successor(d)}.leftStrip\cap
-  B(D.vertexPlacement(d.toProd.2),C.star.localDiskRadius(d.toProd.2))
-\]
-is nonempty.
+and the two successor-sector triple intersections required at the head of
+each dart are nonempty.  The cited node is precisely the paired
+unoriented-edge construction: it chooses the two high-level geometric sides
+of an edge simultaneously and labels them oppositely for the two orientations.
+Thus this step uses only the public high-level side-strip facts supplied by
+that node; it does not assert that the reverse dart's compatible tubes,
+vertex-local pieces, or local-side data are transported from the \(d\)-side
+low-level choices.
 
 The preceding paragraphs provide the endpoint radii, apertures, sector-access
 bounds, separation scale, collar ingredients, coherent side strips, reversal

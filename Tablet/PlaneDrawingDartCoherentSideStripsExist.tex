@@ -1,0 +1,155 @@
+\begin{lemma}
+Let \(G\) be a finite simple graph, let \(D\) be a crossing-free ordinary
+polygonal drawing of \(G\), let \(A\) be dart-arc data, and let
+\(C\) be a dart vertex-sector geometry package.  Then one can choose, for
+each dart \(d\), polygonal side-strip data \(S_d\) for \(A.dartArc(d)\) such
+that:
+\[
+  S_d.rightStrip=S_{\bar d}.leftStrip ,
+\]
+each exported left strip is nonempty and lies in the complement of the whole
+drawing image, near every relative-interior point of \(A.dartArc(d)\) the
+drawing complement is contained in
+\[
+  S_d.leftStrip\cup S_{\bar d}.leftStrip ,
+\]
+and for every dart \(d\) the successor sector \(C.successorSector(d)\) meets
+both \(S_d.leftStrip\) and
+\(S_{C.star.successor(d)}.leftStrip\) inside the local disk at the head of
+\(d\).
+\end{lemma}
+\begin{proof}
+We make the side-strip choices one unoriented edge at a time.  Fix an edge
+with darts \(d\) and \(\bar d=d.symm\), and write
+\(\gamma=A.dartArc(d)\) and \(\gamma'=A.dartArc(\bar d)\).  By
+\(\noderef{PlaneDrawingDartArcData}\), the two arcs have the same drawn edge
+carrier and their endpoints are interchanged.  Thus the two arcs have the same
+relative interior by the carrier and endpoint description in
+\(\noderef{PolygonalArc}\).  In a sufficiently small endpoint ball, endpoint
+isolation from \(\noderef{PolygonalArcEndpointIsolationExists}\) says that
+each arc meets the ball only in its incident endpoint segment.  Since the
+carriers are the same set, these endpoint segments determine the same radial
+germ as an unoriented germ; the orientations are opposite for the two darts.
+Consequently the geometric side that is right for \(d\) along this edge is
+the geometric side that is left for \(\bar d\), and conversely.
+
+We now place the endpoint wedges.  For any dart \(a\), the terminal access
+field of \(\noderef{PlaneDrawingDartVertexSectorGeometry}\) supplies positive
+\(R_T(a),K_T(a)\) with
+\[
+  \noderef{PolygonalArcTerminalEndpointLeftCone}(A.dartArc(a),R_T(a),K_T(a))
+    \subseteq C.successorSector(a).
+\]
+Because \(C.star.successor\) is a permutation, every dart \(a\) also has a
+unique predecessor \(p=(C.star.successor)^{-1}(a)\).  The successor-initial
+access field of the same node supplies positive \(R_I(p),K_I(p)\) with
+\[
+  \noderef{PolygonalArcInitialEndpointLeftCone}(A.dartArc(a),R_I(p),K_I(p))
+    \subseteq C.successorSector(p).
+\]
+At the target endpoint of \(a\) choose the left endpoint taper inside the
+first displayed cone, and at the source endpoint of \(a\) choose the left
+endpoint taper inside the second displayed cone.  The definitions of
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\) and
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\) are open wedge conditions
+in endpoint coordinates, and the radii and apertures just listed are positive,
+so each chosen wedge contains points arbitrarily close to the corresponding
+endpoint along the nonendpoint part of the incident germ.  For the reverse
+dart these same two geometric endpoint wedges are assigned the opposite side
+label, by the orientation reversal established in the previous paragraph.
+
+Choose the rest of the collar for the common edge carrier thin enough to avoid
+the drawing.  More explicitly, first shrink the endpoint balls for \(d\) and
+\(\bar d\) so that all four endpoint wedges remain inside their access cones
+and inside the corresponding local disks of \(C.star\).  Applying
+\(\noderef{PlaneDrawingDartArcEndpointAwaySeparation}\) to each of the two
+darts gives positive away-from-endpoint separations from the selected edge
+carrier to the drawing image with the endpoint balls deleted.  Take a common
+collar scale smaller than both separations and smaller than the endpoint
+radii.  The polygonal collar construction
+\(\noderef{PolygonalArcCollar}\), equivalently the explicit assembly
+\(\noderef{PolygonalArcSideStripAssembly}\), then gives an open collar of the
+common relative interior whose two side strips are the two geometric sides
+chosen above.  The middle rectangles and bend sectors are chosen below the
+common scale, so outside the endpoint balls they cannot meet the drawing away
+from the selected edge.  Inside the endpoint balls, the selected endpoint
+wedges lie in successor sectors, and the sectors are contained in the drawing
+complement by \(\noderef{PlaneDrawingDartVertexSectorGeometry}\).  The side
+strips are disjoint from the selected edge carrier by
+\(\noderef{PolygonalSideStrips}\).  Hence both geometric side strips for this
+edge lie in \((\noderef{OrdinaryDrawingImage}(G,D))^c\).
+
+Let \(S_d\) be the side-strip datum for \(\gamma\) with these two geometric
+side labels.  For \(\gamma'\), use
+\(\noderef{PolygonalSideStripsReverseOfSameCarrier}\) with the carrier and
+endpoint equalities from \(\noderef{PlaneDrawingDartArcData}\).  It gives a
+side-strip datum \(S_{\bar d}\) for \(\gamma'\) whose left strip is
+\(S_d.rightStrip\) and whose right strip is \(S_d.leftStrip\).  This records
+the reversal identity for both orientations of the edge.  Repeating the
+construction over the finite set of unoriented edges and using finite choice
+defines \(S_a\) for every dart \(a\), and gives
+\[
+  S_a.rightStrip=S_{\bar a}.leftStrip
+\]
+for every dart.
+
+The left strips are nonempty.  For a chosen orientation, the endpoint left
+wedge contains a point by the positivity of its radius and aperture, and this
+point lies in the corresponding left strip.  For the reverse orientation the
+left strip is the opposite geometric side of the same collar, whose endpoint
+wedge was also chosen nonempty.  Thus every \(S_a.leftStrip\) is nonempty.
+The complement containment was proved edge by edge above, so
+\[
+  S_a.leftStrip\subseteq(\noderef{OrdinaryDrawingImage}(G,D))^c
+\]
+for every dart \(a\).
+
+We prove the local complement ownership field.  Fix a dart \(a\) and
+\(x\in (A.dartArc(a)).relativeInterior\).  The side-strip datum \(S_a\)
+contains an open collar of the relative interior by
+\(\noderef{PolygonalSideStrips}\).  Choose an open neighborhood \(U\) of
+\(x\) inside a single sufficiently small collar chart: a middle rectangle, an
+interior bend disk, or an endpoint taper away from the endpoint itself.  The
+same scale choices used above make \(U\) meet the drawing only in the local
+piece of the selected edge carrier.  Therefore a point of
+\[
+  U\cap(\noderef{OrdinaryDrawingImage}(G,D))^c
+\]
+is in the collar but not in the relative interior of the selected edge arc.
+The collar-minus-relative-interior identity in
+\(\noderef{PolygonalSideStrips}\) puts it in \(S_a.leftStrip\) or
+\(S_a.rightStrip\).  In the second case the reversal identity just proved
+identifies \(S_a.rightStrip\) with \(S_{\bar a}.leftStrip\).  Hence
+\[
+  U\cap(\noderef{OrdinaryDrawingImage}(G,D))^c
+    \subseteq S_a.leftStrip\cup S_{\bar a}.leftStrip .
+\]
+
+It remains to record the two sector-meeting facts.  Fix a dart \(d\).  The
+terminal endpoint wedge chosen for \(d\) is nonempty, lies in
+\(S_d.leftStrip\), lies inside the terminal left cone with parameters
+\(R_T(d),K_T(d)\), and therefore lies in \(C.successorSector(d)\).  The
+endpoint ball was chosen inside the local disk at \(d.toProd.2\), using the
+target endpoint identity from \(\noderef{PlaneDrawingDartArcData}\) and the
+positive local disk radius in \(\noderef{PlaneDrawingDartVertexStarData}\).
+Thus
+\[
+  C.successorSector(d)\cap S_d.leftStrip\cap
+  B(D(d.toProd.2),C.star.localDiskRadius(d.toProd.2))
+\]
+is nonempty.
+
+For the successor-left-strip intersection, put \(s=C.star.successor(d)\).
+The successor-tail field of \(\noderef{PlaneDrawingDartVertexStarData}\) says
+that \(s.toProd.1=d.toProd.2\).  The initial endpoint wedge chosen for \(s\)
+using the predecessor \(d\) is nonempty, lies in \(S_s.leftStrip\), and lies
+inside the initial left cone contained in \(C.successorSector(d)\).  The
+source endpoint identity from \(\noderef{PlaneDrawingDartArcData}\) and the
+same local-disk bound put this point in the local disk at \(d.toProd.2\).
+Hence
+\[
+  C.successorSector(d)\cap S_{C.star.successor(d)}.leftStrip\cap
+  B(D(d.toProd.2),C.star.localDiskRadius(d.toProd.2))
+\]
+is nonempty.  The constructed family \(S\) has all asserted properties.
+\end{proof}

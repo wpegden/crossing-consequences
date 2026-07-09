@@ -3,6 +3,7 @@ import Tablet.OrdinaryDrawingImageWithoutEdge
 import Tablet.PlaneDrawingDartArcEndpointAwaySeparation
 import Tablet.PlaneDrawingDartArcData
 import Tablet.PlaneDrawingDartCollarChoiceData
+import Tablet.PlaneDrawingDartCoherentSideStripsExist
 import Tablet.PlaneDrawingDartVertexSectorGeometry
 import Tablet.PlaneDrawingDartVertexStarData
 import Tablet.PlaneDrawingSelectedEdgeAwayFromEndpointCompact
