@@ -1,0 +1,125 @@
+\begin{lemma}
+Let \(G\) be a finite simple graph, let \(D\) be a crossing-free ordinary
+polygonal drawing of \(G\), and fix oriented dart-arc data
+\(\noderef{PlaneDrawingDartArcData}\).  Then there are vertex-star data
+\(\noderef{PlaneDrawingDartVertexStarData}\), compatible side-strip data
+\(\noderef{PlaneDrawingDartSideStripData}\), and sector-witness data
+\(\noderef{PlaneDrawingDartSectorWitnessData}\) for \(D\).
+\end{lemma}
+\begin{proof}
+We first choose the vertex-star data.  Fix a vertex \(v\), and let
+\(K=|D|\) be the drawing image of \(\noderef{OrdinaryDrawingImage}\).  There
+are only finitely many other vertex placements, edge arcs, and elementary
+segments, because \(G\) and each polygonal arc in
+\(\noderef{OrdinaryPolygonalDrawing}\) are finite.  For every edge not incident
+with \(v\), the point \(D(v)\) is neither an endpoint nor a relative-interior
+point of that edge, by the endpoint and no-vertex-in-edge-interior axioms of
+\(\noderef{OrdinaryPolygonalDrawing}\).  The relevant nonincident edge
+carriers and the set of other vertex placements are therefore compact sets
+disjoint from \(D(v)\).  Applying \(\noderef{PositiveSeparation}\) to this
+finite family gives a positive lower bound, and we choose an initial radius
+below it.
+
+For each dart whose tail is \(v\), the oriented dart arc supplied by
+\(\noderef{PlaneDrawingDartArcData}\) starts at \(D(v)\).  Its first elementary
+subsegment is nondegenerate, since \(\noderef{PolygonalArc}\) has distinct
+consecutive vertices.  Shrink the radius below the length of this first
+subsegment and below the positive distances from \(D(v)\) to all later
+subsegments of the same arc.  Do this simultaneously for all incident darts.
+Then, inside the resulting ball, every incident edge is exactly its initial
+radial open segment from \(D(v)\), and every nonincident edge and every other
+vertex placement is absent.  If two distinct incident germs met away from
+\(D(v)\), either they would share a nondegenerate subarc, contradicting the
+no-shared-subarc axiom of \(\noderef{OrdinaryPolygonalDrawing}\), or they would
+meet as distinct relative-interior points and hence form a crossing point.
+The equality \(D.\mathrm{crossingSet.card}=0\), together with the crossing-set
+specification in \(\noderef{OrdinaryPolygonalDrawing}\), rules out the latter.
+Shrinking once more gives a ball in which the drawing is exactly \(D(v)\)
+together with the outgoing radial germs.  The corresponding nonzero first
+segment vectors are the germ directions, and the open-segment, containment,
+and local drawing identity fields follow.
+
+The finitely many nonzero germ directions at \(v\) are pairwise distinct,
+because equal directions would give overlapping initial open segments.  Order
+them by their polar angles around \(D(v)\), take one full clockwise turn to be
+\(2\pi\), and define the positive clockwise turn from one germ to another as
+the clockwise angular distance, using the full turn only when the two germs are
+the same.  The clockwise-next map sends a germ to the first germ encountered
+after a positive clockwise turn; in the one-germ case it sends the germ to
+itself.  These definitions give the positivity, full-turn, first-after, and
+isolated-fixed-point fields.  The global successor sends a dart \(d=(u,v)\) to
+the outgoing dart obtained by applying this local clockwise-next map at \(v\)
+to the reverse germ \(\bar d=(v,u)\), giving the successor permutation and its
+tail, formula, and one-incident-germ fields.
+
+We now choose the side strips compatibly with those vertex stars.  For each
+oriented dart arc, use the polygonal collar construction assembled in
+\(\noderef{PolygonalArcSideStripAssembly}\).  At middle subsegments, choose
+thin rectangles and label their open half-rectangles by the orientation of the
+dart.  At interior bends, choose small disks meeting only the two incident
+subsegments; the two radial subarcs divide the disk into two sectors, and the
+left pieces are joined through one sector while the right pieces are joined
+through the other.  At endpoints, use tapered endpoint disks contained in the
+vertex balls chosen above.  The endpoint taper omits the endpoint itself but
+has positive width on both sides of every nonendpoint point of the initial or
+terminal germ.  All rectangles, bend disks, and endpoint tapers are chosen
+small enough, using \(\noderef{PositiveSeparation}\), to avoid all vertex
+placements and all edge carriers not belonging to the underlying dart edge.
+
+The fields of \(\noderef{PolygonalSideStrips}\) supplied by
+\(\noderef{PolygonalArcSideStripAssembly}\) give openness, connectedness,
+disjointness from the dart-arc carrier, and the statement that the collar with
+the dart relative interior removed is exactly the union of the two side
+strips.  The finite avoidance choices put both side strips inside
+\(K^c\): on the selected edge this follows from disjointness from the arc
+carrier, and all other edge carriers and vertex placements were explicitly
+avoided.  The same geometric collar is used for the two orientations of an
+underlying edge.  Reversing the orientation swaps the left and right geometric
+sides, so the right side strip of \(d\) is the left side strip of \(\bar d\).
+
+For local side ownership, let \(x\) be in the relative interior of the oriented
+dart arc.  If \(x\) lies in the middle of an elementary subsegment, take a
+smaller product rectangle around \(x\); the drawing in that rectangle is just
+the central subsegment, and the complement lies in the two half-rectangles,
+which are the left side strips of the two orientations.  If \(x\) is at an
+interior bend or on one of the two radial pieces inside a bend disk, take a
+smaller bend disk; the two incident radial subarcs are the only drawing points
+there, and the complement sectors are precisely the two side pieces.  If
+\(x\) lies on an endpoint germ but is not the endpoint, take a smaller taper
+neighborhood inside the corresponding vertex ball and away from the endpoint
+and from all other germs.  In each case we obtain an open neighborhood
+\(U_x\) whose intersection with \(K^c\) is contained in the union of the left
+side strip of \(d\) and the left side strip of \(\bar d\).
+
+Each side strip has a unique containing drawing face component.  It is
+nonempty and connected by \(\noderef{PolygonalSideStrips}\), and it lies in
+\(K^c\) by the avoidance just proved.  Therefore
+\(\noderef{ConnectedSubsetContainedInUniqueComplementComponent}\), read
+through the definition of \(\noderef{DrawingFaceComponent}\), gives a unique
+maximal connected subset of \(K^c\) containing it.  This proves the two unique
+face-component fields.
+
+It remains to record the sector witnesses.  Fix a dart \(d=(u,v)\).  In the
+local ball around \(D(v)\), the drawing is exactly the vertex point and the
+outgoing radial germs.  If the reverse germ \(\bar d\) is the only germ at
+\(v\), take the punctured local ball with that radial germ removed; this is a
+slit disk, hence open and connected, and it lies in \(K^c\).  Otherwise take
+the open angular sector swept clockwise from the reverse germ \(\bar d\) to
+the germ of the successor \(\phi(d)\), with the boundary radial germs removed.
+This sector is open, connected, contained in the local ball and in \(K^c\),
+and disjoint from every radial germ at \(v\).
+
+The endpoint choices made above put the left endpoint wedge of the incoming
+dart \(d\) and the left endpoint wedge of the outgoing successor \(\phi(d)\)
+inside exactly this sector, so the sector has nonempty intersection, inside
+the local ball, with both required left side strips.  Finally, every
+nonvertex point of the local ball that lies in \(K^c\) is not on a radial
+germ.  If there is only one incident germ, it lies in the corresponding slit
+sector.  If there are at least two incident germs, the radial germs divide the
+punctured ball into the disjoint open angular sectors between consecutive
+germs in the clockwise cyclic order.  The point lies in exactly one such
+sector; taking the dart whose reverse germ is the clockwise boundary before
+that sector gives the required incoming dart, and the other boundary is the
+germ of its successor.  This proves vertex-sector coverage and completes the
+construction of all three bundles.
+\end{proof}

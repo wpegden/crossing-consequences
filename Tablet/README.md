@@ -179,8 +179,14 @@
 | PlanarRot90Orthogonal | proof | - | closed |
 | PlanarRot90SameSideConesDisjoint | proof | - | closed |
 | PlanarRot90ScalarSameSideConesDisjoint | proof | - | closed |
-| PlaneDrawingDartSectorCompatibility | proof | - | open |
+| PlaneDrawingDartArcData | definition | - | closed |
+| PlaneDrawingDartArcDataExists | proof | - | open |
+| PlaneDrawingDartLocalGeometryDataExists | proof | - | open |
+| PlaneDrawingDartSectorCompatibility | proof | - | closed |
 | PlaneDrawingDartSectorData | definition | - | closed |
+| PlaneDrawingDartSectorWitnessData | definition | - | closed |
+| PlaneDrawingDartSideStripData | definition | - | closed |
+| PlaneDrawingDartVertexStarData | definition | - | closed |
 | PlaneDrawingEdgeArcSideStripsAvoidImage | proof | - | closed |
 | PlaneDrawingEndpointLocalGermCover | proof | - | closed |
 | PlaneDrawingSelectedEdgeAwayFromEndpointCompact | proof | - | closed |
@@ -403,4 +409,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 365/398 closed
+**Summary:** 370/404 closed

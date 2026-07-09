@@ -1,0 +1,20 @@
+\begin{definition}
+Let \(G\) be a finite simple graph, let \(D\) be an ordinary polygonal drawing
+of \(G\), and suppose oriented dart-arc data has been fixed.  Vertex-star data
+consists of the local information around each placed vertex.  For every vertex
+\(v\), it chooses a positive radius \(\rho_v\), and for every outgoing dart at
+\(v\), it chooses a nonzero direction vector and a radial germ which is an open
+segment from \(D(v)\) in that direction, of length at most \(\rho_v\), and
+contained in the corresponding drawn edge carrier.  In the ball
+\(B(D(v),\rho_v)\), the drawing image is exactly the vertex point together
+with these outgoing radial germs.
+
+The same data orders the outgoing germs cyclically.  It chooses a positive
+full clockwise turn, positive clockwise-turn values between outgoing darts,
+and a clockwise-next permutation.  Full turn occurs exactly from a dart to
+itself, all turns are bounded by the full turn, and the clockwise-next dart is
+the first outgoing dart encountered after a positive clockwise turn.  The
+clockwise-next map fixes a dart exactly in the one-incident-germ case.  Finally,
+the data chooses the global successor permutation on all darts by reversing an
+incoming dart at its head and applying the local clockwise-next map there.
+\end{definition}

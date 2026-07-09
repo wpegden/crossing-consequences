@@ -1,0 +1,26 @@
+\begin{lemma}
+Let \(G\) be a finite simple graph and let \(D\) be a crossing-free ordinary
+polygonal drawing of \(G\).  Then \(D\) admits oriented dart-arc data in the
+sense of \(\noderef{PlaneDrawingDartArcData}\).
+\end{lemma}
+\begin{proof}
+Fix a dart \(d=(u,v)\).  Its underlying unordered edge is the edge represented
+by the dart, so this gives the chosen edge and the required equality with the
+dart edge.  By the endpoint axiom in \(\noderef{OrdinaryPolygonalDrawing}\),
+the polygonal arc stored for this edge has endpoints \(D(u)\) and \(D(v)\) in
+one of the two orders.  If the stored source is \(D(u)\) and the stored target
+is \(D(v)\), use the stored arc itself as the oriented dart arc.
+
+If the stored order is reversed, traverse the same finite vertex list in the
+opposite order.  Reversing the list preserves the carrier, because the set of
+closed elementary segments is unchanged; it swaps the source and target; and
+it preserves the relative interior and the simplicity conditions appearing in
+\(\noderef{PolygonalArc}\), since adjacent and nonadjacent segment
+intersections are the same geometric intersections with the indices reversed.
+Thus the reversed list is again a polygonal arc, now with source \(D(u)\) and
+target \(D(v)\), and with carrier equal to the drawn edge carrier.  Performing
+this choice for every dart gives all fields of
+\(\noderef{PlaneDrawingDartArcData}\).  The crossing-free hypothesis is part
+of the ambient plane-drawing setting and is not needed for this orientation
+step.
+\end{proof}

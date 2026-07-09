@@ -177,8 +177,14 @@
 | PlanarRot90Orthogonal | helper | proof | closed | - | - | PlanarRot90 |
 | PlanarRot90SameSideConesDisjoint | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90ScalarSameSideConesDisjoint |
 | PlanarRot90ScalarSameSideConesDisjoint | helper | proof | closed | - | - | Preamble |
-| PlaneDrawingDartSectorCompatibility | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorData, PolygonalArc, PolygonalArcSideStripAssembly, PolygonalSideStrips, PositiveSeparation |
+| PlaneDrawingDartArcData | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
+| PlaneDrawingDartArcDataExists | lemma | proof | open | - | - | OrdinaryPolygonalDrawing, PlaneDrawingDartArcData, PolygonalArc |
+| PlaneDrawingDartLocalGeometryDataExists | lemma | proof | open | - | - | ConnectedSubsetContainedInUniqueComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneDrawingDartArcData, PlaneDrawingDartSectorWitnessData, PlaneDrawingDartSideStripData, PlaneDrawingDartVertexStarData, PolygonalArc, PolygonalArcSideStripAssembly, PolygonalSideStrips, PositiveSeparation |
+| PlaneDrawingDartSectorCompatibility | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneDrawingDartArcDataExists, PlaneDrawingDartLocalGeometryDataExists, PlaneDrawingDartSectorData, PolygonalArc, PolygonalArcSideStripAssembly, PolygonalSideStrips, PositiveSeparation |
 | PlaneDrawingDartSectorData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
+| PlaneDrawingDartSectorWitnessData | definition | definition | closed | - | - | OrdinaryDrawingImage, PlaneDrawingDartArcData, PlaneDrawingDartSideStripData, PlaneDrawingDartVertexStarData |
+| PlaneDrawingDartSideStripData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, PlaneDrawingDartArcData, PlaneDrawingDartVertexStarData, PolygonalSideStrips |
+| PlaneDrawingDartVertexStarData | definition | definition | closed | - | - | OrdinaryDrawingImage, PlaneDrawingDartArcData |
 | PlaneDrawingEdgeArcSideStripsAvoidImage | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryDrawingImageWithoutEdge, OrdinaryPolygonalDrawing, PlaneDrawingSelectedEdgeAwayFromEndpointCompact, PlaneDrawingSelectedEdgeEndpointGermApertures, PolygonalArc, PolygonalArcSideStripsAvoidCompactWithEndpointConeCaps, PolygonalSideStrips |
 | PlaneDrawingEndpointLocalGermCover | helper | proof | closed | - | - | CrossingFreeEdgeInteriorDisjoint, OrdinaryDrawingImageWithoutEdge, OrdinaryDrawingSegmentDirectionsNotSamePositiveRay, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcCarrierCompact, PolygonalArcSourceEndpointRayCover, PolygonalArcTargetEndpointRayCover |
 | PlaneDrawingSelectedEdgeAwayFromEndpointCompact | helper | proof | closed | - | - | CrossingFreeEdgeInteriorDisjoint, OrdinaryDrawingImageCompact, OrdinaryDrawingImageWithoutEdge, OrdinaryPolygonalDrawing, PolygonalArcCarrierCompact |
@@ -402,4 +408,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 398 nodes | **Closed:** 365 | **Open:** 33
+**Total:** 404 nodes | **Closed:** 370 | **Open:** 34
