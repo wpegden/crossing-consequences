@@ -128,6 +128,418 @@ lemma PolygonalArcCollarLocalTopologyDataExists (γ : PolygonalArc) {η : ℝ}
     fin_cases k
     · exact hz0
     · exact hz1
+  have chart_continuous (p d : E) :
+      Continuous (fun z : E => p + z 0 • d + z 1 • PlanarRot90 d) := by
+    have h0 : Continuous fun z : E => z 0 :=
+      PiLp.continuous_apply (p := (2 : ENNReal)) (β := fun _ : Fin 2 => ℝ) 0
+    have h1 : Continuous fun z : E => z 1 :=
+      PiLp.continuous_apply (p := (2 : ENNReal)) (β := fun _ : Fin 2 => ℝ) 1
+    have hp : Continuous fun _ : E => p := continuous_const
+    have hd : Continuous fun _ : E => d := continuous_const
+    have hrot : Continuous fun _ : E => PlanarRot90 d := continuous_const
+    simpa [add_assoc] using hp.add ((h0.smul hd).add (h1.smul hrot))
+  have chart_mem_closure_image (p d : E) {S : Set E} {z : E}
+      (hz : z ∈ closure S) :
+      p + z 0 • d + z 1 • PlanarRot90 d ∈
+        closure ((fun z : E => p + z 0 • d + z 1 • PlanarRot90 d) '' S) := by
+    exact
+      (image_closure_subset_closure_image
+        (f := fun z : E => p + z 0 • d + z 1 • PlanarRot90 d)
+        (s := S) (chart_continuous p d)) ⟨z, hz, rfl⟩
+  have ray_mem_closure (a : ℝ) {S : Set E} {x w : E}
+      (hxC : x ∈ Metric.ball (0 : E) a)
+      (hS : ∃ μ : ℝ, 0 < μ ∧
+        ∀ δ : ℝ, 0 < δ → δ < μ → x + δ • w ∈ Metric.ball (0 : E) a →
+          x + δ • w ∈ S) :
+      x ∈ closure S := by
+    rw [Metric.mem_closure_iff]
+    intro ε hε
+    rcases hS with ⟨μ, hμ, hSμ⟩
+    let B : ℝ := ‖w‖ + 1
+    have hBpos : 0 < B := by
+      dsimp [B]
+      positivity
+    have hmargin : 0 < a - dist (0 : E) x := by
+      rw [Metric.mem_ball] at hxC
+      rw [dist_comm] at hxC
+      linarith
+    let δ : ℝ :=
+      min (min (ε / (2 * B)) ((a - dist (0 : E) x) / (2 * B))) (μ / 2)
+    have hδ_pos : 0 < δ := by
+      dsimp [δ]
+      positivity
+    have hδ_eps : δ * ‖w‖ < ε := by
+      have hδ_le : δ ≤ ε / (2 * B) := by
+        dsimp [δ]
+        exact le_trans (min_le_left _ _) (min_le_left _ _)
+      have hw_le_B : ‖w‖ ≤ B := by
+        dsimp [B]
+        linarith [norm_nonneg w]
+      have hδB : δ * B ≤ ε / 2 := by
+        calc
+          δ * B ≤ (ε / (2 * B)) * B :=
+            mul_le_mul_of_nonneg_right hδ_le hBpos.le
+          _ = ε / 2 := by field_simp [hBpos.ne']
+      have hδw_le : δ * ‖w‖ ≤ δ * B :=
+        mul_le_mul_of_nonneg_left hw_le_B hδ_pos.le
+      nlinarith
+    have hδ_μ : δ < μ := by
+      have hδ_le : δ ≤ μ / 2 := by
+        dsimp [δ]
+        exact min_le_right _ _
+      nlinarith
+    let y : E := x + δ • w
+    have hdist_y : dist x y = δ * ‖w‖ := by
+      dsimp [y]
+      rw [dist_eq_norm]
+      have hsub : x - (x + δ • w) = -(δ • w) := by abel
+      rw [hsub, norm_neg, norm_smul, Real.norm_eq_abs, abs_of_pos hδ_pos]
+    have hyC : y ∈ Metric.ball (0 : E) a := by
+      dsimp [y]
+      rw [Metric.mem_ball] at hxC ⊢
+      rw [dist_comm (x + δ • w) (0 : E)]
+      have htri := dist_triangle (0 : E) x (x + δ • w)
+      rw [hdist_y] at htri
+      have hδ_ball : δ * ‖w‖ < a - dist (0 : E) x := by
+        have hδ_le : δ ≤ (a - dist (0 : E) x) / (2 * B) := by
+          dsimp [δ]
+          exact le_trans (min_le_left _ _) (min_le_right _ _)
+        have hw_le_B : ‖w‖ ≤ B := by
+          dsimp [B]
+          linarith [norm_nonneg w]
+        have hδB : δ * B ≤ (a - dist (0 : E) x) / 2 := by
+          calc
+            δ * B ≤ ((a - dist (0 : E) x) / (2 * B)) * B :=
+              mul_le_mul_of_nonneg_right hδ_le hBpos.le
+            _ = (a - dist (0 : E) x) / 2 := by field_simp [hBpos.ne']
+        have hδw_le : δ * ‖w‖ ≤ δ * B :=
+          mul_le_mul_of_nonneg_left hw_le_B hδ_pos.le
+        nlinarith
+      nlinarith
+    refine ⟨y, hSμ δ hδ_pos hδ_μ hyC, ?_⟩
+    rw [hdist_y]
+    exact hδ_eps
+  have endpoint_germ_subset_closure_left (a K : ℝ) (ha : 0 < a) (hK : 0 < K) :
+      let L : Set E :=
+        {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < a ^ 2 ∧ 0 < z 1 ∧
+          z 1 < K * z 0}
+      let G : Set E :=
+        {z | 0 < z 0 ∧ z 0 < a ∧ z 1 = 0}
+      G ⊆ closure L := by
+    intro L G z hzG
+    rw [Metric.mem_closure_iff]
+    intro ε hε
+    have hz0 : 0 < z 0 := by simpa [G] using hzG.1
+    have hza : z 0 < a := by simpa [G] using hzG.2.1
+    have hz1 : z 1 = 0 := by simpa [G] using hzG.2.2
+    have hmargin : 0 < a ^ 2 - z 0 ^ 2 := by nlinarith
+    let δ : ℝ :=
+      min (min (ε / 2) (K * z 0 / 2)) (min (1 / 2) ((a ^ 2 - z 0 ^ 2) / 2))
+    have hδ_pos : 0 < δ := by
+      dsimp [δ]
+      positivity
+    have hδ_eps : δ < ε := by
+      have hδ_le : δ ≤ ε / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_left _ _) (min_le_left _ _)
+      linarith
+    have hδ_K : δ < K * z 0 := by
+      have hδ_le : δ ≤ K * z 0 / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_left _ _) (min_le_right _ _)
+      nlinarith [mul_pos hK hz0]
+    have hδ_sq : δ ^ 2 < a ^ 2 - z 0 ^ 2 := by
+      have hδ_le_half : δ ≤ (a ^ 2 - z 0 ^ 2) / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_right _ _) (min_le_right _ _)
+      have hδ_le_one : δ ≤ 1 / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_right _ _) (min_le_left _ _)
+      nlinarith [hδ_pos, hδ_le_half, hδ_le_one, hmargin]
+    let y : E := WithLp.toLp 2 (fun i : Fin 2 => if i = 0 then z 0 else δ)
+    refine ⟨y, ?_, ?_⟩
+    · dsimp [L, y]
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · simpa using hz0
+      · nlinarith
+      · simp [hδ_pos]
+      · simp [hδ_K]
+    · rw [EuclideanSpace.dist_eq]
+      rw [Fin.sum_univ_two]
+      simp [y, hz1, Real.dist_eq]
+      rw [Real.sqrt_sq_eq_abs, abs_of_pos hδ_pos]
+      exact hδ_eps
+  have endpoint_germ_subset_closure_right (a K : ℝ) (ha : 0 < a) (hK : 0 < K) :
+      let R : Set E :=
+        {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < a ^ 2 ∧ -K * z 0 < z 1 ∧
+          z 1 < 0}
+      let G : Set E :=
+        {z | 0 < z 0 ∧ z 0 < a ∧ z 1 = 0}
+      G ⊆ closure R := by
+    intro R G z hzG
+    rw [Metric.mem_closure_iff]
+    intro ε hε
+    have hz0 : 0 < z 0 := by simpa [G] using hzG.1
+    have hza : z 0 < a := by simpa [G] using hzG.2.1
+    have hz1 : z 1 = 0 := by simpa [G] using hzG.2.2
+    have hmargin : 0 < a ^ 2 - z 0 ^ 2 := by nlinarith
+    let δ : ℝ :=
+      min (min (ε / 2) (K * z 0 / 2)) (min (1 / 2) ((a ^ 2 - z 0 ^ 2) / 2))
+    have hδ_pos : 0 < δ := by
+      dsimp [δ]
+      positivity
+    have hδ_eps : δ < ε := by
+      have hδ_le : δ ≤ ε / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_left _ _) (min_le_left _ _)
+      linarith
+    have hδ_K : δ < K * z 0 := by
+      have hδ_le : δ ≤ K * z 0 / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_left _ _) (min_le_right _ _)
+      nlinarith [mul_pos hK hz0]
+    have hδ_sq : δ ^ 2 < a ^ 2 - z 0 ^ 2 := by
+      have hδ_le_half : δ ≤ (a ^ 2 - z 0 ^ 2) / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_right _ _) (min_le_right _ _)
+      have hδ_le_one : δ ≤ 1 / 2 := by
+        dsimp [δ]
+        exact le_trans (min_le_right _ _) (min_le_left _ _)
+      nlinarith [hδ_pos, hδ_le_half, hδ_le_one, hmargin]
+    let y : E := WithLp.toLp 2 (fun i : Fin 2 => if i = 0 then z 0 else -δ)
+    refine ⟨y, ?_, ?_⟩
+    · dsimp [R, y]
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · simpa using hz0
+      · nlinarith
+      · simp
+        nlinarith
+      · simp [hδ_pos]
+    · rw [EuclideanSpace.dist_eq]
+      rw [Fin.sum_univ_two]
+      simp [y, hz1, Real.dist_eq, abs_of_pos hδ_pos]
+      rw [Real.sqrt_sq_eq_abs, abs_of_pos hδ_pos]
+      exact hδ_eps
+  have twoRay_base_subset_closure_left (a c s : ℝ)
+      (hpos : 0 < s ∨ s = 0 ∧ c < 0) :
+      let C : Set E := Metric.ball (0 : E) a
+      let Gbase : Set E := {z | z ∈ C ∧ z 1 = 0 ∧ 0 < z 0}
+      let L : Set E := {z | z ∈ C ∧ 0 < z 1 ∧ c * z 1 - s * z 0 < 0}
+      Gbase ⊆ closure L := by
+    intro C Gbase L z hzG
+    have hzC : z ∈ Metric.ball (0 : E) a := by simpa [C, Gbase] using hzG.1
+    have hz1 : z 1 = 0 := by simpa [Gbase] using hzG.2.1
+    have hz0 : 0 < z 0 := by simpa [Gbase] using hzG.2.2
+    let w : E :=
+      if 0 < s then
+        WithLp.toLp 2 (fun i : Fin 2 => if i = 0 then c + 1 else s)
+      else
+        WithLp.toLp 2 (fun i : Fin 2 => if i = 0 then 0 else 1)
+    have hw1_pos : 0 < w 1 := by
+      dsimp [w]
+      split_ifs with hs
+      · simpa using hs
+      · norm_num
+    have hcross_w : c * w 1 - s * w 0 < 0 := by
+      dsimp [w]
+      split_ifs with hs
+      · simp
+        nlinarith
+      · simp
+        rcases hpos with hspos | ⟨hs0, hc⟩
+        · exact (hs hspos).elim
+        · nlinarith
+    have hcross_z : c * z 1 - s * z 0 ≤ 0 := by
+      rw [hz1]
+      rcases hpos with hs | ⟨hs0, _⟩
+      · nlinarith
+      · rw [hs0]
+        ring_nf
+        norm_num
+    refine ray_mem_closure (S := L) (x := z) (w := w) a hzC ?_
+    refine ⟨1, by norm_num, ?_⟩
+    intro δ hδ_pos _ hyC
+    dsimp [L]
+    refine ⟨hyC, ?_, ?_⟩
+    · have hy1 : (z + δ • w) 1 = z 1 + δ * w 1 := by rfl
+      rw [hy1, hz1]
+      nlinarith
+    · have hy0 : (z + δ • w) 0 = z 0 + δ * w 0 := by rfl
+      have hy1 : (z + δ • w) 1 = z 1 + δ * w 1 := by rfl
+      have hcross_y :
+          c * (z 1 + δ * w 1) - s * (z 0 + δ * w 0) =
+            (c * z 1 - s * z 0) + δ * (c * w 1 - s * w 0) := by
+        ring
+      rw [hy0, hy1, hcross_y]
+      nlinarith
+  have twoRay_base_subset_closure_right (a c s : ℝ) :
+      let C : Set E := Metric.ball (0 : E) a
+      let Gbase : Set E := {z | z ∈ C ∧ z 1 = 0 ∧ 0 < z 0}
+      let R : Set E := {z | z ∈ C ∧ (z 1 < 0 ∨ 0 < c * z 1 - s * z 0)}
+      Gbase ⊆ closure R := by
+    intro C Gbase R z hzG
+    have hzC : z ∈ Metric.ball (0 : E) a := by simpa [C, Gbase] using hzG.1
+    have hz1 : z 1 = 0 := by simpa [Gbase] using hzG.2.1
+    let w : E := WithLp.toLp 2 (fun i : Fin 2 => if i = 0 then 0 else -1)
+    refine ray_mem_closure (S := R) (x := z) (w := w) a hzC ?_
+    refine ⟨1, by norm_num, ?_⟩
+    intro δ hδ_pos _ hyC
+    dsimp [R]
+    refine ⟨hyC, Or.inl ?_⟩
+    have hy1 : (z + δ • w) 1 = z 1 + δ * w 1 := by rfl
+    rw [hy1, hz1]
+    simp [w]
+    linarith
+  have twoRay_origin_mem_closure_left (a c s : ℝ) (ha : 0 < a)
+      (hpos : 0 < s ∨ s = 0 ∧ c < 0) :
+      let C : Set E := Metric.ball (0 : E) a
+      let L : Set E := {z | z ∈ C ∧ 0 < z 1 ∧ c * z 1 - s * z 0 < 0}
+      (0 : E) ∈ closure L := by
+    intro C L
+    let w : E :=
+      if 0 < s then
+        WithLp.toLp 2 (fun i : Fin 2 => if i = 0 then c + 1 else s)
+      else
+        WithLp.toLp 2 (fun i : Fin 2 => if i = 0 then 0 else 1)
+    have hw1_pos : 0 < w 1 := by
+      dsimp [w]
+      split_ifs with hs
+      · simpa using hs
+      · norm_num
+    have hcross_w : c * w 1 - s * w 0 < 0 := by
+      dsimp [w]
+      split_ifs with hs
+      · simp
+        nlinarith
+      · simp
+        rcases hpos with hspos | ⟨hs0, hc⟩
+        · exact (hs hspos).elim
+        · nlinarith
+    have h0C : (0 : E) ∈ Metric.ball (0 : E) a := by
+      simpa [Metric.mem_ball] using ha
+    refine ray_mem_closure (S := L) (x := (0 : E)) (w := w) a h0C ?_
+    refine ⟨1, by norm_num, ?_⟩
+    intro δ hδ_pos _ hyC
+    dsimp [L]
+    refine ⟨hyC, ?_, ?_⟩
+    · have hy1 : ((0 : E) + δ • w) 1 = δ * w 1 := by
+        rw [zero_add]
+        rfl
+      rw [hy1]
+      exact mul_pos hδ_pos hw1_pos
+    · have hy0 : ((0 : E) + δ • w) 0 = δ * w 0 := by
+        rw [zero_add]
+        rfl
+      have hy1 : ((0 : E) + δ • w) 1 = δ * w 1 := by
+        rw [zero_add]
+        rfl
+      have : c * (δ * w 1) - s * (δ * w 0) =
+          δ * (c * w 1 - s * w 0) := by ring
+      rw [hy0, hy1]
+      nlinarith
+  have twoRay_origin_mem_closure_right (a c s : ℝ) (ha : 0 < a) :
+      let C : Set E := Metric.ball (0 : E) a
+      let R : Set E := {z | z ∈ C ∧ (z 1 < 0 ∨ 0 < c * z 1 - s * z 0)}
+      (0 : E) ∈ closure R := by
+    intro C R
+    let w : E := WithLp.toLp 2 (fun i : Fin 2 => if i = 0 then 0 else -1)
+    have h0C : (0 : E) ∈ Metric.ball (0 : E) a := by
+      simpa [Metric.mem_ball] using ha
+    refine ray_mem_closure (S := R) (x := (0 : E)) (w := w) a h0C ?_
+    refine ⟨1, by norm_num, ?_⟩
+    intro δ hδ_pos _ hyC
+    dsimp [R]
+    refine ⟨hyC, Or.inl ?_⟩
+    have hy1 : ((0 : E) + δ • w) 1 = δ * w 1 := by
+      rw [zero_add]
+      rfl
+    rw [hy1]
+    simp [w]
+    linarith
+  have twoRay_other_subset_closure_left (a c s : ℝ)
+      (hpos : 0 < s ∨ s = 0 ∧ c < 0) :
+      let C : Set E := Metric.ball (0 : E) a
+      let Gother : Set E :=
+        {z | z ∈ C ∧ ∃ t : ℝ, 0 < t ∧ z 0 = t * c ∧ z 1 = t * s}
+      let L : Set E := {z | z ∈ C ∧ 0 < z 1 ∧ c * z 1 - s * z 0 < 0}
+      Gother ⊆ closure L := by
+    intro C Gother L z hzG
+    have hzC : z ∈ Metric.ball (0 : E) a := by simpa [C, Gother] using hzG.1
+    rcases hzG.2 with ⟨t, ht, hz0, hz1⟩
+    let w : E := WithLp.toLp 2 (fun i : Fin 2 => if i = 0 then s else -c)
+    have hnorm_dir : 0 < c ^ 2 + s ^ 2 := by
+      rcases hpos with hs | ⟨hs0, hc⟩
+      · nlinarith
+      · nlinarith
+    have hmu_pos : 0 < (if 0 < s then t * s / (2 * (|c| + 1)) else 1) := by
+      split_ifs with hs
+      · positivity
+      · norm_num
+    refine ray_mem_closure (S := L) (x := z) (w := w) a hzC ?_
+    refine ⟨(if 0 < s then t * s / (2 * (|c| + 1)) else 1), hmu_pos, ?_⟩
+    intro δ hδ_pos hδ_lt hyC
+    dsimp [L]
+    refine ⟨hyC, ?_, ?_⟩
+    · have hy1 : (z + δ • w) 1 = z 1 + δ * w 1 := by rfl
+      rw [hy1]
+      dsimp [w]
+      by_cases hs : 0 < s
+      · have hδ_bound : δ < t * s / (2 * (|c| + 1)) := by
+          simpa [hs] using hδ_lt
+        have hc_abs : c ≤ |c| := le_abs_self c
+        rw [hz1]
+        simp
+        have hδc_le : δ * c ≤ δ * |c| :=
+          mul_le_mul_of_nonneg_left hc_abs hδ_pos.le
+        have hδ_abs : δ * (|c| + 1) < t * s / 2 := by
+          calc
+            δ * (|c| + 1) < (t * s / (2 * (|c| + 1))) * (|c| + 1) :=
+              mul_lt_mul_of_pos_right hδ_bound (by positivity)
+            _ = t * s / 2 := by field_simp [show |c| + 1 ≠ 0 by positivity]
+        nlinarith [hδc_le, hδ_abs, hδ_pos, abs_nonneg c]
+      · rcases hpos with hspos | ⟨hs0, hc⟩
+        · exact (hs hspos).elim
+        · rw [hz1, hs0]
+          simp
+          nlinarith
+    · have hy0 : (z + δ • w) 0 = z 0 + δ * w 0 := by rfl
+      have hy1 : (z + δ • w) 1 = z 1 + δ * w 1 := by rfl
+      rw [hy0, hy1]
+      dsimp [w]
+      rw [hz0, hz1]
+      simp
+      have : c * (t * s - δ * c) - s * (t * c + δ * s) =
+          -δ * (c ^ 2 + s ^ 2) := by ring
+      nlinarith
+  have twoRay_other_subset_closure_right (a c s : ℝ)
+      (hpos : 0 < s ∨ s = 0 ∧ c < 0) :
+      let C : Set E := Metric.ball (0 : E) a
+      let Gother : Set E :=
+        {z | z ∈ C ∧ ∃ t : ℝ, 0 < t ∧ z 0 = t * c ∧ z 1 = t * s}
+      let R : Set E := {z | z ∈ C ∧ (z 1 < 0 ∨ 0 < c * z 1 - s * z 0)}
+      Gother ⊆ closure R := by
+    intro C Gother R z hzG
+    have hzC : z ∈ Metric.ball (0 : E) a := by simpa [C, Gother] using hzG.1
+    rcases hzG.2 with ⟨t, ht, hz0, hz1⟩
+    let w : E := WithLp.toLp 2 (fun i : Fin 2 => if i = 0 then -s else c)
+    have hnorm_dir : 0 < c ^ 2 + s ^ 2 := by
+      rcases hpos with hs | ⟨hs0, hc⟩
+      · nlinarith
+      · nlinarith
+    refine ray_mem_closure (S := R) (x := z) (w := w) a hzC ?_
+    refine ⟨1, by norm_num, ?_⟩
+    intro δ hδ_pos _ hyC
+    dsimp [R]
+    refine ⟨hyC, Or.inr ?_⟩
+    have hy0 : (z + δ • w) 0 = z 0 + δ * w 0 := by rfl
+    have hy1 : (z + δ • w) 1 = z 1 + δ * w 1 := by rfl
+    rw [hy0, hy1]
+    dsimp [w]
+    rw [hz0, hz1]
+    simp
+    have : c * (t * s + δ * c) - s * (t * c - δ * s) =
+        δ * (c ^ 2 + s ^ 2) := by ring
+    nlinarith
   have image_disjoint_of_injective {f : E → E} (hf : Function.Injective f)
       {A B : Set E} (hAB : Disjoint A B) :
       Disjoint (f '' A) (f '' B) := by
@@ -221,7 +633,35 @@ lemma PolygonalArcCollarLocalTopologyDataExists (γ : PolygonalArc) {η : ℝ}
           vertexLocalPieces.incomingLeftAttachment j hj ⊆ L) ∧
       (∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
         i = ⟨j + 1, hj⟩ →
-          vertexLocalPieces.incomingRightAttachment j hj ⊆ R)
+          vertexLocalPieces.incomingRightAttachment j hj ⊆ R) ∧
+      (∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+        i = ⟨j, Nat.lt_of_succ_lt hj⟩ →
+          (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1]) ''
+              Set.Ioo (0 : ℝ)
+                (controlRadii.radius ⟨j, Nat.lt_of_succ_lt hj⟩ /
+                  dist γ.vertices[j] γ.vertices[j + 1]) ⊆ closure L) ∧
+      (∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+        i = ⟨j, Nat.lt_of_succ_lt hj⟩ →
+          (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1]) ''
+              Set.Ioo (0 : ℝ)
+                (controlRadii.radius ⟨j, Nat.lt_of_succ_lt hj⟩ /
+                  dist γ.vertices[j] γ.vertices[j + 1]) ⊆ closure R) ∧
+      (∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+        i = ⟨j + 1, hj⟩ →
+          (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1]) ''
+              Set.Ioo
+                (1 - controlRadii.radius ⟨j + 1, hj⟩ /
+                  dist γ.vertices[j] γ.vertices[j + 1]) (1 : ℝ) ⊆ closure L) ∧
+      (∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+        i = ⟨j + 1, hj⟩ →
+          (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1]) ''
+              Set.Ioo
+                (1 - controlRadii.radius ⟨j + 1, hj⟩ /
+                  dist γ.vertices[j] γ.vertices[j + 1]) (1 : ℝ) ⊆ closure R) ∧
+      (0 < i.1 → i.1 + 1 < γ.vertices.length →
+        γ.vertices[i.1] ∈ closure L) ∧
+      (0 < i.1 → i.1 + 1 < γ.vertices.length →
+        γ.vertices[i.1] ∈ closure R)
   have hlen_two : 2 ≤ γ.vertices.length := γ.length_ge_two
   have hlen_pos : 0 < γ.vertices.length := by omega
   have hj0 : 0 + 1 < γ.vertices.length := by omega
@@ -420,7 +860,7 @@ lemma PolygonalArcCollarLocalTopologyDataExists (γ : PolygonalArc) {η : ℝ}
     refine ⟨chart0 '' C0, chart0 '' L0, chart0 '' R0, ?_⟩
     refine ⟨?_, ?_, ?_, hCsub_disk, ?_, ?_, hLsubC, hRsubC,
       hchartL0conn, hchartR0conn, ?_, ?_, hchartLR0disj, ?_, ?_, ?_,
-      ?_, ?_, ?_, ?_, ?_, ?_⟩
+      ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · exact chart_image_open γ.vertices[0] d0 hd0 C0 hC0open
     · exact chart_image_open γ.vertices[0] d0 hd0 L0 hL0open
     · exact chart_image_open γ.vertices[0] d0 hd0 R0 hR0open
@@ -500,6 +940,36 @@ lemma PolygonalArcCollarLocalTopologyDataExists (γ : PolygonalArc) {η : ℝ}
     · intro j hj hij
       have hval := congrArg Fin.val hij
       have : (0 : ℕ) = j + 1 := by simpa using hval
+      omega
+    · intro j hj hij x hx
+      have hj_eq : j = 0 := by
+        have hval := congrArg Fin.val hij
+        simpa using hval.symm
+      subst j
+      rcases hgerm0 hx with ⟨z, hzG, rfl⟩
+      exact chart_mem_closure_image γ.vertices[0] d0
+        ((endpoint_germ_subset_closure_left a0 K0 ha0 hK0) hzG)
+    · intro j hj hij x hx
+      have hj_eq : j = 0 := by
+        have hval := congrArg Fin.val hij
+        simpa using hval.symm
+      subst j
+      rcases hgerm0 hx with ⟨z, hzG, rfl⟩
+      exact chart_mem_closure_image γ.vertices[0] d0
+        ((endpoint_germ_subset_closure_right a0 K0 ha0 hK0) hzG)
+    · intro j hj hij
+      have hval := congrArg Fin.val hij
+      have : (0 : ℕ) = j + 1 := by simpa using hval
+      omega
+    · intro j hj hij
+      have hval := congrArg Fin.val hij
+      have : (0 : ℕ) = j + 1 := by simpa using hval
+      omega
+    · intro hpos _
+      have : (0 : ℕ) < 0 := by simpa using hpos
+      omega
+    · intro hpos _
+      have : (0 : ℕ) < 0 := by simpa using hpos
       omega
   let lastJ : ℕ := γ.vertices.length - 2
   have hlastJ : lastJ + 1 < γ.vertices.length := by
@@ -744,7 +1214,7 @@ lemma PolygonalArcCollarLocalTopologyDataExists (γ : PolygonalArc) {η : ℝ}
     refine ⟨chartT '' CT, chartT '' RT, chartT '' LT, ?_⟩
     refine ⟨?_, ?_, ?_, hCsub_disk, ?_, ?_, hRmodel_subC, hLmodel_subC,
       hchartRTconn, hchartLTconn, ?_, ?_, hchartLRTdisj.symm, ?_, ?_, ?_,
-      ?_, ?_, ?_, ?_, ?_, ?_⟩
+      ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · exact chart_image_open γ.vertices[lastJ + 1] dT hdT CT hCTopen
     · exact chart_image_open γ.vertices[lastJ + 1] dT hdT RT hRTopen
     · exact chart_image_open γ.vertices[lastJ + 1] dT hdT LT hLTopen
@@ -833,6 +1303,44 @@ lemma PolygonalArcCollarLocalTopologyDataExists (γ : PolygonalArc) {η : ℝ}
       exact hrightT_ball ⟨hx.2, by
         rw [vertexLocalPieces.vertexDisk_eq] at hx
         simpa using hx.1⟩
+    · intro j hj hij
+      have hval := congrArg Fin.val hij
+      have : lastJ + 1 = j := by simpa using hval
+      have : j + 1 = γ.vertices.length := by omega
+      omega
+    · intro j hj hij
+      have hval := congrArg Fin.val hij
+      have : lastJ + 1 = j := by simpa using hval
+      have : j + 1 = γ.vertices.length := by omega
+      omega
+    · intro j hj hij x hx
+      have hj_eq : j = lastJ := by
+        have hval := congrArg Fin.val hij
+        have : lastJ + 1 = j + 1 := by simpa using hval
+        omega
+      subst j
+      rcases hgermT hx with ⟨z, hzG, rfl⟩
+      exact chart_mem_closure_image γ.vertices[lastJ + 1] dT
+        ((endpoint_germ_subset_closure_right aT KT haT hKT) hzG)
+    · intro j hj hij x hx
+      have hj_eq : j = lastJ := by
+        have hval := congrArg Fin.val hij
+        have : lastJ + 1 = j + 1 := by simpa using hval
+        omega
+      subst j
+      rcases hgermT hx with ⟨z, hzG, rfl⟩
+      exact chart_mem_closure_image γ.vertices[lastJ + 1] dT
+        ((endpoint_germ_subset_closure_left aT KT haT hKT) hzG)
+    · intro hpos hnext
+      exfalso
+      have hnext' : lastJ + 2 < γ.vertices.length := by
+        simpa [Nat.add_assoc] using hnext
+      omega
+    · intro hpos hnext
+      exfalso
+      have hnext' : lastJ + 2 < γ.vertices.length := by
+        simpa [Nat.add_assoc] using hnext
+      omega
   have hGoodInterior :
       ∀ (i : Fin γ.vertices.length), 0 < i.1 → i.1 + 1 < γ.vertices.length →
         ∃ C L R : Set E, Good i C L R := by
@@ -1140,10 +1648,64 @@ lemma PolygonalArcCollarLocalTopologyDataExists (γ : PolygonalArc) {η : ℝ}
             intro hxRel
             exact (Set.disjoint_left.mp hL_disj_carrier) hxL
               (hrel_subset_carrier hxRel)
+      have hin_germ_chart_Gbase :
+          (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1]) ''
+              Set.Ioo
+                (1 - controlRadii.radius ⟨j + 1, hj⟩ /
+                  dist γ.vertices[j] γ.vertices[j + 1]) (1 : ℝ) ⊆
+            chart '' Gbase := by
+        intro x hx
+        have hxEP := vertexLocalPieces.incoming_germ_subset_endpointPiece j hj hx
+        rw [vertexLocalPieces.endpointPiece_eq] at hxEP
+        have hxBall : x ∈ Metric.ball p rho := by
+          rw [vertexLocalPieces.vertexDisk_eq] at hxEP
+          simpa [p, rho, hi_eq] using hxEP.1
+        rcases hx with ⟨t, ht, htx⟩
+        rw [hGbase_eq]
+        refine ⟨hxBall, 1 - t, by linarith [ht.2], ?_⟩
+        rw [← htx]
+        have haxis :
+            p + (1 - t) • u =
+              AffineMap.lineMap γ.vertices[j + 1] γ.vertices[j] (1 - t) := by
+          simpa [p, u] using
+            chart_axis_param_eq_lineMap γ.vertices[j + 1] γ.vertices[j] (1 - t)
+        have hrev :
+            AffineMap.lineMap γ.vertices[j + 1] γ.vertices[j] (1 - t) =
+              AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1] t := by
+          apply PiLp.ext
+          intro k
+          fin_cases k <;>
+            simp [AffineMap.lineMap_apply_module] <;>
+            ring
+        exact (haxis.trans hrev).symm
+      have hout_germ_chart_Gother :
+          (AffineMap.lineMap γ.vertices[j + 1] γ.vertices[j + 2]) ''
+              Set.Ioo (0 : ℝ)
+                (controlRadii.radius ⟨j + 1, Nat.lt_of_succ_lt hnext⟩ /
+                  dist γ.vertices[j + 1] γ.vertices[j + 2]) ⊆
+            chart '' Gother := by
+        intro x hx
+        have hxEP :=
+          vertexLocalPieces.outgoing_germ_subset_endpointPiece (j + 1) hnext hx
+        rw [vertexLocalPieces.endpointPiece_eq] at hxEP
+        have hxBall : x ∈ Metric.ball p rho := by
+          rw [vertexLocalPieces.vertexDisk_eq] at hxEP
+          simpa [p, rho, hi_eq] using hxEP.1
+        rcases hx with ⟨t, ht, htx⟩
+        rw [hGother_eq]
+        refine ⟨hxBall, t, ht.1, ?_⟩
+        rw [← htx]
+        have hline :
+            p + t • v =
+              AffineMap.lineMap γ.vertices[j + 1] γ.vertices[j + 2] t := by
+          simpa [p, v] using
+            chart_axis_param_eq_lineMap γ.vertices[j + 1] γ.vertices[j + 2] t
+        exact hline.symm
       refine ⟨vertexLocalPieces.vertexDisk i, chart '' Rmodel, chart '' Lmodel, ?_⟩
       refine ⟨vertexLocalPieces.vertexDisk_open i, hRopen, hLopen, ?_, ?_, ?_,
         hRsubC, hLsubC, hRconn, hLconn, hR_disj_carrier, hL_disj_carrier,
-        hLRdisj.symm, ?_, ?_, hwithout, ?_, ?_, ?_, ?_, ?_, ?_⟩
+        hLRdisj.symm, ?_, ?_, hwithout, ?_, ?_, ?_, ?_, ?_, ?_,
+        ?_, ?_, ?_, ?_, ?_, ?_⟩
       · intro x hx
         exact hx
       · intro _ _
@@ -1245,6 +1807,56 @@ lemma PolygonalArcCollarLocalTopologyDataExists (γ : PolygonalArc) {η : ℝ}
         rw [vertexLocalPieces.incomingRightAttachment_eq]
         rintro x hx
         exact hright_prev ⟨hx.2, hdisk_to_ball (by simpa [hi_eq] using hx.1)⟩
+      · intro k hk hik x hx
+        have hk_eq : k = j + 1 := by
+          have hval := congrArg Fin.val hik
+          have : i.1 = k := by simpa using hval
+          omega
+        subst k
+        rcases hout_germ_chart_Gother hx with ⟨z, hzG, rfl⟩
+        exact chart_mem_closure_image p u
+          ((twoRay_other_subset_closure_right a c s hsector_pos) hzG)
+      · intro k hk hik x hx
+        have hk_eq : k = j + 1 := by
+          have hval := congrArg Fin.val hik
+          have : i.1 = k := by simpa using hval
+          omega
+        subst k
+        rcases hout_germ_chart_Gother hx with ⟨z, hzG, rfl⟩
+        exact chart_mem_closure_image p u
+          ((twoRay_other_subset_closure_left a c s hsector_pos) hzG)
+      · intro k hk hik x hx
+        have hk_eq : k = j := by
+          have hval := congrArg Fin.val hik
+          have : i.1 = k + 1 := by simpa using hval
+          omega
+        subst k
+        rcases hin_germ_chart_Gbase hx with ⟨z, hzG, rfl⟩
+        exact chart_mem_closure_image p u
+          ((twoRay_base_subset_closure_right a c s) hzG)
+      · intro k hk hik x hx
+        have hk_eq : k = j := by
+          have hval := congrArg Fin.val hik
+          have : i.1 = k + 1 := by simpa using hval
+          omega
+        subst k
+        rcases hin_germ_chart_Gbase hx with ⟨z, hzG, rfl⟩
+        exact chart_mem_closure_image p u
+          ((twoRay_base_subset_closure_left a c s hsector_pos) hzG)
+      · intro _ _
+        have hp : γ.vertices[i.1] =
+            p + (0 : E) 0 • u + (0 : E) 1 • PlanarRot90 u := by
+          simp [p, hi_eq]
+        rw [hp]
+        exact chart_mem_closure_image p u
+          (twoRay_origin_mem_closure_right a c s ha)
+      · intro _ _
+        have hp : γ.vertices[i.1] =
+            p + (0 : E) 0 • u + (0 : E) 1 • PlanarRot90 u := by
+          simp [p, hi_eq]
+        rw [hp]
+        exact chart_mem_closure_image p u
+          (twoRay_origin_mem_closure_left a c s ha hsector_pos)
     · rcases hbase_choice with ⟨rfl, rfl⟩
       let a : ℝ := rho / ‖v‖
       let chart : E → E :=
@@ -1642,10 +2254,64 @@ lemma PolygonalArcCollarLocalTopologyDataExists (γ : PolygonalArc) {η : ℝ}
             intro hxRel
             exact (Set.disjoint_left.mp hR_disj_carrier) hxR
               (hrel_subset_carrier hxRel)
+      have hout_germ_chart_Gbase :
+          (AffineMap.lineMap γ.vertices[j + 1] γ.vertices[j + 2]) ''
+              Set.Ioo (0 : ℝ)
+                (controlRadii.radius ⟨j + 1, Nat.lt_of_succ_lt hnext⟩ /
+                  dist γ.vertices[j + 1] γ.vertices[j + 2]) ⊆
+            chart '' Gbase := by
+        intro x hx
+        have hxEP :=
+          vertexLocalPieces.outgoing_germ_subset_endpointPiece (j + 1) hnext hx
+        rw [vertexLocalPieces.endpointPiece_eq] at hxEP
+        have hxBall : x ∈ Metric.ball p rho := by
+          rw [vertexLocalPieces.vertexDisk_eq] at hxEP
+          simpa [p, rho, hi_eq] using hxEP.1
+        rcases hx with ⟨t, ht, htx⟩
+        rw [hGbase_eq]
+        refine ⟨hxBall, t, ht.1, ?_⟩
+        rw [← htx]
+        have hline :
+            p + t • v =
+              AffineMap.lineMap γ.vertices[j + 1] γ.vertices[j + 2] t := by
+          simpa [p, v] using
+            chart_axis_param_eq_lineMap γ.vertices[j + 1] γ.vertices[j + 2] t
+        exact hline.symm
+      have hin_germ_chart_Gother :
+          (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1]) ''
+              Set.Ioo
+                (1 - controlRadii.radius ⟨j + 1, hj⟩ /
+                  dist γ.vertices[j] γ.vertices[j + 1]) (1 : ℝ) ⊆
+            chart '' Gother := by
+        intro x hx
+        have hxEP := vertexLocalPieces.incoming_germ_subset_endpointPiece j hj hx
+        rw [vertexLocalPieces.endpointPiece_eq] at hxEP
+        have hxBall : x ∈ Metric.ball p rho := by
+          rw [vertexLocalPieces.vertexDisk_eq] at hxEP
+          simpa [p, rho, hi_eq] using hxEP.1
+        rcases hx with ⟨t, ht, htx⟩
+        rw [hGother_eq]
+        refine ⟨hxBall, 1 - t, by linarith [ht.2], ?_⟩
+        rw [← htx]
+        have haxis :
+            p + (1 - t) • u =
+              AffineMap.lineMap γ.vertices[j + 1] γ.vertices[j] (1 - t) := by
+          simpa [p, u] using
+            chart_axis_param_eq_lineMap γ.vertices[j + 1] γ.vertices[j] (1 - t)
+        have hrev :
+            AffineMap.lineMap γ.vertices[j + 1] γ.vertices[j] (1 - t) =
+              AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1] t := by
+          apply PiLp.ext
+          intro k
+          fin_cases k <;>
+            simp [AffineMap.lineMap_apply_module] <;>
+            ring
+        exact (haxis.trans hrev).symm
       refine ⟨vertexLocalPieces.vertexDisk i, chart '' Lmodel, chart '' Rmodel, ?_⟩
       refine ⟨vertexLocalPieces.vertexDisk_open i, hLopen, hRopen, ?_, ?_, ?_,
         hLsubC, hRsubC, hLconn, hRconn, hL_disj_carrier, hR_disj_carrier,
-        hLRdisj, ?_, ?_, hwithout, ?_, ?_, ?_, ?_, ?_, ?_⟩
+        hLRdisj, ?_, ?_, hwithout, ?_, ?_, ?_, ?_, ?_, ?_,
+        ?_, ?_, ?_, ?_, ?_, ?_⟩
       · intro x hx
         exact hx
       · intro _ _
@@ -1747,6 +2413,56 @@ lemma PolygonalArcCollarLocalTopologyDataExists (γ : PolygonalArc) {η : ℝ}
         rw [vertexLocalPieces.incomingRightAttachment_eq]
         rintro x hx
         exact hright_prev ⟨hx.2, hdisk_to_ball (by simpa [hi_eq] using hx.1)⟩
+      · intro k hk hik x hx
+        have hk_eq : k = j + 1 := by
+          have hval := congrArg Fin.val hik
+          have : i.1 = k := by simpa using hval
+          omega
+        subst k
+        rcases hout_germ_chart_Gbase hx with ⟨z, hzG, rfl⟩
+        exact chart_mem_closure_image p v
+          ((twoRay_base_subset_closure_left a c s hsector_pos) hzG)
+      · intro k hk hik x hx
+        have hk_eq : k = j + 1 := by
+          have hval := congrArg Fin.val hik
+          have : i.1 = k := by simpa using hval
+          omega
+        subst k
+        rcases hout_germ_chart_Gbase hx with ⟨z, hzG, rfl⟩
+        exact chart_mem_closure_image p v
+          ((twoRay_base_subset_closure_right a c s) hzG)
+      · intro k hk hik x hx
+        have hk_eq : k = j := by
+          have hval := congrArg Fin.val hik
+          have : i.1 = k + 1 := by simpa using hval
+          omega
+        subst k
+        rcases hin_germ_chart_Gother hx with ⟨z, hzG, rfl⟩
+        exact chart_mem_closure_image p v
+          ((twoRay_other_subset_closure_left a c s hsector_pos) hzG)
+      · intro k hk hik x hx
+        have hk_eq : k = j := by
+          have hval := congrArg Fin.val hik
+          have : i.1 = k + 1 := by simpa using hval
+          omega
+        subst k
+        rcases hin_germ_chart_Gother hx with ⟨z, hzG, rfl⟩
+        exact chart_mem_closure_image p v
+          ((twoRay_other_subset_closure_right a c s hsector_pos) hzG)
+      · intro _ _
+        have hp : γ.vertices[i.1] =
+            p + (0 : E) 0 • v + (0 : E) 1 • PlanarRot90 v := by
+          simp [p, hi_eq]
+        rw [hp]
+        exact chart_mem_closure_image p v
+          (twoRay_origin_mem_closure_left a c s ha hsector_pos)
+      · intro _ _
+        have hp : γ.vertices[i.1] =
+            p + (0 : E) 0 • v + (0 : E) 1 • PlanarRot90 v := by
+          simp [p, hi_eq]
+        rw [hp]
+        exact chart_mem_closure_image p v
+          (twoRay_origin_mem_closure_right a c s ha)
   have hGood : ∀ i : Fin γ.vertices.length, ∃ C L R : Set E, Good i C L R := by
     intro i
     by_cases hi0 : i.1 = 0
@@ -1849,17 +2565,35 @@ lemma PolygonalArcCollarLocalTopologyDataExists (γ : PolygonalArc) {η : ℝ}
       ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hin, _⟩
     exact hin j hj rfl
   · intro j hj x hx
-    sorry
+    rcases hGoodSpec ⟨j, Nat.lt_of_succ_lt hj⟩ with
+      ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+        houtClL, _, _, _, _, _⟩
+    exact houtClL j hj rfl hx
   · intro j hj x hx
-    sorry
+    rcases hGoodSpec ⟨j, Nat.lt_of_succ_lt hj⟩ with
+      ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+        _, houtClR, _, _, _, _⟩
+    exact houtClR j hj rfl hx
   · intro j hj x hx
-    sorry
+    rcases hGoodSpec ⟨j + 1, hj⟩ with
+      ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+        _, _, hinClL, _, _, _⟩
+    exact hinClL j hj rfl hx
   · intro j hj x hx
-    sorry
+    rcases hGoodSpec ⟨j + 1, hj⟩ with
+      ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+        _, _, _, hinClR, _, _⟩
+    exact hinClR j hj rfl hx
   · intro i hi_pos hi_next
-    sorry
+    rcases hGoodSpec i with
+      ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+        _, _, _, _, hvClL, _⟩
+    exact hvClL hi_pos hi_next
   · intro i hi_pos hi_next
-    sorry
+    rcases hGoodSpec i with
+      ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+        _, _, _, _, _, hvClR⟩
+    exact hvClR hi_pos hi_next
   · intro i
     rcases hGoodSpec i with ⟨_, _, _, _, _, _, hLsub, _⟩
     exact hLsub
@@ -1907,5 +2641,5 @@ lemma PolygonalArcCollarLocalTopologyDataExists (γ : PolygonalArc) {η : ℝ}
     exact hinLeft j hj rfl
   · intro j hj
     rcases hGoodSpec ⟨j + 1, hj⟩ with
-      ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hinRight⟩
+      ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hinRight, _⟩
     exact hinRight j hj rfl

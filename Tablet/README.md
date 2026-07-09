@@ -200,7 +200,7 @@
 | PolygonalArcCollarLocalSideDataExistsWithEndpointCaps | proof | - | closed |
 | PolygonalArcCollarLocalSideDataOfLocalTopologyData | proof | - | closed |
 | PolygonalArcCollarLocalTopologyData | definition | - | closed |
-| PolygonalArcCollarLocalTopologyDataExists | proof | - | open |
+| PolygonalArcCollarLocalTopologyDataExists | proof | - | closed |
 | PolygonalArcCollarLocalTopologyDataWithEndpointCaps | proof | - | open |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | - | closed |
 | PolygonalArcCollarMiddleForbiddenMarginsExists | proof | Existence of middle forbidden margins | closed |
@@ -397,4 +397,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 355/392 closed
+**Summary:** 356/392 closed
