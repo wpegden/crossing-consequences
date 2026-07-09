@@ -41,9 +41,14 @@
 | DeleteEdgeInheritedFaceData | proof | - | open |
 | DeleteEdgeOldFaceMap | proof | - | closed |
 | DeleteNonbridgeMergesFaces | proof | - | open |
-| DeletedEdgeComplementComponents | proof | - | open |
+| DeletedEdgeCandidateFaceSetBasic | proof | - | open |
+| DeletedEdgeCandidateFaceSetMaximal | proof | - | open |
+| DeletedEdgeCandidateFacesComplete | proof | - | open |
+| DeletedEdgeCandidatePointUnique | proof | - | open |
+| DeletedEdgeComplementComponents | proof | - | closed |
 | DeletedEdgeDrawingImageComplementIdentity | proof | - | closed |
 | DeletedEdgeLocalIncidentFaces | proof | - | closed |
+| DeletedEdgePathAtomClassification | proof | - | open |
 | DrawingFaceComponent | definition | - | closed |
 | EndpointDiskAffineReduction | proof | Affine reduction from a disk to the unit disk | closed |
 | EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | closed |
@@ -397,4 +402,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 357/392 closed
+**Summary:** 358/397 closed

@@ -1,0 +1,101 @@
+\begin{lemma}
+Let \(G\) be a finite graph with a crossing-free ordinary polygonal drawing
+\(D\), let \(A\) be face data for \(D\), let \(e\) be an edge, and let
+\(D_{\rm del}\) be the restricted drawing obtained by deleting \(e\): the
+vertex placements are unchanged and every non-\(e\) edge keeps its old
+polygonal arc.  Choose an orientation \(d\) of \(e\), and put
+\[
+  \gamma^\circ=(D(e)).\operatorname{relativeInterior},\quad
+  F_L=A.\operatorname{leftFace}(d),\quad
+  F_R=A.\operatorname{leftFace}(d^{\rm symm}).
+\]
+Fix a map
+\[
+  q:\{\ast\}\sqcup A.\operatorname{Face}\to \operatorname{Face}_{\rm del}
+\]
+such that
+\[
+  q(x)=q(y)
+  \quad\Longleftrightarrow\quad
+  x=y\text{ or both }x,y\text{ lie in }\{\ast,F_L,F_R\}.
+\]
+Let \(\pi\) be a polygonal path contained in
+\(\mathbb R^2\setminus |D_{\rm del}|\).  Suppose that the initial point of
+\(\pi\) lies in the atom represented by \(x\in\{\ast\}\sqcup A.\operatorname
+{Face}\), meaning in \(\gamma^\circ\) if \(x=\ast\) and in
+\(A.\operatorname{faceSet}(F)\) if \(x=F\), and suppose similarly that the
+terminal point lies in the atom represented by \(y\).  Then \(q(x)=q(y)\).
+\end{lemma}
+\begin{proof}
+Write \(\gamma^\circ=(D(e)).\operatorname{relativeInterior}\), and write
+\[
+  U_{\rm del}=\mathbb R^2\setminus |D_{\rm del}|.
+\]
+By \(\noderef{DeletedEdgeDrawingImageComplementIdentity}\),
+\[
+  U_{\rm del}=(\mathbb R^2\setminus |D|)\cup\gamma^\circ.
+\]
+Thus, away from \(\gamma^\circ\), every point of the path lies in the old
+complement \(\mathbb R^2\setminus |D|\).
+
+If an endpoint of \(\pi\) lies on \(\gamma^\circ\), keep the endpoint atom
+equal to \(\ast\); do not replace it by an unstated collar path.  Instead,
+look along the first nonconstant portion of the polygonal path.  As long as
+the path remains on \(\gamma^\circ\), the encountered atom is still \(\ast\).
+At the first parameter value at which nearby path points leave
+\(\gamma^\circ\) but remain in \(U_{\rm del}\), those nearby off-arc points
+lie in the old complement by the displayed identity.  Applying
+\(\noderef{DeletedEdgeLocalIncidentFaces}\) at the departure point shows that
+the first old face reached is \(F_L\) or \(F_R\).  Both have the same
+\(q\)-image as \(\ast\).  The same argument applies at the terminal endpoint,
+with the path read backwards.  Thus endpoint portions lying on
+\(\gamma^\circ\) contribute only the atom \(\ast\) and possibly one allowed
+\(\ast\)--\(F_L\) or \(\ast\)--\(F_R\) transition.
+
+It remains to analyze subpaths whose endpoints are not on the deleted edge
+arc.  For such a subpath, apply \(\noderef{FinitePolygonalPerturbation}\)
+inside the open set \(U_{\rm del}\), whose openness is supplied by
+\(\noderef{OrdinaryDrawingImageComplementOpen}\), with endpoints fixed.  The
+finite polygonal set \(K\) used in the perturbation is the finite set of
+vertices and segments of the polygonal arc \(\gamma=D(e)\), supplied by
+\(\noderef{PolygonalArc}\).  The endpoint hypotheses for
+\(\noderef{FinitePolygonalPerturbation}\) hold because these subpath endpoints
+were chosen in \(U_{\rm del}\setminus\gamma\).  Its conclusion gives a
+polygonal path in \(U_{\rm del}\) with the same endpoints and satisfying
+\(\noderef{PolygonalPathInGeneralPosition}\) with respect to \(K\).
+Unpacking that definition, the perturbed path avoids every listed vertex and
+endpoint of \(\gamma\), has no nondegenerate overlap with a segment of
+\(\gamma\), every segment-interior meeting with a segment of \(\gamma\) is
+transverse, and the intersection with \(K\), hence with \(\gamma^\circ\), is
+finite.  Enumerate those finitely many meetings in their order along the path.
+
+Between two consecutive meetings with \(\gamma^\circ\), the path is disjoint
+from \(\gamma^\circ\).  Since it remains in \(U_{\rm del}\), the displayed
+identity puts that whole open subpath in the old complement
+\(\mathbb R^2\setminus |D|\).  The subpath is connected, so the unique-face
+field of \(\noderef{PlaneFaceData}\) places it in one old face set.
+
+Now consider one transverse meeting point \(z\in\gamma^\circ\).  By
+\(\noderef{DeletedEdgeLocalIncidentFaces}\), there is an open neighborhood
+\(N_z\) of \(z\) such that
+\[
+  N_z\cap(\mathbb R^2\setminus |D|)
+  \subseteq
+  A.\operatorname{faceSet}(F_L)\cup A.\operatorname{faceSet}(F_R).
+\]
+For sufficiently small one-sided parameter intervals before and after the
+meeting, the perturbed path points off \(\gamma^\circ\) lie in this
+neighborhood and in the old complement.  Therefore the old face immediately
+before the crossing and the old face immediately after the crossing are each
+one of \(F_L,F_R\).  At the meeting itself the path is in the atom \(\ast\).
+Thus the atom sequence changes only by equality inside a single old face, by
+visiting \(\ast\), or by one of the two allowed adjacencies
+\(\ast\)--\(F_L\) and \(\ast\)--\(F_R\).
+
+The finite ordered list of atoms encountered along each perturbed subpath is
+therefore a path in the auxiliary graph defining \(q\).  The endpoint portions
+on \(\gamma^\circ\) discussed above add only \(\ast\)-atoms and allowed
+\(\ast\)--side-face transitions.  Concatenating these finite atom lists gives
+an auxiliary-graph path from the original initial atom \(x\) to the original
+terminal atom \(y\).  Consequently \(q(x)=q(y)\), as claimed.
+\end{proof}

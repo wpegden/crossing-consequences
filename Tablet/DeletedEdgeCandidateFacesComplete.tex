@@ -1,0 +1,51 @@
+\begin{lemma}
+In the deleted-edge auxiliary quotient construction, every connected component
+of \(\mathbb R^2\setminus |D_{\rm del}|\) is a unique candidate set \(U_Q\).
+\end{lemma}
+\begin{proof}
+Let \(C\) be a drawing-face component of the deleted drawing.  By
+\(\noderef{DrawingFaceComponent}\) and \(\noderef{ComplementComponent}\), the
+set \(C\) is nonempty, connected, contained in
+\(\mathbb R^2\setminus |D_{\rm del}|\), and maximal among connected subsets of
+that deleted complement.  Choose \(z_0\in C\).
+
+The image identity \(\noderef{DeletedEdgeDrawingImageComplementIdentity}\)
+classifies \(z_0\): either \(z_0\in\gamma^\circ\), in which case set
+\(Q=q(\ast)\), or \(z_0\in\mathbb R^2\setminus |D|\), in which case the
+unique old-face field of \(\noderef{PlaneFaceData}\) gives a unique face
+\(F_0\) with \(z_0\in A.\operatorname{faceSet}(F_0)\), and set
+\(Q=q(F_0)\).  In both cases \(z_0\in U_Q\).
+
+We first prove \(C\subseteq U_Q\).  Let \(z\in C\).  Since the deleted
+complement is open by \(\noderef{OrdinaryDrawingImageComplementOpen}\), the
+path-connectedness theorem
+\(\noderef{OpenConnectedComponentPolygonallyConnected}\) gives a polygonal
+path in \(C\) from \(z_0\) to \(z\).  As in the previous paragraph, classify
+the endpoint \(z\) either as the atom \(\ast\) or as the unique old face atom
+containing it.  The path lies in the deleted complement, so
+\(\noderef{DeletedEdgePathAtomClassification}\) says that the two endpoint
+atoms have the same \(q\)-image.  The initial atom has image \(Q\), hence the
+terminal atom also has image \(Q\), and the defining formula for \(U_Q\) gives
+\(z\in U_Q\).
+
+By \(\noderef{DeletedEdgeCandidateFaceSetBasic}\), \(U_Q\) is nonempty,
+connected, and contained in the deleted complement.  Since \(C\subseteq U_Q\),
+the maximality clause of \(C\) from \(\noderef{ComplementComponent}\) gives
+\(U_Q\subseteq C\).  Therefore \(C=U_Q\), so a candidate representing \(C\)
+exists.
+
+For uniqueness, suppose \(U_{Q'}=C\) as well.  The set \(C\) is nonempty, so
+choose \(z\in C=U_Q=U_{Q'}\).  The two memberships provide atoms with
+\(q\)-images \(Q\) and \(Q'\) containing the same point \(z\).  If
+\(z\in\gamma^\circ\), then no old face atom can contain \(z\): by
+\(\noderef{PolygonalArc}\), \(\gamma^\circ\) is contained in the carrier of
+the edge arc \(\gamma\), and by \(\noderef{OrdinaryDrawingImage}\) that
+carrier is contained in \(|D|\), while old face sets lie in
+\(\mathbb R^2\setminus |D|\) by \(\noderef{PlaneFaceData}\),
+\(\noderef{DrawingFaceComponent}\), and \(\noderef{ComplementComponent}\).
+Hence both memberships use the atom \(\ast\).
+If \(z\notin\gamma^\circ\), then \(z\in\mathbb R^2\setminus |D|\), and the
+unique old-face field of \(\noderef{PlaneFaceData}\) forces the two old face
+atoms to be the same.  Thus the two atoms have the same \(q\)-image, so
+\(Q=Q'\).  The representing candidate is unique.
+\end{proof}

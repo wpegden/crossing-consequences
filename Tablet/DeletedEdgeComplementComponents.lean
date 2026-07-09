@@ -12,6 +12,10 @@ import Tablet.PolygonalSideStrips
 import Tablet.DeletedEdgeLocalIncidentFaces
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.FinitePolygonalPerturbation
+import Tablet.DeletedEdgeCandidateFaceSetBasic
+import Tablet.DeletedEdgeCandidateFaceSetMaximal
+import Tablet.DeletedEdgeCandidateFacesComplete
+import Tablet.DeletedEdgeCandidatePointUnique
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 open Classical
@@ -59,6 +63,13 @@ lemma DeletedEdgeComplementComponents {V : Type*} [Fintype V] (G : SimpleGraph V
       {p |
         (∃ F : A.Face, componentOf (some F) = Q ∧ p ∈ A.faceSet F) ∨
           (componentOf none = Q ∧ p ∈ (D.edgeArc e).relativeInterior)}
+  have hfaceSetDel :
+      ∀ (Q : FaceDel) (p : EuclideanSpace ℝ (Fin 2)),
+        p ∈ faceSetDel Q ↔
+          (∃ F : A.Face, componentOf (some F) = Q ∧ p ∈ A.faceSet F) ∨
+            (componentOf none = Q ∧ p ∈ (D.edgeArc e).relativeInterior) := by
+    intro Q p
+    rfl
   have hdeletedComplementIdentity :
       (OrdinaryDrawingImage (G.deleteEdges {e.1}) Ddel)ᶜ =
           (OrdinaryDrawingImage G D)ᶜ ∪ (D.edgeArc e).relativeInterior :=
@@ -195,9 +206,27 @@ lemma DeletedEdgeComplementComponents {V : Type*} [Fintype V] (G : SimpleGraph V
     simpa using hcomponent_eq x y
   refine ⟨?_, ?_⟩
   · intro Q p
-    rfl
+    exact hfaceSetDel Q p
   refine ⟨?_, ?_⟩
-  · sorry
+  · intro Q
+    change ComplementComponent (OrdinaryDrawingImage (G.deleteEdges {e.1}) Ddel)
+      (faceSetDel Q)
+    have hbasicQ :=
+      DeletedEdgeCandidateFaceSetBasic G D hD A e Ddel hvertex hedges d hd
+        FaceDel faceDelFintype componentOf hcomponent_surj hcomponent_eq
+        faceSetDel hfaceSetDel Q
+    refine ⟨hbasicQ.1, hbasicQ.2.1, hbasicQ.2.2, ?_⟩
+    intro C hCne hCsub hCconn hQC
+    exact
+      DeletedEdgeCandidateFaceSetMaximal G D hD A e Ddel hvertex hedges d hd
+        FaceDel faceDelFintype componentOf hcomponent_surj hcomponent_eq
+        faceSetDel hfaceSetDel Q C hCne hCsub hCconn hQC
   refine ⟨?_, ?_⟩
-  · sorry
-  sorry
+  · exact
+      DeletedEdgeCandidateFacesComplete G D hD A e Ddel hvertex hedges d hd
+        FaceDel faceDelFintype componentOf hcomponent_surj hcomponent_eq
+        faceSetDel hfaceSetDel
+  exact
+    DeletedEdgeCandidatePointUnique G D hD A e Ddel hvertex hedges d hd
+      FaceDel faceDelFintype componentOf hcomponent_surj hcomponent_eq
+      faceSetDel hfaceSetDel

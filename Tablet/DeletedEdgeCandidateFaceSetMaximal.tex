@@ -1,0 +1,84 @@
+\begin{lemma}
+In the same deleted-edge auxiliary quotient construction, each candidate set
+\(U_Q\) is maximal among connected subsets of
+\(\mathbb R^2\setminus |D_{\rm del}|\): if \(C\) is nonempty, connected,
+contained in \(\mathbb R^2\setminus |D_{\rm del}|\), and \(U_Q\subseteq C\),
+then \(C\subseteq U_Q\).
+\end{lemma}
+\begin{proof}
+Fix \(Q\).  We first record that the candidates are relatively open in the
+deleted complement.  Old face sets are open in the old complement: if
+\(p\in A.\operatorname{faceSet}(F)\), then
+\(\noderef{OrdinaryDrawingImageComplementOpen}\) gives a small ball around
+\(p\) inside \(\mathbb R^2\setminus |D|\).  The union of this ball with
+\(A.\operatorname{faceSet}(F)\) is connected because the ball is connected and
+contains the common point \(p\).  The maximality clause in the old component
+certificate from
+\(\noderef{PlaneFaceData}\), \(\noderef{DrawingFaceComponent}\), and
+\(\noderef{ComplementComponent}\) puts that ball inside
+\(A.\operatorname{faceSet}(F)\).  Thus old-face points of \(U_Q\) have
+deleted-complement neighborhoods staying in the same old face, hence in the
+same candidate.
+
+At a point \(p\in\gamma^\circ\), use
+\(\noderef{DeletedEdgeLocalIncidentFaces}\).  It gives an open neighborhood
+\(N_p\) such that
+\[
+  N_p\cap(\mathbb R^2\setminus |D|)
+  \subseteq
+  A.\operatorname{faceSet}(F_L)\cup A.\operatorname{faceSet}(F_R).
+\]
+The image identity \(\noderef{DeletedEdgeDrawingImageComplementIdentity}\)
+then gives
+\[
+  N_p\cap(\mathbb R^2\setminus |D_{\rm del}|)
+  \subseteq
+  \gamma^\circ\cup A.\operatorname{faceSet}(F_L)\cup
+  A.\operatorname{faceSet}(F_R)=U_{q(\ast)}.
+\]
+The last equality is exactly the quotient relation: \(q(F_L)=q(\ast)\) and
+\(q(F_R)=q(\ast)\), while no old face other than \(F_L\) or \(F_R\) is
+identified with \(\ast\).  Therefore every old-face point in this local
+deleted-complement neighborhood belongs to the star candidate, and every
+\(\gamma^\circ\)-point belongs to it by definition.
+Therefore the star candidate is also relatively open along its
+\(\gamma^\circ\)-part.  The preceding old-face argument covers its old-face
+parts.  Hence every \(U_Q\) is relatively open in the deleted complement.
+
+The candidates cover the deleted complement.  Indeed, by the same image
+identity, every deleted-complement point is either in \(\gamma^\circ\), hence
+in \(U_{q(\ast)}\), or in the old complement, where the
+\(\operatorname{complement\_point\_face}\) field of
+\(\noderef{PlaneFaceData}\) places it in a unique old face \(F\), hence in
+\(U_{q(F)}\).  Consequently the union of all candidates other than \(U_Q\) is
+also relatively open in the deleted complement, since
+\(\operatorname{Face}_{\rm del}\) is finite.
+
+Distinct candidates are disjoint.  Suppose \(p\in U_Q\cap U_{Q'}\).  Each
+membership gives an atom containing \(p\), with \(q\)-image respectively
+\(Q\) and \(Q'\).  If one atom is \(\ast\), then
+\(p\in\gamma^\circ\).  By \(\noderef{PolygonalArc}\), \(\gamma^\circ\) is
+contained in the carrier of the edge arc \(\gamma\), and by
+\(\noderef{OrdinaryDrawingImage}\) that carrier is contained in \(|D|\).
+Every old face set is contained in \(\mathbb R^2\setminus |D|\) by
+\(\noderef{PlaneFaceData}\), \(\noderef{DrawingFaceComponent}\), and
+\(\noderef{ComplementComponent}\).  Hence no old face atom can also contain
+\(p\), so both atoms are \(\ast\), and \(Q=Q'\).  If neither atom is \(\ast\),
+then both are old face atoms containing the old-complement point \(p\); the
+unique-face field of \(\noderef{PlaneFaceData}\) makes those faces equal, and
+again \(Q=Q'\).  Thus candidates with different indices are disjoint.
+
+Now let \(C\) be nonempty, connected, contained in the deleted complement, and
+assume \(U_Q\subseteq C\).  By
+\(\noderef{DeletedEdgeCandidateFaceSetBasic}\), \(U_Q\) is nonempty, so
+\(C\cap U_Q\) is nonempty.  If some point of \(C\) lay outside \(U_Q\), then
+\[
+  C\cap U_Q
+  \quad\text{and}\quad
+  C\cap\bigcup_{Q'\ne Q}U_{Q'}
+\]
+would be two disjoint nonempty subsets whose union is \(C\), each open in the
+subspace topology on \(C\), by the relative openness just proved.  This
+contradicts the connectedness of \(C\).  Hence no such point exists, and
+\(C\subseteq U_Q\).
+\end{proof}

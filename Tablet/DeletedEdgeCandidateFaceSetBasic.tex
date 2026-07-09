@@ -1,0 +1,87 @@
+\begin{lemma}
+Let \(G,D,A,e,D_{\rm del},d,\gamma^\circ,F_L,F_R\) be as in the
+deleted-edge setup: \(D\) is crossing-free, \(D_{\rm del}\) is the restricted
+drawing with \(e\) deleted, and \(d\) is an orientation of \(e\).  Let
+\[
+  q:\{\ast\}\sqcup A.\operatorname{Face}\to \operatorname{Face}_{\rm del}
+\]
+be a surjective finite auxiliary map satisfying
+\[
+  q(x)=q(y)
+  \quad\Longleftrightarrow\quad
+  x=y\text{ or both }x,y\text{ lie in }\{\ast,F_L,F_R\}.
+\]
+For \(Q\in\operatorname{Face}_{\rm del}\), define
+\[
+  U_Q=
+  \bigcup_{q(F)=Q}A.\operatorname{faceSet}(F)
+  \cup
+  \begin{cases}
+    \gamma^\circ,&q(\ast)=Q,\\
+    \varnothing,&q(\ast)\ne Q
+  \end{cases}
+\]
+where \(\gamma^\circ=(D(e)).\operatorname{relativeInterior}\).  Then each
+\(U_Q\) is nonempty, is contained in
+\(\mathbb R^2\setminus |D_{\rm del}|\), and is connected.
+\end{lemma}
+\begin{proof}
+Let \(Q\) be an auxiliary component.  Since \(q\) is surjective, choose an
+atom mapping to \(Q\).  If the atom is an old face \(F\), then
+\(A.\operatorname{faceSet}(F)\) is nonempty by the
+\(\operatorname{face\_component}\) field of \(\noderef{PlaneFaceData}\),
+together with the definitions \(\noderef{DrawingFaceComponent}\) and
+\(\noderef{ComplementComponent}\), and this point lies in \(U_Q\).  If the
+atom is \(\ast\), then \(q(\ast)=Q\), and the quotient relation identifies
+\(\ast\) with \(F_L=A.\operatorname{leftFace}(d)\).  Hence
+\(q(F_L)=Q\), and the same nonemptiness of
+\(A.\operatorname{faceSet}(F_L)\) gives a point of \(U_Q\).
+
+Next, \(U_Q\subseteq \mathbb R^2\setminus |D_{\rm del}|\).  Every old face
+set is contained in \(\mathbb R^2\setminus |D|\) by
+\(\noderef{PlaneFaceData}\), \(\noderef{DrawingFaceComponent}\), and
+\(\noderef{ComplementComponent}\).  The identity
+\[
+  \mathbb R^2\setminus |D_{\rm del}|
+  =
+  (\mathbb R^2\setminus |D|)\cup\gamma^\circ
+\]
+from \(\noderef{DeletedEdgeDrawingImageComplementIdentity}\) therefore puts
+all old face points of \(U_Q\) in the deleted complement, and it puts the
+\(\gamma^\circ\)-piece there directly.
+
+It remains to prove connectedness.  If \(Q\) is not the component containing
+\(\ast\), the quotient relation says that no nontrivial identification occurs
+in \(Q\); thus \(Q\) contains exactly one old face atom \(F\), and
+\(U_Q=A.\operatorname{faceSet}(F)\), which is connected by
+\(\noderef{PlaneFaceData}\), \(\noderef{DrawingFaceComponent}\), and
+\(\noderef{ComplementComponent}\).
+
+Now suppose \(Q=q(\ast)\).  The only old face atoms in this auxiliary
+component are \(F_L\) and \(F_R=A.\operatorname{leftFace}(d^{\rm symm})\),
+with duplicates ignored if they are equal.  The relative interior
+\(\gamma^\circ\) is nonempty because an edge of a simple graph has distinct
+endpoints and the endpoint placements are injective in
+\(\noderef{OrdinaryPolygonalDrawing}\), while \(\noderef{PolygonalArc}\)
+describes the arc as a finite chain of nondegenerate segments between those
+endpoints.  By the side-strip fields in
+\(\noderef{PlaneFaceData}\) and the closure fields in
+\(\noderef{PolygonalSideStrips}\), every point of \(\gamma^\circ\) lies in
+the closure of \(A.\operatorname{faceSet}(F_L)\), and applying the same
+argument to \(d^{\rm symm}\) puts every point of \(\gamma^\circ\) in the
+closure of \(A.\operatorname{faceSet}(F_R)\).  Each old side face set is
+connected.  The elementary connectedness principle used here is that if
+\(C\) is connected and \(S\subseteq\overline C\), then \(C\cup S\) is
+connected.  Hence
+\[
+  A.\operatorname{faceSet}(F_L)\cup \gamma^\circ
+\]
+and
+\[
+  A.\operatorname{faceSet}(F_R)\cup \gamma^\circ
+\]
+are connected.  These two connected sets have the nonempty intersection
+\(\gamma^\circ\), so their union is connected.  That union is exactly the
+side candidate \(U_{q(\ast)}\), with the evident simplification when
+\(F_L=F_R\).  These two cases cover every \(Q\).
+\end{proof}

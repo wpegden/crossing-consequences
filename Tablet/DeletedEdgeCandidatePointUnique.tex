@@ -1,0 +1,32 @@
+\begin{lemma}
+In the deleted-edge auxiliary quotient construction, every point of
+\(\mathbb R^2\setminus |D_{\rm del}|\) lies in a unique candidate set \(U_Q\).
+\end{lemma}
+\begin{proof}
+Let \(p\in\mathbb R^2\setminus |D_{\rm del}|\).  By
+\(\noderef{DeletedEdgeDrawingImageComplementIdentity}\),
+\[
+  p\in(\mathbb R^2\setminus |D|)\cup\gamma^\circ.
+\]
+If \(p\in\gamma^\circ\), then \(p\in U_{q(\ast)}\).  If
+\(p\in\mathbb R^2\setminus |D|\), the
+\(\operatorname{complement\_point\_face}\) field of
+\(\noderef{PlaneFaceData}\) gives a unique old face \(F\) with
+\(p\in A.\operatorname{faceSet}(F)\), and then \(p\in U_{q(F)}\).  Thus some
+candidate contains \(p\).
+
+Suppose \(p\in U_Q\cap U_{Q'}\).  Each membership supplies an atom containing
+\(p\) whose \(q\)-image is respectively \(Q\) and \(Q'\).  If one atom is
+\(\ast\), then \(p\in\gamma^\circ\).  No old face atom can also contain
+\(p\), because \(\noderef{PolygonalArc}\) puts \(\gamma^\circ\) inside the
+carrier of the edge arc \(\gamma\), \(\noderef{OrdinaryDrawingImage}\) puts
+that carrier inside \(|D|\), and old face sets lie in
+\(\mathbb R^2\setminus |D|\) by \(\noderef{PlaneFaceData}\),
+\(\noderef{DrawingFaceComponent}\), and \(\noderef{ComplementComponent}\).
+Hence both memberships have the same \(\ast\)-atom and \(Q=Q'\).
+
+If neither atom is \(\ast\), then both are old faces containing \(p\).  The
+old unique-face field of \(\noderef{PlaneFaceData}\) forces those old faces to
+be equal, and again their \(q\)-images are equal.  Therefore \(Q=Q'\), proving
+uniqueness.
+\end{proof}
