@@ -1,0 +1,18 @@
+\begin{helper}
+The carrier of every polygonal path is connected.
+\end{helper}
+\begin{proof}
+Let the ordered vertex list of the polygonal path be
+\((v_0,\ldots,v_m)\).  The carrier is the union of the consecutive closed
+segments \([v_i,v_{i+1}]\), together with the source and target endpoints as
+recorded in \(\noderef{PolygonalPath}\).  If \(m=0\), the source and target
+are both the single listed vertex, so the carrier is a singleton and is
+connected.
+
+For \(m\ge1\), argue by induction on the vertex list.  The first segment
+\([v_0,v_1]\) is convex, hence connected.  The remaining tail is the carrier
+of the polygonal path with vertex list \((v_1,\ldots,v_m)\), so it is connected
+by the induction hypothesis.  These two connected sets meet at the common
+vertex \(v_1\).  Therefore their union is connected.  Repeating this argument
+along the finite list proves that the whole carrier is connected.
+\end{proof}

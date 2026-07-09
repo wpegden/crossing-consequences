@@ -46,7 +46,7 @@
 | DeletedEdgeComplementComponents | lemma | proof | closed | - | - | ComplementComponent, DeletedEdgeCandidateFaceSetBasic, DeletedEdgeCandidateFaceSetMaximal, DeletedEdgeCandidateFacesComplete, DeletedEdgeCandidatePointUnique, DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, DrawingFaceComponent, FiniteAuxiliaryFaceQuotient, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalArcCollar, PolygonalSideStrips |
 | DeletedEdgeDrawingImageComplementIdentity | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | DeletedEdgeLocalIncidentFaces | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc |
-| DeletedEdgePathAtomClassification | lemma | proof | open | - | - | DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, FinitePolygonalPerturbation, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalPath |
+| DeletedEdgePathAtomClassification | lemma | proof | closed | - | - | DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, FinitePolygonalPerturbation, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalPath, PolygonalPathCarrierConnected |
 | DrawingFaceComponent | definition | definition | closed | - | - | ComplementComponent, OrdinaryDrawingImage |
 | EndpointDiskAffineReduction | lemma | proof | closed | - | Affine reduction from a disk to the unit disk | EndpointUnitDiskLocalTransportArc |
 | EndpointFixedPolygonalDiskFilling | lemma | proof | closed | - | Endpoint-fixed polygonal filling of a disk | EndpointDiskAffineReduction, EndpointUnitDiskWireConstruction, PolygonalArc |
@@ -263,6 +263,7 @@
 | PolygonalArcVertexNonincidentSegmentSeparation | helper | proof | closed | - | - | PolygonalArcVertexAvoidsNonincidentSegment, PositiveSeparation |
 | PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
 | PolygonalPath | definition | definition | closed | - | - | Preamble |
+| PolygonalPathCarrierConnected | helper | proof | closed | - | - | PolygonalPath |
 | PolygonalPathConstant | helper | proof | closed | - | - | PolygonalPath |
 | PolygonalPathExtendSegment | helper | proof | closed | - | - | PolygonalPath |
 | PolygonalPathInGeneralPosition | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
@@ -401,4 +402,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 397 nodes | **Closed:** 359 | **Open:** 38
+**Total:** 398 nodes | **Closed:** 361 | **Open:** 37

@@ -48,7 +48,7 @@
 | DeletedEdgeComplementComponents | proof | - | closed |
 | DeletedEdgeDrawingImageComplementIdentity | proof | - | closed |
 | DeletedEdgeLocalIncidentFaces | proof | - | closed |
-| DeletedEdgePathAtomClassification | proof | - | open |
+| DeletedEdgePathAtomClassification | proof | - | closed |
 | DrawingFaceComponent | definition | - | closed |
 | EndpointDiskAffineReduction | proof | Affine reduction from a disk to the unit disk | closed |
 | EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | closed |
@@ -265,6 +265,7 @@
 | PolygonalArcVertexNonincidentSegmentSeparation | proof | - | closed |
 | PolygonalJordanSeparation | proof | - | open |
 | PolygonalPath | definition | - | closed |
+| PolygonalPathCarrierConnected | proof | - | closed |
 | PolygonalPathConstant | proof | - | closed |
 | PolygonalPathExtendSegment | proof | - | closed |
 | PolygonalPathInGeneralPosition | definition | - | closed |
@@ -402,4 +403,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 359/397 closed
+**Summary:** 361/398 closed
