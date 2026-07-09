@@ -216,7 +216,7 @@
 | PolygonalArcCollarLocalSideData | definition | - | closed |
 | PolygonalArcCollarLocalSideDataExists | proof | - | closed |
 | PolygonalArcCollarLocalSideDataExistsWithEndpointCaps | proof | - | closed |
-| PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones | proof | - | open |
+| PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones | proof | - | closed |
 | PolygonalArcCollarLocalSideDataOfLocalTopologyData | proof | - | closed |
 | PolygonalArcCollarLocalTopologyData | definition | - | closed |
 | PolygonalArcCollarLocalTopologyDataExists | proof | - | closed |
@@ -419,4 +419,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 379/414 closed
+**Summary:** 380/414 closed

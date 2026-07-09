@@ -1,13 +1,10 @@
 import Mathlib.Tactic
 import Tablet.PolygonalArcCollarLocalSideData
-import Tablet.PolygonalArcCollarLocalTopologyDataExists
-import Tablet.PolygonalArcCollarLocalSideDataExistsWithEndpointCaps
-import Tablet.PolygonalArcCollarVertexLocalPieceDataExists
-import Tablet.PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening
-import Tablet.PolygonalArcInitialEndpointDiskCappedTaperSideLabelling
+import Tablet.PolygonalArcCollarLocalSideDataOfLocalTopologyData
+import Tablet.PolygonalArcCollarLocalTopologyDataWithEndpointCaps
+import Tablet.PolygonalArcInitialEndpointCone
 import Tablet.PolygonalArcInitialEndpointLeftCone
-import Tablet.PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening
-import Tablet.PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling
+import Tablet.PolygonalArcTerminalEndpointCone
 import Tablet.PolygonalArcTerminalEndpointLeftCone
 
 open Classical
@@ -88,14 +85,34 @@ lemma PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones (γ : Polygonal
   intro hr₀ hr₁ hK₀ hK₁
   dsimp
   intro hρ0_lt hρT_lt hKinit_lt hKterm_lt hsourceBalls htargetBalls
-  rcases PolygonalArcCollarLocalSideDataExistsWithEndpointCaps γ controlRadii
+  rcases PolygonalArcCollarLocalTopologyDataWithEndpointCaps γ controlRadii
       middleSegments forbiddenMargins compatibleTubes r₀ r₁ K₀ K₁
-      hr₀ hr₁ hK₀ hK₁ hρ0_lt hρT_lt hKinit_lt hKterm_lt
-      hsourceBalls htargetBalls with
-    ⟨vertexLocalPieces, localSideData, hsource_omit, htarget_omit,
-      hsource_cone, htarget_cone, hsource_disjoint, htarget_disjoint⟩
+      hr₀ hr₁ hK₀ hK₁ hρ0_lt hρT_lt hKinit_lt hKterm_lt with
+    ⟨vertexLocalPieces, localTopology, hsource_omit, htarget_omit,
+      hsource_cone, htarget_cone, hsource_left, htarget_left⟩
+  rcases PolygonalArcCollarLocalSideDataOfLocalTopologyData γ controlRadii
+      middleSegments forbiddenMargins compatibleTubes vertexLocalPieces
+      localTopology with
+    ⟨localSideData, hvertexCollar_eq, hleftSidePiece_eq, _hrightSidePiece_eq⟩
   refine
-    ⟨vertexLocalPieces, localSideData, hsource_omit, htarget_omit,
-      hsource_cone, htarget_cone, hsource_disjoint, htarget_disjoint, ?_, ?_⟩
-  · sorry
-  · sorry
+    ⟨vertexLocalPieces, localSideData, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simpa [hvertexCollar_eq] using hsource_omit
+  · simpa [hvertexCollar_eq] using htarget_omit
+  · simpa [hvertexCollar_eq] using hsource_cone
+  · simpa [hvertexCollar_eq] using htarget_cone
+  · intro i hi
+    rw [Set.disjoint_left]
+    intro x hx hball
+    have hxdisk : x ∈ Metric.ball γ.vertices[i.1] (controlRadii.radius i) := by
+      simpa [vertexLocalPieces.vertexDisk_eq i] using
+        localSideData.vertexCollar_subset_vertexDisk i hx
+    exact (Set.disjoint_left.mp (hsourceBalls i hi)) hxdisk hball
+  · intro i hi
+    rw [Set.disjoint_left]
+    intro x hx hball
+    have hxdisk : x ∈ Metric.ball γ.vertices[i.1] (controlRadii.radius i) := by
+      simpa [vertexLocalPieces.vertexDisk_eq i] using
+        localSideData.vertexCollar_subset_vertexDisk i hx
+    exact (Set.disjoint_left.mp (htargetBalls i hi)) hxdisk hball
+  · simpa [hleftSidePiece_eq] using hsource_left
+  · simpa [hleftSidePiece_eq] using htarget_left

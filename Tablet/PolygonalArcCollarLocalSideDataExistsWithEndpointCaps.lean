@@ -90,11 +90,11 @@ lemma PolygonalArcCollarLocalSideDataExistsWithEndpointCaps (γ : PolygonalArc)
       middleSegments forbiddenMargins compatibleTubes r₀ r₁ K₀ K₁
       hr₀ hr₁ hK₀ hK₁ hρ0_lt hρT_lt hKinit_lt hKterm_lt with
     ⟨vertexLocalPieces, localTopology, hsource_omit, htarget_omit,
-      hsource_cone, htarget_cone⟩
+      hsource_cone, htarget_cone, _hsource_left, _htarget_left⟩
   rcases PolygonalArcCollarLocalSideDataOfLocalTopologyData γ controlRadii
       middleSegments forbiddenMargins compatibleTubes vertexLocalPieces
       localTopology with
-    ⟨localSideData, hvertexCollar_eq⟩
+    ⟨localSideData, hvertexCollar_eq, _hleftSidePiece_eq, _hrightSidePiece_eq⟩
   refine
     ⟨vertexLocalPieces, localSideData, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · simpa [hvertexCollar_eq] using hsource_omit

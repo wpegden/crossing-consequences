@@ -26,8 +26,12 @@ lemma PolygonalArcCollarLocalSideDataOfLocalTopologyData (γ : PolygonalArc) {η
     ∃ localSideData :
       PolygonalArcCollarLocalSideData γ controlRadii middleSegments
         forbiddenMargins compatibleTubes.orientedTubes vertexLocalPieces,
-      ∀ i : Fin γ.vertices.length,
-        localSideData.vertexCollar i = localTopology.vertexCollar i := by
+      (∀ i : Fin γ.vertices.length,
+        localSideData.vertexCollar i = localTopology.vertexCollar i) ∧
+        (∀ i : Fin γ.vertices.length,
+          localSideData.leftSidePiece i = localTopology.leftSidePiece i) ∧
+          (∀ i : Fin γ.vertices.length,
+            localSideData.rightSidePiece i = localTopology.rightSidePiece i) := by
 -- BODY
   let sep :=
     compatibleTubes.orientedTubes.toPolygonalArcCollarSeparatedTubeData
@@ -714,4 +718,4 @@ lemma PolygonalArcCollarLocalSideDataOfLocalTopologyData (γ : PolygonalArc) {η
         localTopology.incomingLeftAttachment_subset_leftSidePiece
       incomingRightAttachment_subset_rightSidePiece :=
         localTopology.incomingRightAttachment_subset_rightSidePiece }
-  exact ⟨localSideData, by intro i; rfl⟩
+  exact ⟨localSideData, by intro i; rfl, by intro i; rfl, by intro i; rfl⟩

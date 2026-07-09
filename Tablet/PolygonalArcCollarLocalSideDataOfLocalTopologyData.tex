@@ -4,7 +4,10 @@ forbidden margins, compatible oriented tube data, vertex-local pieces, and a
 local-topology datum for those fixed choices.  Then these data determine a
 \(\operatorname{PolygonalArcCollarLocalSideData}\) datum for the same fixed
 compatible oriented tubes and vertex-local pieces whose vertex collar at each
-listed vertex is exactly the vertex collar in the given local-topology datum.
+listed vertex is exactly the vertex collar in the given local-topology datum,
+whose left side piece at each listed vertex is exactly the left side piece in
+the given local-topology datum, and whose right side piece at each listed
+vertex is exactly the right side piece in the given local-topology datum.
 \end{helper}
 \begin{proof}
 Write \(S\) for the separated tube datum underlying the compatible oriented
@@ -46,7 +49,8 @@ successive-cone disjointness fields.
 
 Combining these three global disjointness families with all the fields already
 present in the fixed local-topology datum gives the required local-side datum.
-It is defined using the same vertex collar function as the local-topology
-datum, so the asserted equality of vertex collars holds for every index by
-construction.
+It is defined using the same vertex collar, left-side-piece, and
+right-side-piece functions as the local-topology datum, so the asserted
+equalities of vertex collars, left side pieces, and right side pieces hold for
+every index by construction.
 \end{proof}

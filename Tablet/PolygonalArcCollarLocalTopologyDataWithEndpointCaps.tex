@@ -9,6 +9,10 @@ corresponding endpoints and whose endpoint-collar complements of
 \(\gamma.relativeInterior\) lie in
 \(\operatorname{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0)\) and
 \(\operatorname{PolygonalArcTerminalEndpointCone}(\gamma,r_1,K_1)\).
+Moreover, the source left side piece lies in
+\(\operatorname{PolygonalArcInitialEndpointLeftCone}(\gamma,r_0,K_0)\), and
+the target left side piece lies in
+\(\operatorname{PolygonalArcTerminalEndpointLeftCone}(\gamma,r_1,K_1)\).
 \end{helper}
 \begin{proof}
 Choose vertex-local pieces by
@@ -67,6 +71,13 @@ inequality follows from \(\rho_0<r_0\), the forward parameter is positive,
 and the transverse inequality \(|s|<\kappa_0 t\) strengthens to
 \(|s|<K_0 t\) because \(\kappa_0<K_0\).  The same side-labelling node gives
 omission of the source endpoint.
+For points in the source local left side piece the model coordinate is in the
+upper wedge, so \(0<s<\kappa_0 t\).  The same radius comparison
+\(\rho_0<r_0\) and aperture comparison \(\kappa_0<K_0\) strengthen these
+inequalities to the defining inequalities of
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\).  Hence the chosen source
+left side piece is contained in
+\(\operatorname{PolygonalArcInitialEndpointLeftCone}(\gamma,r_0,K_0)\).
 
 At the target, replace the endpoint collar by the terminal disk-capped taper
 from \(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\).
@@ -102,6 +113,14 @@ negative transverse coordinates inside the two chosen wedges.  The inequalities
 comes from \(\rho_m<r_1\), and the transverse taper inequality with
 \(\kappa_m\) implies the terminal cone inequality with \(K_1\).  The terminal
 labelling node gives omission of the target endpoint.
+For the original orientation, the target local left side piece is the
+transported lower terminal wedge \(\Phi_m(R_m)\).  Thus a point in that left
+piece has model inequalities \(-\kappa_m t<s<0\).  Since
+\(\rho_m<r_1\) and \(\kappa_m<K_1\), these strengthen to the defining
+inequalities of \(\noderef{PolygonalArcTerminalEndpointLeftCone}\), namely
+the larger terminal radius bound and \(-K_1t<s<0\).  Hence the chosen target
+left side piece is contained in
+\(\operatorname{PolygonalArcTerminalEndpointLeftCone}(\gamma,r_1,K_1)\).
 
 For non-endpoint vertices, all local-topology fields are inherited unchanged
 from the auxiliary datum, including the incident-germ and interior-vertex
@@ -109,5 +128,6 @@ closure fields.  For the two endpoints, the endpoint taper labelling,
 attachment-strengthening, and transverse-approach arguments verify the same
 fields as in the auxiliary local-topology construction.  Therefore these
 endpoint replacements and inherited interior pieces assemble into the asserted
-local-topology datum with the two endpoint cone-containment conclusions.
+local-topology datum with the two endpoint cone-containment conclusions and
+the two endpoint left-side-piece containment conclusions.
 \end{proof}
