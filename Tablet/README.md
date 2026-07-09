@@ -182,13 +182,18 @@
 | PlanarRot90ScalarSameSideConesDisjoint | proof | - | closed |
 | PlaneDrawingDartArcData | definition | - | closed |
 | PlaneDrawingDartArcDataExists | proof | - | closed |
+| PlaneDrawingDartArcEndpointAwaySeparation | proof | - | open |
+| PlaneDrawingDartCollarChoiceData | definition | - | closed |
+| PlaneDrawingDartCollarChoiceDataExists | proof | - | open |
 | PlaneDrawingDartFirstGermsForRadii | proof | - | closed |
 | PlaneDrawingDartLocalGeometryDataExists | proof | - | closed |
 | PlaneDrawingDartSectorCompatibility | proof | - | closed |
 | PlaneDrawingDartSectorData | definition | - | closed |
 | PlaneDrawingDartSectorWitnessData | definition | - | closed |
+| PlaneDrawingDartSectorWitnessDataFromCollarChoices | proof | - | open |
 | PlaneDrawingDartSideStripData | definition | - | closed |
-| PlaneDrawingDartSideStripsWithSectorWitnessesExist | proof | - | open |
+| PlaneDrawingDartSideStripDataFromCollarChoices | proof | - | open |
+| PlaneDrawingDartSideStripsWithSectorWitnessesExist | proof | - | closed |
 | PlaneDrawingDartSourceEndpointRayCovers | proof | - | closed |
 | PlaneDrawingDartUnitFirstGermsForRadii | proof | - | closed |
 | PlaneDrawingDartVertexSectorGeometry | definition | - | closed |
@@ -363,6 +368,7 @@
 | PolygonalReplacementTubeChains | proof | Polygonal tube chains outside the control disks | closed |
 | PolygonalReplacementVertexDiskSpokes | proof | Vertex-disk spokes for polygonal replacement | closed |
 | PolygonalSideStrips | definition | - | closed |
+| PolygonalSideStripsReverseOfSameCarrier | proof | - | open |
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | closed |
 | RealSegmentChainUnion | proof | - | closed |
@@ -419,4 +425,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 380/414 closed
+**Summary:** 382/420 closed

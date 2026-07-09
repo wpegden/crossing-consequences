@@ -1,0 +1,122 @@
+\begin{lemma}
+Let \(P\) be a dart collar-choice package
+\(\noderef{PlaneDrawingDartCollarChoiceData}\) for \(A\) and \(C\).  Then the
+assembled strips in \(P\) determine dart side-strip data
+\(\noderef{PlaneDrawingDartSideStripData}\) for \(C.star\), and the left and
+right strips of this datum are exactly the assembled left and right strips
+stored in \(P\).
+\end{lemma}
+\begin{proof}
+Define \(S.leftSideStrip(d)\) to be the assembled left strip of \(P\) for
+\(d\), and define \(S.rightSideStrip(d)\) to be the assembled right strip of
+\(P\) for \(d\).  The side-strip-data field is supplied by the polygonal side
+strip \(P.sideStrips(d)\).  The reversal field follows from the
+right-left symmetry stored in \(P\).
+
+It remains to prove that the two strip assignments lie in the drawing
+complement and have the local and face fields required by
+\(\noderef{PlaneDrawingDartSideStripData}\).  We prove the complement field
+for the left strip; the right-strip field follows by applying the same
+argument to the reverse dart and using the stored reversal identity.
+
+Fix \(d\), set \(\gamma=A.dartArc(d)\), and let \(x\) lie in the assembled
+left strip.  The left-strip assembly equality in \(P\), coming from
+\(\noderef{PolygonalArcSideStripAssembly}\), says that \(x\) lies either in a
+left half-tube or in a local left side piece.  Suppose for contradiction that
+\(x\in OrdinaryDrawingImage(G,D)\).
+
+If \(x\) is outside the two endpoint balls stored in \(P\), then the collar
+eta-neighborhood field of \(\noderef{PolygonalArcSideStripAssembly}\) gives a
+point \(a\in\gamma.carrier\) with \(\operatorname{dist}(x,a)<\eta(d)\).
+The polygonal side-strip datum \(P.sideStrips(d)\) makes the left strip
+disjoint from \(\gamma.carrier\), so \(x\) is not on the selected edge
+carrier.  Hence, using the carrier identity in
+\(\noderef{PlaneDrawingDartArcData}\), \(x\) belongs to
+\(\noderef{OrdinaryDrawingImageWithoutEdge}(G,D,A.dartEdge(d))\).  Since it is
+outside the endpoint balls, the away-from-endpoints separation field of \(P\)
+gives \(\operatorname{awaySeparation}(d)\le\operatorname{dist}(x,a)\), while
+\(\eta(d)<\operatorname{awaySeparation}(d)\), a contradiction.
+
+Now suppose \(x\) lies in the source endpoint ball.  The endpoint-ball
+separation fields of \(P\) eliminate every non-source local vertex collar and
+every non-first tube from that ball.  The latter exclusion uses the
+stored non-first-tube disjointness field of
+\(\noderef{PlaneDrawingDartCollarChoiceData}\), together with the half-tube
+subset-of-tube field in the compatible tube data.  Therefore the assembly
+equality leaves only the source local left side piece or the first left
+half-tube.  In
+the local side-piece case, \(P\)'s source left-side-piece field puts \(x\) in
+\[
+  PolygonalArcInitialEndpointLeftCone(\gamma,r_0(d),K_0(d)).
+\]
+For the sector adjacent to the predecessor
+\[
+  p=C.star.successor.symm(d),
+\]
+the inverse law for the permutation \(C.star.successor\) gives
+\(C.star.successor(p)=d\).  The package records \(r_0(d)<R_I(p)\),
+\(K_0(d)<K_I(p)\), and the larger initial left cone is contained in
+\(C.successorSector(p)\).  Monotonicity of the defining inequalities of
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\) gives
+\(x\in C.successorSector(p)\).  In the first-half-tube case, the package's
+direct first-half-tube endpoint field puts
+\[
+  x\in PolygonalArcInitialEndpointLeftCone(\gamma,r_0(d),K_0(d)).
+\]
+The same monotonicity and sector-access containment again give
+\(x\in C.successorSector(p)\).
+
+The source endpoint ball is contained in the local vertex-star disk.  The
+local drawing identity in \(\noderef{PlaneDrawingDartVertexStarData}\) says
+that a drawing point in this disk is either the vertex or one of the incident
+radial germs.  The local side-piece branch omits the endpoint because the
+local side piece is contained in the endpoint vertex collar, and
+the endpoint-omission field of \(\noderef{PolygonalArcCollarLocalSideData}\)
+records endpoint omission.  The half-tube branch omits the endpoint because
+points of the initial left cone have positive forward coordinate.  The
+selected side-strip point is also not on the selected carrier by
+\(\noderef{PolygonalSideStrips}\).  Every incident radial germ is disjoint
+from \(C.successorSector(p)\) by
+\(\noderef{PlaneDrawingDartVertexSectorGeometry}\), contradicting
+\(x\in OrdinaryDrawingImage(G,D)\).
+
+The target endpoint case is identical with the roles reversed.  Endpoint-ball
+separation leaves only the target local left side piece or the last left
+half-tube; the non-last tubes are eliminated using the corresponding
+non-last-tube field of \(\noderef{PlaneDrawingDartCollarChoiceData}\).  The
+local side-piece case uses the target left-side-piece field of \(P\), and the
+half-tube case uses the package's direct last-half-tube endpoint field.  The
+stored inequalities enlarge the resulting terminal left cone to the terminal
+sector-access cone contained in \(C.successorSector(d)\).  The local drawing
+identity, endpoint omission, carrier disjointness, and radial-germ disjointness
+then rule out \(x\) as a drawing point.  Thus every left strip is contained in
+the drawing complement, and the right strips are handled by reversal.
+
+For the local complement field, let \(x\) lie in
+\((A.dartArc(d)).relativeInterior\).  The polygonal side strips
+\(P.sideStrips(d)\) give a collar neighborhood of \(x\).  Shrink it inside
+the collar.  A point of this neighborhood outside the drawing cannot lie in
+the selected relative interior, because
+\(\noderef{OrdinaryDrawingImage}\) contains the carrier of every drawn edge,
+and \(\noderef{PlaneDrawingDartArcData}\) identifies the carrier of
+\(A.dartArc(d)\) with the carrier of the underlying drawn edge.  The
+collar-minus-relative-interior equality in
+\(\noderef{PolygonalSideStrips}\) therefore puts the point in the left or
+right strip of \(d\), and the right strip is the left strip of \(\bar d\).
+
+Finally, each strip lies in a unique drawing face component.  It is connected
+by \(\noderef{PolygonalSideStrips}\), contained in the drawing complement by
+the preceding paragraphs, and nonempty: choose the first segment of
+\(A.dartArc(d)\), whose existence follows from the length-at-least-two field
+of \(\noderef{PolygonalArc}\).  A point of its open segment lies in the
+relative interior by \(\noderef{PolygonalArcOpenSegmentSubsetRelativeInterior}\),
+and the relative interior is contained in the closure of each side strip by
+\(\noderef{PolygonalSideStrips}\).  If one of the side strips were empty, its
+closure would be empty, contradicting the selected relative-interior point in
+that closure.
+Apply \(\noderef{ConnectedSubsetContainedInUniqueComplementComponent}\) and
+the definition \(\noderef{DrawingFaceComponent}\) to obtain the unique left
+and right face components.  These fields complete the construction of
+\(\noderef{PlaneDrawingDartSideStripData}\), with the asserted equalities to
+the assembled strips in \(P\).
+\end{proof}

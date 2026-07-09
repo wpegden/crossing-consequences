@@ -1,0 +1,37 @@
+\begin{lemma}
+Let \(\gamma\) and \(\delta\) be polygonal arcs with the same carrier and
+with source and target interchanged.  If \(S\) is polygonal side-strip data
+\(\noderef{PolygonalSideStrips}\) for \(\gamma\), then there is polygonal
+side-strip data \(T\) for \(\delta\) whose left strip is \(S.rightStrip\) and
+whose right strip is \(S.leftStrip\).
+\end{lemma}
+\begin{proof}
+Because \(\gamma\) and \(\delta\) have the same carrier and their two endpoints
+are interchanged, the relative-interior formula in \(\noderef{PolygonalArc}\)
+gives
+\[
+  \delta.relativeInterior=\gamma.relativeInterior.
+\]
+Use the same collar set as \(S\), but swap the two side labels:
+\[
+  T.collar=S.collar,\qquad
+  T.leftStrip=S.rightStrip,\qquad
+  T.rightStrip=S.leftStrip.
+\]
+The collar, left, and right openness fields are inherited from \(S\), with the
+left and right fields interchanged.  The relative-interior containment in the
+collar transfers through the equality of relative interiors.  The left and
+right subset-of-collar, connectedness, disjointness from the carrier, and
+closure fields are exactly the corresponding right and left fields of \(S\),
+using the carrier equality and the relative-interior equality.  The
+side-strips-disjoint field is symmetric.  Finally,
+\[
+  T.collar\setminus \delta.relativeInterior
+    = S.collar\setminus \gamma.relativeInterior
+    = S.leftStrip\cup S.rightStrip
+    = T.rightStrip\cup T.leftStrip
+    = T.leftStrip\cup T.rightStrip,
+\]
+where the last equality is commutativity of union.  Thus all fields of
+\(\noderef{PolygonalSideStrips}\) hold for \(T\).
+\end{proof}

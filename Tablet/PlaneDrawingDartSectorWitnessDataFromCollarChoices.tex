@@ -1,0 +1,97 @@
+\begin{lemma}
+Let \(P\) be a dart collar-choice package
+\(\noderef{PlaneDrawingDartCollarChoiceData}\), and let \(S\) be dart
+side-strip data whose left strip for each dart is the assembled left strip
+stored in \(P\).  Then \(S\) admits sector-witness data
+\(\noderef{PlaneDrawingDartSectorWitnessData}\).
+\end{lemma}
+\begin{proof}
+For each dart \(d\), take the sector in the successor-clockwise-sector field
+to be \(\Sigma_d=C.successorSector(d)\).  The openness, connectedness,
+local-disk containment, drawing-complement containment, and radial-germ
+disjointness fields are exactly the corresponding fields of
+\(\noderef{PlaneDrawingDartVertexSectorGeometry}\).  We must prove the two
+nonempty intersections with the left strips.
+
+For the first intersection, use the actual terminal attachment retained by
+\(P\) for the collar of \(\gamma=A.dartArc(d)\).  Let
+\(j_T=\gamma.vertices.length-2\) be the last segment index, with its proof
+\(h_T:j_T+1<\gamma.vertices.length\).  The nonemptiness field
+\[
+  P.vertexLocalPieces(d).incomingLeftAttachment\_nonempty(j_T,h_T)
+\]
+of \(\noderef{PolygonalArcCollarVertexLocalPieceData}\) gives a point
+\(x_d\) in the terminal incoming-left attachment.  The inclusion
+\[
+  P.localSideData(d).incomingLeftAttachment\_subset\_leftSidePiece(j_T,h_T)
+\]
+from \(\noderef{PolygonalArcCollarLocalSideData}\) puts \(x_d\) in the
+terminal local left side piece.  The left-strip assembly equality stored in
+\(P\) then puts \(x_d\) in \(P.sideStrips(d).leftStrip\), and the hypothesis
+identifying \(S.leftSideStrip(d)\) with this assembled strip puts
+\(x_d\in S.leftSideStrip(d)\).
+
+The same attachment point lies in \(\Sigma_d\).  Its defining equality is an
+intersection of the terminal vertex disk with the last left half-tube.  The
+terminal vertex-disk equality identifies the disk with the control ball about
+\(\gamma.target\).  Therefore the point has the explicit control-ball
+membership required by
+\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening}\),
+not merely endpoint-ball membership.  That strengthening lemma places
+\(x_d\) in the terminal endpoint left cone whose radius is the terminal
+control radius and whose aperture is the terminal tube cone bound.  The
+package records that the terminal control radius is below the target endpoint
+radius, that the terminal cone bound is below the target aperture, that the
+target endpoint radius and aperture are below the terminal sector-access
+radius and aperture, and that the corresponding larger terminal cone is
+contained in \(C.successorSector(d)\).  Monotonicity of the defining
+inequalities of
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\) gives
+\(x_d\in \Sigma_d\).  The local-disk containment field of \(C\) then gives
+\[
+  x_d\in B(D.vertexPlacement(d.toProd.2),
+          C.star.localDiskRadius(d.toProd.2)).
+\]
+Thus \(x_d\) witnesses the first required triple intersection.
+
+For the second intersection, put \(s=C.star.successor(d)\).  The successor-tail
+field of \(\noderef{PlaneDrawingDartVertexStarData}\) identifies the source of
+the dart \(s\) with the terminal vertex of \(d\).  Use the initial outgoing-left
+attachment of the collar retained by \(P\) for \(A.dartArc(s)\).  The
+nonemptiness field
+\[
+  P.vertexLocalPieces(s).outgoingLeftAttachment\_nonempty(0,h_0)
+\]
+gives a point \(y_d\).  The local-side-data inclusion
+\[
+  P.localSideData(s).outgoingLeftAttachment\_subset\_leftSidePiece(0,h_0)
+\]
+puts \(y_d\) in the source local left side piece for \(s\), the assembly
+equality in \(P\) puts it in \(P.sideStrips(s).leftStrip\), and the hypothesis
+on \(S\) puts it in \(S.leftSideStrip(C.star.successor(d))\).
+
+The defining equality of the outgoing-left attachment gives membership in the
+source vertex disk and in the first left half-tube.  The source vertex-disk
+equality is exactly the source control ball, so
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening}\)
+applies with the required smaller control-ball membership.  It places
+\(y_d\) in the initial endpoint left cone whose radius is the source control
+radius and whose aperture is the initial tube cone bound for \(s\).  The
+package records that these are below the source endpoint radius and aperture
+of \(s\), and that those are below the successor-initial sector-access radius
+and aperture chosen for \(d\).  Since the larger initial left cone of
+\(A.dartArc(s)\) is contained in \(C.successorSector(d)\), monotonicity of
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\) gives
+\(y_d\in\Sigma_d\).  The local-disk containment field of \(C\), together with
+the successor-tail identity, puts \(y_d\) in the ball centered at
+\(D.vertexPlacement(d.toProd.2)\).  This is the second required triple
+intersection.
+
+The coverage field follows directly from the coverage field of
+\(\noderef{PlaneDrawingDartVertexSectorGeometry}\).  Given a drawing-complement
+point \(y\) in a punctured local vertex ball, that field supplies a dart
+\(d\) with terminal vertex \(v\) and \(y\in C.successorSector(d)\).  Combining
+this sector membership with the sector properties and the two intersection
+witnesses just constructed for the same dart gives exactly the coverage clause
+of \(\noderef{PlaneDrawingDartSectorWitnessData}\).
+\end{proof}

@@ -1,0 +1,82 @@
+\begin{lemma}
+Let \(G\) be a finite simple graph, let \(D\) be a crossing-free ordinary
+polygonal drawing of \(G\), let \(A\) be dart-arc data, and let \(C\) be a
+dart vertex-sector geometry package.  Then there exists a dart
+collar-choice package \(\noderef{PlaneDrawingDartCollarChoiceData}\) for
+\(A\) and \(C\).
+\end{lemma}
+\begin{proof}
+We make the choices independently for each unoriented edge and then record
+them for the two orientations.  Fix a dart \(d\), put
+\(\gamma=A.dartArc(d)\), and let \(\bar d=d.symm\).  The same construction
+applied to \(\bar d\) is read with source and target interchanged, and the
+final right-left compatibility is imposed by assigning the reverse right strip
+to be the forward left strip.
+
+Use \(\noderef{PolygonalArcEndpointIsolationExists}\) to obtain endpoint
+radii for \(\gamma\).  Shrink them, if necessary, below the two local
+vertex-star radii supplied by \(C.star\).  This preserves the endpoint
+isolation inequalities and disjointness because all relevant closed balls and
+endpoint carrier intersections only become smaller.
+
+Next use the two sector-access fields of
+\(\noderef{PlaneDrawingDartVertexSectorGeometry}\).  For \(d\), the terminal
+access field supplies \(R_T(d),K_T(d)>0\) with the terminal left cone contained
+in \(C.successorSector(d)\).  For each predecessor \(p\) with
+\(C.star.successor(p)=d\), the successor-initial access field for \(p\)
+supplies \(R_I(p),K_I(p)>0\) with the initial left cone of \(d\) contained in
+\(C.successorSector(p)\).  Since the dart set is finite, shrink the source and
+target endpoint radii and the endpoint apertures to positive values below all
+sector-access radii and apertures that will be needed by the two orientations
+of the underlying edge.
+
+Let \(e=A.dartEdge(d)\).  Remove from
+\(\noderef{OrdinaryDrawingImageWithoutEdge}(G,D,e)\) the two endpoint balls
+just chosen.  The dart-oriented separation lemma
+\(\noderef{PlaneDrawingDartArcEndpointAwaySeparation}\) gives a positive lower
+bound for the distance from this deleted-edge set to \(\gamma.carrier\).  Its
+proof applies the compactness lemma for the stored edge arc and then transfers
+the endpoint balls and carrier through \(\noderef{PlaneDrawingDartArcData}\).
+Choose \(\eta\) positive and smaller than this separation and than the two
+endpoint radii.  This gives the package's away-from-endpoints separation
+field.
+
+Apply \(\noderef{PolygonalArcCollarControlRadiiExistsBelow}\) to
+\(\gamma,\eta,r_0,r_1\).  It gives control radii with the source and target
+control radii below the endpoint radii and with all non-source and non-target
+control balls separated from the opposite endpoint balls.  Then use
+\(\noderef{PolygonalArcCollarMiddleSegmentDataExists}\) and
+\(\noderef{PolygonalArcCollarMiddleForbiddenMarginsExists}\).  Apply
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\) with
+the chosen endpoint apertures, obtaining compatible oriented tubes whose
+initial and terminal cone bounds are below those apertures.  The same helper
+also records that non-first tubes avoid the source endpoint ball and non-last
+tubes avoid the target endpoint ball.  For the first left half-tube inside the
+source endpoint ball, use the defining equation for the left half-tube: its
+parameter \(t\) is positive and its transverse coordinate \(s\) satisfies
+\(0<s<Kt\), because the initial tube cone bound is below \(K_0(d)\); endpoint
+ball membership supplies the radial inequality.  Hence this part of the first
+left half-tube lies in the initial endpoint left cone with parameters
+\(r_0(d),K_0(d)\).  The terminal last-half-tube statement is identical after
+reversing the parameter, using the terminal tube cone bound and target
+endpoint ball membership.
+
+With these data fixed, apply
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\).
+It supplies vertex-local pieces and local-side data, and it records exactly
+the source and target left-side-piece inclusions into the chosen initial and
+terminal endpoint left cones.  Finally use
+\(\noderef{PolygonalArcSideStripAssembly}\) to assemble the tube pieces and
+local side pieces into polygonal side strips, keeping the three assembly
+equalities.  For the reverse dart, the carrier identity in
+\(\noderef{PlaneDrawingDartArcData}\), the equality of the underlying
+unordered edge for \(d\) and \(\bar d\), and the source and target fields show
+that \(A.dartArc(\bar d)\) has the same carrier as \(A.dartArc(d)\) with
+source and target interchanged.  Therefore
+\(\noderef{PolygonalSideStripsReverseOfSameCarrier}\) transports the assembled
+side strips across the reversed orientation and swaps the two labels.  Choosing
+the two dart orientations in pairs gives the field saying that the right strip
+of a dart is the left strip of its reverse.  Collecting these choices for
+every dart gives all fields of
+\(\noderef{PlaneDrawingDartCollarChoiceData}\).
+\end{proof}

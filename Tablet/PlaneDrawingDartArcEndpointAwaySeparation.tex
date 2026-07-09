@@ -1,0 +1,37 @@
+\begin{lemma}
+Let \(D\) be a crossing-free ordinary polygonal drawing, let \(A\) be
+dart-arc data, let \(d\) be a dart, and let \(r_0,r_1>0\).  Then there is a
+positive number \(\delta\) such that every point of
+\[
+  \noderef{OrdinaryDrawingImageWithoutEdge}(G,D,A.dartEdge(d))
+    \setminus\bigl(B((A.dartArc(d)).source,r_0)\cup
+      B((A.dartArc(d)).target,r_1)\bigr)
+\]
+has distance at least \(\delta\) from every point of the carrier of
+\(A.dartArc(d)\).
+\end{lemma}
+\begin{proof}
+Apply \(\noderef{PlaneDrawingSelectedEdgeAwayFromEndpointCompact}\) first to
+the stored drawn edge arc \(D.edgeArc(A.dartEdge(d))\).  Its hypotheses are
+met because \(r_0,r_1>0\), and it gives compactness of the deleted-edge image
+away from the two endpoint balls of that stored edge arc, together with
+disjointness from the stored edge carrier.
+
+The dart-arc data \(\noderef{PlaneDrawingDartArcData}\) identifies the carrier
+of \(A.dartArc(d)\) with the carrier of this stored edge arc, and identifies
+the source and target of \(A.dartArc(d)\) with the placements of the two
+endpoints of the dart.  The endpoint description in
+\(\noderef{OrdinaryPolygonalDrawing}\) says that the stored edge arc has the
+same two placed endpoints, possibly in the opposite order.  Therefore the
+union of the two endpoint balls is unchanged, and the compact deleted-edge set
+above is exactly the compact deleted-edge set obtained from the stored edge
+arc.  The same carrier identity transfers the disjointness conclusion to
+\((A.dartArc(d)).carrier\).
+
+If this compact set is empty, take \(\delta=1\).  Otherwise,
+\(\noderef{PolygonalArcCarrierCompact}\) gives compactness of
+\((A.dartArc(d)).carrier\), and \(\noderef{PositiveSeparation}\) applied to
+the two nonempty compact disjoint sets gives a positive lower bound
+\(\delta\) for all distances between them.  This \(\delta\) has exactly the
+claimed property.
+\end{proof}
