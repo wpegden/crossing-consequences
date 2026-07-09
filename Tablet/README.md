@@ -44,7 +44,7 @@
 | DeletedEdgeCandidateFaceSetBasic | proof | - | closed |
 | DeletedEdgeCandidateFaceSetMaximal | proof | - | closed |
 | DeletedEdgeCandidateFacesComplete | proof | - | closed |
-| DeletedEdgeCandidatePointUnique | proof | - | open |
+| DeletedEdgeCandidatePointUnique | proof | - | closed |
 | DeletedEdgeComplementComponents | proof | - | closed |
 | DeletedEdgeDrawingImageComplementIdentity | proof | - | closed |
 | DeletedEdgeLocalIncidentFaces | proof | - | closed |
@@ -403,4 +403,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 363/398 closed
+**Summary:** 364/398 closed
