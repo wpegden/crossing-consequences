@@ -36,7 +36,7 @@
 | CyclicPresentationTriangleGeneralPosition | definition | definition | closed | - | - | CyclicCurvePresentation |
 | CyclicToggleWeightSumEven | helper | proof | closed | - | - | Preamble |
 | DartSuccessorPreservesFace | lemma | proof | closed | - | - | PlaneFaceData |
-| DeleteEdgeInheritedFaceData | lemma | proof | open | - | - | ComplementComponent, DeletedEdgeComplementComponents, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorCompatibility, PlaneDrawingDartSectorData, PlaneFaceData, PolygonalArc, PolygonalArcCollar, PolygonalSideStrips |
+| DeleteEdgeInheritedFaceData | lemma | proof | closed | - | - | ComplementComponent, DeletedEdgeComplementComponents, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorCompatibility, PlaneDrawingDartSectorData, PlaneFaceData, PolygonalArc, PolygonalArcCollar, PolygonalSideStrips |
 | DeleteEdgeOldFaceMap | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData |
 | DeleteNonbridgeMergesFaces | lemma | proof | open | - | - | DeleteEdgeInheritedFaceData, DeleteEdgeOldFaceMap, DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArcCollar, PolygonalJordanSeparation |
 | DeletedEdgeCandidateFaceSetBasic | lemma | proof | closed | - | - | DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
@@ -402,4 +402,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 398 nodes | **Closed:** 364 | **Open:** 34
+**Total:** 398 nodes | **Closed:** 365 | **Open:** 33

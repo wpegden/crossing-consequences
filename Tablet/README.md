@@ -38,7 +38,7 @@
 | CyclicPresentationTriangleGeneralPosition | definition | - | closed |
 | CyclicToggleWeightSumEven | proof | - | closed |
 | DartSuccessorPreservesFace | proof | - | closed |
-| DeleteEdgeInheritedFaceData | proof | - | open |
+| DeleteEdgeInheritedFaceData | proof | - | closed |
 | DeleteEdgeOldFaceMap | proof | - | closed |
 | DeleteNonbridgeMergesFaces | proof | - | open |
 | DeletedEdgeCandidateFaceSetBasic | proof | - | closed |
@@ -403,4 +403,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 364/398 closed
+**Summary:** 365/398 closed
