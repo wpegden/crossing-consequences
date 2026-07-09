@@ -49,6 +49,40 @@ structure PolygonalArcCollarLocalSideData (γ : PolygonalArc) {η : ℝ}
             (1 - controlRadii.radius ⟨j + 1, hj⟩ /
               dist γ.vertices[j] γ.vertices[j + 1]) (1 : ℝ) ⊆
         vertexCollar ⟨j + 1, hj⟩
+  outgoing_germ_subset_closure_leftSidePiece :
+    ∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+      (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1]) ''
+          Set.Ioo (0 : ℝ)
+            (controlRadii.radius ⟨j, Nat.lt_of_succ_lt hj⟩ /
+              dist γ.vertices[j] γ.vertices[j + 1]) ⊆
+        closure (leftSidePiece ⟨j, Nat.lt_of_succ_lt hj⟩)
+  outgoing_germ_subset_closure_rightSidePiece :
+    ∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+      (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1]) ''
+          Set.Ioo (0 : ℝ)
+            (controlRadii.radius ⟨j, Nat.lt_of_succ_lt hj⟩ /
+              dist γ.vertices[j] γ.vertices[j + 1]) ⊆
+        closure (rightSidePiece ⟨j, Nat.lt_of_succ_lt hj⟩)
+  incoming_germ_subset_closure_leftSidePiece :
+    ∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+      (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1]) ''
+          Set.Ioo
+            (1 - controlRadii.radius ⟨j + 1, hj⟩ /
+              dist γ.vertices[j] γ.vertices[j + 1]) (1 : ℝ) ⊆
+        closure (leftSidePiece ⟨j + 1, hj⟩)
+  incoming_germ_subset_closure_rightSidePiece :
+    ∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+      (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1]) ''
+          Set.Ioo
+            (1 - controlRadii.radius ⟨j + 1, hj⟩ /
+              dist γ.vertices[j] γ.vertices[j + 1]) (1 : ℝ) ⊆
+        closure (rightSidePiece ⟨j + 1, hj⟩)
+  interior_vertex_mem_closure_leftSidePiece :
+    ∀ i, 0 < i.1 → i.1 + 1 < γ.vertices.length →
+      γ.vertices[i.1] ∈ closure (leftSidePiece i)
+  interior_vertex_mem_closure_rightSidePiece :
+    ∀ i, 0 < i.1 → i.1 + 1 < γ.vertices.length →
+      γ.vertices[i.1] ∈ closure (rightSidePiece i)
   leftSidePiece_subset_vertexCollar :
     ∀ i, leftSidePiece i ⊆ vertexCollar i
   rightSidePiece_subset_vertexCollar :

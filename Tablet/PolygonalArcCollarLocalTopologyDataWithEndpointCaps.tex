@@ -22,28 +22,92 @@ initial taper from
 \(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\), with
 the unswapped labels: the left half-tube attaches to the upper model side and
 the right half-tube attaches to the lower model side.  The attachment
-strengthening used in the local-topology construction shows that the full
-source control-disk intersections with the two signed half-tubes lie in those
-two side pieces.  Since the source control radius is \(<r_0\) and the initial
+strengthening in
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening}\)
+shows that the full source control-disk intersections with the two signed
+half-tubes lie in those two side pieces:
+\[
+  T_0^+\cap B(p_0,\rho_0)\subseteq L_0,\qquad
+  T_0^-\cap B(p_0,\rho_0)\subseteq R_0
+\]
+after applying the source product chart.  Since the new source collar is a
+subset of this same control disk by
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\), these
+inclusions give the required half-tube-intersection and outgoing attachment
+fields at the source.  The same source model identifies the deleted local arc
+inside the collar: its germ set \(G_0\) is exactly the image of the outgoing
+open segment points
+\[
+  0<t<\rho_0/\operatorname{dist}(p_0,p_1)
+\]
+under \(\operatorname{lineMap}(p_0,p_1,t)\), and
+\(\noderef{PolygonalArcOpenSegmentSubsetRelativeInterior}\) puts those points
+in \(\gamma.relativeInterior\).  Conversely, if a carrier point lies in the
+source taper, the vertex-local carrier-exclusion field from
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\) says it lies on an
+incident listed segment; at the source there is only the first segment, and
+the source taper omits \(p_0\), so the point is in the displayed open germ.
+Thus replacing \(\Phi_0(C_0)\setminus\Phi_0(G_0)=\Phi_0(L_0)\cup\Phi_0(R_0)\)
+from \(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\)
+by the identified germ gives
+\[
+  \operatorname{vertexCollar}_0\setminus\gamma.relativeInterior
+  =
+  \operatorname{leftSidePiece}_0\cup\operatorname{rightSidePiece}_0 .
+\]
+The same model gives the source outgoing-germ closure
+fields: for a point \((t,0)\) of the source germ, the points
+\((t,\varepsilon)\) and \((t,-\varepsilon)\) lie in the chosen left and right
+tapered wedges for all sufficiently small positive \(\varepsilon\), and tend
+to \((t,0)\).  Since the source control radius is \(<r_0\) and the initial
 cone bound is \(<K_0\), every model point satisfying the taper inequalities
 also satisfies the defining inequalities of
-\(\operatorname{PolygonalArcInitialEndpointCone}(\gamma,r_0,K_0)\).  The
-same side-labelling node gives omission of the source endpoint.
+\(\noderef{PolygonalArcInitialEndpointCone}\): the source distance
+inequality follows from \(\rho_0<r_0\), the forward parameter is positive,
+and the transverse inequality \(|s|<\kappa_0 t\) strengthens to
+\(|s|<K_0 t\) because \(\kappa_0<K_0\).  The same side-labelling node gives
+omission of the source endpoint.
 
 At the target, replace the endpoint collar by the terminal disk-capped taper
 from \(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\).
 Here the global labels are swapped: the incoming left half-tube attaches to
 the terminal model's lower side and the incoming right half-tube attaches to
 the upper side.  The terminal attachment strengthening gives the required
-attachment inclusions, and the inequalities
+attachment inclusions; explicitly,
+\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening}\)
+puts the full target control-disk intersection with \(T_{m-1}^+\) in the
+global left side after the terminal label swap, and puts the intersection
+with \(T_{m-1}^-\) in the global right side.  The terminal side-labelling node
+identifies the model germ \(G_m\) with the incoming open segment points
+\[
+  1-\rho_m/\operatorname{dist}(p_{m-1},p_m)<t<1 .
+\]
+As at the source, \(\noderef{PolygonalArcOpenSegmentSubsetRelativeInterior}\)
+gives one inclusion into \(\gamma.relativeInterior\), while
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\) excludes all nonincident
+carrier pieces and the terminal taper omits \(p_m\), giving the reverse
+identification inside the target collar.  Therefore the model identity
+\(\Phi_m(C_m)\setminus\Phi_m(G_m)=\Phi_m(L_m)\cup\Phi_m(R_m)\), with the
+left/right labels swapped, proves the target instance of
+\[
+  \operatorname{vertexCollar}_i\setminus\gamma.relativeInterior
+  =
+  \operatorname{leftSidePiece}_i\cup\operatorname{rightSidePiece}_i .
+\]
+Its product-coordinate model also gives the target incoming-germ closure
+fields, by approaching a point of the terminal germ with small positive and
+negative transverse coordinates inside the two chosen wedges.  The inequalities
 \(\rho_m<r_1\) and \(\kappa_m<K_1\) compare the terminal taper with
-\(\operatorname{PolygonalArcTerminalEndpointCone}(\gamma,r_1,K_1)\).  The
-terminal labelling node gives omission of the target endpoint.
+\(\noderef{PolygonalArcTerminalEndpointCone}\): the target distance bound
+comes from \(\rho_m<r_1\), and the transverse taper inequality with
+\(\kappa_m\) implies the terminal cone inequality with \(K_1\).  The terminal
+labelling node gives omission of the target endpoint.
 
 For non-endpoint vertices, all local-topology fields are inherited unchanged
-from the auxiliary datum.  For the two endpoints, the endpoint taper
-labelling and attachment-strengthening arguments verify the same fields as in
-the auxiliary local-topology construction.  Therefore these endpoint
-replacements and inherited interior pieces assemble into the asserted
+from the auxiliary datum, including the incident-germ and interior-vertex
+closure fields.  For the two endpoints, the endpoint taper labelling,
+attachment-strengthening, and transverse-approach arguments verify the same
+fields as in the auxiliary local-topology construction.  Therefore these
+endpoint replacements and inherited interior pieces assemble into the asserted
 local-topology datum with the two endpoint cone-containment conclusions.
 \end{proof}

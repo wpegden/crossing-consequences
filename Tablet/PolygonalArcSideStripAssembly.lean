@@ -1,3 +1,4 @@
+import Mathlib.Tactic
 import Tablet.PolygonalArcCollarLocalSideData
 import Tablet.PolygonalArcMiddleTubeBasicTopology
 import Tablet.PolygonalArcMiddleTubeWithoutRelativeInterior
@@ -6,6 +7,7 @@ import Tablet.PolygonalArcSideStripSetAlgebra
 import Tablet.PolygonalSideStrips
 
 open Classical
+open Filter
 noncomputable section
 
 -- [TABLET NODE: PolygonalArcSideStripAssembly]
@@ -306,9 +308,309 @@ lemma PolygonalArcSideStripAssembly (γ : PolygonalArc) {η : ℝ}
       side_strips_disjoint := by
         exact hset.2.2.1
       relativeInterior_subset_closure_left := by
-        sorry
+        have hpiece_subset_L :
+            ∀ i : Fin γ.vertices.length, localSideData.leftSidePiece i ⊆ L := by
+          intro i z hz
+          dsimp [L]
+          exact Or.inr (Set.mem_iUnion.2 ⟨i, hz⟩)
+        have hhalf_subset_L :
+            ∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+              sep.leftHalf j hj ⊆ L := by
+          intro j hj z hz
+          dsimp [L]
+          exact Or.inl (Set.mem_iUnion.2 ⟨j, Set.mem_iUnion.2 ⟨hj, hz⟩⟩)
+        have hmiddle_closure :
+            ∀ (j : ℕ) (hj : j + 1 < γ.vertices.length) {t : ℝ},
+              t ∈ Set.Ioo (sep.lowerParam j hj) (sep.upperParam j hj) →
+                AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1] t ∈
+                  closure L := by
+          intro j hj t ht
+          let f : ℕ → EuclideanSpace ℝ (Fin 2) := fun n =>
+            AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1] t +
+              (sep.halfWidth j hj / ((n : ℝ) + 2)) • sep.normal j hj
+          have hscalar :
+              Tendsto (fun n : ℕ => sep.halfWidth j hj / ((n : ℝ) + 2))
+                atTop (nhds (0 : ℝ)) := by
+            have hden :
+                Tendsto (fun n : ℕ => (n : ℝ) + 2) atTop atTop := by
+              exact tendsto_atTop_add_const_right _ _
+                tendsto_natCast_atTop_atTop
+            simpa using (tendsto_const_nhds.div_atTop hden :
+              Tendsto (fun n : ℕ => sep.halfWidth j hj / ((n : ℝ) + 2))
+                atTop (nhds (0 : ℝ)))
+          have hf :
+              Tendsto f atTop
+                (nhds (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1] t)) := by
+            have hvec :
+                Tendsto
+                  (fun n : ℕ =>
+                    (sep.halfWidth j hj / ((n : ℝ) + 2)) • sep.normal j hj)
+                  atTop (nhds ((0 : ℝ) • sep.normal j hj)) :=
+              hscalar.smul_const (sep.normal j hj)
+            have hconst :
+                Tendsto
+                  (fun _ : ℕ =>
+                    AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1] t)
+                  atTop
+                  (nhds (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1] t)) :=
+              tendsto_const_nhds
+            have hadd := hconst.add hvec
+            simpa [f] using hadd
+          have hmem_eventually : ∀ᶠ n in atTop, f n ∈ sep.leftHalf j hj := by
+            filter_upwards [eventually_ge_atTop (0 : ℕ)] with n hn
+            rw [sep.leftHalf_eq j hj]
+            refine ⟨t, ht,
+              sep.halfWidth j hj / ((n : ℝ) + 2), ?_, rfl⟩
+            have hden_pos : 0 < (n : ℝ) + 2 := by positivity
+            have hden_gt_one : 1 < (n : ℝ) + 2 := by
+              have hn_nonneg : 0 ≤ (n : ℝ) := by positivity
+              linarith
+            constructor
+            · exact div_pos (sep.halfWidth_pos j hj) hden_pos
+            · rw [div_lt_iff₀ hden_pos]
+              nlinarith [sep.halfWidth_pos j hj, hden_gt_one]
+          exact closure_mono (hhalf_subset_L j hj)
+            (mem_closure_of_tendsto hf hmem_eventually)
+        intro z hzRel
+        have hzRel' :
+            z ∈ γ.carrier \ ({γ.source, γ.target} :
+              Set (EuclideanSpace ℝ (Fin 2))) := by
+          simpa [γ.relativeInterior_eq] using hzRel
+        have hzCarrier : z ∈ γ.carrier := hzRel'.1
+        rw [γ.carrier_eq] at hzCarrier
+        rcases hzCarrier with ⟨j, hj, hzseg⟩
+        rw [segment_eq_image_lineMap] at hzseg
+        rcases hzseg with ⟨t, htIcc, rfl⟩
+        let a : ℝ :=
+          controlRadii.radius ⟨j, Nat.lt_of_succ_lt hj⟩ /
+            dist γ.vertices[j] γ.vertices[j + 1]
+        let b : ℝ :=
+          1 - controlRadii.radius ⟨j + 1, hj⟩ /
+            dist γ.vertices[j] γ.vertices[j + 1]
+        by_cases ht_lt_a : t < a
+        · rcases lt_or_eq_of_le htIcc.1 with ht0 | ht0
+          · exact closure_mono (hpiece_subset_L ⟨j, Nat.lt_of_succ_lt hj⟩)
+              (localSideData.outgoing_germ_subset_closure_leftSidePiece j hj
+                ⟨t, ⟨ht0, ht_lt_a⟩, rfl⟩)
+          · subst t
+            rcases Nat.eq_zero_or_pos j with hj0 | hjpos
+            · subst j
+              have hsource0 : γ.vertices[0] = γ.source := by
+                have h0lt : 0 < γ.vertices.length := by
+                  exact lt_of_lt_of_le (by norm_num : (0 : ℕ) < 2) γ.length_ge_two
+                have hget : γ.vertices[0]? = some γ.vertices[0] :=
+                  List.getElem?_eq_getElem h0lt
+                rw [← List.head?_eq_getElem?, γ.source_eq_head] at hget
+                exact Option.some.inj hget.symm
+              exfalso
+              exact hzRel'.2 (by
+                rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+                left
+                simpa [AffineMap.lineMap_apply_zero] using hsource0)
+            · have hlocal :=
+                localSideData.interior_vertex_mem_closure_leftSidePiece
+                  ⟨j, Nat.lt_of_succ_lt hj⟩ hjpos hj
+              exact closure_mono (hpiece_subset_L ⟨j, Nat.lt_of_succ_lt hj⟩)
+                (by simpa [AffineMap.lineMap_apply_zero] using hlocal)
+        · have ha_le_t : a ≤ t := le_of_not_gt ht_lt_a
+          by_cases ht_le_b : t ≤ b
+          · have htOpen :
+                t ∈ Set.Ioo (sep.lowerParam j hj) (sep.upperParam j hj) := by
+              constructor
+              · have hlt := sep.lowerParam_lt_left_parameter j hj
+                exact lt_of_lt_of_le (by simpa [a] using hlt) ha_le_t
+              · have hlt := sep.right_parameter_lt_upperParam j hj
+                exact lt_of_le_of_lt ht_le_b (by simpa [b] using hlt)
+            exact hmiddle_closure j hj htOpen
+          · have hb_lt_t : b < t := lt_of_not_ge ht_le_b
+            rcases lt_or_eq_of_le htIcc.2 with ht1 | ht1
+            · exact closure_mono (hpiece_subset_L ⟨j + 1, hj⟩)
+                (localSideData.incoming_germ_subset_closure_leftSidePiece j hj
+                  ⟨t, ⟨hb_lt_t, ht1⟩, rfl⟩)
+            · subst t
+              by_cases hnext : (j + 1) + 1 < γ.vertices.length
+              · have hlocal :=
+                  localSideData.interior_vertex_mem_closure_leftSidePiece
+                    ⟨j + 1, hj⟩ (Nat.succ_pos j) hnext
+                exact closure_mono (hpiece_subset_L ⟨j + 1, hj⟩)
+                  (by simpa [AffineMap.lineMap_apply_one] using hlocal)
+              · have htarget : γ.vertices[j + 1] = γ.target := by
+                  let last : ℕ := γ.vertices.length - 1
+                  have hlast_lt : last < γ.vertices.length := by
+                    have hlen : 2 ≤ γ.vertices.length := γ.length_ge_two
+                    dsimp [last]
+                    omega
+                  have htarget_last : γ.vertices[last] = γ.target := by
+                    have hlastEq := γ.target_eq_last
+                    rw [List.getLast?_eq_getElem?] at hlastEq
+                    rw [List.getElem?_eq_getElem hlast_lt] at hlastEq
+                    exact Option.some.inj hlastEq
+                  have hidx : last = j + 1 := by
+                    dsimp [last]
+                    omega
+                  simpa [hidx] using htarget_last
+                exfalso
+                exact hzRel'.2 (by
+                  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+                  right
+                  simpa [AffineMap.lineMap_apply_one] using htarget)
       relativeInterior_subset_closure_right := by
-        sorry
+        have hpiece_subset_R :
+            ∀ i : Fin γ.vertices.length, localSideData.rightSidePiece i ⊆ R := by
+          intro i z hz
+          dsimp [R]
+          exact Or.inr (Set.mem_iUnion.2 ⟨i, hz⟩)
+        have hhalf_subset_R :
+            ∀ (j : ℕ) (hj : j + 1 < γ.vertices.length),
+              sep.rightHalf j hj ⊆ R := by
+          intro j hj z hz
+          dsimp [R]
+          exact Or.inl (Set.mem_iUnion.2 ⟨j, Set.mem_iUnion.2 ⟨hj, hz⟩⟩)
+        have hmiddle_closure :
+            ∀ (j : ℕ) (hj : j + 1 < γ.vertices.length) {t : ℝ},
+              t ∈ Set.Ioo (sep.lowerParam j hj) (sep.upperParam j hj) →
+                AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1] t ∈
+                  closure R := by
+          intro j hj t ht
+          let f : ℕ → EuclideanSpace ℝ (Fin 2) := fun n =>
+            AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1] t +
+              (-(sep.halfWidth j hj / ((n : ℝ) + 2))) • sep.normal j hj
+          have hscalar :
+              Tendsto (fun n : ℕ => sep.halfWidth j hj / ((n : ℝ) + 2))
+                atTop (nhds (0 : ℝ)) := by
+            have hden :
+                Tendsto (fun n : ℕ => (n : ℝ) + 2) atTop atTop := by
+              exact tendsto_atTop_add_const_right _ _
+                tendsto_natCast_atTop_atTop
+            simpa using (tendsto_const_nhds.div_atTop hden :
+              Tendsto (fun n : ℕ => sep.halfWidth j hj / ((n : ℝ) + 2))
+                atTop (nhds (0 : ℝ)))
+          have hf :
+              Tendsto f atTop
+                (nhds (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1] t)) := by
+            have hneg :
+                Tendsto
+                  (fun n : ℕ => -(sep.halfWidth j hj / ((n : ℝ) + 2)))
+                  atTop (nhds (-(0 : ℝ))) := hscalar.neg
+            have hvec :
+                Tendsto
+                  (fun n : ℕ =>
+                    (-(sep.halfWidth j hj / ((n : ℝ) + 2))) •
+                      sep.normal j hj)
+                  atTop (nhds ((0 : ℝ) • sep.normal j hj)) := by
+              simpa using hneg.smul_const (sep.normal j hj)
+            have hconst :
+                Tendsto
+                  (fun _ : ℕ =>
+                    AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1] t)
+                  atTop
+                  (nhds (AffineMap.lineMap γ.vertices[j] γ.vertices[j + 1] t)) :=
+              tendsto_const_nhds
+            have hadd := hconst.add hvec
+            simpa [f] using hadd
+          have hmem_eventually : ∀ᶠ n in atTop, f n ∈ sep.rightHalf j hj := by
+            filter_upwards [eventually_ge_atTop (0 : ℕ)] with n hn
+            rw [sep.rightHalf_eq j hj]
+            refine ⟨t, ht,
+              -(sep.halfWidth j hj / ((n : ℝ) + 2)), ?_, rfl⟩
+            have hden_pos : 0 < (n : ℝ) + 2 := by positivity
+            have hden_gt_one : 1 < (n : ℝ) + 2 := by
+              have hn_nonneg : 0 ≤ (n : ℝ) := by positivity
+              linarith
+            have hpos :
+                0 < sep.halfWidth j hj / ((n : ℝ) + 2) :=
+              div_pos (sep.halfWidth_pos j hj) hden_pos
+            have hlt :
+                sep.halfWidth j hj / ((n : ℝ) + 2) <
+                  sep.halfWidth j hj := by
+              rw [div_lt_iff₀ hden_pos]
+              nlinarith [sep.halfWidth_pos j hj, hden_gt_one]
+            constructor <;> linarith
+          exact closure_mono (hhalf_subset_R j hj)
+            (mem_closure_of_tendsto hf hmem_eventually)
+        intro z hzRel
+        have hzRel' :
+            z ∈ γ.carrier \ ({γ.source, γ.target} :
+              Set (EuclideanSpace ℝ (Fin 2))) := by
+          simpa [γ.relativeInterior_eq] using hzRel
+        have hzCarrier : z ∈ γ.carrier := hzRel'.1
+        rw [γ.carrier_eq] at hzCarrier
+        rcases hzCarrier with ⟨j, hj, hzseg⟩
+        rw [segment_eq_image_lineMap] at hzseg
+        rcases hzseg with ⟨t, htIcc, rfl⟩
+        let a : ℝ :=
+          controlRadii.radius ⟨j, Nat.lt_of_succ_lt hj⟩ /
+            dist γ.vertices[j] γ.vertices[j + 1]
+        let b : ℝ :=
+          1 - controlRadii.radius ⟨j + 1, hj⟩ /
+            dist γ.vertices[j] γ.vertices[j + 1]
+        by_cases ht_lt_a : t < a
+        · rcases lt_or_eq_of_le htIcc.1 with ht0 | ht0
+          · exact closure_mono (hpiece_subset_R ⟨j, Nat.lt_of_succ_lt hj⟩)
+              (localSideData.outgoing_germ_subset_closure_rightSidePiece j hj
+                ⟨t, ⟨ht0, ht_lt_a⟩, rfl⟩)
+          · subst t
+            rcases Nat.eq_zero_or_pos j with hj0 | hjpos
+            · subst j
+              have hsource0 : γ.vertices[0] = γ.source := by
+                have h0lt : 0 < γ.vertices.length := by
+                  exact lt_of_lt_of_le (by norm_num : (0 : ℕ) < 2) γ.length_ge_two
+                have hget : γ.vertices[0]? = some γ.vertices[0] :=
+                  List.getElem?_eq_getElem h0lt
+                rw [← List.head?_eq_getElem?, γ.source_eq_head] at hget
+                exact Option.some.inj hget.symm
+              exfalso
+              exact hzRel'.2 (by
+                rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+                left
+                simpa [AffineMap.lineMap_apply_zero] using hsource0)
+            · have hlocal :=
+                localSideData.interior_vertex_mem_closure_rightSidePiece
+                  ⟨j, Nat.lt_of_succ_lt hj⟩ hjpos hj
+              exact closure_mono (hpiece_subset_R ⟨j, Nat.lt_of_succ_lt hj⟩)
+                (by simpa [AffineMap.lineMap_apply_zero] using hlocal)
+        · have ha_le_t : a ≤ t := le_of_not_gt ht_lt_a
+          by_cases ht_le_b : t ≤ b
+          · have htOpen :
+                t ∈ Set.Ioo (sep.lowerParam j hj) (sep.upperParam j hj) := by
+              constructor
+              · have hlt := sep.lowerParam_lt_left_parameter j hj
+                exact lt_of_lt_of_le (by simpa [a] using hlt) ha_le_t
+              · have hlt := sep.right_parameter_lt_upperParam j hj
+                exact lt_of_le_of_lt ht_le_b (by simpa [b] using hlt)
+            exact hmiddle_closure j hj htOpen
+          · have hb_lt_t : b < t := lt_of_not_ge ht_le_b
+            rcases lt_or_eq_of_le htIcc.2 with ht1 | ht1
+            · exact closure_mono (hpiece_subset_R ⟨j + 1, hj⟩)
+                (localSideData.incoming_germ_subset_closure_rightSidePiece j hj
+                  ⟨t, ⟨hb_lt_t, ht1⟩, rfl⟩)
+            · subst t
+              by_cases hnext : (j + 1) + 1 < γ.vertices.length
+              · have hlocal :=
+                  localSideData.interior_vertex_mem_closure_rightSidePiece
+                    ⟨j + 1, hj⟩ (Nat.succ_pos j) hnext
+                exact closure_mono (hpiece_subset_R ⟨j + 1, hj⟩)
+                  (by simpa [AffineMap.lineMap_apply_one] using hlocal)
+              · have htarget : γ.vertices[j + 1] = γ.target := by
+                  let last : ℕ := γ.vertices.length - 1
+                  have hlast_lt : last < γ.vertices.length := by
+                    have hlen : 2 ≤ γ.vertices.length := γ.length_ge_two
+                    dsimp [last]
+                    omega
+                  have htarget_last : γ.vertices[last] = γ.target := by
+                    have hlastEq := γ.target_eq_last
+                    rw [List.getLast?_eq_getElem?] at hlastEq
+                    rw [List.getElem?_eq_getElem hlast_lt] at hlastEq
+                    exact Option.some.inj hlastEq
+                  have hidx : last = j + 1 := by
+                    dsimp [last]
+                    omega
+                  simpa [hidx] using htarget_last
+                exfalso
+                exact hzRel'.2 (by
+                  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+                  right
+                  simpa [AffineMap.lineMap_apply_one] using htarget)
       collar_without_arc := by
         exact hset.2.2.2 },
     ?_, ?_, ?_, ?_⟩

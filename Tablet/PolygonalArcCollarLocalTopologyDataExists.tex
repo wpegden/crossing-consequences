@@ -171,6 +171,22 @@ half-tubes are again excluded by
 \(\noderef{PolygonalArcCollarVertexLocalPieceData}\) and
 \(\noderef{PolygonalArcCollarSeparatedTubeData}\).
 
+We also verify the frontier fields.  At an interior vertex \(p_i\), the two
+open sectors \(L_i\) and \(R_i\) are the two components of the punctured disk
+\(B_i\) after deleting the two incident radial germs.  In polar coordinates,
+any point of either incident open germ is approached by rotating its angle by
+\(\pm\varepsilon\) while keeping the radius fixed, with the sign chosen to
+enter \(L_i\) or \(R_i\); as \(\varepsilon\to0\), these sector points converge
+to the original germ point.  Letting the radius tend to \(0\) in the same
+coordinates shows that \(p_i\) itself is in the closure of both sectors.
+At the initial endpoint, a point \((t,0)\) of the outgoing germ has
+\(0<t<a\).  For sufficiently small \(\varepsilon>0\), both
+\((t,\varepsilon)\in L_0\) and \((t,-\varepsilon)\in R_0\), because
+\(\varepsilon<\min(Kt,\sqrt{a^2-t^2})\); these two points tend to \((t,0)\).
+The terminal endpoint is identical after replacing \(t\) by \(1-t\).  Hence
+every outgoing and incoming incident germ point, and every interior listed
+vertex, lies in the closure of both chosen local side pieces.
+
 Collect these choices for all listed vertices.  The containment
 \(C_i\subseteq B_i\), eta-neighborhood property, incident-carrier property,
 and outgoing/incoming germ inclusions are inherited from
@@ -184,7 +200,9 @@ mutual disjointness, and the identity
 at every vertex.  The cone compatibility and nonincident-tube exclusion just
 proved give the positive-half and negative-half intersection inclusions for
 every segment and every vertex collar, and hence also give all four stored
-attachment inclusions.  These are precisely the fields required by
+attachment inclusions.  The frontier argument above gives the outgoing-germ,
+incoming-germ, and interior-vertex closure fields.  These are precisely the
+fields required by
 \(\noderef{PolygonalArcCollarLocalTopologyData}\), so the desired datum
 exists.
 \end{proof}

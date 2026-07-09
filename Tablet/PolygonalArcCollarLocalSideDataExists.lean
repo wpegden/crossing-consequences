@@ -677,6 +677,18 @@ lemma PolygonalArcCollarLocalSideDataExists (γ : PolygonalArc) {η : ℝ}
         localTopology.outgoing_germ_subset_vertexCollar
        incoming_germ_subset_vertexCollar :=
         localTopology.incoming_germ_subset_vertexCollar
+       outgoing_germ_subset_closure_leftSidePiece :=
+        localTopology.outgoing_germ_subset_closure_leftSidePiece
+       outgoing_germ_subset_closure_rightSidePiece :=
+        localTopology.outgoing_germ_subset_closure_rightSidePiece
+       incoming_germ_subset_closure_leftSidePiece :=
+        localTopology.incoming_germ_subset_closure_leftSidePiece
+       incoming_germ_subset_closure_rightSidePiece :=
+        localTopology.incoming_germ_subset_closure_rightSidePiece
+       interior_vertex_mem_closure_leftSidePiece :=
+        localTopology.interior_vertex_mem_closure_leftSidePiece
+       interior_vertex_mem_closure_rightSidePiece :=
+        localTopology.interior_vertex_mem_closure_rightSidePiece
        leftSidePiece_subset_vertexCollar :=
         localTopology.leftSidePiece_subset_vertexCollar
        rightSidePiece_subset_vertexCollar :=

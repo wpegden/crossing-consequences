@@ -200,8 +200,8 @@
 | PolygonalArcCollarLocalSideDataExistsWithEndpointCaps | proof | - | closed |
 | PolygonalArcCollarLocalSideDataOfLocalTopologyData | proof | - | closed |
 | PolygonalArcCollarLocalTopologyData | definition | - | closed |
-| PolygonalArcCollarLocalTopologyDataExists | proof | - | closed |
-| PolygonalArcCollarLocalTopologyDataWithEndpointCaps | proof | - | closed |
+| PolygonalArcCollarLocalTopologyDataExists | proof | - | open |
+| PolygonalArcCollarLocalTopologyDataWithEndpointCaps | proof | - | open |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | - | closed |
 | PolygonalArcCollarMiddleForbiddenMarginsExists | proof | Existence of middle forbidden margins | closed |
 | PolygonalArcCollarMiddleSegmentData | definition | - | closed |
@@ -244,7 +244,7 @@
 | PolygonalArcMiddleTubeWithoutRelativeInterior | proof | - | closed |
 | PolygonalArcOpenSegmentSubsetRelativeInterior | proof | - | closed |
 | PolygonalArcReverse | definition | - | closed |
-| PolygonalArcSideStripAssembly | proof | - | open |
+| PolygonalArcSideStripAssembly | proof | - | closed |
 | PolygonalArcSideStripRelativeInteriorCoverage | proof | - | closed |
 | PolygonalArcSideStripSetAlgebra | proof | - | closed |
 | PolygonalArcSideStripsAvoidCompact | proof | - | closed |
@@ -397,4 +397,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 356/392 closed
+**Summary:** 355/392 closed

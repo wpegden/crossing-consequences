@@ -1794,6 +1794,12 @@ lemma PolygonalArcCollarLocalTopologyDataExists (γ : PolygonalArc) {η : ℝ}
       vertexCollar_carrier_subset_incident_segments := ?_
       outgoing_germ_subset_vertexCollar := ?_
       incoming_germ_subset_vertexCollar := ?_
+      outgoing_germ_subset_closure_leftSidePiece := ?_
+      outgoing_germ_subset_closure_rightSidePiece := ?_
+      incoming_germ_subset_closure_leftSidePiece := ?_
+      incoming_germ_subset_closure_rightSidePiece := ?_
+      interior_vertex_mem_closure_leftSidePiece := ?_
+      interior_vertex_mem_closure_rightSidePiece := ?_
       leftSidePiece_subset_vertexCollar := ?_
       rightSidePiece_subset_vertexCollar := ?_
       leftSidePiece_connected := ?_
@@ -1842,6 +1848,18 @@ lemma PolygonalArcCollarLocalTopologyDataExists (γ : PolygonalArc) {η : ℝ}
     rcases hGoodSpec ⟨j + 1, hj⟩ with
       ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hin, _⟩
     exact hin j hj rfl
+  · intro j hj x hx
+    sorry
+  · intro j hj x hx
+    sorry
+  · intro j hj x hx
+    sorry
+  · intro j hj x hx
+    sorry
+  · intro i hi_pos hi_next
+    sorry
+  · intro i hi_pos hi_next
+    sorry
   · intro i
     rcases hGoodSpec i with ⟨_, _, _, _, _, _, hLsub, _⟩
     exact hLsub
