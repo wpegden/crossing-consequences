@@ -1,0 +1,126 @@
+\begin{lemma}
+Let \(G\) be a finite simple graph, let \(D\) be a crossing-free ordinary
+polygonal drawing of \(G\), let \(A\) be dart-arc data, and let
+\(C\) be a dart vertex-sector geometry package
+\(\noderef{PlaneDrawingDartVertexSectorGeometry}\).  Then there are compatible
+dart side-strip data \(\noderef{PlaneDrawingDartSideStripData}\) for the
+vertex-star data \(C.star\), and the resulting strips have sector witnesses
+\(\noderef{PlaneDrawingDartSectorWitnessData}\).
+\end{lemma}
+\begin{proof}
+We construct the side strips one unoriented edge at a time.  Choose a dart
+\(d\) representing the edge and write \(\gamma=A.dartArc(d)\).  The reverse
+dart has the same carrier and the same relative interior, with source and
+target interchanged, by \(\noderef{PlaneDrawingDartArcData}\) and the
+relative-interior description in \(\noderef{PolygonalArc}\).
+
+Choose endpoint-isolating radii for \(\gamma\) using
+\(\noderef{PolygonalArcEndpointIsolationExists}\).  Shrink the source and
+target radii so that the corresponding endpoint balls are contained in the
+local vertex-star balls supplied by \(C.star\), and also so that the terminal
+left endpoint cone of \(d\) and the initial left endpoint cone of the
+successor dart are among the cone apertures contained in the corresponding
+sectors by \(C.terminal\_left\_endpoint\_sector\_access\) and
+\(C.successor\_initial\_left\_endpoint\_sector\_access\).  The endpoint-isolation
+conclusion is preserved under shrinking: positivity remains, the inequalities
+with the first and last segment lengths remain true by monotonicity, the two
+closed endpoint balls remain disjoint as subsets of the original disjoint
+balls, and the carrier-in-end-segment clauses are inherited by inclusion.
+
+Let
+\[
+  I_e=\mathrm{OrdinaryDrawingImageWithoutEdge}(G,D,e)
+      \setminus\bigl(B(\gamma.source,r_0)\cup B(\gamma.target,r_1)\bigr).
+\]
+By \(\noderef{PlaneDrawingSelectedEdgeAwayFromEndpointCompact}\), after
+identifying the stored edge arc with \(\gamma\), this set is compact and
+disjoint from \(\gamma.carrier\).  If \(I_e\) is nonempty, apply
+\(\noderef{PositiveSeparation}\) together with
+\(\noderef{PolygonalArcCarrierCompact}\) to obtain a positive separation
+between \(I_e\) and \(\gamma.carrier\); if \(I_e\) is empty, choose any
+positive bound.  Let \(\eta>0\) be smaller than this separation and smaller
+than the endpoint and vertex-star radii already fixed.
+
+Use the endpoint access in \(C\) to choose positive aperture constants
+\(K_0,K_1\) so that the initial and terminal left endpoint cones selected for
+the collar lie inside the appropriate adjacent sectors \(\Sigma\).  Apply
+\(\noderef{PolygonalArcCollarControlRadiiExistsBelow}\) with
+\(\gamma,\eta,r_0,r_1\), then
+\(\noderef{PolygonalArcCollarMiddleSegmentDataExists}\) and
+\(\noderef{PolygonalArcCollarMiddleForbiddenMarginsExists}\).  Apply
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\) with the
+chosen endpoint apertures.  It gives oriented tube data whose endpoint cone
+bounds are smaller than \(K_0,K_1\) and whose nonendpoint control balls avoid
+the opposite endpoint balls.  Now
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointCaps}\) supplies
+the vertex-local pieces and local-side data, with endpoint non-arc pieces
+contained in the selected endpoint cones.  Finally
+\(\noderef{PolygonalArcSideStripAssembly}\) assembles these local and middle
+pieces into \(\noderef{PolygonalSideStrips}\) for \(\gamma\).
+
+The assembled collar avoids the rest of the drawing.  Away from endpoint
+balls, every collar point is within distance \(<\eta\) of \(\gamma.carrier\),
+so it misses \(I_e\).  Inside an endpoint ball, the endpoint-cap theorem
+places the relevant left endpoint collar pieces in the chosen left endpoint
+cones, and the remaining endpoint pieces in the opposite side strips.  The
+left endpoint cones were chosen inside the sectors from \(C\), and those
+sectors are contained in the complement of the drawing image and are disjoint
+from all radial germs.  The local drawing identity in \(C.star\) lists every
+drawing point in the
+endpoint ball as the vertex together with the radial germs; the endpoint
+collars omit the vertex, and \(\noderef{PolygonalSideStrips}\) already makes
+each side strip disjoint from the selected edge carrier.  Hence both side
+strips lie in \(|D|^c\).
+
+For the reverse dart, use the same geometric collar and swap the strip labels.
+All \(\noderef{PolygonalSideStrips}\) fields are invariant under this swap
+because the carrier and relative interior are the same and the two side
+strips simply exchange roles.  Doing this for every unoriented edge defines
+left and right side strips for all darts, and immediately gives the
+reversal-compatibility field \(rightSideStrip(d)=leftSideStrip(\bar d)\).
+
+The local complement ownership field follows from the collar identity.  If
+\(x\in(A.dartArc(d)).relativeInterior\), the side-strip data for \(d\) gives
+an open collar neighborhood of \(x\).  Shrink it inside the collar.  A point
+of this neighborhood that is outside \(|D|\) cannot lie in the selected
+relative interior, because that relative interior is contained in the drawing
+image.  The collar-minus-relative-interior field of
+\(\noderef{PolygonalSideStrips}\) therefore puts the point in the left or
+right strip of \(d\), and the right case is the left strip of \(\bar d\) by
+the reversal compatibility just proved.
+
+Each left or right strip lies in a unique drawing face component.  It is
+connected by \(\noderef{PolygonalSideStrips}\), contained in \(|D|^c\) by the
+avoidance argument, and nonempty because
+\(\noderef{PolygonalArcOpenSegmentSubsetRelativeInterior}\) gives a point of
+the first open subsegment in the relative interior, while
+\(\noderef{PolygonalSideStrips}\) puts relative-interior points in the
+closures of both side strips.  The closure of the empty set is empty, so each
+strip is nonempty.  Applying
+\(\noderef{ConnectedSubsetContainedInUniqueComplementComponent}\), and then
+the definition \(\noderef{DrawingFaceComponent}\), gives the two unique-face
+fields.  This completes the construction of
+\(\noderef{PlaneDrawingDartSideStripData}\); call it \(S\).
+
+For the sector-witness data, use the sector \(C.successorSector(d)\) for each
+dart \(d\).  Its openness, connectedness, local-disk containment, complement
+containment, and disjointness from all radial germs are exactly fields of
+\(\noderef{PlaneDrawingDartVertexSectorGeometry}\).  The nonempty
+intersection with \(S.leftSideStrip(d)\) is witnessed by a point in the
+terminal endpoint access set for \(d\): the terminal endpoint
+side-labelling theorem
+\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\) places
+the terminal left endpoint piece of \(d\) in the chosen terminal cone, and the
+side-strip assembly includes that piece in the global left strip.  The
+nonempty intersection with \(S.leftSideStrip(C.star.successor(d))\) is proved
+the same way from the successor-initial access set and
+\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\).
+Both points lie in the local vertex-star ball by the local-disk containment
+field of the sector.
+
+Finally, the vertex-sector coverage field of \(C\) is exactly the coverage
+clause required by \(\noderef{PlaneDrawingDartSectorWitnessData}\), with the
+additional side-strip intersection, openness, connectedness, complement, and
+radial-disjointness properties supplied in the previous paragraph.  Thus
+\(S\) has sector-witness data, as required.
+\end{proof}

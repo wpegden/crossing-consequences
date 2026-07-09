@@ -181,13 +181,16 @@
 | PlaneDrawingDartArcData | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | PlaneDrawingDartArcDataExists | lemma | proof | closed | - | - | OrdinaryPolygonalDrawing, PlaneDrawingDartArcData, PolygonalArc, PolygonalArcReverse |
 | PlaneDrawingDartFirstGermsForRadii | helper | proof | closed | - | - | PlaneDrawingDartArcData |
-| PlaneDrawingDartLocalGeometryDataExists | lemma | proof | open | - | - | ConnectedSubsetContainedInUniqueComplementComponent, CrossingFreeEdgeInteriorDisjoint, DartSuccessorFromLocalClockwiseNext, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageWithoutEdge, OrdinaryDrawingSegmentDirectionsNotSamePositiveRay, OrdinaryPolygonalDrawing, PlaneDrawingDartArcData, PlaneDrawingDartFirstGermsForRadii, PlaneDrawingDartSectorWitnessData, PlaneDrawingDartSideStripData, PlaneDrawingDartSourceEndpointRayCovers, PlaneDrawingDartUnitFirstGermsForRadii, PlaneDrawingDartVertexStarData, PlaneDrawingSelectedEdgeAwayFromEndpointCompact, PolygonalArc, PolygonalArcCarrierCompact, PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow, PolygonalArcCollarControlRadiiExistsBelow, PolygonalArcCollarLocalSideDataExistsWithEndpointCaps, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcEndpointIsolationExists, PolygonalArcInitialEndpointDiskCappedTaperSideLabelling, PolygonalArcOpenSegmentSubsetRelativeInterior, PolygonalArcSideStripAssembly, PolygonalArcSourceEndpointRayCover, PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling, PolygonalSideStrips, PositiveSeparation |
+| PlaneDrawingDartLocalGeometryDataExists | lemma | proof | closed | - | - | PlaneDrawingDartSideStripsWithSectorWitnessesExist, PlaneDrawingDartVertexSectorGeometryExists |
 | PlaneDrawingDartSectorCompatibility | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneDrawingDartArcDataExists, PlaneDrawingDartLocalGeometryDataExists, PlaneDrawingDartSectorData, PolygonalArc, PolygonalArcSideStripAssembly, PolygonalSideStrips, PositiveSeparation |
 | PlaneDrawingDartSectorData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
 | PlaneDrawingDartSectorWitnessData | definition | definition | closed | - | - | OrdinaryDrawingImage, PlaneDrawingDartArcData, PlaneDrawingDartSideStripData, PlaneDrawingDartVertexStarData |
 | PlaneDrawingDartSideStripData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, PlaneDrawingDartArcData, PlaneDrawingDartVertexStarData, PolygonalSideStrips |
+| PlaneDrawingDartSideStripsWithSectorWitnessesExist | lemma | proof | open | - | - | ConnectedSubsetContainedInUniqueComplementComponent, DrawingFaceComponent, OrdinaryDrawingImageWithoutEdge, PlaneDrawingDartArcData, PlaneDrawingDartSectorWitnessData, PlaneDrawingDartSideStripData, PlaneDrawingDartVertexSectorGeometry, PlaneDrawingSelectedEdgeAwayFromEndpointCompact, PolygonalArc, PolygonalArcCarrierCompact, PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow, PolygonalArcCollarControlRadiiExistsBelow, PolygonalArcCollarLocalSideDataExistsWithEndpointCaps, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcEndpointIsolationExists, PolygonalArcInitialEndpointDiskCappedTaperSideLabelling, PolygonalArcInitialEndpointLeftCone, PolygonalArcOpenSegmentSubsetRelativeInterior, PolygonalArcSideStripAssembly, PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling, PolygonalArcTerminalEndpointLeftCone, PolygonalSideStrips, PositiveSeparation |
 | PlaneDrawingDartSourceEndpointRayCovers | helper | proof | closed | - | - | PlaneDrawingDartArcData, PolygonalArcSourceEndpointRayCover |
 | PlaneDrawingDartUnitFirstGermsForRadii | lemma | proof | closed | - | - | PlaneDrawingDartArcData |
+| PlaneDrawingDartVertexSectorGeometry | definition | definition | closed | - | - | OrdinaryDrawingImage, PlaneDrawingDartVertexStarData, PolygonalArcInitialEndpointLeftCone, PolygonalArcTerminalEndpointLeftCone |
+| PlaneDrawingDartVertexSectorGeometryExists | lemma | proof | open | - | - | CrossingFreeEdgeInteriorDisjoint, DartSuccessorFromLocalClockwiseNext, OrdinaryDrawingSegmentDirectionsNotSamePositiveRay, OrdinaryPolygonalDrawing, PlaneDrawingDartArcData, PlaneDrawingDartFirstGermsForRadii, PlaneDrawingDartSourceEndpointRayCovers, PlaneDrawingDartUnitFirstGermsForRadii, PlaneDrawingDartVertexSectorGeometry, PlaneDrawingDartVertexStarData, PolygonalArc, PolygonalArcCarrierCompact, PositiveSeparation |
 | PlaneDrawingDartVertexStarData | definition | definition | closed | - | - | OrdinaryDrawingImage, PlaneDrawingDartArcData |
 | PlaneDrawingEdgeArcSideStripsAvoidImage | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryDrawingImageWithoutEdge, OrdinaryPolygonalDrawing, PlaneDrawingSelectedEdgeAwayFromEndpointCompact, PlaneDrawingSelectedEdgeEndpointGermApertures, PolygonalArc, PolygonalArcSideStripsAvoidCompactWithEndpointConeCaps, PolygonalSideStrips |
 | PlaneDrawingEndpointLocalGermCover | helper | proof | closed | - | - | CrossingFreeEdgeInteriorDisjoint, OrdinaryDrawingImageWithoutEdge, OrdinaryDrawingSegmentDirectionsNotSamePositiveRay, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcCarrierCompact, PolygonalArcSourceEndpointRayCover, PolygonalArcTargetEndpointRayCover |
@@ -245,6 +248,7 @@
 | PolygonalArcInitialEndpointCone | definition | definition | closed | - | - | PlanarRot90, PolygonalArc |
 | PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening | helper | proof | closed | - | - | PolygonalArcInitialEndpointDiskCappedTaperSideLabelling |
 | PolygonalArcInitialEndpointDiskCappedTaperSideLabelling | helper | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcEndpointDiskCappedTaperChartTransport |
+| PolygonalArcInitialEndpointLeftCone | definition | definition | closed | - | - | PlanarRot90, PolygonalArc |
 | PolygonalArcInitialEndpointSegmentLength | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcInteriorIncomingFramePositiveHalfTubeSectorRouting | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90LinearCombination, PolygonalArcCollarCompatibleOrientedTubeData |
 | PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting | helper | proof | closed | - | - | PolygonalArcInteriorIncomingFramePositiveHalfTubeSectorRouting, PolygonalArcInteriorTwoRaySectorChartTransport |
@@ -267,6 +271,7 @@
 | PolygonalArcTerminalEndpointCone | definition | definition | closed | - | - | PlanarRot90, PolygonalArc |
 | PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening | helper | proof | closed | - | - | PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling |
 | PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling | helper | proof | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcEndpointDiskCappedTaperChartTransport |
+| PolygonalArcTerminalEndpointLeftCone | definition | definition | closed | - | - | PlanarRot90, PolygonalArc |
 | PolygonalArcTerminalEndpointSegmentLength | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcVertexAvoidsNonincidentSegment | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcVertexMemCarrier | lemma | proof | closed | - | Vertices lie in the carrier of a polygonal arc | PolygonalArc |
@@ -412,4 +417,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 408 nodes | **Closed:** 375 | **Open:** 33
+**Total:** 413 nodes | **Closed:** 379 | **Open:** 34

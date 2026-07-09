@@ -1,0 +1,12 @@
+\begin{definition}
+For a polygonal arc \(\gamma\) \(\noderef{PolygonalArc}\), a radius \(r\),
+and an aperture \(K\), the terminal endpoint left cone is the image, under the
+terminal endpoint chart whose first axis is
+\(\gamma.vertices[\gamma.vertices.length-2]-\gamma.target\) and whose second
+axis is its positive quarter-turn \(\noderef{PlanarRot90}\), of the model
+half-cone
+\[
+  0<z_0,\qquad z_0^2+z_1^2 < (r/\operatorname{dist}(\gamma.target,
+  \gamma.vertices[\gamma.vertices.length-2]))^2,\qquad -Kz_0<z_1<0 .
+\]
+\end{definition}

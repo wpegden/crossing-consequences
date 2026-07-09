@@ -1,0 +1,11 @@
+\begin{definition}
+For a polygonal arc \(\gamma\) \(\noderef{PolygonalArc}\), a radius \(r\),
+and an aperture \(K\), the initial endpoint left cone is the image, under the
+endpoint chart whose first axis is
+\(\gamma.vertices[1]-\gamma.source\) and whose second axis is its positive
+quarter-turn \(\noderef{PlanarRot90}\), of the model half-cone
+\[
+  0<z_0,\qquad z_0^2+z_1^2 < (r/\operatorname{dist}(\gamma.source,
+  \gamma.vertices[1]))^2,\qquad 0<z_1<Kz_0 .
+\]
+\end{definition}

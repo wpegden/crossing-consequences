@@ -1,0 +1,105 @@
+\begin{lemma}
+Let \(G\) be a finite simple graph, let \(D\) be a crossing-free ordinary
+polygonal drawing of \(G\), and let \(A\) be dart-arc data
+\(\noderef{PlaneDrawingDartArcData}\).  Then there exists a dart
+vertex-sector geometry package \(\noderef{PlaneDrawingDartVertexSectorGeometry}\)
+for \(G,D,A\).
+\end{lemma}
+\begin{proof}
+Fix a vertex \(v\).  For each outgoing dart \(a\) at \(v\), apply
+\(\noderef{PlaneDrawingDartSourceEndpointRayCovers}\) to the dart arc
+\(A.dartArc(a)\).  The first segment vector of this arc is nonzero because
+\(\noderef{PlaneDrawingDartArcData}\) uses polygonal arcs
+\(\noderef{PolygonalArc}\) with noduplicate vertices and length at least two.
+Choose a positive radius \(\rho_v\) smaller
+than all endpoint ray-cover radii, smaller than all first-segment lengths,
+smaller than the distances from \(D(v)\) to the other vertex placements,
+smaller than the positive separations from \(D(v)\) to every nonincident edge
+carrier, and smaller than the positive separations from \(D(v)\) to the
+later non-germ subsegments of incident edge arcs.  These are finitely many
+positive bounds: compactness of edge carriers and subsegments comes from
+\(\noderef{PolygonalArcCarrierCompact}\), disjoint compact sets have positive
+separation by \(\noderef{PositiveSeparation}\), and the required disjointness
+uses the vertex injectivity and vertex/nonincident-edge avoidance fields of
+\(\noderef{OrdinaryPolygonalDrawing}\).
+
+With this radius, the first-germ construction
+\(\noderef{PlaneDrawingDartFirstGermsForRadii}\), in the normalized form
+\(\noderef{PlaneDrawingDartUnitFirstGermsForRadii}\), gives for each outgoing
+dart \(a\) a nonzero germ direction and a radial open segment contained both
+in the corresponding edge carrier and in \(B(D(v),\rho_v)\).  The endpoint
+ray-cover and all the separation
+inequalities imply the exact local identity
+\[
+  B(D(v),\rho_v)\cap |D|
+  =
+  \{D(v)\}\cup\bigcup_{\operatorname{tail}(a)=v}R_{v,a}.
+\]
+Indeed, a drawing point in the ball cannot lie on a nonincident edge, at a
+different vertex, or on a later subsegment of an incident edge by the
+separation choices.  On an incident edge, the endpoint ray-cover forces the
+point onto the first nonnegative ray; after removing \(D(v)\), the chosen
+unit first germ is exactly the part of that ray inside the ball.  Distinct
+outgoing first germs meet only at \(D(v)\): a shared positive initial
+subsegment would contradict
+\(\noderef{OrdinaryDrawingSegmentDirectionsNotSamePositiveRay}\), while an
+isolated nonvertex intersection would contradict
+\(\noderef{CrossingFreeEdgeInteriorDisjoint}\) and the hypothesis that the
+crossing set of \(D\) is empty.  These data give all local-radius,
+germ-direction, radial-germ, and local-drawing fields of
+\(\noderef{PlaneDrawingDartVertexStarData}\).
+
+The same distinctness of positive first-germ rays gives a genuine cyclic
+order at \(v\).  Assign to every nonzero outgoing germ direction its polar
+angle in \([0,2\pi)\).  For outgoing germs \(a,b\), define the clockwise turn
+from \(a\) to \(b\) to be the positive angular difference, using the full turn
+\(2\pi\) only when \(a=b\).  If there is only one outgoing germ, let the local
+clockwise successor fix it.  Otherwise choose, for each \(a\), the unique
+outgoing germ \(b\ne a\) with minimal positive clockwise turn.  Finiteness
+gives existence, and uniqueness follows from the distinct polar angles.
+Thus the local successor is exactly the first germ encountered after a
+positive clockwise turn, the turn is positive and at most a full turn, and
+the full turn occurs exactly in the identical-germ case.  The local successor
+is a cyclic permutation of the outgoing germs, with fixed points only in the
+one-germ case.  Applying
+\(\noderef{DartSuccessorFromLocalClockwiseNext}\) to these local
+permutations gives the global dart successor fields of
+\(\noderef{PlaneDrawingDartVertexStarData}\).
+
+For a dart \(d=(u,v)\), define \(\Sigma_d\) inside the punctured local disk
+about \(D(v)\).  If the reverse germ \(\bar d\) is the only outgoing germ at
+\(v\), let \(\Sigma_d\) be the punctured disk with that radial germ removed.
+In polar coordinates with cut ray \(\bar d\), this set is homeomorphic to
+\((0,\rho_v)\times(0,2\pi)\), so it is open and connected.  If there is more
+than one outgoing germ, let \(\Sigma_d\) be the open angular sector swept
+clockwise from the reverse germ \(\bar d\) to the local successor germ.  By
+the minimal-turn definition of the successor, no other outgoing germ has
+polar angle in this open interval.  Hence this sector is homeomorphic to an
+open rectangle \((0,\rho_v)\times(\theta_0,\theta_1)\), is open and
+connected, lies in the local disk, omits \(D(v)\), and is disjoint from every
+radial germ at \(v\).  The local drawing identity then puts every
+\(\Sigma_d\) in the complement of \(|D|\).
+
+The endpoint access clauses follow from openness of the angular sectors.
+At the head of \(d\), the terminal endpoint chart of \(A.dartArc(d)\) has the
+terminal left half-cone
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\) on the clockwise side of
+the reverse germ.  Because \(\Sigma_d\) is precisely the adjacent clockwise
+sector, sufficiently small radius and aperture make this whole half-cone lie
+in \(\Sigma_d\).  At the same vertex, the initial endpoint chart of the
+successor dart has the initial left half-cone
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\) on the same side of the
+successor germ; by the same shrinking argument, the whole half-cone lies in
+\(\Sigma_d\).  These choices give the two endpoint-access fields.
+
+Finally let \(y\) be a nonvertex point of the local disk at \(v\) which is
+not in the drawing image.  By the local drawing identity, \(y\) lies on no
+radial germ.  If there is one outgoing germ, \(y\) lies in the corresponding
+slit-disk sector.  Otherwise the finitely many distinct germ angles partition
+the punctured disk into the open angular sectors between consecutive germs.
+The polar angle of \(y\) is not a boundary angle, so it lies in exactly one
+sector.  Taking \(d\) to be the dart whose reverse germ is the clockwise
+boundary before that sector gives \(d.toProd.2=v\) and \(y\in\Sigma_d\).
+This proves the coverage field and completes the construction of the
+vertex-sector geometry package.
+\end{proof}

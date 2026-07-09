@@ -183,13 +183,16 @@
 | PlaneDrawingDartArcData | definition | - | closed |
 | PlaneDrawingDartArcDataExists | proof | - | closed |
 | PlaneDrawingDartFirstGermsForRadii | proof | - | closed |
-| PlaneDrawingDartLocalGeometryDataExists | proof | - | open |
+| PlaneDrawingDartLocalGeometryDataExists | proof | - | closed |
 | PlaneDrawingDartSectorCompatibility | proof | - | closed |
 | PlaneDrawingDartSectorData | definition | - | closed |
 | PlaneDrawingDartSectorWitnessData | definition | - | closed |
 | PlaneDrawingDartSideStripData | definition | - | closed |
+| PlaneDrawingDartSideStripsWithSectorWitnessesExist | proof | - | open |
 | PlaneDrawingDartSourceEndpointRayCovers | proof | - | closed |
 | PlaneDrawingDartUnitFirstGermsForRadii | proof | - | closed |
+| PlaneDrawingDartVertexSectorGeometry | definition | - | closed |
+| PlaneDrawingDartVertexSectorGeometryExists | proof | - | open |
 | PlaneDrawingDartVertexStarData | definition | - | closed |
 | PlaneDrawingEdgeArcSideStripsAvoidImage | proof | - | closed |
 | PlaneDrawingEndpointLocalGermCover | proof | - | closed |
@@ -247,6 +250,7 @@
 | PolygonalArcInitialEndpointCone | definition | - | closed |
 | PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening | proof | - | closed |
 | PolygonalArcInitialEndpointDiskCappedTaperSideLabelling | proof | - | closed |
+| PolygonalArcInitialEndpointLeftCone | definition | - | closed |
 | PolygonalArcInitialEndpointSegmentLength | definition | - | closed |
 | PolygonalArcInteriorIncomingFramePositiveHalfTubeSectorRouting | proof | - | closed |
 | PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting | proof | - | closed |
@@ -269,6 +273,7 @@
 | PolygonalArcTerminalEndpointCone | definition | - | closed |
 | PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening | proof | - | closed |
 | PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling | proof | - | closed |
+| PolygonalArcTerminalEndpointLeftCone | definition | - | closed |
 | PolygonalArcTerminalEndpointSegmentLength | definition | - | closed |
 | PolygonalArcVertexAvoidsNonincidentSegment | proof | - | closed |
 | PolygonalArcVertexMemCarrier | proof | Vertices lie in the carrier of a polygonal arc | closed |
@@ -413,4 +418,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 375/408 closed
+**Summary:** 379/413 closed
