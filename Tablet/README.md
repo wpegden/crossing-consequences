@@ -180,7 +180,7 @@
 | PlanarRot90SameSideConesDisjoint | proof | - | closed |
 | PlanarRot90ScalarSameSideConesDisjoint | proof | - | closed |
 | PlaneDrawingDartArcData | definition | - | closed |
-| PlaneDrawingDartArcDataExists | proof | - | open |
+| PlaneDrawingDartArcDataExists | proof | - | closed |
 | PlaneDrawingDartLocalGeometryDataExists | proof | - | open |
 | PlaneDrawingDartSectorCompatibility | proof | - | closed |
 | PlaneDrawingDartSectorData | definition | - | closed |
@@ -409,4 +409,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 370/404 closed
+**Summary:** 371/404 closed

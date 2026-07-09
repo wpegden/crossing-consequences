@@ -12,14 +12,24 @@ one of the two orders.  If the stored source is \(D(u)\) and the stored target
 is \(D(v)\), use the stored arc itself as the oriented dart arc.
 
 If the stored order is reversed, traverse the same finite vertex list in the
-opposite order.  Reversing the list preserves the carrier, because the set of
-closed elementary segments is unchanged; it swaps the source and target; and
-it preserves the relative interior and the simplicity conditions appearing in
-\(\noderef{PolygonalArc}\), since adjacent and nonadjacent segment
-intersections are the same geometric intersections with the indices reversed.
-Thus the reversed list is again a polygonal arc, now with source \(D(u)\) and
-target \(D(v)\), and with carrier equal to the drawn edge carrier.  Performing
-this choice for every dart gives all fields of
+opposite order.  The node \(\noderef{PolygonalArcReverse}\) is exactly this
+operation.  Its statement says that the reversed object is a polygonal arc,
+that its source is the original target, that its target is the original
+source, and that its carrier and relative interior are unchanged.  The reason
+these fields are preserved is also visible from \(\noderef{PolygonalArc}\):
+the reversed list has the same closed elementary segments, merely indexed in
+the opposite order; adjacent segment intersections remain the shared endpoint;
+nonadjacent intersections remain empty; and the no-incident-vertex condition
+is the same condition with the indices reversed.
+
+Thus, in the reversed endpoint case, \(\noderef{PolygonalArcReverse}\) gives
+a dart arc whose source is \(D(u)\), whose target is \(D(v)\), and whose
+carrier is the carrier of the drawn edge arc.  Performing this choice for
+every dart gives the function \(d\mapsto \operatorname{dartArc}(d)\).  The
+function \(d\mapsto\operatorname{dartEdge}(d)\) is the underlying unordered
+edge of the dart, so its equality field is immediate from the definition of a
+dart.  The carrier, source, and target fields have just been checked in the
+two endpoint-order cases, and these are exactly all fields of
 \(\noderef{PlaneDrawingDartArcData}\).  The crossing-free hypothesis is part
 of the ambient plane-drawing setting and is not needed for this orientation
 step.
