@@ -43,7 +43,7 @@
 | DeleteNonbridgeMergesFaces | proof | - | open |
 | DeletedEdgeCandidateFaceSetBasic | proof | - | closed |
 | DeletedEdgeCandidateFaceSetMaximal | proof | - | closed |
-| DeletedEdgeCandidateFacesComplete | proof | - | open |
+| DeletedEdgeCandidateFacesComplete | proof | - | closed |
 | DeletedEdgeCandidatePointUnique | proof | - | open |
 | DeletedEdgeComplementComponents | proof | - | closed |
 | DeletedEdgeDrawingImageComplementIdentity | proof | - | closed |
@@ -403,4 +403,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 362/398 closed
+**Summary:** 363/398 closed

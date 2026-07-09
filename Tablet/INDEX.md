@@ -41,7 +41,7 @@
 | DeleteNonbridgeMergesFaces | lemma | proof | open | - | - | DeleteEdgeInheritedFaceData, DeleteEdgeOldFaceMap, DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArcCollar, PolygonalJordanSeparation |
 | DeletedEdgeCandidateFaceSetBasic | lemma | proof | closed | - | - | DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | DeletedEdgeCandidateFaceSetMaximal | lemma | proof | closed | - | - | DeletedEdgeCandidateFaceSetBasic, DeletedEdgePathAtomClassification, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen |
-| DeletedEdgeCandidateFacesComplete | lemma | proof | open | - | - | DeletedEdgeCandidateFaceSetBasic, DeletedEdgeCandidateFaceSetMaximal, DeletedEdgePathAtomClassification, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen |
+| DeletedEdgeCandidateFacesComplete | lemma | proof | closed | - | - | DeletedEdgeCandidateFaceSetBasic, DeletedEdgeCandidateFaceSetMaximal, DeletedEdgeDrawingImageComplementIdentity, DeletedEdgePathAtomClassification, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen |
 | DeletedEdgeCandidatePointUnique | lemma | proof | open | - | - | DeletedEdgeCandidateFacesComplete, DeletedEdgeDrawingImageComplementIdentity, DrawingFaceComponent |
 | DeletedEdgeComplementComponents | lemma | proof | closed | - | - | ComplementComponent, DeletedEdgeCandidateFaceSetBasic, DeletedEdgeCandidateFaceSetMaximal, DeletedEdgeCandidateFacesComplete, DeletedEdgeCandidatePointUnique, DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, DrawingFaceComponent, FiniteAuxiliaryFaceQuotient, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalArcCollar, PolygonalSideStrips |
 | DeletedEdgeDrawingImageComplementIdentity | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
@@ -402,4 +402,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 398 nodes | **Closed:** 362 | **Open:** 36
+**Total:** 398 nodes | **Closed:** 363 | **Open:** 35
