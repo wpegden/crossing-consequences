@@ -1,0 +1,202 @@
+\begin{helper}
+Let \(\iota\) be a nonempty finite set, let \(p\in\mathbb R^2\), let
+\(\rho>0\), and assign to every \(i\in\iota\) a nonzero direction
+\(u_i\in\mathbb R^2\).  Assume distinct indices determine distinct positive
+rays: if \(u_j=t u_i\) for some \(t>0\), then \(j=i\).  Then there are a
+permutation \(\operatorname{next}\) of \(\iota\), a full clockwise turn
+\(T=2\pi\), positive clockwise turns \(T(i,j)\in(0,T]\), and sets
+\(\Sigma_i\subset\mathbb R^2\) with the following properties.
+
+The full turn occurs exactly on the same germ,
+\[
+  T(i,j)=T \quad\Longleftrightarrow\quad j=i,
+\]
+\(\operatorname{next}(i)\) has minimal positive clockwise turn from \(i\),
+and
+\[
+  \operatorname{next}(i)=i
+  \quad\Longleftrightarrow\quad
+  \text{\(i\) is the only element of \(\iota\)}.
+\]
+If \(i\) is the only germ, then
+\[
+  \Sigma_i=
+  B(p,\rho)\setminus
+  \bigl(\{p+t u_i:t>0\}\cup\{p\}\bigr).
+\]
+Otherwise there are real numbers \(c_i,s_i\), with \(s_i\ne0\) or \(c_i<0\),
+such that
+\[
+  u_{\operatorname{next}(i)}
+    =c_i u_i-s_i\operatorname{rot}_{90}(u_i).
+\]
+Writing
+\[
+  \Phi_i(x,y)=p+xu_i+y\operatorname{rot}_{90}(u_i),
+\]
+the sector \(\Sigma_i\) is
+\[
+ \begin{cases}
+ \Phi_i\{(x,y):x^2+y^2<(\rho/\|u_i\|)^2,\ y<0,\
+   c_i y+s_i x>0\}, & s_i>0,\\
+ \Phi_i\{(x,y):x^2+y^2<(\rho/\|u_i\|)^2,\
+   (y<0\text{ or }c_i y+s_i x>0)\}, & s_i<0,\\
+ \Phi_i\{(x,y):x^2+y^2<(\rho/\|u_i\|)^2,\ y<0\}, & s_i=0.
+ \end{cases}
+\]
+Each \(\Sigma_i\) is open and connected, is contained in \(B(p,\rho)\), and
+is disjoint from every positive ray \(\{p+t u_j:t>0\}\).  Finally, every
+point of \(B(p,\rho)\setminus\{p\}\) which lies on none of the positive rays
+\(\{p+t u_j:t>0\}\) belongs to at least one of the sectors \(\Sigma_i\).
+\end{helper}
+\begin{proof}
+For each nonzero vector \(u_i\), choose its polar angle
+\(\theta_i\in[0,2\pi)\) measured in the standard orientation of
+\(\mathbb R^2\).  The distinct-positive-ray hypothesis implies that the
+numbers \(\theta_i\) are pairwise distinct.  Indeed, two nonzero vectors have
+the same polar angle exactly when one is a positive scalar multiple of the
+other; the hypothesis then forces the corresponding indices to be equal.
+
+Define the clockwise angular distance from \(i\) to \(j\) by
+\[
+  T(i,j)=
+  \begin{cases}
+    2\pi, & j=i,\\
+    \theta_i-\theta_j, & j\ne i\text{ and }\theta_j<\theta_i,\\
+    \theta_i-\theta_j+2\pi, & j\ne i\text{ and }\theta_i<\theta_j .
+  \end{cases}
+\]
+Because the unequal angles are distinct, the two unequal cases put
+\(T(i,j)\) in the open interval \((0,2\pi)\).  Thus every turn is positive
+and at most the full turn \(2\pi\), and equality with \(2\pi\) occurs exactly
+when \(j=i\).
+
+If \(\iota\) has one element, set \(\operatorname{next}(i)=i\).  If it has
+more than one element, then for each fixed \(i\) the finite nonempty set
+\[
+  \{T(i,j): j\in\iota,\ j\ne i\}
+\]
+has a least element.  The index attaining it is unique: if two different
+indices \(j,k\ne i\) had the same positive clockwise distance from \(i\),
+then the defining formula above would give the same polar angle for
+\(u_j\) and \(u_k\), contradicting distinctness.  Define
+\(\operatorname{next}(i)\) to be this unique minimizer.  In the cyclic list of
+the angles ordered clockwise, this is precisely the next entry after
+\(\theta_i\); hence the map is the cyclic successor of a finite cycle and is
+a permutation.  The displayed minimality is its definition, and the successor
+fixes \(i\) exactly in the one-germ case.
+
+Now define the sectors.  In the one-germ case use the displayed slit disk.
+The node \(\noderef{PlanarSlitDiskEndpointConesAvoidRay}\), applied with
+base vector \(u_i\), gives that this slit disk is open and connected.  Its
+definition makes it contained in \(B(p,\rho)\), disjoint from the center
+\(p\), and disjoint from the unique positive ray.
+
+Assume next that there is more than one germ.  By
+\(\noderef{PlanarRot90Decomposition}\), the vector
+\(u_{\operatorname{next}(i)}\) has a unique expression in the ordered
+orthogonal frame
+\((u_i,\operatorname{rot}_{90}(u_i))\).  Write this expression as
+\[
+  u_{\operatorname{next}(i)}
+    =c_i u_i-s_i\operatorname{rot}_{90}(u_i).
+\]
+The frame is legitimate because \(u_i\ne0\), and the coefficient
+identification is justified by
+\(\noderef{PlanarRot90CoefficientUniqueness}\).  If \(s_i=0\) and
+\(c_i\ge0\), then \(c_i\ne0\), since
+\(u_{\operatorname{next}(i)}\ne0\); hence \(c_i>0\) and
+\(u_{\operatorname{next}(i)}\) lies on the same positive ray as \(u_i\),
+contradicting distinctness because \(\operatorname{next}(i)\ne i\) in the
+non-one-germ case.  Therefore \(s_i\ne0\) or \(c_i<0\).
+
+Use the displayed formula to define \(\Sigma_i\), according to the sign of
+\(s_i\).  We verify explicitly that these inequalities are the clockwise
+sector inequalities.  Work in the coordinate frame
+\[
+  (u_i,\operatorname{rot}_{90}(u_i)).
+\]
+By \(\noderef{PlanarRot90Orthogonal}\) and \(\noderef{PlanarRot90Norm}\), this
+is an orthogonal frame with both axes of length \(\|u_i\|\).  Therefore a
+point \(p+xu_i+y\operatorname{rot}_{90}(u_i)\) lies in \(B(p,\rho)\) exactly
+when
+\[
+  x^2+y^2<(\rho/\|u_i\|)^2.
+\]
+The initial ray \(p+\mathbb R_{>0}u_i\) is the positive \(x\)-axis, and the
+successor ray has coordinate vector \((c_i,-s_i)\).  Its supporting line is
+\[
+  c_i y+s_i x=0,
+\]
+because \(c_i(-s_i)+s_i c_i=0\).
+
+If \(s_i>0\), then the successor endpoint \((c_i,-s_i)\) is below the
+positive \(x\)-axis.  The open clockwise interval from the positive
+\(x\)-axis to this endpoint consists precisely of the points below the
+\(x\)-axis, \(y<0\), and on the same side of the successor line as the
+positive \(x\)-axis.  Since \(c_i\cdot0+s_i\cdot1=s_i>0\), this side is
+\(c_i y+s_i x>0\).  This gives the first displayed formula.
+
+If \(s_i<0\), then the successor endpoint \((c_i,-s_i)\) is above the
+\(x\)-axis.  The clockwise interval from the positive \(x\)-axis to that
+endpoint wraps through the entire lower half-plane and then continues in the
+upper half-plane until it reaches the successor line.  The part after the
+wrap is the side of the successor line opposite the positive \(x\)-axis;
+because \(s_i<0\), that side is \(c_i y+s_i x>0\).  Thus the clockwise
+interval is exactly
+\[
+  y<0\quad\text{or}\quad c_i y+s_i x>0,
+\]
+which gives the second formula.  If \(s_i=0\), then \(c_i<0\), so the
+successor ray is the negative \(x\)-axis and the clockwise interval is the
+open lower half-plane \(y<0\), giving the third formula.
+
+The node \(\noderef{PlanarClockwiseSweptTwoRayEndpointConesInSector}\) gives
+openness and connectedness for the swept sector just described.  The disk
+inequality gives \(\Sigma_i\subset B(p,\rho)\).  The strict inequalities also
+exclude the boundary rays: on the initial ray \(y=0\), so the formulas either
+require \(y<0\) or, in the wrapped case, fail the line inequality because
+\(s_i<0\); on the successor ray \((x,y)=t(c_i,-s_i)\) with \(t>0\), the line
+quantity \(c_i y+s_i x\) is \(0\), and the remaining strict inequalities do
+not put that boundary ray in the open sector.
+
+Let \(j\) be any index.  If \(j=i\) or
+\(j=\operatorname{next}(i)\), the preceding boundary-ray calculation already
+excludes the ray \(p+\mathbb R_{>0}u_j\).  Otherwise,
+\(\operatorname{next}(i)\) is the first germ after a positive clockwise turn
+from \(i\), so the polar angle of \(u_j\) is not strictly inside the
+clockwise interval from \(u_i\) to \(u_{\operatorname{next}(i)}\).  The
+coordinate sign analysis above identifies that open angular interval exactly
+with the sector inequalities.  Hence no point \(p+t u_j\), \(t>0\), can
+satisfy those inequalities.  This proves that every \(\Sigma_i\) is disjoint
+from every positive ray \(p+\mathbb R_{>0}u_j\).
+
+It remains to prove the covering statement.  Let
+\[
+  q\in B(p,\rho)\setminus\{p\}
+\]
+lie on none of the positive rays \(p+\mathbb R_{>0}u_j\).  If there is one
+germ, then \(q\) is in the ball, is not the center, and is not on the deleted
+ray, so it belongs to the slit sector.  If there is more than one germ, the
+finitely many distinct angles \(\theta_i\) divide the punctured plane into
+the open clockwise intervals between consecutive angles in their cyclic
+order.  The polar angle of \(q-p\) is not one of the boundary angles, because
+that would put \(q\) on one of the excluded positive rays.  Hence it lies in
+a unique open interval.  Let \(i\) be the boundary germ immediately preceding
+that interval in the clockwise order.  By construction of
+\(\operatorname{next}\), the other boundary is
+\(\operatorname{next}(i)\).  Write
+\[
+  q=p+xu_i+y\operatorname{rot}_{90}(u_i).
+\]
+The orthogonality and equal-norm facts cited above convert
+\(q\in B(p,\rho)\) into
+\[
+  x^2+y^2<(\rho/\|u_i\|)^2.
+\]
+The same sign-case analysis proves that the angular position of \(q-p\) in
+the open clockwise interval from \(u_i\) to
+\(u_{\operatorname{next}(i)}\) is equivalent to the remaining displayed
+inequalities defining \(\Sigma_i\).  Therefore \(q\in\Sigma_i\), which proves
+the punctured-disk coverage away from the boundary rays.
+\end{proof}

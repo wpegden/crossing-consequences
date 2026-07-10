@@ -91,6 +91,7 @@
 | FiniteAnchorListPolygonalScreening | proof | - | closed |
 | FiniteAuxiliaryFaceQuotient | proof | - | closed |
 | FiniteElementarySegmentCutParameterList | proof | Finite cut parameters on one elementary segment | closed |
+| FinitePlanarClockwiseSuccessorSectors | proof | - | open |
 | FinitePointLineAvoidance | proof | Finite point-line avoidance in an open set | closed |
 | FinitePolygonalPerturbation | proof | - | closed |
 | FinitePolygonalSet | definition | - | closed |
@@ -433,4 +434,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 392/428 closed
+**Summary:** 392/429 closed

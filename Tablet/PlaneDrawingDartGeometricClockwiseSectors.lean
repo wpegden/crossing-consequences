@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import Tablet.CrossingFreeEdgeInteriorDisjoint
 import Tablet.DartSuccessorFromLocalClockwiseNext
+import Tablet.FinitePlanarClockwiseSuccessorSectors
 import Tablet.OrdinaryDrawingSegmentDirectionsNotSamePositiveRay
 import Tablet.PlanarClockwiseSweptTwoRayEndpointConesInSector
 import Tablet.PlanarRot90Norm
@@ -69,4 +70,8 @@ lemma PlaneDrawingDartGeometricClockwiseSectors {V : Type*} [Fintype V]
                     (C.star.localDiskRadius d.toProd.2 / ‖base‖) ^ 2 ∧
                   z 1 < 0})) := by
 -- BODY
+  classical
+  -- The remaining construction instantiates
+  -- `FinitePlanarClockwiseSuccessorSectors` at each vertex using the local
+  -- disk/germ data from `PlaneDrawingDartVertexLocalDiskIdentity`.
   sorry
