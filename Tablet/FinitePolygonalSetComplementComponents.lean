@@ -1,4 +1,5 @@
 import Tablet.ComplementComponent
+import Tablet.ComplementComponentDisjointUnionRight
 import Tablet.ConnectedSubsetContainedInUniqueComplementComponent
 import Tablet.FinitePointComplementBaseCase
 import Tablet.FinitePolygonalSet
@@ -58,4 +59,10 @@ lemma FinitePolygonalSetComplementComponents (K : FinitePolygonalSet) :
   have finite_point_base_connected := finite_point_base_case.1
   have finite_point_base_component := finite_point_base_case.2.1
   have finite_point_base_unique := finite_point_base_case.2.2
+  have unchanged_old_component_step :
+      ∀ A B C : Set (EuclideanSpace ℝ (Fin 2)),
+        ComplementComponent A C → Disjoint C B →
+          ComplementComponent (A ∪ B) C := by
+    intro A B C hC hCB
+    exact ComplementComponentDisjointUnionRight A B C hC hCB
   sorry

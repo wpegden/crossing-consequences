@@ -1,0 +1,24 @@
+\begin{helper}
+Let \(A,B,C\subseteq\mathbb R^2\).  If \(C\) is a complement component of
+\(A\) and \(C\cap B=\varnothing\), then \(C\) is a complement component of
+\(A\cup B\).
+\end{helper}
+\begin{proof}
+Use the component convention of \(\noderef{ComplementComponent}\).  Since
+\(C\) is a complement component of \(A\), it is nonempty, connected, contained
+in \(A^c\), and maximal among connected subsets of \(A^c\) that contain it.
+
+The nonemptiness and connectedness of \(C\) are unchanged.  To see that
+\(C\subseteq (A\cup B)^c\), let \(x\in C\).  The containment \(C\subseteq A^c\)
+gives \(x\notin A\), while \(C\cap B=\varnothing\) gives \(x\notin B\).
+Hence \(x\notin A\cup B\).
+
+It remains to check maximality in the smaller complement.  Let \(D\) be a
+nonempty connected subset of \((A\cup B)^c\) with \(C\subseteq D\).  Then
+\(D\subseteq A^c\), because avoiding \(A\cup B\) in particular means avoiding
+\(A\).  Thus \(D\) is a nonempty connected subset of \(A^c\) containing
+\(C\).  The maximality clause for \(C\) as a complement component of \(A\)
+therefore gives \(D\subseteq C\).  This is exactly the maximality clause for
+\(C\) as a complement component of \(A\cup B\), so \(C\) is a complement
+component of \(A\cup B\).
+\end{proof}
