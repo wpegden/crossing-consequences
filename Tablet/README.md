@@ -199,7 +199,7 @@
 | PlaneDrawingDartCollarChoiceData | definition | - | closed |
 | PlaneDrawingDartCollarChoiceDataExists | proof | - | open |
 | PlaneDrawingDartFirstGermsForRadii | proof | - | closed |
-| PlaneDrawingDartGeometricClockwiseSectors | proof | - | open |
+| PlaneDrawingDartGeometricClockwiseSectors | proof | - | closed |
 | PlaneDrawingDartLocalGeometryDataExists | proof | - | closed |
 | PlaneDrawingDartSectorCompatibility | proof | - | closed |
 | PlaneDrawingDartSectorData | definition | - | closed |
@@ -441,4 +441,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 400/436 closed
+**Summary:** 401/436 closed
