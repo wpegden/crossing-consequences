@@ -149,6 +149,7 @@
 | FinitePolygonalSetOpenIntersectionPartition | proof | - | closed |
 | FiniteSortedRealCutListCoversUnitInterval | proof | - | closed |
 | FiniteSortedRealCutListEndpointEntries | proof | Endpoint entries of a sorted cut list | closed |
+| FiniteStraightLineComplexComplementComponents | proof | - | closed |
 | FiniteStraightLineComplexOneEdgeComplementComponents | proof | - | open |
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
@@ -448,4 +449,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 410/443 closed
+**Summary:** 411/444 closed

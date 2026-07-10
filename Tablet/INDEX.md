@@ -99,7 +99,7 @@
 | FinitePolygonalPerturbation | lemma | proof | closed | - | - | FinalVertexPolygonalScreening, FiniteAnchorListPolygonalScreening, FinitePointLineAvoidance, FinitePolygonalSet, LocalSubdivisionWindowControl, PolygonalPath, PolygonalPathInGeneralPosition, ScreenedVertexListPolygonalPath, SingleVertexPolygonalScreening, SingletonPathInGeneralPosition |
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
 | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo | helper | proof | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
-| FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ComplementComponentsFiniteHitFamily, ConnectedSubsetContainedInUniqueComplementComponent, FinitePointComplementBaseCase, FinitePolygonalSet, FinitePolygonalSetElementaryComplexExists, FiniteStraightLineComplexOneEdgeComplementComponents, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
+| FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ComplementComponentsFiniteHitFamily, ConnectedSubsetContainedInUniqueComplementComponent, FinitePointComplementBaseCase, FinitePolygonalSet, FinitePolygonalSetElementaryComplexExists, FiniteStraightLineComplexComplementComponents, FiniteStraightLineComplexOneEdgeComplementComponents, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | FinitePolygonalSetCyclicActualArcPieceOrderFacts | helper | proof | closed | - | - | FinitePolygonalSetCyclicActualNormalizedSourceCycle, FinitePolygonalSetCyclicActualStreamIntervalBlocks, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton |
 | FinitePolygonalSetCyclicActualNormalizedSourceCycle | helper | proof | closed | - | - | FinitePolygonalSetCyclicActualStreamEndpointContinuityBridge, FinitePolygonalSetCyclicGlobalPieceStreamEnumeration, FinitePolygonalSetCyclicGlobalSourceSeparation, FinitePolygonalSetCyclicSourceOccurrenceCollapse, FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences |
 | FinitePolygonalSetCyclicActualPieceCoverage | helper | proof | closed | - | - | FinitePolygonalSetCyclicActualNormalizedSourceCycle, FinitePolygonalSetCyclicActualStreamIntervalBlocks, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton, FiniteSortedRealCutListCoversUnitInterval |
@@ -147,6 +147,7 @@
 | FinitePolygonalSetOpenIntersectionPartition | helper | proof | closed | - | - | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces |
 | FiniteSortedRealCutListCoversUnitInterval | helper | proof | closed | - | - | FiniteSortedRealCutListEndpointEntries |
 | FiniteSortedRealCutListEndpointEntries | helper | proof | closed | - | Endpoint entries of a sorted cut list | Preamble |
+| FiniteStraightLineComplexComplementComponents | helper | proof | closed | - | - | FinitePointComplementBaseCase |
 | FiniteStraightLineComplexOneEdgeComplementComponents | helper | proof | open | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ComplementComponentsFiniteHitFamily, ConnectedSubsetContainedInUniqueComplementComponent, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | GeometricArcCarrierCompact | helper | proof | closed | - | Compact nonempty geometric edge carriers | GeometricArcDrawing |
 | GeometricArcCarrierEndpointOrInterior | helper | proof | closed | - | Carrier points are endpoints or relative-interior points | GeometricArcDrawing |
@@ -447,4 +448,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 443 nodes | **Closed:** 410 | **Open:** 33
+**Total:** 444 nodes | **Closed:** 411 | **Open:** 33

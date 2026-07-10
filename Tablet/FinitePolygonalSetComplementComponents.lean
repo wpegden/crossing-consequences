@@ -6,6 +6,7 @@ import Tablet.ConnectedSubsetContainedInUniqueComplementComponent
 import Tablet.FinitePointComplementBaseCase
 import Tablet.FinitePolygonalSetElementaryComplexExists
 import Tablet.FinitePolygonalSet
+import Tablet.FiniteStraightLineComplexComplementComponents
 import Tablet.FiniteStraightLineComplexOneEdgeComplementComponents
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.PositiveSeparation
@@ -99,5 +100,34 @@ lemma FinitePolygonalSetComplementComponents (K : FinitePolygonalSet) :
       Nonempty (FinitePolygonalSetElementaryComplex K) :=
     FinitePolygonalSetElementaryComplexExists K
   rcases elementary_complex_exists with ⟨elementary_complex⟩
+  have finite_elementary_complex_components :
+      ∃ comps : Finset (Set (EuclideanSpace ℝ (Fin 2))),
+        (∀ C ∈ comps,
+          ComplementComponent
+            ((elementary_complex.vertices :
+                Set (EuclideanSpace ℝ (Fin 2))) ∪
+              ⋃ e : {e // e ∈ elementary_complex.edges},
+                segment ℝ e.1.1 e.1.2) C) ∧
+          ∀ C : Set (EuclideanSpace ℝ (Fin 2)),
+            ComplementComponent
+              ((elementary_complex.vertices :
+                  Set (EuclideanSpace ℝ (Fin 2))) ∪
+                ⋃ e : {e // e ∈ elementary_complex.edges},
+                  segment ℝ e.1.1 e.1.2) C →
+              C ∈ comps :=
+    FiniteStraightLineComplexComplementComponents
+      elementary_complex.vertices elementary_complex.edges
+      elementary_complex.edge_source_mem
+      elementary_complex.edge_target_mem
+      elementary_complex.edge_nondegenerate
+      elementary_complex.no_vertex_in_edge_interior
+      elementary_complex.edge_open_interiors_disjoint
+      FiniteStraightLineComplexOneEdgeComplementComponents
+  have finite_carrier_components :
+      ∃ comps : Finset (Set (EuclideanSpace ℝ (Fin 2))),
+        (∀ C ∈ comps, ComplementComponent K.carrier C) ∧
+          ∀ C : Set (EuclideanSpace ℝ (Fin 2)),
+            ComplementComponent K.carrier C → C ∈ comps := by
+    simpa [elementary_complex.carrier_eq] using finite_elementary_complex_components
   have one_edge_update_step := FiniteStraightLineComplexOneEdgeComplementComponents
   sorry

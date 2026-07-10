@@ -1,0 +1,62 @@
+\begin{helper}
+Let \(V\) be a finite set of points in the plane and let \(E\) be a finite set
+of nondegenerate closed straight edges.  Suppose that both endpoints of every
+edge of \(E\) lie in \(V\), no vertex of \(V\) lies in the relative interior of
+an edge of \(E\), and distinct edge relative interiors are disjoint.  Assume
+also the following one-edge extension principle: whenever \(A\) is the carrier
+of a finite normalized straight-line complex with vertex set \(V_0\) and edge
+set \(E_0\), and \([a,b]\) is a nondegenerate edge with \(a,b\in V_0\) whose
+relative interior is disjoint from \(A\), finiteness of the complement
+components of \(A\) implies finiteness of the complement components of
+\(A\cup[a,b]\).  Put
+\[
+  A_E=V\cup\bigcup_{e\in E} e .
+\]
+Then the complement of \(A_E\) has only finitely many complement components:
+there is a finite set of sets whose members are complement components of
+\(A_E\), and every complement component of \(A_E\) belongs to that finite set.
+\end{helper}
+\begin{proof}
+We prove the claim by induction on the finite edge set \(E\).  For
+\(E=\varnothing\), the carrier is just \(V\).  By
+\(\noderef{FinitePointComplementBaseCase}\), \(\mathbb R^2\setminus V\) is
+itself the unique complement component of \(V\).  Hence the singleton list
+\(\{\mathbb R^2\setminus V\}\) is the required finite set of components.
+
+Assume the result has been proved for a finite set \(F\subseteq E\), and add
+one edge \(e=[a,b]\in E\setminus F\).  Let
+\[
+  A_F=V\cup\bigcup_{f\in F} f .
+\]
+The induction hypothesis gives a finite set containing every complement
+component of \(A_F\).  The endpoints \(a\) and \(b\) lie in \(V\), and
+\(a\ne b\) because the edge is nondegenerate.
+
+We check that the relative interior \(e^\circ\) is disjoint from \(A_F\).
+First, if \(x\in e^\circ\cap V\), then \(x\) is a vertex lying in the relative
+interior of the edge \(e\), contradicting the no-vertex-in-interior
+hypothesis.  Second, suppose \(x\in e^\circ\cap f\) for some old edge
+\(f\in F\).  If \(x\) is an endpoint of \(f\), then \(x\in V\), and the same
+no-vertex-in-interior contradiction applies.  If \(x\) is in the relative
+interior of \(f\), then \(x\) belongs to both \(e^\circ\) and \(f^\circ\).
+Since \(e\ne f\) and distinct edge relative interiors are disjoint, this is
+impossible.  Therefore \(e^\circ\cap A_F=\varnothing\).
+
+All hypotheses of the assumed one-edge extension principle are now satisfied
+for the old carrier \(A_F\), the old edge set \(F\), and the new edge
+\(e=[a,b]\).  That principle says that, if the complement of \(A_F\) has only
+finitely many complement components, then the complement of \(A_F\cup e\) has
+only finitely many complement components.  By the induction hypothesis, the
+premise holds, so the complement of \(A_F\cup e\) has only finitely many
+complement components.
+
+Finally,
+\[
+  A_F\cup e
+    = V\cup\bigcup_{f\in F} f\cup e
+    = V\cup\bigcup_{f\in F\cup\{e\}} f .
+\]
+Thus the induction step proves the desired statement for \(F\cup\{e\}\).  By
+finite induction over \(E\), the complement of \(A_E\) has finitely many
+complement components.
+\end{proof}
