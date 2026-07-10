@@ -15,6 +15,7 @@ import Tablet.OneEdgeMiddleRectangleEndpointBallOverlaps
 import Tablet.OneEdgeMiddleRectangleSidePieces
 import Tablet.OneEdgeOldComponentBookkeeping
 import Tablet.OpenConnectedComponentPolygonallyConnected
+import Tablet.PolygonalPathOrderedFirstHitPrefix
 import Tablet.PositiveSeparation
 
 open Classical
@@ -214,6 +215,19 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
     ⟨groupedLocalPieces, groupedLocalPieceOf, hgroupedLocalPiece_eq,
       hgroupedLocalPiece_mem, hgroupedLocalPiece_rep,
       hgroupedLocalPiece_data, hrawPiece_subset_groupedLocalPiece⟩
+  have hOrderedFirstHitPrefix :
+      ∀ (γ : PolygonalPath) (U : Set (EuclideanSpace ℝ (Fin 2))),
+        IsOpen U →
+          segment ℝ a b ⊆ U →
+            γ.source ∉ segment ℝ a b →
+              γ.target ∈ segment ℝ a b →
+                ∃ (y : EuclideanSpace ℝ (Fin 2))
+                  (P : Set (EuclideanSpace ℝ (Fin 2))),
+                  y ∈ γ.carrier ∧ y ∈ U ∧ y ∉ segment ℝ a b ∧
+                    IsConnected P ∧ γ.source ∈ P ∧ y ∈ P ∧
+                      P ⊆ γ.carrier ∩ (segment ℝ a b)ᶜ := by
+    intro γ U hU hsegU hsrc htgt
+    exact PolygonalPathOrderedFirstHitPrefix γ a b U hU hsegU hsrc htgt
   -- The remaining proof is the local finite hitting family inside
   -- `Csigma \ openSegment ℝ a b`; old components outside `Csigma`, refined
   -- endpoint sector decompositions, and the middle rectangular side pieces

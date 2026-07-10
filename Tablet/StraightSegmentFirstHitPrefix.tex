@@ -1,0 +1,43 @@
+\begin{helper}
+Let \([a,b]\) be a closed straight segment in \(\mathbb R^2\), let
+\(U\subseteq\mathbb R^2\) be open, and suppose \([a,b]\subseteq U\).  Let
+\([u,v]\) be another closed straight segment with \(u\notin [a,b]\), and
+suppose that \([u,v]\cap [a,b]\) is nonempty.  Then there is a point
+\(y\in [u,v]\cap U\setminus [a,b]\) such that the initial subsegment
+\([u,y]\) is connected, contains \(u\) and \(y\), and is contained in
+\([u,v]\setminus [a,b]\).
+\end{helper}
+\begin{proof}
+Put \(S=[a,b]\).  The set \(S\) is a compact closed convex subset of
+\(\mathbb R^2\).  Since \(S\subseteq U\) and \(U\) is open, compactness gives
+a number \(\varepsilon>0\) such that the open \(\varepsilon\)-neighborhood of
+\(S\) is contained in \(U\).
+
+Choose \(z\in [u,v]\cap S\).  Because \(u\notin S\) and \(S\) is closed and
+nonempty, the distance from \(u\) to \(S\) is positive.  Let
+\[
+  0<\delta<\min\{\varepsilon,\operatorname{dist}(u,S)\}.
+\]
+On the segment \([u,z]\), the function
+\[
+  t\mapsto \operatorname{dist}((1-t)u+tz,S)
+\]
+is continuous, has value \(\operatorname{dist}(u,S)>\delta\) at \(t=0\), and
+has value \(0<\delta\) at \(t=1\).  The intermediate value theorem therefore
+gives \(t\in[0,1]\) such that, for \(y=(1-t)u+tz\),
+\(\operatorname{dist}(y,S)=\delta\).
+
+Since \(\delta<\varepsilon\), the point \(y\) lies in the
+\(\varepsilon\)-neighborhood of \(S\), hence in \(U\).  Since
+\(\delta>0\), the point \(y\) is not in \(S\).  Also \(y\in [u,z]\subseteq
+[u,v]\), because \(z\in [u,v]\) and \([u,v]\) is convex.
+
+It remains to see that \([u,y]\) avoids \(S\).  Suppose, to the contrary, that
+some \(w\in [u,y]\) also lies in \(S\).  The points are ordered on the same
+line as \(u,w,y,z\): \(w\) lies between \(u\) and \(y\), and \(y\) lies
+between \(u\) and \(z\); hence \(y\) lies between \(w\) and \(z\).  Since
+\(w,z\in S\) and \(S\) is convex, this would force \(y\in S\), contradicting
+\(\operatorname{dist}(y,S)=\delta>0\).  Thus \([u,y]\subseteq [u,v]\setminus
+S\).  Finally, \([u,y]\) is connected because it is a convex segment, and it
+contains both of its endpoints \(u\) and \(y\).
+\end{proof}

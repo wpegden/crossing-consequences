@@ -328,6 +328,7 @@
 | PolygonalPathInGeneralPosition | definition | - | closed |
 | PolygonalPathIntersectionMultiplicity | definition | - | closed |
 | PolygonalPathMultiplicityCyclicPresentation | proof | - | closed |
+| PolygonalPathOrderedFirstHitPrefix | proof | - | closed |
 | PolygonalPathSegment | proof | - | closed |
 | PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | open |
 | PolygonalReplacementBoundaryPointData | definition | - | closed |
@@ -419,6 +420,7 @@
 | SingleVertexPolygonalScreening | proof | Single moving-vertex screening | closed |
 | SingletonPathInGeneralPosition | proof | - | closed |
 | StraightSegmentEndpointSphereBranch | proof | Endpoint sphere cut of a straight segment | closed |
+| StraightSegmentFirstHitPrefix | proof | - | closed |
 | StraightSegmentInteriorSphereBranch | proof | Interior sphere cut of a straight segment | closed |
 | StraightSegmentPolygonalArc | proof | A nondegenerate segment is a polygonal arc | closed |
 | SumFaceDegrees | proof | - | closed |
@@ -461,4 +463,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 423/456 closed
+**Summary:** 425/458 closed

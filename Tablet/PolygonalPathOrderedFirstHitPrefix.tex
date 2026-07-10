@@ -1,0 +1,74 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal path in the sense of
+\(\noderef{PolygonalPath}\).  Let \([a,b]\) be a closed straight segment, and
+let \(U\subseteq\mathbb R^2\) be open with \([a,b]\subseteq U\).  If
+\(\gamma.source\notin [a,b]\) and \(\gamma.target\in [a,b]\), then there are
+a point \(y\) and a set \(P\) such that
+\[
+  y\in \gamma.carrier\cap U\setminus [a,b],
+\]
+\[
+  P \text{ is connected},\qquad
+  \gamma.source\in P,\qquad y\in P,
+\]
+and
+\[
+  P\subseteq \gamma.carrier\setminus [a,b].
+\]
+\end{helper}
+\begin{proof}
+Write the ordered vertex list of \(\gamma\) as
+\[
+  x_0,x_1,\ldots,x_m,
+\]
+with \(x_0=\gamma.source\) and \(x_m=\gamma.target\), as provided by
+\(\noderef{PolygonalPath}\).  We prove the claim by induction on this ordered
+list.
+
+The list cannot have length \(1\).  If it did, the source and target would be
+the same point, contradicting the simultaneous assumptions
+\(\gamma.source\notin [a,b]\) and \(\gamma.target\in [a,b]\).
+
+Assume therefore that the list starts \(x_0,x_1,\ldots,x_m\) with \(m\ge 1\).
+First suppose the first path segment \([x_0,x_1]\) meets \([a,b]\).  Since
+\(x_0\notin [a,b]\) and \([a,b]\subseteq U\), the straight-segment lemma
+\(\noderef{StraightSegmentFirstHitPrefix}\) gives a point
+\(y\in [x_0,x_1]\cap U\setminus [a,b]\) such that the initial segment
+\([x_0,y]\) is connected, contains \(x_0\) and \(y\), and is contained in
+\([x_0,x_1]\setminus [a,b]\).  The carrier identity in
+\(\noderef{PolygonalPath}\) includes every consecutive segment of the ordered
+vertex list, so \([x_0,y]\subseteq\gamma.carrier\) and
+\(y\in\gamma.carrier\).  Taking \(P=[x_0,y]\) proves the claim in this case.
+
+It remains to handle the case in which \([x_0,x_1]\cap [a,b]=\varnothing\).
+Then \(x_1\notin [a,b]\), because \(x_1\in[x_0,x_1]\).  Apply the induction
+hypothesis to the tail polygonal path represented by
+\[
+  x_1,x_2,\ldots,x_m .
+\]
+Its source is \(x_1\), its target is still \(x_m=\gamma.target\), the source
+is outside \([a,b]\), and the target is in \([a,b]\).  Hence there are a
+point \(y\) and a connected set \(P_{\mathrm{tail}}\) such that
+\[
+  y\in U\setminus [a,b],\qquad
+  x_1,y\in P_{\mathrm{tail}},\qquad
+  P_{\mathrm{tail}}\subseteq
+    \bigl(\{x_1,x_m\}\cup\bigcup_{i=1}^{m-1}[x_i,x_{i+1}]\bigr)\setminus
+    [a,b].
+\]
+This tail carrier is a subset of \(\gamma.carrier\), again by the carrier
+identity in \(\noderef{PolygonalPath}\).  Since the first segment is disjoint
+from \([a,b]\), the set
+\[
+  P=[x_0,x_1]\cup P_{\mathrm{tail}}
+\]
+is contained in \(\gamma.carrier\setminus [a,b]\).  It contains
+\(\gamma.source=x_0\), and it contains \(y\).  It is connected because
+\([x_0,x_1]\) is connected, \(P_{\mathrm{tail}}\) is connected, and the two
+sets meet at the common point \(x_1\).  Thus this \(P\) and the same \(y\)
+also satisfy the required conclusions.
+
+The induction is finite because the vertex list is finite.  These two cases
+therefore cover every ordered polygonal path from a point outside \([a,b]\) to
+a point on \([a,b]\).
+\end{proof}
