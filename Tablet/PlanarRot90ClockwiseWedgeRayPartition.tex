@@ -1,0 +1,236 @@
+\begin{helper}
+Let \(\iota\) be a nonempty finite set of nonzero rays based at a point
+\(p\in\mathbb R^2\), represented by vectors \(u_i\), and let
+\(\rho>0\).  Assume distinct indices determine distinct positive rays.
+Assume also that each \(u_i\) is a positive multiple of the unit vector with
+normalized angle \(\theta_i\in[0,2\pi)\), that the angles \(\theta_i\) are
+injective, and that a permutation \(\operatorname{next}\) and turn function
+\(T(i,j)\) have the following finite cyclic-order properties:
+\[
+  T(i,j)=
+  \begin{cases}
+    2\pi, & j=i,\\
+    \theta_i-\theta_j, & j\ne i\text{ and }\theta_j<\theta_i,\\
+    \theta_i-\theta_j+2\pi, & j\ne i\text{ and }\theta_i<\theta_j,
+  \end{cases}
+\]
+\(\operatorname{next}(i)=i\) if and only if \(i\) is the only index, every
+open clockwise interval from \(i\) to \(\operatorname{next}(i)\) contains no
+listed angle, and every normalized angle not among the listed angles lies in
+one of those open intervals.  Concretely, for
+\(\alpha\in[0,2\pi)\), write
+\[
+  \tau_i(\alpha)=
+  \begin{cases}
+    2\pi, & \alpha=\theta_i,\\
+    \theta_i-\alpha, & \alpha<\theta_i,\\
+    \theta_i-\alpha+2\pi, & \theta_i<\alpha.
+  \end{cases}
+\]
+The interval assumptions mean that
+\[
+  0<\tau_i(\alpha)<T(i,\operatorname{next}(i))
+\]
+forces \(\alpha\ne\theta_j\) for every \(j\), and that every
+\(\alpha\in[0,2\pi)\) not equal to any \(\theta_j\) satisfies this strict
+double inequality for at least one \(i\).
+
+Then there are sectors \(\Sigma_i\subset\mathbb R^2\) with the following
+properties.  If \(\operatorname{next}(i)=i\), then
+\[
+  \Sigma_i
+  =B(p,\rho)\setminus
+    \bigl(\{p+t u_i:t>0\}\cup\{p\}\bigr).
+\]
+If \(\operatorname{next}(i)\ne i\), then there are real numbers \(c_i,s_i\),
+with \(s_i\ne0\) or \(c_i<0\), such that
+\[
+  u_{\operatorname{next}(i)}
+   =c_i u_i-s_i\operatorname{rot}_{90}(u_i).
+\]
+Writing
+\[
+  \Phi_i(x,y)=p+xu_i+y\operatorname{rot}_{90}(u_i),
+\]
+the sector is
+\[
+ \begin{cases}
+ \Phi_i\{(x,y):x^2+y^2<(\rho/\|u_i\|)^2,\ y<0,\
+   c_i y+s_i x>0\}, & s_i>0,\\
+ \Phi_i\{(x,y):x^2+y^2<(\rho/\|u_i\|)^2,\
+   (y<0\text{ or }c_i y+s_i x>0)\}, & s_i<0,\\
+ \Phi_i\{(x,y):x^2+y^2<(\rho/\|u_i\|)^2,\ y<0\}, & s_i=0.
+ \end{cases}
+\]
+Every \(\Sigma_i\) is open and connected, lies in \(B(p,\rho)\), and is
+disjoint from every positive ray \(\{p+t u_j:t>0\}\).  Finally, every point
+of \(B(p,\rho)\setminus\{p\}\) that lies on none of the positive rays belongs
+to at least one \(\Sigma_i\).
+\end{helper}
+\begin{proof}
+First suppose \(\operatorname{next}(i)=i\).  By hypothesis, \(i\) is then the
+only index.  Define \(\Sigma_i\) to be the displayed punctured slit disk.
+The node \(\noderef{PlanarSlitDiskEndpointConesAvoidRay}\), applied to the
+nonzero vector \(u_i\), gives that this set is open and connected.  Its
+definition gives containment in \(B(p,\rho)\), exclusion of \(p\), and
+disjointness from the unique positive ray.  It also immediately gives the
+covering assertion in the one-ray case: a point of the ball which is neither
+\(p\) nor on the deleted ray is exactly a point of this slit disk.
+
+Now assume \(\operatorname{next}(i)\ne i\).  Since \(u_i\ne0\), the ordered
+frame
+\[
+  \bigl(u_i,\operatorname{rot}_{90}(u_i)\bigr)
+\]
+spans the plane.  By \(\noderef{PlanarRot90Decomposition}\) there are
+coefficients \(c_i\) and \(-s_i\) with
+\[
+  u_{\operatorname{next}(i)}
+  =c_i u_i-s_i\operatorname{rot}_{90}(u_i),
+\]
+and \(\noderef{PlanarRot90CoefficientUniqueness}\) makes these coefficients
+unique.  If \(s_i=0\) and \(c_i\ge0\), then \(c_i\ne0\), because
+\(u_{\operatorname{next}(i)}\ne0\), so \(c_i>0\) and
+\(u_{\operatorname{next}(i)}\) is a positive multiple of \(u_i\).  The
+distinct-positive-ray hypothesis would force
+\(\operatorname{next}(i)=i\), contrary to the present case.  Hence
+\(s_i\ne0\) or \(c_i<0\).
+
+Define \(\Sigma_i\) by the displayed sign formula.  The metric disk
+condition is the correct condition in these coordinates: by
+\(\noderef{PlanarRot90Orthogonal}\) and \(\noderef{PlanarRot90Norm}\), the
+two frame vectors are orthogonal and have the same norm, so
+\[
+  \|\Phi_i(x,y)-p\|^2=(x^2+y^2)\|u_i\|^2.
+\]
+Thus \(x^2+y^2<(\rho/\|u_i\|)^2\) is equivalent to
+\(\Phi_i(x,y)\in B(p,\rho)\).
+
+The remaining inequalities describe exactly the open clockwise gap from the
+ray \(u_i\) to the ray \(u_{\operatorname{next}(i)}\).  In the
+\((u_i,\operatorname{rot}_{90}(u_i))\)-coordinates, the initial ray is the
+positive \(x\)-axis and the successor ray has direction \((c_i,-s_i)\).  For
+a nonzero coordinate vector \(z=(x,y)\), let \(\varphi(z)\in(-\pi,\pi]\) be
+its ordinary polar angle, and let \(\beta(z)\in(0,2\pi]\) be the clockwise
+turn from the positive \(x\)-axis to \(z\): if \(\varphi(z)<0\), then
+\(\beta(z)=-\varphi(z)\); if \(\varphi(z)>0\), then
+\(\beta(z)=2\pi-\varphi(z)\); and the positive \(x\)-axis itself has turn
+\(2\pi\).  Thus \(z\) is in the open clockwise gap from the initial ray to
+the successor ray exactly when
+\[
+  0<\beta(z)<\beta(c_i,-s_i).
+\]
+
+The line through the successor ray is
+\[
+  c_i y+s_i x=0.
+\]
+Indeed, for \(z=(x,y)\) the determinant of the two coordinate vectors
+\((c_i,-s_i)\) and \(z\) is
+\[
+  \det\begin{pmatrix}c_i&x\\ -s_i&y\end{pmatrix}
+  =c_i y+s_i x.
+\]
+If \((c_i,-s_i)=R(\cos\varphi_0,\sin\varphi_0)\) and
+\(z=r(\cos\varphi,\sin\varphi)\), with \(R,r>0\), then this determinant is
+\[
+  Rr\sin(\varphi-\varphi_0).
+\]
+Consequently its sign records on which side of the successor line the vector
+\(z\) lies.
+
+If \(s_i>0\), then the successor coordinate \((c_i,-s_i)\) lies below the
+\(x\)-axis, so \(\varphi_0\in(-\pi,0)\) and
+\(\beta(c_i,-s_i)=-\varphi_0\).  The inequality
+\[
+  0<\beta(z)<-\varphi_0
+\]
+is equivalent to
+\[
+  \varphi_0<\varphi(z)<0.
+\]
+The condition \(\varphi(z)<0\) is exactly \(y<0\), away from the boundary
+rays.  Since \(\varphi(z)-\varphi_0\in(0,\pi)\) in this range, the
+determinant formula above says that
+\(\varphi_0<\varphi(z)\) is exactly \(c_i y+s_i x>0\).  Hence the open
+clockwise gap is precisely
+\[
+  y<0,\qquad c_i y+s_i x>0.
+\]
+
+If \(s_i<0\), then the successor coordinate lies above the \(x\)-axis, so
+\(\varphi_0\in(0,\pi)\) and
+\(\beta(c_i,-s_i)=2\pi-\varphi_0\).  A vector has
+\[
+  0<\beta(z)<2\pi-\varphi_0
+\]
+in exactly two cases.  Either \(\varphi(z)<0\), which is the lower
+half-plane \(y<0\), or \(\varphi(z)>\varphi_0\), the upper-half-plane part
+after the wrap but before reaching the successor boundary.  In the latter
+case \(0<\varphi(z)-\varphi_0<\pi\), so the determinant is positive, i.e.
+\(c_i y+s_i x>0\).  Conversely, if \(y\ge0\) and
+\(c_i y+s_i x>0\), then \(\varphi(z)\ge0\) and the same determinant
+calculation forces \(\varphi(z)>\varphi_0\).  Thus the gap is exactly
+\[
+  y<0\quad\text{or}\quad c_i y+s_i x>0.
+\]
+
+If \(s_i=0\), then \(c_i<0\), so the successor ray is the negative
+\(x\)-axis.  Its clockwise turn is \(\pi\), and
+\[
+  0<\beta(z)<\pi
+\]
+is equivalent to \(\varphi(z)<0\), namely to \(y<0\).  This gives the third
+displayed sign model.
+
+The node \(\noderef{PlanarClockwiseSweptTwoRayEndpointConesInSector}\) gives
+openness and connectedness for precisely these three swept-sector sign
+models.  The disk inequality gives \(\Sigma_i\subset B(p,\rho)\).
+
+We next prove disjointness from every positive ray.  The boundary rays are
+excluded by strictness: on the initial ray \(y=0\), and on the successor ray
+\((x,y)=t(c_i,-s_i)\), the line quantity \(c_i y+s_i x\) is zero.  Hence
+neither boundary ray satisfies the open sector inequalities.  Let \(j\) be
+any other index.  Because \(u_j\) is a positive multiple of the unit vector
+of normalized angle \(\theta_j\), the coordinate vector of \(u_j\) in the
+\((u_i,\operatorname{rot}_{90}(u_i))\)-frame has clockwise turn
+\(\tau_i(\theta_j)=T(i,j)\).  If a point \(p+t u_j\), \(t>0\), lay in
+\(\Sigma_i\), then the same coordinate vector, scaled by the positive number
+\(t\), would satisfy the sector inequalities.  Positive scaling does not
+change its coordinate angle, so the sign-case equivalence just proved would
+give
+\[
+  0<\tau_i(\theta_j)<T(i,\operatorname{next}(i)).
+\]
+The assumed open-interval emptiness, applied with
+\(\alpha=\theta_j\), says that no listed angle equals \(\theta_j\), a
+contradiction.  Therefore no positive ray
+\(p+\mathbb R_{>0}u_j\) meets \(\Sigma_i\).
+
+Finally let \(q\in B(p,\rho)\setminus\{p\}\) lie on none of the positive
+rays.  Choose the normalized polar angle \(\alpha\in[0,2\pi)\) of
+the nonzero vector \(q-p\).  If \(\alpha=\theta_j\) for some \(j\), then
+the positive-multiple representation of \(u_j\) and the polar representation
+of \(q-p\) put \(q\) on the positive ray from \(p\) in direction \(u_j\),
+contrary to hypothesis.  Hence \(\alpha\) is not one of the listed angles.
+By the assumed interval-covering property, there is an index \(i\) such that
+\[
+  0<\tau_i(\alpha)<T(i,\operatorname{next}(i)).
+\]
+If \(\operatorname{next}(i)=i\), then this is the one-ray case and
+\(q\in\Sigma_i\) by the slit-disk definition.  Otherwise, write
+\[
+  q=p+xu_i+y\operatorname{rot}_{90}(u_i)
+\]
+using \(\noderef{PlanarRot90Decomposition}\).  The norm computation above
+gives the disk inequality from \(q\in B(p,\rho)\).  Since \(u_i\) has
+normalized angle \(\theta_i\), the coordinate vector \((x,y)\) has clockwise
+turn \(\tau_i(\alpha)\).  The sign-case equivalence proved above therefore
+identifies the angular condition
+\[
+  0<\tau_i(\alpha)<T(i,\operatorname{next}(i))
+\]
+with the remaining defining inequalities of \(\Sigma_i\).  Thus
+\(q\in\Sigma_i\).  This proves the covering of the punctured ball away from
+the finite positive rays.
+\end{proof}

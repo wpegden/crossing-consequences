@@ -1,0 +1,113 @@
+\begin{helper}
+Let \(\iota\) be a nonempty finite set, and let
+\(\theta_i\in[0,2\pi)\) be an injective assignment of normalized angles to
+the elements of \(\iota\).  For an angle \(\alpha\in[0,2\pi)\), write
+\[
+  \tau_i(\alpha)=
+  \begin{cases}
+    2\pi, & \alpha=\theta_i,\\
+    \theta_i-\alpha, & \alpha<\theta_i,\\
+    \theta_i-\alpha+2\pi, & \theta_i<\alpha.
+  \end{cases}
+\]
+Then there is a permutation \(\operatorname{next}\) of \(\iota\) and a
+clockwise turn function \(T(i,j)\) such that
+\[
+  T(i,j)=\tau_i(\theta_j).
+\]
+Every \(T(i,j)\) is positive and at most \(2\pi\), and
+\[
+  T(i,j)=2\pi \quad\Longleftrightarrow\quad j=i.
+\]
+The element \(\operatorname{next}(i)\) has minimal positive clockwise turn
+from \(i\); more precisely, if \(j\ne i\), then
+\[
+  T(i,\operatorname{next}(i))\le T(i,j),
+\]
+and if also \(j\ne\operatorname{next}(i)\), then the inequality is strict.
+Moreover
+\[
+  \operatorname{next}(i)=i
+  \quad\Longleftrightarrow\quad
+  \text{\(i\) is the only element of \(\iota\)}.
+\]
+The open interval facts are also part of the conclusion: if
+\[
+  0<\tau_i(\alpha)<T(i,\operatorname{next}(i)),
+\]
+then no listed angle equals \(\alpha\); conversely, every
+\(\alpha\in[0,2\pi)\) which is not one of the listed angles lies in one of
+these open clockwise intervals, i.e. for some \(i\),
+\[
+  0<\tau_i(\alpha)<T(i,\operatorname{next}(i)).
+\]
+\end{helper}
+\begin{proof}
+List the finite set \(\iota\) in increasing order of the injective angle
+function:
+\[
+  i_0,i_1,\ldots,i_{m-1},
+  \qquad
+  0\le\theta_{i_0}<\theta_{i_1}<\cdots<\theta_{i_{m-1}}<2\pi .
+\]
+Here \(m\ge1\), since \(\iota\) is nonempty.  Define
+\(\operatorname{next}(i_k)=i_{k-1}\) for \(k>0\), and
+\(\operatorname{next}(i_0)=i_{m-1}\).  This is subtraction by one modulo the
+cyclic list, hence it is a permutation.  If \(m=1\), it fixes the unique
+element.  If \(m>1\), subtraction by one modulo \(m\) fixes no index.
+Therefore \(\operatorname{next}(i)=i\) exactly in the one-element case.
+
+Define \(T(i,j)=\tau_i(\theta_j)\).  If \(j=i\), then \(T(i,j)=2\pi\).  If
+\(j\ne i\), then injectivity gives \(\theta_j\ne\theta_i\).  In the case
+\(\theta_j<\theta_i\), the turn is \(\theta_i-\theta_j\), which is positive
+and less than \(2\pi\).  In the case \(\theta_i<\theta_j\), the turn is
+\(\theta_i-\theta_j+2\pi\), which is positive because
+\(\theta_j-\theta_i<2\pi\), and is less than \(2\pi\).  Hence all turns are
+in \((0,2\pi]\), with equality \(2\pi\) only for \(j=i\).
+
+For a fixed \(i_k\), the turns to the other listed angles are exactly the
+clockwise circular distances from \(\theta_{i_k}\) to the other entries in
+the sorted cyclic list.  Clockwise motion decreases the normalized angle,
+wrapping from \(0\) to angles just below \(2\pi\).  Hence, if \(k>0\), the
+first clockwise angle encountered is \(\theta_{i_{k-1}}\), and if \(k=0\),
+the first clockwise angle encountered after wrapping is
+\(\theta_{i_{m-1}}\).  This is precisely
+\(\theta_{\operatorname{next}(i_k)}\).  Therefore its turn is minimal among
+all non-self turns.  Because the listed angles are strictly ordered, no
+different non-self element has the same clockwise distance from \(i\).  This
+proves both the weak minimality and the strict inequality for every
+\(j\ne i,\operatorname{next}(i)\).
+
+Now fix \(i\) and an angle \(\alpha\in[0,2\pi)\) satisfying
+\[
+  0<\tau_i(\alpha)<T(i,\operatorname{next}(i)).
+\]
+If some listed angle \(\theta_j\) equalled \(\alpha\), then
+\(T(i,j)=\tau_i(\alpha)\).  If \(j=i\), this turn would be \(2\pi\), not
+strictly smaller than \(T(i,\operatorname{next}(i))\le2\pi\).  If
+\(j\ne i\), minimality of \(\operatorname{next}(i)\) would give
+\[
+  T(i,\operatorname{next}(i))\le T(i,j)=\tau_i(\alpha),
+\]
+contradicting the strict upper bound.  Thus no listed angle equals
+\(\alpha\).
+
+Conversely, let \(\alpha\in[0,2\pi)\) be different from all listed angles.
+Insert \(\alpha\) into the strictly increasing circular list.  If it lies
+between two consecutive entries in the ordinary order,
+\[
+  \theta_{i_k}<\alpha<\theta_{i_{k+1}},
+\]
+then the clockwise interval containing \(\alpha\) starts at
+\(\theta_{i_{k+1}}\) and ends at \(\theta_{i_k}\), so
+\[
+  0<\tau_{i_{k+1}}(\alpha)<
+    T(i_{k+1},\operatorname{next}(i_{k+1})).
+\]
+If \(\alpha<\theta_{i_0}\), it lies in the wrapping interval from
+\(\theta_{i_0}\) clockwise to \(\theta_{i_{m-1}}\).  If
+\(\theta_{i_{m-1}}<\alpha\), it lies in the same wrapping interval after the
+turn has crossed \(0\).  In both wrapping subcases, the displayed strict
+inequality holds with \(i=i_0\).  These cases cover every non-listed
+\(\alpha\in[0,2\pi)\), proving the interval-covering assertion.
+\end{proof}

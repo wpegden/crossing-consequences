@@ -90,6 +90,7 @@
 | FinalVertexPolygonalScreening | proof | Final moving-vertex screening | closed |
 | FiniteAnchorListPolygonalScreening | proof | - | closed |
 | FiniteAuxiliaryFaceQuotient | proof | - | closed |
+| FiniteCyclicAngleSuccessor | proof | - | open |
 | FiniteElementarySegmentCutParameterList | proof | Finite cut parameters on one elementary segment | closed |
 | FinitePlanarClockwiseSuccessorSectors | proof | - | open |
 | FinitePointLineAvoidance | proof | Finite point-line avoidance in an open set | closed |
@@ -174,6 +175,7 @@
 | PlanarClockwiseTwoRayEndpointConesInSector | proof | - | closed |
 | PlanarEdgeBound | proof | - | open |
 | PlanarRot90 | definition | - | closed |
+| PlanarRot90ClockwiseWedgeRayPartition | proof | - | open |
 | PlanarRot90CoefficientUniqueness | proof | - | closed |
 | PlanarRot90ConeAvoidsFiniteRays | proof | - | closed |
 | PlanarRot90ConeAvoidsRay | proof | - | closed |
@@ -434,4 +436,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 392/429 closed
+**Summary:** 392/431 closed

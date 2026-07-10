@@ -1,5 +1,7 @@
 import Mathlib.Tactic
+import Tablet.FiniteCyclicAngleSuccessor
 import Tablet.PlanarClockwiseSweptTwoRayEndpointConesInSector
+import Tablet.PlanarRot90ClockwiseWedgeRayPartition
 import Tablet.PlanarRot90CoefficientUniqueness
 import Tablet.PlanarRot90Decomposition
 import Tablet.PlanarRot90Norm
@@ -72,4 +74,7 @@ lemma FinitePlanarClockwiseSuccessorSectors {ι : Type*} [Fintype ι] [Nonempty 
                 q ∉ {x | ∃ t : ℝ, 0 < t ∧ x = p + t • u i}) →
                 ∃ i : ι, q ∈ sector i) := by
 -- BODY
+  -- The proof now factors through `FiniteCyclicAngleSuccessor` for the real
+  -- first-after-clockwise successor and
+  -- `PlanarRot90ClockwiseWedgeRayPartition` for the analytic sector model.
   sorry
