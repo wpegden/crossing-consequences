@@ -1,0 +1,34 @@
+\begin{helper}
+Let \(V\) be a finite vertex set and \(E\) a finite family of old straight
+edges in the plane.  Fix a vertex \(p\in V\).  Assume that no vertex of \(V\)
+lies in the relative interior of any old edge of \(E\).  Then there is a
+radius \(\rho>0\) such that the open ball \(B(p,\rho)\) contains no vertex of
+\(V\) other than \(p\), and is disjoint from every old edge of \(E\) that is
+not incident with \(p\).
+\end{helper}
+\begin{proof}
+For every old edge \(e\in E\) which is not incident with \(p\), the point
+\(p\) is not on the closed segment \(e\).  Indeed, if \(p\) were one of the
+two endpoints, then \(e\) would be incident with \(p\); and if \(p\) were in
+the relative interior of \(e\), this would contradict the hypothesis that no
+vertex of \(V\) lies in an old edge interior.
+
+Thus the singleton \(\{p\}\) is compact, the closed segment \(e\) is compact,
+and these two compact sets are disjoint.  By
+\(\noderef{PositiveSeparation}\), for each nonincident old edge \(e\) there
+is a positive number \(\delta_e\) such that every point of \(e\) is at
+distance at least \(\delta_e\) from \(p\).  For every vertex
+\(v\in V\setminus\{p\}\), the number \(\delta_v=\operatorname{dist}(p,v)\) is
+positive.
+
+There are only finitely many such forbidden features: finitely many vertices
+of \(V\setminus\{p\}\) and finitely many old edges not incident with \(p\).
+Take the minimum of all the positive numbers just described, together with
+the auxiliary number \(1\), and let \(\rho\) be one half of this minimum.
+Then \(\rho>0\).  If \(v\in V\) and \(v\ne p\), then
+\(\rho<\operatorname{dist}(p,v)\), so \(v\notin B(p,\rho)\).  If \(e\) is a
+nonincident old edge and \(x\in e\), then
+\(\rho<\delta_e\le \operatorname{dist}(p,x)\), so \(x\notin B(p,\rho)\).
+Therefore \(B(p,\rho)\) misses all non-\(p\) vertices and all nonincident old
+edges, as claimed.
+\end{proof}

@@ -1,0 +1,57 @@
+\begin{helper}
+Let \(A\subseteq\mathbb R^2\) be written as
+\[
+  A=V\cup\bigcup_{e\in E} e
+\]
+for a finite vertex set \(V\) and a finite set \(E\) of nondegenerate closed
+straight edges.  Assume distinct old edge relative interiors are disjoint.
+Let \([p,q]\) be a nondegenerate new segment whose relative interior is
+disjoint from \(A\).
+
+At the endpoint \(p\), index the endpoint germs by one new germ in the
+direction \(q-p\), together with one old germ for each old edge of \(E\)
+incident with \(p\), directed from \(p\) toward its other endpoint.  Then all
+these germ vectors are nonzero, and no two distinct indexed germs determine
+the same positive ray from \(p\).
+\end{helper}
+\begin{proof}
+The new germ \(q-p\) is nonzero because \(p\ne q\).  If an old edge \(e\) is
+incident with \(p\), its old germ is the vector from \(p\) to the other
+endpoint of \(e\).  This vector is nonzero because \(e\) is nondegenerate.
+
+We next prove distinctness of positive rays.  First compare an old incident
+edge \(e\) with the new segment.  Suppose their endpoint germs determine the
+same positive ray.  Thus one germ is \(t\) times the other for some
+\(t>0\).  Choose
+\[
+  0<\varepsilon<\min(1,t),
+\]
+for instance \(\varepsilon=\min(1,t)/2\), and take the corresponding
+initial point
+\[
+  x=p+\varepsilon u
+\]
+on the shorter of the two parametrized germs.  The inequalities
+\(\varepsilon<1\) and \(\varepsilon<t\) ensure that, after converting
+parameters along the positive rescaling, the same point lies both in the
+relative interior of the new segment \([p,q]\) and on the old closed edge
+\(e\).  Since \(e\subseteq A\), this puts
+\(x\in [p,q]^\circ\cap A\), contradicting the hypothesis that the new
+relative interior is disjoint from \(A\).  Thus no old incident germ lies on
+the same positive ray as the new germ.
+
+Now compare two old incident edges \(e\) and \(f\).  If their germs lie on the
+same positive ray and the underlying old edges are distinct, write one germ as
+\(t\) times the other with \(t>0\), choose
+\(\varepsilon=\min(1,t)/2\), and use the same small-initial-point construction.
+It gives a point
+\[
+  x=p+\varepsilon u
+\]
+lying in the relative interior of both \(e\) and \(f\).  This contradicts the
+assumed disjointness of distinct old edge relative interiors.  Therefore two
+old incident germs with the same positive ray must come from the same old
+edge, hence from the same indexed germ.  Together with the new-old comparison
+above, this proves the asserted positive-ray injectivity for the complete
+finite endpoint-germ family.
+\end{proof}

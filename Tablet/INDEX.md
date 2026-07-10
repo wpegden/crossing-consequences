@@ -148,7 +148,7 @@
 | FiniteSortedRealCutListCoversUnitInterval | helper | proof | closed | - | - | FiniteSortedRealCutListEndpointEntries |
 | FiniteSortedRealCutListEndpointEntries | helper | proof | closed | - | Endpoint entries of a sorted cut list | Preamble |
 | FiniteStraightLineComplexComplementComponents | helper | proof | closed | - | - | FinitePointComplementBaseCase |
-| FiniteStraightLineComplexOneEdgeComplementComponents | helper | proof | open | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ComplementComponentsFiniteHitFamily, ConnectedSubsetContainedInUniqueComplementComponent, OneEdgeOldComponentBookkeeping, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
+| FiniteStraightLineComplexOneEdgeComplementComponents | helper | proof | open | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ComplementComponentsFiniteHitFamily, ConnectedSubsetContainedInUniqueComplementComponent, FinitePlanarClockwiseSuccessorSectors, OneEdgeEndpointGermPositiveRayDistinct, OneEdgeEndpointNonincidentFeatureSeparation, OneEdgeOldComponentBookkeeping, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | GeometricArcCarrierCompact | helper | proof | closed | - | Compact nonempty geometric edge carriers | GeometricArcDrawing |
 | GeometricArcCarrierEndpointOrInterior | helper | proof | closed | - | Carrier points are endpoints or relative-interior points | GeometricArcDrawing |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
@@ -168,6 +168,8 @@
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
 | LocalSubdivisionWindowControl | helper | proof | closed | - | - | PolygonalPath |
 | NoAdjacentMinimalDrawing | lemma | proof | open | - | - | BigonReroute, CrossingNumber, CrossingNumberAttained, OrdinaryPolygonalDrawing, TerminalSectorAccess |
+| OneEdgeEndpointGermPositiveRayDistinct | helper | proof | closed | - | - | Preamble |
+| OneEdgeEndpointNonincidentFeatureSeparation | helper | proof | closed | - | - | PositiveSeparation |
 | OneEdgeOldComponentBookkeeping | helper | proof | closed | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ConnectedSubsetContainedInUniqueComplementComponent |
 | OpenConnectedComponentPolygonallyConnected | lemma | proof | closed | - | - | ComplementComponent, ComponentSegmentInOpenBall, PolygonalPath, PolygonalPathConstant, PolygonalPathExtendSegment, PolygonalPathSegment, PolygonallyPathConnected |
 | OrdinaryDrawingImage | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
@@ -449,4 +451,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 445 nodes | **Closed:** 412 | **Open:** 33
+**Total:** 447 nodes | **Closed:** 414 | **Open:** 33

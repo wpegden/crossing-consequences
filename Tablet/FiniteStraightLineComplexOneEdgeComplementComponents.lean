@@ -3,6 +3,9 @@ import Tablet.ComplementComponentAbsorbsConnectedSubset
 import Tablet.ComplementComponentDisjointUnionRight
 import Tablet.ComplementComponentsFiniteHitFamily
 import Tablet.ConnectedSubsetContainedInUniqueComplementComponent
+import Tablet.FinitePlanarClockwiseSuccessorSectors
+import Tablet.OneEdgeEndpointGermPositiveRayDistinct
+import Tablet.OneEdgeEndpointNonincidentFeatureSeparation
 import Tablet.OneEdgeOldComponentBookkeeping
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.PositiveSeparation
@@ -60,6 +63,85 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
     exact Or.inl hbV
   rcases OneEdgeOldComponentBookkeeping A a b hab haA hbA hNewInteriorDisjoint with
     ⟨Csigma, hCsigma, hOpenSegment_Csigma, hUnique_Csigma, hOldComponentPersists⟩
+  rcases OneEdgeEndpointNonincidentFeatureSeparation V E a
+      hNoVertexInEdgeInterior haV with
+    ⟨ρa, hρa_pos, hρa_vertices, hρa_nonincident_edges⟩
+  have hEndpointA_germs :
+      let Incident :=
+        {e : {e // e ∈ E} // e.1.1 = a ∨ e.1.2 = a}
+      let u : Option Incident → EuclideanSpace ℝ (Fin 2) :=
+        fun i =>
+          match i with
+          | none => b - a
+          | some e =>
+              if e.1.1.1 = a then e.1.1.2 - a else e.1.1.1 - a
+      (∀ i : Option Incident, u i ≠ 0) ∧
+        (∀ {i j : Option Incident},
+          (∃ t : ℝ, 0 < t ∧ u j = t • u i) → i = j) :=
+    OneEdgeEndpointGermPositiveRayDistinct A V E a b hA hEdgeNondegenerate
+      hEdgeOpenInteriorsDisjoint hab hNewInteriorDisjoint
+  have hEndpointA_sectors := by
+    let Incident :=
+      {e : {e // e ∈ E} // e.1.1 = a ∨ e.1.2 = a}
+    let u : Option Incident → EuclideanSpace ℝ (Fin 2) :=
+      fun i =>
+        match i with
+        | none => b - a
+        | some e =>
+            if e.1.1.1 = a then e.1.1.2 - a else e.1.1.1 - a
+    have hgerms :
+        (∀ i : Option Incident, u i ≠ 0) ∧
+          (∀ {i j : Option Incident},
+            (∃ t : ℝ, 0 < t ∧ u j = t • u i) → i = j) := by
+      simpa [Incident, u] using hEndpointA_germs
+    exact
+      FinitePlanarClockwiseSuccessorSectors
+        (p := a) (ρ := ρa) (u := u)
+        (hρ := hρa_pos) (hu := hgerms.1)
+        (hposRayDistinct := by
+          intro i j hsame
+          exact hgerms.2 hsame)
+  have hNewInteriorDisjoint_symm : Disjoint (openSegment ℝ b a) A := by
+    simpa [openSegment_symm] using hNewInteriorDisjoint
+  rcases OneEdgeEndpointNonincidentFeatureSeparation V E b
+      hNoVertexInEdgeInterior hbV with
+    ⟨ρb, hρb_pos, hρb_vertices, hρb_nonincident_edges⟩
+  have hEndpointB_germs :
+      let Incident :=
+        {e : {e // e ∈ E} // e.1.1 = b ∨ e.1.2 = b}
+      let u : Option Incident → EuclideanSpace ℝ (Fin 2) :=
+        fun i =>
+          match i with
+          | none => a - b
+          | some e =>
+              if e.1.1.1 = b then e.1.1.2 - b else e.1.1.1 - b
+      (∀ i : Option Incident, u i ≠ 0) ∧
+        (∀ {i j : Option Incident},
+          (∃ t : ℝ, 0 < t ∧ u j = t • u i) → i = j) :=
+    OneEdgeEndpointGermPositiveRayDistinct A V E b a hA hEdgeNondegenerate
+      hEdgeOpenInteriorsDisjoint hab.symm hNewInteriorDisjoint_symm
+  have hEndpointB_sectors := by
+    let Incident :=
+      {e : {e // e ∈ E} // e.1.1 = b ∨ e.1.2 = b}
+    let u : Option Incident → EuclideanSpace ℝ (Fin 2) :=
+      fun i =>
+        match i with
+        | none => a - b
+        | some e =>
+            if e.1.1.1 = b then e.1.1.2 - b else e.1.1.1 - b
+    have hgerms :
+        (∀ i : Option Incident, u i ≠ 0) ∧
+          (∀ {i j : Option Incident},
+            (∃ t : ℝ, 0 < t ∧ u j = t • u i) → i = j) := by
+      simpa [Incident, u] using hEndpointB_germs
+    exact
+      FinitePlanarClockwiseSuccessorSectors
+        (p := b) (ρ := ρb) (u := u)
+        (hρ := hρb_pos) (hu := hgerms.1)
+        (hposRayDistinct := by
+          intro i j hsame
+          exact hgerms.2 hsame)
   -- The remaining proof is the local finite hitting family inside
-  -- `Csigma \ openSegment ℝ a b`; old components outside `Csigma` are now handled.
+  -- `Csigma \ openSegment ℝ a b`; old components outside `Csigma` and the
+  -- finite endpoint germ sector decompositions are now handled.
   sorry

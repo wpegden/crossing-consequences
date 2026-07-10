@@ -170,6 +170,8 @@
 | LinearCrossingInequality | proof | - | open |
 | LocalSubdivisionWindowControl | proof | - | closed |
 | NoAdjacentMinimalDrawing | proof | - | open |
+| OneEdgeEndpointGermPositiveRayDistinct | proof | - | closed |
+| OneEdgeEndpointNonincidentFeatureSeparation | proof | - | closed |
 | OneEdgeOldComponentBookkeeping | proof | - | closed |
 | OpenConnectedComponentPolygonallyConnected | proof | - | closed |
 | OrdinaryDrawingImage | definition | - | closed |
@@ -450,4 +452,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 412/445 closed
+**Summary:** 414/447 closed
