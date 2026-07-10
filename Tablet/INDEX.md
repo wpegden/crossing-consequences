@@ -180,7 +180,7 @@
 | PlanarRot90Orthogonal | helper | proof | closed | - | - | PlanarRot90 |
 | PlanarRot90SameSideConesDisjoint | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90ScalarSameSideConesDisjoint |
 | PlanarRot90ScalarSameSideConesDisjoint | helper | proof | closed | - | - | Preamble |
-| PlanarSlitDiskEndpointConesAvoidRay | helper | proof | open | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Norm, PlanarRot90Orthogonal |
+| PlanarSlitDiskEndpointConesAvoidRay | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90Norm, PlanarRot90Orthogonal |
 | PlaneDrawingDartArcData | definition | definition | closed | - | - | OrdinaryPolygonalDrawing, PolygonalArcReverse |
 | PlaneDrawingDartArcDataExists | lemma | proof | closed | - | - | OrdinaryPolygonalDrawing, PlaneDrawingDartArcData, PolygonalArc, PolygonalArcReverse |
 | PlaneDrawingDartArcEndpointAwaySeparation | lemma | proof | closed | - | - | OrdinaryDrawingImageWithoutEdge, OrdinaryPolygonalDrawing, PlaneDrawingDartArcData, PlaneDrawingSelectedEdgeAwayFromEndpointCompact, PolygonalArcCarrierCompact, PolygonalArcVertexMemCarrier, PositiveSeparation |
@@ -430,4 +430,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 426 nodes | **Closed:** 385 | **Open:** 41
+**Total:** 426 nodes | **Closed:** 386 | **Open:** 40

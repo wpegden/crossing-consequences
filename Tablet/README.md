@@ -182,7 +182,7 @@
 | PlanarRot90Orthogonal | proof | - | closed |
 | PlanarRot90SameSideConesDisjoint | proof | - | closed |
 | PlanarRot90ScalarSameSideConesDisjoint | proof | - | closed |
-| PlanarSlitDiskEndpointConesAvoidRay | proof | - | open |
+| PlanarSlitDiskEndpointConesAvoidRay | proof | - | closed |
 | PlaneDrawingDartArcData | definition | - | closed |
 | PlaneDrawingDartArcDataExists | proof | - | closed |
 | PlaneDrawingDartArcEndpointAwaySeparation | proof | - | closed |
@@ -431,4 +431,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 385/426 closed
+**Summary:** 386/426 closed
