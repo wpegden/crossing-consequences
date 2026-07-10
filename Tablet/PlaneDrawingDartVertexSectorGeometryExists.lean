@@ -12,6 +12,7 @@ import Tablet.PlaneDrawingDartVertexStarData
 import Tablet.PlaneDrawingDartVertexSectorGeometry
 import Tablet.PolygonalArc
 import Tablet.PolygonalArcCarrierCompact
+import Tablet.PolygonalArcReverse
 import Tablet.PositiveSeparation
 
 open Classical

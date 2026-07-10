@@ -187,14 +187,37 @@ by these sector models.  First consider the terminal endpoint of
 \[
   A.dartArc(\bar d)=\operatorname{PolygonalArcReverse}(\gamma_d).
 \]
-Thus the first segment of \(A.dartArc(\bar d)\) is the last segment of
-\(\gamma_d\) read from \(D(v)\) back toward the previous listed vertex of
-\(\gamma_d\).  By the normalized first-segment field of
-\(\noderef{PlaneDrawingDartVertexStarData}\), the stored direction
-\(b_d=u_{v,\bar d}\) is a positive scalar multiple of the terminal chart axis
-used in \(\noderef{PolygonalArcTerminalEndpointLeftCone}\).  Positive
-rescaling of the first chart axis only rescales the \(x,y\)-coordinates by a
-positive factor, so the inequalities
+By the definition of reversed polygonal arcs
+\(\noderef{PolygonalArcReverse}\), the vertex list of
+\(\operatorname{PolygonalArcReverse}(\gamma_d)\) is the reverse of the vertex
+list of \(\gamma_d\), and its source is \(\gamma_d.target\).  Since
+\(\noderef{PlaneDrawingDartArcData}\) also gives
+\(\gamma_d.target=D(v)\), the first segment vector of \(A.dartArc(\bar d)\)
+is therefore
+\[
+  \gamma_d.vertices[\gamma_d.vertices.length-2]-\gamma_d.target,
+\]
+namely the vector from \(D(v)\) to the previous listed vertex of
+\(\gamma_d\).  This is exactly the first chart axis in the terminal endpoint
+left cone \(\noderef{PolygonalArcTerminalEndpointLeftCone}\).  The normalized
+first-segment field of \(\noderef{PlaneDrawingDartVertexStarData}\), applied
+to the outgoing dart \(\bar d\) at \(v\), then gives
+\[
+  b_d=u_{v,\bar d}
+  =
+  \bigl\|
+    \gamma_d.vertices[\gamma_d.vertices.length-2]-\gamma_d.target
+  \bigr\|^{-1}
+  \bigl(
+    \gamma_d.vertices[\gamma_d.vertices.length-2]-\gamma_d.target
+  \bigr).
+\]
+The vector in parentheses is nonzero because
+\(\noderef{PolygonalArc}\) has no repeated listed vertices, so \(b_d\) is a
+positive scalar multiple of the terminal chart axis used in
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\).  Positive rescaling of
+the first chart axis only rescales the \(x,y\)-coordinates by a positive
+factor, so the inequalities
 \[
   0<x,\qquad x^2+y^2<(r/\|b_d\|)^2,\qquad -Kx<y<0
 \]
