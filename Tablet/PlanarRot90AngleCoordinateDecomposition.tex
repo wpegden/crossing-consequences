@@ -1,0 +1,36 @@
+\begin{helper}
+Let
+\[
+  e(t)=(\cos t,\sin t)\in\mathbb R^2.
+\]
+If \(r_b\ne0\), then the vector \(r_a e(\alpha)\) has coordinates in the
+ordered frame \((r_b e(\beta),\operatorname{rot}_{90}(r_b e(\beta)))\)
+given by
+\[
+  x={r_a\over r_b}\cos(\alpha-\beta),\qquad
+  y={r_a\over r_b}\sin(\alpha-\beta).
+\]
+That is,
+\[
+  r_a e(\alpha)
+  =x\,r_b e(\beta)+y\,\operatorname{rot}_{90}(r_b e(\beta)),
+\]
+and these two coordinates \(x,y\) are unique.
+\end{helper}
+\begin{proof}
+The rotation of \(e(\beta)\) is \((-\sin\beta,\cos\beta)\).  Expanding the
+right-hand side coordinatewise gives
+\[
+{r_a\over r_b}\cos(\alpha-\beta)\,r_b(\cos\beta,\sin\beta)
+ +{r_a\over r_b}\sin(\alpha-\beta)\,r_b(-\sin\beta,\cos\beta).
+\]
+Using the addition formulas for sine and cosine and
+\(\cos^2\beta+\sin^2\beta=1\), this simplifies to
+\((r_a\cos\alpha,r_a\sin\alpha)=r_a e(\alpha)\).
+
+The base vector \(r_b e(\beta)\) is nonzero because \(r_b\ne0\) and
+\(e(\beta)\) has squared norm \(1\).  Therefore
+\(\noderef{PlanarRot90CoefficientUniqueness}\) applies to the frame
+\((r_b e(\beta),\operatorname{rot}_{90}(r_b e(\beta)))\), giving uniqueness
+of the displayed coefficients.
+\end{proof}

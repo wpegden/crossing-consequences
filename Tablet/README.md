@@ -174,8 +174,13 @@
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | proof | - | closed |
 | PlanarClockwiseTwoRayEndpointConesInSector | proof | - | closed |
 | PlanarEdgeBound | proof | - | open |
+| PlanarNormalizedAngleRepresentation | proof | - | closed |
 | PlanarRot90 | definition | - | closed |
-| PlanarRot90ClockwiseWedgeRayPartition | proof | - | open |
+| PlanarRot90AngleCoordinateDecomposition | proof | - | closed |
+| PlanarRot90ClockwiseWedgeAngleCriterion | proof | - | closed |
+| PlanarRot90ClockwiseWedgeRayPartition | proof | - | closed |
+| PlanarRot90ClockwiseWedgeSignCriterion | proof | - | closed |
+| PlanarRot90ClockwiseWedgeTauTrig | proof | - | closed |
 | PlanarRot90CoefficientUniqueness | proof | - | closed |
 | PlanarRot90ConeAvoidsFiniteRays | proof | - | closed |
 | PlanarRot90ConeAvoidsRay | proof | - | closed |
@@ -436,4 +441,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 393/431 closed
+**Summary:** 399/436 closed

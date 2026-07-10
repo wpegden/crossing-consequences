@@ -1,0 +1,70 @@
+\begin{helper}
+Let \(e(t)=(\cos t,\sin t)\), let
+\(\beta,\nu,\alpha\in[0,2\pi)\) with \(\alpha\ne\beta\) and
+\(\nu\ne\beta\), and let \(r_b,r_\nu,r_\alpha>0\).  Put
+\[
+  b=r_b e(\beta),\qquad v=r_\nu e(\nu),\qquad w=r_\alpha e(\alpha).
+\]
+Suppose
+\[
+  w=x b+y\operatorname{rot}_{90}(b),\qquad
+  v=c b-s\operatorname{rot}_{90}(b).
+\]
+For \(t\ne\beta\), write
+\[
+  \tau(t)=
+  \begin{cases}
+    \beta-t, & t<\beta,\\
+    \beta-t+2\pi, & t>\beta.
+  \end{cases}
+\]
+Then the displayed wedge sign condition
+\[
+\begin{cases}
+y<0\text{ and }cy+sx>0, & s>0,\\
+y<0\text{ or }cy+sx>0, & s<0,\\
+y<0, & s=0,
+\end{cases}
+\]
+is equivalent to \(\tau(\alpha)<\tau(\nu)\).
+\end{helper}
+\begin{proof}
+By \(\noderef{PlanarRot90AngleCoordinateDecomposition}\), the coordinates of
+\(w\) in the frame \((b,\operatorname{rot}_{90}b)\) are
+\[
+  x={r_\alpha\over r_b}\cos(\alpha-\beta),\qquad
+  y={r_\alpha\over r_b}\sin(\alpha-\beta),
+\]
+and the coordinates of \(v\) are
+\[
+  c={r_\nu\over r_b}\cos(\nu-\beta),\qquad
+  -s={r_\nu\over r_b}\sin(\nu-\beta).
+\]
+The trigonometric identities of
+\(\noderef{PlanarRot90ClockwiseWedgeTauTrig}\) give
+\[
+  \sin(\alpha-\beta)=-\sin\tau(\alpha),\qquad
+  \sin(\nu-\beta)=-\sin\tau(\nu),
+\]
+and
+\[
+  \sin(\alpha-\nu)=\sin(\tau(\nu)-\tau(\alpha)).
+\]
+Thus \(y<0\) is equivalent to \(\sin\tau(\alpha)>0\), hence to
+\(\tau(\alpha)<\pi\), since \(0<\tau(\alpha)<2\pi\).  Also \(s\) has the
+same sign as \(\sin\tau(\nu)\).  Finally,
+\[
+  cy+sx
+  ={r_\nu r_\alpha\over r_b^2}\sin(\alpha-\nu)
+  ={r_\nu r_\alpha\over r_b^2}
+    \sin(\tau(\nu)-\tau(\alpha)),
+\]
+so \(cy+sx>0\) is equivalent to
+\(\sin(\tau(\nu)-\tau(\alpha))>0\).
+
+The numbers \(A=\tau(\alpha)\) and \(N=\tau(\nu)\) both lie in
+\((0,2\pi)\).  Substituting the preceding sign equivalences into
+\(\noderef{PlanarRot90ClockwiseWedgeSignCriterion}\) gives exactly that the
+three-case wedge condition is equivalent to \(A<N\), i.e.
+\(\tau(\alpha)<\tau(\nu)\).
+\end{proof}

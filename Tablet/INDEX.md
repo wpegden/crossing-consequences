@@ -172,8 +172,13 @@
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarClockwiseTwoRayEndpointConesInSector, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
 | PlanarClockwiseTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
 | PlanarEdgeBound | lemma | proof | open | - | - | ConnectedPlanarEdgeBound, OrdinaryPolygonalDrawing |
+| PlanarNormalizedAngleRepresentation | helper | proof | closed | - | - | Preamble |
 | PlanarRot90 | definition | definition | closed | - | - | Preamble |
-| PlanarRot90ClockwiseWedgeRayPartition | helper | proof | open | - | - | PlanarClockwiseSweptTwoRayEndpointConesInSector, PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90Norm, PlanarRot90Orthogonal, PlanarSlitDiskEndpointConesAvoidRay |
+| PlanarRot90AngleCoordinateDecomposition | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness |
+| PlanarRot90ClockwiseWedgeAngleCriterion | helper | proof | closed | - | - | PlanarRot90AngleCoordinateDecomposition, PlanarRot90ClockwiseWedgeSignCriterion, PlanarRot90ClockwiseWedgeTauTrig |
+| PlanarRot90ClockwiseWedgeRayPartition | helper | proof | closed | - | - | PlanarClockwiseSweptTwoRayEndpointConesInSector, PlanarNormalizedAngleRepresentation, PlanarRot90ClockwiseWedgeAngleCriterion, PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90Norm, PlanarRot90Orthogonal, PlanarSlitDiskEndpointConesAvoidRay |
+| PlanarRot90ClockwiseWedgeSignCriterion | helper | proof | closed | - | - | Preamble |
+| PlanarRot90ClockwiseWedgeTauTrig | helper | proof | closed | - | - | Preamble |
 | PlanarRot90CoefficientUniqueness | helper | proof | closed | - | - | PlanarRot90Norm, PlanarRot90Orthogonal |
 | PlanarRot90ConeAvoidsFiniteRays | helper | proof | closed | - | - | PlanarRot90ConeAvoidsRay |
 | PlanarRot90ConeAvoidsRay | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition |
@@ -435,4 +440,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 431 nodes | **Closed:** 393 | **Open:** 38
+**Total:** 436 nodes | **Closed:** 399 | **Open:** 37

@@ -1,0 +1,39 @@
+\begin{helper}
+Let \(A,N\in(0,2\pi)\).  Then the following three sign descriptions are
+equivalent to the single interval condition \(A<N\):
+\[
+\begin{cases}
+A<\pi\text{ and }\sin(N-A)>0, & \sin N>0,\\
+A<\pi\text{ or }\sin(N-A)>0, & \sin N<0,\\
+A<\pi, & \sin N=0.
+\end{cases}
+\]
+\end{helper}
+\begin{proof}
+For \(x\in(0,2\pi)\), \(\sin x>0\) is equivalent to \(x<\pi\), and
+\(\sin x<0\) is equivalent to \(\pi<x\).  Indeed, positivity on
+\((0,\pi)\) is the standard sine-sign theorem.  If \(x\in[\pi,2\pi)\), then
+either \(x=\pi\), where the sine is zero, or \(x-\!2\pi\in(-\pi,0)\), where
+the sine is negative and \(\sin(x-\!2\pi)=\sin x\).  The nonpositive case is
+similar.
+
+Also, for \(y\in(-\pi,\pi)\), \(\sin y>0\) is equivalent to \(y>0\): this is
+again the standard positive-sine theorem on \((0,\pi)\), together with the
+negative-sine theorem on \((-\pi,0)\).
+
+If \(\sin N>0\), then \(N<\pi\).  The displayed condition is
+\(A<\pi\) and \(\sin(N-A)>0\).  Since \(A<\pi\) and \(N<\pi\), the number
+\(N-A\) lies in \((-\pi,\pi)\), so the second preliminary fact changes
+\(\sin(N-A)>0\) exactly into \(N-A>0\), i.e. \(A<N\).  The converse is
+immediate because \(A<N<\pi\) and \(0<N-A<\pi\).
+
+If \(\sin N<0\), then \(\pi<N\).  When \(A<\pi\), automatically \(A<N\).  If
+\(\sin(N-A)>0\) and \(A\ge\pi\), then \(N-A\in(-\pi,\pi)\), hence
+\(N-A>0\), so \(A<N\).  Conversely, if \(A<N\), either \(A<\pi\), or
+\(A\ge\pi\), in which case \(0<N-A<\pi\) and therefore
+\(\sin(N-A)>0\).
+
+Finally, if \(\sin N=0\), the first preliminary fact and
+\(0<N<2\pi\) force \(N=\pi\).  The displayed condition is then exactly
+\(A<\pi\), which is \(A<N\).
+\end{proof}

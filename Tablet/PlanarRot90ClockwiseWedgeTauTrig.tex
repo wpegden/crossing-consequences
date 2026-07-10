@@ -1,0 +1,33 @@
+\begin{helper}
+Fix a base angle \(\beta\).  For any \(x\ne\beta\), write
+\[
+  \tau(x)=
+  \begin{cases}
+    \beta-x, & x<\beta,\\
+    \beta-x+2\pi, & x>\beta.
+  \end{cases}
+\]
+Then for \(\alpha\ne\beta\) and \(\nu\ne\beta\),
+\[
+ \sin(\alpha-\beta)=-\sin \tau(\alpha),\qquad
+ \cos(\alpha-\beta)=\cos \tau(\alpha),
+\]
+and
+\[
+ \sin(\alpha-\nu)=\sin(\tau(\nu)-\tau(\alpha)).
+\]
+\end{helper}
+\begin{proof}
+The first two identities are just parity and \(2\pi\)-periodicity.  If
+\(\alpha<\beta\), then \(\tau(\alpha)=\beta-\alpha\), so
+\(\alpha-\beta=-(\beta-\alpha)\); sine is odd and cosine is even.  If
+\(\alpha>\beta\), then \(\tau(\alpha)=\beta-\alpha+2\pi\), and subtracting
+the \(2\pi\)-period gives the same odd/even identities.
+
+For the final identity, split into the four cases determined by whether
+\(\alpha<\beta\) and whether \(\nu<\beta\).  If both angles lie on the same
+side of \(\beta\), the two added \(2\pi\) terms either are both absent or
+cancel.  If exactly one angle lies on the wrapped side, then
+\(\tau(\nu)-\tau(\alpha)\) differs from \(\alpha-\nu\) by \(2\pi\) or by
+\(-2\pi\).  Sine is \(2\pi\)-periodic, so the identity follows in every case.
+\end{proof}

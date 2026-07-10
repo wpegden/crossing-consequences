@@ -1,0 +1,29 @@
+\begin{helper}
+Every nonzero vector \(v=(v_0,v_1)\in\mathbb R^2\) has a normalized polar
+angle \(\alpha\in[0,2\pi)\) and a positive radius \(r\) such that
+\[
+  v=r(\cos\alpha,\sin\alpha).
+\]
+The angle is obtained from the complex argument of \(v_0+iv_1\), adding
+\(2\pi\) if the argument is negative.
+\end{helper}
+\begin{proof}
+Let \(z=v_0+iv_1\).  Since \(v\ne0\), also \(z\ne0\), so \(\|z\|>0\).
+Let \(a=\arg z\), and define \(\alpha=a\) if \(a\ge0\), and
+\(\alpha=a+2\pi\) otherwise.  The standard bounds
+\(-\pi<\arg z\le\pi\) imply \(0\le\alpha<2\pi\).  Adding \(2\pi\) does not
+change sine or cosine, so
+\[
+  \cos\alpha=\cos a,\qquad \sin\alpha=\sin a.
+\]
+The complex argument identities
+\[
+  \|z\|\cos(\arg z)=\operatorname{Re}z,\qquad
+  \|z\|\sin(\arg z)=\operatorname{Im}z
+\]
+therefore give
+\[
+  (v_0,v_1)=\|z\|(\cos\alpha,\sin\alpha).
+\]
+Taking \(r=\|z\|>0\) proves the claim.
+\end{proof}
