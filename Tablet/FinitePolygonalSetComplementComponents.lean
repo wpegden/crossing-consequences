@@ -1,5 +1,6 @@
 import Tablet.ComplementComponent
 import Tablet.ConnectedSubsetContainedInUniqueComplementComponent
+import Tablet.FinitePointComplementBaseCase
 import Tablet.FinitePolygonalSet
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.PositiveSeparation
@@ -53,4 +54,8 @@ lemma FinitePolygonalSetComplementComponents (K : FinitePolygonalSet) :
     · rcases hmeet with ⟨x, hx⟩
       exact Or.inr (components_eq_of_mem C D hC hD x hx.1 hx.2)
     · exact Or.inl (Set.not_nonempty_iff_eq_empty.mp hmeet)
+  have finite_point_base_case := FinitePointComplementBaseCase K.points
+  have finite_point_base_connected := finite_point_base_case.1
+  have finite_point_base_component := finite_point_base_case.2.1
+  have finite_point_base_unique := finite_point_base_case.2.2
   sorry

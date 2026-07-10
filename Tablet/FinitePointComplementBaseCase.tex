@@ -1,0 +1,63 @@
+\begin{helper}[Finite point complement base case]
+Let \(V\) be a finite set of points in the Euclidean plane.  Then
+\(\mathbb R^2\setminus V\) is polygonally path connected.  Moreover
+\(\mathbb R^2\setminus V\) is itself a complement component of \(V\), and
+every complement component of \(V\) is equal to \(\mathbb R^2\setminus V\).
+\end{helper}
+\begin{proof}
+Let \(p,q\in\mathbb R^2\setminus V\).  If \(p=q\), the constant polygonal
+path at \(p\), supplied by \(\noderef{PolygonalPathConstant}\), lies in
+\(\mathbb R^2\setminus V\) and joins \(p\) to \(q\).
+
+Assume now that \(p\ne q\).  Consider the finite family of affine lines
+consisting of the line through \(p\) and \(v\) for each \(v\in V\), the line
+through \(q\) and \(v\) for each \(v\in V\), and the line through \(p\) and
+\(q\).  Each of these affine spans is a genuine line: \(p\) and \(q\) are not
+points of \(V\), and \(p\ne q\).  By
+\(\noderef{FinitePointLineAvoidance}\), applied in the whole plane, choose
+\[
+  z\notin V
+\]
+which lies on none of these finitely many lines.
+
+The segment \([p,z]\) avoids \(V\).  Indeed, if some \(v\in V\) lay on
+\([p,z]\), then \(v\ne p\), and the endpoint \(z\) would lie on the affine
+line through \(p\) and \(v\), contrary to the choice of \(z\).  Similarly,
+the segment \([z,q]\) avoids \(V\): if \(v\in V\) lay on that segment, then
+\(v\ne q\), and \(z\) would lie on the affine line through \(q\) and \(v\).
+Using \(\noderef{PolygonalPathSegment}\) for the first segment and
+\(\noderef{PolygonalPathExtendSegment}\) to append the second segment, we
+obtain a polygonal path from \(p\) to \(q\) whose carrier is contained in
+\(\mathbb R^2\setminus V\).  Hence \(\mathbb R^2\setminus V\) is
+polygonally path connected in the sense of
+\(\noderef{PolygonallyPathConnected}\).
+
+The complement is nonempty by another application of
+\(\noderef{FinitePointLineAvoidance}\) in the whole plane, this time with no
+forbidden lines and with \(V\) as the finite forbidden point set.  To prove
+that the complement is connected, let \(U\) and \(W\) be open sets that cover
+\(\mathbb R^2\setminus V\) and suppose both meet the complement.  Choose
+\(p\in(\mathbb R^2\setminus V)\cap U\) and
+\(q\in(\mathbb R^2\setminus V)\cap W\).  The polygonal path just constructed
+from \(p\) to \(q\) has connected carrier by
+\(\noderef{PolygonalPathCarrierConnected}\).  Its carrier is contained in
+\(\mathbb R^2\setminus V\), hence is covered by \(U\cup W\), and it meets
+both \(U\) and \(W\) at its endpoints.  Connectedness of the carrier
+therefore gives a point of the carrier in \(U\cap W\).  This point lies in
+\((\mathbb R^2\setminus V)\cap U\cap W\), proving that the complement is
+connected.
+
+Now use the component convention of \(\noderef{ComplementComponent}\).  The
+set \(\mathbb R^2\setminus V\) is nonempty, is contained in itself, and is
+connected, as just proved.  Its maximality among connected subsets of the
+complement is immediate: any connected set contained in
+\(\mathbb R^2\setminus V\) is already a subset of it.  Thus
+\(\mathbb R^2\setminus V\) is a complement component of \(V\).
+
+Finally let \(C\) be any complement component of \(V\).  By definition,
+\(C\subseteq\mathbb R^2\setminus V\).  Since the whole complement is a
+nonempty connected subset of \(\mathbb R^2\setminus V\) containing \(C\), the
+maximality clause in the definition of \(C\) gives
+\(\mathbb R^2\setminus V\subseteq C\).  Therefore
+\(C=\mathbb R^2\setminus V\), as required.
+\end{proof}

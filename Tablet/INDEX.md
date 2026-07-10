@@ -91,11 +91,12 @@
 | FiniteCyclicAngleSuccessor | helper | proof | closed | - | - | Preamble |
 | FiniteElementarySegmentCutParameterList | helper | proof | closed | - | Finite cut parameters on one elementary segment | Preamble |
 | FinitePlanarClockwiseSuccessorSectors | helper | proof | closed | - | - | FiniteCyclicAngleSuccessor, PlanarClockwiseSweptTwoRayEndpointConesInSector, PlanarNormalizedAngleRepresentation, PlanarRot90ClockwiseWedgeRayPartition, PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90Norm, PlanarRot90Orthogonal, PlanarSlitDiskEndpointConesAvoidRay |
+| FinitePointComplementBaseCase | helper | proof | closed | - | Finite point complement base case | ComplementComponent, FinitePointLineAvoidance, PolygonalPathCarrierConnected, PolygonalPathConstant, PolygonalPathExtendSegment, PolygonalPathSegment, PolygonallyPathConnected |
 | FinitePointLineAvoidance | helper | proof | closed | - | Finite point-line avoidance in an open set | Preamble |
 | FinitePolygonalPerturbation | lemma | proof | closed | - | - | FinalVertexPolygonalScreening, FiniteAnchorListPolygonalScreening, FinitePointLineAvoidance, FinitePolygonalSet, LocalSubdivisionWindowControl, PolygonalPath, PolygonalPathInGeneralPosition, ScreenedVertexListPolygonalPath, SingleVertexPolygonalScreening, SingletonPathInGeneralPosition |
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
 | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo | helper | proof | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
-| FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, ConnectedSubsetContainedInUniqueComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
+| FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, ConnectedSubsetContainedInUniqueComplementComponent, FinitePointComplementBaseCase, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | FinitePolygonalSetCyclicActualArcPieceOrderFacts | helper | proof | closed | - | - | FinitePolygonalSetCyclicActualNormalizedSourceCycle, FinitePolygonalSetCyclicActualStreamIntervalBlocks, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton |
 | FinitePolygonalSetCyclicActualNormalizedSourceCycle | helper | proof | closed | - | - | FinitePolygonalSetCyclicActualStreamEndpointContinuityBridge, FinitePolygonalSetCyclicGlobalPieceStreamEnumeration, FinitePolygonalSetCyclicGlobalSourceSeparation, FinitePolygonalSetCyclicSourceOccurrenceCollapse, FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences |
 | FinitePolygonalSetCyclicActualPieceCoverage | helper | proof | closed | - | - | FinitePolygonalSetCyclicActualNormalizedSourceCycle, FinitePolygonalSetCyclicActualStreamIntervalBlocks, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton, FiniteSortedRealCutListCoversUnitInterval |
@@ -440,4 +441,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 436 nodes | **Closed:** 404 | **Open:** 32
+**Total:** 437 nodes | **Closed:** 405 | **Open:** 32
