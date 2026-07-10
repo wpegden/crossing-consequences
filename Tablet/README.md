@@ -144,7 +144,7 @@
 | FinitePolygonalSetCyclicTraversalCuts | definition | - | closed |
 | FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences | proof | - | closed |
 | FinitePolygonalSetElementaryComplex | definition | - | closed |
-| FinitePolygonalSetElementaryComplexExists | proof | - | open |
+| FinitePolygonalSetElementaryComplexExists | proof | - | closed |
 | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | proof | - | closed |
 | FinitePolygonalSetOpenIntersectionPartition | proof | - | closed |
 | FiniteSortedRealCutListCoversUnitInterval | proof | - | closed |
@@ -447,4 +447,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 409/442 closed
+**Summary:** 410/442 closed

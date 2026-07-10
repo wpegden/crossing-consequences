@@ -142,7 +142,7 @@
 | FinitePolygonalSetCyclicTraversalCuts | definition | definition | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences | helper | proof | closed | - | - | FinitePolygonalSetCyclicListedPointOnElementarySegment, FiniteSortedRealCutListEndpointEntries |
 | FinitePolygonalSetElementaryComplex | definition | definition | closed | - | - | FinitePolygonalSet |
-| FinitePolygonalSetElementaryComplexExists | helper | proof | open | - | - | CollinearAdjacentSubsegmentsMeetAtEndpoint, FiniteElementarySegmentCutParameterList, FinitePolygonalSetElementaryComplex, FiniteSortedRealCutListCoversUnitInterval |
+| FinitePolygonalSetElementaryComplexExists | helper | proof | closed | - | - | CollinearAdjacentSubsegmentsMeetAtEndpoint, FiniteElementarySegmentCutParameterList, FinitePolygonalSetElementaryComplex, FiniteSortedRealCutListCoversUnitInterval |
 | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | helper | proof | closed | - | - | FinitePolygonalSetCyclicSuccessorPiecesContained, SegmentFiniteSetComplementDense |
 | FinitePolygonalSetOpenIntersectionPartition | helper | proof | closed | - | - | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces |
 | FiniteSortedRealCutListCoversUnitInterval | helper | proof | closed | - | - | FiniteSortedRealCutListEndpointEntries |
@@ -446,4 +446,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 442 nodes | **Closed:** 409 | **Open:** 33
+**Total:** 442 nodes | **Closed:** 410 | **Open:** 32
