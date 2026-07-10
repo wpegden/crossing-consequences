@@ -1,0 +1,181 @@
+\begin{helper}
+Let \(A\subseteq\mathbb R^2\) be the carrier of a finite normalized straight-line
+complex
+\[
+  A=V\cup\bigcup_{e\in E} e,
+\]
+where \(V\) is a finite vertex set, \(E\) is a finite set of nondegenerate
+closed straight edges, the endpoints of every edge lie in \(V\), no vertex lies
+in the relative interior of an edge, and distinct edge relative interiors are
+disjoint.  Let \(\sigma=[a,b]\) be a nondegenerate closed straight segment with
+\(a,b\in V\), and suppose that its relative interior \(\sigma^\circ\) is
+disjoint from \(A\).  If the complement of \(A\) has only finitely many
+complement components, then the complement of \(A\cup\sigma\) has only
+finitely many complement components.
+\end{helper}
+\begin{proof}
+Throughout, complement components are understood in the sense of
+\(\noderef{ComplementComponent}\).  Since \(a,b\in V\subseteq A\), adjoining
+the closed edge \(\sigma\) to \(A\) removes from \(A^c\) exactly the relative
+interior \(\sigma^\circ\).  Thus
+\[
+  (A\cup\sigma)^c=A^c\setminus\sigma^\circ .
+\]
+The set \(\sigma^\circ\) is nonempty because \(a\ne b\), it is connected
+because it is convex, and by hypothesis it is contained in \(A^c\).  Hence
+\(\noderef{ConnectedSubsetContainedInUniqueComplementComponent}\) gives a
+unique old complement component \(C_\sigma\) of \(A\) containing
+\(\sigma^\circ\).
+
+First consider any old complement component \(C\) of \(A\) with
+\(C\ne C_\sigma\).  If \(C\) met \(\sigma^\circ\), then
+\(\noderef{ComplementComponentAbsorbsConnectedSubset}\), applied to the
+connected nonempty set \(\sigma^\circ\subseteq A^c\), would give
+\(\sigma^\circ\subseteq C\).  The same containment in \(C_\sigma\) is part of
+the choice of \(C_\sigma\).  This would put two old complement components in
+the uniqueness conclusion of
+\(\noderef{ConnectedSubsetContainedInUniqueComplementComponent}\), forcing
+\(C=C_\sigma\), contrary to the assumption.  Hence
+\(C\cap\sigma^\circ=\varnothing\).  Since every old component is contained in
+\(A^c\), it is also disjoint from the endpoints \(a\) and \(b\), which lie in
+\(A\).  Therefore \(C\cap\sigma=\varnothing\), and
+\(\noderef{ComplementComponentDisjointUnionRight}\) shows that \(C\) is still
+a complement component of \(A\cup\sigma\).  Thus all old components except
+possibly \(C_\sigma\) persist unchanged.
+
+It remains to control the components contained in
+\(C_\sigma\setminus\sigma^\circ\).  The carrier \(A\) is closed: each vertex is
+a closed singleton, each edge is a closed compact segment, and there are only
+finitely many of them.  Consequently \(A^c\) is open.  Applying
+\(\noderef{OpenConnectedComponentPolygonallyConnected}\) to the old component
+\(C_\sigma\subseteq A^c\), we may join any point of \(C_\sigma\) to any point
+of \(\sigma^\circ\) by a polygonal path whose carrier lies in \(C_\sigma\).
+
+We now construct a finite local family near \(\sigma\).  Fix an endpoint
+\(p\in\{a,b\}\), and let \(q\) be the other endpoint.  Let \(I_p\subseteq E\)
+be the finite set of old edges incident with \(p\).  The union \(F_p\) of all
+old vertices other than \(p\) and all old edges not incident with \(p\) is
+compact and does not contain \(p\).  Indeed, a nonincident old edge cannot
+contain \(p\): if \(p\) were an endpoint it would be incident, while if \(p\)
+were in its relative interior this would contradict the hypothesis that no
+vertex lies in an old edge interior.  If \(F_p\) is nonempty, then
+\(\noderef{PositiveSeparation}\) gives positive distance between
+\(\{p\}\) and \(F_p\); if \(F_p\) is empty, impose no separation restriction
+from \(F_p\).  Choose the two endpoint radii \(\rho_a,\rho_b>0\) simultaneously
+so that each applicable separation restriction is satisfied, each radius is
+smaller than one third of \(\|a-b\|\), and, for every old edge incident with
+the corresponding endpoint, the radius is smaller than the length of that old
+edge.  Then the endpoint disks \(D_a=B(a,\rho_a)\) and \(D_b=B(b,\rho_b)\) are
+disjoint, each misses every nonincident old vertex and edge, and the portion
+of \(\sigma\) outside the two disks is a nonempty closed subsegment.  Moreover,
+if \(e\in I_p\) has other endpoint \(w\), then \(e\cap D_p\) is exactly the
+radial segment from \(p\) in the direction \(w-p\) of length \(\rho_p\).  This
+follows from the affine parametrization of the straight segment \([p,w]\) and
+from \(\rho_p<\|p-w\|\).  The new edge \(\sigma\) similarly meets \(D_p\) in
+the radial segment from \(p\) toward \(q\).
+
+The radial directions just described are pairwise distinct.  Two distinct old
+incident edges cannot have the same outgoing direction from \(p\), since then
+their relative interiors would share a short radial interval, contradicting
+the assumed disjointness of distinct old edge interiors.  The new direction
+toward \(q\) cannot coincide with an old incident direction, since then a
+short initial interval of \(\sigma^\circ\) would lie in \(A\), contradicting
+the disjointness of \(\sigma^\circ\) from \(A\).  Thus, at \(p\), there is a
+finite set of distinct rays: the old incident rays and the new ray of
+\(\sigma\).  Order their directions cyclically by angle.  Consecutive
+directions bound an open angular sector in the punctured disk \(D_p\setminus
+\{p\}\); if there is only one ray, the complement of that slit is one sector.
+Each sector is path connected by the polar-coordinate map
+\((r,\theta)\mapsto p+r(\cos\theta,\sin\theta)\) on the corresponding open
+interval of angles.  The finitely many sectors are exactly the connected
+pieces of \(D_p\) after deleting \(A\cup\sigma\): no nonincident old feature
+meets \(D_p\), and the incident old edges and the new edge are precisely the
+deleted radial germs.
+
+Next choose the middle rectangle.  The two endpoint disks cut off short
+initial and terminal subsegments of \(\sigma\); call the remaining closed
+middle subsegment \(M\).  By the choice of radii, \(M\) is nonempty, compact,
+and contained in \(\sigma^\circ\), hence disjoint from \(A\).  By
+\(\noderef{PositiveSeparation}\), \(M\) has positive distance from \(A\).
+Choose a rectangle \(R\) centered on the line of \(\sigma\), with long axis
+slightly longer than \(M\) and with width smaller than one third of this
+positive distance.  The portion of \(\overline R\) outside the endpoint disks
+is then disjoint from \(A\): every such point is within the chosen rectangle
+width of \(M\), while every point of \(A\) is at least the positive separation
+distance from \(M\).  At the two ends, choose the rectangle so narrow that it
+lies inside the angular wedge around the new ray that contains no old incident
+ray; this is possible because the new ray has positive angular separation
+from the finite set of old incident rays.  Thus \(R\setminus\sigma\) is
+contained in \((A\cup\sigma)^c\), and its two connected components are the two
+open rectangular side pieces.  These side pieces overlap the appropriate
+endpoint sectors in nonempty small rectangles.
+
+Let \(\mathcal Q_0\) be the finite collection consisting of the two middle side
+rectangles and all endpoint sectors at \(a\) and \(b\).  Retain exactly those
+members of \(\mathcal Q_0\) that meet \(C_\sigma\), and call the resulting
+finite collection \(\mathcal Q\).  Every member \(Q\in\mathcal Q\) is nonempty,
+connected, and contained in \((A\cup\sigma)^c\).  It is also contained in
+\(C_\sigma\): indeed \(Q\subseteq A^c\), \(Q\) is connected and nonempty, and
+it meets the old complement component \(C_\sigma\), so
+\(\noderef{ComplementComponentAbsorbsConnectedSubset}\) applies.  Put a graph
+on \(\mathcal Q\) by joining two members that intersect, and for each
+connected component of this finite graph take the union of its members.  These
+finitely many unions will be denoted
+\[
+  P_1,\ldots,P_r .
+\]
+Each \(P_j\) is nonempty and connected, because it is a finite union of
+connected sets linked by nonempty overlaps.  Each \(P_j\) is contained in
+\((A\cup\sigma)^c\), and the family covers
+\((D_a\cup R\cup D_b)\cap C_\sigma\setminus\sigma^\circ\): any point in this
+last set lies in one of the raw local pieces in \(\mathcal Q_0\), and that raw
+piece meets \(C_\sigma\) at the point itself, so it was retained in
+\(\mathcal Q\).
+
+Every new complement component lying inside
+\(C_\sigma\setminus\sigma^\circ\) meets one of the sets \(P_j\).  Let \(H\)
+be such a component and choose \(h\in H\).  Choose an interior point
+\(x\in\sigma^\circ\).  By polygonal path connectedness of \(C_\sigma\), take
+a polygonal path \(\gamma\subseteq C_\sigma\) from \(h\) to \(x\).  Let
+\(t_0\) be the first parameter at which \(\gamma\) meets the closed segment
+\(\sigma\).  This first parameter exists because \(\gamma(1)=x\in\sigma\) and
+the preimage of the closed segment \(\sigma\) is closed and nonempty in the
+compact interval \([0,1]\).  Since \(C_\sigma\subseteq A^c\), the path never
+meets the endpoints \(a,b\in A\), so \(\gamma(t_0)\in\sigma^\circ\).  For
+every \(t<t_0\), the subpath \(\gamma([0,t])\) avoids \(\sigma\) by the
+definition of \(t_0\), and it lies in \(A^c\) because
+\(\gamma\subseteq C_\sigma\subseteq A^c\).  Hence
+\(\gamma([0,t])\subseteq (A\cup\sigma)^c\).  This subpath is connected,
+nonempty, and contains \(h\in H\); applying the maximality clause of
+\(\noderef{ComplementComponent}\) to the new component \(H\) gives
+\(\gamma([0,t])\subseteq H\).  By continuity of \(\gamma\) and the fact that
+\(D_a\cup R\cup D_b\) is an open neighborhood of \(\sigma\), there are
+parameters \(t<t_0\), arbitrarily close to \(t_0\), for which
+\(\gamma(t)\in(D_a\cup R\cup D_b)\setminus\sigma\).  Such a point lies in
+\[
+  H\cap (D_a\cup R\cup D_b)\cap C_\sigma\setminus\sigma^\circ ,
+\]
+so by the covering property just proved it belongs to some \(P_j\).  Thus
+\(H\) meets \(P_j\).
+
+We can now build a finite hitting family for the complement of
+\(A\cup\sigma\).  Start with the finite list of old complement components of
+\(A\), delete \(C_\sigma\), and retain the remaining old components, which
+persisted as new components by the first paragraph.  Add the finitely many
+sets \(P_1,\ldots,P_r\).  Each retained old component is nonempty, connected,
+and contained in \((A\cup\sigma)^c\); each \(P_j\) has the same three
+properties by construction.  Let \(H\) be any complement component of
+\(A\cup\sigma\).  Since \(H\subseteq A^c\), the uniqueness statement
+\(\noderef{ConnectedSubsetContainedInUniqueComplementComponent}\), applied to
+the connected set \(H\), places \(H\) in a unique old component of \(A\).  If
+that old component is not \(C_\sigma\), then \(H\) meets the retained old
+component.  If it is \(C_\sigma\), the preceding paragraph shows that \(H\)
+meets some \(P_j\).  Thus every new complement component meets one member of
+this finite family.
+
+Finally apply \(\noderef{ComplementComponentsFiniteHitFamily}\) to this finite
+family of nonempty connected subsets of \((A\cup\sigma)^c\).  It returns a
+finite set of complement components of \(A\cup\sigma\) containing every
+complement component of \(A\cup\sigma\), which is exactly the asserted
+finiteness.
+\end{proof}

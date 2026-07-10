@@ -6,6 +6,7 @@ import Tablet.ConnectedSubsetContainedInUniqueComplementComponent
 import Tablet.FinitePointComplementBaseCase
 import Tablet.FinitePolygonalSetElementaryComplexExists
 import Tablet.FinitePolygonalSet
+import Tablet.FiniteStraightLineComplexOneEdgeComplementComponents
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.PositiveSeparation
 
@@ -98,4 +99,5 @@ lemma FinitePolygonalSetComplementComponents (K : FinitePolygonalSet) :
       Nonempty (FinitePolygonalSetElementaryComplex K) :=
     FinitePolygonalSetElementaryComplexExists K
   rcases elementary_complex_exists with ⟨elementary_complex⟩
+  have one_edge_update_step := FiniteStraightLineComplexOneEdgeComplementComponents
   sorry
