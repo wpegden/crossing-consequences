@@ -1,0 +1,18 @@
+\begin{lemma}
+Let \(A\subseteq\mathbb R^2\) be written as
+\[
+  A=V\cup\bigcup_{e\in E} [e_1,e_2],
+\]
+where \(V\) is a finite set of points and \(E\) is a finite set of ordered
+endpoint pairs.  Then \(A\) is compact.
+\end{lemma}
+\begin{proof}
+The finite set \(V\), viewed as a subset of \(\mathbb R^2\), is compact because
+finite subsets of Hausdorff spaces are compact.  For every \(e\in E\), the
+closed segment \([e_1,e_2]\) is the image of the compact interval \([0,1]\)
+under the continuous affine map \(t\mapsto (1-t)e_1+t e_2\), hence is compact.
+The index set \(E\) is finite, so the union of all these segment images is a
+finite union of compact sets and is compact.  Finally \(A\) is the union of
+that compact segment union with the compact finite vertex set \(V\), so \(A\)
+is compact.
+\end{proof}

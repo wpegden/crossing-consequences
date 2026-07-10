@@ -4,8 +4,11 @@ import Tablet.ComplementComponentDisjointUnionRight
 import Tablet.ComplementComponentsFiniteHitFamily
 import Tablet.ConnectedSubsetContainedInUniqueComplementComponent
 import Tablet.FinitePlanarClockwiseSuccessorSectors
+import Tablet.FiniteStraightLineComplexCarrierCompact
 import Tablet.OneEdgeEndpointGermPositiveRayDistinct
 import Tablet.OneEdgeEndpointNonincidentFeatureSeparation
+import Tablet.OneEdgeEndpointRadiusRefinement
+import Tablet.OneEdgeMiddleRectangleSidePieces
 import Tablet.OneEdgeOldComponentBookkeeping
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.PositiveSeparation
@@ -80,27 +83,6 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
           (∃ t : ℝ, 0 < t ∧ u j = t • u i) → i = j) :=
     OneEdgeEndpointGermPositiveRayDistinct A V E a b hA hEdgeNondegenerate
       hEdgeOpenInteriorsDisjoint hab hNewInteriorDisjoint
-  have hEndpointA_sectors := by
-    let Incident :=
-      {e : {e // e ∈ E} // e.1.1 = a ∨ e.1.2 = a}
-    let u : Option Incident → EuclideanSpace ℝ (Fin 2) :=
-      fun i =>
-        match i with
-        | none => b - a
-        | some e =>
-            if e.1.1.1 = a then e.1.1.2 - a else e.1.1.1 - a
-    have hgerms :
-        (∀ i : Option Incident, u i ≠ 0) ∧
-          (∀ {i j : Option Incident},
-            (∃ t : ℝ, 0 < t ∧ u j = t • u i) → i = j) := by
-      simpa [Incident, u] using hEndpointA_germs
-    exact
-      FinitePlanarClockwiseSuccessorSectors
-        (p := a) (ρ := ρa) (u := u)
-        (hρ := hρa_pos) (hu := hgerms.1)
-        (hposRayDistinct := by
-          intro i j hsame
-          exact hgerms.2 hsame)
   have hNewInteriorDisjoint_symm : Disjoint (openSegment ℝ b a) A := by
     simpa [openSegment_symm] using hNewInteriorDisjoint
   rcases OneEdgeEndpointNonincidentFeatureSeparation V E b
@@ -120,6 +102,32 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
           (∃ t : ℝ, 0 < t ∧ u j = t • u i) → i = j) :=
     OneEdgeEndpointGermPositiveRayDistinct A V E b a hA hEdgeNondegenerate
       hEdgeOpenInteriorsDisjoint hab.symm hNewInteriorDisjoint_symm
+  rcases OneEdgeEndpointRadiusRefinement V E a b ρa ρb hab hρa_pos hρb_pos
+      hρa_vertices hρa_nonincident_edges hρb_vertices hρb_nonincident_edges with
+    ⟨ra, rb, hra_pos, hrb_pos, hra_le_ρa, hrb_le_ρb,
+      hra_lt_third, hrb_lt_third, hradii_sum_lt,
+      hra_vertices, hra_nonincident_edges, hrb_vertices, hrb_nonincident_edges⟩
+  have hEndpointA_sectors := by
+    let Incident :=
+      {e : {e // e ∈ E} // e.1.1 = a ∨ e.1.2 = a}
+    let u : Option Incident → EuclideanSpace ℝ (Fin 2) :=
+      fun i =>
+        match i with
+        | none => b - a
+        | some e =>
+            if e.1.1.1 = a then e.1.1.2 - a else e.1.1.1 - a
+    have hgerms :
+        (∀ i : Option Incident, u i ≠ 0) ∧
+          (∀ {i j : Option Incident},
+            (∃ t : ℝ, 0 < t ∧ u j = t • u i) → i = j) := by
+      simpa [Incident, u] using hEndpointA_germs
+    exact
+      FinitePlanarClockwiseSuccessorSectors
+        (p := a) (ρ := ra) (u := u)
+        (hρ := hra_pos) (hu := hgerms.1)
+        (hposRayDistinct := by
+          intro i j hsame
+          exact hgerms.2 hsame)
   have hEndpointB_sectors := by
     let Incident :=
       {e : {e // e ∈ E} // e.1.1 = b ∨ e.1.2 = b}
@@ -136,12 +144,53 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
       simpa [Incident, u] using hEndpointB_germs
     exact
       FinitePlanarClockwiseSuccessorSectors
-        (p := b) (ρ := ρb) (u := u)
-        (hρ := hρb_pos) (hu := hgerms.1)
+        (p := b) (ρ := rb) (u := u)
+        (hρ := hrb_pos) (hu := hgerms.1)
         (hposRayDistinct := by
           intro i j hsame
           exact hgerms.2 hsame)
+  have hAcompact : IsCompact A :=
+    FiniteStraightLineComplexCarrierCompact A V E hA
+  have hMiddleSubsegment_nonempty :
+      (AffineMap.lineMap a b ''
+        Set.Icc ((1 : ℝ) / 3) ((2 : ℝ) / 3)).Nonempty := by
+    refine ⟨AffineMap.lineMap a b ((1 : ℝ) / 2), ?_⟩
+    refine ⟨(1 : ℝ) / 2, ?_, rfl⟩
+    constructor <;> norm_num
+  have hMiddleSubsegment_compact :
+      IsCompact
+        (AffineMap.lineMap a b ''
+          Set.Icc ((1 : ℝ) / 3) ((2 : ℝ) / 3)) :=
+    (isCompact_Icc.image AffineMap.lineMap_continuous)
+  have hMiddleSubsegment_disjoint_A :
+      Disjoint
+        (AffineMap.lineMap a b ''
+          Set.Icc ((1 : ℝ) / 3) ((2 : ℝ) / 3)) A := by
+    rw [Set.disjoint_left]
+    intro x hx hxA
+    rcases hx with ⟨t, ht, rfl⟩
+    have ht_open : t ∈ Set.Ioo (0 : ℝ) 1 := by
+      rw [Set.mem_Icc] at ht
+      rw [Set.mem_Ioo]
+      constructor <;> linarith
+    have hxopen : AffineMap.lineMap a b t ∈ openSegment ℝ a b := by
+      rw [openSegment_eq_image_lineMap]
+      exact ⟨t, ht_open, rfl⟩
+    exact (Set.disjoint_left.mp hNewInteriorDisjoint) hxopen hxA
+  rcases PositiveSeparation hMiddleSubsegment_nonempty ⟨a, haA⟩
+      hMiddleSubsegment_compact hAcompact hMiddleSubsegment_disjoint_A with
+    ⟨δmid, hδmid_pos, hδmid_sep⟩
+  rcases OneEdgeMiddleRectangleSidePieces A a b ((1 : ℝ) / 3) ((2 : ℝ) / 3)
+      δmid hab (by norm_num) (by norm_num) (by norm_num) hδmid_pos
+      hδmid_sep with
+    ⟨εmid, hεmid_pos, middleRect, middleLeft, middleRight,
+      hmiddleRect_nonempty, hmiddleRect_open,
+      hmiddleLeft_nonempty, hmiddleLeft_open, hmiddleLeft_connected,
+      hmiddleRight_nonempty, hmiddleRight_open, hmiddleRight_connected,
+      hmiddleLeft_subset_rect, hmiddleRight_subset_rect,
+      hmiddleLeft_subset_compl, hmiddleRight_subset_compl, hmiddle_cover⟩
   -- The remaining proof is the local finite hitting family inside
-  -- `Csigma \ openSegment ℝ a b`; old components outside `Csigma` and the
-  -- finite endpoint germ sector decompositions are now handled.
+  -- `Csigma \ openSegment ℝ a b`; old components outside `Csigma`, refined
+  -- endpoint sector decompositions, and the middle rectangular side pieces
+  -- are now handled.
   sorry

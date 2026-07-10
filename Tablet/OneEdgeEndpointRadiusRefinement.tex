@@ -1,0 +1,34 @@
+\begin{helper}
+Let \(a\ne b\) be the endpoints of a new edge in a finite straight-line
+complex.  Suppose positive radii \(\rho_a,\rho_b\) have already been chosen so
+that \(B(a,\rho_a)\) misses every old vertex other than \(a\) and every old
+edge not incident with \(a\), and similarly \(B(b,\rho_b)\) misses every old
+vertex other than \(b\) and every old edge not incident with \(b\).  Then there
+are smaller positive radii \(r_a,r_b\) such that
+\[
+  r_a\le \rho_a,\qquad r_b\le \rho_b,\qquad
+  r_a<\frac{|a-b|}{3},\qquad r_b<\frac{|a-b|}{3},\qquad
+  r_a+r_b<|a-b|,
+\]
+and the same vertex-avoidance and nonincident-edge-avoidance conclusions hold
+with \(r_a,r_b\) in place of \(\rho_a,\rho_b\).
+\end{helper}
+\begin{proof}
+Since \(a\ne b\), the distance \(d=|a-b|\) is positive.  Define
+\[
+  r_a=\min(\rho_a,d/6),\qquad r_b=\min(\rho_b,d/6).
+\]
+Both radii are positive because they are minima of two positive numbers.  They
+are bounded above by the original radii, so every ball of radius \(r_a\) is
+contained in the corresponding ball of radius \(\rho_a\), and likewise at
+\(b\).  Therefore each old vertex or nonincident old edge avoided by the
+larger endpoint ball is also avoided by the smaller endpoint ball.
+
+The inequalities \(r_a<d/3\) and \(r_b<d/3\) follow from
+\(r_a\le d/6\), \(r_b\le d/6\), and \(d>0\).  The same bounds give
+\[
+  r_a+r_b\le d/6+d/6=d/3<d.
+\]
+Thus the refined radii preserve the endpoint local separation data and leave a
+nonempty middle portion of the segment between the endpoint balls.
+\end{proof}

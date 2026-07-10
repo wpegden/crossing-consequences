@@ -1,0 +1,74 @@
+\begin{helper}
+Let \(A\subseteq\mathbb R^2\), let \(a\ne b\), and let
+\(0<t_0<t_1<1\).  Suppose that the closed middle subsegment
+\[
+  M=\{(1-t)a+t b: t_0\le t\le t_1\}
+\]
+has positive separation from \(A\): for some \(\delta>0\), every
+\(m\in M\) and \(y\in A\) satisfy \(\delta\le |m-y|\).  Then there are
+\(\varepsilon>0\) and three sets \(R,L_+,L_-\subseteq\mathbb R^2\) such that
+\(R\) is nonempty and open, \(L_+\) and \(L_-\) are nonempty open connected
+sets contained in \(R\), both \(L_+\) and \(L_-\) are contained in
+\((A\cup[a,b])^c\), and
+\[
+  R\setminus[a,b]\subseteq L_+\cup L_- .
+\]
+\end{helper}
+\begin{proof}
+Put \(d=b-a\) and \(n=\operatorname{Rot}_{90}(d)\).  Since \(a\ne b\), the
+vector \(d\) is nonzero.  Choose
+\[
+  \varepsilon=\frac{\delta}{2\|d\|}.
+\]
+Then \(\varepsilon>0\) and \(\varepsilon\|d\|<\delta\).
+
+Use the affine coordinates determined by \(d\) and \(n\):
+\[
+  \alpha(x)=\frac{\langle x-a,d\rangle}{\|d\|^2},
+  \qquad
+  \beta(x)=\frac{\langle x-a,n\rangle}{\|d\|^2}.
+\]
+The nodes \(\noderef{PlanarRot90CoefficientUniqueness}\) and
+\(\noderef{PlanarRot90Decomposition}\) say exactly that every point has the
+unique decomposition
+\[
+  x=a+\alpha(x)d+\beta(x)n .
+\]
+Define
+\[
+  R=\{x:t_0<\alpha(x)<t_1,\ -\varepsilon<\beta(x)<\varepsilon\},
+\]
+\[
+  L_+=\{x:t_0<\alpha(x)<t_1,\ 0<\beta(x)<\varepsilon\},
+  \qquad
+  L_-=\{x:t_0<\alpha(x)<t_1,\ -\varepsilon<\beta(x)<0\}.
+\]
+The functions \(\alpha\) and \(\beta\) are continuous, so these are open sets.
+They are nonempty because the midpoint parameter \((t_0+t_1)/2\), together
+with the transverse coordinates \(\varepsilon/2\) and \(-\varepsilon/2\),
+gives points in \(R\), \(L_+\), and \(L_-\).  Each side rectangle is convex:
+an affine combination of two points keeps the \(\alpha\)-coordinate in the
+interval \((t_0,t_1)\) and keeps the \(\beta\)-coordinate in the corresponding
+interval \((0,\varepsilon)\) or \((-\varepsilon,0)\).  Convex nonempty subsets
+of \(\mathbb R^2\) are connected, hence \(L_+\) and \(L_-\) are connected.
+
+We prove containment in the complement.  If \(x\in L_+\cup L_-\), let
+\(m=a+\alpha(x)d\), which lies in \(M\).  By the decomposition above and
+\(\noderef{PlanarRot90Norm}\),
+\[
+  |x-m|=|\beta(x)|\,\|d\|<\varepsilon\|d\|<\delta .
+\]
+If \(x\in A\), this contradicts the assumed separation between \(M\) and
+\(A\).  Also \(x\notin[a,b]\), because points of the segment have transverse
+coordinate \(\beta=0\), whereas points of either side rectangle have
+\(\beta\ne0\).  Thus \(L_+\) and \(L_-\) are subsets of
+\((A\cup[a,b])^c\).
+
+Finally take \(x\in R\setminus[a,b]\).  Its transverse coordinate satisfies
+\(-\varepsilon<\beta(x)<\varepsilon\).  If \(\beta(x)>0\), then
+\(x\in L_+\); if \(\beta(x)<0\), then \(x\in L_-\).  The only remaining
+possibility is \(\beta(x)=0\).  In that case the decomposition gives
+\(x=a+\alpha(x)d\), and since \(0<t_0<\alpha(x)<t_1<1\), the point \(x\) lies
+on the segment \([a,b]\), contradicting \(x\notin[a,b]\).  Therefore every
+point of \(R\setminus[a,b]\) lies in \(L_+\cup L_-\).
+\end{proof}

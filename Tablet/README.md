@@ -149,6 +149,7 @@
 | FinitePolygonalSetOpenIntersectionPartition | proof | - | closed |
 | FiniteSortedRealCutListCoversUnitInterval | proof | - | closed |
 | FiniteSortedRealCutListEndpointEntries | proof | Endpoint entries of a sorted cut list | closed |
+| FiniteStraightLineComplexCarrierCompact | proof | - | closed |
 | FiniteStraightLineComplexComplementComponents | proof | - | closed |
 | FiniteStraightLineComplexOneEdgeComplementComponents | proof | - | open |
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
@@ -172,6 +173,8 @@
 | NoAdjacentMinimalDrawing | proof | - | open |
 | OneEdgeEndpointGermPositiveRayDistinct | proof | - | closed |
 | OneEdgeEndpointNonincidentFeatureSeparation | proof | - | closed |
+| OneEdgeEndpointRadiusRefinement | proof | - | closed |
+| OneEdgeMiddleRectangleSidePieces | proof | - | closed |
 | OneEdgeOldComponentBookkeeping | proof | - | closed |
 | OpenConnectedComponentPolygonallyConnected | proof | - | closed |
 | OrdinaryDrawingImage | definition | - | closed |
@@ -452,4 +455,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 414/447 closed
+**Summary:** 417/450 closed
