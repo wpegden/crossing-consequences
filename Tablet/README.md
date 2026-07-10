@@ -240,7 +240,7 @@
 | PlaneDrawingSelectedEdgeAwayFromEndpointCompact | proof | - | closed |
 | PlaneDrawingSelectedEdgeEndpointGermApertures | proof | - | closed |
 | PlaneFaceData | definition | - | closed |
-| PlaneFaceDataExists | proof | - | open |
+| PlaneFaceDataExists | proof | - | closed |
 | PlaneTreeOneFace | proof | - | open |
 | PolygonalArc | definition | - | closed |
 | PolygonalArcAdjacentOutwardDirectionsNotSameRay | proof | Adjacent outward directions are not the same positive ray | closed |
@@ -464,4 +464,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 429/459 closed
+**Summary:** 430/459 closed
