@@ -169,7 +169,7 @@
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | proof | - | closed |
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | PendantArcComplementConnected | proof | - | open |
-| PlanarClockwiseSweptTwoRayEndpointConesInSector | proof | - | open |
+| PlanarClockwiseSweptTwoRayEndpointConesInSector | proof | - | closed |
 | PlanarClockwiseTwoRayEndpointConesInSector | proof | - | closed |
 | PlanarEdgeBound | proof | - | open |
 | PlanarRot90 | definition | - | closed |
@@ -431,4 +431,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 386/426 closed
+**Summary:** 387/426 closed

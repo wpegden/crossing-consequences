@@ -167,7 +167,7 @@
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | helper | proof | closed | - | - | OrdinaryPolygonalDrawing, SegmentSameRayInitialSubsegment |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
 | PendantArcComplementConnected | lemma | proof | open | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonallyPathConnected |
-| PlanarClockwiseSweptTwoRayEndpointConesInSector | helper | proof | open | - | - | PlanarClockwiseTwoRayEndpointConesInSector, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
+| PlanarClockwiseSweptTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarClockwiseTwoRayEndpointConesInSector, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
 | PlanarClockwiseTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
 | PlanarEdgeBound | lemma | proof | open | - | - | ConnectedPlanarEdgeBound, OrdinaryPolygonalDrawing |
 | PlanarRot90 | definition | definition | closed | - | - | Preamble |
@@ -430,4 +430,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 426 nodes | **Closed:** 386 | **Open:** 40
+**Total:** 426 nodes | **Closed:** 387 | **Open:** 39
