@@ -374,7 +374,7 @@
 | PolygonalReplacementTubeChains | proof | Polygonal tube chains outside the control disks | closed |
 | PolygonalReplacementVertexDiskSpokes | proof | Vertex-disk spokes for polygonal replacement | closed |
 | PolygonalSideStrips | definition | - | closed |
-| PolygonalSideStripsReverseOfSameCarrier | proof | - | open |
+| PolygonalSideStripsReverseOfSameCarrier | proof | - | closed |
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | closed |
 | RealSegmentChainUnion | proof | - | closed |
@@ -431,4 +431,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 387/426 closed
+**Summary:** 388/426 closed
