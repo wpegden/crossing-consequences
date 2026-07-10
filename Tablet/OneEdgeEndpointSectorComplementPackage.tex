@@ -1,0 +1,94 @@
+\begin{helper}
+Let \(V\) be a finite set of old vertices, let \(E\) be a finite set of old
+closed straight edges whose endpoints lie in \(V\), and let
+\[
+  A=V\cup\bigcup_{e\in E} e .
+\]
+Assume every old edge is nondegenerate and distinct old edge interiors are
+disjoint.  Fix vertices \(p,q\in V\) with \(p\ne q\), and suppose the relative
+interior of the new segment \([p,q]\) is disjoint from \(A\).  Let \(r>0\) be
+a radius such that \(B(p,r)\) contains no vertex of \(V\) other than \(p\) and
+is disjoint from every old edge not incident with \(p\).
+
+Let \(I_p\) be the finite set of old edges incident with \(p\).  For
+\(i=\varnothing\), let \(u_i=q-p\); for an incident old edge \(e\), let
+\(u_e\) be the vector from \(p\) to the other endpoint of \(e\).  Then the
+finite family of clockwise sectors in \(B(p,r)\) determined by the positive
+rays \(p+\mathbb R_{>0}u_i\) may be chosen so that each sector is open and
+connected, is contained in \(B(p,r)\), is contained in
+\((A\cup[p,q])^c\), and the sectors cover
+\[
+  B(p,r)\cap (A\cup[p,q])^c .
+\]
+Moreover, every point of \(A\cap B(p,r)\) different from \(p\) lies on one of
+the old incident positive radial germs from \(p\), and every point of
+\([p,q]\) different from \(p\) lies on the new positive radial germ from
+\(p\) toward \(q\).
+\end{helper}
+\begin{proof}
+First the positive rays are well-defined and pairwise distinct.  The old
+incident edge directions are nonzero because old edges are nondegenerate; the
+new direction \(q-p\) is nonzero because \(p\ne q\).  If two old incident
+directions lay on the same positive ray, then the two old edge interiors would
+share a small open subsegment starting at \(p\), contradicting the assumed
+disjointness of distinct old edge interiors.  If an old incident direction
+lay on the same positive ray as \(q-p\), then a small open subsegment of the
+new edge would lie in the old carrier \(A\), contradicting the disjointness of
+the new edge interior from \(A\).  This is exactly the content of
+\(\noderef{OneEdgeEndpointGermPositiveRayDistinct}\).
+
+Apply \(\noderef{FinitePlanarClockwiseSuccessorSectors}\) to the finite set
+consisting of the new germ and the old incident germs, with center \(p\) and
+radius \(r\).  It gives finitely many clockwise sectors.  Each sector is open
+and connected, lies in \(B(p,r)\), is disjoint from every listed positive ray,
+and covers every point of the punctured ball which is on none of the listed
+rays.
+
+We now identify the listed rays with the actual deleted features in the ball.
+Let \(x\in A\cap B(p,r)\) and \(x\ne p\).  From the carrier identity for
+\(A\), either \(x\) is a vertex of \(V\) or \(x\) lies on an old edge.  The
+first case is impossible because \(B(p,r)\) contains no vertex of \(V\) other
+than \(p\).  In the edge case, a nonincident edge is impossible because
+\(B(p,r)\) is disjoint from every old edge not incident with \(p\).  Hence the
+edge is incident with \(p\).  Writing \(x\) in the affine parametrization of
+that closed segment shows that, since \(x\ne p\), \(x=p+t u_e\) for some
+\(t>0\), where \(u_e\) is the vector from \(p\) to the other endpoint of the
+incident edge.
+
+Similarly, if \(x\in[p,q]\) and \(x\ne p\), the affine parametrization of the
+segment gives \(x=p+t(q-p)\) for some \(t>0\).
+
+Conversely, suppose \(x\in B(p,r)\) lies on one of the listed positive rays.
+For the new ray, write \(x=p+t(q-p)\) with \(t>0\).  Since \(q\in V\) and
+\(q\ne p\), the vertex-exclusion hypothesis gives \(q\notin B(p,r)\), so
+\(r\le |p-q|\).  The ball condition gives \(t|p-q|<r\), hence \(t<1\); thus
+\(x\in[p,q]\).  For an old incident ray, the other endpoint of the old edge is
+a vertex of \(V\) and is not \(p\), again by nondegeneracy.  The same argument
+gives that the ray point has parameter \(t<1\), so it lies on the
+corresponding old edge and therefore in \(A\).
+
+Each sector misses \(p\): in the one-germ case this is part of the slit-disk
+definition; in the two-ray-sector cases the displayed coordinate
+descriptions from \(\noderef{FinitePlanarClockwiseSuccessorSectors}\) are
+images of strict inequalities in the basis
+\((u_i,\operatorname{rot}_{90} u_i)\).  If \(p\) were represented as
+\(p+xu_i+y\operatorname{rot}_{90}u_i\), then
+\(\noderef{PlanarRot90CoefficientUniqueness}\) would force \(x=y=0\), which
+violates those strict inequalities.
+
+Now let \(S\) be one of the sectors.  If \(x\in S\cap(A\cup[p,q])\), then
+\(x\in B(p,r)\).  The point cannot be \(p\), by the preceding paragraph.  If
+\(x\in A\), the first radial-identification paragraph puts \(x\) on an old
+incident positive ray; if \(x\in[p,q]\), the new-segment paragraph puts \(x\)
+on the new positive ray.  Both conclusions contradict the fact that \(S\) is
+disjoint from every listed ray.  Therefore
+\(S\subseteq(A\cup[p,q])^c\).
+
+Finally take \(x\in B(p,r)\cap(A\cup[p,q])^c\).  Since \(p\in A\), we have
+\(x\ne p\).  If \(x\) lay on a listed ray, the converse radial-identification
+paragraph would put it either on the new segment \([p,q]\) or in the old
+carrier \(A\), contradicting \(x\in(A\cup[p,q])^c\).  Thus \(x\) is in the
+punctured ball and on none of the listed rays, so the covering conclusion of
+\(\noderef{FinitePlanarClockwiseSuccessorSectors}\) places \(x\) in one of
+the sectors.
+\end{proof}
