@@ -1,0 +1,37 @@
+\begin{lemma}
+Let \(G\) be a finite simple graph with an ordinary polygonal drawing \(D\),
+and let \(A\) be plane face data for \(D\).  Fix a face \(F\), a vertex
+\(v\), and a point \(y\).  Suppose that \(y\in A.\operatorname{faceSet}(F)\),
+that some dart has head \(v\), that \(y\) lies in the local disk at \(v\),
+that \(y\ne D(v)\), and that \(y\notin |D|\).  Then \(F\) is the left face of
+some dart.
+\end{lemma}
+\begin{proof}
+By the vertex-sector coverage field of \(\noderef{PlaneFaceData}\), applied
+to \(v\), \(y\), and the hypothesis that an incoming dart at \(v\) exists,
+there are a dart \(d\) and a sector \(S\) with \(y\in S\).  The same field
+states that \(S\) is connected, lies in \(\mathbb R^2\setminus |D|\), and
+meets the left side strip of \(d\).
+
+The face-set field of \(\noderef{PlaneFaceData}\) says that
+\(A.\operatorname{faceSet}(F)\) is a complement component of
+\(\mathbb R^2\setminus |D|\).  Since \(y\) lies both in this face set and in
+\(S\), the intersection \(A.\operatorname{faceSet}(F)\cap S\) is nonempty.
+Applying \(\noderef{ComplementComponentAbsorbsConnectedSubset}\) to this
+connected subset \(S\) gives
+\[
+  S\subseteq A.\operatorname{faceSet}(F).
+\]
+
+Choose a point \(z\in S\) that lies in the left side strip of \(d\), which
+exists by the sector data.  The containment just proved gives
+\(z\in A.\operatorname{faceSet}(F)\), while the left-face containment field of
+\(\noderef{PlaneFaceData}\) gives
+\[
+  z\in A.\operatorname{faceSet}(F_L(d)).
+\]
+Because \(S\subseteq\mathbb R^2\setminus |D|\), the point \(z\) is in the
+drawing complement.  The complement-point uniqueness field of
+\(\noderef{PlaneFaceData}\) says that a complement point belongs to exactly
+one indexed face.  Therefore \(F_L(d)=F\), as required.
+\end{proof}

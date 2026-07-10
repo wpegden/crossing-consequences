@@ -22,6 +22,7 @@
 | ComplementComponentsFiniteHitFamily | proof | - | closed |
 | ComponentSegmentInOpenBall | proof | - | closed |
 | ConnectedEulerFormula | proof | - | open |
+| ConnectedGraphVertexIncidentDart | proof | - | closed |
 | ConnectedPlanarEdgeBound | proof | - | open |
 | ConnectedSubsetContainedInUniqueComplementComponent | proof | - | closed |
 | CrossingFreeEdgeInteriorDisjoint | proof | - | closed |
@@ -240,7 +241,9 @@
 | PlaneDrawingSelectedEdgeAwayFromEndpointCompact | proof | - | closed |
 | PlaneDrawingSelectedEdgeEndpointGermApertures | proof | - | closed |
 | PlaneFaceData | definition | - | closed |
+| PlaneFaceDataEdgeInteriorLocalSideIncidentFace | proof | - | closed |
 | PlaneFaceDataExists | proof | - | closed |
+| PlaneFaceDataVertexSectorIncidentFace | proof | - | closed |
 | PlaneTreeOneFace | proof | - | open |
 | PolygonalArc | definition | - | closed |
 | PolygonalArcAdjacentOutwardDirectionsNotSameRay | proof | Adjacent outward directions are not the same positive ray | closed |
@@ -464,4 +467,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 430/459 closed
+**Summary:** 433/462 closed

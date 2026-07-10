@@ -1,0 +1,16 @@
+\begin{lemma}
+Let \(G\) be a finite simple connected graph with at least one edge.  Then
+every vertex of \(G\) is the head of an oriented edge: for every vertex \(v\)
+there is a dart \(d\) whose head is \(v\).
+\end{lemma}
+\begin{proof}
+Choose an edge \(ab\) of \(G\), which exists because the edge set is nonempty.
+Fix a vertex \(v\).  If \(v=a\), then the reverse orientation of the edge
+\(ab\), namely the dart \((b,a)\), has head \(v\).
+
+Otherwise \(v\ne a\).  Since \(G\) is connected, there is a walk in \(G\) from
+\(v\) to \(a\).  The endpoints of this walk are distinct, so the walk is not
+empty.  Its first step is therefore along an edge from \(v\) to some neighbor
+\(w\).  Reversing this first step gives the dart \((w,v)\), whose head is
+\(v\).  Thus every vertex is the head of some dart.
+\end{proof}

@@ -1,0 +1,35 @@
+\begin{lemma}
+Let \(G\) be a finite simple graph with an ordinary polygonal drawing \(D\),
+and let \(A\) be plane face data for \(D\).  Fix a face \(F\), a dart \(d\),
+and a point \(x\) in the relative interior of the dart arc of \(d\).  Then
+there is an open neighborhood \(U\) of \(x\) such that every point
+\(y\in U\cap A.\operatorname{faceSet}(F)\) with \(y\notin |D|\) witnesses
+that \(F\) is the left face of some dart.
+\end{lemma}
+\begin{proof}
+The local-complement field of \(\noderef{PlaneFaceData}\), applied to the
+relative-interior point \(x\) of the dart arc \(d\), gives an open
+neighborhood \(U\) of \(x\) such that every point of
+\(U\cap(\mathbb R^2\setminus |D|)\) lies in the union of the left side strip
+of \(d\) and the left side strip of the reverse dart \(\bar d\).
+
+Let \(y\in U\cap A.\operatorname{faceSet}(F)\) and suppose \(y\notin |D|\).
+By the preceding paragraph, \(y\) lies in one of those two left side strips.
+If \(y\) lies in the left side strip of \(d\), then the left-face containment
+field of \(\noderef{PlaneFaceData}\) gives
+\[
+  y\in A.\operatorname{faceSet}(F_L(d)).
+\]
+Since \(y\) is also in \(A.\operatorname{faceSet}(F)\) and is a complement
+point, the complement-point uniqueness field of \(\noderef{PlaneFaceData}\)
+implies \(F_L(d)=F\).
+
+The other case is identical with \(\bar d\) in place of \(d\): membership in
+the left side strip of \(\bar d\) gives
+\[
+  y\in A.\operatorname{faceSet}(F_L(\bar d)),
+\]
+and uniqueness of the indexed face containing the complement point \(y\)
+implies \(F_L(\bar d)=F\).  Thus in either case \(F\) is the left face of a
+dart.
+\end{proof}
