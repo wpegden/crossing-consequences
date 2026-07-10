@@ -228,7 +228,7 @@
 | PolygonalArcCollarLocalSideDataOfLocalTopologyData | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalTopologyData |
 | PolygonalArcCollarLocalTopologyData | definition | definition | closed | - | - | PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarVertexLocalPieceData |
 | PolygonalArcCollarLocalTopologyDataExists | helper | proof | closed | - | - | PolygonalArcAdjacentOutwardDirectionsNotSameRay, PolygonalArcCollarLocalTopologyData, PolygonalArcEndpointDiskCappedTaperChartTransport, PolygonalArcEndpointDiskCappedTaperModel, PolygonalArcEndpointTaperedWedgeModel, PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening, PolygonalArcInitialEndpointDiskCappedTaperSideLabelling, PolygonalArcInteriorIncomingFramePositiveHalfTubeSectorRouting, PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting, PolygonalArcInteriorOutgoingFrameSignedHalfTubeSectorRouting, PolygonalArcInteriorTwoRaySectorChartTransport, PolygonalArcInteriorTwoRaySectorModel, PolygonalArcInteriorTwoRaySectorOrientationChoice, PolygonalArcInteriorVertexMemRelativeInterior, PolygonalArcOpenSegmentSubsetRelativeInterior, PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening, PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling |
-| PolygonalArcCollarLocalTopologyDataWithEndpointCaps | helper | proof | open | - | - | PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarVertexLocalPieceDataExists, PolygonalArcInitialEndpointCone, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcTerminalEndpointCone, PolygonalArcTerminalEndpointLeftCone |
+| PolygonalArcCollarLocalTopologyDataWithEndpointCaps | helper | proof | closed | - | - | PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarVertexLocalPieceDataExists, PolygonalArcInitialEndpointCone, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcTerminalEndpointCone, PolygonalArcTerminalEndpointLeftCone |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | definition | closed | - | - | PolygonalArcCollarMiddleSegmentData |
 | PolygonalArcCollarMiddleForbiddenMarginsExists | helper | proof | closed | - | Existence of middle forbidden margins | PolygonalArcCollarMiddleForbiddenMargins, PositiveSeparation |
 | PolygonalArcCollarMiddleSegmentData | definition | definition | closed | - | - | PolygonalArcCollarControlRadii |
@@ -430,4 +430,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 426 nodes | **Closed:** 389 | **Open:** 37
+**Total:** 426 nodes | **Closed:** 390 | **Open:** 36
