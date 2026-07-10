@@ -1,0 +1,161 @@
+\begin{helper}
+Let \(G\) be a finite simple graph, \(D\) a crossing-free ordinary polygonal
+drawing, \(A\) dart-arc data, and \(C\) a dart vertex-sector geometry package.
+For a dart \(d\), one can choose side-strip data \(S_d\) for \(A.dartArc(d)\)
+and \(S_{\bar d}\) for \(A.dartArc(\bar d)\) such that
+\[
+  S_d.rightStrip=S_{\bar d}.leftStrip,\qquad
+  S_{\bar d}.rightStrip=S_d.leftStrip.
+\]
+Both left strips are nonempty and lie in
+\((\noderef{OrdinaryDrawingImage}(G,D))^c\).  Near every relative-interior
+point of either oriented arc, the drawing complement is contained in the union
+of the two left strips.  Moreover the terminal successor sector of each of
+\(d\) and \(\bar d\) meets its own left strip inside the corresponding local
+disk, and whenever a dart \(p\) has \(C.star.successor(p)=d\), respectively
+\(C.star.successor(p)=\bar d\), the sector \(C.successorSector(p)\) meets the
+left strip of \(d\), respectively of \(\bar d\), inside the local disk at the
+head of \(p\).
+\end{helper}
+\begin{proof}
+Write \(\gamma=A.dartArc(d)\) and
+\(\bar\gamma=A.dartArc(\bar d)\).  By
+\(\noderef{PlaneDrawingDartArcData}\), these two arcs have the same drawn
+edge carrier and their source and target endpoints are interchanged.  Thus a
+geometric collar of the unoriented drawn edge has two sides; once one side is
+called the left side of \(d\), the same geometric side labels determine the
+left side of \(\bar d\) to be the right side of \(d\), and conversely.  This
+is the paired construction required by the paper's dart-successor argument:
+the two orientations of one edge are not chosen independently.
+
+We first choose all endpoint parameters that the two side labels must satisfy.
+The terminal access field of
+\(\noderef{PlaneDrawingDartVertexSectorGeometry}\) gives positive radii and
+apertures whose terminal left endpoint cones for \(d\) and for \(\bar d\) are
+contained in \(C.successorSector(d)\) and
+\(C.successorSector(\bar d)\).  Since \(C.star.successor\) is a permutation
+by \(\noderef{PlaneDrawingDartVertexStarData}\), \(d\) and \(\bar d\) have
+unique predecessor darts \(p_d\) and \(p_{\bar d}\).  The successor-initial
+access field of \(\noderef{PlaneDrawingDartVertexSectorGeometry}\), applied
+to these predecessors, gives positive radii and apertures whose initial left
+endpoint cones for \(d\) and for \(\bar d\) lie respectively in
+\(C.successorSector(p_d)\) and \(C.successorSector(p_{\bar d})\).  Shrink the
+endpoint radii and apertures so that they are below all four of these positive
+sector-access bounds and below the appropriate local disk radii from
+\(\noderef{PlaneDrawingDartVertexStarData}\).
+
+For each of \(\gamma\) and \(\bar\gamma\), choose endpoint-isolating radii by
+\(\noderef{PolygonalArcEndpointIsolationExists}\), and shrink them as just
+described.  Endpoint isolation is monotone under decreasing the radii, so the
+shrunk radii still satisfy \(\noderef{PolygonalArcEndpointIsolation}\).
+Apply \(\noderef{PlaneDrawingDartArcEndpointAwaySeparation}\) to the two
+oriented darts with their chosen radii, and choose a common positive collar
+scale smaller than the two away-from-endpoints separation constants and
+smaller than the endpoint radii.  This common scale is used for the single
+geometric collar of the edge, so the two side labels are coupled from the
+start.
+
+Now build the collar locally.  For the \(d\)-orientation, choose control
+radii below the common scale and endpoint radii by
+\(\noderef{PolygonalArcCollarControlRadiiExistsBelow}\), then choose middle
+segments and forbidden margins by
+\(\noderef{PolygonalArcCollarMiddleSegmentDataExists}\) and
+\(\noderef{PolygonalArcCollarMiddleForbiddenMarginsExists}\).  Choose
+compatible oriented tubes by
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\) with
+aperture caps equal to the source and target apertures selected above.  The
+new endpoint half-tube helper
+\(\noderef{PolygonalArcEndpointLeftHalfTubeSubsetLeftCones}\) then proves
+that the first left half-tube inside the source endpoint ball lies in the
+chosen initial left cone, and that the last left half-tube inside the target
+endpoint ball lies in the chosen terminal left cone, both over the larger
+endpoint balls rather than merely over the smaller control balls.
+
+Choose vertex-local pieces and local side data using
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\).  It
+gives source and target left side pieces contained in the same initial and
+terminal endpoint left cones.  The attachment fields in
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\), together with the
+local-side-data inclusions in
+\(\noderef{PolygonalArcCollarLocalSideData}\), make these endpoint left side
+pieces nonempty: the outgoing left attachment lies in the source left side
+piece, and the incoming left attachment lies in the target left side piece.
+Finally assemble these middle half-tubes and local side pieces using
+\(\noderef{PolygonalArcSideStripAssembly}\), obtaining side-strip data for
+\(\gamma\) whose left strip is exactly the union of the positive half-tubes
+and the left local side pieces.
+
+Perform the same construction on the same geometric collar with the opposite
+side label for the reverse orientation \(\bar\gamma\).  Equivalently, after
+constructing the two geometric side sets, package the reverse orientation by
+\(\noderef{PolygonalSideStripsReverseOfSameCarrier}\), using the carrier and
+endpoint equalities from \(\noderef{PlaneDrawingDartArcData}\).  The result
+is side-strip data \(S_d\) and \(S_{\bar d}\) satisfying
+\[
+  S_d.rightStrip=S_{\bar d}.leftStrip,\qquad
+  S_{\bar d}.rightStrip=S_d.leftStrip.
+\]
+Because the endpoint left pieces for both orientations were included in the
+construction before this packaging, each of the two exported left strips
+contains the endpoint pieces assigned to its orientation.
+
+The two sector-meeting conclusions now follow directly.  For \(d\), the
+target endpoint left side piece is nonempty, lies in \(S_d.leftStrip\), lies
+in the chosen terminal left cone, and this cone is contained in
+\(C.successorSector(d)\).  The chosen target radius was also below the local
+disk radius at \(d.toProd.2\), using the target endpoint identity in
+\(\noderef{PlaneDrawingDartArcData}\), so this piece gives a point of
+\[
+  C.successorSector(d)\cap S_d.leftStrip\cap
+  B(D(d.toProd.2),C.star.localDiskRadius(d.toProd.2)).
+\]
+The same argument gives the terminal-sector intersection for \(\bar d\).
+If \(p\) is a predecessor with \(C.star.successor(p)=d\), the source endpoint
+left side piece of \(d\) was chosen in the initial left cone supplied by the
+successor-initial access field for \(p\).  It is nonempty, lies in
+\(S_d.leftStrip\), lies in \(C.successorSector(p)\), and lies in the local
+disk at \(p.toProd.2\).  This gives the required source-sector intersection
+for \(d\); the proof for \(\bar d\) is identical.
+
+It remains to justify complement containment and local ownership.  Consider a
+point of either exported left strip.  If it lies outside the two endpoint
+balls, then it is in the common collar at distance smaller than the chosen
+scale from the selected edge carrier.  The scale is below the corresponding
+away-from-endpoints separation supplied by
+\(\noderef{PlaneDrawingDartArcEndpointAwaySeparation}\), so the point cannot
+belong to
+\(\noderef{OrdinaryDrawingImageWithoutEdge}(G,D,A.dartEdge(d))\).  It also
+cannot lie on the selected edge carrier, because side strips are disjoint from
+their arc carrier by \(\noderef{PolygonalSideStrips}\).  Inside an endpoint
+ball, non-endpoint tubes and non-endpoint vertex collars are excluded by the
+control-radius and tube-disjointness fields of
+\(\noderef{PolygonalArcCollarControlRadiiExistsBelow}\),
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\), and
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\).
+The remaining endpoint half-tube and endpoint left-side-piece cases lie in
+one of the selected endpoint left cones; each such cone is contained in one of
+the successor sectors supplied by
+\(\noderef{PlaneDrawingDartVertexSectorGeometry}\), and every successor
+sector is contained in the complement of the drawing image.  Thus both
+exported left strips are contained in
+\((\noderef{OrdinaryDrawingImage}(G,D))^c\), and they are nonempty by the
+endpoint pieces already described.
+
+For local ownership, let \(x\in\gamma.relativeInterior\).  The side-strip
+datum \(S_d\) has an open collar containing \(\gamma.relativeInterior\) by
+\(\noderef{PolygonalSideStrips}\); take \(U=S_d.collar\).  If
+\(y\in U\cap(\noderef{OrdinaryDrawingImage}(G,D))^c\), then \(y\) is not in
+\(\gamma.relativeInterior\), because the carrier of \(\gamma\) is the drawn
+edge carrier by \(\noderef{PlaneDrawingDartArcData}\) and that carrier is
+part of \(\noderef{OrdinaryDrawingImage}(G,D)\).  The collar-minus-arc field
+of \(\noderef{PolygonalSideStrips}\) puts \(y\) in
+\(S_d.leftStrip\cup S_d.rightStrip\), and the reversal identity rewrites
+\(S_d.rightStrip\) as \(S_{\bar d}.leftStrip\).  Hence
+\[
+  U\cap(\noderef{OrdinaryDrawingImage}(G,D))^c
+    \subseteq S_d.leftStrip\cup S_{\bar d}.leftStrip .
+\]
+The proof for a relative-interior point of \(\bar\gamma\) is the same with
+the two orientations interchanged.  This proves every asserted property of
+the pair \(S_d,S_{\bar d}\).
+\end{proof}

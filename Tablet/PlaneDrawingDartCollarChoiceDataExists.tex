@@ -93,26 +93,26 @@ first initial cone bound is \(<K_0(d)\), whose last terminal cone bound is
 \(<K_1(d)\), whose non-first tubes avoid the source endpoint ball, and whose
 non-last tubes avoid the target endpoint ball.
 
-The endpoint half-tube fields follow from the explicit endpoint-coordinate
-calculation formalized in the endpoint strengthenings.  At the source,
-\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperAttachmentStrengthening}\)
-records the initial chart for a first half-tube point:
+The endpoint half-tube fields are the point at which the larger chosen
+endpoint balls must be used.  Apply
+\(\noderef{PolygonalArcEndpointLeftHalfTubeSubsetLeftCones}\) to the
+compatible oriented tube datum for \(\gamma_d\), the endpoint-isolation
+predicate with radii \(r_0(d),r_1(d)\), and the two strict cone-bound
+inequalities just obtained.  Its conclusion says exactly that
 \[
-  z=\Phi(t,s),\qquad t>0,\qquad 0<s<\text{halfWidth}.
+  \text{first left half-tube}\cap B(\gamma_d.source,r_0(d))
+    \subseteq
+  PolygonalArcInitialEndpointLeftCone(\gamma_d,r_0(d),K_0(d))
 \]
-The compatible-tube inequality gives
-\(\text{halfWidth}<\kappa^{init} t\), and the chosen bound
-\(\kappa^{init}<K_0(d)\) gives \(0<s<K_0(d)t\).  If the same point lies in
-the source endpoint ball of radius \(r_0(d)\), the endpoint-chart definition
-\(\noderef{PolygonalArcInitialEndpointLeftCone}\) gives the remaining disk
-inequality for the cone with parameters \(r_0(d),K_0(d)\).  Thus the first
-left half-tube inside the source endpoint ball lies in
-\(PolygonalArcInitialEndpointLeftCone(\gamma_d,r_0(d),K_0(d))\).  At the
-target, the reversed terminal chart in
-\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperAttachmentStrengthening}\)
-gives the analogous coordinates for the last left half-tube; the terminal
-cone-bound inequality and the ball condition put it inside
-\(PolygonalArcTerminalEndpointLeftCone(\gamma_d,r_1(d),K_1(d))\).  Finally,
+and
+\[
+  \text{last left half-tube}\cap B(\gamma_d.target,r_1(d))
+    \subseteq
+  PolygonalArcTerminalEndpointLeftCone(\gamma_d,r_1(d),K_1(d)).
+\]
+This helper uses the half-tube parametrization and the ball membership
+directly, so the conclusion is over the radii \(r_0(d),r_1(d)\), not merely
+over the smaller control radii.  Finally,
 \(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\)
 gives vertex-local pieces and local-side data, and it gives exactly the two
 endpoint left-side-piece inclusions into these initial and terminal endpoint

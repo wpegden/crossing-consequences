@@ -1,6 +1,7 @@
 import Tablet.OrdinaryDrawingImage
 import Tablet.PlaneDrawingDartArcData
 import Tablet.PlaneDrawingDartArcEndpointAwaySeparation
+import Tablet.PlaneDrawingDartCoherentSideStripsForPair
 import Tablet.PlaneDrawingDartVertexSectorGeometry
 import Tablet.PlaneDrawingDartVertexStarData
 import Tablet.PolygonalArc

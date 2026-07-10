@@ -1,0 +1,89 @@
+\begin{helper}
+Let \(\gamma\) be a polygonal arc with fixed collar control radii, middle
+segments, forbidden margins, and compatible oriented tube data.  Let
+\(r_0,r_1\) be endpoint-isolating radii for \(\gamma\), and let
+\(K_0,K_1>0\).  If the compatible tube datum has initial cone bound on the
+first segment smaller than \(K_0\), and terminal cone bound on the last
+segment smaller than \(K_1\), then
+\[
+  T^+_0\cap B(\gamma.source,r_0)
+    \subseteq PolygonalArcInitialEndpointLeftCone(\gamma,r_0,K_0)
+\]
+and
+\[
+  T^+_{last}\cap B(\gamma.target,r_1)
+    \subseteq PolygonalArcTerminalEndpointLeftCone(\gamma,r_1,K_1),
+\]
+where \(T^+_0\) and \(T^+_{last}\) are the left half-tubes of the first and
+last listed segments.
+\end{helper}
+\begin{proof}
+We prove the source statement; the target statement is the same calculation
+in the terminal reversed chart.  By
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\), the compatible
+oriented tube datum has separated half-tubes whose underlying separated tube
+data are described by \(\noderef{PolygonalArcCollarSeparatedTubeData}\).  Thus
+a point \(z\in T^+_0\) has coordinates
+\[
+  z=\gamma.source+t d+s\,\operatorname{PlanarRot90}(d),
+  \qquad d=\gamma.vertices[1]-\gamma.source,
+\]
+with \(t\) between the first lower and upper parameters and
+\(0<s<w_0\), where \(w_0\) is the first half-width.  The endpoint-isolation
+predicate \(\noderef{PolygonalArcEndpointIsolation}\) gives
+\[
+  0<r_0<\operatorname{dist}(\gamma.source,\gamma.vertices[1]),
+\]
+so \(d\ne0\).  The definition of \(\noderef{PlanarRot90}\) gives
+\(\langle d,\operatorname{PlanarRot90}(d)\rangle=0\) and equal norms for the
+two axes.  Therefore the additional hypothesis
+\(z\in B(\gamma.source,r_0)\) is exactly the disk inequality
+\[
+  t^2+s^2<
+  \left(r_0/
+    \operatorname{dist}(\gamma.source,\gamma.vertices[1])\right)^2
+\]
+in these endpoint coordinates.
+
+It remains to check the aperture inequality.  The separated tube datum has
+positive lower parameter, so \(0<t\).  The compatibility field
+\[
+  w_0<\kappa^{init}_0\,\mathrm{lower}_0
+\]
+from \(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\), together
+with \(\kappa^{init}_0<K_0\) and \(t>\mathrm{lower}_0>0\), gives
+\[
+  s<w_0<K_0t .
+\]
+Since also \(0<s\), the coordinates of \(z\) satisfy exactly the four
+defining inequalities in
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\).  Hence the source
+left-half containment follows.
+
+For the target, write \(j=\gamma.vertices.length-2\) and use the left-half
+coordinates on the last segment
+\[
+  z=(1-t)\gamma.vertices[j]+t\gamma.target
+      +s\,\operatorname{PlanarRot90}(\gamma.target-\gamma.vertices[j]),
+  \qquad 0<s<w_j.
+\]
+Equivalently, in the terminal endpoint chart used by
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\),
+\[
+  z=\gamma.target+(1-t)(\gamma.vertices[j]-\gamma.target)
+      +(-s)\operatorname{PlanarRot90}(\gamma.vertices[j]-\gamma.target).
+\]
+The target ball membership gives the terminal disk inequality, and the
+terminal compatibility field
+\[
+  w_j<\kappa^{term}_j(1-\mathrm{upper}_j),
+  \qquad \kappa^{term}_j<K_1,
+\]
+with \(t<\mathrm{upper}_j<1\), gives
+\[
+  -K_1(1-t)<-s<0 .
+\]
+These are precisely the defining inequalities of
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\), proving the target
+left-half containment.
+\end{proof}

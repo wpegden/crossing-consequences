@@ -184,6 +184,7 @@
 | PlaneDrawingDartArcDataExists | proof | - | closed |
 | PlaneDrawingDartArcEndpointAwaySeparation | proof | - | closed |
 | PlaneDrawingDartCoherentSideStripsExist | proof | - | open |
+| PlaneDrawingDartCoherentSideStripsForPair | proof | - | open |
 | PlaneDrawingDartCollarChoiceData | definition | - | closed |
 | PlaneDrawingDartCollarChoiceDataExists | proof | - | open |
 | PlaneDrawingDartFirstGermsForRadii | proof | - | closed |
@@ -249,6 +250,7 @@
 | PolygonalArcEndpointGluedVerticesBasic | proof | - | closed |
 | PolygonalArcEndpointIsolation | definition | - | closed |
 | PolygonalArcEndpointIsolationExists | proof | - | closed |
+| PolygonalArcEndpointLeftHalfTubeSubsetLeftCones | proof | - | closed |
 | PolygonalArcEndpointTaperedWedgeModel | proof | - | closed |
 | PolygonalArcFinitePolygonalSet | proof | - | closed |
 | PolygonalArcFromCircularOrderedSamples | definition | - | closed |
@@ -426,4 +428,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 385/421 closed
+**Summary:** 386/423 closed

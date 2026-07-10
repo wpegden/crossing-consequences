@@ -19,137 +19,67 @@ both \(S_d.leftStrip\) and
 \(d\).
 \end{lemma}
 \begin{proof}
-We make the side-strip choices one unoriented edge at a time.  Fix an edge
-with darts \(d\) and \(\bar d=d.symm\), and write
-\(\gamma=A.dartArc(d)\) and \(\gamma'=A.dartArc(\bar d)\).  By
-\(\noderef{PlaneDrawingDartArcData}\), the two arcs have the same drawn edge
-carrier and their endpoints are interchanged.  Thus the two arcs have the same
-relative interior by the carrier and endpoint description in
-\(\noderef{PolygonalArc}\).  In a sufficiently small endpoint ball, endpoint
-isolation from \(\noderef{PolygonalArcEndpointIsolationExists}\) says that
-each arc meets the ball only in its incident endpoint segment.  Since the
-carriers are the same set, these endpoint segments determine the same radial
-germ as an unoriented germ; the orientations are opposite for the two darts.
-Consequently the geometric side that is right for \(d\) along this edge is
-the geometric side that is left for \(\bar d\), and conversely.
-
-We now place the endpoint wedges.  For any dart \(a\), the terminal access
-field of \(\noderef{PlaneDrawingDartVertexSectorGeometry}\) supplies positive
-\(R_T(a),K_T(a)\) with
+Partition the finite dart set into the two-element orbits of the involution
+\(a\mapsto\bar a=a.symm\); an oriented edge in a simple graph has distinct
+endpoints, so a dart is not equal to its reverse.  For each orbit choose one
+representative \(a\).
+Apply \(\noderef{PlaneDrawingDartCoherentSideStripsForPair}\) to this
+representative.  It gives side-strip data \(S_a\) for \(A.dartArc(a)\) and
+\(S_{\bar a}\) for \(A.dartArc(\bar a)\), with the reversal identities
 \[
-  \noderef{PolygonalArcTerminalEndpointLeftCone}(A.dartArc(a),R_T(a),K_T(a))
-    \subseteq C.successorSector(a).
+  S_a.rightStrip=S_{\bar a}.leftStrip,\qquad
+  S_{\bar a}.rightStrip=S_a.leftStrip,
 \]
-Because \(C.star.successor\) is a permutation, every dart \(a\) also has a
-unique predecessor \(p=(C.star.successor)^{-1}(a)\).  The successor-initial
-access field of the same node supplies positive \(R_I(p),K_I(p)\) with
+with both left strips nonempty and contained in
+\((\noderef{OrdinaryDrawingImage}(G,D))^c\), with the required local
+complement-ownership neighborhoods for the two orientations, and with both
+the terminal sector witness for each orientation and the source-sector witness
+for any predecessor whose successor is one of the two orientations.  Finite
+choice over the finitely many orbits defines \(sideStrips(b)\) for every dart
+\(b\): if \(b=a\) for the chosen representative use \(S_a\), and if
+\(b=\bar a\) use \(S_{\bar a}\).  Each dart belongs to exactly one such orbit,
+so this definition is unambiguous.
+
+We now verify the fields in the statement.  The nonemptiness and complement
+containment of \(sideStrips(b).leftStrip\) are exactly the corresponding
+two-orientation conclusions of
+\(\noderef{PlaneDrawingDartCoherentSideStripsForPair}\) for the orbit
+containing \(b\).  The reversal identity
 \[
-  \noderef{PolygonalArcInitialEndpointLeftCone}(A.dartArc(a),R_I(p),K_I(p))
-    \subseteq C.successorSector(p).
+  sideStrips(b).rightStrip=sideStrips(\bar b).leftStrip
 \]
-At the target endpoint of \(a\) choose the left endpoint taper inside the
-first displayed cone, and at the source endpoint of \(a\) choose the left
-endpoint taper inside the second displayed cone.  The definitions of
-\(\noderef{PolygonalArcInitialEndpointLeftCone}\) and
-\(\noderef{PolygonalArcTerminalEndpointLeftCone}\) are open wedge conditions
-in endpoint coordinates, and the radii and apertures just listed are positive,
-so each chosen wedge contains points arbitrarily close to the corresponding
-endpoint along the nonendpoint part of the incident germ.  For the reverse
-dart these same two geometric endpoint wedges are assigned the opposite side
-label, by the orientation reversal established in the previous paragraph.
+is also one of the two displayed identities from the same pair helper,
+according as \(b\) is the chosen representative or its reverse.
 
-Choose the rest of the collar for the common edge carrier thin enough to avoid
-the drawing.  More explicitly, first shrink the endpoint balls for \(d\) and
-\(\bar d\) so that all four endpoint wedges remain inside their access cones
-and inside the corresponding local disks of \(C.star\).  Applying
-\(\noderef{PlaneDrawingDartArcEndpointAwaySeparation}\) to each of the two
-darts gives positive away-from-endpoint separations from the selected edge
-carrier to the drawing image with the endpoint balls deleted.  Take a common
-collar scale smaller than both separations and smaller than the endpoint
-radii.  The polygonal collar construction
-\(\noderef{PolygonalArcCollar}\), equivalently the explicit assembly
-\(\noderef{PolygonalArcSideStripAssembly}\), then gives an open collar of the
-common relative interior whose two side strips are the two geometric sides
-chosen above.  The middle rectangles and bend sectors are chosen below the
-common scale, so outside the endpoint balls they cannot meet the drawing away
-from the selected edge.  Inside the endpoint balls, the selected endpoint
-wedges lie in successor sectors, and the sectors are contained in the drawing
-complement by \(\noderef{PlaneDrawingDartVertexSectorGeometry}\).  The side
-strips are disjoint from the selected edge carrier by
-\(\noderef{PolygonalSideStrips}\).  Hence both geometric side strips for this
-edge lie in \((\noderef{OrdinaryDrawingImage}(G,D))^c\).
-
-Let \(S_d\) be the side-strip datum for \(\gamma\) with these two geometric
-side labels.  For \(\gamma'\), use
-\(\noderef{PolygonalSideStripsReverseOfSameCarrier}\) with the carrier and
-endpoint equalities from \(\noderef{PlaneDrawingDartArcData}\).  It gives a
-side-strip datum \(S_{\bar d}\) for \(\gamma'\) whose left strip is
-\(S_d.rightStrip\) and whose right strip is \(S_d.leftStrip\).  This records
-the reversal identity for both orientations of the edge.  Repeating the
-construction over the finite set of unoriented edges and using finite choice
-defines \(S_a\) for every dart \(a\), and gives
-\[
-  S_a.rightStrip=S_{\bar a}.leftStrip
-\]
-for every dart.
-
-The left strips are nonempty.  For a chosen orientation, the endpoint left
-wedge contains a point by the positivity of its radius and aperture, and this
-point lies in the corresponding left strip.  For the reverse orientation the
-left strip is the opposite geometric side of the same collar, whose endpoint
-wedge was also chosen nonempty.  Thus every \(S_a.leftStrip\) is nonempty.
-The complement containment was proved edge by edge above, so
-\[
-  S_a.leftStrip\subseteq(\noderef{OrdinaryDrawingImage}(G,D))^c
-\]
-for every dart \(a\).
-
-We prove the local complement ownership field.  Fix a dart \(a\) and
-\(x\in (A.dartArc(a)).relativeInterior\).  The side-strip datum \(S_a\)
-contains an open collar of the relative interior by
-\(\noderef{PolygonalSideStrips}\).  Choose an open neighborhood \(U\) of
-\(x\) inside a single sufficiently small collar chart: a middle rectangle, an
-interior bend disk, or an endpoint taper away from the endpoint itself.  The
-same scale choices used above make \(U\) meet the drawing only in the local
-piece of the selected edge carrier.  Therefore a point of
+For local complement ownership, fix a dart \(b\) and
+\(x\in (A.dartArc(b)).relativeInterior\).  In the orbit containing \(b\), the
+pair helper supplies an open set \(U\) containing \(x\) such that
 \[
   U\cap(\noderef{OrdinaryDrawingImage}(G,D))^c
+    \subseteq sideStrips(b).leftStrip\cup
+      sideStrips(\bar b).leftStrip .
 \]
-is in the collar but not in the relative interior of the selected edge arc.
-The collar-minus-relative-interior identity in
-\(\noderef{PolygonalSideStrips}\) puts it in \(S_a.leftStrip\) or
-\(S_a.rightStrip\).  In the second case the reversal identity just proved
-identifies \(S_a.rightStrip\) with \(S_{\bar a}.leftStrip\).  Hence
-\[
-  U\cap(\noderef{OrdinaryDrawingImage}(G,D))^c
-    \subseteq S_a.leftStrip\cup S_{\bar a}.leftStrip .
-\]
+This is precisely the local ownership field required here.
 
-It remains to record the two sector-meeting facts.  Fix a dart \(d\).  The
-terminal endpoint wedge chosen for \(d\) is nonempty, lies in
-\(S_d.leftStrip\), lies inside the terminal left cone with parameters
-\(R_T(d),K_T(d)\), and therefore lies in \(C.successorSector(d)\).  The
-endpoint ball was chosen inside the local disk at \(d.toProd.2\), using the
-target endpoint identity from \(\noderef{PlaneDrawingDartArcData}\) and the
-positive local disk radius in \(\noderef{PlaneDrawingDartVertexStarData}\).
-Thus
+For the first sector-meeting field, fix \(b\).  The terminal-sector
+conclusion of the pair helper for the orientation \(b\) gives a point in
 \[
-  C.successorSector(d)\cap S_d.leftStrip\cap
-  B(D(d.toProd.2),C.star.localDiskRadius(d.toProd.2))
+  C.successorSector(b)\cap sideStrips(b).leftStrip\cap
+  B(D(b.toProd.2),C.star.localDiskRadius(b.toProd.2)).
 \]
-is nonempty.
+Thus the required triple intersection is nonempty.
 
-For the successor-left-strip intersection, put \(s=C.star.successor(d)\).
-The successor-tail field of \(\noderef{PlaneDrawingDartVertexStarData}\) says
-that \(s.toProd.1=d.toProd.2\).  The initial endpoint wedge chosen for \(s\)
-using the predecessor \(d\) is nonempty, lies in \(S_s.leftStrip\), and lies
-inside the initial left cone contained in \(C.successorSector(d)\).  The
-source endpoint identity from \(\noderef{PlaneDrawingDartArcData}\) and the
-same local-disk bound put this point in the local disk at \(d.toProd.2\).
-Hence
+For the successor-left-strip field, fix \(b\) and put
+\(s=C.star.successor(b)\).  Consider the orbit containing \(s\).  The
+source-sector conclusion of
+\(\noderef{PlaneDrawingDartCoherentSideStripsForPair}\), applied in that
+orbit with predecessor \(p=b\), gives a point in
 \[
-  C.successorSector(d)\cap S_{C.star.successor(d)}.leftStrip\cap
-  B(D(d.toProd.2),C.star.localDiskRadius(d.toProd.2))
+  C.successorSector(b)\cap sideStrips(s).leftStrip\cap
+  B(D(b.toProd.2),C.star.localDiskRadius(b.toProd.2)),
 \]
-is nonempty.  The constructed family \(S\) has all asserted properties.
+because \(C.star.successor(b)=s\) by definition.  Since
+\(s=C.star.successor(b)\), this is exactly the second nonempty intersection
+claimed in the statement.  Hence the family \(sideStrips\) has all the
+asserted properties.
 \end{proof}
