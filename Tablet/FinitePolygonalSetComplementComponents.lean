@@ -4,6 +4,7 @@ import Tablet.ComplementComponentDisjointUnionRight
 import Tablet.ComplementComponentsFiniteHitFamily
 import Tablet.ConnectedSubsetContainedInUniqueComplementComponent
 import Tablet.FinitePointComplementBaseCase
+import Tablet.FinitePolygonalSetElementaryComplexExists
 import Tablet.FinitePolygonalSet
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.PositiveSeparation
@@ -93,4 +94,8 @@ lemma FinitePolygonalSetComplementComponents (K : FinitePolygonalSet) :
     exact
       ComplementComponentsFiniteHitFamily K.carrier P
         hPne hPsub hPconn hhit
+  have elementary_complex_exists :
+      Nonempty (FinitePolygonalSetElementaryComplex K) :=
+    FinitePolygonalSetElementaryComplexExists K
+  rcases elementary_complex_exists with ⟨elementary_complex⟩
   sorry

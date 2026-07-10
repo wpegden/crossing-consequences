@@ -1,0 +1,91 @@
+\begin{helper}
+Every finite polygonal set \(K\) has an elementary complex refinement in the
+sense of \(\noderef{FinitePolygonalSetElementaryComplex}\).
+\end{helper}
+\begin{proof}
+Write \(K\) in the form supplied by \(\noderef{FinitePolygonalSet}\): it has a
+finite listed point set \(K_{\mathrm{pt}}\), a finite listed segment set
+\(K_{\mathrm{seg}}\), all listed segment endpoints lie in
+\(K_{\mathrm{pt}}\), intersections of distinct listed segments are listed
+points, and the carrier of \(K\) is
+\[
+  K_{\mathrm{pt}}\cup
+  \bigcup_{s=(A,B)\in K_{\mathrm{seg}}} [A,B].
+\]
+Set the vertex set \(V\) equal to \(K_{\mathrm{pt}}\).
+
+Fix a raw listed segment \(s=(A,B)\).  The non-degeneracy field of
+\(\noderef{FinitePolygonalSet}\) gives \(A\ne B\).  Apply
+\(\noderef{FiniteElementarySegmentCutParameterList}\) to \(A\), \(B\), and the
+finite point set \(K_{\mathrm{pt}}\).  We obtain a finite strictly increasing
+list \(L_s\) whose entries are exactly \(0\), \(1\), and the parameters
+\(t\in[0,1]\) for which the affine point
+\(\ell_s(t)=\operatorname{lineMap}(A,B;t)\) is listed in \(K_{\mathrm{pt}}\).
+Moreover, if \(L_s(k)\) and \(L_s(k+1)\) are consecutive entries, there is no
+listed parameter strictly between them.
+
+For every raw segment \(s=(A,B)\) and every consecutive pair
+\(L_s(k)<L_s(k+1)\), form the closed subsegment
+\[
+  [\ell_s(L_s(k)),\ell_s(L_s(k+1))].
+\]
+Let \(E\) be the finite set of all ordered endpoint pairs produced in this
+way, with duplicate endpoint pairs identified by the finite-set quotient.  It
+is finite because \(K_{\mathrm{seg}}\) is finite and each \(L_s\) is a finite
+list.  The two endpoints of each such edge are listed points: by the
+membership criterion for \(L_s\), each endpoint parameter is either \(0\), or
+\(1\), or maps to a listed point; in the first two cases the endpoint is one
+of the raw segment endpoints, hence listed by \(\noderef{FinitePolygonalSet}\).
+Strict increase gives distinct endpoint parameters, and the affine map on a
+non-degenerate segment is injective, so every elementary edge is
+non-degenerate.  By construction it is a consecutive cut subsegment of its
+raw segment and is contained in that raw segment.
+
+No listed vertex lies in the relative interior of an elementary edge.  Indeed,
+let \(e=[\ell_s(u),\ell_s(v)]\) be an elementary edge with \(u<v\) consecutive
+in \(L_s\), and suppose \(x\in K_{\mathrm{pt}}\) lies in the open segment
+between its endpoints.  Since \(e\) is a subsegment of the raw segment
+\([A,B]\), the point \(x\) has a unique raw parameter \(t\in[0,1]\), and
+openness inside the smaller segment gives \(u<t<v\).  Because
+\(x=\ell_s(t)\) is listed, the membership criterion for \(L_s\) says
+\(t\in L_s\).  This contradicts the gap property in
+\(\noderef{FiniteElementarySegmentCutParameterList}\) for the consecutive
+entries \(u\) and \(v\).  Since \(V=K_{\mathrm{pt}}\), this is exactly the
+required absence of vertices in elementary edge interiors.
+
+The elementary edges cover every raw segment.  If \(x\in[A,B]\), write
+\(x=\ell_s(t)\) with \(t\in[0,1]\).  The list \(L_s\) is strictly increasing,
+contains \(0\) and \(1\), and has all entries in \([0,1]\).  Therefore
+\(\noderef{FiniteSortedRealCutListCoversUnitInterval}\) gives a consecutive
+gap \([L_s(k),L_s(k+1)]\) containing \(t\).  Hence \(x\) lies in the
+corresponding elementary subsegment.  Conversely every elementary subsegment
+was constructed inside its raw segment, so the union of all elementary
+subsegments over all raw segments is exactly the raw-segment part of \(K\).
+Together with \(V=K_{\mathrm{pt}}\) and the carrier identity in
+\(\noderef{FinitePolygonalSet}\), this gives
+\[
+  K = V\cup\bigcup_{e\in E} e .
+\]
+
+It remains to check disjointness of relative interiors of distinct elementary
+edges.  First take two elementary edges coming from the same raw segment.  In
+the affine parameter line their open interiors correspond to disjoint open
+intervals between entries of the same strictly increasing list.  If the
+intervals are adjacent, \(\noderef{CollinearAdjacentSubsegmentsMeetAtEndpoint}\)
+identifies the intersection of the two closed subsegments with their common
+endpoint, so the open interiors are disjoint.  If the intervals are separated,
+the order of the list makes the open parameter intervals disjoint directly.
+Injectivity of the affine parametrization transfers this disjointness to the
+plane.
+
+Now take elementary edges lying in two distinct raw listed segments.  If a
+point \(x\) lay in both open elementary edges, then \(x\) would lie in both
+underlying raw segments.  The intersection-listing field of
+\(\noderef{FinitePolygonalSet}\) would imply \(x\in K_{\mathrm{pt}}=V\).  But
+the previous no-vertex-in-interior paragraph says that no vertex of \(V\) lies
+in the open interior of either elementary edge, a contradiction.  Thus
+distinct elementary edges have disjoint relative interiors in all cases.
+
+The finite sets \(V\) and \(E\), together with the facts just proved, are
+precisely an elementary complex refinement of \(K\).
+\end{proof}
