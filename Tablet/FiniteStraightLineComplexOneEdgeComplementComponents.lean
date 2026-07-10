@@ -264,4 +264,71 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
   -- `Csigma \ openSegment ℝ a b`; old components outside `Csigma`, refined
   -- endpoint sector decompositions, and the middle rectangular side pieces
   -- are now handled.
-  sorry
+  classical
+  rcases hFiniteA with ⟨oldComps, hOldComps_component, hOldComps_cover⟩
+  let hitFamily : Finset (Set (EuclideanSpace ℝ (Fin 2))) :=
+    oldComps.filter (fun C => C ≠ Csigma) ∪ groupedLocalPieces
+  let P : hitFamily → Set (EuclideanSpace ℝ (Fin 2)) := fun i => i.1
+  have hPne : ∀ i : hitFamily, (P i).Nonempty := by
+    intro i
+    dsimp [P]
+    have hi := Finset.mem_union.mp i.2
+    rcases hi with hi_old | hi_grouped
+    · exact (hOldComponentPersists i.1
+        (hOldComps_component i.1 (Finset.mem_filter.mp hi_old).1)
+        (Finset.mem_filter.mp hi_old).2).2.1
+    · exact (hgroupedLocalPiece_data i.1 hi_grouped).1
+  have hPsub :
+      ∀ i : hitFamily, P i ⊆ (A ∪ segment ℝ a b)ᶜ := by
+    intro i
+    dsimp [P]
+    have hi := Finset.mem_union.mp i.2
+    rcases hi with hi_old | hi_grouped
+    · exact (hOldComponentPersists i.1
+        (hOldComps_component i.1 (Finset.mem_filter.mp hi_old).1)
+        (Finset.mem_filter.mp hi_old).2).2.2.1
+    · intro x hx
+      exact (hgroupedLocalPiece_data i.1 hi_grouped).2.2 hx |>.1
+  have hPconn : ∀ i : hitFamily, IsConnected (P i) := by
+    intro i
+    dsimp [P]
+    have hi := Finset.mem_union.mp i.2
+    rcases hi with hi_old | hi_grouped
+    · exact (hOldComponentPersists i.1
+        (hOldComps_component i.1 (Finset.mem_filter.mp hi_old).1)
+        (Finset.mem_filter.mp hi_old).2).2.2.2.1
+    · exact (hgroupedLocalPiece_data i.1 hi_grouped).2.1
+  have hhit :
+      ∀ C : Set (EuclideanSpace ℝ (Fin 2)),
+        ComplementComponent (A ∪ segment ℝ a b) C →
+          ∃ i : hitFamily, (C ∩ P i).Nonempty := by
+    intro C hC
+    have hC_subset_old_compl : C ⊆ Aᶜ := by
+      intro x hxC hxA
+      exact hC.2.1 hxC (Or.inl hxA)
+    rcases ConnectedSubsetContainedInUniqueComplementComponent A C hC.1
+        hC_subset_old_compl hC.2.2.1 with
+      ⟨D, hD_data, _hD_unique⟩
+    rcases hD_data with ⟨hD_component, hC_subset_D⟩
+    have hD_mem_old : D ∈ oldComps :=
+      hOldComps_cover D hD_component
+    by_cases hD_eq : D = Csigma
+    · have hC_subset_Csigma : C ⊆ Csigma := by
+        simpa [hD_eq] using hC_subset_D
+      rcases hLocalGroupedPieceHit C hC hC_subset_Csigma with
+        ⟨G, hG_mem, hCG⟩
+      refine ⟨⟨G, ?_⟩, ?_⟩
+      · exact Finset.mem_union.mpr (Or.inr hG_mem)
+      · simpa [P]
+        using hCG
+    · have hD_mem_hit : D ∈ hitFamily := by
+        exact Finset.mem_union.mpr
+          (Or.inl (Finset.mem_filter.mpr ⟨hD_mem_old, hD_eq⟩))
+      have hCD_nonempty : (C ∩ D).Nonempty := by
+        rcases hC.1 with ⟨x, hxC⟩
+        exact ⟨x, hxC, hC_subset_D hxC⟩
+      refine ⟨⟨D, hD_mem_hit⟩, ?_⟩
+      simpa [P] using hCD_nonempty
+  exact
+    ComplementComponentsFiniteHitFamily (A ∪ segment ℝ a b) P
+      hPne hPsub hPconn hhit

@@ -152,7 +152,7 @@
 | FiniteSortedRealCutListEndpointEntries | proof | Endpoint entries of a sorted cut list | closed |
 | FiniteStraightLineComplexCarrierCompact | proof | - | closed |
 | FiniteStraightLineComplexComplementComponents | proof | - | closed |
-| FiniteStraightLineComplexOneEdgeComplementComponents | proof | - | open |
+| FiniteStraightLineComplexOneEdgeComplementComponents | proof | - | closed |
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
 | GeometricArcDrawing | definition | - | closed |
@@ -464,4 +464,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 426/459 closed
+**Summary:** 427/459 closed
