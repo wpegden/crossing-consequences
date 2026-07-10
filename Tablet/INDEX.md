@@ -149,7 +149,7 @@
 | FiniteSortedRealCutListEndpointEntries | helper | proof | closed | - | Endpoint entries of a sorted cut list | Preamble |
 | FiniteStraightLineComplexCarrierCompact | lemma | proof | closed | - | - | Preamble |
 | FiniteStraightLineComplexComplementComponents | helper | proof | closed | - | - | FinitePointComplementBaseCase |
-| FiniteStraightLineComplexOneEdgeComplementComponents | helper | proof | open | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ComplementComponentsFiniteHitFamily, ConnectedSubsetContainedInUniqueComplementComponent, FinitePlanarClockwiseSuccessorSectors, FiniteStraightLineComplexCarrierCompact, OneEdgeEndpointGermPositiveRayDistinct, OneEdgeEndpointNonincidentFeatureSeparation, OneEdgeEndpointRadiusRefinement, OneEdgeMiddleRectangleSidePieces, OneEdgeOldComponentBookkeeping, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
+| FiniteStraightLineComplexOneEdgeComplementComponents | helper | proof | open | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ComplementComponentsFiniteHitFamily, ConnectedSubsetContainedInUniqueComplementComponent, FinitePlanarClockwiseSuccessorSectors, FiniteStraightLineComplexCarrierCompact, OneEdgeEndpointGermPositiveRayDistinct, OneEdgeEndpointNonincidentFeatureSeparation, OneEdgeEndpointRadiusRefinement, OneEdgeMiddleParametersFromEndpointRadii, OneEdgeMiddleRectangleSidePieces, OneEdgeOldComponentBookkeeping, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | GeometricArcCarrierCompact | helper | proof | closed | - | Compact nonempty geometric edge carriers | GeometricArcDrawing |
 | GeometricArcCarrierEndpointOrInterior | helper | proof | closed | - | Carrier points are endpoints or relative-interior points | GeometricArcDrawing |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
@@ -172,6 +172,7 @@
 | OneEdgeEndpointGermPositiveRayDistinct | helper | proof | closed | - | - | Preamble |
 | OneEdgeEndpointNonincidentFeatureSeparation | helper | proof | closed | - | - | PositiveSeparation |
 | OneEdgeEndpointRadiusRefinement | helper | proof | closed | - | - | Preamble |
+| OneEdgeMiddleParametersFromEndpointRadii | helper | proof | closed | - | - | Preamble |
 | OneEdgeMiddleRectangleSidePieces | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90Norm |
 | OneEdgeOldComponentBookkeeping | helper | proof | closed | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ConnectedSubsetContainedInUniqueComplementComponent |
 | OpenConnectedComponentPolygonallyConnected | lemma | proof | closed | - | - | ComplementComponent, ComponentSegmentInOpenBall, PolygonalPath, PolygonalPathConstant, PolygonalPathExtendSegment, PolygonalPathSegment, PolygonallyPathConnected |
@@ -454,4 +455,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 450 nodes | **Closed:** 417 | **Open:** 33
+**Total:** 451 nodes | **Closed:** 418 | **Open:** 33

@@ -1,0 +1,39 @@
+\begin{helper}
+Let \(a\ne b\) and let \(r_a,r_b>0\) be endpoint radii satisfying
+\[
+  r_a+r_b<|a-b|.
+\]
+Then there are parameters \(0<t_0<t_1<1\) such that the closed parameter
+interval \([t_0,t_1]\) lies in the relative interior of \([a,b]\), the initial
+cut point \((1-t_0)a+t_0b\) lies in \(B(a,r_a)\), the terminal cut point
+\((1-t_1)a+t_1b\) lies in \(B(b,r_b)\), and
+\[
+  t_0|a-b|<r_a,\qquad (1-t_1)|a-b|<r_b .
+\]
+\end{helper}
+\begin{proof}
+Since \(a\ne b\), put \(d=|a-b|>0\).  Define
+\[
+  t_0=\frac{r_a}{2d},\qquad t_1=1-\frac{r_b}{2d}.
+\]
+The positivity of \(r_a,r_b\) and \(d\) gives \(t_0>0\) and \(t_1<1\).  Also
+\[
+  t_0+\frac{r_b}{2d}=\frac{r_a+r_b}{2d}<1,
+\]
+because \(r_a+r_b<d<2d\).  Hence \(t_0<t_1\).  Therefore every
+\(t\in[t_0,t_1]\) satisfies \(0<t<1\), so the whole closed parameter interval
+lies in the relative interior of the segment.
+
+The distance from \(a\) to the affine point \((1-t)a+tb\) is \(t d\) for
+\(t\ge0\), and the distance from this point to \(b\) is \((1-t)d\) whenever
+\(t\le1\).  Thus
+\[
+  |(1-t_0)a+t_0b-a|=t_0d=\frac{r_a}{2}<r_a
+\]
+and
+\[
+  |(1-t_1)a+t_1b-b|=(1-t_1)d=\frac{r_b}{2}<r_b .
+\]
+These are exactly the claimed endpoint-ball containments and the displayed
+strict inequalities.
+\end{proof}

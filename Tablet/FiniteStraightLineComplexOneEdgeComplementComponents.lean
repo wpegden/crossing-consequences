@@ -8,6 +8,7 @@ import Tablet.FiniteStraightLineComplexCarrierCompact
 import Tablet.OneEdgeEndpointGermPositiveRayDistinct
 import Tablet.OneEdgeEndpointNonincidentFeatureSeparation
 import Tablet.OneEdgeEndpointRadiusRefinement
+import Tablet.OneEdgeMiddleParametersFromEndpointRadii
 import Tablet.OneEdgeMiddleRectangleSidePieces
 import Tablet.OneEdgeOldComponentBookkeeping
 import Tablet.OpenConnectedComponentPolygonallyConnected
@@ -151,28 +152,30 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
           exact hgerms.2 hsame)
   have hAcompact : IsCompact A :=
     FiniteStraightLineComplexCarrierCompact A V E hA
+  rcases OneEdgeMiddleParametersFromEndpointRadii a b ra rb hab hra_pos hrb_pos
+      hradii_sum_lt with
+    ⟨t0, t1, ht0_pos, ht01, ht1_lt, ht0_reaches_a, ht1_reaches_b,
+      hline_t0_ball_a, hline_t1_ball_b, ht_mem_open⟩
   have hMiddleSubsegment_nonempty :
       (AffineMap.lineMap a b ''
-        Set.Icc ((1 : ℝ) / 3) ((2 : ℝ) / 3)).Nonempty := by
-    refine ⟨AffineMap.lineMap a b ((1 : ℝ) / 2), ?_⟩
-    refine ⟨(1 : ℝ) / 2, ?_, rfl⟩
-    constructor <;> norm_num
+        Set.Icc t0 t1).Nonempty := by
+    refine ⟨AffineMap.lineMap a b ((t0 + t1) / 2), ?_⟩
+    refine ⟨(t0 + t1) / 2, ?_, rfl⟩
+    constructor <;> linarith
   have hMiddleSubsegment_compact :
       IsCompact
         (AffineMap.lineMap a b ''
-          Set.Icc ((1 : ℝ) / 3) ((2 : ℝ) / 3)) :=
+          Set.Icc t0 t1) :=
     (isCompact_Icc.image AffineMap.lineMap_continuous)
   have hMiddleSubsegment_disjoint_A :
       Disjoint
         (AffineMap.lineMap a b ''
-          Set.Icc ((1 : ℝ) / 3) ((2 : ℝ) / 3)) A := by
+          Set.Icc t0 t1) A := by
     rw [Set.disjoint_left]
     intro x hx hxA
     rcases hx with ⟨t, ht, rfl⟩
-    have ht_open : t ∈ Set.Ioo (0 : ℝ) 1 := by
-      rw [Set.mem_Icc] at ht
-      rw [Set.mem_Ioo]
-      constructor <;> linarith
+    have ht_open : t ∈ Set.Ioo (0 : ℝ) 1 :=
+      ht_mem_open t ht
     have hxopen : AffineMap.lineMap a b t ∈ openSegment ℝ a b := by
       rw [openSegment_eq_image_lineMap]
       exact ⟨t, ht_open, rfl⟩
@@ -180,9 +183,8 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
   rcases PositiveSeparation hMiddleSubsegment_nonempty ⟨a, haA⟩
       hMiddleSubsegment_compact hAcompact hMiddleSubsegment_disjoint_A with
     ⟨δmid, hδmid_pos, hδmid_sep⟩
-  rcases OneEdgeMiddleRectangleSidePieces A a b ((1 : ℝ) / 3) ((2 : ℝ) / 3)
-      δmid hab (by norm_num) (by norm_num) (by norm_num) hδmid_pos
-      hδmid_sep with
+  rcases OneEdgeMiddleRectangleSidePieces A a b t0 t1 δmid hab
+      ht0_pos ht01 ht1_lt hδmid_pos hδmid_sep with
     ⟨εmid, hεmid_pos, middleRect, middleLeft, middleRight,
       hmiddleRect_nonempty, hmiddleRect_open,
       hmiddleLeft_nonempty, hmiddleLeft_open, hmiddleLeft_connected,
