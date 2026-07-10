@@ -1,0 +1,36 @@
+\begin{helper}
+Let \(A\subseteq\mathbb R^2\), and let \(\sigma=[a,b]\) be a
+nondegenerate closed segment with \(a,b\in A\).  Suppose that the relative
+interior \(\sigma^\circ\) is disjoint from \(A\).  Then there is an old
+complement component \(C_\sigma\) of \(A\) containing \(\sigma^\circ\), this
+old component is unique among complement components of \(A\) containing
+\(\sigma^\circ\), and every complement component \(C\) of \(A\) with
+\(C\ne C_\sigma\) is disjoint from the closed segment \(\sigma\) and remains a
+complement component of \(A\cup\sigma\).
+\end{helper}
+\begin{proof}
+By \(\noderef{ComplementComponent}\), a complement component of \(A\) is a
+nonempty connected subset of \(A^c\) that is maximal among connected subsets
+of \(A^c\).  The set \(\sigma^\circ\) is nonempty because \(a\ne b\), is
+connected because it is convex, and is contained in \(A^c\) by the assumed
+disjointness from \(A\).  Therefore
+\(\noderef{ConnectedSubsetContainedInUniqueComplementComponent}\) gives a
+unique complement component \(C_\sigma\) of \(A\) containing
+\(\sigma^\circ\).
+
+Let \(C\) be a complement component of \(A\) with \(C\ne C_\sigma\).  If
+\(C\) met \(\sigma^\circ\), then
+\(\noderef{ComplementComponentAbsorbsConnectedSubset}\), applied to the
+connected nonempty set \(\sigma^\circ\subseteq A^c\), would imply
+\(\sigma^\circ\subseteq C\).  Since \(\sigma^\circ\subseteq C_\sigma\) as
+well, this would contradict the uniqueness of \(C_\sigma\).  Hence
+\(C\cap\sigma^\circ=\varnothing\).
+
+The endpoints \(a\) and \(b\) lie in \(A\), while \(C\subseteq A^c\) by
+\(\noderef{ComplementComponent}\).  Thus \(C\) is disjoint from the two
+endpoints.  Since the closed segment \(\sigma\) is the union of its two
+endpoints and \(\sigma^\circ\), \(C\cap\sigma=\varnothing\).  Now
+\(\noderef{ComplementComponentDisjointUnionRight}\) applies with
+\(B=\sigma\), and shows that the same set \(C\) is a complement component of
+\(A\cup\sigma\).
+\end{proof}

@@ -3,6 +3,7 @@ import Tablet.ComplementComponentAbsorbsConnectedSubset
 import Tablet.ComplementComponentDisjointUnionRight
 import Tablet.ComplementComponentsFiniteHitFamily
 import Tablet.ConnectedSubsetContainedInUniqueComplementComponent
+import Tablet.OneEdgeOldComponentBookkeeping
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.PositiveSeparation
 
@@ -51,4 +52,14 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
         ∀ C : Set (EuclideanSpace ℝ (Fin 2)),
           ComplementComponent (A ∪ segment ℝ a b) C → C ∈ comps := by
 -- BODY
+  have haA : a ∈ A := by
+    rw [hA]
+    exact Or.inl haV
+  have hbA : b ∈ A := by
+    rw [hA]
+    exact Or.inl hbV
+  rcases OneEdgeOldComponentBookkeeping A a b hab haA hbA hNewInteriorDisjoint with
+    ⟨Csigma, hCsigma, hOpenSegment_Csigma, hUnique_Csigma, hOldComponentPersists⟩
+  -- The remaining proof is the local finite hitting family inside
+  -- `Csigma \ openSegment ℝ a b`; old components outside `Csigma` are now handled.
   sorry
