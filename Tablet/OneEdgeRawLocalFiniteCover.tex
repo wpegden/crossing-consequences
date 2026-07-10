@@ -4,9 +4,9 @@ Let \(A\subseteq\mathbb R^2\), let \(C_\sigma\) be a complement component of
 we are given finite endpoint-sector families
 \(\{S^a_i\}_{i\in I_a}\) and \(\{S^b_j\}_{j\in I_b}\), a middle rectangle
 \(R\), and two middle side pieces \(L\) and \(M\).  Assume that each endpoint
-sector is connected and contained in the corresponding endpoint ball and in
-the complement of \(A\cup[a,b]\) (for the \(b\)-sectors, written with the
-opposite orientation \([b,a]\)); that \(L\) and \(M\) are connected subsets of
+sector is open, connected, and contained in the corresponding endpoint ball
+and in the complement of \(A\cup[a,b]\) (for the \(b\)-sectors, written with
+the opposite orientation \([b,a]\)); that \(L\) and \(M\) are connected subsets of
 \((A\cup[a,b])^c\); that
 \[
   R\setminus[a,b]\subseteq L\cup M;
@@ -51,7 +51,9 @@ nonempty, connected, contained in \(A^c\), and meets the complement component
 \[
   Q_k\subseteq C_\sigma .
 \]
-This proves all retained-piece properties.
+This proves all retained-piece properties.  The openness of the endpoint
+sectors is part of the input data, but no retained-piece conclusion requires
+openness.
 
 Now let
 \[
