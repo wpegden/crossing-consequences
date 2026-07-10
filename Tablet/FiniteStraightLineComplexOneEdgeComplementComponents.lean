@@ -10,6 +10,7 @@ import Tablet.OneEdgeEndpointRadiusRefinement
 import Tablet.OneEdgeEndpointSectorComplementPackage
 import Tablet.OneEdgeMiddleParametersFromEndpointRadii
 import Tablet.OneEdgeMiddleOpenSegmentNeighborhood
+import Tablet.OneEdgeGroupedLocalPieceHit
 import Tablet.OneEdgeRawLocalFiniteCover
 import Tablet.OneEdgeMiddleRectangleEndpointBallOverlaps
 import Tablet.OneEdgeMiddleRectangleSidePieces
@@ -160,6 +161,24 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
       openSegment ℝ a b ⊆
         ((Metric.ball a ra ∪ middleRect) ∪ Metric.ball b rb) :=
     hLocalSegmentNeighborhood.2
+  have hSegment_subset_localUnion :
+      segment ℝ a b ⊆
+        ((Metric.ball a ra ∪ middleRect) ∪ Metric.ball b rb) := by
+    intro x hx
+    rw [← insert_endpoints_openSegment (𝕜 := ℝ) a b] at hx
+    rcases hx with rfl | hx
+    · left
+      left
+      exact Metric.mem_ball_self hra_pos
+    · rcases hx with rfl | hxopen
+      · right
+        exact Metric.mem_ball_self hrb_pos
+      · exact hOpenSegment_subset_localUnion hxopen
+  have hCsigma_path : PolygonallyPathConnected Csigma := by
+    have hAopen_compl : IsOpen Aᶜ := hAcompact.isClosed.isOpen_compl
+    exact
+      OpenConnectedComponentPolygonallyConnected Aᶜ Csigma hAopen_compl
+        (by simpa using hCsigma)
   have hmiddleLeft_sectorA :
       ∃ i, (middleLeft ∩ sectorA i).Nonempty := by
     rcases hmiddleLeft_ball_a with ⟨x, ⟨hxleft, hxball⟩⟩
@@ -228,6 +247,19 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
                       P ⊆ γ.carrier ∩ (segment ℝ a b)ᶜ := by
     intro γ U hU hsegU hsrc htgt
     exact PolygonalPathOrderedFirstHitPrefix γ a b U hU hsegU hsrc htgt
+  have hLocalGroupedPieceHit :
+      ∀ C : Set (EuclideanSpace ℝ (Fin 2)),
+        ComplementComponent (A ∪ segment ℝ a b) C →
+          C ⊆ Csigma →
+            ∃ G ∈ groupedLocalPieces, (C ∩ G).Nonempty := by
+    intro C hC hC_subset_Csigma
+    exact
+      OneEdgeGroupedLocalPieceHit A Csigma C
+        ((Metric.ball a ra ∪ middleRect) ∪ Metric.ball b rb) a b
+        rawPieces piece groupedLocalPieces groupedLocalPieceOf
+        hC hC_subset_Csigma hCsigma.2.1 hCsigma_path
+        hOpenSegment_Csigma hLocalUnion_open hSegment_subset_localUnion
+        hraw_cover hgroupedLocalPiece_mem hrawPiece_subset_groupedLocalPiece
   -- The remaining proof is the local finite hitting family inside
   -- `Csigma \ openSegment ℝ a b`; old components outside `Csigma`, refined
   -- endpoint sector decompositions, and the middle rectangular side pieces

@@ -1,0 +1,53 @@
+\begin{helper}
+Let \(A\subseteq\mathbb R^2\), let \([a,b]\) be the new closed segment, and let
+\(C_\sigma\subseteq A^c\) be a polygonally path connected set containing the
+open segment \((a,b)\).  Let \(C\) be a complement component of
+\(A\cup[a,b]\) such that \(C\subseteq C_\sigma\).  Let \(U\) be an open
+neighborhood of the closed segment \([a,b]\).
+
+Suppose a finite retained raw local family \(\{Q_i:i\in I\}\) covers every
+point of \(U\cap C_\sigma\) which is not on \([a,b]\).  Suppose also that each
+retained raw piece \(Q_i\) is contained in a grouped local piece \(G_i\), and
+that each \(G_i\) belongs to a finite family \(\mathcal G\).  Then \(C\) meets
+some member of \(\mathcal G\).
+\end{helper}
+\begin{proof}
+Choose \(x\in C\).  Since \(C\subseteq C_\sigma\), we have \(x\in C_\sigma\).
+Choose the midpoint \(z\) of \([a,b]\).  The midpoint lies in the open segment
+\((a,b)\), hence \(z\in C_\sigma\).  By the polygonal path connectedness of
+\(C_\sigma\), in the sense of \(\noderef{PolygonallyPathConnected}\), there is
+a polygonal path \(\gamma\) from \(x\) to \(z\) whose carrier is contained in
+\(C_\sigma\).
+
+The point \(x\) is not on \([a,b]\): indeed \(C\subseteq (A\cup[a,b])^c\) by
+the definition of complement component \(\noderef{ComplementComponent}\), so
+no point of \(C\) lies on the added segment.  The endpoint \(z\) of the path
+lies on \([a,b]\).  Since \(U\) is open and contains the closed segment,
+\(\noderef{PolygonalPathOrderedFirstHitPrefix}\) applied to \(\gamma\) gives a
+point \(y\) and a connected set \(P\) such that
+\[
+  y\in\gamma,\qquad y\in U,\qquad y\notin [a,b],
+\]
+\[
+  x\in P,\qquad y\in P,\qquad
+  P\subseteq \gamma\cap [a,b]^c .
+\]
+Because the carrier of \(\gamma\) is contained in \(C_\sigma\) and
+\(C_\sigma\subseteq A^c\), the set \(P\) is contained in \(A^c\).  Together with
+\(P\subseteq [a,b]^c\), this gives
+\[
+  P\subseteq (A\cup[a,b])^c .
+\]
+The set \(P\) is nonempty and connected, and it meets \(C\) at \(x\).  Therefore
+\(\noderef{ComplementComponentAbsorbsConnectedSubset}\), applied to the
+new complement component \(C\), implies \(P\subseteq C\).  In particular
+\(y\in C\), and since \(C\subseteq C_\sigma\), also \(y\in C_\sigma\).
+
+Now \(y\in U\cap C_\sigma\) and \(y\notin [a,b]\).  The raw local covering
+hypothesis gives a retained raw piece \(Q_i\) with \(y\in Q_i\).  By the
+grouping hypothesis, \(Q_i\subseteq G_i\) and \(G_i\in\mathcal G\).  Hence
+\[
+  y\in C\cap G_i,
+\]
+so \(C\) meets the grouped local piece \(G_i\in\mathcal G\), as required.
+\end{proof}
