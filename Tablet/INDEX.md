@@ -91,6 +91,7 @@
 | FinalVertexPolygonalScreening | helper | proof | closed | - | Final moving-vertex screening | FinitePointLineAvoidance, FinitePolygonalSet |
 | FiniteAnchorListPolygonalScreening | helper | proof | closed | - | - | FinalVertexPolygonalScreening, SingleVertexPolygonalScreening |
 | FiniteAuxiliaryFaceQuotient | helper | proof | closed | - | - | Preamble |
+| FiniteConnectedIntersectionGrouping | helper | proof | closed | - | - | Preamble |
 | FiniteCyclicAngleSuccessor | helper | proof | closed | - | - | Preamble |
 | FiniteElementarySegmentCutParameterList | helper | proof | closed | - | Finite cut parameters on one elementary segment | Preamble |
 | FinitePlanarClockwiseSuccessorSectors | helper | proof | closed | - | - | FiniteCyclicAngleSuccessor, PlanarClockwiseSweptTwoRayEndpointConesInSector, PlanarNormalizedAngleRepresentation, PlanarRot90ClockwiseWedgeRayPartition, PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90Norm, PlanarRot90Orthogonal, PlanarSlitDiskEndpointConesAvoidRay |
@@ -149,7 +150,7 @@
 | FiniteSortedRealCutListEndpointEntries | helper | proof | closed | - | Endpoint entries of a sorted cut list | Preamble |
 | FiniteStraightLineComplexCarrierCompact | lemma | proof | closed | - | - | Preamble |
 | FiniteStraightLineComplexComplementComponents | helper | proof | closed | - | - | FinitePointComplementBaseCase |
-| FiniteStraightLineComplexOneEdgeComplementComponents | helper | proof | open | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ComplementComponentsFiniteHitFamily, ConnectedSubsetContainedInUniqueComplementComponent, FiniteStraightLineComplexCarrierCompact, OneEdgeEndpointNonincidentFeatureSeparation, OneEdgeEndpointRadiusRefinement, OneEdgeEndpointSectorComplementPackage, OneEdgeMiddleOpenSegmentNeighborhood, OneEdgeMiddleParametersFromEndpointRadii, OneEdgeMiddleRectangleEndpointBallOverlaps, OneEdgeMiddleRectangleSidePieces, OneEdgeOldComponentBookkeeping, OneEdgeRawLocalFiniteCover, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
+| FiniteStraightLineComplexOneEdgeComplementComponents | helper | proof | open | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ComplementComponentsFiniteHitFamily, ConnectedSubsetContainedInUniqueComplementComponent, FiniteConnectedIntersectionGrouping, FiniteStraightLineComplexCarrierCompact, OneEdgeEndpointNonincidentFeatureSeparation, OneEdgeEndpointRadiusRefinement, OneEdgeEndpointSectorComplementPackage, OneEdgeMiddleOpenSegmentNeighborhood, OneEdgeMiddleParametersFromEndpointRadii, OneEdgeMiddleRectangleEndpointBallOverlaps, OneEdgeMiddleRectangleSidePieces, OneEdgeOldComponentBookkeeping, OneEdgeRawLocalFiniteCover, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | GeometricArcCarrierCompact | helper | proof | closed | - | Compact nonempty geometric edge carriers | GeometricArcDrawing |
 | GeometricArcCarrierEndpointOrInterior | helper | proof | closed | - | Carrier points are endpoints or relative-interior points | GeometricArcDrawing |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
@@ -459,4 +460,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 455 nodes | **Closed:** 422 | **Open:** 33
+**Total:** 456 nodes | **Closed:** 423 | **Open:** 33

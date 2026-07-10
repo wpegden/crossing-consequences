@@ -1,0 +1,64 @@
+\begin{helper}
+Let \(X\) be a topological space, let \(s\) be a finite set of indices, and
+let \(\{P_i\}_{i\in s}\) be a finite indexed family of subsets of \(X\).
+Let \(K\subseteq X\).  Assume that every \(P_i\), \(i\in s\), is nonempty,
+connected, and contained in \(K\).  Put an adjacency relation on \(s\) by
+joining \(i\) to \(j\) when \(P_i\cap P_j\ne\varnothing\), and group indices
+by the reflexive-transitive closure of this nonempty-intersection relation.
+
+Then there is a finite family of grouped unions, together with for each
+\(i\in s\) a grouped union \(G_i\), such that
+\[
+  G_i=\bigcup_{\substack{j\in s\\ i\leadsto j}} P_j,
+\]
+where \(i\leadsto j\) means that \(j\) is reachable from \(i\) by a finite
+chain of nonempty intersections.  Every grouped union in the finite family is
+one of the \(G_i\)'s, every \(G_i\) belongs to the finite family, and every
+member of the finite family is nonempty, connected, and contained in \(K\).
+Moreover \(P_i\subseteq G_i\) for every \(i\in s\), so any point lying in a
+raw piece lies in the grouped union attached to that raw piece.
+\end{helper}
+\begin{proof}
+For \(i\in s\), let
+\[
+  T_i=\{j\in s: i\leadsto j\},
+\]
+where reachability is computed using the relation
+\[
+  R(u,v) \quad\Longleftrightarrow\quad
+  u\in s,\ v\in s,\ \text{and } P_u\cap P_v\ne\varnothing .
+\]
+Define
+\[
+  G_i=\bigcup_{j\in T_i}P_j .
+\]
+The required finite family is the image of the finite set \(s\) under
+\(i\mapsto G_i\); duplicates are simply ignored.  Hence every \(G_i\) with
+\(i\in s\) belongs to the family, and every member of the family is equal to
+some \(G_i\) with \(i\in s\).
+
+Fix \(i\in s\).  The set \(T_i\) is nonempty because \(i\in T_i\) by the
+reflexive part of reachability.  Thus \(G_i\) is nonempty: since \(P_i\) is
+nonempty and \(P_i\subseteq G_i\), \(G_i\) has a point.  Also
+\(G_i\subseteq K\), because each set \(P_j\) with \(j\in T_i\) has
+\(j\in s\), and every such \(P_j\) is contained in \(K\).
+
+It remains to prove that \(G_i\) is connected.  Every \(P_j\), \(j\in T_i\),
+is connected by hypothesis.  The intersection graph on the subfamily
+\(\{P_j:j\in T_i\}\) is connected.  Indeed, if \(j,k\in T_i\), then there is
+a chain of nonempty intersections from \(i\) to \(j\) and one from \(i\) to
+\(k\).  Since nonempty intersection is symmetric, reversing the first chain
+and then following the second gives a chain from \(j\) to \(k\), and every
+source index along that combined chain still belongs to \(T_i\).  The standard
+connected-union theorem for a family of connected sets whose intersection
+graph is connected therefore shows that
+\[
+  \bigcup_{j\in T_i}P_j=G_i
+\]
+is connected.
+
+Finally, for each \(i\in s\), the inclusion \(P_i\subseteq G_i\) follows from
+the same reflexive reachability \(i\leadsto i\).  Thus any point in a raw
+piece \(P_i\) lies in its grouped union \(G_i\), completing all asserted
+properties.
+\end{proof}

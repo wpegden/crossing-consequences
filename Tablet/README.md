@@ -93,6 +93,7 @@
 | FinalVertexPolygonalScreening | proof | Final moving-vertex screening | closed |
 | FiniteAnchorListPolygonalScreening | proof | - | closed |
 | FiniteAuxiliaryFaceQuotient | proof | - | closed |
+| FiniteConnectedIntersectionGrouping | proof | - | closed |
 | FiniteCyclicAngleSuccessor | proof | - | closed |
 | FiniteElementarySegmentCutParameterList | proof | Finite cut parameters on one elementary segment | closed |
 | FinitePlanarClockwiseSuccessorSectors | proof | - | closed |
@@ -460,4 +461,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 422/455 closed
+**Summary:** 423/456 closed

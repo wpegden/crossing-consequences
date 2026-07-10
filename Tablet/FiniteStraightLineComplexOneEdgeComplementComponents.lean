@@ -3,6 +3,7 @@ import Tablet.ComplementComponentAbsorbsConnectedSubset
 import Tablet.ComplementComponentDisjointUnionRight
 import Tablet.ComplementComponentsFiniteHitFamily
 import Tablet.ConnectedSubsetContainedInUniqueComplementComponent
+import Tablet.FiniteConnectedIntersectionGrouping
 import Tablet.FiniteStraightLineComplexCarrierCompact
 import Tablet.OneEdgeEndpointNonincidentFeatureSeparation
 import Tablet.OneEdgeEndpointRadiusRefinement
@@ -197,6 +198,22 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
       hmiddleRight_subset_compl hmiddle_cover hsectorA_cover hsectorB_cover
       hmiddleLeft_sectorA hmiddleRight_sectorA hmiddleLeft_sectorB
       hmiddleRight_sectorB
+  rcases hRawLocalCover with
+    ⟨rawPieces, piece, hpiece_sectorA, hpiece_sectorB, hpiece_middleLeft,
+      hpiece_middleRight, hraw_mem, hraw_piece_data, hraw_cover,
+      hraw_middle_overlaps⟩
+  have hGroupedLocalPieces :=
+    FiniteConnectedIntersectionGrouping rawPieces piece
+      ((A ∪ segment ℝ a b)ᶜ ∩ Csigma)
+      (fun k hk => (hraw_piece_data k hk).1)
+      (fun k hk => (hraw_piece_data k hk).2.1)
+      (fun k hk x hx =>
+        ⟨(hraw_piece_data k hk).2.2.1 hx,
+          (hraw_piece_data k hk).2.2.2 hx⟩)
+  rcases hGroupedLocalPieces with
+    ⟨groupedLocalPieces, groupedLocalPieceOf, hgroupedLocalPiece_eq,
+      hgroupedLocalPiece_mem, hgroupedLocalPiece_rep,
+      hgroupedLocalPiece_data, hrawPiece_subset_groupedLocalPiece⟩
   -- The remaining proof is the local finite hitting family inside
   -- `Csigma \ openSegment ℝ a b`; old components outside `Csigma`, refined
   -- endpoint sector decompositions, and the middle rectangular side pieces
