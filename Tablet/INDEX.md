@@ -17,6 +17,7 @@
 | ComplementComponent | definition | definition | closed | - | - | Preamble |
 | ComplementComponentAbsorbsConnectedSubset | helper | proof | closed | - | - | ComplementComponent |
 | ComplementComponentDisjointUnionRight | helper | proof | closed | - | - | ComplementComponent |
+| ComplementComponentNearestPointContactApproach | lemma | proof | closed | - | - | ComplementComponent |
 | ComplementComponentsFiniteHitFamily | helper | proof | closed | - | - | ComplementComponentAbsorbsConnectedSubset |
 | ComponentSegmentInOpenBall | helper | proof | closed | - | - | ComplementComponent |
 | ConnectedEulerFormula | lemma | proof | open | - | - | DeleteNonbridgeMergesFaces, PlaneFaceData, PlaneTreeOneFace |
@@ -87,7 +88,7 @@
 | EndpointUnitDiskTriplePointInChosenDisk | helper | proof | closed | - | Triple chord points lie in their selected disk | Preamble |
 | EndpointUnitDiskWireConstruction | lemma | proof | closed | - | Endpoint-fixed polygonal filling of the unit disk | EndpointRectangularWireReplacement, EndpointUnitDiskAssemblyFromLocalReplacements, EndpointUnitDiskLocalReplacement, EndpointUnitMultiplePointDisks |
 | EndpointUnitMultiplePointDisks | lemma | proof | closed | - | Isolating the multiple chord-intersection points | EndpointUnitChordMultiplePointControl |
-| EveryFaceIncidentDart | lemma | proof | open | - | - | ComplementComponent, ConnectedGraphVertexIncidentDart, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PlaneFaceData, PlaneFaceDataEdgeInteriorLocalSideIncidentFace, PlaneFaceDataVertexSectorIncidentFace, PolygonalArc, PolygonalSideStrips |
+| EveryFaceIncidentDart | lemma | proof | closed | - | - | ComplementComponent, ComplementComponentNearestPointContactApproach, ConnectedGraphVertexIncidentDart, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryDrawingImageContactDichotomy, OrdinaryPolygonalDrawing, PlaneFaceData, PlaneFaceDataEdgeInteriorLocalSideIncidentFace, PlaneFaceDataVertexSectorIncidentFace, PolygonalArc, PolygonalSideStrips |
 | FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
 | FinalVertexPolygonalScreening | helper | proof | closed | - | Final moving-vertex screening | FinitePointLineAvoidance, FinitePolygonalSet |
 | FiniteAnchorListPolygonalScreening | helper | proof | closed | - | - | FinalVertexPolygonalScreening, SingleVertexPolygonalScreening |
@@ -186,6 +187,7 @@
 | OrdinaryDrawingImage | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingImageCompact | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryDrawingImageComplementOpen | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PolygonalArc |
+| OrdinaryDrawingImageContactDichotomy | lemma | proof | closed | - | - | OrdinaryDrawingImage, PlaneFaceData |
 | OrdinaryDrawingImageFinitePolygonalSet | lemma | proof | closed | - | - | FinitePolygonalSet, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcFinitePolygonalSet |
 | OrdinaryDrawingImageWithoutEdge | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | helper | proof | closed | - | - | OrdinaryPolygonalDrawing, SegmentSameRayInitialSubsegment |
@@ -466,4 +468,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 462 nodes | **Closed:** 433 | **Open:** 29
+**Total:** 464 nodes | **Closed:** 436 | **Open:** 28

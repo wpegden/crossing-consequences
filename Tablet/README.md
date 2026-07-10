@@ -19,6 +19,7 @@
 | ComplementComponent | definition | - | closed |
 | ComplementComponentAbsorbsConnectedSubset | proof | - | closed |
 | ComplementComponentDisjointUnionRight | proof | - | closed |
+| ComplementComponentNearestPointContactApproach | proof | - | closed |
 | ComplementComponentsFiniteHitFamily | proof | - | closed |
 | ComponentSegmentInOpenBall | proof | - | closed |
 | ConnectedEulerFormula | proof | - | open |
@@ -89,7 +90,7 @@
 | EndpointUnitDiskTriplePointInChosenDisk | proof | Triple chord points lie in their selected disk | closed |
 | EndpointUnitDiskWireConstruction | proof | Endpoint-fixed polygonal filling of the unit disk | closed |
 | EndpointUnitMultiplePointDisks | proof | Isolating the multiple chord-intersection points | closed |
-| EveryFaceIncidentDart | proof | - | open |
+| EveryFaceIncidentDart | proof | - | closed |
 | FaceDegreeLowerBound | proof | - | open |
 | FinalVertexPolygonalScreening | proof | Final moving-vertex screening | closed |
 | FiniteAnchorListPolygonalScreening | proof | - | closed |
@@ -188,6 +189,7 @@
 | OrdinaryDrawingImage | definition | - | closed |
 | OrdinaryDrawingImageCompact | proof | - | closed |
 | OrdinaryDrawingImageComplementOpen | proof | - | closed |
+| OrdinaryDrawingImageContactDichotomy | proof | - | closed |
 | OrdinaryDrawingImageFinitePolygonalSet | proof | - | closed |
 | OrdinaryDrawingImageWithoutEdge | definition | - | closed |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | proof | - | closed |
@@ -467,4 +469,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 433/462 closed
+**Summary:** 436/464 closed

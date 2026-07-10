@@ -1,6 +1,8 @@
 import Tablet.ComplementComponent
+import Tablet.ComplementComponentNearestPointContactApproach
 import Tablet.ConnectedGraphVertexIncidentDart
 import Tablet.DrawingFaceComponent
+import Tablet.OrdinaryDrawingImageContactDichotomy
 import Tablet.OrdinaryDrawingImage
 import Tablet.OrdinaryDrawingImageCompact
 import Tablet.OrdinaryPolygonalDrawing
@@ -21,11 +23,13 @@ lemma EveryFaceIncidentDart {V : Type*} [Fintype V] (G : SimpleGraph V)
     G.Connected → 3 ≤ Fintype.card V → 0 < G.edgeFinset.card →
       ∀ F : A.Face, ∃ d : G.Dart, A.leftFace d = F := by
 -- BODY
-  intro hconn _hn hedge F
+  intro hconn hn hedge F
+  have _hDcrossing : D.crossingSet.card = 0 := hD
   have hFaceComponent :
       ComplementComponent (OrdinaryDrawingImage G D) (A.faceSet F) := by
     simpa [DrawingFaceComponent] using A.face_component F
-  rcases hFaceComponent with
+  have hFaceComponentData := hFaceComponent
+  rcases hFaceComponentData with
     ⟨hFaceNonempty, hFaceSubsetCompl, _hFaceConnected, _hFaceMax⟩
   rcases hFaceNonempty with ⟨p, hpF⟩
   have hpComplement : p ∈ (OrdinaryDrawingImage G D)ᶜ :=
@@ -53,4 +57,39 @@ lemma EveryFaceIncidentDart {V : Type*} [Fintype V] (G : SimpleGraph V)
                     y ∈ (OrdinaryDrawingImage G D)ᶜ →
                       ∃ a : G.Dart, A.leftFace a = F :=
     PlaneFaceDataEdgeInteriorLocalSideIncidentFace G D A F
-  sorry
+  have hImageNonempty : (OrdinaryDrawingImage G D).Nonempty := by
+    have hcard_pos : 0 < Fintype.card V :=
+      lt_of_lt_of_le (by norm_num : (0 : ℕ) < 3) hn
+    rcases Fintype.card_pos_iff.mp hcard_pos with ⟨v⟩
+    refine ⟨D.vertexPlacement v, ?_⟩
+    rw [OrdinaryDrawingImage]
+    exact Or.inl ⟨v, rfl⟩
+  rcases (OrdinaryDrawingImageCompact G D).exists_infDist_eq_dist hImageNonempty p with
+    ⟨x, hxImage, hnearest⟩
+  have hApproach :
+      ∀ U : Set (EuclideanSpace ℝ (Fin 2)),
+        IsOpen U → x ∈ U →
+          ∃ y, y ∈ A.faceSet F ∧ y ∈ U ∧
+            y ∈ (OrdinaryDrawingImage G D)ᶜ ∧ y ≠ x :=
+    ComplementComponentNearestPointContactApproach
+      (OrdinaryDrawingImage G D) (A.faceSet F) p x
+      hFaceComponent hpF hxImage hnearest
+  rcases OrdinaryDrawingImageContactDichotomy G D A x hxImage with
+    ⟨v, hxVertex⟩ | ⟨d, hxRel⟩
+  · have hxBall :
+        x ∈ Metric.ball (D.vertexPlacement v) (A.localDiskRadius v) := by
+      rw [hxVertex]
+      exact Metric.mem_ball_self (A.localDiskRadius_pos v)
+    rcases hApproach
+        (Metric.ball (D.vertexPlacement v) (A.localDiskRadius v))
+        Metric.isOpen_ball hxBall with
+      ⟨y, hyF, hyBall, hyCompl, hyNeX⟩
+    have hyNeVertex : y ≠ D.vertexPlacement v := by
+      intro hyEq
+      exact hyNeX (hyEq.trans hxVertex.symm)
+    exact hVertexSectorIncident v y hyF hyBall hyNeVertex hyCompl
+  · rcases hEdgeInteriorIncident d x hxRel with
+      ⟨U, hUopen, hxU, hUincident⟩
+    rcases hApproach U hUopen hxU with
+      ⟨y, hyF, hyU, hyCompl, _hyNeX⟩
+    exact hUincident y hyF hyU hyCompl

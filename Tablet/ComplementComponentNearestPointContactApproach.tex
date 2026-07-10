@@ -1,0 +1,56 @@
+\begin{lemma}
+Let \(K,C\subseteq\mathbb R^2\), and let \(p,x\in\mathbb R^2\).  Suppose
+that \(C\) is a complement component of \(K\), that \(p\in C\), that
+\(x\in K\), and that \(x\) realizes the distance from \(p\) to \(K\):
+\[
+  \operatorname{infDist}(p,K)=\operatorname{dist}(p,x).
+\]
+Then every open neighborhood \(U\) of \(x\) contains a point
+\[
+  y\in C\cap U\cap K^c
+\]
+with \(y\ne x\).
+\end{lemma}
+\begin{proof}
+By \(\noderef{ComplementComponent}\), the hypotheses that \(C\) is a
+complement component say that \(C\) is contained in \(K^c\), is connected, and
+is maximal among connected subsets of \(K^c\) that contain it.  Since
+\(p\in C\), we have \(p\in K^c\).  As \(x\in K\), it follows that \(p\ne x\);
+therefore \(r=\operatorname{dist}(p,x)>0\).
+
+Let \(U\) be an open neighborhood of \(x\).  Choose \(\varepsilon>0\) such
+that the ball \(B(x,\varepsilon)\) is contained in \(U\).  Put
+\[
+  \delta=\min\left\{\frac12,\frac{\varepsilon}{2r}\right\}
+  \quad\text{and}\quad
+  t=1-\delta.
+\]
+Then \(0<\delta<1\), hence \(0<t<1\).  Define
+\[
+  y=(1-t)p+t x.
+\]
+The distance formula on a straight segment gives
+\[
+  \operatorname{dist}(p,y)=t\,r<r
+  \quad\text{and}\quad
+  \operatorname{dist}(y,x)=\delta r\le \varepsilon/2<\varepsilon.
+\]
+The second inequality gives \(y\in U\).  The first inequality, together with
+\(\operatorname{infDist}(p,K)=r\), gives
+\[
+  \operatorname{dist}(p,y)<\operatorname{infDist}(p,K),
+\]
+so \(y\notin K\).  Thus \(y\in K^c\).  Also \(y\ne x\), because
+\(\operatorname{dist}(y,x)=\delta r>0\).
+
+It remains to prove \(y\in C\).  Consider the closed segment \([p,y]\).  Every
+point \(z\in[p,y]\) satisfies
+\(\operatorname{dist}(p,z)\le \operatorname{dist}(p,y)<
+\operatorname{infDist}(p,K)\), so no such \(z\) lies in \(K\).  Hence
+\([p,y]\subseteq K^c\).  The segment \([p,y]\) is connected, contains \(p\),
+and \(p\in C\), so \(C\cup[p,y]\) is a connected subset of \(K^c\) containing
+\(C\).  By the maximality clause in \(\noderef{ComplementComponent}\), this
+union is contained in \(C\).  Since \(y\in[p,y]\), we conclude \(y\in C\).
+Thus \(y\in C\cap U\cap K^c\) and \(y\ne x\), as required.
+\end{proof}
+

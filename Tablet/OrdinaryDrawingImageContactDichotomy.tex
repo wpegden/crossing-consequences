@@ -1,0 +1,38 @@
+\begin{lemma}
+Let \(G\) be a finite simple graph with an ordinary polygonal drawing \(D\),
+and let \(A\) be plane face data for \(D\).  If a point \(x\) lies in the
+drawing image \(|D|\), then either \(x\) is the placement of some vertex of
+\(G\), or \(x\) lies in the relative interior of the dart arc of some dart of
+\(G\).
+\end{lemma}
+\begin{proof}
+By \(\noderef{OrdinaryDrawingImage}\), the image \(|D|\) is the union of the
+placed vertices and the carriers of the edge arcs.  If \(x\) lies in the
+placed-vertex part, then there is a vertex \(v\) with
+\(x=D.\operatorname{vertexPlacement}(v)\), which is the first alternative.
+
+It remains to consider the case in which \(x\) lies in the carrier of the
+edge arc for an edge \(e\).  The endpoint field of
+\(\noderef{OrdinaryPolygonalDrawing}\) gives adjacent vertices \(u,v\) such
+that \(e=\{u,v\}\), and it says that the two endpoints of the polygonal arc
+are exactly the placed points \(D(u)\) and \(D(v)\), possibly in either order.
+
+If \(x\) is not in the relative interior of this edge arc, then
+\(\noderef{PolygonalArc}\) identifies the relative interior with the carrier
+minus the two endpoints.  Since \(x\) is in the carrier, \(x\) must be one of
+the two endpoints.  The endpoint description from the preceding paragraph
+therefore shows that \(x=D(u)\) or \(x=D(v)\), so the placed-vertex
+alternative holds.
+
+Now suppose \(x\) is in the relative interior of the edge arc for \(e\).  Let
+\(d\) be the dart oriented from \(u\) to \(v\).  The dart-edge and dart-arc
+fields of \(\noderef{PlaneFaceData}\) say that \(A.\operatorname{dartEdge}(d)\)
+is the edge \(e\), that the carrier of \(A.\operatorname{dartArc}(d)\) is the
+carrier of the drawn edge arc for \(e\), and that the endpoints of
+\(A.\operatorname{dartArc}(d)\) are \(D(u)\) and \(D(v)\).  Thus, using again
+the relative-interior description from \(\noderef{PolygonalArc}\), the
+relative interior of \(A.\operatorname{dartArc}(d)\) is the same set as the
+relative interior of the original edge arc for \(e\).  Hence \(x\) lies in the
+relative interior of the dart arc of \(d\), giving the second alternative.
+\end{proof}
+
