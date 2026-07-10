@@ -1,5 +1,5 @@
 import Tablet.ComplementComponent
-import Tablet.ComplementComponentGeneratedByPoint
+import Tablet.ConnectedSubsetContainedInUniqueComplementComponent
 import Tablet.FinitePolygonalSet
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.PositiveSeparation
@@ -17,5 +17,40 @@ lemma FinitePolygonalSetComplementComponents (K : FinitePolygonalSet) :
           (∀ p : EuclideanSpace ℝ (Fin 2),
             p ∈ K.carrierᶜ → ∃! F : Face, p ∈ faceSet F) := by
 -- BODY
-  have component_package := ComplementComponentGeneratedByPoint K.carrier
+  have point_component_unique :
+      ∀ p : EuclideanSpace ℝ (Fin 2), p ∈ K.carrierᶜ →
+        ∃! C : Set (EuclideanSpace ℝ (Fin 2)),
+          ComplementComponent K.carrier C ∧ p ∈ C := by
+    intro p hp
+    simpa [Set.singleton_subset_iff] using
+      (ConnectedSubsetContainedInUniqueComplementComponent
+        K.carrier ({p} : Set (EuclideanSpace ℝ (Fin 2)))
+        (Set.singleton_nonempty p)
+        (by
+          intro x hx
+          simpa [Set.mem_singleton_iff.mp hx] using hp)
+        (by
+          simpa using
+            (isConnected_singleton :
+              IsConnected ({p} : Set (EuclideanSpace ℝ (Fin 2))))))
+  have components_eq_of_mem :
+      ∀ C D : Set (EuclideanSpace ℝ (Fin 2)),
+        ComplementComponent K.carrier C →
+          ComplementComponent K.carrier D →
+            ∀ x, x ∈ C → x ∈ D → C = D := by
+    intro C D hC hD x hxC hxD
+    have hxK : x ∈ K.carrierᶜ := hC.2.1 hxC
+    exact
+      ExistsUnique.unique (point_component_unique x hxK)
+        ⟨hC, hxC⟩ ⟨hD, hxD⟩
+  have components_disjoint_or_equal :
+      ∀ C D : Set (EuclideanSpace ℝ (Fin 2)),
+        ComplementComponent K.carrier C →
+          ComplementComponent K.carrier D →
+            C ∩ D = ∅ ∨ C = D := by
+    intro C D hC hD
+    by_cases hmeet : (C ∩ D).Nonempty
+    · rcases hmeet with ⟨x, hx⟩
+      exact Or.inr (components_eq_of_mem C D hC hD x hx.1 hx.2)
+    · exact Or.inl (Set.not_nonempty_iff_eq_empty.mp hmeet)
   sorry

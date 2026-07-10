@@ -17,7 +17,6 @@
 | CollinearAdjacentSubsegmentsMeetAtEndpoint | proof | - | closed |
 | CollinearSegmentChainUnion | proof | - | closed |
 | ComplementComponent | definition | - | closed |
-| ComplementComponentGeneratedByPoint | proof | - | closed |
 | ComponentSegmentInOpenBall | proof | - | closed |
 | ConnectedEulerFormula | proof | - | open |
 | ConnectedPlanarEdgeBound | proof | - | open |
@@ -442,4 +441,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 405/437 closed
+**Summary:** 404/436 closed
