@@ -170,7 +170,7 @@
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | PendantArcComplementConnected | proof | - | open |
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | proof | - | open |
-| PlanarClockwiseTwoRayEndpointConesInSector | proof | - | open |
+| PlanarClockwiseTwoRayEndpointConesInSector | proof | - | closed |
 | PlanarEdgeBound | proof | - | open |
 | PlanarRot90 | definition | - | closed |
 | PlanarRot90CoefficientUniqueness | proof | - | closed |
@@ -431,4 +431,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 384/426 closed
+**Summary:** 385/426 closed
