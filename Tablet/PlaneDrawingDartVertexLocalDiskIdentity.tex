@@ -1,0 +1,112 @@
+\begin{helper}
+Let \(G\) be a finite simple graph, let \(D\) be a crossing-free ordinary
+polygonal drawing of \(G\), and let \(A\) be dart-arc data for \(D\).
+Then one can choose, for every vertex \(v\), a radius \(\rho_v>0\), and,
+for every outgoing dart \(a\) with tail \(v\), a unit first-germ direction
+\[
+  u_{v,a}
+  =
+  \left\|(A.dartArc(a)).vertices_1-D(v)\right\|^{-1}
+  \bigl((A.dartArc(a)).vertices_1-D(v)\bigr)
+\]
+and a radial germ
+\[
+  R_{v,a}
+  =
+  \operatorname{openSegment}\bigl(D(v),D(v)+\rho_v u_{v,a}\bigr),
+\]
+such that \(R_{v,a}\) is contained in the carrier of the edge of \(a\) and
+\[
+  B(D(v),\rho_v)\cap |D|
+  =
+  \{D(v)\}\cup\bigcup_{\operatorname{tail}(a)=v}R_{v,a}.
+\]
+\end{helper}
+\begin{proof}
+Fix a vertex \(v\).  For each outgoing dart \(a\) with tail \(v\), put
+\[
+  q_{v,a}=(A.dartArc(a)).vertices_1-D(v).
+\]
+The vector \(q_{v,a}\) is nonzero.  Indeed,
+\(\noderef{PlaneDrawingDartArcData}\) identifies the source of
+\(A.dartArc(a)\) with \(D(v)\), while \(\noderef{PolygonalArc}\) gives at
+least two listed vertices and no repeated listed vertices, so the first
+listed vertex after the source cannot again be \(D(v)\).
+
+Apply \(\noderef{PlaneDrawingDartSourceEndpointRayCovers}\) to every outgoing
+dart \(a\) at \(v\).  This gives a positive radius \(\eta_{v,a}\) such that,
+inside \(B(D(v),\eta_{v,a})\), the carrier of the edge of \(a\) is contained
+in the nonnegative ray \(D(v)+\mathbb R_{\ge0}q_{v,a}\).
+
+We now shrink these finitely many radii simultaneously.  Choose
+\(\rho_v>0\) smaller than all \(\eta_{v,a}\), smaller than all
+\(\|q_{v,a}\|\), smaller than the distance from \(D(v)\) to every different
+vertex placement, smaller than the positive separation from \(D(v)\) to every
+nonincident edge carrier, and smaller than the positive separation from
+\(D(v)\) to every later, non-first-germ subsegment of an incident edge arc.
+Only finitely many bounds are involved because \(G\) is finite and each
+polygonal edge has finitely many subsegments.  The carrier and subsegment
+compactness used here is supplied by \(\noderef{PolygonalArcCarrierCompact}\),
+and disjoint compact sets have positive separation by
+\(\noderef{PositiveSeparation}\).  The required disjointness follows from the
+vertex injectivity, edge endpoint, vertex/nonincident-edge avoidance, and
+edge-interior disjointness fields of \(\noderef{OrdinaryPolygonalDrawing}\),
+together with the crossing-free hypothesis and
+\(\noderef{CrossingFreeEdgeInteriorDisjoint}\) for intersections between
+different edge interiors.
+
+With \(R(v)=\rho_v\), the inequalities
+\(\rho_v\le \|q_{v,a}\|\) are exactly the first-segment-length hypotheses of
+\(\noderef{PlaneDrawingDartUnitFirstGermsForRadii}\).  That node supplies the
+normalized directions
+\[
+  u_{v,a}=\|q_{v,a}\|^{-1}q_{v,a}
+\]
+and radial germs
+\[
+  R_{v,a}=\operatorname{openSegment}(D(v),D(v)+\rho_v u_{v,a}),
+\]
+and it proves that every such \(R_{v,a}\) is contained in the carrier of the
+edge of \(a\).
+
+It remains to prove the exact identity with the drawing image.  First,
+\(D(v)\in B(D(v),\rho_v)\cap |D|\), and every \(R_{v,a}\) lies in the ball
+and in the corresponding edge carrier, hence in \(|D|\), by
+\(\noderef{PlaneDrawingDartUnitFirstGermsForRadii}\) and
+\(\noderef{OrdinaryDrawingImage}\).  Thus
+\[
+  \{D(v)\}\cup\bigcup_{\operatorname{tail}(a)=v}R_{v,a}
+  \subseteq B(D(v),\rho_v)\cap |D|.
+\]
+
+Conversely let \(x\in B(D(v),\rho_v)\cap |D|\).  If \(x=D(v)\), then \(x\)
+belongs to the singleton term.  Suppose \(x\ne D(v)\).  The choice of
+\(\rho_v\) excludes every different vertex placement, every nonincident edge
+carrier, and every later subsegment of an incident edge arc.  Therefore the
+only possible part of the drawing containing \(x\) is the first source-germ
+piece of some incident dart \(a\) whose tail is \(v\).  Since
+\(\rho_v\le\eta_{v,a}\), the source-ray cover gives a coefficient \(c\ge0\)
+with
+\[
+  x=D(v)+c q_{v,a}.
+\]
+Because \(x\ne D(v)\) and \(q_{v,a}\ne0\), in fact \(c>0\).  The ball
+condition gives
+\[
+  c\|q_{v,a}\|=\|x-D(v)\|<\rho_v.
+\]
+Hence \(0<c\|q_{v,a}\|/\rho_v<1\), and
+\[
+  x
+  =
+  D(v)+\frac{c\|q_{v,a}\|}{\rho_v}\,\rho_v u_{v,a}
+  \in
+  \operatorname{openSegment}(D(v),D(v)+\rho_v u_{v,a})
+  =R_{v,a}.
+\]
+This proves the reverse inclusion and therefore the stated local disk
+identity at \(v\).  Since the construction was made independently for each
+vertex and the vertex set is finite, assembling the functions
+\(v\mapsto\rho_v\), \(u_{v,a}\), and \(R_{v,a}\) gives the claimed global
+data.
+\end{proof}

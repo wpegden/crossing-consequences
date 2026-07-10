@@ -191,6 +191,7 @@
 | PlaneDrawingDartCollarChoiceData | definition | - | closed |
 | PlaneDrawingDartCollarChoiceDataExists | proof | - | open |
 | PlaneDrawingDartFirstGermsForRadii | proof | - | closed |
+| PlaneDrawingDartGeometricClockwiseSectors | proof | - | open |
 | PlaneDrawingDartLocalGeometryDataExists | proof | - | closed |
 | PlaneDrawingDartSectorCompatibility | proof | - | closed |
 | PlaneDrawingDartSectorData | definition | - | closed |
@@ -201,8 +202,9 @@
 | PlaneDrawingDartSideStripsWithSectorWitnessesExist | proof | - | closed |
 | PlaneDrawingDartSourceEndpointRayCovers | proof | - | closed |
 | PlaneDrawingDartUnitFirstGermsForRadii | proof | - | closed |
+| PlaneDrawingDartVertexLocalDiskIdentity | proof | - | open |
 | PlaneDrawingDartVertexSectorGeometry | definition | - | closed |
-| PlaneDrawingDartVertexSectorGeometryExists | proof | - | open |
+| PlaneDrawingDartVertexSectorGeometryExists | proof | - | closed |
 | PlaneDrawingDartVertexStarData | definition | - | closed |
 | PlaneDrawingEdgeArcSideStripsAvoidImage | proof | - | closed |
 | PlaneDrawingEndpointLocalGermCover | proof | - | closed |
@@ -431,4 +433,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 390/426 closed
+**Summary:** 391/428 closed

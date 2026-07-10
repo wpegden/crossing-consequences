@@ -1,0 +1,147 @@
+\begin{helper}
+Let \(G\) be a finite simple graph, let \(D\) be a crossing-free ordinary
+polygonal drawing of \(G\), and let \(A\) be dart-arc data for \(D\).
+Then there exists a dart vertex-sector geometry package
+\(C\) for \(G,D,A\) with the following explicit local sector model.  For
+each dart \(d=(u,v)\), let \(\bar d=(v,u)\), put
+\[
+  b_d=C.star.germDirection(v,\bar d),
+  \qquad
+  o_d=C.star.germDirection(v,C.star.successor(d)),
+\]
+and write \(\rho_v=C.star.localDiskRadius(v)\).  If \(\bar d\) is the only
+outgoing dart at \(v\), then \(C.successorSector(d)\) is the slit disk
+\[
+  B(D(v),\rho_v)\setminus
+  \bigl(\{D(v)+t b_d:t>0\}\cup\{D(v)\}\bigr).
+\]
+Otherwise there are real numbers \(c_d,s_d\), with
+\(s_d\ne0\) or \(c_d<0\), such that
+\[
+  o_d=c_d b_d-s_d\operatorname{rot}_{90}(b_d),
+\]
+and, for
+\(\Phi_d(x,y)=D(v)+x b_d+y\operatorname{rot}_{90}(b_d)\),
+\[
+ C.successorSector(d)=
+ \begin{cases}
+ \Phi_d\{(x,y):x^2+y^2<(\rho_v/\|b_d\|)^2,\ y<0,\
+   c_dy+s_dx>0\}, & s_d>0,\\
+ \Phi_d\{(x,y):x^2+y^2<(\rho_v/\|b_d\|)^2,\
+   (y<0\text{ or }c_dy+s_dx>0)\}, & s_d<0,\\
+ \Phi_d\{(x,y):x^2+y^2<(\rho_v/\|b_d\|)^2,\ y<0\}, & s_d=0.
+ \end{cases}
+\]
+\end{helper}
+\begin{proof}
+First use \(\noderef{PlaneDrawingDartVertexLocalDiskIdentity}\).  It supplies
+positive radii \(\rho_v\), normalized outgoing first-germ directions
+\(u_{v,a}\), radial germs
+\(\operatorname{openSegment}(D(v),D(v)+\rho_v u_{v,a})\), and the exact local
+identity
+\[
+  B(D(v),\rho_v)\cap |D|
+  =
+  \{D(v)\}\cup\bigcup_{\operatorname{tail}(a)=v}R_{v,a}.
+\]
+These data give the local-radius, germ-direction, radial-germ,
+radial-germ-carrier, and local-drawing fields of
+\(\noderef{PlaneDrawingDartVertexStarData}\).
+
+At a fixed vertex \(v\), assign to each nonzero vector \(u_{v,a}\) its polar
+angle in \([0,2\pi)\).  Distinct outgoing darts at \(v\) have distinct
+positive first-germ rays: if two such rays shared a positive initial
+subsegment then
+\(\noderef{OrdinaryDrawingSegmentDirectionsNotSamePositiveRay}\) would be
+violated, and if their first contact occurred away from the vertex then
+\(\noderef{CrossingFreeEdgeInteriorDisjoint}\), together with the
+crossing-free hypothesis, would be violated.  Thus the polar angles are
+distinct.  Define the clockwise turn from one outgoing germ to another as
+the positive angular difference, taking the value \(2\pi\) only when the two
+germs are the same.  If there is only one outgoing germ, let the local
+successor fix it.  Otherwise, for each outgoing germ, choose the unique
+different outgoing germ with minimal positive clockwise turn.  Finiteness
+gives existence, and distinct polar angles give uniqueness.  The resulting
+local permutations have positive turns bounded by the full turn, the full
+turn occurs exactly for the same germ, and the chosen successor is the first
+germ encountered after a positive clockwise turn.  The fixed-point condition
+is exactly the one-germ condition.  Applying
+\(\noderef{DartSuccessorFromLocalClockwiseNext}\) converts these local
+permutations into the global dart successor fields of
+\(\noderef{PlaneDrawingDartVertexStarData}\).
+
+Now fix a dart \(d=(u,v)\).  Let \(b_d=u_{v,\bar d}\) be the reverse germ
+and let \(o_d=u_{v,\phi(d)}\) be the successor germ just constructed.  If
+\(\bar d\) is the only outgoing dart at \(v\), the successor is again
+\(\bar d\).  Define \(C.successorSector(d)\) to be the displayed slit disk.
+The helper \(\noderef{PlanarSlitDiskEndpointConesAvoidRay}\) proves that this
+slit disk is open and connected and provides positive terminal and initial
+endpoint half-cones on the two sides of the slit ray.  It is contained in
+the local disk, omits \(D(v)\), and is disjoint from the unique radial germ.
+By the local disk identity, after removing that radial germ and the vertex
+there is no point of the drawing left in the slit disk; hence it is contained
+in the complement of \(|D|\).
+
+Suppose next that there is more than one outgoing dart at \(v\).  Since
+\(b_d\ne0\), the two vectors \(b_d\) and
+\(\operatorname{rot}_{90}(b_d)\) are an orthogonal basis by
+\(\noderef{PlanarRot90Orthogonal}\) and \(\noderef{PlanarRot90Norm}\).  Thus
+there are unique real numbers \(c_d,s_d\) with
+\[
+  o_d=c_d b_d-s_d\operatorname{rot}_{90}(b_d).
+\]
+The successor germ is not the positive \(b_d\)-ray.  If it were, the two
+outgoing darts would have the same positive first-germ ray, contradicting
+the distinctness proved above.  Hence \(s_d\ne0\) or \(c_d<0\).  Define the
+sector by the displayed swept-sector formula according to the sign of
+\(s_d\).  The node
+\(\noderef{PlanarClockwiseSweptTwoRayEndpointConesInSector}\) proves that
+this sector is open and connected and gives positive terminal and successor
+initial endpoint cones contained in it.
+
+The sector is contained in \(B(D(v),\rho_v)\) by its defining disk
+inequality.  Its boundary inequalities are strict, so it avoids the reverse
+and successor radial germs.  Every other outgoing germ has polar angle
+outside the open interval swept clockwise from \(b_d\) to \(o_d\), because
+\(o_d\) was chosen as the first outgoing germ after a positive clockwise
+turn.  Therefore the sector is disjoint from every radial germ at \(v\).
+The local disk identity then implies that the sector is contained in the
+complement of \(|D|\).
+
+It remains to identify the endpoint cones with the corresponding left
+endpoint cones of the dart arcs.  For the terminal endpoint of
+\(A.dartArc(d)\), the reverse-coherence field of
+\(\noderef{PlaneDrawingDartArcData}\) gives
+\[
+  A.dartArc(\bar d)=\operatorname{PolygonalArcReverse}(A.dartArc(d)).
+\]
+By \(\noderef{PolygonalArcReverse}\), the first segment of the reversed arc
+is the terminal segment of the original arc, based at \(D(v)\).  Hence the
+normalized reverse germ \(b_d\) is a positive scalar multiple of the
+terminal chart axis used in
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\).  Positive rescaling of
+the chart axis only rescales the radius parameter, so the terminal
+half-cone produced by the slit or swept-sector helper is exactly a terminal
+left endpoint cone of \(A.dartArc(d)\) for some positive radius and aperture.
+The same normalized first-germ identity shows that \(o_d\) is a positive
+scalar multiple of the initial chart axis of
+\(A.dartArc(C.star.successor(d))\), so the initial half-cone supplied by the
+same helper is an initial left endpoint cone
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\) for the successor dart arc.
+
+Finally let \(y\) be a point of the local disk at a vertex \(v\), with
+\(y\ne D(v)\), and suppose \(y\notin |D|\).  By the local disk identity,
+\(y\) lies on no radial germ.  If there is one outgoing germ, \(y\) lies in
+the unique slit-disk sector.  If there is more than one outgoing germ, the
+finitely many distinct polar angles partition the punctured disk into open
+clockwise sectors between consecutive germs.  Since \(y\) is not on a radial
+germ, its polar angle is not a boundary angle, so it lies in exactly one of
+these sectors.  Taking \(d\) to be the dart whose reverse germ is the
+clockwise boundary preceding that sector gives \(d.toProd.2=v\) and
+\(y\in C.successorSector(d)\).  This proves the vertex-sector coverage
+field.  Together with the openness, connectedness, local-disk containment,
+complement containment, radial-germ disjointness, and endpoint-access fields
+proved above, these data form the required
+\(\noderef{PlaneDrawingDartVertexSectorGeometry}\) package with the explicit
+sector model stated in the helper.
+\end{proof}

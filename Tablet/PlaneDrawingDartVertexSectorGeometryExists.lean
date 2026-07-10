@@ -4,6 +4,7 @@ import Tablet.OrdinaryPolygonalDrawing
 import Tablet.OrdinaryDrawingSegmentDirectionsNotSamePositiveRay
 import Tablet.PlanarClockwiseSweptTwoRayEndpointConesInSector
 import Tablet.PlanarSlitDiskEndpointConesAvoidRay
+import Tablet.PlaneDrawingDartGeometricClockwiseSectors
 import Tablet.PlaneDrawingDartArcData
 import Tablet.PlaneDrawingDartFirstGermsForRadii
 import Tablet.PlaneDrawingDartSourceEndpointRayCovers
@@ -25,4 +26,5 @@ lemma PlaneDrawingDartVertexSectorGeometryExists {V : Type*} [Fintype V]
     (A : PlaneDrawingDartArcData G D) :
     Nonempty (PlaneDrawingDartVertexSectorGeometry G D A) := by
 -- BODY
-  sorry
+  rcases PlaneDrawingDartGeometricClockwiseSectors G D hD A with ⟨C, _hmodel⟩
+  exact ⟨C⟩
