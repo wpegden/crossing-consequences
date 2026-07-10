@@ -197,7 +197,7 @@
 | PlaneDrawingDartCoherentSideStripsExist | proof | - | closed |
 | PlaneDrawingDartCoherentSideStripsForPair | proof | - | closed |
 | PlaneDrawingDartCollarChoiceData | definition | - | closed |
-| PlaneDrawingDartCollarChoiceDataExists | proof | - | open |
+| PlaneDrawingDartCollarChoiceDataExists | proof | - | closed |
 | PlaneDrawingDartFirstGermsForRadii | proof | - | closed |
 | PlaneDrawingDartGeometricClockwiseSectors | proof | - | closed |
 | PlaneDrawingDartLocalGeometryDataExists | proof | - | closed |
@@ -441,4 +441,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 403/436 closed
+**Summary:** 404/436 closed
