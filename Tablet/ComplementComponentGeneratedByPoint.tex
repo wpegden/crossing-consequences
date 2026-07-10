@@ -1,0 +1,42 @@
+\begin{helper}
+Let \(K\subseteq\mathbb R^2\).  For every point \(p\in K^c\), the connected
+component of \(p\) inside \(K^c\) is a complement component of \(K\) and
+contains \(p\).  Moreover, any two complement components of \(K\) are either
+disjoint or equal, and every point of \(K^c\) lies in some complement
+component of \(K\).
+\end{helper}
+\begin{proof}
+We use the component convention from \(\noderef{ComplementComponent}\).  Fix
+\(p\in K^c\), and let \(G(p)\) be the connected component of \(p\) in the
+subspace \(K^c\); equivalently, \(G(p)\) is the union of all connected subsets
+of \(K^c\) that contain \(p\).  Since the singleton \(\{p\}\) is connected,
+is contained in \(K^c\), and contains \(p\), the set \(G(p)\) is nonempty and
+contains \(p\).  By construction \(G(p)\subseteq K^c\).  The union is
+connected because every connected set in the union contains the common point
+\(p\): if two disjoint open sets separated the union, the connected subset
+containing \(p\) and any chosen point of the union would have to meet both
+separating sides, a contradiction.  Thus \(G(p)\) is a nonempty connected
+subset of \(K^c\).
+
+It remains to check maximality.  Let \(D\subseteq K^c\) be nonempty and
+connected, and suppose \(G(p)\subseteq D\).  Since \(p\in G(p)\), we have
+\(p\in D\).  Therefore \(D\) is one of the connected subsets of \(K^c\) that
+contain \(p\), so the defining union \(G(p)\) contains all of \(D\).  Hence
+\(D\subseteq G(p)\), which is precisely the maximality clause in
+\(\noderef{ComplementComponent}\).  Therefore \(G(p)\) is a complement
+component of \(K\), and we have already observed that \(p\in G(p)\).
+
+Now let \(C\) and \(D\) be complement components of \(K\).  If
+\(C\cap D=\varnothing\), they are disjoint.  Otherwise choose
+\(x\in C\cap D\).  The union \(C\cup D\) is nonempty, is contained in
+\(K^c\), and is connected because it is the union of two connected sets with
+the common point \(x\).  Since \(C\subseteq C\cup D\), maximality of \(C\) as
+a complement component gives \(C\cup D\subseteq C\).  Since
+\(D\subseteq C\cup D\), this gives \(D\subseteq C\).  The same argument using
+maximality of \(D\) gives \(C\subseteq D\).  Thus \(C=D\).  Hence any two
+complement components are disjoint or equal.
+
+Finally, if \(p\in K^c\), the first paragraph supplies the complement
+component \(G(p)\) and shows that \(p\in G(p)\).  Thus every point of the
+complement lies in some complement component.
+\end{proof}

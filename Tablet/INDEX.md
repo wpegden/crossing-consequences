@@ -15,6 +15,7 @@
 | CollinearAdjacentSubsegmentsMeetAtEndpoint | helper | proof | closed | - | - | Preamble |
 | CollinearSegmentChainUnion | helper | proof | closed | - | - | RealSegmentChainUnion |
 | ComplementComponent | definition | definition | closed | - | - | Preamble |
+| ComplementComponentGeneratedByPoint | helper | proof | closed | - | - | ComplementComponent |
 | ComponentSegmentInOpenBall | helper | proof | closed | - | - | ComplementComponent |
 | ConnectedEulerFormula | lemma | proof | open | - | - | DeleteNonbridgeMergesFaces, PlaneFaceData, PlaneTreeOneFace |
 | ConnectedPlanarEdgeBound | lemma | proof | open | - | - | ConnectedEulerFormula, FaceDegreeLowerBound, PlaneFaceData, PlaneFaceDataExists, SumFaceDegrees |
@@ -95,7 +96,7 @@
 | FinitePolygonalPerturbation | lemma | proof | closed | - | - | FinalVertexPolygonalScreening, FiniteAnchorListPolygonalScreening, FinitePointLineAvoidance, FinitePolygonalSet, LocalSubdivisionWindowControl, PolygonalPath, PolygonalPathInGeneralPosition, ScreenedVertexListPolygonalPath, SingleVertexPolygonalScreening, SingletonPathInGeneralPosition |
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
 | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo | helper | proof | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
-| FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
+| FinitePolygonalSetComplementComponents | lemma | proof | open | - | - | ComplementComponent, ComplementComponentGeneratedByPoint, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | FinitePolygonalSetCyclicActualArcPieceOrderFacts | helper | proof | closed | - | - | FinitePolygonalSetCyclicActualNormalizedSourceCycle, FinitePolygonalSetCyclicActualStreamIntervalBlocks, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton |
 | FinitePolygonalSetCyclicActualNormalizedSourceCycle | helper | proof | closed | - | - | FinitePolygonalSetCyclicActualStreamEndpointContinuityBridge, FinitePolygonalSetCyclicGlobalPieceStreamEnumeration, FinitePolygonalSetCyclicGlobalSourceSeparation, FinitePolygonalSetCyclicSourceOccurrenceCollapse, FinitePolygonalSetCyclicUnnormalizedListedPointOccurrences |
 | FinitePolygonalSetCyclicActualPieceCoverage | helper | proof | closed | - | - | FinitePolygonalSetCyclicActualNormalizedSourceCycle, FinitePolygonalSetCyclicActualStreamIntervalBlocks, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton, FiniteSortedRealCutListCoversUnitInterval |
@@ -440,4 +441,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 436 nodes | **Closed:** 404 | **Open:** 32
+**Total:** 437 nodes | **Closed:** 405 | **Open:** 32

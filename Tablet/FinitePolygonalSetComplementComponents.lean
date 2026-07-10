@@ -1,4 +1,5 @@
 import Tablet.ComplementComponent
+import Tablet.ComplementComponentGeneratedByPoint
 import Tablet.FinitePolygonalSet
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.PositiveSeparation
@@ -16,4 +17,5 @@ lemma FinitePolygonalSetComplementComponents (K : FinitePolygonalSet) :
           (∀ p : EuclideanSpace ℝ (Fin 2),
             p ∈ K.carrierᶜ → ∃! F : Face, p ∈ faceSet F) := by
 -- BODY
+  have component_package := ComplementComponentGeneratedByPoint K.carrier
   sorry
