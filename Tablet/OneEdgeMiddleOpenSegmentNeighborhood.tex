@@ -1,0 +1,38 @@
+\begin{helper}
+Let \(a\ne b\) in \(\mathbb R^2\), let \(0<t_0<t_1<1\), and let
+\(R\subseteq\mathbb R^2\) be an open middle rectangle.  Suppose that
+\[
+  \{(1-t)a+tb:t_0<t<t_1\}\subseteq R.
+\]
+Let \(r_a,r_b\) be endpoint radii such that
+\[
+  t_0|a-b|<r_a,\qquad (1-t_1)|a-b|<r_b,
+\]
+and suppose also that the two cut points
+\((1-t_0)a+t_0b\) and \((1-t_1)a+t_1b\) lie respectively in
+\(B(a,r_a)\) and \(B(b,r_b)\).  Then
+\[
+  (B(a,r_a)\cup R)\cup B(b,r_b)
+\]
+is open and contains the open segment \((a,b)\).
+\end{helper}
+\begin{proof}
+The union is open because \(B(a,r_a)\), \(R\), and \(B(b,r_b)\) are open.
+
+Let \(x\in(a,b)\).  Then \(x=(1-t)a+tb\) for some \(0<t<1\).  We split
+according to the position of \(t\) relative to \(t_0\) and \(t_1\).  If
+\(t<t_0\), then
+\[
+  |x-a|=t|a-b|<t_0|a-b|<r_a,
+\]
+so \(x\in B(a,r_a)\).  If \(t=t_0\), this is exactly the assumed membership
+of the first cut point in \(B(a,r_a)\).  If \(t_0<t<t_1\), the assumed
+axis-containment gives \(x\in R\).  If \(t=t_1\), this is exactly the assumed
+membership of the second cut point in \(B(b,r_b)\).  Finally, if \(t_1<t\),
+then
+\[
+  |x-b|=(1-t)|a-b|<(1-t_1)|a-b|<r_b,
+\]
+so \(x\in B(b,r_b)\).  These cases exhaust \(0<t<1\), hence every point of
+the open segment lies in the displayed open union.
+\end{proof}

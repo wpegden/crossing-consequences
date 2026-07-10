@@ -8,6 +8,7 @@ import Tablet.OneEdgeEndpointNonincidentFeatureSeparation
 import Tablet.OneEdgeEndpointRadiusRefinement
 import Tablet.OneEdgeEndpointSectorComplementPackage
 import Tablet.OneEdgeMiddleParametersFromEndpointRadii
+import Tablet.OneEdgeMiddleOpenSegmentNeighborhood
 import Tablet.OneEdgeRawLocalFiniteCover
 import Tablet.OneEdgeMiddleRectangleEndpointBallOverlaps
 import Tablet.OneEdgeMiddleRectangleSidePieces
@@ -143,8 +144,20 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
       hmiddleRight_nonempty, hmiddleRight_open, hmiddleRight_connected,
       hmiddleLeft_subset_rect, hmiddleRight_subset_rect,
       hmiddleLeft_subset_compl, hmiddleRight_subset_compl, hmiddle_cover,
+      hmiddle_axis_subset,
       hmiddleLeft_ball_a, hmiddleRight_ball_a,
       hmiddleLeft_ball_b, hmiddleRight_ball_b⟩
+  have hLocalSegmentNeighborhood :=
+    OneEdgeMiddleOpenSegmentNeighborhood a b ra rb t0 t1 middleRect hab
+      ht0_pos ht01 ht1_lt ht0_reaches_a ht1_reaches_b
+      hline_t0_ball_a hline_t1_ball_b hmiddleRect_open hmiddle_axis_subset
+  have hLocalUnion_open :
+      IsOpen ((Metric.ball a ra ∪ middleRect) ∪ Metric.ball b rb) :=
+    hLocalSegmentNeighborhood.1
+  have hOpenSegment_subset_localUnion :
+      openSegment ℝ a b ⊆
+        ((Metric.ball a ra ∪ middleRect) ∪ Metric.ball b rb) :=
+    hLocalSegmentNeighborhood.2
   have hmiddleLeft_sectorA :
       ∃ i, (middleLeft ∩ sectorA i).Nonempty := by
     rcases hmiddleLeft_ball_a with ⟨x, ⟨hxleft, hxball⟩⟩

@@ -15,7 +15,12 @@ sets contained in \(R\), both \(L_+\) and \(L_-\) are contained in
 \[
   R\setminus[a,b]\subseteq L_+\cup L_-,
 \]
-and each of \(L_+\) and \(L_-\) meets both \(U_a\) and \(U_b\).
+the middle axis
+\[
+  \{(1-t)a+t b: t_0<t<t_1\}
+\]
+is contained in \(R\), and each of \(L_+\) and \(L_-\) meets both \(U_a\) and
+\(U_b\).
 \end{helper}
 \begin{proof}
 Put \(d=b-a\) and \(n=\operatorname{Rot}_{90}(d)\).  Since \(a\ne b\),
@@ -51,6 +56,11 @@ nonempty by taking the parameter \((t_0+t_1)/2\) and transverse coordinate
 \(\varepsilon/2\) or \(-\varepsilon/2\).  The two side sets are convex in the
 coordinates \((\alpha,\beta)\), hence connected, and they are plainly
 contained in \(R\).
+
+The asserted middle-axis containment is immediate from the same coordinates:
+for \(t_0<t<t_1\), the point \((1-t)a+tb=a+td\) has
+\(\alpha=t\) and \(\beta=0\), and \(0\in(-\varepsilon,\varepsilon)\).  Hence
+it belongs to \(R\).
 
 We next prove the complement containment.  If \(x\in L_+\cup L_-\), let
 \(m=a+\alpha(x)d\).  Then \(m\in M\), because \(t_0<\alpha(x)<t_1\).  Also,

@@ -31,6 +31,7 @@ lemma OneEdgeMiddleRectangleEndpointBallOverlaps
         leftSide ⊆ (A ∪ segment ℝ a b)ᶜ ∧
         rightSide ⊆ (A ∪ segment ℝ a b)ᶜ ∧
         middleRect \ segment ℝ a b ⊆ leftSide ∪ rightSide ∧
+        AffineMap.lineMap a b '' Set.Ioo t0 t1 ⊆ middleRect ∧
         (leftSide ∩ Ua).Nonempty ∧ (rightSide ∩ Ua).Nonempty ∧
         (leftSide ∩ Ub).Nonempty ∧ (rightSide ∩ Ub).Nonempty := by
 -- BODY
@@ -295,6 +296,21 @@ lemma OneEdgeMiddleRectangleEndpointBallOverlaps
     · left
       dsimp [leftSide]
       exact ⟨hxrect.1, ⟨hpos, hxrect.2.2⟩⟩
+  have haxis_subset :
+      AffineMap.lineMap a b '' Set.Ioo t0 t1 ⊆ middleRect := by
+    rintro x ⟨u, hu, rfl⟩
+    have hzero_rect : (0 : ℝ) ∈ Set.Ioo (-ε) ε := by
+      constructor <;> linarith [hε]
+    have hcoord_line : coord (AffineMap.lineMap a b u) = u := by
+      rw [hlineMap_chart u]
+      simpa using hcoord_chart u 0
+    have hside_line : side (AffineMap.lineMap a b u) = 0 := by
+      rw [hlineMap_chart u]
+      simpa using hside_chart u 0
+    dsimp [middleRect]
+    constructor
+    · simpa [hcoord_line] using hu
+    · simpa [hside_line] using hzero_rect
   have hpoint_near_left
       (U : Set (EuclideanSpace ℝ (Fin 2))) (hU_open : IsOpen U)
       (hbase : AffineMap.lineMap a b t0 ∈ U) :
@@ -465,4 +481,4 @@ lemma OneEdgeMiddleRectangleEndpointBallOverlaps
     hright_nonempty, hright_open, hright_connected,
     hleft_subset_middle, hright_subset_middle,
     hleft_subset_compl, hright_subset_compl, hcover,
-    hUa_hits.1, hUa_hits.2, hUb_hits.1, hUb_hits.2⟩
+    haxis_subset, hUa_hits.1, hUa_hits.2, hUb_hits.1, hUb_hits.2⟩

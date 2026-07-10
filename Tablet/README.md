@@ -175,6 +175,7 @@
 | OneEdgeEndpointNonincidentFeatureSeparation | proof | - | closed |
 | OneEdgeEndpointRadiusRefinement | proof | - | closed |
 | OneEdgeEndpointSectorComplementPackage | proof | - | closed |
+| OneEdgeMiddleOpenSegmentNeighborhood | proof | - | closed |
 | OneEdgeMiddleParametersFromEndpointRadii | proof | - | closed |
 | OneEdgeMiddleRectangleEndpointBallOverlaps | proof | - | closed |
 | OneEdgeMiddleRectangleSidePieces | proof | - | closed |
@@ -459,4 +460,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 421/454 closed
+**Summary:** 422/455 closed
