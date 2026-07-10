@@ -92,7 +92,7 @@
 | FiniteAuxiliaryFaceQuotient | proof | - | closed |
 | FiniteCyclicAngleSuccessor | proof | - | closed |
 | FiniteElementarySegmentCutParameterList | proof | Finite cut parameters on one elementary segment | closed |
-| FinitePlanarClockwiseSuccessorSectors | proof | - | open |
+| FinitePlanarClockwiseSuccessorSectors | proof | - | closed |
 | FinitePointLineAvoidance | proof | Finite point-line avoidance in an open set | closed |
 | FinitePolygonalPerturbation | proof | - | closed |
 | FinitePolygonalSet | definition | - | closed |
@@ -441,4 +441,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 399/436 closed
+**Summary:** 400/436 closed

@@ -90,7 +90,7 @@
 | FiniteAuxiliaryFaceQuotient | helper | proof | closed | - | - | Preamble |
 | FiniteCyclicAngleSuccessor | helper | proof | closed | - | - | Preamble |
 | FiniteElementarySegmentCutParameterList | helper | proof | closed | - | Finite cut parameters on one elementary segment | Preamble |
-| FinitePlanarClockwiseSuccessorSectors | helper | proof | open | - | - | FiniteCyclicAngleSuccessor, PlanarClockwiseSweptTwoRayEndpointConesInSector, PlanarRot90ClockwiseWedgeRayPartition, PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90Norm, PlanarRot90Orthogonal, PlanarSlitDiskEndpointConesAvoidRay |
+| FinitePlanarClockwiseSuccessorSectors | helper | proof | closed | - | - | FiniteCyclicAngleSuccessor, PlanarClockwiseSweptTwoRayEndpointConesInSector, PlanarNormalizedAngleRepresentation, PlanarRot90ClockwiseWedgeRayPartition, PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90Norm, PlanarRot90Orthogonal, PlanarSlitDiskEndpointConesAvoidRay |
 | FinitePointLineAvoidance | helper | proof | closed | - | Finite point-line avoidance in an open set | Preamble |
 | FinitePolygonalPerturbation | lemma | proof | closed | - | - | FinalVertexPolygonalScreening, FiniteAnchorListPolygonalScreening, FinitePointLineAvoidance, FinitePolygonalSet, LocalSubdivisionWindowControl, PolygonalPath, PolygonalPathInGeneralPosition, ScreenedVertexListPolygonalPath, SingleVertexPolygonalScreening, SingletonPathInGeneralPosition |
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
@@ -440,4 +440,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 436 nodes | **Closed:** 399 | **Open:** 37
+**Total:** 436 nodes | **Closed:** 400 | **Open:** 36

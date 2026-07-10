@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import Tablet.FiniteCyclicAngleSuccessor
 import Tablet.PlanarClockwiseSweptTwoRayEndpointConesInSector
+import Tablet.PlanarNormalizedAngleRepresentation
 import Tablet.PlanarRot90ClockwiseWedgeRayPartition
 import Tablet.PlanarRot90CoefficientUniqueness
 import Tablet.PlanarRot90Decomposition
@@ -74,7 +75,60 @@ lemma FinitePlanarClockwiseSuccessorSectors {ι : Type*} [Fintype ι] [Nonempty 
                 q ∉ {x | ∃ t : ℝ, 0 < t ∧ x = p + t • u i}) →
                 ∃ i : ι, q ∈ sector i) := by
 -- BODY
-  -- The proof now factors through `FiniteCyclicAngleSuccessor` for the real
-  -- first-after-clockwise successor and
-  -- `PlanarRot90ClockwiseWedgeRayPartition` for the analytic sector model.
-  sorry
+  classical
+  let θ : ι → ℝ := fun i =>
+    let z : ℂ := ((u i) 0 : ℂ) + ((u i) 1 : ℂ) * Complex.I
+    let a : ℝ := Complex.arg z
+    if 0 ≤ a then a else a + 2 * Real.pi
+  have hnorm : ∀ i : ι,
+      0 ≤ θ i ∧ θ i < 2 * Real.pi ∧
+        ∃ r : ℝ, 0 < r ∧
+          u i =
+            r • WithLp.toLp 2
+              (fun k : Fin 2 => if k = 0 then Real.cos (θ i) else Real.sin (θ i)) := by
+    intro i
+    simpa [θ] using PlanarNormalizedAngleRepresentation (u i) (hu i)
+  have hθ_mem : ∀ i : ι, 0 ≤ θ i ∧ θ i < 2 * Real.pi := by
+    intro i
+    exact ⟨(hnorm i).1, (hnorm i).2.1⟩
+  have hθ_ray :
+      ∀ i : ι, ∃ r : ℝ, 0 < r ∧
+        u i =
+          r • WithLp.toLp 2
+            (fun k : Fin 2 => if k = 0 then Real.cos (θ i) else Real.sin (θ i)) := by
+    intro i
+    exact (hnorm i).2.2
+  have hθ_inj : Function.Injective θ := by
+    intro i j hij
+    rcases hθ_ray i with ⟨ri, hri, hui⟩
+    rcases hθ_ray j with ⟨rj, hrj, huj⟩
+    apply hposRayDistinct (i := i) (j := j)
+    refine ⟨rj / ri, div_pos hrj hri, ?_⟩
+    calc
+      u j =
+          rj • WithLp.toLp 2
+            (fun k : Fin 2 => if k = 0 then Real.cos (θ j) else Real.sin (θ j)) := huj
+      _ =
+          rj • WithLp.toLp 2
+            (fun k : Fin 2 => if k = 0 then Real.cos (θ i) else Real.sin (θ i)) := by
+            rw [hij]
+      _ =
+          (rj / ri) •
+            (ri • WithLp.toLp 2
+              (fun k : Fin 2 => if k = 0 then Real.cos (θ i) else Real.sin (θ i))) := by
+            rw [smul_smul]
+            field_simp [ne_of_gt hri]
+      _ = (rj / ri) • u i := by
+            rw [hui]
+  rcases FiniteCyclicAngleSuccessor θ hθ_mem hθ_inj with
+    ⟨clockwiseNext, clockwiseTurn, hturn_eq, hturn_pos, hturn_le, hturn_full,
+      hminimal_le, _hminimal_lt, hfixed, hgap_empty, hgap_cover⟩
+  rcases PlanarRot90ClockwiseWedgeRayPartition p ρ u θ clockwiseNext clockwiseTurn
+      hρ hu hposRayDistinct hθ_mem hθ_inj hθ_ray hturn_eq hfixed
+      hgap_empty hgap_cover with
+    ⟨sector, hsector_def, hsector_open_connected, hsector_ball,
+      hsector_disjoint, hsector_cover⟩
+  refine ⟨clockwiseNext, 2 * Real.pi, clockwiseTurn, sector, rfl, ?_,
+    hturn_pos, hturn_le, hturn_full, hminimal_le, hfixed, hsector_def,
+    hsector_open_connected, hsector_ball, hsector_disjoint, hsector_cover⟩
+  exact mul_pos (by norm_num) Real.pi_pos
