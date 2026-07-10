@@ -253,7 +253,7 @@
 | PolygonalArcEndpointGluedVerticesBasic | proof | - | closed |
 | PolygonalArcEndpointIsolation | definition | - | closed |
 | PolygonalArcEndpointIsolationExists | proof | - | closed |
-| PolygonalArcEndpointLeftHalfTubeSubsetLeftCones | proof | - | open |
+| PolygonalArcEndpointLeftHalfTubeSubsetLeftCones | proof | - | closed |
 | PolygonalArcEndpointTaperedWedgeModel | proof | - | closed |
 | PolygonalArcFinitePolygonalSet | proof | - | closed |
 | PolygonalArcFromCircularOrderedSamples | definition | - | closed |
@@ -431,4 +431,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 388/426 closed
+**Summary:** 389/426 closed

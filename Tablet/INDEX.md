@@ -251,7 +251,7 @@
 | PolygonalArcEndpointGluedVerticesBasic | lemma | proof | closed | - | - | PolygonalArcEndpointGluedVertices |
 | PolygonalArcEndpointIsolation | definition | definition | closed | - | - | PolygonalArc, PolygonalArcInitialEndpointSegmentLength, PolygonalArcTerminalEndpointSegmentLength |
 | PolygonalArcEndpointIsolationExists | helper | proof | closed | - | - | PolygonalArcCarrierCompact, PolygonalArcCollarControlRadiiExists, PolygonalArcEndpointIsolation, PositiveSeparation |
-| PolygonalArcEndpointLeftHalfTubeSubsetLeftCones | helper | proof | open | - | - | PlanarRot90, PlanarRot90Norm, PlanarRot90Orthogonal, PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointLeftCone, PolygonalArcInitialEndpointSegmentLength, PolygonalArcReverse, PolygonalArcTerminalEndpointLeftCone, PolygonalArcTerminalEndpointSegmentLength |
+| PolygonalArcEndpointLeftHalfTubeSubsetLeftCones | helper | proof | closed | - | - | PlanarRot90, PlanarRot90Norm, PlanarRot90Orthogonal, PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointLeftCone, PolygonalArcInitialEndpointSegmentLength, PolygonalArcReverse, PolygonalArcTerminalEndpointLeftCone, PolygonalArcTerminalEndpointSegmentLength |
 | PolygonalArcEndpointTaperedWedgeModel | helper | proof | closed | - | - | Preamble |
 | PolygonalArcFinitePolygonalSet | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArc |
 | PolygonalArcFromCircularOrderedSamples | definition | definition | closed | - | - | CircularOrderedSamplesBasicChordControls, CircularOrderedSamplesNonadjacentChordInteriors |
@@ -430,4 +430,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 426 nodes | **Closed:** 388 | **Open:** 38
+**Total:** 426 nodes | **Closed:** 389 | **Open:** 37
