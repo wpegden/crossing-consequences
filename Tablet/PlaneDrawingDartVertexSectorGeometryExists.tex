@@ -6,13 +6,19 @@ vertex-sector geometry package \(\noderef{PlaneDrawingDartVertexSectorGeometry}\
 for \(G,D,A\).
 \end{lemma}
 \begin{proof}
-Fix a vertex \(v\).  For each outgoing dart \(a\) at \(v\), apply
-\(\noderef{PlaneDrawingDartSourceEndpointRayCovers}\) to the dart arc
-\(A.dartArc(a)\).  The first segment vector of this arc is nonzero because
-\(\noderef{PlaneDrawingDartArcData}\) uses polygonal arcs
-\(\noderef{PolygonalArc}\) with noduplicate vertices and length at least two.
-Choose a positive radius \(\rho_v\) smaller
-than all endpoint ray-cover radii, smaller than all first-segment lengths,
+Fix a vertex \(v\).  For each outgoing dart \(a\) at \(v\), let
+\[
+  q_{v,a}=(A.dartArc(a)).vertices_1-D(v)
+\]
+be the first segment vector of the dart arc.  This vector is nonzero because
+\(\noderef{PlaneDrawingDartArcData}\) identifies the source of \(A.dartArc(a)\)
+with \(D(v)\), while \(\noderef{PolygonalArc}\) gives at least two listed
+vertices and no repeated listed vertices.  Apply
+\(\noderef{PlaneDrawingDartSourceEndpointRayCovers}\) to get, for each such
+dart, a positive source-ray radius on which the corresponding edge carrier is
+contained in the nonnegative ray \(D(v)+\mathbb R_{\ge0}q_{v,a}\).  Choose a
+positive radius \(\rho_v\) smaller than all these endpoint ray-cover radii,
+smaller than all first-segment lengths \(\|q_{v,a}\|\),
 smaller than the distances from \(D(v)\) to the other vertex placements,
 smaller than the positive separations from \(D(v)\) to every nonincident edge
 carrier, and smaller than the positive separations from \(D(v)\) to the
@@ -23,24 +29,58 @@ separation by \(\noderef{PositiveSeparation}\), and the required disjointness
 uses the vertex injectivity and vertex/nonincident-edge avoidance fields of
 \(\noderef{OrdinaryPolygonalDrawing}\).
 
-With this radius, the first-germ construction
-\(\noderef{PlaneDrawingDartFirstGermsForRadii}\), in the normalized form
-\(\noderef{PlaneDrawingDartUnitFirstGermsForRadii}\), gives for each outgoing
-dart \(a\) a nonzero germ direction and a radial open segment contained both
-in the corresponding edge carrier and in \(B(D(v),\rho_v)\).  The endpoint
-ray-cover and all the separation
-inequalities imply the exact local identity
+With these radii, the inequalities \(\rho_v\le \|q_{v,a}\|\) are precisely the
+first-segment-length hypotheses needed to apply the normalized first-germ
+construction \(\noderef{PlaneDrawingDartUnitFirstGermsForRadii}\) with
+\(R_v=\rho_v\).  It gives for each outgoing dart \(a\) a nonzero direction
+\[
+  u_{v,a}=\|q_{v,a}\|^{-1}q_{v,a}
+\]
+and a radial germ \(R_{v,a}\).  Publicly, the same node gives the full-radius
+identity
+\[
+  R_{v,a}=\operatorname{openSegment}(D(v),D(v)+\rho_v u_{v,a}),
+\]
+as well as containment of \(R_{v,a}\) in the corresponding edge carrier and
+in \(B(D(v),\rho_v)\).  The point \(D(v)\) itself lies in
+\(B(D(v),\rho_v)\) because \(\rho_v>0\), and it lies in the vertex-placement
+part of the drawing image \(\noderef{OrdinaryDrawingImage}\).  Since each edge
+carrier is also part of the drawing image, the right-hand side below is
+contained in the left-hand side:
+\[
+  \{D(v)\}\cup\bigcup_{\operatorname{tail}(a)=v}R_{v,a}
+  \subseteq B(D(v),\rho_v)\cap |D|.
+\]
+The reverse inclusion is the point of the radius choice.  Let
+\(x\in B(D(v),\rho_v)\cap |D|\).  If \(x=D(v)\), then \(x\) is in the singleton
+term.  Otherwise the separation inequalities exclude every nonincident edge,
+every different vertex placement, and every later subsegment of an incident
+edge arc.  Thus \(x\) lies on the first source-neighborhood piece of some
+incident dart \(a\) with tail \(v\).  The source-ray cover gives a coefficient
+\(c\ge0\) such that
+\[
+  x=D(v)+c q_{v,a}.
+\]
+Since \(x\ne D(v)\) and \(q_{v,a}\ne0\), in fact \(c>0\).  The ball condition
+gives
+\[
+  \|x-D(v)\|=\|c q_{v,a}\|=c\|q_{v,a}\|<\rho_v.
+\]
+Hence \(0<c\|q_{v,a}\|/\rho_v<1\), and
+\[
+  x
+  =D(v)+\frac{c\|q_{v,a}\|}{\rho_v}
+        \bigl(\rho_v u_{v,a}\bigr)
+  \in \operatorname{openSegment}(D(v),D(v)+\rho_v u_{v,a})
+  =R_{v,a}.
+\]
+This proves the exact local identity
 \[
   B(D(v),\rho_v)\cap |D|
   =
   \{D(v)\}\cup\bigcup_{\operatorname{tail}(a)=v}R_{v,a}.
 \]
-Indeed, a drawing point in the ball cannot lie on a nonincident edge, at a
-different vertex, or on a later subsegment of an incident edge by the
-separation choices.  On an incident edge, the endpoint ray-cover forces the
-point onto the first nonnegative ray; after removing \(D(v)\), the chosen
-unit first germ is exactly the part of that ray inside the ball.  Distinct
-outgoing first germs meet only at \(D(v)\): a shared positive initial
+Distinct outgoing first germs meet only at \(D(v)\): a shared positive initial
 subsegment would contradict
 \(\noderef{OrdinaryDrawingSegmentDirectionsNotSamePositiveRay}\), while an
 isolated nonvertex intersection would contradict

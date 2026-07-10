@@ -4,13 +4,24 @@ of \(G\), and let \(A\) be dart-arc data.  Let \(R_v>0\) be a positive radius at
 each vertex, and suppose that for every outgoing dart \(d\) with tail \(v\), the
 radius \(R_v\) is at most the length of the first segment vector of
 \(A.dartArc(d)\) at \(D(v)\).  Then there are nonzero germ directions and radial
-germs for all outgoing darts such that each radial germ has the form
+germs for all outgoing darts such that, for each outgoing dart \(d\) at \(v\),
+the germ direction is the normalized first segment vector
+\[
+  u_{v,d}=\|q_{v,d}\|^{-1}q_{v,d},
+  \qquad q_{v,d}=(A.dartArc(d)).vertices_1-D(v),
+\]
+and each radial germ has the form
 \[
   \operatorname{openSegment}(D(v),D(v)+r_{v,d}u_{v,d})
 \]
-for its chosen germ direction \(u_{v,d}\) and some \(0<r_{v,d}\le R_v\), is
-contained in the corresponding drawn edge carrier, and is contained in the
-metric ball \(B(D(v),R_v)\).
+for its chosen germ direction \(u_{v,d}\) and some \(0<r_{v,d}\le R_v\).
+Moreover, in this construction the same radial germ is exactly the
+full-radius segment
+\[
+  \operatorname{openSegment}(D(v),D(v)+R_v u_{v,d}).
+\]
+It is contained in the corresponding drawn edge carrier and in the metric ball
+\(B(D(v),R_v)\).
 \end{lemma}
 \begin{proof}
 Fix an outgoing dart \(d\) with tail \(v\), and write
@@ -29,12 +40,14 @@ Define the germ direction to be the normalized vector
 \[
   u_{v,d}=\|q_{v,d}\|^{-1}q_{v,d}.
 \]
-It is nonzero because \(q_{v,d}\ne0\).  Define the radial germ to be
+This is the direction identity asserted in the statement, and it is nonzero
+because \(q_{v,d}\ne0\).  Define the radial germ to be
 \[
   R_{v,d}=\operatorname{openSegment}(D(v),D(v)+R_vu_{v,d}).
 \]
-This has the required open-segment form with parameter \(r=R_v\), and
-\(0<R_v\) by hypothesis.
+This proves both public segment statements: it has the required open-segment
+form with parameter \(r=R_v\), with \(0<R_v\) by hypothesis, and it is
+literally the full-radius segment displayed in the statement.
 
 It remains to check the two containments.  Since \(R_v\le \|q_{v,d}\|\), the
 endpoint \(D(v)+R_vu_{v,d}\) lies on the closed first segment from \(D(v)\) to

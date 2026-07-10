@@ -22,10 +22,20 @@ lemma PlaneDrawingDartUnitFirstGermsForRadii {V : Type*} [Fintype V]
         (∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
           germDirection v d ≠ 0) ∧
         (∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
+          germDirection v d =
+            (‖(A.dartArc d.1).vertices[1]'(Nat.lt_of_succ_le
+                  (A.dartArc d.1).length_ge_two) - D.vertexPlacement v‖)⁻¹ •
+              ((A.dartArc d.1).vertices[1]'(Nat.lt_of_succ_le
+                  (A.dartArc d.1).length_ge_two) - D.vertexPlacement v)) ∧
+        (∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
           ∃ r : ℝ, 0 < r ∧ r ≤ R v ∧
             radialGerm v d =
               openSegment ℝ (D.vertexPlacement v)
                 (D.vertexPlacement v + r • germDirection v d)) ∧
+        (∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
+          radialGerm v d =
+            openSegment ℝ (D.vertexPlacement v)
+              (D.vertexPlacement v + R v • germDirection v d)) ∧
         (∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
           radialGerm v d ⊆ (D.edgeArc (A.dartEdge d.1)).carrier) ∧
         (∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
@@ -76,7 +86,7 @@ lemma PlaneDrawingDartUnitFirstGermsForRadii {V : Type*} [Fintype V]
     fun v d =>
       openSegment ℝ (D.vertexPlacement v)
         (D.vertexPlacement v + R v • unitDirection v d)
-  refine ⟨unitDirection, firstGerm, ?_, ?_, ?_, ?_⟩
+  refine ⟨unitDirection, firstGerm, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro v d hzero
     have hnorm_pos : 0 < ‖firstDirection v d‖ :=
       norm_pos_iff.mpr (firstDirection_ne_zero v d)
@@ -86,7 +96,11 @@ lemma PlaneDrawingDartUnitFirstGermsForRadii {V : Type*} [Fintype V]
     · exact hscale_ne hscale
     · exact firstDirection_ne_zero v d hdir
   · intro v d
+    rfl
+  · intro v d
     exact ⟨R v, hR v, le_rfl, rfl⟩
+  · intro v d
+    rfl
   · intro v d x hx
     dsimp [firstGerm, unitDirection, firstDirection] at hx
     let γ : PolygonalArc := A.dartArc d.1
