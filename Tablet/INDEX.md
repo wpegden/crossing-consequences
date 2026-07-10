@@ -185,7 +185,7 @@
 | OrdinaryDrawingImage | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingImageCompact | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryDrawingImageComplementOpen | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PolygonalArc |
-| OrdinaryDrawingImageFinitePolygonalSet | lemma | proof | open | - | - | FinitePolygonalSet, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
+| OrdinaryDrawingImageFinitePolygonalSet | lemma | proof | closed | - | - | FinitePolygonalSet, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcFinitePolygonalSet |
 | OrdinaryDrawingImageWithoutEdge | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | helper | proof | closed | - | - | OrdinaryPolygonalDrawing, SegmentSameRayInitialSubsegment |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
@@ -463,4 +463,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 459 nodes | **Closed:** 428 | **Open:** 31
+**Total:** 459 nodes | **Closed:** 429 | **Open:** 30

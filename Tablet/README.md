@@ -187,7 +187,7 @@
 | OrdinaryDrawingImage | definition | - | closed |
 | OrdinaryDrawingImageCompact | proof | - | closed |
 | OrdinaryDrawingImageComplementOpen | proof | - | closed |
-| OrdinaryDrawingImageFinitePolygonalSet | proof | - | open |
+| OrdinaryDrawingImageFinitePolygonalSet | proof | - | closed |
 | OrdinaryDrawingImageWithoutEdge | definition | - | closed |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | proof | - | closed |
 | OrdinaryPolygonalDrawing | definition | - | closed |
@@ -464,4 +464,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 428/459 closed
+**Summary:** 429/459 closed
