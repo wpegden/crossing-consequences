@@ -130,4 +130,29 @@ lemma FinitePolygonalSetComplementComponents (K : FinitePolygonalSet) :
             ComplementComponent K.carrier C → C ∈ comps := by
     simpa [elementary_complex.carrier_eq] using finite_elementary_complex_components
   have one_edge_update_step := FiniteStraightLineComplexOneEdgeComplementComponents
-  sorry
+  rcases finite_carrier_components with ⟨comps, hcomp_mem, hcomp_cover⟩
+  let Face : Type := {C : Set (EuclideanSpace ℝ (Fin 2)) // C ∈ comps}
+  let faceSet : Face → Set (EuclideanSpace ℝ (Fin 2)) := fun F => F.1
+  haveI : Fintype Face := by
+    dsimp [Face]
+    infer_instance
+  refine ⟨Face, inferInstance, faceSet, ?_, ?_, ?_⟩
+  · intro F
+    simpa [faceSet] using hcomp_mem F.1 F.2
+  · intro C hC
+    refine ⟨⟨C, hcomp_cover C hC⟩, ?_, ?_⟩
+    · simp [faceSet]
+    · intro F hF
+      apply Subtype.ext
+      simpa [faceSet] using hF
+  · intro p hp
+    rcases ExistsUnique.exists (point_component_unique p hp) with
+      ⟨C, hCcomp, hpC⟩
+    refine ⟨⟨C, hcomp_cover C hCcomp⟩, ?_, ?_⟩
+    · simpa [faceSet] using hpC
+    · intro F hpF
+      apply Subtype.ext
+      exact
+        ExistsUnique.unique (point_component_unique p hp)
+          ⟨hcomp_mem F.1 F.2, by simpa [faceSet] using hpF⟩
+          ⟨hCcomp, hpC⟩

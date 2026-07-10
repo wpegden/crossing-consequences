@@ -102,7 +102,7 @@
 | FinitePolygonalPerturbation | proof | - | closed |
 | FinitePolygonalSet | definition | - | closed |
 | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo | proof | - | closed |
-| FinitePolygonalSetComplementComponents | proof | - | open |
+| FinitePolygonalSetComplementComponents | proof | - | closed |
 | FinitePolygonalSetCyclicActualArcPieceOrderFacts | proof | - | closed |
 | FinitePolygonalSetCyclicActualNormalizedSourceCycle | proof | - | closed |
 | FinitePolygonalSetCyclicActualPieceCoverage | proof | - | closed |
@@ -464,4 +464,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 427/459 closed
+**Summary:** 428/459 closed
