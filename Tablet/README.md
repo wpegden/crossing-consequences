@@ -194,7 +194,7 @@
 | PlaneDrawingDartArcData | definition | - | closed |
 | PlaneDrawingDartArcDataExists | proof | - | closed |
 | PlaneDrawingDartArcEndpointAwaySeparation | proof | - | closed |
-| PlaneDrawingDartCoherentSideStripsExist | proof | - | open |
+| PlaneDrawingDartCoherentSideStripsExist | proof | - | closed |
 | PlaneDrawingDartCoherentSideStripsForPair | proof | - | closed |
 | PlaneDrawingDartCollarChoiceData | definition | - | closed |
 | PlaneDrawingDartCollarChoiceDataExists | proof | - | open |
@@ -441,4 +441,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 402/436 closed
+**Summary:** 403/436 closed
