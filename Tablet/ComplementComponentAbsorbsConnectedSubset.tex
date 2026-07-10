@@ -1,0 +1,24 @@
+\begin{helper}
+Let \(K,C,T\subseteq\mathbb R^2\).  Suppose \(C\) is a complement component
+of \(K\), and suppose \(T\) is a nonempty connected subset of
+\(\mathbb R^2\setminus K\).  If \(C\cap T\neq\varnothing\), then
+\(T\subseteq C\).
+\end{helper}
+\begin{proof}
+Use the component convention of \(\noderef{ComplementComponent}\).  Since
+\(C\) is a complement component of \(K\), it is connected, is contained in
+\(K^c\), and is maximal among connected subsets of \(K^c\) that contain
+\(C\).
+
+Consider \(C\cup T\).  This set is nonempty because \(T\) is nonempty.  It is
+contained in \(K^c\), since both \(C\subseteq K^c\) and \(T\subseteq K^c\).
+It is connected because \(C\) and \(T\) are connected and have a common point:
+the hypothesis \(C\cap T\neq\varnothing\) supplies such a point, and the union
+of two connected sets with nonempty intersection is connected.  Finally,
+\(C\subseteq C\cup T\).
+
+Thus \(C\cup T\) is a nonempty connected subset of \(K^c\) containing \(C\).
+By the maximality clause in \(\noderef{ComplementComponent}\), applied to the
+component \(C\), we have \(C\cup T\subseteq C\).  Since every point of \(T\)
+lies in \(C\cup T\), it follows that \(T\subseteq C\).
+\end{proof}

@@ -1,4 +1,5 @@
 import Tablet.ComplementComponent
+import Tablet.ComplementComponentAbsorbsConnectedSubset
 import Tablet.ComplementComponentDisjointUnionRight
 import Tablet.ConnectedSubsetContainedInUniqueComplementComponent
 import Tablet.FinitePointComplementBaseCase
@@ -65,4 +66,13 @@ lemma FinitePolygonalSetComplementComponents (K : FinitePolygonalSet) :
           ComplementComponent (A ∪ B) C := by
     intro A B C hC hCB
     exact ComplementComponentDisjointUnionRight A B C hC hCB
+  have local_piece_absorption :
+      ∀ C T : Set (EuclideanSpace ℝ (Fin 2)),
+        ComplementComponent K.carrier C →
+          T.Nonempty → T ⊆ K.carrierᶜ → IsConnected T →
+            (C ∩ T).Nonempty → T ⊆ C := by
+    intro C T hC hTne hTK hTconn hmeet
+    exact
+      ComplementComponentAbsorbsConnectedSubset
+        K.carrier C T hC hTne hTK hTconn hmeet
   sorry
