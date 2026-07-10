@@ -4,6 +4,7 @@ import Tablet.PolygonalArcCollarLocalSideDataOfLocalTopologyData
 import Tablet.PolygonalArcCollarLocalTopologyDataWithEndpointCaps
 import Tablet.PolygonalArcInitialEndpointCone
 import Tablet.PolygonalArcInitialEndpointLeftCone
+import Tablet.PolygonalArcReverse
 import Tablet.PolygonalArcTerminalEndpointCone
 import Tablet.PolygonalArcTerminalEndpointLeftCone
 
@@ -80,7 +81,15 @@ lemma PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones (γ : Polygonal
                                           PolygonalArcInitialEndpointLeftCone γ r₀ K₀ ∧
                                           localSideData.leftSidePiece
                                               ⟨itarget, htarget⟩ ⊆
-                                            PolygonalArcTerminalEndpointLeftCone γ r₁ K₁ := by
+                                            PolygonalArcTerminalEndpointLeftCone γ r₁ K₁ ∧
+                                            localSideData.rightSidePiece
+                                                ⟨0, hsource⟩ ⊆
+                                              PolygonalArcTerminalEndpointLeftCone
+                                                (PolygonalArcReverse γ) r₀ K₀ ∧
+                                              localSideData.rightSidePiece
+                                                  ⟨itarget, htarget⟩ ⊆
+                                                PolygonalArcInitialEndpointLeftCone
+                                                  (PolygonalArcReverse γ) r₁ K₁ := by
 -- BODY
   intro hr₀ hr₁ hK₀ hK₁
   dsimp
@@ -89,13 +98,14 @@ lemma PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones (γ : Polygonal
       middleSegments forbiddenMargins compatibleTubes r₀ r₁ K₀ K₁
       hr₀ hr₁ hK₀ hK₁ hρ0_lt hρT_lt hKinit_lt hKterm_lt with
     ⟨vertexLocalPieces, localTopology, hsource_omit, htarget_omit,
-      hsource_cone, htarget_cone, hsource_left, htarget_left⟩
+      hsource_cone, htarget_cone, hsource_left, htarget_left,
+      hsource_right, htarget_right⟩
   rcases PolygonalArcCollarLocalSideDataOfLocalTopologyData γ controlRadii
       middleSegments forbiddenMargins compatibleTubes vertexLocalPieces
       localTopology with
-    ⟨localSideData, hvertexCollar_eq, hleftSidePiece_eq, _hrightSidePiece_eq⟩
+    ⟨localSideData, hvertexCollar_eq, hleftSidePiece_eq, hrightSidePiece_eq⟩
   refine
-    ⟨vertexLocalPieces, localSideData, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    ⟨vertexLocalPieces, localSideData, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · simpa [hvertexCollar_eq] using hsource_omit
   · simpa [hvertexCollar_eq] using htarget_omit
   · simpa [hvertexCollar_eq] using hsource_cone
@@ -116,3 +126,5 @@ lemma PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones (γ : Polygonal
     exact (Set.disjoint_left.mp (htargetBalls i hi)) hxdisk hball
   · simpa [hleftSidePiece_eq] using hsource_left
   · simpa [hleftSidePiece_eq] using htarget_left
+  · simpa [hrightSidePiece_eq] using hsource_right
+  · simpa [hrightSidePiece_eq] using htarget_right

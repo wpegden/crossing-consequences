@@ -28,8 +28,27 @@ carrier is the carrier of the drawn edge arc.  Performing this choice for
 every dart gives the function \(d\mapsto \operatorname{dartArc}(d)\).  The
 function \(d\mapsto\operatorname{dartEdge}(d)\) is the underlying unordered
 edge of the dart, so its equality field is immediate from the definition of a
-dart.  The carrier, source, and target fields have just been checked in the
-two endpoint-order cases, and these are exactly all fields of
+dart.
+
+It remains to check the reverse-coherence field from
+\(\noderef{PlaneDrawingDartArcData}\).  The darts \(d=(u,v)\) and
+\(\bar d=(v,u)\) have the same underlying unordered edge, so they inspect the
+same stored edge arc.  If that stored arc is already oriented from \(D(u)\) to
+\(D(v)\), then the rule above assigns the stored arc to \(d\).  For the
+reverse dart the stored source is not \(D(v)\): otherwise injectivity of the
+vertex placement in \(\noderef{OrdinaryPolygonalDrawing}\) would give
+\(u=v\), contradicting looplessness of a simple graph dart.  Hence the rule
+assigns \(\operatorname{PolygonalArcReverse}\) of the stored arc to
+\(\bar d\), exactly as required.  In the other endpoint-order case the stored
+arc is oriented from \(D(v)\) to \(D(u)\).  Then \(d\) receives the reversed
+arc and \(\bar d\) receives the stored arc.  Reversing a reversed polygonal
+arc gives back the original polygonal arc: the vertex list is reversed twice,
+the source and target are swapped twice, and the carrier and relative
+interior are unchanged.  Thus again
+\(\gamma_{\bar d}=\operatorname{PolygonalArcReverse}(\gamma_d)\).
+
+The carrier, source, target, and reverse-coherence fields have now been
+checked in the two endpoint-order cases, and these are exactly the fields of
 \(\noderef{PlaneDrawingDartArcData}\).  The crossing-free hypothesis is part
 of the ambient plane-drawing setting and is not needed for this orientation
 step.

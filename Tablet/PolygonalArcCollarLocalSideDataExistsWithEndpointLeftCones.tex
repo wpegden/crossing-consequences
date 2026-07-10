@@ -22,6 +22,20 @@ collar is disjoint from \(B(\gamma.target,r_1)\), and in addition
   localSideData.leftSidePiece(\gamma.vertices.length-1)
     \subseteq PolygonalArcTerminalEndpointLeftCone(\gamma,r_1,K_1).
 \]
+It also has the reverse-orientation right-piece endpoint containments
+\[
+  localSideData.rightSidePiece(0)
+    \subseteq
+  PolygonalArcTerminalEndpointLeftCone
+    (PolygonalArcReverse(\gamma),r_0,K_0),
+\]
+and
+\[
+  localSideData.rightSidePiece(\gamma.vertices.length-1)
+    \subseteq
+  PolygonalArcInitialEndpointLeftCone
+    (PolygonalArcReverse(\gamma),r_1,K_1).
+\]
 \end{helper}
 \begin{proof}
 Apply
@@ -36,14 +50,21 @@ complements of \(\gamma.relativeInterior\) lie in
 whose source and target left side pieces lie respectively in
 \(\operatorname{PolygonalArcInitialEndpointLeftCone}(\gamma,r_0,K_0)\) and
 \(\operatorname{PolygonalArcTerminalEndpointLeftCone}(\gamma,r_1,K_1)\).
+The strengthened endpoint-capped topology statement also says that the source
+right side piece lies in the terminal left cone of
+\(\operatorname{PolygonalArcReverse}(\gamma)\) with radius \(r_0\) and
+aperture \(K_0\), and that the target right side piece lies in the initial
+left cone of \(\operatorname{PolygonalArcReverse}(\gamma)\) with radius
+\(r_1\) and aperture \(K_1\).
 
 Convert this local-topology datum to local side data by
 \(\noderef{PolygonalArcCollarLocalSideDataOfLocalTopologyData}\).  That bridge
 uses exactly the same vertex-collar function, left-side-piece function, and
 right-side-piece function as the local-topology datum.  Therefore the two
 endpoint omissions, the two endpoint-collar-minus-arc cone inclusions, and the
-two endpoint left-piece cone inclusions transfer directly from the
-local-topology datum to the resulting local side datum.
+two endpoint left-piece cone inclusions and two endpoint right-piece
+reverse-left cone inclusions transfer directly from the local-topology datum
+to the resulting local side datum.
 
 It remains only to add the two endpoint-ball disjointness conclusions, which
 are not part of the endpoint-capped topology statement.  Let \(i\) be a

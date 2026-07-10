@@ -24,7 +24,11 @@ Write
 \]
 By \(\noderef{PlaneDrawingDartArcData}\), the carriers of \(\gamma\) and
 \(\delta\) are the same drawn edge carrier and the two endpoints are
-interchanged.  We construct one collar for this unoriented carrier, label its
+interchanged; more precisely,
+\[
+  \delta=\operatorname{PolygonalArcReverse}(\gamma).
+\]
+We construct one collar for this unoriented carrier, label its
 two sides as \(S.leftStrip\) and \(S.rightStrip\) for the orientation \(d\),
 and only after that apply
 \(\noderef{PolygonalSideStripsReverseOfSameCarrier}\) to obtain side-strip
@@ -38,43 +42,56 @@ already contains the left endpoint witnesses needed for \(\bar d\).
 
 We first choose the four endpoint-sector requirements.  The terminal access
 field of \(\noderef{PlaneDrawingDartVertexSectorGeometry}\) gives positive
-radii and apertures for terminal left cones of \(d\) and of \(\bar d\),
-contained respectively in \(C.successorSector(d)\) and
+radii and apertures \((R^T_d,K^T_d)\) and
+\((R^T_{\bar d},K^T_{\bar d})\) for terminal left cones of \(d\) and of
+\(\bar d\), contained respectively in \(C.successorSector(d)\) and
 \(C.successorSector(\bar d)\).  Because
 \(C.star.successor\) is a permutation by
 \(\noderef{PlaneDrawingDartVertexStarData}\), \(d\) and \(\bar d\) have
 unique predecessor darts \(p_d\) and \(p_{\bar d}\).  Applying the
 successor-initial access field of
 \(\noderef{PlaneDrawingDartVertexSectorGeometry}\) to these predecessors gives
-positive radii and apertures such that the initial left cone of \(d\) lies in
-\(C.successorSector(p_d)\), and the initial left cone of \(\bar d\) lies in
-\(C.successorSector(p_{\bar d})\).  Shrink all four radii and apertures, if
-necessary, so that they are also below the relevant local disk radii from
+positive radii and apertures \((R^I_d,K^I_d)\) and
+\((R^I_{\bar d},K^I_{\bar d})\) such that the initial left cone of \(d\) lies
+in \(C.successorSector(p_d)\), and the initial left cone of \(\bar d\) lies
+in \(C.successorSector(p_{\bar d})\).
+
+The collar on \(\gamma=A.dartArc(d)\) has only one source radius/aperture and
+one target radius/aperture, so choose them as common positive lower bounds for
+the two sector requirements at the corresponding endpoint.  Choose
+\((r_0,K_0)\) positive and below \(R^I_d,K^I_d\), below
+\(R^T_{\bar d},K^T_{\bar d}\), and below the local disk radius at
+\(d.toProd.1\).  Choose \((r_1,K_1)\) positive and below
+\(R^T_d,K^T_d\), below \(R^I_{\bar d},K^I_{\bar d}\), and below the local
+disk radius at \(d.toProd.2\).  Such choices exist because each list contains
+only finitely many positive numbers.  By the definitions of
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\) and
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\), decreasing the radius or
+aperture only shrinks the corresponding endpoint left cone: the model disk
+inequality uses \(r/\operatorname{dist}\), and the transverse wedge
+inequality uses \(K t\).  Hence the source left cone of \(\gamma\) with
+\((r_0,K_0)\) still lies in \(C.successorSector(p_d)\), the source right
+cone viewed as the terminal left cone of \(\delta\) still lies in
+\(C.successorSector(\bar d)\), the target left cone of \(\gamma\) with
+\((r_1,K_1)\) still lies in \(C.successorSector(d)\), and the target right
+cone viewed as the initial left cone of \(\delta\) still lies in
+\(C.successorSector(p_{\bar d})\).  The same choice makes all endpoint
+witnesses lie inside the required local disks from
 \(\noderef{PlaneDrawingDartVertexStarData}\).
 
 The endpoint transfer needed for the paired construction is the following
-local fact.  At the tail of \(d\), the initial endpoint chart of \(\gamma\)
-and the terminal endpoint chart of \(\delta\) point along the same geometric
-edge germ but use opposite orientations of the same unoriented edge; this
-follows from the common carrier and swapped endpoint fields in
-\(\noderef{PlaneDrawingDartArcData}\), together with the one-germ endpoint
-description in \(\noderef{PolygonalArc}\).  In the initial chart for
-\(\gamma\), the upper model wedge is the left side of \(d\) and the lower
-model wedge is the right side of \(d\), as recorded by
-\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\).  In
-the terminal chart for \(\delta\), the same lower geometric wedge is the
-terminal left wedge of \(\bar d\), by the terminal label-swap recorded in
-\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\).
-Hence a sufficiently small source taper for \(\gamma\) may be chosen so that
-its left source piece lies in the chosen initial left cone for \(d\), while
-its right source piece lies in the chosen terminal left cone for \(\bar d\).
-The identical argument at the head of \(d\), with the roles of initial and
-terminal interchanged, chooses the target taper so that the left target piece
-lies in the terminal left cone for \(d\), and the right target piece lies in
-the initial left cone for \(\bar d\).  This is the step that is not supplied
-by \(\noderef{PolygonalSideStripsReverseOfSameCarrier}\): it is a direct
-endpoint-coordinate verification using the two disk-capped taper labelling
-statements.
+public local-side fact.  Because
+\(\delta=\operatorname{PolygonalArcReverse}(\gamma)\), the lower source wedge
+for the right side of \(\gamma\) is exactly the terminal left wedge of
+\(\delta\), and the upper target wedge for the right side of \(\gamma\) is
+exactly the initial left wedge of \(\delta\).  The strengthened statement
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\)
+packages this endpoint-coordinate verification at the construction level:
+for a collar built on \(\gamma\), it gives the source and target left pieces
+in the initial and terminal left cones of \(\gamma\), and it also gives the
+source and target right pieces in the terminal and initial left cones of
+\(\operatorname{PolygonalArcReverse}(\gamma)=\delta\).  This is the step that
+is not supplied by \(\noderef{PolygonalSideStripsReverseOfSameCarrier}\).
 
 Choose endpoint-isolating radii for \(\gamma\) by
 \(\noderef{PolygonalArcEndpointIsolationExists}\), small enough to fit inside
@@ -102,22 +119,21 @@ The endpoint half-tube calculation
 \(\noderef{PolygonalArcEndpointLeftHalfTubeSubsetLeftCones}\) then puts the
 first positive half-tube in the initial left cone of \(d\), and the last
 positive half-tube in the terminal left cone of \(d\), whenever these
-half-tubes are inside the corresponding endpoint balls.  The same coordinate
-calculation, using the right-half inclusions in
-\(\noderef{PolygonalArcInitialEndpointDiskCappedTaperSideLabelling}\) and
-\(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\), puts
-the first negative half-tube in the terminal left cone of \(\bar d\) at the
-tail of \(d\), and the last negative half-tube in the initial left cone of
-\(\bar d\) at the head of \(d\), after the harmless shrink of the endpoint
-apertures made above.
+half-tubes are inside the corresponding endpoint balls.  Its strengthened
+right-half conclusions, using
+\(\delta=\operatorname{PolygonalArcReverse}(\gamma)\), put the first negative
+half-tube in the terminal left cone of \(\bar d\) at the tail of \(d\), and
+the last negative half-tube in the initial left cone of \(\bar d\) at the
+head of \(d\).
 
 Choose vertex-local pieces and local side data with the endpoint tapers just
-described.  Formally this is the construction underlying
-\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\), but
-with both endpoint labels retained: its left-piece conclusions give the source
-and target left pieces of \(d\), and the right pieces at the two endpoints are
-the lower or upper wedges identified in the preceding paragraph as the
-terminal and initial left pieces for \(\bar d\).  The attachment fields of
+described by applying
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\) to
+\(\gamma\) with the four chosen endpoint bounds.  Its left-piece conclusions
+give the source and target left pieces of \(d\), and its right-piece
+conclusions give the source and target right pieces as the terminal and
+initial left endpoint pieces for \(\bar d\), after rewriting
+\(\operatorname{PolygonalArcReverse}(\gamma)\) as \(\delta\).  The attachment fields of
 \(\noderef{PolygonalArcCollarVertexLocalPieceData}\), together with the
 inclusions in \(\noderef{PolygonalArcCollarLocalSideData}\), make all four
 endpoint pieces nonempty: outgoing left and outgoing right attachments lie in
@@ -140,8 +156,8 @@ and
   left cones of }\bar d .
 \]
 Now apply \(\noderef{PolygonalSideStripsReverseOfSameCarrier}\), using the
-carrier and swapped endpoint identities from
-\(\noderef{PlaneDrawingDartArcData}\), and obtain \(T\) for \(\delta\) with
+reverse identity from \(\noderef{PlaneDrawingDartArcData}\), and obtain \(T\)
+for \(\delta\) with
 \[
   T.leftStrip=S.rightStrip,\qquad T.rightStrip=S.leftStrip .
 \]
@@ -217,9 +233,11 @@ is part of \(\noderef{OrdinaryDrawingImage}(G,D)\) by
     \subseteq S.leftStrip\cup T.leftStrip .
 \]
 For \(x\in\delta.relativeInterior\), use the collar of \(T\).  The reverse
-construction in \(\noderef{PolygonalSideStripsReverseOfSameCarrier}\) uses
-the same collar and swaps the two strips; applying the same collar-minus-arc
-argument to \(T\), and then rewriting \(T.rightStrip=S.leftStrip\), gives
+packaging theorem \(\noderef{PolygonalSideStripsReverseOfSameCarrier}\)
+returns \(T\) as a genuine \(\noderef{PolygonalSideStrips}\) datum for
+\(\delta\), so \(T\)'s own collar-minus-arc field gives
+membership in \(T.leftStrip\cup T.rightStrip\).  Rewriting
+\(T.rightStrip=S.leftStrip\) by the equality returned with \(T\) gives
 \[
   T.collar\cap(\noderef{OrdinaryDrawingImage}(G,D))^c
     \subseteq T.leftStrip\cup S.leftStrip .

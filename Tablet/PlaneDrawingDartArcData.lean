@@ -1,4 +1,5 @@
 import Tablet.OrdinaryPolygonalDrawing
+import Tablet.PolygonalArcReverse
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 
 open Classical
@@ -17,3 +18,5 @@ structure PlaneDrawingDartArcData {V : Type*} [Fintype V] (G : SimpleGraph V)
     ∀ d : G.Dart, (dartArc d).source = D.vertexPlacement d.toProd.1
   dartArc_target :
     ∀ d : G.Dart, (dartArc d).target = D.vertexPlacement d.toProd.2
+  dartArc_symm_eq_reverse :
+    ∀ d : G.Dart, dartArc d.symm = PolygonalArcReverse (dartArc d)

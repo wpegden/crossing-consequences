@@ -13,6 +13,16 @@ Moreover, the source left side piece lies in
 \(\operatorname{PolygonalArcInitialEndpointLeftCone}(\gamma,r_0,K_0)\), and
 the target left side piece lies in
 \(\operatorname{PolygonalArcTerminalEndpointLeftCone}(\gamma,r_1,K_1)\).
+The source right side piece lies in
+\[
+  \operatorname{PolygonalArcTerminalEndpointLeftCone}
+    (\operatorname{PolygonalArcReverse}(\gamma),r_0,K_0),
+\]
+and the target right side piece lies in
+\[
+  \operatorname{PolygonalArcInitialEndpointLeftCone}
+    (\operatorname{PolygonalArcReverse}(\gamma),r_1,K_1).
+\]
 \end{helper}
 \begin{proof}
 Choose vertex-local pieces by
@@ -78,6 +88,22 @@ inequalities to the defining inequalities of
 \(\noderef{PolygonalArcInitialEndpointLeftCone}\).  Hence the chosen source
 left side piece is contained in
 \(\operatorname{PolygonalArcInitialEndpointLeftCone}(\gamma,r_0,K_0)\).
+For points in the source local right side piece the model coordinate is in the
+lower wedge, so \(-\kappa_0 t<s<0\).  The reverse arc
+\(\operatorname{PolygonalArcReverse}(\gamma)\), described in
+\(\noderef{PolygonalArcReverse}\), has target \(\gamma.source\) and its
+terminal endpoint predecessor is the original second listed vertex
+\(\gamma.vertices[1]\).  Therefore its
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\) chart is the same source
+chart \(\Phi_0(t,s)=\gamma.source+t(p_1-p_0)+s\operatorname{PlanarRot90}(p_1-p_0)\),
+and that terminal left cone is exactly the lower model wedge with the larger
+radius \(r_0\) and aperture \(K_0\).  The inequalities
+\(\rho_0<r_0\) and \(\kappa_0<K_0\) therefore give
+\[
+  \operatorname{rightSidePiece}_0\subseteq
+  \operatorname{PolygonalArcTerminalEndpointLeftCone}
+    (\operatorname{PolygonalArcReverse}(\gamma),r_0,K_0).
+\]
 
 At the target, replace the endpoint collar by the terminal disk-capped taper
 from \(\noderef{PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling}\).
@@ -121,6 +147,21 @@ inequalities of \(\noderef{PolygonalArcTerminalEndpointLeftCone}\), namely
 the larger terminal radius bound and \(-K_1t<s<0\).  Hence the chosen target
 left side piece is contained in
 \(\operatorname{PolygonalArcTerminalEndpointLeftCone}(\gamma,r_1,K_1)\).
+The target local right side piece is the transported upper terminal wedge.
+For the reverse arc, the original target is the source, and the first segment
+of the reverse arc runs from \(\gamma.target\) to the original penultimate
+vertex, by \(\noderef{PolygonalArcReverse}\).  Thus the
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\) chart of
+\(\operatorname{PolygonalArcReverse}(\gamma)\) is exactly the terminal chart
+used above.  In that chart the initial left cone of the reverse arc is the
+upper wedge \(0<s<K_1t\), after writing the terminal parameter as the forward
+reverse parameter.  Since the target right piece has model inequalities
+\(0<s<\kappa_m t\), and since \(\rho_m<r_1\) and \(\kappa_m<K_1\), it is
+contained in
+\[
+  \operatorname{PolygonalArcInitialEndpointLeftCone}
+    (\operatorname{PolygonalArcReverse}(\gamma),r_1,K_1).
+\]
 
 For non-endpoint vertices, all local-topology fields are inherited unchanged
 from the auxiliary datum, including the incident-germ and interior-vertex
@@ -129,5 +170,5 @@ attachment-strengthening, and transverse-approach arguments verify the same
 fields as in the auxiliary local-topology construction.  Therefore these
 endpoint replacements and inherited interior pieces assemble into the asserted
 local-topology datum with the two endpoint cone-containment conclusions and
-the two endpoint left-side-piece containment conclusions.
+the four endpoint side-piece containment conclusions.
 \end{proof}

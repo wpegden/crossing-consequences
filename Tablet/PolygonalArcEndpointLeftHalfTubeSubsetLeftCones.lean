@@ -6,6 +6,7 @@ import Tablet.PolygonalArcInitialEndpointSegmentLength
 import Tablet.PlanarRot90
 import Tablet.PlanarRot90Norm
 import Tablet.PlanarRot90Orthogonal
+import Tablet.PolygonalArcReverse
 import Tablet.PolygonalArcTerminalEndpointLeftCone
 import Tablet.PolygonalArcTerminalEndpointSegmentLength
 
@@ -36,7 +37,16 @@ lemma PolygonalArcEndpointLeftHalfTubeSubsetLeftCones (γ : PolygonalArc)
                   (compatibleTubes.orientedTubes.toPolygonalArcCollarSeparatedTubeData.leftHalf
                       (γ.vertices.length - 2) hlast ∩
                         Metric.ball γ.target r₁ ⊆
-                    PolygonalArcTerminalEndpointLeftCone γ r₁ K₁) := by
+                    PolygonalArcTerminalEndpointLeftCone γ r₁ K₁) ∧
+                    (compatibleTubes.orientedTubes.toPolygonalArcCollarSeparatedTubeData.rightHalf
+                        0 hfirst ∩ Metric.ball γ.source r₀ ⊆
+                      PolygonalArcTerminalEndpointLeftCone
+                        (PolygonalArcReverse γ) r₀ K₀) ∧
+                      (compatibleTubes.orientedTubes.toPolygonalArcCollarSeparatedTubeData.rightHalf
+                          (γ.vertices.length - 2) hlast ∩
+                            Metric.ball γ.target r₁ ⊆
+                        PolygonalArcInitialEndpointLeftCone
+                          (PolygonalArcReverse γ) r₁ K₁) := by
 -- BODY
   intro hIso hK₀ hK₁ hfirst hlast hKinit_lt hKterm_lt
   let sep := compatibleTubes.orientedTubes.toPolygonalArcCollarSeparatedTubeData
@@ -72,7 +82,7 @@ lemma PolygonalArcEndpointLeftHalfTubeSubsetLeftCones (γ : PolygonalArc)
     simpa [itarget] using Option.some.inj hget.symm
   have htarget_last_vertex : γ.vertices[jlast + 1] = γ.target := by
     simpa [hlast_succ] using htarget_vertex
-  constructor
+  refine ⟨?_, ?_, ?_, ?_⟩
   · rintro z ⟨hzLeft, hzBall⟩
     rw [sep.leftHalf_eq 0 hfirst] at hzLeft
     rcases hzLeft with ⟨t, ht, s, hs, hz_eq⟩
@@ -261,3 +271,5 @@ lemma PolygonalArcEndpointLeftHalfTubeSubsetLeftCones (γ : PolygonalArc)
       exact ⟨by simpa using hone_sub_pos, by simpa using hdisk,
         by simpa using hs_lower, by simpa using hs_upper⟩
     · simpa [q, d, jlast, hlast_succ, htarget_last_vertex] using hz_chart.symm
+  · sorry
+  · sorry

@@ -53,7 +53,8 @@ lemma PlaneDrawingDartArcDataExists {V : Type*} [Fintype V]
     dartArc := dartArc
     dartArc_carrier := ?_
     dartArc_source := ?_
-    dartArc_target := ?_ }⟩
+    dartArc_target := ?_
+    dartArc_symm_eq_reverse := ?_ }⟩
   · intro d
     dsimp [dartArc]
     split_ifs with h
@@ -89,3 +90,33 @@ lemma PlaneDrawingDartArcDataExists {V : Type*} [Fintype V]
           intro hv
           exact h (hback.1.trans hv)
         simp [hneq, PolygonalArcReverse, hback.1]
+  · intro d
+    have hedge_symm : edgeOfDart d.symm = edgeOfDart d := by
+      apply Subtype.ext
+      simp [edgeOfDart, SimpleGraph.Dart.edge_symm]
+    have hvertex_ne :
+        D.vertexPlacement d.toProd.1 ≠ D.vertexPlacement d.toProd.2 := by
+      intro hv
+      have htail_head : d.toProd.1 = d.toProd.2 :=
+        D.vertexPlacement_injective hv
+      have hadj : G.Adj d.toProd.1 d.toProd.1 := by
+        simpa [htail_head] using d.adj
+      exact (G.loopless.irrefl d.toProd.1) hadj
+    have hvertex_ne' :
+        ¬ D.vertexPlacement d.toProd.2 = D.vertexPlacement d.toProd.1 := by
+      exact fun hv => hvertex_ne hv.symm
+    dsimp [dartArc]
+    by_cases h : (D.edgeArc (edgeOfDart d)).source = D.vertexPlacement d.toProd.1
+    · simp [h, hvertex_ne, hedge_symm]
+    · have hsource_head : (D.edgeArc (edgeOfDart d)).source =
+          D.vertexPlacement d.toProd.2 := by
+        have hcases := endpoint_or d
+        rcases hcases with hforward | hback
+        · exact False.elim (h hforward.1)
+        · simpa using hback.1
+      have hdouble :
+          PolygonalArcReverse (PolygonalArcReverse (D.edgeArc (edgeOfDart d))) =
+            D.edgeArc (edgeOfDart d) := by
+        cases D.edgeArc (edgeOfDart d)
+        simp [PolygonalArcReverse]
+      simp [hsource_head, hvertex_ne', hedge_symm, hdouble]

@@ -15,7 +15,21 @@ and
     \subseteq PolygonalArcTerminalEndpointLeftCone(\gamma,r_1,K_1),
 \]
 where \(T^+_0\) and \(T^+_{last}\) are the left half-tubes of the first and
-last listed segments.
+last listed segments.  In addition, the right half-tubes satisfy the
+reverse-orientation endpoint containments
+\[
+  T^-_0\cap B(\gamma.source,r_0)
+    \subseteq
+  PolygonalArcTerminalEndpointLeftCone
+    (PolygonalArcReverse(\gamma),r_0,K_0)
+\]
+and
+\[
+  T^-_{last}\cap B(\gamma.target,r_1)
+    \subseteq
+  PolygonalArcInitialEndpointLeftCone
+    (PolygonalArcReverse(\gamma),r_1,K_1).
+\]
 \end{helper}
 \begin{proof}
 We prove the source statement; the target statement is the same calculation
@@ -86,4 +100,49 @@ with \(t<\mathrm{upper}_j<1\), gives
 These are precisely the defining inequalities of
 \(\noderef{PolygonalArcTerminalEndpointLeftCone}\), proving the target
 left-half containment.
+
+The two right-half conclusions use the same coordinates with the sign of the
+transverse coordinate reversed.  At the source, a point
+\(z\in T^-_0\cap B(\gamma.source,r_0)\) has
+\[
+  z=\gamma.source+t d+s\,\operatorname{PlanarRot90}(d),
+  \qquad d=\gamma.vertices[1]-\gamma.source,
+\]
+with \(0<t\), \(-w_0<s<0\), and the same disk inequality obtained from the
+ball membership.  The inequality
+\(w_0<\kappa^{init}_0\,\mathrm{lower}_0\), together with
+\(\kappa^{init}_0<K_0\) and \(t>\mathrm{lower}_0\), gives
+\(-K_0t<s<0\).  For the reverse arc
+\(\operatorname{PolygonalArcReverse}(\gamma)\), the definition
+\(\noderef{PolygonalArcReverse}\) says that the terminal endpoint is
+\(\gamma.source\) and that the preceding listed vertex is the original
+\(\gamma.vertices[1]\).  Thus the terminal endpoint chart of the reverse arc
+is exactly the displayed source chart, and the inequalities just listed are
+precisely those defining
+\[
+  PolygonalArcTerminalEndpointLeftCone
+    (PolygonalArcReverse(\gamma),r_0,K_0).
+\]
+
+At the target, a point
+\(z\in T^-_{last}\cap B(\gamma.target,r_1)\) has last-segment coordinates
+with \(-w_j<s<0\).  Rewriting in the terminal endpoint chart of \(\gamma\),
+or equivalently in the initial endpoint chart of
+\(\operatorname{PolygonalArcReverse}(\gamma)\), as identified by
+\(\noderef{PolygonalArcReverse}\), changes the transverse coordinate to
+\(-s>0\) and the forward parameter to \(1-t>0\).  The terminal compatibility
+bound
+\[
+  w_j<\kappa^{term}_j(1-\mathrm{upper}_j)
+\]
+and the inequalities \(t<\mathrm{upper}_j<1\), \(\kappa^{term}_j<K_1\), give
+\[
+  0<-s<K_1(1-t).
+\]
+Together with the target ball disk inequality, these are exactly the defining
+inequalities of
+\[
+  PolygonalArcInitialEndpointLeftCone
+    (PolygonalArcReverse(\gamma),r_1,K_1).
+\]
 \end{proof}

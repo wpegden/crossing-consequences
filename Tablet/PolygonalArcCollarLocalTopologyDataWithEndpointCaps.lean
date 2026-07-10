@@ -3,6 +3,7 @@ import Tablet.PolygonalArcCollarLocalTopologyDataExists
 import Tablet.PolygonalArcCollarVertexLocalPieceDataExists
 import Tablet.PolygonalArcInitialEndpointCone
 import Tablet.PolygonalArcInitialEndpointLeftCone
+import Tablet.PolygonalArcReverse
 import Tablet.PolygonalArcTerminalEndpointCone
 import Tablet.PolygonalArcTerminalEndpointLeftCone
 
@@ -63,7 +64,14 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
                                 localTopology.leftSidePiece ⟨0, hsource⟩ ⊆
                                   PolygonalArcInitialEndpointLeftCone γ r₀ K₀ ∧
                                   localTopology.leftSidePiece ⟨itarget, htarget⟩ ⊆
-                                    PolygonalArcTerminalEndpointLeftCone γ r₁ K₁ := by
+                                    PolygonalArcTerminalEndpointLeftCone γ r₁ K₁ ∧
+                                    localTopology.rightSidePiece ⟨0, hsource⟩ ⊆
+                                      PolygonalArcTerminalEndpointLeftCone
+                                        (PolygonalArcReverse γ) r₀ K₀ ∧
+                                      localTopology.rightSidePiece
+                                          ⟨itarget, htarget⟩ ⊆
+                                        PolygonalArcInitialEndpointLeftCone
+                                          (PolygonalArcReverse γ) r₁ K₁ := by
 -- BODY
   intro hr₀ hr₁ hK₀pos hK₁pos
   dsimp
@@ -1557,7 +1565,7 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
         ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hinRight, _⟩
       exact hinRight j hj rfl
 
-  refine ⟨vertexLocalPieces, localTopology, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨vertexLocalPieces, localTopology, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have h := localTopology.endpoint_vertexCollar_omits_vertex ⟨0, hlen_pos⟩ (Or.inl rfl)
     simpa [hsource_vertex] using h
   · have htargetIdx : γ.vertices.length - 1 < γ.vertices.length := by omega
@@ -1589,3 +1597,5 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
       omega
     have hleft := (hGoodSpec ⟨lastJ + 1, hlastJ⟩).2.2.2.2 (by dsimp [lastJ]; omega)
     simpa [htarget_eq_fin] using hleft
+  · sorry
+  · sorry

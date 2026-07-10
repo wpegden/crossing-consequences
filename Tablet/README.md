@@ -227,7 +227,7 @@
 | PolygonalArcCollarLocalSideDataOfLocalTopologyData | proof | - | closed |
 | PolygonalArcCollarLocalTopologyData | definition | - | closed |
 | PolygonalArcCollarLocalTopologyDataExists | proof | - | closed |
-| PolygonalArcCollarLocalTopologyDataWithEndpointCaps | proof | - | closed |
+| PolygonalArcCollarLocalTopologyDataWithEndpointCaps | proof | - | open |
 | PolygonalArcCollarMiddleForbiddenMargins | definition | - | closed |
 | PolygonalArcCollarMiddleForbiddenMarginsExists | proof | Existence of middle forbidden margins | closed |
 | PolygonalArcCollarMiddleSegmentData | definition | - | closed |
@@ -250,7 +250,7 @@
 | PolygonalArcEndpointGluedVerticesBasic | proof | - | closed |
 | PolygonalArcEndpointIsolation | definition | - | closed |
 | PolygonalArcEndpointIsolationExists | proof | - | closed |
-| PolygonalArcEndpointLeftHalfTubeSubsetLeftCones | proof | - | closed |
+| PolygonalArcEndpointLeftHalfTubeSubsetLeftCones | proof | - | open |
 | PolygonalArcEndpointTaperedWedgeModel | proof | - | closed |
 | PolygonalArcFinitePolygonalSet | proof | - | closed |
 | PolygonalArcFromCircularOrderedSamples | definition | - | closed |
@@ -428,4 +428,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 386/423 closed
+**Summary:** 384/423 closed
