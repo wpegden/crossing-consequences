@@ -1,0 +1,111 @@
+\begin{helper}
+Let \(A\subseteq\mathbb R^2\), let \(a\ne b\), and let
+\(0<t_0<t_1<1\).  Suppose that the closed middle subsegment
+\[
+  M=\{(1-t)a+t b: t_0\le t\le t_1\}
+\]
+has positive separation from \(A\): for some \(\delta>0\), every
+\(m\in M\) and \(y\in A\) satisfy \(\delta\le |m-y|\).  Let \(U_a\) and
+\(U_b\) be open sets containing respectively the cut points
+\((1-t_0)a+t_0b\) and \((1-t_1)a+t_1b\).  Then there are
+\(\varepsilon>0\) and three sets \(R,L_+,L_-\subseteq\mathbb R^2\) such that
+\(R\) is nonempty and open, \(L_+\) and \(L_-\) are nonempty open connected
+sets contained in \(R\), both \(L_+\) and \(L_-\) are contained in
+\((A\cup[a,b])^c\),
+\[
+  R\setminus[a,b]\subseteq L_+\cup L_-,
+\]
+and each of \(L_+\) and \(L_-\) meets both \(U_a\) and \(U_b\).
+\end{helper}
+\begin{proof}
+Put \(d=b-a\) and \(n=\operatorname{Rot}_{90}(d)\).  Since \(a\ne b\),
+\(d\ne0\).  Choose
+\[
+  \varepsilon=\frac{\delta}{2\|d\|}.
+\]
+Then \(\varepsilon>0\) and \(\varepsilon\|d\|<\delta\).  Use the affine
+coordinates
+\[
+  \alpha(x)=\frac{\langle x-a,d\rangle}{\|d\|^2},
+  \qquad
+  \beta(x)=\frac{\langle x-a,n\rangle}{\|d\|^2}.
+\]
+By \(\noderef{PlanarRot90CoefficientUniqueness}\) and
+\(\noderef{PlanarRot90Decomposition}\), these coordinates satisfy
+\[
+  x=a+\alpha(x)d+\beta(x)n,
+\]
+and \(a+ud+vn\) has coordinates \((u,v)\).
+
+Define
+\[
+  R=\{x:t_0<\alpha(x)<t_1,\ -\varepsilon<\beta(x)<\varepsilon\},
+\]
+\[
+  L_+=\{x:t_0<\alpha(x)<t_1,\ 0<\beta(x)<\varepsilon\},
+  \qquad
+  L_-=\{x:t_0<\alpha(x)<t_1,\ -\varepsilon<\beta(x)<0\}.
+\]
+The coordinate functions are continuous, so these sets are open.  They are
+nonempty by taking the parameter \((t_0+t_1)/2\) and transverse coordinate
+\(\varepsilon/2\) or \(-\varepsilon/2\).  The two side sets are convex in the
+coordinates \((\alpha,\beta)\), hence connected, and they are plainly
+contained in \(R\).
+
+We next prove the complement containment.  If \(x\in L_+\cup L_-\), let
+\(m=a+\alpha(x)d\).  Then \(m\in M\), because \(t_0<\alpha(x)<t_1\).  Also,
+by \(\noderef{PlanarRot90Norm}\),
+\[
+  |x-m|=|\beta(x)|\|d\|<\varepsilon\|d\|<\delta .
+\]
+Thus \(x\notin A\), since otherwise the separation hypothesis applied to
+\(m\) and \(x\) would be contradicted.  Moreover \(x\notin[a,b]\), because
+points of the segment have \(\beta=0\), while points of \(L_+\cup L_-\) have
+\(\beta\ne0\).  Hence \(L_+\) and \(L_-\) are subsets of
+\((A\cup[a,b])^c\).
+
+If \(x\in R\setminus[a,b]\), then
+\(-\varepsilon<\beta(x)<\varepsilon\).  If \(\beta(x)>0\), then
+\(x\in L_+\); if \(\beta(x)<0\), then \(x\in L_-\).  If \(\beta(x)=0\), the
+coordinate decomposition gives \(x=a+\alpha(x)d\), and
+\(0<t_0<\alpha(x)<t_1<1\) puts \(x\) on \([a,b]\), a contradiction.  Thus
+\(R\setminus[a,b]\subseteq L_+\cup L_-\).
+
+It remains to show that both side sets reach the two prescribed open
+neighborhoods.  Consider \(U_a\).  Since \(U_a\) is open and contains
+\(a+t_0d\), choose \(\gamma>0\) such that
+\[
+  B(a+t_0d,\gamma)\subseteq U_a .
+\]
+Choose positive numbers
+\[
+  \tau\le\min\{(t_1-t_0)/2,\gamma/(4\|d\|)\},
+  \qquad
+  \eta\le\min\{\varepsilon/2,\gamma/(4\|d\|)\}.
+\]
+Then \(t_0<t_0+\tau<t_1\), \(0<\eta<\varepsilon\), and the two points
+\[
+  a+(t_0+\tau)d+\eta n,\qquad
+  a+(t_0+\tau)d-\eta n
+\]
+belong respectively to \(L_+\) and \(L_-\).  Their distance from \(a+t_0d\)
+is at most
+\[
+  \|\tau d\|+\|\eta n\|
+  =(\tau+\eta)\|d\|
+  \le \gamma/2<\gamma,
+\]
+again using \(\noderef{PlanarRot90Norm}\).  Hence both points lie in \(U_a\).
+
+The argument at \(U_b\) is the same, using points just before the terminal cut:
+choose positive \(\tau,\eta\) small enough that
+\(\tau\le(t_1-t_0)/2\), \(\eta\le\varepsilon/2\), and both are bounded by
+\(\gamma/(4\|d\|)\) for a ball \(B(a+t_1d,\gamma)\subseteq U_b\).  Then
+\[
+  a+(t_1-\tau)d+\eta n,\qquad
+  a+(t_1-\tau)d-\eta n
+\]
+belong respectively to \(L_+\) and \(L_-\), lie within distance
+\(\gamma\) of \(a+t_1d\), and therefore lie in \(U_b\).  Thus each side
+piece meets both \(U_a\) and \(U_b\), as required.
+\end{proof}

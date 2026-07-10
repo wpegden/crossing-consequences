@@ -176,6 +176,7 @@
 | OneEdgeEndpointRadiusRefinement | proof | - | closed |
 | OneEdgeEndpointSectorComplementPackage | proof | - | closed |
 | OneEdgeMiddleParametersFromEndpointRadii | proof | - | closed |
+| OneEdgeMiddleRectangleEndpointBallOverlaps | proof | - | closed |
 | OneEdgeMiddleRectangleSidePieces | proof | - | closed |
 | OneEdgeOldComponentBookkeeping | proof | - | closed |
 | OpenConnectedComponentPolygonallyConnected | proof | - | closed |
@@ -457,4 +458,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 419/452 closed
+**Summary:** 420/453 closed

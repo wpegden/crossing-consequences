@@ -8,6 +8,7 @@ import Tablet.OneEdgeEndpointNonincidentFeatureSeparation
 import Tablet.OneEdgeEndpointRadiusRefinement
 import Tablet.OneEdgeEndpointSectorComplementPackage
 import Tablet.OneEdgeMiddleParametersFromEndpointRadii
+import Tablet.OneEdgeMiddleRectangleEndpointBallOverlaps
 import Tablet.OneEdgeMiddleRectangleSidePieces
 import Tablet.OneEdgeOldComponentBookkeeping
 import Tablet.OpenConnectedComponentPolygonallyConnected
@@ -87,6 +88,16 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
     OneEdgeEndpointSectorComplementPackage A V E b a hA hEdgeSource hEdgeTarget
       hEdgeNondegenerate hEdgeOpenInteriorsDisjoint hbV haV hab.symm
       hNewInteriorDisjoint_symm rb hrb_pos hrb_vertices hrb_nonincident_edges
+  rcases hEndpointA_sectors with
+    ⟨clockwiseNextA, fullClockwiseTurnA, clockwiseTurnA, sectorA,
+      hfullA_eq, hfullA_pos, hturnA_pos, hturnA_le, hturnA_full,
+      hfirstA_after, hfixedA, hsectorA_data, hcarrierA_rays,
+      hnewA_ray, hsectorA_cover⟩
+  rcases hEndpointB_sectors with
+    ⟨clockwiseNextB, fullClockwiseTurnB, clockwiseTurnB, sectorB,
+      hfullB_eq, hfullB_pos, hturnB_pos, hturnB_le, hturnB_full,
+      hfirstB_after, hfixedB, hsectorB_data, hcarrierB_rays,
+      hnewB_ray, hsectorB_cover⟩
   have hAcompact : IsCompact A :=
     FiniteStraightLineComplexCarrierCompact A V E hA
   rcases OneEdgeMiddleParametersFromEndpointRadii a b ra rb hab hra_pos hrb_pos
@@ -120,14 +131,51 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
   rcases PositiveSeparation hMiddleSubsegment_nonempty ⟨a, haA⟩
       hMiddleSubsegment_compact hAcompact hMiddleSubsegment_disjoint_A with
     ⟨δmid, hδmid_pos, hδmid_sep⟩
-  rcases OneEdgeMiddleRectangleSidePieces A a b t0 t1 δmid hab
-      ht0_pos ht01 ht1_lt hδmid_pos hδmid_sep with
+  rcases OneEdgeMiddleRectangleEndpointBallOverlaps A a b t0 t1 δmid
+      (Metric.ball a ra) (Metric.ball b rb) hab
+      ht0_pos ht01 ht1_lt hδmid_pos hδmid_sep
+      Metric.isOpen_ball Metric.isOpen_ball
+      hline_t0_ball_a hline_t1_ball_b with
     ⟨εmid, hεmid_pos, middleRect, middleLeft, middleRight,
       hmiddleRect_nonempty, hmiddleRect_open,
       hmiddleLeft_nonempty, hmiddleLeft_open, hmiddleLeft_connected,
       hmiddleRight_nonempty, hmiddleRight_open, hmiddleRight_connected,
       hmiddleLeft_subset_rect, hmiddleRight_subset_rect,
-      hmiddleLeft_subset_compl, hmiddleRight_subset_compl, hmiddle_cover⟩
+      hmiddleLeft_subset_compl, hmiddleRight_subset_compl, hmiddle_cover,
+      hmiddleLeft_ball_a, hmiddleRight_ball_a,
+      hmiddleLeft_ball_b, hmiddleRight_ball_b⟩
+  have hmiddleLeft_sectorA :
+      ∃ i, (middleLeft ∩ sectorA i).Nonempty := by
+    rcases hmiddleLeft_ball_a with ⟨x, ⟨hxleft, hxball⟩⟩
+    have hxcompl : x ∈ (A ∪ segment ℝ a b)ᶜ :=
+      hmiddleLeft_subset_compl hxleft
+    rcases hsectorA_cover x hxball hxcompl with ⟨i, hxi⟩
+    exact ⟨i, ⟨x, ⟨hxleft, hxi⟩⟩⟩
+  have hmiddleRight_sectorA :
+      ∃ i, (middleRight ∩ sectorA i).Nonempty := by
+    rcases hmiddleRight_ball_a with ⟨x, ⟨hxright, hxball⟩⟩
+    have hxcompl : x ∈ (A ∪ segment ℝ a b)ᶜ :=
+      hmiddleRight_subset_compl hxright
+    rcases hsectorA_cover x hxball hxcompl with ⟨i, hxi⟩
+    exact ⟨i, ⟨x, ⟨hxright, hxi⟩⟩⟩
+  have hmiddleLeft_sectorB :
+      ∃ i, (middleLeft ∩ sectorB i).Nonempty := by
+    rcases hmiddleLeft_ball_b with ⟨x, ⟨hxleft, hxball⟩⟩
+    have hxcompl_ab : x ∈ (A ∪ segment ℝ a b)ᶜ :=
+      hmiddleLeft_subset_compl hxleft
+    have hxcompl_ba : x ∈ (A ∪ segment ℝ b a)ᶜ := by
+      simpa [segment_symm] using hxcompl_ab
+    rcases hsectorB_cover x hxball hxcompl_ba with ⟨i, hxi⟩
+    exact ⟨i, ⟨x, ⟨hxleft, hxi⟩⟩⟩
+  have hmiddleRight_sectorB :
+      ∃ i, (middleRight ∩ sectorB i).Nonempty := by
+    rcases hmiddleRight_ball_b with ⟨x, ⟨hxright, hxball⟩⟩
+    have hxcompl_ab : x ∈ (A ∪ segment ℝ a b)ᶜ :=
+      hmiddleRight_subset_compl hxright
+    have hxcompl_ba : x ∈ (A ∪ segment ℝ b a)ᶜ := by
+      simpa [segment_symm] using hxcompl_ab
+    rcases hsectorB_cover x hxball hxcompl_ba with ⟨i, hxi⟩
+    exact ⟨i, ⟨x, ⟨hxright, hxi⟩⟩⟩
   -- The remaining proof is the local finite hitting family inside
   -- `Csigma \ openSegment ℝ a b`; old components outside `Csigma`, refined
   -- endpoint sector decompositions, and the middle rectangular side pieces
