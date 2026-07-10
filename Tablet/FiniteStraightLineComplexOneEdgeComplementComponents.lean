@@ -8,6 +8,7 @@ import Tablet.OneEdgeEndpointNonincidentFeatureSeparation
 import Tablet.OneEdgeEndpointRadiusRefinement
 import Tablet.OneEdgeEndpointSectorComplementPackage
 import Tablet.OneEdgeMiddleParametersFromEndpointRadii
+import Tablet.OneEdgeRawLocalFiniteCover
 import Tablet.OneEdgeMiddleRectangleEndpointBallOverlaps
 import Tablet.OneEdgeMiddleRectangleSidePieces
 import Tablet.OneEdgeOldComponentBookkeeping
@@ -176,6 +177,13 @@ lemma FiniteStraightLineComplexOneEdgeComplementComponents
       simpa [segment_symm] using hxcompl_ab
     rcases hsectorB_cover x hxball hxcompl_ba with ⟨i, hxi⟩
     exact ⟨i, ⟨x, ⟨hxright, hxi⟩⟩⟩
+  have hRawLocalCover :=
+    OneEdgeRawLocalFiniteCover A Csigma a b ra rb sectorA sectorB middleRect
+      middleLeft middleRight hCsigma hsectorA_data hsectorB_data
+      hmiddleLeft_connected hmiddleRight_connected hmiddleLeft_subset_compl
+      hmiddleRight_subset_compl hmiddle_cover hsectorA_cover hsectorB_cover
+      hmiddleLeft_sectorA hmiddleRight_sectorA hmiddleLeft_sectorB
+      hmiddleRight_sectorB
   -- The remaining proof is the local finite hitting family inside
   -- `Csigma \ openSegment ℝ a b`; old components outside `Csigma`, refined
   -- endpoint sector decompositions, and the middle rectangular side pieces

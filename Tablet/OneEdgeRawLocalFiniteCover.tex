@@ -1,0 +1,82 @@
+\begin{helper}
+Let \(A\subseteq\mathbb R^2\), let \(C_\sigma\) be a complement component of
+\(A\), and let \(a,b\in\mathbb R^2\) with endpoint radii \(r_a,r_b\).  Suppose
+we are given finite endpoint-sector families
+\(\{S^a_i\}_{i\in I_a}\) and \(\{S^b_j\}_{j\in I_b}\), a middle rectangle
+\(R\), and two middle side pieces \(L\) and \(M\).  Assume that each endpoint
+sector is connected and contained in the corresponding endpoint ball and in
+the complement of \(A\cup[a,b]\) (for the \(b\)-sectors, written with the
+opposite orientation \([b,a]\)); that \(L\) and \(M\) are connected subsets of
+\((A\cup[a,b])^c\); that
+\[
+  R\setminus[a,b]\subseteq L\cup M;
+\]
+that the \(a\)-sectors cover
+\(B(a,r_a)\cap(A\cup[a,b])^c\) and the \(b\)-sectors cover
+\(B(b,r_b)\cap(A\cup[b,a])^c\); and that each middle side piece meets at
+least one \(a\)-sector and at least one \(b\)-sector.
+
+Then there is a finite indexed raw local family \(Q_k\), whose members are
+exactly the endpoint sectors and the two middle side pieces that meet
+\(C_\sigma\), with the following properties.  An index is retained precisely
+when \(C_\sigma\cap Q_k\ne\varnothing\).  Every retained \(Q_k\) is nonempty,
+connected, contained in \((A\cup[a,b])^c\), and contained in \(C_\sigma\).
+Moreover every point of
+\[
+  (B(a,r_a)\cup R\cup B(b,r_b))\cap C_\sigma
+\]
+that is not on \([a,b]\) lies in some retained \(Q_k\).  Finally, if either
+middle side piece is retained, then it meets a retained \(a\)-sector and a
+retained \(b\)-sector.
+\end{helper}
+\begin{proof}
+Index the raw family by the finite tagged type
+\[
+  (I_a\sqcup I_b)\sqcup\{\mathrm{left},\mathrm{right}\}.
+\]
+The associated set \(Q_k\) is \(S^a_i\) on an \(I_a\)-tag, \(S^b_j\) on an
+\(I_b\)-tag, and is respectively \(L\) or \(M\) on the two side tags.  Retain
+exactly those tags \(k\) for which \(C_\sigma\cap Q_k\) is nonempty.  Since
+the tag type is finite, the retained tag set is finite, and by construction
+membership in it is equivalent to \(C_\sigma\cap Q_k\ne\varnothing\).
+
+Let \(k\) be a retained tag.  The set \(Q_k\) is nonempty because it meets
+\(C_\sigma\).  It is connected by the corresponding hypothesis: endpoint
+sectors are connected, and the two middle side pieces are connected.  It is
+contained in \((A\cup[a,b])^c\) by the corresponding complement-containment
+hypothesis; for a \(b\)-sector this is the same statement because
+\([b,a]=[a,b]\).  In particular \(Q_k\subseteq A^c\).  Since \(Q_k\) is
+nonempty, connected, contained in \(A^c\), and meets the complement component
+\(C_\sigma\), \(\noderef{ComplementComponentAbsorbsConnectedSubset}\) gives
+\[
+  Q_k\subseteq C_\sigma .
+\]
+This proves all retained-piece properties.
+
+Now let
+\[
+  x\in (B(a,r_a)\cup R\cup B(b,r_b))\cap C_\sigma
+  \quad\text{and}\quad x\notin[a,b].
+\]
+Because \(C_\sigma\) is a complement component of \(A\), it is contained in
+\(A^c\) by \(\noderef{ComplementComponent}\).  Together with \(x\notin[a,b]\)
+this says \(x\in(A\cup[a,b])^c\).
+
+If \(x\in B(a,r_a)\), the \(a\)-sector cover gives some \(i\) with
+\(x\in S^a_i\).  Then \(x\in C_\sigma\cap S^a_i\), so the \(i\)-tag is
+retained, and \(x\) lies in the retained raw piece.  If \(x\in B(b,r_b)\), the
+same argument uses the \(b\)-sector cover; the complement condition is
+unchanged because \([b,a]=[a,b]\).  If \(x\in R\), then
+\(x\in R\setminus[a,b]\), so the middle cover gives \(x\in L\) or \(x\in M\).
+The corresponding side tag meets \(C_\sigma\) at \(x\), hence it is retained,
+and again \(x\) lies in a retained raw piece.  These cases prove the asserted
+cover of the local neighborhood.
+
+Finally suppose that the left side piece \(L\) is retained.  From the retained
+property already proved, \(L\subseteq C_\sigma\).  By hypothesis \(L\) meets
+some \(a\)-sector, say at a point \(y\in L\cap S^a_i\).  Since
+\(L\subseteq C_\sigma\), this point lies in \(C_\sigma\cap S^a_i\), so the
+\(a\)-sector tag is retained and it still intersects \(L\).  The same argument
+with the assumed \(b\)-sector intersection gives a retained \(b\)-sector
+meeting \(L\).  The proof for the right side piece \(M\) is identical.
+\end{proof}

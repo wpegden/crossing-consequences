@@ -179,6 +179,7 @@
 | OneEdgeMiddleRectangleEndpointBallOverlaps | proof | - | closed |
 | OneEdgeMiddleRectangleSidePieces | proof | - | closed |
 | OneEdgeOldComponentBookkeeping | proof | - | closed |
+| OneEdgeRawLocalFiniteCover | proof | - | closed |
 | OpenConnectedComponentPolygonallyConnected | proof | - | closed |
 | OrdinaryDrawingImage | definition | - | closed |
 | OrdinaryDrawingImageCompact | proof | - | closed |
@@ -458,4 +459,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 420/453 closed
+**Summary:** 421/454 closed
