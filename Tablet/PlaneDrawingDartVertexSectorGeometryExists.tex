@@ -140,25 +140,44 @@ encountered after a positive clockwise turn from \(b_d\).  In the oriented
 orthogonal frame
 \((b_d,\operatorname{rot}_{90}(b_d))\), write
 \[
-  s_d=c_d b_d-\sigma_d\operatorname{rot}_{90}(b_d)
-  \qquad\text{with }\sigma_d>0 .
+  s_d=c_d b_d-\sigma_d\operatorname{rot}_{90}(b_d).
 \]
-The positivity of \(\sigma_d\) records that the turn from \(b_d\) to \(s_d\)
-is clockwise and nonzero.  Define \(\Sigma_d\) to be the transported
-coordinate wedge
+If \(\sigma_d=0\), then the successor is collinear with \(b_d\); the
+positive-ray distinctness excludes \(c_d>0\), and \(s_d\ne0\) excludes
+\(c_d=0\), so in that boundary case \(c_d<0\).  Thus \(s_d\) is not on the
+positive \(b_d\)-ray, equivalently \(\sigma_d\ne0\) or \(c_d<0\).  Let
 \[
-  D(v)+x b_d+y\operatorname{rot}_{90}(b_d),
-  \qquad
-  x^2+y^2<(\rho_v/\|b_d\|)^2,\quad y<0,\quad
-  c_dy+\sigma_dx>0 .
+  \Phi_{b_d}(x,y)=D(v)+x b_d+y\operatorname{rot}_{90}(b_d).
 \]
-This is exactly the open sector swept clockwise from the reverse germ to the
-successor germ, and \(\noderef{PlanarClockwiseTwoRayEndpointConesInSector}\)
-gives its openness and connectedness.  It lies in \(B(D(v),\rho_v)\), omits
-\(D(v)\), and is disjoint from the two boundary radial germs.  Since \(s_d\)
-was chosen with minimal positive clockwise turn, every other outgoing germ
-has polar angle outside this open interval; hence \(\Sigma_d\) is disjoint
-from every radial germ at \(v\).  The local drawing identity then puts every
+If \(\sigma_d>0\), the clockwise turn from \(b_d\) to \(s_d\) is the
+shorter lower-half-plane sector, and define
+\[
+  \Sigma_d=\Phi_{b_d}\{(x,y):x^2+y^2<(\rho_v/\|b_d\|)^2,\ y<0,\
+    c_dy+\sigma_dx>0\}.
+\]
+If \(\sigma_d<0\), the clockwise turn is the complementary large sector,
+and define
+\[
+  \Sigma_d=\Phi_{b_d}\{(x,y):x^2+y^2<(\rho_v/\|b_d\|)^2,\
+    (y<0\text{ or }c_dy+\sigma_dx>0)\}.
+\]
+If \(\sigma_d=0\), the clockwise turn is a half-turn to the opposite ray,
+and define
+\[
+  \Sigma_d=\Phi_{b_d}\{(x,y):x^2+y^2<(\rho_v/\|b_d\|)^2,\ y<0\}.
+\]
+In all three cases this is exactly the punctured-disk sector swept clockwise
+from the reverse germ to the successor germ.  The helper
+\(\noderef{PlanarClockwiseSweptTwoRayEndpointConesInSector}\) gives the
+openness and connectedness of the chosen sector in all three cases.  It
+lies in \(B(D(v),\rho_v)\), omits \(D(v)\), and is disjoint from the two
+boundary radial germs because all defining inequalities are strict.  Since
+\(s_d\) was chosen with minimal positive clockwise turn, every other outgoing
+germ has polar angle outside this open swept interval: in the
+\(\sigma_d>0\) case outside the lower wedge, and in the \(\sigma_d<0\) case
+outside the complementary large sector, and in the \(\sigma_d=0\) case
+outside the open lower half-turn.  Hence \(\Sigma_d\) is disjoint from every
+radial germ at \(v\).  The local drawing identity then puts every
 \(\Sigma_d\) in the complement of \(|D|\).
 
 It remains to verify that the two endpoint cones are the half-cones covered
@@ -192,12 +211,12 @@ renamed.  In the isolated one-germ case,
 \(\noderef{PlanarSlitDiskEndpointConesAvoidRay}\) gives positive radii and
 apertures placing both the terminal cone of \(d\) and the initial cone of
 \(star.successor(d)=\bar d\) in the slit sector.  In the nonisolated case,
-\(\noderef{PlanarClockwiseTwoRayEndpointConesInSector}\), applied to the
+\(\noderef{PlanarClockwiseSweptTwoRayEndpointConesInSector}\), applied to the
 displayed representation
 \[
-  s_d=c_d b_d-\sigma_d\operatorname{rot}_{90}(b_d),
-  \qquad \sigma_d>0,
+  s_d=c_d b_d-\sigma_d\operatorname{rot}_{90}(b_d)
 \]
+and to the condition \(\sigma_d\ne0\) or \(c_d<0\),
 gives positive \(r,K\) for the terminal-side cone along \(b_d\) and the
 initial left cone along \(s_d\), both contained in the same \(\Sigma_d\).
 These are precisely the two endpoint-access fields of

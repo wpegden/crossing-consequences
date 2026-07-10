@@ -1,0 +1,130 @@
+\begin{helper}
+Let \(p\in\mathbb R^2\), let \(\rho>0\), and let \(b,o\ne0\).  Suppose
+\[
+  o=c\,b-s\,\operatorname{rot}_{90}(b),
+\]
+and suppose that \(o\) is not on the positive \(b\)-ray, equivalently
+\(s\ne0\) or \(c<0\).
+Write
+\[
+  \Phi_b(x,y)=p+x\,b+y\,\operatorname{rot}_{90}(b),\qquad
+  \Phi_o(u,v)=p+u\,o+v\,\operatorname{rot}_{90}(o).
+\]
+If \(s>0\), define
+\[
+  \Sigma=\Phi_b\{(x,y):x^2+y^2<(\rho/\|b\|)^2,\ y<0,\
+    cy+sx>0\}.
+\]
+If \(s<0\), define
+\[
+  \Sigma=\Phi_b\{(x,y):x^2+y^2<(\rho/\|b\|)^2,\
+    (y<0\text{ or }cy+sx>0)\}.
+\]
+If \(s=0\), define
+\[
+  \Sigma=\Phi_b\{(x,y):x^2+y^2<(\rho/\|b\|)^2,\ y<0\}.
+\]
+Then \(\Sigma\) is open and connected.  Moreover, there are \(r>0\) and
+\(K>0\) such that the terminal clockwise half-cone along \(b\),
+\[
+  \Phi_b\{(x,y):0<x,\ x^2+y^2<(r/\|b\|)^2,\ -Kx<y<0\},
+\]
+and the initial left half-cone along \(o\),
+\[
+  \Phi_o\{(u,v):0<u,\ u^2+v^2<(r/\|o\|)^2,\ 0<v<Ku\},
+\]
+are both contained in \(\Sigma\).
+\end{helper}
+\begin{proof}
+The vectors \(b\) and \(\operatorname{rot}_{90}(b)\) form an orthogonal
+basis of the plane, because \(b\ne0\) and
+\(\noderef{PlanarRot90Orthogonal}\) and \(\noderef{PlanarRot90Norm}\) give
+orthogonality and equal nonzero norm.  Hence \(\Phi_b\) is an affine
+homeomorphism, so openness and connectedness may be checked in the
+\((x,y)\)-coordinate set before applying \(\Phi_b\).
+
+If \(s>0\), the statement is exactly
+\(\noderef{PlanarClockwiseTwoRayEndpointConesInSector}\).  That helper gives
+openness, connectedness, and positive \(r,K\) for the two cone containments
+in the sector \(y<0,\ cy+sx>0\).
+
+Next treat the case \(s<0\).  Put
+\[
+  W=\{(x,y):x^2+y^2<(\rho/\|b\|)^2,\ y<0\}
+    \cup
+    \{(x,y):x^2+y^2<(\rho/\|b\|)^2,\ cy+sx>0\}.
+\]
+This is the coordinate set whose image is \(\Sigma\).  It is open because it
+is a union of intersections of an open disk with open half-planes.  Each of
+the two displayed pieces is convex, hence connected.  They intersect: choose
+\(M>0\) so large that \((-s)M>|c|+1\), and then choose
+\(\epsilon>0\) so small that
+\(\epsilon^2(M^2+1)<(\rho/\|b\|)^2\).  The point
+\((-M\epsilon,-\epsilon)\) lies in the open disk and has negative
+\(y\)-coordinate, while
+\[
+  c(-\epsilon)+s(-M\epsilon)
+    =\epsilon(-c-sM)
+    \ge \epsilon(-|c|+(-s)M)>0 .
+\]
+Thus the two connected pieces of \(W\) have nonempty intersection, so
+\(W\), and therefore \(\Sigma=\Phi_b(W)\), is connected.
+
+Choose \(r=\rho/2\) and \(K=1\).  Since \(\rho>0\), these are positive and
+\(r<\rho\).  If \(q=\Phi_b(x,y)\) lies in the terminal half-cone along
+\(b\), then \(y<0\), and the disk inequality with \(r\) implies
+\[
+  x^2+y^2<(r/\|b\|)^2<(\rho/\|b\|)^2 .
+\]
+Thus \((x,y)\in W\), so \(q\in\Sigma\).
+
+Now let
+\[
+  q=\Phi_o(u,v),\qquad 0<u,\quad 0<v<Ku,\quad
+  u^2+v^2<(r/\|o\|)^2 .
+\]
+By \(o=c b-s\operatorname{rot}_{90}(b)\) and
+\(\noderef{PlanarRot90LinearCombination}\),
+\[
+  \operatorname{rot}_{90}(o)=s b+c\operatorname{rot}_{90}(b).
+\]
+Therefore
+\[
+  q=\Phi_b(uc+vs,\,-us+vc).
+\]
+The radius inequality in the \(o\)-chart gives \(\|q-p\|<r<\rho\).  Using
+\(\noderef{PlanarRot90Orthogonal}\) and \(\noderef{PlanarRot90Norm}\) in
+the \(b\)-chart, this is equivalent to
+\[
+  (uc+vs)^2+(-us+vc)^2<(\rho/\|b\|)^2 .
+\]
+If the second coordinate \(-us+vc\) is negative, then the point is in the
+first piece of \(W\).  Otherwise the second defining inequality of the
+second piece holds, because
+\[
+  c(-us+vc)+s(uc+vs)=v(c^2+s^2)>0 .
+\]
+Here \(v>0\) and \(c^2+s^2>0\), the latter because \(s\ne0\).  Hence
+\((uc+vs,-us+vc)\in W\) in all cases, so \(q\in\Sigma\).  This proves the
+initial half-cone containment and completes the large-clockwise-gap case.
+
+It remains only to handle the boundary case \(s=0\).  Since \(o\) is not on
+the positive \(b\)-ray and \(o=c b\), we have \(c<0\).  The coordinate set
+\[
+  W_0=\{(x,y):x^2+y^2<(\rho/\|b\|)^2,\ y<0\}
+\]
+is the intersection of an open disk with an open half-plane, hence is open
+and convex, so \(\Sigma=\Phi_b(W_0)\) is open and connected.  Again take
+\(r=\rho/2\) and \(K=1\).  The terminal half-cone has \(y<0\), so its
+points lie in \(W_0\) after the same radius comparison as above.  For an
+initial-cone point \(q=\Phi_o(u,v)\), the identities \(o=c b\) and
+\(\operatorname{rot}_{90}(o)=c\operatorname{rot}_{90}(b)\) give
+\[
+  q=\Phi_b(cu,cv).
+\]
+Because \(c<0\) and \(v>0\), the second coordinate \(cv\) is negative.  The
+\(o\)-chart radius inequality again gives \(\|q-p\|<r<\rho\), and the
+\(b\)-chart norm formula converts this to the required disk inequality in
+the \(b\)-coordinates.  Hence \((cu,cv)\in W_0\), and the initial half-cone
+is contained in \(\Sigma\) in the half-turn case as well.
+\end{proof}

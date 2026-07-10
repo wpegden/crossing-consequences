@@ -167,6 +167,7 @@
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | helper | proof | closed | - | - | OrdinaryPolygonalDrawing, SegmentSameRayInitialSubsegment |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
 | PendantArcComplementConnected | lemma | proof | open | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonallyPathConnected |
+| PlanarClockwiseSweptTwoRayEndpointConesInSector | helper | proof | open | - | - | PlanarClockwiseTwoRayEndpointConesInSector, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
 | PlanarClockwiseTwoRayEndpointConesInSector | helper | proof | open | - | - | PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
 | PlanarEdgeBound | lemma | proof | open | - | - | ConnectedPlanarEdgeBound, OrdinaryPolygonalDrawing |
 | PlanarRot90 | definition | definition | closed | - | - | Preamble |
@@ -199,7 +200,7 @@
 | PlaneDrawingDartSourceEndpointRayCovers | helper | proof | closed | - | - | PlaneDrawingDartArcData, PolygonalArcSourceEndpointRayCover |
 | PlaneDrawingDartUnitFirstGermsForRadii | lemma | proof | closed | - | - | PlaneDrawingDartArcData |
 | PlaneDrawingDartVertexSectorGeometry | definition | definition | closed | - | - | OrdinaryDrawingImage, PlaneDrawingDartVertexStarData, PolygonalArcInitialEndpointLeftCone, PolygonalArcTerminalEndpointLeftCone |
-| PlaneDrawingDartVertexSectorGeometryExists | lemma | proof | open | - | - | CrossingFreeEdgeInteriorDisjoint, DartSuccessorFromLocalClockwiseNext, OrdinaryDrawingSegmentDirectionsNotSamePositiveRay, OrdinaryPolygonalDrawing, PlanarClockwiseTwoRayEndpointConesInSector, PlanarSlitDiskEndpointConesAvoidRay, PlaneDrawingDartArcData, PlaneDrawingDartFirstGermsForRadii, PlaneDrawingDartSourceEndpointRayCovers, PlaneDrawingDartUnitFirstGermsForRadii, PlaneDrawingDartVertexSectorGeometry, PlaneDrawingDartVertexStarData, PolygonalArc, PolygonalArcCarrierCompact, PositiveSeparation |
+| PlaneDrawingDartVertexSectorGeometryExists | lemma | proof | open | - | - | CrossingFreeEdgeInteriorDisjoint, DartSuccessorFromLocalClockwiseNext, OrdinaryDrawingSegmentDirectionsNotSamePositiveRay, OrdinaryPolygonalDrawing, PlanarClockwiseSweptTwoRayEndpointConesInSector, PlanarSlitDiskEndpointConesAvoidRay, PlaneDrawingDartArcData, PlaneDrawingDartFirstGermsForRadii, PlaneDrawingDartSourceEndpointRayCovers, PlaneDrawingDartUnitFirstGermsForRadii, PlaneDrawingDartVertexSectorGeometry, PlaneDrawingDartVertexStarData, PolygonalArc, PolygonalArcCarrierCompact, PositiveSeparation |
 | PlaneDrawingDartVertexStarData | definition | definition | closed | - | - | OrdinaryDrawingImage, PlaneDrawingDartArcData |
 | PlaneDrawingEdgeArcSideStripsAvoidImage | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryDrawingImageWithoutEdge, OrdinaryPolygonalDrawing, PlaneDrawingSelectedEdgeAwayFromEndpointCompact, PlaneDrawingSelectedEdgeEndpointGermApertures, PolygonalArc, PolygonalArcSideStripsAvoidCompactWithEndpointConeCaps, PolygonalSideStrips |
 | PlaneDrawingEndpointLocalGermCover | helper | proof | closed | - | - | CrossingFreeEdgeInteriorDisjoint, OrdinaryDrawingImageWithoutEdge, OrdinaryDrawingSegmentDirectionsNotSamePositiveRay, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcCarrierCompact, PolygonalArcSourceEndpointRayCover, PolygonalArcTargetEndpointRayCover |
@@ -429,4 +430,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 425 nodes | **Closed:** 384 | **Open:** 41
+**Total:** 426 nodes | **Closed:** 384 | **Open:** 42
