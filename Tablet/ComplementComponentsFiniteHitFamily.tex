@@ -1,0 +1,38 @@
+\begin{helper}
+Let \(K\subseteq\mathbb R^2\), let \(I\) be a finite type, and let
+\(\{P_i\}_{i\in I}\) be a finite family of nonempty connected subsets of
+\(\mathbb R^2\setminus K\).  Suppose that every complement component of \(K\)
+meets at least one \(P_i\).  Then there is a finite set \(\mathcal C\) of
+subsets of the plane such that every member of \(\mathcal C\) is a complement
+component of \(K\), and every complement component of \(K\) belongs to
+\(\mathcal C\).
+\end{helper}
+\begin{proof}
+For each index \(i\), there is at most one complement component of \(K\)
+meeting \(P_i\).  Indeed, suppose that complement components \(C\) and \(D\)
+both meet \(P_i\).  Since \(P_i\) is nonempty, connected, and contained in
+\(K^c\), \(\noderef{ComplementComponentAbsorbsConnectedSubset}\) applied to
+the meeting of \(C\) with \(P_i\) gives \(P_i\subseteq C\).  The same argument
+with \(D\) gives \(P_i\subseteq D\).  Choose a point \(p\in P_i\).  Then
+\(p\in C\cap D\).  By \(\noderef{ComplementComponent}\), the component \(D\)
+is nonempty, connected, and contained in \(K^c\).  Applying
+\(\noderef{ComplementComponentAbsorbsConnectedSubset}\) once more, now to the
+connected subset \(D\) meeting the component \(C\), gives \(D\subseteq C\);
+applying the same argument symmetrically, using the corresponding properties
+of \(C\) from \(\noderef{ComplementComponent}\), gives \(C\subseteq D\).
+Hence \(C=D\).
+
+Now choose, for each \(i\), the unique complement component meeting \(P_i\) if
+such a component exists; if no such component exists, make an arbitrary
+temporary choice.  Let \(\mathcal C\) be the finite set of all these chosen
+sets, after discarding the temporary choices that are not complement
+components.  This is finite because \(I\) is finite, and every retained member
+is a complement component by construction.
+
+Let \(C\) be any complement component of \(K\).  By hypothesis, \(C\) meets
+some \(P_i\).  For that index, the choice made above exists and is a
+complement component meeting \(P_i\).  By the uniqueness proved in the first
+paragraph, the chosen component is exactly \(C\).  Thus \(C\) is retained in
+\(\mathcal C\).  Therefore \(\mathcal C\) is a finite set consisting only of
+complement components and containing every complement component of \(K\).
+\end{proof}

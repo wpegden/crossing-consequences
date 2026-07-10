@@ -1,6 +1,7 @@
 import Tablet.ComplementComponent
 import Tablet.ComplementComponentAbsorbsConnectedSubset
 import Tablet.ComplementComponentDisjointUnionRight
+import Tablet.ComplementComponentsFiniteHitFamily
 import Tablet.ConnectedSubsetContainedInUniqueComplementComponent
 import Tablet.FinitePointComplementBaseCase
 import Tablet.FinitePolygonalSet
@@ -75,4 +76,21 @@ lemma FinitePolygonalSetComplementComponents (K : FinitePolygonalSet) :
     exact
       ComplementComponentAbsorbsConnectedSubset
         K.carrier C T hC hTne hTK hTconn hmeet
+  have finite_components_from_local_hit_family :
+      ∀ {ι : Type} [Fintype ι]
+        (P : ι → Set (EuclideanSpace ℝ (Fin 2))),
+          (∀ i, (P i).Nonempty) →
+            (∀ i, P i ⊆ K.carrierᶜ) →
+              (∀ i, IsConnected (P i)) →
+                (∀ C : Set (EuclideanSpace ℝ (Fin 2)),
+                  ComplementComponent K.carrier C →
+                    ∃ i, (C ∩ P i).Nonempty) →
+                  ∃ comps : Finset (Set (EuclideanSpace ℝ (Fin 2))),
+                    (∀ C ∈ comps, ComplementComponent K.carrier C) ∧
+                      ∀ C : Set (EuclideanSpace ℝ (Fin 2)),
+                        ComplementComponent K.carrier C → C ∈ comps := by
+    intro ι _inst P hPne hPsub hPconn hhit
+    exact
+      ComplementComponentsFiniteHitFamily K.carrier P
+        hPne hPsub hPconn hhit
   sorry

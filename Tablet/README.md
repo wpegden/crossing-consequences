@@ -19,6 +19,7 @@
 | ComplementComponent | definition | - | closed |
 | ComplementComponentAbsorbsConnectedSubset | proof | - | closed |
 | ComplementComponentDisjointUnionRight | proof | - | closed |
+| ComplementComponentsFiniteHitFamily | proof | - | closed |
 | ComponentSegmentInOpenBall | proof | - | closed |
 | ConnectedEulerFormula | proof | - | open |
 | ConnectedPlanarEdgeBound | proof | - | open |
@@ -444,4 +445,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 407/439 closed
+**Summary:** 408/440 closed
