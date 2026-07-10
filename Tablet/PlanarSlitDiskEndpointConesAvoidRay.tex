@@ -1,0 +1,72 @@
+\begin{helper}
+Let \(p\in\mathbb R^2\), let \(\rho>0\), and let \(b\ne0\).  Let
+\[
+  \Phi(x,y)=p+x\,b+y\,\operatorname{rot}_{90}(b)
+\]
+and let \(S\) be the slit disk
+\[
+  B(p,\rho)\setminus\bigl(\{p+t b:t>0\}\cup\{p\}\bigr).
+\]
+Then \(S\) is open and connected, and there are \(r>0\) and \(K>0\) such
+that both endpoint half-cones
+\[
+  \Phi\{(x,y):0<x,\ x^2+y^2<(r/\|b\|)^2,\ -Kx<y<0\}
+\]
+and
+\[
+  \Phi\{(x,y):0<x,\ x^2+y^2<(r/\|b\|)^2,\ 0<y<Kx\}
+\]
+are contained in \(S\).
+\end{helper}
+\begin{proof}
+The deleted set \(\{p+t b:t\ge0\}\) is a closed ray, so its complement is
+open; intersecting that complement with the open ball \(B(p,\rho)\) shows
+that \(S\) is open.  For connectedness, use polar coordinates centered at
+\(p\) with the positive \(b\)-ray as cut ray.  Because \(b\ne0\), every point
+of \(S\) has a unique radius \(0<r'<\rho\) and angle
+\(0<\theta<2\pi\) measured from the cut ray.  This identifies \(S\) with
+the rectangle \((0,\rho)\times(0,2\pi)\), which is connected.
+
+Choose \(r\) with \(0<r<\rho\), for instance \(r=\rho/2\), and choose any
+\(K>0\).  We prove the negative half-cone containment; the positive
+half-cone is identical with the sign of \(y\) reversed.
+
+Let \(q=\Phi(x,y)\) be in the negative model half-cone.  Since \(b\ne0\),
+\(\|b\|>0\).  By \(\noderef{PlanarRot90Orthogonal}\) and
+\(\noderef{PlanarRot90Norm}\),
+\[
+  \|q-p\|^2
+  =\|x b+y\operatorname{rot}_{90}(b)\|^2
+  =(x^2+y^2)\|b\|^2 .
+\]
+The defining disk inequality gives
+\[
+  \|q-p\|<r<\rho,
+\]
+so \(q\in B(p,\rho)\).
+
+It remains to show that \(q\) is not on the deleted positive ray.  Suppose
+for contradiction that \(q=p+t b\) with \(t>0\).  Then
+\[
+  t b=x b+y\operatorname{rot}_{90}(b).
+\]
+Equivalently,
+\[
+  (t-x)b=y\operatorname{rot}_{90}(b).
+\]
+The coefficient uniqueness statement
+\(\noderef{PlanarRot90CoefficientUniqueness}\), applied to the nonzero
+vector \(b\), forces the \(\operatorname{rot}_{90}(b)\)-coefficient to be
+zero.  Hence \(y=0\), contradicting the strict half-cone inequality
+\(y<0\).  Therefore \(q\) lies in the slit disk.
+The same coefficient uniqueness argument also rules out \(q=p\): if
+\(x b+y\operatorname{rot}_{90}(b)=0\), then both coefficients are zero,
+contradicting \(y<0\).
+
+For the positive half-cone, the same calculation gives \(q\in B(p,\rho)\).
+If \(q=p+t b\) with \(t>0\), coefficient uniqueness again forces \(y=0\),
+contradicting the strict inequality \(0<y\).  Thus the positive half-cone is
+also disjoint from the deleted ray; and if \(q=p\), coefficient uniqueness
+forces \(y=0\), contradicting \(0<y\).  Therefore the positive half-cone is
+also contained in \(S\).
+\end{proof}

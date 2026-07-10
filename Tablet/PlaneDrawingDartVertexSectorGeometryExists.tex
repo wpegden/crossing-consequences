@@ -88,6 +88,13 @@ isolated nonvertex intersection would contradict
 crossing set of \(D\) is empty.  These data give all local-radius,
 germ-direction, radial-germ, and local-drawing fields of
 \(\noderef{PlaneDrawingDartVertexStarData}\).
+In particular, the normalized first-segment identity supplied by
+\(\noderef{PlaneDrawingDartUnitFirstGermsForRadii}\) is retained as a public
+field of \(\noderef{PlaneDrawingDartVertexStarData}\): for every outgoing
+dart \(a\) at \(v\), the stored direction \(u_{v,a}\) is exactly
+\[
+  \|q_{v,a}\|^{-1}q_{v,a}.
+\]
 
 The same distinctness of positive first-germ rays gives a genuine cyclic
 order at \(v\).  Assign to every nonzero outgoing germ direction its polar
@@ -107,30 +114,94 @@ permutations gives the global dart successor fields of
 \(\noderef{PlaneDrawingDartVertexStarData}\).
 
 For a dart \(d=(u,v)\), define \(\Sigma_d\) inside the punctured local disk
-about \(D(v)\).  If the reverse germ \(\bar d\) is the only outgoing germ at
-\(v\), let \(\Sigma_d\) be the punctured disk with that radial germ removed.
-In polar coordinates with cut ray \(\bar d\), this set is homeomorphic to
-\((0,\rho_v)\times(0,2\pi)\), so it is open and connected.  If there is more
-than one outgoing germ, let \(\Sigma_d\) be the open angular sector swept
-clockwise from the reverse germ \(\bar d\) to the local successor germ.  By
-the minimal-turn definition of the successor, no other outgoing germ has
-polar angle in this open interval.  Hence this sector is homeomorphic to an
-open rectangle \((0,\rho_v)\times(\theta_0,\theta_1)\), is open and
-connected, lies in the local disk, omits \(D(v)\), and is disjoint from every
-radial germ at \(v\).  The local drawing identity then puts every
+about \(D(v)\) using the same coordinate model that will be used for endpoint
+access.  Put
+\[
+  b_d=u_{v,\bar d},
+  \qquad
+  s_d=u_{v,\phi(d)} .
+\]
+Here \(\bar d=d.symm\), and the equality
+\(\phi(d)=star.successor(d)\) is the global successor identity in
+\(\noderef{PlaneDrawingDartVertexStarData}\).  If the reverse germ
+\(\bar d\) is the only outgoing germ at \(v\), let
+\[
+  \Sigma_d=
+    B(D(v),\rho_v)\setminus
+      \bigl(\{D(v)+t b_d:t>0\}\cup\{D(v)\}\bigr).
+\]
+This is the slit disk around the only radial germ.  It is open and connected
+by \(\noderef{PlanarSlitDiskEndpointConesAvoidRay}\).  It lies in the local
+disk, omits the vertex, and is disjoint from the unique radial germ.
+
+Suppose now that there is more than one outgoing germ at \(v\).  By
+construction of the local successor, \(s_d\) is the first incident direction
+encountered after a positive clockwise turn from \(b_d\).  In the oriented
+orthogonal frame
+\((b_d,\operatorname{rot}_{90}(b_d))\), write
+\[
+  s_d=c_d b_d-\sigma_d\operatorname{rot}_{90}(b_d)
+  \qquad\text{with }\sigma_d>0 .
+\]
+The positivity of \(\sigma_d\) records that the turn from \(b_d\) to \(s_d\)
+is clockwise and nonzero.  Define \(\Sigma_d\) to be the transported
+coordinate wedge
+\[
+  D(v)+x b_d+y\operatorname{rot}_{90}(b_d),
+  \qquad
+  x^2+y^2<(\rho_v/\|b_d\|)^2,\quad y<0,\quad
+  c_dy+\sigma_dx>0 .
+\]
+This is exactly the open sector swept clockwise from the reverse germ to the
+successor germ, and \(\noderef{PlanarClockwiseTwoRayEndpointConesInSector}\)
+gives its openness and connectedness.  It lies in \(B(D(v),\rho_v)\), omits
+\(D(v)\), and is disjoint from the two boundary radial germs.  Since \(s_d\)
+was chosen with minimal positive clockwise turn, every other outgoing germ
+has polar angle outside this open interval; hence \(\Sigma_d\) is disjoint
+from every radial germ at \(v\).  The local drawing identity then puts every
 \(\Sigma_d\) in the complement of \(|D|\).
 
-The endpoint access clauses follow from openness of the angular sectors.
-At the head of \(d\), the terminal endpoint chart of \(A.dartArc(d)\) has the
-terminal left half-cone
-\(\noderef{PolygonalArcTerminalEndpointLeftCone}\) on the clockwise side of
-the reverse germ.  Because \(\Sigma_d\) is precisely the adjacent clockwise
-sector, sufficiently small radius and aperture make this whole half-cone lie
-in \(\Sigma_d\).  At the same vertex, the initial endpoint chart of the
-successor dart has the initial left half-cone
-\(\noderef{PolygonalArcInitialEndpointLeftCone}\) on the same side of the
-successor germ; by the same shrinking argument, the whole half-cone lies in
-\(\Sigma_d\).  These choices give the two endpoint-access fields.
+It remains to verify that the two endpoint cones are the half-cones covered
+by these sector models.  First consider the terminal endpoint of
+\(\gamma_d=A.dartArc(d)\).  The reverse-coherence field of
+\(\noderef{PlaneDrawingDartArcData}\) gives
+\[
+  A.dartArc(\bar d)=\operatorname{PolygonalArcReverse}(\gamma_d).
+\]
+Thus the first segment of \(A.dartArc(\bar d)\) is the last segment of
+\(\gamma_d\) read from \(D(v)\) back toward the previous listed vertex of
+\(\gamma_d\).  By the normalized first-segment field of
+\(\noderef{PlaneDrawingDartVertexStarData}\), the stored direction
+\(b_d=u_{v,\bar d}\) is a positive scalar multiple of the terminal chart axis
+used in \(\noderef{PolygonalArcTerminalEndpointLeftCone}\).  Positive
+rescaling of the first chart axis only rescales the \(x,y\)-coordinates by a
+positive factor, so the inequalities
+\[
+  0<x,\qquad x^2+y^2<(r/\|b_d\|)^2,\qquad -Kx<y<0
+\]
+describe the same terminal left cone after choosing the corresponding
+physical radius \(r\).
+
+Similarly, \(star.successor(d)\) has tail \(v\), and the same normalized
+first-segment field identifies \(s_d\) as a positive scalar multiple of the
+initial chart axis of
+\(A.dartArc(star.successor(d))\).  Positive rescaling again preserves the
+model inequalities defining
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\), after the radius is
+renamed.  In the isolated one-germ case,
+\(\noderef{PlanarSlitDiskEndpointConesAvoidRay}\) gives positive radii and
+apertures placing both the terminal cone of \(d\) and the initial cone of
+\(star.successor(d)=\bar d\) in the slit sector.  In the nonisolated case,
+\(\noderef{PlanarClockwiseTwoRayEndpointConesInSector}\), applied to the
+displayed representation
+\[
+  s_d=c_d b_d-\sigma_d\operatorname{rot}_{90}(b_d),
+  \qquad \sigma_d>0,
+\]
+gives positive \(r,K\) for the terminal-side cone along \(b_d\) and the
+initial left cone along \(s_d\), both contained in the same \(\Sigma_d\).
+These are precisely the two endpoint-access fields of
+\(\noderef{PlaneDrawingDartVertexSectorGeometry}\).
 
 Finally let \(y\) be a nonvertex point of the local disk at \(v\) which is
 not in the drawing image.  By the local drawing identity, \(y\) lies on no

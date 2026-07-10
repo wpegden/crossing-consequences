@@ -169,6 +169,7 @@
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | proof | - | closed |
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | PendantArcComplementConnected | proof | - | open |
+| PlanarClockwiseTwoRayEndpointConesInSector | proof | - | open |
 | PlanarEdgeBound | proof | - | open |
 | PlanarRot90 | definition | - | closed |
 | PlanarRot90CoefficientUniqueness | proof | - | closed |
@@ -180,6 +181,7 @@
 | PlanarRot90Orthogonal | proof | - | closed |
 | PlanarRot90SameSideConesDisjoint | proof | - | closed |
 | PlanarRot90ScalarSameSideConesDisjoint | proof | - | closed |
+| PlanarSlitDiskEndpointConesAvoidRay | proof | - | open |
 | PlaneDrawingDartArcData | definition | - | closed |
 | PlaneDrawingDartArcDataExists | proof | - | closed |
 | PlaneDrawingDartArcEndpointAwaySeparation | proof | - | closed |
@@ -428,4 +430,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 384/423 closed
+**Summary:** 384/425 closed

@@ -1,0 +1,111 @@
+\begin{helper}
+Let \(p\in\mathbb R^2\), let \(\rho>0\), and let \(b,o\ne0\).  Suppose that
+\[
+  o=c\,b-s\,\operatorname{rot}_{90}(b)
+  \qquad\text{with } s>0 .
+\]
+Thus \(o\) lies strictly clockwise from \(b\) in the
+\((b,\operatorname{rot}_{90}(b))\)-coordinates.  Define
+\[
+  \Phi_b(x,y)=p+x\,b+y\,\operatorname{rot}_{90}(b)
+\]
+and
+\[
+  \Sigma=\Phi_b\{(x,y):x^2+y^2<(\rho/\|b\|)^2,\ y<0,\
+    c y+s x>0\}.
+\]
+Then \(\Sigma\) is open and connected, and there are \(r>0\) and \(K>0\)
+such that the terminal-side cone along \(b\),
+\[
+  \Phi_b\{(x,y):0<x,\ x^2+y^2<(r/\|b\|)^2,\ -Kx<y<0\},
+\]
+is contained in \(\Sigma\), and the initial left cone along \(o\),
+\[
+  \Phi_o\{(u,v):0<u,\ u^2+v^2<(r/\|o\|)^2,\ 0<v<Ku\},
+  \quad
+  \Phi_o(u,v)=p+u\,o+v\,\operatorname{rot}_{90}(o),
+\]
+is also contained in \(\Sigma\).
+\end{helper}
+\begin{proof}
+The sector \(\Sigma\) is the open angular wedge in the disk between the
+positive \(b\)-ray and the positive \(o\)-ray on the clockwise side of \(b\).
+The defining coordinate set
+\[
+  x^2+y^2<(\rho/\|b\|)^2,\qquad y<0,\qquad cy+sx>0
+\]
+is the intersection of an open disk with two open half-planes, hence is open
+and convex.  It is nonempty: for sufficiently small \(\epsilon>0\), the point
+\((\epsilon,-\epsilon K_*)\) lies in it for any positive \(K_*\) smaller
+than the aperture chosen below.  The chart \(\Phi_b\) is an affine
+homeomorphism because \(b\ne0\) and
+\(\operatorname{rot}_{90}(b)\) is an independent orthogonal vector by
+\(\noderef{PlanarRot90Orthogonal}\) and
+\(\noderef{PlanarRot90Norm}\).  Therefore \(\Sigma\) is open and connected.
+
+We make the aperture choice explicit.  If \(c\le0\), put \(K_0=1\).  If
+\(c>0\), put \(K_0=s/(2c)\).  In either case \(K_0>0\), and it has the two
+properties
+\[
+  c y+s x>0
+  \quad\text{whenever }0<x,\ -K_0x<y<0,
+\]
+and
+\[
+  -u s+v c<0
+  \quad\text{whenever }0<u,\ 0<v<K_0u .
+\]
+Indeed, for the first implication the case \(c\le0\) is immediate from
+\(cy\ge0\) and \(sx>0\); in the case \(c>0\),
+\[
+  cy+sx > -cK_0x+sx=(s/2)x>0.
+\]
+For the second implication, if \(c\le0\) then \(vc\le0\) and \(-us<0\);
+if \(c>0\), then \(v<K_0u=s u/(2c)\), so
+\[
+  -us+vc < -us+s u/2<0 .
+\]
+
+Choose \(r\) with \(0<r<\rho\), for instance \(r=\rho/2\), and set
+\(K=K_0\).  Consider a point in the terminal-side cone along \(b\).  Its
+base coordinates satisfy \(y<0\), \(0<x\), and \(-Kx<y\).  The aperture
+choice gives \(cy+sx>0\).  By
+\(\noderef{PlanarRot90Orthogonal}\) and \(\noderef{PlanarRot90Norm}\),
+\[
+  \|\Phi_b(x,y)-p\|^2=(x^2+y^2)\|b\|^2<r^2<\rho^2,
+\]
+so the same coordinates lie in the radius-\(\rho\) disk used in the
+definition of \(\Sigma\).  Therefore the whole terminal cone is contained in
+\(\Sigma\).
+
+Now consider a point in the initial cone along \(o\):
+\[
+  q=p+u o+v\operatorname{rot}_{90}(o),
+  \qquad 0<u,\quad 0<v<Ku .
+\]
+Using \(o=c b-s\operatorname{rot}_{90}(b)\) and
+\(\noderef{PlanarRot90LinearCombination}\), we have
+\[
+  \operatorname{rot}_{90}(o)=s b+c\operatorname{rot}_{90}(b).
+\]
+Hence in base coordinates
+\[
+  q=\Phi_b(uc+vs,\,-us+vc).
+\]
+The second aperture property gives the \(y\)-inequality \(-us+vc<0\), and a
+direct cancellation gives the second boundary inequality
+\[
+  c(-us+vc)+s(uc+vs)=v(c^2+s^2)>0 .
+\]
+The positivity follows from \(v>0\) and \(s>0\).
+
+Finally, the disk inequality for the \(o\)-chart gives
+\[
+  \|q-p\|^2=(u^2+v^2)\|o\|^2<r^2<\rho^2
+\]
+again by \(\noderef{PlanarRot90Orthogonal}\) and
+\(\noderef{PlanarRot90Norm}\).  Translating this through the \(b\)-chart
+means the base coordinates \((uc+vs,-us+vc)\) satisfy the radius-\(\rho\)
+inequality in the definition of \(\Sigma\).  Thus \(q\in\Sigma\), proving the
+initial-cone containment.
+\end{proof}

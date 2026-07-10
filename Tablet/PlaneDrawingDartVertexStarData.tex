@@ -3,9 +3,18 @@ Let \(G\) be a finite simple graph, let \(D\) be an ordinary polygonal drawing
 of \(G\), and suppose oriented dart-arc data has been fixed.  Vertex-star data
 consists of the local information around each placed vertex.  For every vertex
 \(v\), it chooses a positive radius \(\rho_v\), and for every outgoing dart at
-\(v\), it chooses a nonzero direction vector and a radial germ which is an open
-segment from \(D(v)\) in that direction, of length at most \(\rho_v\), and
-contained in the corresponding drawn edge carrier.  In the ball
+\(v\), it chooses a nonzero direction vector and a radial germ.  The direction
+vector is required to be the normalized first segment vector of the
+corresponding dart arc:
+\[
+  u_{v,d}
+  =
+  \|(A.dartArc(d)).vertices_1-D(v)\|^{-1}
+  \bigl((A.dartArc(d)).vertices_1-D(v)\bigr).
+\]
+The radial germ is an open segment from \(D(v)\) in that direction, of length
+at most \(\rho_v\), and is contained in the corresponding drawn edge carrier.
+In the ball
 \(B(D(v),\rho_v)\), the drawing image is exactly the vertex point together
 with these outgoing radial germs.
 

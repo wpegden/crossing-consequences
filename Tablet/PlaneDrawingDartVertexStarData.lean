@@ -16,6 +16,13 @@ structure PlaneDrawingDartVertexStarData {V : Type*} [Fintype V] (G : SimpleGrap
     ∀ v : V, {d : G.Dart // d.toProd.1 = v} → EuclideanSpace ℝ (Fin 2)
   germDirection_ne_zero :
     ∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}), germDirection v d ≠ 0
+  germDirection_eq_normalized_firstSegment :
+    ∀ (v : V) (d : {d : G.Dart // d.toProd.1 = v}),
+      germDirection v d =
+        (‖(A.dartArc d.1).vertices[1]'(Nat.lt_of_succ_le
+              (A.dartArc d.1).length_ge_two) - D.vertexPlacement v‖)⁻¹ •
+          ((A.dartArc d.1).vertices[1]'(Nat.lt_of_succ_le
+              (A.dartArc d.1).length_ge_two) - D.vertexPlacement v)
   radialGerm :
     ∀ v : V, {d : G.Dart // d.toProd.1 = v} →
       Set (EuclideanSpace ℝ (Fin 2))
