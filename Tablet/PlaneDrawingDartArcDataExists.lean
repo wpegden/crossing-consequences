@@ -51,10 +51,19 @@ lemma PlaneDrawingDartArcDataExists {V : Type*} [Fintype V]
     dartEdge := edgeOfDart
     dartEdge_eq := edgeOfDart_eq
     dartArc := dartArc
+    dartArc_orientation := ?_
     dartArc_carrier := ?_
     dartArc_source := ?_
     dartArc_target := ?_
     dartArc_symm_eq_reverse := ?_ }⟩
+  · intro d
+    dsimp [dartArc]
+    by_cases h : (D.edgeArc (edgeOfDart d)).source = D.vertexPlacement d.toProd.1
+    · exact Or.inl ⟨by simp [h], h⟩
+    · have hcases := endpoint_or d
+      rcases hcases with hforward | hback
+      · exact False.elim (h hforward.1)
+      · exact Or.inr ⟨by simp [h], hback.2⟩
   · intro d
     dsimp [dartArc]
     split_ifs with h

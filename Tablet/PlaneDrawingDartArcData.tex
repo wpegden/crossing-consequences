@@ -6,6 +6,14 @@ the assertion that this edge has unordered endpoint pair equal to the edge of
 \(d\).  It also chooses an oriented polygonal arc \(\gamma_d\) whose carrier is
 the carrier of the drawn edge of \(d\), whose source is the placement of the
 tail of \(d\), and whose target is the placement of the head of \(d\).
+Moreover, this oriented arc is publicly identified with the stored edge arc
+in the dart orientation: for each dart \(d=(u,v)\), either
+\(\gamma_d\) is exactly the stored arc \(D(e_d)\) and the stored source is
+\(D(u)\), or \(\gamma_d\) is exactly
+\(\operatorname{PolygonalArcReverse}(D(e_d))\) and the stored target is
+\(D(u)\).  Thus the first segment of \(\gamma_d\) can be rewritten as the
+stored first segment of \(D(e_d)\) in the first case, and as the reversed
+stored last segment of \(D(e_d)\) in the second case.
 Finally the two orientations of the same drawn edge are required to be
 coherent: for every dart \(d\),
 \[

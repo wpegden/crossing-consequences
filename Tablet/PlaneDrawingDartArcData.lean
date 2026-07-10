@@ -12,6 +12,12 @@ structure PlaneDrawingDartArcData {V : Type*} [Fintype V] (G : SimpleGraph V)
   dartEdge : G.Dart → G.edgeFinset
   dartEdge_eq : ∀ d : G.Dart, (dartEdge d).1 = d.edge
   dartArc : G.Dart → PolygonalArc
+  dartArc_orientation :
+    ∀ d : G.Dart,
+      (dartArc d = D.edgeArc (dartEdge d) ∧
+        (D.edgeArc (dartEdge d)).source = D.vertexPlacement d.toProd.1) ∨
+      (dartArc d = PolygonalArcReverse (D.edgeArc (dartEdge d)) ∧
+        (D.edgeArc (dartEdge d)).target = D.vertexPlacement d.toProd.1)
   dartArc_carrier :
     ∀ d : G.Dart, (dartArc d).carrier = (D.edgeArc (dartEdge d)).carrier
   dartArc_source :

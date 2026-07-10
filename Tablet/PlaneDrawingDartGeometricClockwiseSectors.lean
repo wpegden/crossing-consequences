@@ -71,7 +71,40 @@ lemma PlaneDrawingDartGeometricClockwiseSectors {V : Type*} [Fintype V]
                   z 1 < 0})) := by
 -- BODY
   classical
-  -- The remaining construction instantiates
-  -- `FinitePlanarClockwiseSuccessorSectors` at each vertex using the local
-  -- disk/germ data from `PlaneDrawingDartVertexLocalDiskIdentity`.
+  rcases PlaneDrawingDartVertexLocalDiskIdentity G D hD A with
+    ⟨localDiskRadius, germDirection, radialGerm, hlocalDiskRadius_pos,
+      hgermDirection_ne_zero, hgermDirection_eq_normalized_first,
+      hradialGerm_eq_openSegment, hradialGerm_subset_dartArc,
+      hlocalDisk_meets_drawing⟩
+  have hposRayDistinct :
+      ∀ (v : V) [Nonempty {d : G.Dart // d.toProd.1 = v}]
+        {i j : {d : G.Dart // d.toProd.1 = v}},
+        (∃ t : ℝ, 0 < t ∧ germDirection v j = t • germDirection v i) → i = j := by
+    intro v _ i j hsame
+    have hi_oriented := A.dartArc_orientation i.1
+    have hj_oriented := A.dartArc_orientation j.1
+    have hi_edge : (A.dartEdge i.1).1 = i.1.edge := A.dartEdge_eq i.1
+    have hj_edge : (A.dartEdge j.1).1 = j.1.edge := A.dartEdge_eq j.1
+    -- The remaining local argument splits on `hi_oriented` and `hj_oriented`.
+    -- In each case the normalized first-germ relation is converted to a
+    -- positive-ray relation between stored first/last edge-arc segments, then
+    -- `OrdinaryDrawingSegmentDirectionsNotSamePositiveRay` handles distinct
+    -- stored edges and simple-graph dart extensionality handles equal edges.
+    sorry
+  have finiteSectorAt :
+      ∀ (v : V) [Nonempty {d : G.Dart // d.toProd.1 = v}],
+        ∃ clockwiseNext : Equiv.Perm {d : G.Dart // d.toProd.1 = v}, True := by
+    intro v _
+    rcases
+      FinitePlanarClockwiseSuccessorSectors
+        (p := D.vertexPlacement v) (ρ := localDiskRadius v)
+        (u := germDirection v)
+        (hρ := hlocalDiskRadius_pos v)
+        (hu := hgermDirection_ne_zero v)
+        (hposRayDistinct := hposRayDistinct v) with
+    ⟨clockwiseNext, _fullClockwiseTurn, _clockwiseTurn, _sector, _hprops⟩
+    exact ⟨clockwiseNext, trivial⟩
+  -- The remaining construction packages the finite sector data together with
+  -- the local disk identity and endpoint cone access fields into
+  -- `PlaneDrawingDartVertexSectorGeometry`.
   sorry
