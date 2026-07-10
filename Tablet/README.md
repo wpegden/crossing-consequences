@@ -202,7 +202,7 @@
 | PlaneDrawingDartSideStripsWithSectorWitnessesExist | proof | - | closed |
 | PlaneDrawingDartSourceEndpointRayCovers | proof | - | closed |
 | PlaneDrawingDartUnitFirstGermsForRadii | proof | - | closed |
-| PlaneDrawingDartVertexLocalDiskIdentity | proof | - | open |
+| PlaneDrawingDartVertexLocalDiskIdentity | proof | - | closed |
 | PlaneDrawingDartVertexSectorGeometry | definition | - | closed |
 | PlaneDrawingDartVertexSectorGeometryExists | proof | - | closed |
 | PlaneDrawingDartVertexStarData | definition | - | closed |
@@ -433,4 +433,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 391/428 closed
+**Summary:** 392/428 closed
