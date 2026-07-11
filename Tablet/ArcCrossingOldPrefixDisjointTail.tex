@@ -1,0 +1,39 @@
+\begin{helper}[Old prefix is disjoint from the ordered tail]
+Let \(\delta\) be a polygonal arc, let \(j+1<\delta.vertices.length\), and
+let \(c\in(\delta_j,\delta_{j+1})\).  Let \(\tau\) be the tail arc whose
+listed vertices are
+\[
+  c,\delta_{j+1},\delta_{j+2},\ldots,\delta_{\mathrm{last}}.
+\]
+If \(d\in(\delta_j,c)\), then
+\[
+  \bigl(\operatorname{ArcCrossingEarlierPrefix}(\delta,j)
+    \cup [\delta_j,d]\bigr)\cap |\tau|=\varnothing .
+\]
+\end{helper}
+\begin{proof}
+By \(\noderef{ArcCrossingEarlierPrefix}\), the old prefix is the union of the
+closed listed segments \([\delta_i,\delta_{i+1}]\) with \(i<j\), together
+with the final closed piece \([\delta_j,d]\).  The vertex list of \(\tau\)
+shows that its first segment is \([c,\delta_{j+1}]\) and that every later
+segment is one of the listed segments
+\([\delta_{j+n},\delta_{j+n+1}]\) with \(n>0\).
+
+The original arc \(\delta\) is simple by \(\noderef{PolygonalArc}\): two
+listed segments meet only in their common endpoint when their indices are
+adjacent and are otherwise disjoint.  Thus an earlier segment
+\([\delta_i,\delta_{i+1}]\), \(i<j\), can meet the original \(j\)-th segment
+only at \(\delta_j\), and it cannot meet any later segment of \(\tau\).  Since
+\(c\) lies strictly between \(\delta_j\) and \(\delta_{j+1}\), the point
+\(\delta_j\) is not on \([c,\delta_{j+1}]\).  Hence no earlier listed segment
+meets the first segment of \(\tau\) either.
+
+It remains to compare the last old-prefix piece \([\delta_j,d]\) with the
+tail.  Because \(d\in(\delta_j,c)\) and \(c\in(\delta_j,\delta_{j+1})\), the
+closed subsegments \([\delta_j,d]\) and \([c,\delta_{j+1}]\) are disjoint on
+the same line.  For later tail segments, simplicity of \(\delta\) again gives
+empty intersection except possibly at the adjacent endpoint
+\(\delta_{j+1}\); but \(\delta_{j+1}\notin[\delta_j,d]\) because \(d\) lies
+strictly before \(c\).  Therefore every component of the displayed old prefix
+is disjoint from every component of \(|\tau|\), proving the claim.
+\end{proof}

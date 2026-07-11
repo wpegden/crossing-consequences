@@ -7,12 +7,15 @@
 | AffineInterpolationInteriorZeroParity | proof | - | closed |
 | ArcCrossingAttachmentClearance | proof | Attachment clearance for finitely many pendant-arc crossings | closed |
 | ArcCrossingBypassRegionData | proof | Connected bypass region and occurrence cuts for a pendant arc | open |
+| ArcCrossingEarlierPrefix | definition | - | closed |
 | ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | closed |
 | ArcCrossingFirstSegmentIndex | proof | First listed segment hit by a crossing path | closed |
 | ArcCrossingFirstSegmentPrefixPoint | proof | Initial cut point before the first crossing segment | closed |
 | ArcCrossingLocalSideApproaches | proof | Finite occurrence surgery from connected bypass cuts | open |
+| ArcCrossingOldPrefixDisjointTail | proof | Old prefix is disjoint from the ordered tail | closed |
 | ArcCrossingOrderedTailArc | proof | Ordered tail arc from the first crossing cut | closed |
 | ArcCrossingOrientedCrossingData | proof | Orienting the pendant crossing data | closed |
+| ArcCrossingTailSourcePrefixData | proof | Source-prefix avoidance data for the ordered tail | closed |
 | BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
 | BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
 | CircleLineNoThreePoints | proof | A line contains at most two points of one circle | closed |
@@ -476,4 +479,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 443/471 closed
+**Summary:** 446/474 closed

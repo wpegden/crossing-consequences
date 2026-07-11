@@ -1,0 +1,63 @@
+\begin{helper}[Source-prefix avoidance data for the ordered tail]
+Let \(K\subseteq\mathbb R^2\) be compact.  Let \(\delta\) be a polygonal arc,
+let \(j+1<\delta.vertices.length\), let \(c\in(\delta_j,\delta_{j+1})\), and
+let \(\tau\) be the ordered tail with vertex list
+\[
+  c,\delta_{j+1},\delta_{j+2},\ldots,\delta_{\mathrm{last}} .
+\]
+Assume that \(|\tau|\cap K=\varnothing\).  Then there are endpoint-isolating
+radii \(r_0,r_1>0\) for \(\tau\), a point \(d\in(\delta_j,c)\), and a number
+\(\eta>0\) such that:
+\[
+  [d,c]\subset B(c,r_0),\qquad [d,c]\subset[c,\delta_j],
+\]
+the compact set
+\[
+  K\cup\bigl(\operatorname{ArcCrossingEarlierPrefix}(\delta,j)
+      \cup[\delta_j,d]\bigr)
+\]
+is disjoint from \(|\tau|\), and every point of this compact set has distance
+at least \(\eta\) from every point of \(|\tau|\).
+\end{helper}
+\begin{proof}
+Apply \(\noderef{PolygonalArcEndpointIsolationExists}\) to the tail
+\(\tau\), obtaining endpoint-isolating radii \(R_0,R_1\).  Replace \(R_0\)
+by \(r_0=R_0/2\), keeping \(r_1=R_1\).  Decreasing the source radius preserves
+all fields in \(\noderef{PolygonalArcEndpointIsolation}\): positivity and the
+strict source length bound are immediate, the smaller source closed ball is
+contained in the old one, and the target fields are unchanged.
+
+Because \(c\) lies strictly between \(\delta_j\) and \(\delta_{j+1}\), the
+distance from \(c\) to \(\delta_j\) is positive.  Choose a parameter
+\[
+  0<s<1,\qquad s\le {r_0\over 2\,\operatorname{dist}(c,\delta_j)},
+\]
+and set \(d=(1-s)c+s\delta_j\).  Then \(d\in(c,\delta_j)=(\delta_j,c)\), and
+\[
+  \operatorname{dist}(d,c)
+    =s\,\operatorname{dist}(c,\delta_j)
+    \le r_0/2<r_0.
+\]
+The open Euclidean ball \(B(c,r_0)\) is convex, so the whole segment
+\([d,c]\) lies in that ball.  Since \(d\) lies on the segment from \(c\) back
+to \(\delta_j\), convexity also gives \([d,c]\subset[c,\delta_j]\).  This is
+the near backward germ on the side opposite the initial direction of
+\(\tau\), whose first listed segment starts at \(c\) and goes toward
+\(\delta_{j+1}\).
+
+The set \(\operatorname{ArcCrossingEarlierPrefix}(\delta,j)\) is a finite
+union of compact listed segments by \(\noderef{ArcCrossingEarlierPrefix}\),
+and \([\delta_j,d]\) is compact; hence their union with the compact set \(K\)
+is compact.  By \(\noderef{ArcCrossingOldPrefixDisjointTail}\), the old
+prefix
+\[
+  \operatorname{ArcCrossingEarlierPrefix}(\delta,j)\cup[\delta_j,d]
+\]
+is disjoint from \(|\tau|\).  The assumed disjointness \(|\tau|\cap K=\varnothing\)
+handles the \(K\)-part, so the displayed compact union is disjoint from
+\(|\tau|\).  The carrier of a polygonal arc is compact by
+\(\noderef{PolygonalArcCarrierCompact}\) and nonempty because it contains the
+source endpoint.  Therefore \(\noderef{PositiveSeparation}\) gives a positive
+number \(\eta\) such that every point of the compact old-prefix forbidden set
+has distance at least \(\eta\) from every point of \(|\tau|\).
+\end{proof}
