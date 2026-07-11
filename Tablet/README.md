@@ -20,6 +20,7 @@
 | ArcCrossingOrientedCrossingData | proof | Orienting the pendant crossing data | closed |
 | ArcCrossingSegmentBoundaryGapPiece | proof | Safe boundary or empty original gap on one segment | closed |
 | ArcCrossingSegmentOccurrenceParameters | proof | Ordered occurrence parameters on one path segment | closed |
+| ArcCrossingSegmentOrderedPieceList | proof | Ordered piece list on one segment | closed |
 | ArcCrossingSegmentOrderedWindowParameters | proof | Ordered cut-window parameters on one segment | closed |
 | ArcCrossingSegmentParameterGapPiece | proof | Safe original gap between consecutive occurrence parameters | closed |
 | ArcCrossingTailSourcePrefixData | proof | Source-prefix avoidance data for the ordered tail | closed |
@@ -491,4 +492,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 459/486 closed
+**Summary:** 460/487 closed

@@ -1,0 +1,75 @@
+\begin{helper}[Ordered piece list on one segment]
+Fix a segment \([\alpha_i,\alpha_{i+1}]\) of a polygonal path \(\alpha\), and
+write \(L_i(t)\) for its affine parametrization from parameter \(0\) to
+parameter \(1\).  Let \(S\subseteq\mathbb R^2\) be the safe set.  Suppose
+that a finite list \(p_0,\ldots,p_{m-1}\) records the occurrences of
+\(|\gamma|\) on this segment, and suppose that for each occurrence there are
+parameters
+\[
+  \ell_n < p_n < r_n
+\]
+with \(0<\ell_n\) and \(r_n<1\).  Suppose the windows are ordered, meaning
+\[
+  r_n < \ell_{n+1}\qquad(0\le n+1<m),
+\]
+and suppose there is no occurrence parameter in the prefix interval
+\([0,\ell_0]\), in the suffix interval \([r_{m-1},1]\), or in any open
+interval \((p_n,p_{n+1})\) between consecutive occurrences.
+
+Assume further that every closed parameter interval known to contain no
+occurrence parameter gives a polygonal path in \(S\) along the original
+segment, every consecutive open parameter gap gives such a polygonal path
+from \(L_i(r_n)\) to \(L_i(\ell_{n+1})\), and every selected occurrence window
+has a polygonal detour in \(S\) from \(L_i(\ell_n)\) to \(L_i(r_n)\).  Then
+there is a nonempty finite list of polygonal paths whose first source is
+\(\alpha_i\), whose last target is \(\alpha_{i+1}\), whose every carrier lies
+in \(S\), and whose consecutive endpoints match.  If \(m=0\) the list is the
+single unchanged segment from parameter \(0\) to parameter \(1\); if \(m>0\)
+the list is the prefix gap, then the detour at \(p_0\), then alternating
+interior gaps and detours, and finally the suffix gap.
+\end{helper}
+\begin{proof}
+First ignore the geometric origin of the pieces and prove the finite list
+assembly statement.  For a nonnegative integer \(m\), suppose there are
+points \(A,B\), left cut points \(L_n\), right cut points \(R_n\), and safe
+polygonal pieces of the following types: if \(m=0\), one piece from \(A\) to
+\(B\); if \(m>0\), a prefix piece from \(A\) to \(L_0\), a detour piece from
+\(L_n\) to \(R_n\) for every \(n<m\), a gap piece from \(R_n\) to \(L_{n+1}\)
+for every \(n+1<m\), and a suffix piece from \(R_{m-1}\) to \(B\).  Induct on
+\(m\).  For \(m=0\), the singleton list containing the \(A\)-to-\(B\) piece
+has the required head, last element, safety, and no consecutive-pair
+condition to check.  For \(m+1\), take the prefix piece and the first detour.
+The remaining tail is exactly the same problem with \(m\) windows, starting at
+\(R_0\), with left and right cut points reindexed by \(n\mapsto n+1\).  The
+induction hypothesis gives a nonempty safe chained tail from \(R_0\) to
+\(B\).  Prepending the prefix piece and the first detour gives a nonempty
+list from \(A\) to \(B\).  The first new joint matches because the prefix ends
+at \(L_0\) and the first detour starts at \(L_0\); the second new joint
+matches because the first detour ends at \(R_0\) and the tail starts at
+\(R_0\); all later joints are those supplied by the induction hypothesis.
+
+Now apply this assembly statement to the segment
+\([\alpha_i,\alpha_{i+1}]\), with \(A=\alpha_i\), \(B=\alpha_{i+1}\),
+\(L_n=L_i(\ell_n)\), and \(R_n=L_i(r_n)\).  If there are no occurrence
+parameters, the assumed closed-gap constructor applied to \([0,1]\), together
+with the no-empty-parameter condition, gives the singleton unchanged safe
+piece.  If there is at least one occurrence, the same closed-gap constructor
+applied to \([0,\ell_0]\) gives the prefix piece, because no occurrence
+parameter lies in that interval; the inequalities \(0<\ell_0<1\) give the
+needed endpoint bounds.  Similarly the closed-gap constructor applied to
+\([r_{m-1},1]\) gives the suffix piece, using the no-parameter suffix
+condition and the bounds \(0<r_{m-1}<1\).
+
+For consecutive occurrences, the ordered-window inequality
+\(r_n<\ell_{n+1}\), the bounds \(p_n<r_n\) and \(\ell_{n+1}<p_{n+1}\), and
+the hypothesis that no crossing parameter occurs in \((p_n,p_{n+1})\) give
+the original-segment gap piece from \(L_i(r_n)\) to \(L_i(\ell_{n+1})\).  The
+detour hypothesis gives the detour piece from \(L_i(\ell_n)\) to
+\(L_i(r_n)\) at each occurrence.  These are exactly the prefix, detour, gap,
+and suffix pieces required by the assembly statement, so it returns the
+claimed nonempty ordered list.  Finally \(L_i(0)=\alpha_i\) and
+\(L_i(1)=\alpha_{i+1}\), so the first source and last target are the endpoints
+of the original segment.  The carrier-safety and endpoint-matching
+properties are precisely those produced by the assembly statement, using the
+definition of polygonal paths from \(\noderef{PolygonalPath}\).
+\end{proof}

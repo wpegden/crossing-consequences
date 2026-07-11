@@ -3,6 +3,7 @@ import Tablet.ArcCrossingSegmentParameterGapPiece
 import Tablet.ArcCrossingSegmentBoundaryGapPiece
 import Tablet.ArcCrossingCutWindowParameters
 import Tablet.ArcCrossingSegmentOrderedWindowParameters
+import Tablet.ArcCrossingSegmentOrderedPieceList
 import Tablet.PolygonalArc
 import Tablet.PolygonalPathOriginalSegmentGap
 import Tablet.PolygonalPathFiniteChainConcat
@@ -336,4 +337,58 @@ lemma ArcCrossingLocalSideApproaches
             (AffineMap.lineMap α.vertices[i] α.vertices[i + 1] params[n])
             (AffineMap.lineMap α.vertices[i] α.vertices[i + 1] params[n + 1])
             hx_occ.1 hy_occ.1 hx_occ.2 hy_occ.2 hxy
+    have segmentPieceList :
+        ∀ (i : ℕ) (hi : i + 1 < α.vertices.length),
+          ∃ (pieces : List PolygonalPath) (first last : PolygonalPath),
+            pieces.head? = some first ∧
+              pieces.getLast? = some last ∧
+                first.source = α.vertices[i] ∧
+                  last.target = α.vertices[i + 1] ∧
+                    (∀ η : PolygonalPath, η ∈ pieces → η.carrier ⊆ Safe) ∧
+                      (∀ (j : ℕ) (hj : j + 1 < pieces.length),
+                        (pieces[j]).target = (pieces[j + 1]).source) := by
+      intro i hi
+      rcases segmentOccurrenceParameters i hi with
+        ⟨params, _hnodup, hsorted, hmem, hbounds, _hexists,
+          hparam_order, hno_between⟩
+      rcases orderedWindowParameters i hi params hmem hbounds hparam_order with
+        ⟨left, right, hwindow, hwindow_order⟩
+      refine
+        ArcCrossingSegmentOrderedPieceList γ α Safe i hi params left right
+          ?_ hwindow_order hno_between ?_ ?_ ?_ ?_ ?_ ?_
+      · intro n hn
+        have h := hwindow n hn
+        exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
+      · intro hpos u hu
+        exact
+          noParamBeforeFirst params hsorted hpos (left 0 hpos)
+            (hwindow 0 hpos).2.1 u hu
+      · intro hpos u hu
+        let lastIdx : ℕ := params.length - 1
+        have hlast : lastIdx < params.length := Nat.sub_lt hpos (by decide)
+        exact
+          noParamAfterLast params hsorted hpos (right lastIdx hlast)
+            (hwindow lastIdx hlast).2.2.1 u hu
+      · intro hparams
+        exact noParamEmpty params hparams
+      · intro s t hs0 hst ht1 hnoParams
+        exact occurrenceFreeClosedGapPiece i hi params s t hmem hs0 hst ht1 hnoParams
+      · intro leftBound rightBound s t hleft_s hst ht_right hleft_pos hright_lt_one hno
+        exact
+          parameterGapPiece i hi leftBound rightBound s t hleft_s hst ht_right
+            hleft_pos hright_lt_one hno
+      · intro n hn
+        have hn_mem : params[n] ∈ params := List.getElem_mem hn
+        have hx_occ := (hmem params[n]).mp hn_mem
+        rcases
+            detourPiece i hi
+              (AffineMap.lineMap α.vertices[i] α.vertices[i + 1] params[n])
+              hx_occ.1 hx_occ.2 with
+          ⟨η, hηsource, hηtarget, hηsafe⟩
+        have h := hwindow n hn
+        refine ⟨η, ?_, ?_, hηsafe⟩
+        · rw [h.2.2.2.2.1]
+          exact hηsource
+        · rw [h.2.2.2.2.2]
+          exact hηtarget
     sorry
