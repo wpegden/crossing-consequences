@@ -24,4 +24,15 @@ lemma PlaneTreeOneFace {V : Type*} [Fintype V] (G : SimpleGraph V)
     (by
       sorry)
     (by
-      sorry)
+      rcases (OrdinaryDrawingImageCompact G D).isBounded.exists_norm_le with ⟨R, hR⟩
+      let p : EuclideanSpace ℝ (Fin 2) := EuclideanSpace.single 0 (max R 0 + 1)
+      refine ⟨p, ?_⟩
+      intro hp
+      have hp_norm_le : ‖p‖ ≤ R := hR p hp
+      have hp_norm : ‖p‖ = max R 0 + 1 := by
+        have hnonneg : 0 ≤ max R 0 + 1 := by
+          nlinarith [le_max_right R 0]
+        simp [p, Real.norm_eq_abs, abs_of_nonneg hnonneg]
+      have hR_lt : R < max R 0 + 1 := by
+        nlinarith [le_max_left R 0]
+      nlinarith)
