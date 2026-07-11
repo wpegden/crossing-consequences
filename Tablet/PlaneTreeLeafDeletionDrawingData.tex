@@ -1,0 +1,85 @@
+\begin{helper}
+Let \(G\) be a finite tree with a crossing-free ordinary polygonal drawing
+\(D\).  Suppose \(v\) is a leaf, \(w\) is its unique neighbor, and
+\(e=vw\) is the corresponding edge of \(G\).  Put
+\(S=V(G)\setminus\{v\}\).  Assume also that the induced graph \(G[S]\) is a
+tree.
+
+Then \(G[S]\) has an inherited ordinary polygonal drawing \(D'\) such that:
+\(D'\) has no crossings; each remaining vertex \(x\in S\) is placed at
+\(D(x)\); each edge of \(G[S]\) is drawn by the same polygonal arc as its
+corresponding old edge of \(G\), and that old edge is not \(e\); the image
+identity
+\[
+  |G|_D = |G[S]|_{D'}\cup D(e)
+\]
+holds; the retained endpoint \(D(w)\) belongs to \(|G[S]|_{D'}\), while the
+deleted endpoint \(D(v)\) does not; \(G[S]\) has strictly fewer edges than
+\(G\); and the drawn arc \(D(e)\) has endpoints \(D(v)\) and \(D(w)\), in one
+of the two possible orientations.
+\end{helper}
+\begin{proof}
+Let \(S=V(G)\setminus\{v\}\).  An edge of the induced graph \(G[S]\) is an
+unordered pair of vertices of \(S\) which is an edge of \(G\).  Map such an
+edge back to the corresponding old edge of \(G\) by applying the subtype
+inclusion \(S\hookrightarrow V(G)\) to its two endpoints.  This old edge cannot
+be \(e\), because both of its endpoints lie in \(S\), whereas \(e\) contains
+the deleted vertex \(v\).  The map from retained edges to old edges is
+injective, since the subtype inclusion is injective.
+
+Define \(D'\) by restriction: a vertex \(x\in S\) is placed at \(D(x)\), and a
+retained edge is drawn by the old arc assigned to its image edge in \(G\).
+The vertex placement is injective because the placement in
+\(\noderef{OrdinaryPolygonalDrawing}\) for \(D\) is injective.  The endpoint
+condition for each retained edge is inherited from the old endpoint condition
+in \(\noderef{OrdinaryPolygonalDrawing}\), and the endpoints lie in \(S\) by
+construction of a retained edge.  The no-vertex-in-edge-interior,
+no-three-interiors, transversality, and no-shared-subarc conditions are also
+inherited from \(D\), because all retained arcs are literally old arcs and
+distinct retained edges map to distinct old edges.
+
+Take \(D'.\mathrm{crossingSet}=\emptyset\).  If two retained edge interiors
+met at a point, the corresponding two distinct old edge interiors of \(D\)
+would meet at the same point.  The crossing-set specification in
+\(\noderef{OrdinaryPolygonalDrawing}\) would put that point in
+\(D.\mathrm{crossingSet}\), contradicting the hypothesis that
+\(D.\mathrm{crossingSet}\) has cardinality \(0\).  Thus the empty set has the
+required crossing-set specification, so \(D'\) is crossing-free.
+
+We next prove the image identity.  By \(\noderef{OrdinaryDrawingImage}\), the
+image of a drawing is the union of its vertex placements and all edge
+carriers.  Every retained vertex and every retained edge carrier of \(D'\) is
+an old vertex or old edge carrier of \(D\), so
+\(|G[S]|_{D'}\cup D(e)\subseteq |G|_D\).  Conversely, an old vertex is either
+the deleted vertex \(v\), whose image lies on \(D(e)\) because
+\(\noderef{PolygonalArcVertexMemCarrier}\) puts arc endpoints in the carrier,
+or a retained vertex, hence lies in \(|G[S]|_{D'}\).  An old edge is either
+\(e\), or it does not contain \(v\).  Indeed, if an old edge contains \(v\),
+then its other endpoint is adjacent to the leaf \(v\), so by the uniqueness of
+the neighbor of \(v\) it is \(w\), and the edge is \(e\).  Therefore every
+old edge other than \(e\) is a retained induced edge, and its carrier occurs
+in \(|G[S]|_{D'}\).  This proves
+\[
+  |G|_D = |G[S]|_{D'}\cup D(e).
+\]
+
+The point \(D(w)\) lies in \(|G[S]|_{D'}\) because \(w\ne v\), so \(w\in S\),
+and \(D'\) keeps the old vertex placement.  The point \(D(v)\) does not lie in
+\(|G[S]|_{D'}\).  It is not the image of a retained vertex, by injectivity of
+the old vertex placement.  If it lay on a retained edge arc, then either it
+would lie in that old edge's relative interior, contradicting the
+no-vertex-in-edge-interior field of \(\noderef{OrdinaryPolygonalDrawing}\),
+or it would be an endpoint of that retained edge.  In the endpoint case, the
+old endpoint condition for that retained edge and injectivity of vertex
+placement would force \(v\) to be one of the retained endpoints, contradicting
+membership in \(S\).
+
+Finally, the strict edge decrease follows from the tree edge-count formula.
+For a finite tree, the number of edges plus one is the number of vertices.
+The induced graph \(G[S]\) is a tree by hypothesis, and \(S\) is a proper
+subtype of \(V(G)\) because it omits \(v\).  Hence
+\(|E(G[S])|<|E(G)|\).  The endpoint-orientation assertion for \(D(e)\) is
+exactly the endpoint field of \(\noderef{OrdinaryPolygonalDrawing}\), together
+with the equality \(e=vw\): it says that the source and target of the arc
+\(D(e)\) are \(D(v)\) and \(D(w)\), in one of the two orders.
+\end{proof}

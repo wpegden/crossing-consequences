@@ -1,5 +1,6 @@
 import Tablet.PlaneFaceData
 import Tablet.PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement
+import Tablet.PlaneTreeLeafDeletionDrawingData
 import Tablet.PlaneTreeLeafDeletionGraphData
 import Tablet.PlaneTreeNoEdgeComplementConnected
 import Tablet.PendantArcComplementConnected
@@ -30,6 +31,11 @@ lemma PlaneTreeOneFace {V : Type*} [Fintype V] (G : SimpleGraph V)
           PlaneTreeLeafDeletionGraphData G hTree hNoEdges
         have hDeletedInducedTree : (G.induce ({v}ᶜ : Set V)).IsTree := hDeletedTree
         have hDeletedLeafEdge : e.1 = Sym2.mk v w := he
+        obtain
+          ⟨D', hD'_crossing, hD'_vertex, hD'_edges, hImage, hAttach_mem,
+            hLeafEndpoint_notMem, hEdgeDecrease, hEndpointOrientation⟩ :=
+          PlaneTreeLeafDeletionDrawingData G D hD hTree hvDegree hvw_ne hvw hLeaf
+            hDeletedInducedTree e hDeletedLeafEdge
         sorry)
     (by
       rcases (OrdinaryDrawingImageCompact G D).isBounded.exists_norm_le with ⟨R, hR⟩

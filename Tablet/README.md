@@ -267,6 +267,7 @@
 | PlaneFaceDataExists | proof | - | closed |
 | PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement | proof | - | closed |
 | PlaneFaceDataVertexSectorIncidentFace | proof | - | closed |
+| PlaneTreeLeafDeletionDrawingData | proof | - | closed |
 | PlaneTreeLeafDeletionGraphData | proof | - | closed |
 | PlaneTreeNoEdgeComplementConnected | proof | No-edge tree drawing complement | closed |
 | PlaneTreeOneFace | proof | - | open |
@@ -497,4 +498,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 467/492 closed
+**Summary:** 468/493 closed
