@@ -14,11 +14,12 @@
 | ArcCrossingFirstSegmentIndex | proof | First listed segment hit by a crossing path | closed |
 | ArcCrossingFirstSegmentPrefixPoint | proof | Initial cut point before the first crossing segment | closed |
 | ArcCrossingInitialConeAvoidsBackwardGerm | proof | The initial cone avoids the backward source germ | closed |
-| ArcCrossingLocalSideApproaches | proof | Finite occurrence surgery from connected bypass cuts | open |
+| ArcCrossingLocalSideApproaches | proof | Finite occurrence surgery from connected bypass cuts | closed |
 | ArcCrossingOldPrefixDisjointTail | proof | Old prefix is disjoint from the ordered tail | closed |
 | ArcCrossingOrderedTailArc | proof | Ordered tail arc from the first crossing cut | closed |
 | ArcCrossingOrientedCrossingData | proof | Orienting the pendant crossing data | closed |
 | ArcCrossingSegmentBoundaryGapPiece | proof | Safe boundary or empty original gap on one segment | closed |
+| ArcCrossingSegmentChainAssembly | proof | Assembling safe paths along a vertex chain | closed |
 | ArcCrossingSegmentOccurrenceParameters | proof | Ordered occurrence parameters on one path segment | closed |
 | ArcCrossingSegmentOrderedPieceList | proof | Ordered piece list on one segment | closed |
 | ArcCrossingSegmentOrderedWindowParameters | proof | Ordered cut-window parameters on one segment | closed |
@@ -492,4 +493,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 460/487 closed
+**Summary:** 462/488 closed

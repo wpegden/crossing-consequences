@@ -4,6 +4,7 @@ import Tablet.ArcCrossingSegmentBoundaryGapPiece
 import Tablet.ArcCrossingCutWindowParameters
 import Tablet.ArcCrossingSegmentOrderedWindowParameters
 import Tablet.ArcCrossingSegmentOrderedPieceList
+import Tablet.ArcCrossingSegmentChainAssembly
 import Tablet.PolygonalArc
 import Tablet.PolygonalPathOriginalSegmentGap
 import Tablet.PolygonalPathFiniteChainConcat
@@ -391,4 +392,53 @@ lemma ArcCrossingLocalSideApproaches
           exact hηsource
         · rw [h.2.2.2.2.2]
           exact hηtarget
-    sorry
+    have hlen : 1 < α.vertices.length := by
+      by_contra hnot
+      have hle : α.vertices.length ≤ 1 := Nat.le_of_not_gt hnot
+      have hcarrier_subset :
+          α.carrier ⊆
+            ({α.source, α.target} : Set (EuclideanSpace ℝ (Fin 2))) := by
+        intro z hz
+        rw [α.carrier_eq] at hz
+        rcases hz with hz_end | hz_seg
+        · exact hz_end
+        · rcases hz_seg with ⟨i, hi, _hz⟩
+          have hge : 2 ≤ α.vertices.length := by omega
+          omega
+      have hsource_notγ : α.source ∉ γ.carrier := by
+        intro hγ
+        exact hαsource (Or.inr hγ)
+      have htarget_notγ : α.target ∉ γ.carrier := by
+        intro hγ
+        exact hαtarget (Or.inr hγ)
+      have hempty :
+          α.carrier ∩ γ.carrier =
+            (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+        apply Set.eq_empty_iff_forall_notMem.mpr
+        intro z hz
+        have hz_end := hcarrier_subset hz.1
+        rw [Set.mem_insert_iff, Set.mem_singleton_iff] at hz_end
+        rcases hz_end with hz_source | hz_target
+        · exact hsource_notγ (by simpa [hz_source] using hz.2)
+        · exact htarget_notγ (by simpa [hz_target] using hz.2)
+      exact hXempty hempty
+    have segmentPath :
+        ∀ (i : ℕ) (hi : i + 1 < α.vertices.length),
+          ∃ η : PolygonalPath,
+            η.source = α.vertices[i] ∧
+              η.target = α.vertices[i + 1] ∧
+                η.carrier ⊆ Safe := by
+      intro i hi
+      rcases segmentPieceList i hi with
+        ⟨pieces, first, last, hhead, hlast, hfirst, hlast_target,
+          hpieces_safe, hpieces_chain⟩
+      rcases
+          PolygonalPathFiniteChainConcat Safe pieces first last hhead hlast
+            hpieces_safe hpieces_chain with
+        ⟨η, hηsource, hηtarget, hηsafe⟩
+      refine ⟨η, ?_, ?_, hηsafe⟩
+      · rw [hηsource, hfirst]
+      · rw [hηtarget, hlast_target]
+    exact
+      ArcCrossingSegmentChainAssembly α.vertices α.source α.target Safe
+        α.source_eq_head α.target_eq_last hlen segmentPath

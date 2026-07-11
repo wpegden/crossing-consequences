@@ -12,11 +12,12 @@
 | ArcCrossingFirstSegmentIndex | helper | proof | closed | - | First listed segment hit by a crossing path | PolygonalArc, PolygonalPath |
 | ArcCrossingFirstSegmentPrefixPoint | helper | proof | closed | - | Initial cut point before the first crossing segment | PolygonalArc, PolygonalPath |
 | ArcCrossingInitialConeAvoidsBackwardGerm | helper | proof | closed | - | The initial cone avoids the backward source germ | PlanarRot90CoefficientUniqueness, PolygonalArcInitialEndpointCone |
-| ArcCrossingLocalSideApproaches | helper | proof | open | - | Finite occurrence surgery from connected bypass cuts | ArcCrossingCutWindowParameters, ArcCrossingSegmentBoundaryGapPiece, ArcCrossingSegmentOccurrenceParameters, ArcCrossingSegmentOrderedPieceList, ArcCrossingSegmentOrderedWindowParameters, ArcCrossingSegmentParameterGapPiece, PolygonalArc, PolygonalPath, PolygonalPathFiniteChainConcat, PolygonalPathOriginalSegmentGap, PolygonallyPathConnected |
+| ArcCrossingLocalSideApproaches | helper | proof | closed | - | Finite occurrence surgery from connected bypass cuts | ArcCrossingCutWindowParameters, ArcCrossingSegmentBoundaryGapPiece, ArcCrossingSegmentChainAssembly, ArcCrossingSegmentOccurrenceParameters, ArcCrossingSegmentOrderedPieceList, ArcCrossingSegmentOrderedWindowParameters, ArcCrossingSegmentParameterGapPiece, PolygonalArc, PolygonalPath, PolygonalPathFiniteChainConcat, PolygonalPathOriginalSegmentGap, PolygonallyPathConnected |
 | ArcCrossingOldPrefixDisjointTail | helper | proof | closed | - | Old prefix is disjoint from the ordered tail | ArcCrossingEarlierPrefix, PolygonalArc |
 | ArcCrossingOrderedTailArc | helper | proof | closed | - | Ordered tail arc from the first crossing cut | PolygonalArc, PolygonalArcOpenSegmentSubsetRelativeInterior, PolygonalPath |
 | ArcCrossingOrientedCrossingData | helper | proof | closed | - | Orienting the pendant crossing data | PolygonalArcReverse, PolygonalPathInGeneralPosition |
 | ArcCrossingSegmentBoundaryGapPiece | helper | proof | closed | - | Safe boundary or empty original gap on one segment | PolygonalArc, PolygonalPathOriginalSegmentGap |
+| ArcCrossingSegmentChainAssembly | helper | proof | closed | - | Assembling safe paths along a vertex chain | PolygonalPath |
 | ArcCrossingSegmentOccurrenceParameters | helper | proof | closed | - | Ordered occurrence parameters on one path segment | PolygonalArc, PolygonalPath |
 | ArcCrossingSegmentOrderedPieceList | helper | proof | closed | - | Ordered piece list on one segment | PolygonalArc, PolygonalPath |
 | ArcCrossingSegmentOrderedWindowParameters | helper | proof | closed | - | Ordered cut-window parameters on one segment | PolygonalPath |
@@ -491,4 +492,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 487 nodes | **Closed:** 460 | **Open:** 27
+**Total:** 488 nodes | **Closed:** 462 | **Open:** 26

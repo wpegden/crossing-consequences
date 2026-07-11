@@ -1,0 +1,35 @@
+\begin{helper}[Assembling safe paths along a vertex chain]
+Let \(V=(v_0,\ldots,v_m)\) be a finite list of points in \(\mathbb R^2\)
+with \(m\ge 1\).  Let \(s\) be the first entry of \(V\), let \(t\) be the last
+entry of \(V\), and let \(S\subseteq\mathbb R^2\).  Suppose that for every
+index \(i\) with \(i+1<|V|\) there is a polygonal path \(\eta_i\) whose source
+is \(v_i\), whose target is \(v_{i+1}\), and whose carrier is contained in
+\(S\).  Then there is a nonempty finite list of polygonal paths such that the
+first listed path has source \(s\), the last listed path has target \(t\),
+every listed path has carrier contained in \(S\), and the target of each
+listed path is the source of the next listed path.
+\end{helper}
+\begin{proof}
+The source, target, and carrier of each polygonal path are the data supplied by
+\(\noderef{PolygonalPath}\).
+Because \(m\ge 1\), the number \(n=|V|-1\) of consecutive vertex pairs is
+positive.  For each \(k\in\{0,\ldots,n-1\}\), choose one of the polygonal
+paths supplied by the hypothesis for the pair \((v_k,v_{k+1})\); this choice
+is legitimate because \(k+1<|V|\).  List the chosen paths in increasing order
+of \(k\).
+
+The resulting list is nonempty, since \(n>0\).  Its first element is the path
+chosen for \(k=0\).  The hypothesis on this path says that its source is
+\(v_0\), and the assumption that \(s\) is the first entry of \(V\) identifies
+\(v_0\) with \(s\).  Its last element is the path chosen for
+\(k=n-1=|V|-2\).  The hypothesis on this path says that its target is
+\(v_{|V|-1}\), and the assumption that \(t\) is the last entry of \(V\)
+identifies \(v_{|V|-1}\) with \(t\).
+
+Every listed path has carrier contained in \(S\), directly by the way it was
+chosen.  Finally, if two consecutive chosen paths have indices \(i\) and
+\(i+1\), then the target of the \(i\)-th path is \(v_{i+1}\), while the source
+of the next path is also \(v_{i+1}\).  Thus consecutive paths in the list have
+matching endpoints.  This is the required ordered finite chain of safe
+polygonal paths.
+\end{proof}
