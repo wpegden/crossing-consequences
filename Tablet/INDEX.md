@@ -210,6 +210,7 @@
 | OneEdgeOldComponentBookkeeping | helper | proof | closed | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ConnectedSubsetContainedInUniqueComplementComponent |
 | OneEdgeRawLocalFiniteCover | helper | proof | closed | - | - | ComplementComponentAbsorbsConnectedSubset |
 | OpenConnectedComponentPolygonallyConnected | lemma | proof | closed | - | - | ComplementComponent, ComponentSegmentInOpenBall, PolygonalPath, PolygonalPathConstant, PolygonalPathExtendSegment, PolygonalPathSegment, PolygonallyPathConnected |
+| OrdinaryDrawingAuxiliaryBendPointAvoidance | helper | proof | closed | - | Auxiliary bend point avoiding finite forbidden lines | FinitePointLineAvoidance |
 | OrdinaryDrawingImage | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingImageCompact | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryDrawingImageComplementOpen | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PolygonalArc |
@@ -218,7 +219,7 @@
 | OrdinaryDrawingImageWithoutEdge | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | helper | proof | closed | - | - | OrdinaryPolygonalDrawing, SegmentSameRayInitialSubsegment |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
-| OrdinaryPolygonalDrawingNonempty | lemma | proof | open | - | Existence of ordinary polygonal drawings | OrdinaryPolygonalDrawing, TwoSegmentPolygonalArc |
+| OrdinaryPolygonalDrawingNonempty | lemma | proof | open | - | Existence of ordinary polygonal drawings | OrdinaryDrawingAuxiliaryBendPointAvoidance, OrdinaryPolygonalDrawing, TwoSegmentPolygonalArc |
 | PendantArcComplementConnected | lemma | proof | closed | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSetWithVertices, PolygonallyPathConnected |
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarClockwiseTwoRayEndpointConesInSector, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
 | PlanarClockwiseTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
@@ -512,4 +513,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 508 nodes | **Closed:** 489 | **Open:** 19
+**Total:** 509 nodes | **Closed:** 490 | **Open:** 19

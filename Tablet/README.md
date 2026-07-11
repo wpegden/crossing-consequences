@@ -212,6 +212,7 @@
 | OneEdgeOldComponentBookkeeping | proof | - | closed |
 | OneEdgeRawLocalFiniteCover | proof | - | closed |
 | OpenConnectedComponentPolygonallyConnected | proof | - | closed |
+| OrdinaryDrawingAuxiliaryBendPointAvoidance | proof | Auxiliary bend point avoiding finite forbidden lines | closed |
 | OrdinaryDrawingImage | definition | - | closed |
 | OrdinaryDrawingImageCompact | proof | - | closed |
 | OrdinaryDrawingImageComplementOpen | proof | - | closed |
@@ -513,4 +514,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 489/508 closed
+**Summary:** 490/509 closed

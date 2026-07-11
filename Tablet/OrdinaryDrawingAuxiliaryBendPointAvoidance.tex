@@ -1,0 +1,55 @@
+\begin{helper}[Auxiliary bend point avoiding finite forbidden lines]
+Let \(a,b\in\mathbb R^2\) be distinct.  Let \(P\) be a finite set of points,
+let \(\mathcal S\) be a finite set of ordered nondegenerate segments
+\((s_1,s_2)\), and let \(\mathcal L\) be a finite set of affine lines in
+\(\mathbb R^2\).  Then there is a point \(z\in\mathbb R^2\) such that
+\[
+  z\notin P,\qquad z\notin L\text{ for every }L\in\mathcal L,
+\]
+and, for every \((s_1,s_2)\in\mathcal S\), the point \(z\) lies on none of the
+three affine lines
+\[
+  \operatorname{aff}\{s_1,s_2\},\qquad
+  \operatorname{aff}\{a,a+(s_2-s_1)\},\qquad
+  \operatorname{aff}\{b,b+(s_2-s_1)\}.
+\]
+Moreover \(a\ne z\), and there is no scalar \(c\in\mathbb R\) with
+\[
+  b-a=c(z-a).
+\]
+\end{helper}
+\begin{proof}
+Form a finite family of affine lines as follows.  Start with the line
+\(\operatorname{aff}\{a,b\}\).  Add every line in \(\mathcal L\).  For each
+ordered segment \((s_1,s_2)\in\mathcal S\), add its supporting line
+\(\operatorname{aff}\{s_1,s_2\}\), the line through \(a\) parallel to it,
+\(\operatorname{aff}\{a,a+(s_2-s_1)\}\), and the line through \(b\) parallel to
+it, \(\operatorname{aff}\{b,b+(s_2-s_1)\}\).  This is a finite family because
+\(\mathcal S\) and \(\mathcal L\) are finite.
+
+Each listed affine subspace is a genuine line.  The line
+\(\operatorname{aff}\{a,b\}\) is one-dimensional because \(a\ne b\).  The
+members of \(\mathcal L\) are assumed to be nonempty one-dimensional affine
+subspaces.  If \((s_1,s_2)\in\mathcal S\), then \(s_1\ne s_2\), so
+\(\operatorname{aff}\{s_1,s_2\}\) is one-dimensional.  The vector
+\(s_2-s_1\) is nonzero, so \(a\ne a+(s_2-s_1)\) and \(b\ne b+(s_2-s_1)\);
+hence the two parallel lines through \(a\) and \(b\) are also
+one-dimensional.
+
+Apply \(\noderef{FinitePointLineAvoidance}\) to the whole plane, to the finite
+point set \(P\), and to this finite family of affine lines.  We obtain
+\(z\in\mathbb R^2\) avoiding \(P\) and every line in the family.  The stated
+avoidance of \(\mathcal L\), of all supporting lines, and of all endpoint
+parallel lines is exactly part of this choice.
+
+Because \(a\in\operatorname{aff}\{a,b\}\) and \(z\) avoids
+\(\operatorname{aff}\{a,b\}\), we have \(a\ne z\).  Finally suppose, toward a
+contradiction, that \(b-a=c(z-a)\) for some \(c\in\mathbb R\).  Since
+\(a\ne b\), this scalar \(c\) is nonzero.  Then
+\[
+  z-a=c^{-1}(b-a),
+\]
+so \(z=a+c^{-1}(b-a)\), a point on the affine line
+\(\operatorname{aff}\{a,b\}\).  This contradicts the construction of \(z\).
+Therefore no such scalar \(c\) exists.
+\end{proof}
