@@ -42,7 +42,7 @@
 | ComplementComponentNearestPointContactApproach | proof | - | closed |
 | ComplementComponentsFiniteHitFamily | proof | - | closed |
 | ComponentSegmentInOpenBall | proof | - | closed |
-| ConnectedEulerFormula | proof | - | open |
+| ConnectedEulerFormula | proof | - | closed |
 | ConnectedGraphVertexIncidentDart | proof | - | closed |
 | ConnectedPlanarEdgeBound | proof | - | open |
 | ConnectedSubsetContainedInUniqueComplementComponent | proof | - | closed |
@@ -500,4 +500,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 471/495 closed
+**Summary:** 472/495 closed

@@ -40,7 +40,7 @@
 | ComplementComponentNearestPointContactApproach | lemma | proof | closed | - | - | ComplementComponent |
 | ComplementComponentsFiniteHitFamily | helper | proof | closed | - | - | ComplementComponentAbsorbsConnectedSubset |
 | ComponentSegmentInOpenBall | helper | proof | closed | - | - | ComplementComponent |
-| ConnectedEulerFormula | lemma | proof | open | - | - | DeleteNonbridgeMergesFaces, PlaneFaceData, PlaneTreeOneFace |
+| ConnectedEulerFormula | lemma | proof | closed | - | - | DeleteNonbridgeMergesFaces, PlaneFaceData, PlaneTreeOneFace |
 | ConnectedGraphVertexIncidentDart | lemma | proof | closed | - | - | Preamble |
 | ConnectedPlanarEdgeBound | lemma | proof | open | - | - | ConnectedEulerFormula, FaceDegreeLowerBound, PlaneFaceData, PlaneFaceDataExists, SumFaceDegrees |
 | ConnectedSubsetContainedInUniqueComplementComponent | lemma | proof | closed | - | - | ComplementComponent |
@@ -499,4 +499,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 495 nodes | **Closed:** 471 | **Open:** 24
+**Total:** 495 nodes | **Closed:** 472 | **Open:** 23
