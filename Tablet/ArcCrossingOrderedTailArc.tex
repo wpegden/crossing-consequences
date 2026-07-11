@@ -1,0 +1,101 @@
+\begin{helper}[Ordered tail arc from the first crossing cut]
+Let \(K\subseteq\mathbb R^2\), let \(\delta\) be a polygonal arc, and let
+\(\alpha\) be a polygonal path.  Let \(j\) be a listed segment index of
+\(\delta\), and let
+\[
+  c\in(\delta_j,\delta_{j+1}).
+\]
+Assume \(c\notin|\alpha|\).  Assume every listed segment of \(\delta\) with
+index \(i<j\) is disjoint from \(|\alpha|\), and assume the prefix
+\([\delta_j,c]\) is disjoint from \(|\alpha|\).  Assume every listed vertex of
+\(\delta\) avoids \(|\alpha|\), and assume
+\[
+  |\delta|\cap K=\{\delta.source\}.
+\]
+Then there is a polygonal arc \(\tau\) whose vertex list is
+\[
+  c,\delta_{j+1},\delta_{j+2},\ldots,\delta_{\mathrm{last}},
+\]
+such that \(\tau.source=c\), \(\tau.target=\delta.target\),
+\(|\tau|\subseteq|\delta|\), every point of
+\(|\alpha|\cap|\delta|\) lies in \(\tau.relativeInterior\), and
+\(|\tau|\cap K=\varnothing\).
+\end{helper}
+\begin{proof}
+Define the candidate vertex list \(V\) to be
+\[
+  V=c :: \operatorname{drop}(j+1,\delta.vertices).
+\]
+Because \(j+1<\delta.vertices.length\), the dropped list contains
+\(\delta_{j+1}\) and still ends at \(\delta.target\).  Hence \(V\) has length
+at least two, has head \(c\), and has last element \(\delta.target\).
+
+We first verify that \(V\) is the vertex list of a polygonal arc.  The point
+\(c\) is not equal to either endpoint of the listed segment
+\([\delta_j,\delta_{j+1}]\), since \(c\) lies in its open segment.  Also \(c\)
+is not any later listed vertex: for \(\delta_{j+1}\) this is the preceding
+endpoint inequality, and for any later vertex this follows from the
+nonincident-vertex avoidance field in \(\noderef{PolygonalArc}\), because that
+later vertex cannot lie in the open segment
+\((\delta_j,\delta_{j+1})\).  The remaining vertices are a tail of the nodup
+list \(\delta.vertices\).  Thus \(V\) is nodup.
+
+The segment-intersection law for \(V\) is inherited from \(\delta\).  The first
+new segment \([c,\delta_{j+1}]\) is contained in
+\([\delta_j,\delta_{j+1}]\).  Its intersection with the next tail segment is
+therefore exactly \(\{\delta_{j+1}\}\), and its intersection with any later
+tail segment is empty, by the corresponding intersection field of
+\(\noderef{PolygonalArc}\) for \(\delta\).  Intersections between two positive
+indices in \(V\) are exactly the intersections between the shifted segments
+\([\delta_{j+i},\delta_{j+i+1}]\) of \(\delta\).  Hence adjacent shifted
+segments meet only at their common vertex and nonadjacent shifted segments are
+disjoint.  Since \(V\) is nodup and has this segment-intersection law, a
+standard endpoint argument shows that no nonincident vertex of \(V\) lies in
+the open interior of a listed segment of \(V\): otherwise that vertex, together
+with one of its incident segments, would contradict either the adjacent
+singleton intersection or the nonadjacent empty intersection just proved.
+Thus \(V\), with carrier the union of its listed segments and relative
+interior equal to the carrier minus its two endpoints, is a polygonal arc
+\(\tau\).
+
+The first segment of \(\tau\) is contained in the original segment
+\([\delta_j,\delta_{j+1}]\), and every later segment of \(\tau\) is one of the
+listed segments of \(\delta\).  Therefore \(|\tau|\subseteq|\delta|\).
+
+Let \(p\in|\alpha|\cap|\delta|\).  Choose a listed segment
+\([\delta_m,\delta_{m+1}]\) of \(\delta\) containing \(p\).  If \(m<j\), this
+contradicts the assumed disjointness of all earlier segments from
+\(|\alpha|\).  If \(m=j\), then \(p\) is not either endpoint of that segment,
+because every listed vertex of \(\delta\) avoids \(|\alpha|\); hence
+\(p\in(\delta_j,\delta_{j+1})\).  The point \(c\) lies on the same straight
+segment, so the open segment \((\delta_j,\delta_{j+1})\) is split by \(c\)
+into the part before \(c\), the point \(c\), and the part after \(c\).  The
+point \(p\) is not \(c\), since \(c\notin|\alpha|\), and \(p\) is not in
+\([\delta_j,c]\), since that prefix is disjoint from \(|\alpha|\).  Thus
+\(p\in(c,\delta_{j+1})\), which is the open first segment of \(\tau\).  If
+\(m>j\), set \(n=m-j\); then \(n>0\), and the \(n\)-th listed segment of
+\(\tau\) is exactly \([\delta_m,\delta_{m+1}]\).  Again \(p\) is not either
+endpoint because vertices of \(\delta\) avoid \(|\alpha|\), so \(p\) lies in
+the open \(n\)-th segment of \(\tau\).  In both cases
+\(\noderef{PolygonalArcOpenSegmentSubsetRelativeInterior}\) puts \(p\) in
+\(\tau.relativeInterior\).
+
+Finally, since \(|\tau|\subseteq|\delta|\) and
+\(|\delta|\cap K=\{\delta.source\}\), any point of \(|\tau|\cap K\) would have
+to be \(\delta.source\).  But \(\delta.source\notin|\tau|\).  Indeed, the
+source of a polygonal arc can lie only on its first listed segment, by the
+same nonincident-vertex argument from \(\noderef{PolygonalArc}\).  If
+\(\delta.source\) lay on the first segment \([c,\delta_{j+1}]\), then it would
+also lie on \([\delta_j,\delta_{j+1}]\), forcing \(j=0\).  In that case
+\(c\in(\delta.source,\delta_1)\), and the simultaneous containments
+\[
+  c\in[\delta.source,\delta_1],
+  \qquad
+  \delta.source\in[c,\delta_1]
+\]
+would force
+\(\operatorname{dist}(\delta.source,c)=0\) by additivity of distance along a
+line segment, contradicting \(c\ne\delta.source\).  On every later segment of
+\(\tau\), the corresponding shifted segment of \(\delta\) has positive index,
+so it cannot contain \(\delta.source\).  Hence \(|\tau|\cap K=\varnothing\).
+\end{proof}

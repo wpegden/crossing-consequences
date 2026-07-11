@@ -1,6 +1,7 @@
 import Tablet.ArcCrossingAttachmentClearance
 import Tablet.ArcCrossingFirstSegmentPrefixPoint
 import Tablet.ArcCrossingFirstSegmentIndex
+import Tablet.ArcCrossingOrderedTailArc
 import Tablet.ArcCrossingOrientedCrossingData
 import Tablet.ComplementComponent
 import Tablet.FinitePolygonalSet
@@ -130,4 +131,8 @@ lemma ArcCrossingBypassRegionData
     rw [Set.disjoint_left]
     intro z hzprefix hzα
     exact (hprefix_subset hzprefix).2 hzα
+  obtain ⟨τ, hτvertices, hτsource, hτtarget, hτcarrier_subset,
+      hcrossings_tail, hτKdisjoint⟩ :=
+    ArcCrossingOrderedTailArc K δ α j₀ c hj₀ hcOpenδ hc_notα
+      hbeforeFirstSegment_disjoint hprefix_disjoint hδverticesAvoid hδK
   sorry
