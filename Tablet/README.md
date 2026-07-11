@@ -16,6 +16,7 @@
 | ArcCrossingOrderedTailArc | proof | Ordered tail arc from the first crossing cut | closed |
 | ArcCrossingOrientedCrossingData | proof | Orienting the pendant crossing data | closed |
 | ArcCrossingTailSourcePrefixData | proof | Source-prefix avoidance data for the ordered tail | closed |
+| ArcCrossingTerminalSlitDiskData | proof | Terminal slit disk for a bypass tail | closed |
 | BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
 | BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
 | CircleLineNoThreePoints | proof | A line contains at most two points of one circle | closed |
@@ -479,4 +480,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 446/474 closed
+**Summary:** 447/475 closed

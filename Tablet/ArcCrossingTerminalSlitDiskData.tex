@@ -1,0 +1,79 @@
+\begin{helper}[Terminal slit disk for a bypass tail]
+Let \(K\subseteq\mathbb R^2\), let \(\delta\) be the oriented pendant arc,
+and let \(\tau\) be the tail obtained by inserting \(c\) on the \(j\)-th
+segment of \(\delta\) and then keeping the vertices from \(c\) to the free
+endpoint.  Suppose \(\tau.target=\delta.target\).  Suppose
+\(\tau\) has endpoint-isolating radii \(r_0,r_1\), and suppose there is a
+positive number \(\eta\) such that every point of
+\[
+  K\cup\bigl(\operatorname{ArcCrossingEarlierPrefix}(\delta,j)
+      \cup[\delta_j,d]\bigr)
+\]
+has distance at least \(\eta\) from every point of \(|\tau|\).
+Then there are positive numbers \(\rho,r_T,K_1\), with \(r_T<r_1\), such
+that, if \(b=\tau.target\), \(b^-\) is the previous vertex of \(\tau\), and
+\[
+  D^*=
+  B(b,\rho)\setminus
+    \bigl(\{b+t(b^- - b):t>0\}\cup\{b\}\bigr),
+\]
+then \(D^*\subseteq\mathbb R^2\setminus(K\cup|\delta|)\), \(D^*\) is open
+and connected, \(\tau\) is still endpoint-isolated with target radius
+\(r_T\), and both terminal side cones
+\[
+  \operatorname{PolygonalArcTerminalEndpointLeftCone}(\tau,r_T,K_1)
+  \quad\text{and}\quad
+  \operatorname{PolygonalArcInitialEndpointLeftCone}
+    (\operatorname{PolygonalArcReverse}(\tau),r_T,K_1)
+\]
+are contained in \(D^*\).
+\end{helper}
+\begin{proof}
+By \(\noderef{PolygonalArcTargetEndpointRayCover}\), the target endpoint
+ray-cover for \(\delta\) gives a radius \(R_\delta>0\) such that every point
+of \(B(\delta.target,R_\delta)\cap|\delta|\) lies on the incoming positive
+ray at \(\delta.target\).  Choose
+\(\rho>0\) smaller than both \(R_\delta\) and \(\eta\).  Since
+\(\tau.target=\delta.target\), the ball \(B(\tau.target,\rho)\) is disjoint
+from \(K\): if \(x\in K\) were in this ball, the assumed \(\eta\)-separation,
+applied to the target point of \(\tau\), would give
+\(\eta\le \operatorname{dist}(x,\tau.target)<\rho<\eta\).
+
+The terminal ray of \(\tau\) is the same positive ray as the terminal ray of
+\(\delta\).  If the tail starts before the last segment, the previous listed
+vertex is literally the same for both arcs.  If the tail starts on the last
+segment, then \(c\) lies in the open segment from the previous vertex of
+\(\delta\) to \(\delta.target\), so the vectors from the target to that
+previous vertex and from the target to \(c\) are positive scalar multiples of
+one another.  Thus the target ray-cover for \(\delta\) says that every point
+of \(B(\tau.target,\rho)\cap|\delta|\) lies either at \(\tau.target\) or on
+the deleted positive incoming ray of \(\tau\).  Hence deleting that ray and
+the endpoint gives \(D^*\subseteq\mathbb R^2\setminus(K\cup|\delta|)\).
+
+The vector \(b^- - b\) is nonzero because the target endpoint-isolation
+inequality in \(\noderef{PolygonalArcEndpointIsolation}\) gives
+\[
+  0<r_1<
+  \operatorname{dist}(\tau.target,b^-).
+\]
+Apply \(\noderef{PlanarSlitDiskEndpointConesAvoidRay}\) with center \(b\),
+base vector \(b^- - b\), and radius \(\rho\).  This proves that \(D^*\) is
+open and connected and gives positive cone parameters \(r,K\) for the two
+model half-cones in the terminal chart.
+
+Choose \(r_T>0\) smaller than both \(r_1\) and this slit-disk radius \(r\),
+and set \(K_1=K\).  Shrinking only the target radius preserves the
+endpoint-isolation fields: positivity is preserved, the target length
+inequality follows from \(r_T\le r_1\), the two closed endpoint balls remain
+disjoint by monotonicity of closed balls, and the carrier-in-terminal-segment
+condition follows by applying the old condition to the larger closed ball.
+Finally, the definitions \(\noderef{PolygonalArcTerminalEndpointLeftCone}\),
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\), and
+\(\noderef{PolygonalArcReverse}\) identify
+\(\operatorname{PolygonalArcTerminalEndpointLeftCone}\) and
+\(\operatorname{PolygonalArcInitialEndpointLeftCone}(\operatorname{PolygonalArcReverse}(\tau),-,-)\)
+are exactly the negative and positive terminal half-cones in the chart
+\(b+x(b^- - b)+y\operatorname{rot}_{90}(b^- - b)\).  Since
+\(r_T\le r\), both smaller cones are contained in the corresponding cones
+given by the slit-disk lemma, and therefore both lie in \(D^*\).
+\end{proof}

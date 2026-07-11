@@ -4,6 +4,7 @@ import Tablet.ArcCrossingFirstSegmentIndex
 import Tablet.ArcCrossingOrderedTailArc
 import Tablet.ArcCrossingOrientedCrossingData
 import Tablet.ArcCrossingTailSourcePrefixData
+import Tablet.ArcCrossingTerminalSlitDiskData
 import Tablet.ComplementComponent
 import Tablet.FinitePolygonalSet
 import Tablet.OpenConnectedComponentPolygonallyConnected
@@ -141,4 +142,9 @@ lemma ArcCrossingBypassRegionData
       hfarPrefixDisjointTail, hηpos, hηsep⟩ :=
     ArcCrossingTailSourcePrefixData K δ τ j₀ c hK hj₀ hcOpenδ hτvertices
       hτKdisjoint
+  obtain ⟨ρT, rT, K₁, hρTpos, hrTpos, hrTlt, hK₁pos, hDstar_subset,
+      hDstar_open, hDstar_connected, hτEndpointIsolationT,
+      hterminalLeftCone_Dstar, hterminalRightCone_Dstar⟩ :=
+    ArcCrossingTerminalSlitDiskData K δ τ j₀ c d r₀ r₁ η hj₀ hcOpenδ
+      hτvertices hτtarget hτEndpointIsolation hηpos hηsep
   sorry
