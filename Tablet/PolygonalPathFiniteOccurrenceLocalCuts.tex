@@ -1,0 +1,58 @@
+\begin{helper}[Local windows for finite occurrences on a polygonal path]
+Let \(\alpha\) be a polygonal path, let \(F\subseteq\mathbb R^2\), and let
+\(U\subseteq\mathbb R^2\) be open.  Suppose \(|\alpha|\cap F\) is finite,
+every occurrence point \(x\in(\alpha_i,\alpha_{i+1})\cap F\) lies in \(U\),
+and no listed vertex of \(\alpha\) lies in \(F\).  Then there are total
+functions \(u^-_{i,x}\) and \(u^+_{i,x}\) such that, whenever
+\(x\in(\alpha_i,\alpha_{i+1})\cap F\), the point \(u^-_{i,x}\) lies in
+\((\alpha_i,x)\), the point \(u^+_{i,x}\) lies in
+\((x,\alpha_{i+1})\), both cut points lie in \(U\setminus F\), and
+\[
+  [u^-_{i,x},u^+_{i,x}]\cap F=\{x\}.
+\]
+Moreover every point of a closed segment
+\([\alpha_i,\alpha_{i+1}]\cap F\) is covered by the window chosen for an
+open-segment occurrence on that same segment.
+\end{helper}
+\begin{proof}
+Fix a segment \([\alpha_i,\alpha_{i+1}]\) and an occurrence
+\(x\in(\alpha_i,\alpha_{i+1})\cap F\).  The endpoint vertices
+\(\alpha_i,\alpha_{i+1}\) are not in \(F\), so they are distinct from \(x\);
+in particular the affine parametrization
+\[
+  f(t)=(1-t)\alpha_i+t\alpha_{i+1}
+\]
+is injective on the line.  Write \(x=f(t_x)\) with \(0<t_x<1\).  By
+\(\noderef{PolygonalPath}\), every point of the segment lies in
+\(|\alpha|\), so the relevant forbidden parameters form a finite set:
+the preimage under \(f\) of the finite set \(|\alpha|\cap F\).
+
+Because \(U\) is open and \(x\in U\), choose a ball about \(x\) contained in
+\(U\).  Choose \(\varepsilon>0\) smaller than \(t_x\), smaller than
+\(1-t_x\), small enough that \(\operatorname{dist}(f(s),x)\) is inside this
+ball whenever \(|s-t_x|\le\varepsilon\), and smaller than the distance from
+\(t_x\) to every other forbidden parameter.  This is possible because only
+finitely many forbidden parameters are involved.  Put
+\[
+  u^-_{i,x}=f(t_x-\varepsilon),\qquad
+  u^+_{i,x}=f(t_x+\varepsilon).
+\]
+Then \(u^-_{i,x}\in(\alpha_i,x)\) and
+\(u^+_{i,x}\in(x,\alpha_{i+1})\).  The ball choice puts both cut points in
+\(U\).  The endpoint parameters \(t_x-\varepsilon\) and
+\(t_x+\varepsilon\) are not forbidden, so the cut points are not in \(F\).
+Any point of the segment \([u^-_{i,x},u^+_{i,x}]\) has parameter between
+\(t_x-\varepsilon\) and \(t_x+\varepsilon\).  If it lies in \(F\), then its
+parameter is one of the forbidden parameters; the choice of \(\varepsilon\)
+forces that parameter to be \(t_x\), hence the point is \(x\).  Conversely
+\(x\) lies on the segment between the two cut points.  Thus
+\([u^-_{i,x},u^+_{i,x}]\cap F=\{x\}\).
+
+For triples \((i,x)\) that are not actual open-segment occurrences, define
+the total functions arbitrarily.  The asserted properties are required only
+for actual occurrences, so the preceding construction proves them.  Finally,
+if \(y\in[\alpha_i,\alpha_{i+1}]\cap F\), then \(y\) is not an endpoint of
+the segment because no listed vertex of \(\alpha\) lies in \(F\).  Hence
+\(y\in(\alpha_i,\alpha_{i+1})\), and the window chosen for the occurrence
+\(x=y\) contains \(y\) by the previous paragraph.
+\end{proof}

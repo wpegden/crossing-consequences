@@ -28,6 +28,7 @@ import Tablet.PolygonalArcInitialEndpointLeftCone
 import Tablet.PolygonalArcReverse
 import Tablet.PolygonalArcSideStripAssembly
 import Tablet.PolygonalArcTerminalEndpointLeftCone
+import Tablet.PolygonalPathFiniteOccurrenceLocalCuts
 import Tablet.PolygonalPathInGeneralPosition
 import Tablet.PolygonallyPathConnected
 import Tablet.PolygonalSideStrips
@@ -330,4 +331,68 @@ lemma ArcCrossingBypassRegionData
       hterminalRightCone_Dstar'
   have hW_subset : W ⊆ (K ∪ γ.carrier)ᶜ := by
     simpa [hδcarrier] using hW_subset_delta
+  have hXfiniteγ : Set.Finite (α.carrier ∩ γ.carrier) := by
+    simpa [hδcarrier] using hXfiniteδ
+  have hαverticesAvoidγ :
+      ∀ v : EuclideanSpace ℝ (Fin 2), v ∈ α.vertices → v ∉ γ.carrier := by
+    intro v hv hvγ
+    exact (hgp.1 v hv) (by simpa [hΓcarrier] using hvγ)
+  have hoccurrence_in_collar :
+      ∀ (i : ℕ) (hi : i + 1 < α.vertices.length)
+          (x : EuclideanSpace ℝ (Fin 2)),
+        x ∈ openSegment ℝ α.vertices[i] α.vertices[i + 1] →
+          x ∈ γ.carrier → x ∈ S.collar := by
+    intro i hi x hxOpen hxγ
+    have hxSeg : x ∈ segment ℝ α.vertices[i] α.vertices[i + 1] :=
+      openSegment_subset_segment ℝ α.vertices[i] α.vertices[i + 1] hxOpen
+    have hxα : x ∈ α.carrier := by
+      rw [α.carrier_eq]
+      right
+      exact ⟨i, hi, hxSeg⟩
+    have hxδ : x ∈ δ.carrier := by
+      simpa [hδcarrier] using hxγ
+    exact hτ_relativeInterior_subset_collar (hcrossings_tail ⟨hxα, hxδ⟩)
+  obtain ⟨cutBefore, cutAfter, hlocalCuts, hcover⟩ :=
+    PolygonalPathFiniteOccurrenceLocalCuts α γ.carrier S.collar hXfiniteγ
+      hS_collar_open hoccurrence_in_collar hαverticesAvoidγ
+  have hcollar_not_gamma_subset_W :
+      ∀ ⦃z : EuclideanSpace ℝ (Fin 2)⦄,
+        z ∈ S.collar → z ∉ γ.carrier → z ∈ W := by
+    intro z hzCollar hzNotγ
+    have hzNotRel : z ∉ τ.relativeInterior := by
+      intro hzRel
+      have hzτcarrier : z ∈ τ.carrier := by
+        have hzRel' :
+            z ∈ τ.carrier \ ({τ.source, τ.target} :
+              Set (EuclideanSpace ℝ (Fin 2))) := by
+          simpa [τ.relativeInterior_eq] using hzRel
+        exact hzRel'.1
+      have hzδ : z ∈ δ.carrier := hτcarrier_subset hzτcarrier
+      exact hzNotγ (by simpa [hδcarrier] using hzδ)
+    have hzSide : z ∈ S.leftStrip ∪ S.rightStrip := by
+      have hzDiff : z ∈ S.collar \ τ.relativeInterior := ⟨hzCollar, hzNotRel⟩
+      simpa [hS_collar_without_tail] using hzDiff
+    rcases hzSide with hzLeft | hzRight
+    · exact hleft_subset_W hzLeft
+    · exact hright_subset_W hzRight
+  have hcut :
+      ∀ (i : ℕ) (hi : i + 1 < α.vertices.length)
+          (x : EuclideanSpace ℝ (Fin 2)),
+        x ∈ openSegment ℝ α.vertices[i] α.vertices[i + 1] →
+          x ∈ γ.carrier →
+            cutBefore i hi x ∈ openSegment ℝ α.vertices[i] x ∧
+              cutAfter i hi x ∈ openSegment ℝ x α.vertices[i + 1] ∧
+                cutBefore i hi x ∈ W ∧
+                  cutAfter i hi x ∈ W ∧
+                    segment ℝ (cutBefore i hi x) (cutAfter i hi x) ∩
+                        γ.carrier =
+                      {x} := by
+    intro i hi x hxOpen hxγ
+    rcases hlocalCuts i hi x hxOpen hxγ with
+      ⟨hbefore, hafter, hbeforeUF, hafterUF, hseg⟩
+    exact ⟨hbefore, hafter,
+      hcollar_not_gamma_subset_W hbeforeUF.1 hbeforeUF.2,
+      hcollar_not_gamma_subset_W hafterUF.1 hafterUF.2, hseg⟩
+  refine ⟨W, cutBefore, cutAfter, hW_subset, hW_path, hcut, ?_, hcover⟩
+  intro i hi x y hxOpen hyOpen hxγ hyγ hxy
   sorry

@@ -344,6 +344,7 @@
 | PolygonalPathCarrierConnected | proof | - | closed |
 | PolygonalPathConstant | proof | - | closed |
 | PolygonalPathExtendSegment | proof | - | closed |
+| PolygonalPathFiniteOccurrenceLocalCuts | proof | Local windows for finite occurrences on a polygonal path | closed |
 | PolygonalPathInGeneralPosition | definition | - | closed |
 | PolygonalPathIntersectionMultiplicity | definition | - | closed |
 | PolygonalPathMultiplicityCyclicPresentation | proof | - | closed |
@@ -482,4 +483,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 449/477 closed
+**Summary:** 450/478 closed
