@@ -1,0 +1,24 @@
+\begin{helper}[Attainment of the infimum of a nonempty natural range]
+Let \(\alpha\) be a nonempty type and let \(f:\alpha\to\mathbb N\).  Then
+there is an element \(a\in\alpha\) such that
+\[
+  f(a)=\inf f(\alpha),
+\]
+where the infimum is taken in \(\mathbb N\).  Moreover, for every
+\(b\in\alpha\),
+\[
+  \inf f(\alpha)\le f(b).
+\]
+\end{helper}
+\begin{proof}
+Set \(S=f(\alpha)\subseteq\mathbb N\).  Since \(\alpha\) is nonempty, choose
+some \(a_{0}\in\alpha\); then \(f(a_{0})\in S\), so \(S\) is nonempty.
+The well-ordering principle for the natural numbers gives a least element
+\(m\) of \(S\).  Because \(m\in S\), there is some \(a\in\alpha\) with
+\(f(a)=m\).  Since \(m\) is the least element of \(S\), every element of
+\(S\) is at least \(m\).  In particular, for every \(b\in\alpha\), the value
+\(f(b)\) lies in \(S\), hence \(m\le f(b)\).  Finally, the infimum of a
+nonempty subset of \(\mathbb N\) is its least element, so
+\(m=\inf S=\inf f(\alpha)\).  The chosen \(a\) therefore satisfies the two
+required conclusions.
+\end{proof}

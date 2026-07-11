@@ -48,7 +48,7 @@
 | CrossingInjectionIntoBranchPairs | helper | proof | closed | - | Counting crossings by injected branch pairs | GeometricArcDrawing |
 | CrossingLemma | theorem | proof | open | - | - | CrossingNumberAttained, InducedSubdrawingBridge, LinearCrossingInequality, NoAdjacentMinimalDrawing |
 | CrossingNumber | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
-| CrossingNumberAttained | lemma | proof | open | - | Attainment of the ordinary crossing number | CrossingNumber, OrdinaryPolygonalDrawing |
+| CrossingNumberAttained | lemma | proof | open | - | Attainment of the ordinary crossing number | CrossingNumber, NatSInfRangeAttained, OrdinaryPolygonalDrawing |
 | CurveLocalSideSeparation | definition | definition | closed | - | - | PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | CyclicCurvePresentation | definition | definition | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | CyclicCurvePresentationIntersectionMultiplicity | definition | definition | closed | - | - | CyclicCurvePresentation, PolygonalPath |
@@ -196,6 +196,7 @@
 | LineIncidences | definition | definition | closed | - | - | IsAffineLine |
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
 | LocalSubdivisionWindowControl | helper | proof | closed | - | - | PolygonalPath |
+| NatSInfRangeAttained | helper | proof | closed | - | Attainment of the infimum of a nonempty natural range | Preamble |
 | NoAdjacentMinimalDrawing | lemma | proof | open | - | - | BigonReroute, CrossingNumber, CrossingNumberAttained, OrdinaryPolygonalDrawing, TerminalSectorAccess |
 | OneEdgeEndpointGermPositiveRayDistinct | helper | proof | closed | - | - | Preamble |
 | OneEdgeEndpointNonincidentFeatureSeparation | helper | proof | closed | - | - | PositiveSeparation |
@@ -509,4 +510,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 505 nodes | **Closed:** 486 | **Open:** 19
+**Total:** 506 nodes | **Closed:** 487 | **Open:** 19

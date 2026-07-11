@@ -1,4 +1,5 @@
 import Tablet.CrossingNumber
+import Tablet.NatSInfRangeAttained
 import Tablet.OrdinaryPolygonalDrawing
 
 open Classical
@@ -12,4 +13,13 @@ lemma CrossingNumberAttained {V : Type*} [Fintype V] (G : SimpleGraph V)
         ∀ D' : OrdinaryPolygonalDrawing G,
           CrossingNumber G ≤ D'.crossingSet.card := by
 -- BODY
-  sorry
+  classical
+  have hnonempty : Nonempty (OrdinaryPolygonalDrawing G) := by
+    -- It remains to formalize the geometric general-position construction
+    -- described in the paired natural-language proof.
+    sorry
+  simpa [CrossingNumber] using
+    (NatSInfRangeAttained
+      (α := OrdinaryPolygonalDrawing G)
+      (fun D : OrdinaryPolygonalDrawing G => D.crossingSet.card)
+      hnonempty)

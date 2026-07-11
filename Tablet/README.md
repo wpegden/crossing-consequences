@@ -198,6 +198,7 @@
 | LineIncidences | definition | - | closed |
 | LinearCrossingInequality | proof | - | open |
 | LocalSubdivisionWindowControl | proof | - | closed |
+| NatSInfRangeAttained | proof | Attainment of the infimum of a nonempty natural range | closed |
 | NoAdjacentMinimalDrawing | proof | - | open |
 | OneEdgeEndpointGermPositiveRayDistinct | proof | - | closed |
 | OneEdgeEndpointNonincidentFeatureSeparation | proof | - | closed |
@@ -510,4 +511,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 486/505 closed
+**Summary:** 487/506 closed
