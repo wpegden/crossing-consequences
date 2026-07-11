@@ -1,0 +1,24 @@
+\begin{lemma}
+Let \(T\) be a finite tree with at least one edge.  Then there are vertices
+\(v,w\) such that \(v\) has degree \(1\), \(w\) is its unique neighbor, and
+the induced graph on \(V(T)\setminus\{v\}\) is again a tree.  Moreover the
+edge \(vw\) is represented by an element of the edge finset of \(T\).
+\end{lemma}
+\begin{proof}
+Since \(T\) has at least one edge, its vertex set is nontrivial: an edge has
+two distinct endpoints.  A standard finite-tree fact says that every
+nontrivial finite tree has a vertex of degree \(1\).  Choose such a vertex
+\(v\).
+
+The degree-one condition is equivalent to existence of a unique neighbor.
+Let \(w\) be that neighbor.  Thus \(T\) has the edge \(vw\), \(v\neq w\), and
+every vertex adjacent to \(v\) is equal to \(w\).  The same adjacency gives an
+element of the edge finset whose unordered endpoint pair is \(vw\).
+
+It remains to identify the graph after deleting the leaf.  The graph induced
+on \(V(T)\setminus\{v\}\) is connected because deleting a degree-one vertex
+from a connected graph leaves the induced complement of that singleton
+connected.  It is acyclic because acyclicity is inherited by induced
+subgraphs.  Since a tree is precisely a connected acyclic graph, the induced
+graph on \(V(T)\setminus\{v\}\) is a tree.
+\end{proof}
