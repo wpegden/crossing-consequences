@@ -42,91 +42,220 @@ a segment of \(\alpha\) with a segment of \(\gamma\); hence each occurrence is
 an isolated transverse interior crossing on a segment of \(\alpha\).
 
 Since \(X\) is finite and nonempty and avoids the attached endpoint \(a\),
-\(\noderef{ArcCrossingAttachmentClearance}\) gives a positive distance from
-\(a\) to all points of \(X\) and a compact tail of \(|\delta|\), away from
-\(a\), which is disjoint from \(K\).  Choose a point \(c\) on the ordered arc
-strictly between \(a\) and the first point of \(X\), avoiding all vertices of
-\(\delta\).  Let \(\tau\) be the tail subarc from \(c\) to \(b\).  We spell out
-the construction of \(\tau\).  If \(c\) lies in the relative interior of the
-listed segment \([\delta_j,\delta_{j+1}]\), insert \(c\) between
-\(\delta_j\) and \(\delta_{j+1}\) and take the finite vertex list
+\(\noderef{ArcCrossingAttachmentClearance}\) gives a positive number
+\(\varepsilon\) such that every point of \(X\) has distance at least
+\(\varepsilon\) from \(a\).  In particular, there is an initial ordered
+subarc of \(\delta\), starting at \(a\), which contains no point of \(X\).
+Because the finitely many points of \(X\) all lie on listed open segments of
+\(\delta\), there is a first crossing in the order from \(a\) to \(b\).  Choose
+a point \(c\) strictly before that first crossing, still after the initial
+empty subarc, and not equal to a listed vertex.  Let \(\tau\) be the tail
+subarc from \(c\) to \(b\).  Concretely, if \(c\) lies in the relative
+interior of the listed segment \([\delta_j,\delta_{j+1}]\), insert \(c\)
+between \(\delta_j\) and \(\delta_{j+1}\) and take the finite vertex list
 \[
   c,\delta_{j+1},\delta_{j+2},\ldots,\delta_{\mathrm{last}}=b.
 \]
 The fields in \(\noderef{PolygonalArc}\) are inherited from the corresponding
 tail of the simple vertex list of \(\delta\): adjacent segment intersections
-are the inherited endpoint intersections, nonadjacent intersections are still
-empty, and the new initial segment is a subsegment of the old segment
+are inherited endpoint intersections, nonadjacent intersections remain empty,
+and the new initial segment is a subsegment of the old segment
 \([\delta_j,\delta_{j+1}]\).  Hence \(\tau\) is a polygonal arc.  Its carrier
-contains all of \(X\), because \(c\) was chosen before the first point of
-\(X\) in the order from \(a\) to \(b\).  It is disjoint from \(K\), since the
-only point of \(|\delta|=|\gamma|\) lying in \(K\) is \(a\), while \(a\notin
-|\tau|\).
+contains \(X\), because \(c\) was chosen before the first point of \(X\) in
+the order from \(a\) to \(b\).  Moreover \(|\tau|\cap K=\varnothing\): the
+carrier of \(\tau\) is contained in \(|\delta|=|\gamma|\), the hypothesis says
+\(|\gamma|\cap K=\{a\}\), and the tail beginning at \(c\ne a\) does not
+contain \(a\).
 
-Compactness of \(K\), compactness of the tail carrier supplied by
-\(\noderef{PolygonalArc}\), and their disjointness give positive clearance;
-when \(K\ne\varnothing\) this is exactly \(\noderef{PositiveSeparation}\), and
-when \(K=\varnothing\) there is no obstacle to avoid.  The part of
-\(|\delta|\) before \(c\) is a finite union of compact subsegments meeting
-\(|\tau|\) only at the artificial endpoint \(c\).  Nonincident pieces have
-positive distance from the relative interior of \(\tau\), and near \(c\) the
-endpoint-taper control from
-\(\noderef{PolygonalArcSideStripsAvoidCompactWithEndpointConeCaps}\) lets the
-collar be chosen inside a cone on the \(\tau\)-side of \(c\).  Thus the collar
-can be chosen disjoint from \(K\) and from the old prefix of \(\delta\), while
-still containing every point of \(X\).
-
-Apply \(\noderef{PolygonalArcCollar}\), in this capped form, to \(\tau\) with
-the compact forbidden data just described.  The resulting side-strip object
-has the fields recorded in \(\noderef{PolygonalSideStrips}\): the left and
-right strips are open, connected, disjoint from the tail carrier, and their
-closures contain the relative interior of \(\tau\).  Around the free endpoint
-\(b\), choose a disk so small that it is disjoint from \(K\), meets
-\(|\gamma|=|\delta|\) only in the final straight germ of \(\tau\), and is
-inside the endpoint scale used for the capped collar.  This is possible
-because \(b\notin K\), \(K\) is closed, and the nonincident pieces of the
-finite polygonal arc have positive distance from \(b\).
-
-Let \(N\) be the union of the shrunken collar and the interior of this free
-endpoint disk, and set
+We next choose the collar of \(\tau\) so that it avoids all of \(K\) and also
+the old prefix of \(\delta\) cut off at the artificial endpoint \(c\).  Choose
+a point \(d\) on the same listed segment of \(\delta\), strictly between \(a\)
+and \(c\) in the local order and so close to \(c\) that the segment from \(d\)
+to \(c\) contains no point of \(X\).  Let \(P_{\mathrm{far}}\) be the compact
+old prefix from \(a\) to \(d\), and let \(P_{\mathrm{near}}\) be the remaining
+open backward germ from \(d\) to \(c\).  The compact set
 \[
-  W=N\setminus|\gamma|.
+  F=K\cup P_{\mathrm{far}}
 \]
-Then \(W\subseteq\mathbb R^2\setminus(K\cup|\gamma|)\).  The two side strips
-of the collar are connected by the fields of \(\noderef{PolygonalSideStrips}\).
-In coordinates in which the final germ of \(\tau\) is the positive ray from
-\(b\), \(\noderef{PlanarSlitDiskEndpointConesAvoidRay}\) says that deleting
-that ray from a small endpoint disk leaves an open connected slit disk and
-that sufficiently narrow endpoint cones on both sides of the ray lie in this
-slit disk.  The capped-collar endpoint control cited above places the terminal
-left and right endpoint wedges inside those two cones.  Hence the slit disk
-meets both side strips and joins them.  Therefore \(W\) is connected and
-open.  Applying the open-component
-polygonal-connectivity result \(\noderef{OpenConnectedComponentPolygonallyConnected}\)
-to the component \(W\) of the open set \(W\) itself gives polygonal path
-connectivity of \(W\).  More explicitly, \(W\) is nonempty because it contains
-points in the side strips near any point of \(X\).  By
-\(\noderef{ComplementComponent}\), \(W\) is a complement component of
-\(W^c\): it is contained in \((W^c)^c=W\), it is connected as just shown, and
-if a connected set \(C\subseteq W\) contains \(W\), then automatically
-\(C\subseteq W\).  Thus the hypotheses of
-\(\noderef{OpenConnectedComponentPolygonallyConnected}\) hold for the open set
-\(W\) and its component \(W\).
+is disjoint from \(|\tau|\).  The \(K\)-part is disjoint by the preceding
+paragraph, and \(P_{\mathrm{far}}\) is disjoint from \(|\tau|\) because the
+simple arc \(\delta\) meets the tail only after \(c\).  By compactness of
+\(F\), compactness of \(|\tau|\) from \(\noderef{PolygonalArc}\), and
+\(\noderef{PositiveSeparation}\), there is positive clearance between
+\(F\) and \(|\tau|\).  The endpoint radius at the source \(c\) is chosen
+smaller than \(\operatorname{dist}(c,d)\).  Thus the only part of the old
+prefix not handled by the compact forbidden set, namely
+\(P_{\mathrm{near}}\), lies in the source endpoint ball and on the negative
+ray opposite the initial direction of \(\tau\).  Therefore, to avoid
+\(P_{\mathrm{near}}\), it is enough that the source part of the eventual
+collar, after deleting \(\tau.relativeInterior\), lie in the positive
+initial-coordinate cone of \(\noderef{PolygonalArcInitialEndpointCone}\), and
+that the collar omit the endpoint \(c\).  The construction below imposes
+exactly these source endpoint conditions.  Since the tail \(\tau\) contains
+every crossing point in \(X\), any collar neighborhood of
+\(\tau.relativeInterior\) will still contain every crossing point in \(X\).
+
+Choose a disk \(B(b,\rho)\) around the free endpoint \(b\) so small that it is
+disjoint from \(K\), disjoint from the old prefix, disjoint from every
+nonincident listed segment of \(\delta\), and meets \(|\tau|\) only in the
+final straight germ.  This is possible because \(b\notin K\), because \(K\)
+is compact and closed, and because a polygonal arc has only finitely many
+nonincident compact listed segments, all disjoint from the endpoint except
+for the final incident segment.  In the terminal chart whose base vector is
+the final incoming direction \(p_{m-1}-b\), apply
+\(\noderef{PlanarSlitDiskEndpointConesAvoidRay}\).  It says that
+\[
+  D^*=B(b,\rho)\setminus
+    \bigl(\{b+t(p_{m-1}-b):t>0\}\cup\{b\}\bigr)
+\]
+is open and connected, and that sufficiently small lower and upper terminal
+half-cones lie in \(D^*\).  By
+\(\noderef{PolygonalArcEndpointIsolationExists}\), \(\tau\) has a target
+endpoint-isolating radius; fix positive target parameters \(r_1,K_1\) with
+\(r_1\) smaller than that target endpoint-isolating radius and with \(r_1,K_1\)
+small enough that the two slit-disk half-cones contain
+\[
+  \operatorname{PolygonalArcTerminalEndpointLeftCone}(\tau,r_1,K_1)
+  \quad\text{and}\quad
+  \operatorname{PolygonalArcInitialEndpointLeftCone}
+    (\operatorname{PolygonalArcReverse}(\tau),r_1,K_1).
+\]
+This containment is a direct comparison of the coordinate inequalities in
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\),
+\(\noderef{PolygonalArcReverse}\), and
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\) with the two half-cones
+given by \(\noderef{PlanarSlitDiskEndpointConesAvoidRay}\).  The choice of
+\(\rho\) also gives
+\[
+  D^*\subseteq\mathbb R^2\setminus(K\cup|\gamma|),
+\]
+because the only part of \(|\gamma|=|\delta|\) in the disk is the deleted
+final germ of \(\tau\) together with \(b\).
+
+Now build a single collar \(S\) carrying both the avoidance and the
+side-specific endpoint data.  Choose endpoint-isolating radii for \(\tau\) and
+decrease them if necessary; decreasing preserves the defining
+endpoint-isolation inequalities and carrier-inclusion fields in
+\(\noderef{PolygonalArcEndpointIsolation}\).  Thus we may assume the source
+radius \(r_0\) is smaller than \(\operatorname{dist}(c,d)\), and the target
+radius is exactly the \(r_1\) fixed above.  Choose the positive scale
+\(\eta\) smaller than the separation between \(F\) and \(|\tau|\), and choose
+any positive source aperture \(K_0\).
+
+Apply \(\noderef{PolygonalArcCollarControlRadiiExistsBelow}\) to \(\tau\) with
+this \(\eta,r_0,r_1\).  It gives control radii whose endpoint radii are below
+\(r_0,r_1\), with all non-source control balls disjoint from
+\(B(c,r_0)\) and all non-target control balls disjoint from \(B(b,r_1)\).
+Next choose middle segments by
+\(\noderef{PolygonalArcCollarMiddleSegmentDataExists}\), middle forbidden
+margins by \(\noderef{PolygonalArcCollarMiddleForbiddenMarginsExists}\), and
+compatible oriented tube data by
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\), with
+initial and terminal cone bounds below \(K_0,K_1\).  The same node also makes
+all non-first tubes disjoint from \(B(c,r_0)\) and all non-last tubes disjoint
+from \(B(b,r_1)\).
+
+With these fixed choices, apply
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\).  It
+produces vertex-local pieces and local side data for the same control radii
+and tubes.  Its source endpoint conclusion places the source vertex collar
+outside \(\tau.relativeInterior\) in the initial endpoint cone, and its target
+conclusions place the target local left side piece in
+\[
+  \operatorname{PolygonalArcTerminalEndpointLeftCone}(\tau,r_1,K_1)
+\]
+and the target local right side piece in
+\[
+  \operatorname{PolygonalArcInitialEndpointLeftCone}
+    (\operatorname{PolygonalArcReverse}(\tau),r_1,K_1).
+\]
+The first-tube part of the source collar has positive initial coordinate by
+the product-coordinate equations and lower-parameter positivity in
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\), with the positive
+quarter-turn orientation recorded by
+\(\noderef{PolygonalArcCollarOrientedSeparatedTubeData}\).  Its transverse
+coordinate satisfies the initial cone inequality by
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\) and the initial
+cone-bound inequality from
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\).  All
+other tubes and non-source vertex collars are disjoint from the source ball by
+the endpoint-disjointness conclusions just cited.  Hence every point of the
+assembled collar inside \(B(c,r_0)\) and outside
+\(\tau.relativeInterior\) lies in the positive initial cone.  Since
+\(P_{\mathrm{near}}\) lies in \(B(c,r_0)\) on the opposite negative ray and
+the endpoint \(c\) is omitted by the endpoint local-side data, this same
+assembled collar is disjoint from \(P_{\mathrm{near}}\).  Since every point of
+the assembled collar is within \(\eta\) of \(|\tau|\), the choice of
+\(\eta\) also makes it disjoint from \(F=K\cup P_{\mathrm{far}}\).  Thus this
+one collar avoids \(K\) and the entire old prefix.
+
+Finally assemble the global side strips from these same data by
+\(\noderef{PolygonalArcSideStripAssembly}\).  It identifies the global left
+strip as the union of all left half-tubes and left local pieces, and the
+global right strip as the analogous union of right half-tubes and right local
+pieces.  The nonemptiness of the incoming left and incoming right attachments
+at the last segment is part of
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\), and the subset fields in
+\(\noderef{PolygonalArcCollarLocalSideData}\) put those attachments inside
+the target local left and right side pieces.  Therefore \(D^*\) meets the
+global left strip in a nonempty terminal left piece and meets the global right
+strip in a nonempty terminal right piece.  The assembled side-strip object has
+the fields recorded in \(\noderef{PolygonalSideStrips}\): the left and right
+strips are open, connected, lie in the collar, are disjoint from \(|\tau|\),
+and their closures contain the relative interior of \(\tau\).
+
+Define
+\[
+  W=S.leftStrip\cup S.rightStrip\cup D^* .
+\]
+The two strips are disjoint from \(|\tau|\) by
+\(\noderef{PolygonalSideStrips}\), and the collar was chosen disjoint from
+\(K\) and from the old prefix of \(\delta\).  Since
+\(|\gamma|=|\tau|\cup\text{(old prefix)}\), the strip part of \(W\) is
+contained in \(\mathbb R^2\setminus(K\cup|\gamma|)\); the same containment for
+\(D^*\) was proved in the preceding paragraph.  Hence
+\[
+  W\subseteq\mathbb R^2\setminus(K\cup|\gamma|).
+\]
+The set \(W\) is open, because the two strips are open by
+\(\noderef{PolygonalSideStrips}\) and \(D^*\) is open by
+\(\noderef{PlanarSlitDiskEndpointConesAvoidRay}\).  It is connected because
+the two strips are connected by \(\noderef{PolygonalSideStrips}\), the slit
+disk \(D^*\) is connected, and \(D^*\) has nonempty intersection with each
+strip through the terminal pieces described above.  It is nonempty for the
+same reason.  Now apply
+\(\noderef{OpenConnectedComponentPolygonallyConnected}\) to the open set
+\(U=W\) and the component \(C=W\).  The component condition is exactly
+\(\noderef{ComplementComponent}\) with \(K=W^c\): \(W\) is nonempty, connected,
+contained in \((W^c)^c=W\), and if a connected set \(C'\subseteq W\) contains
+\(W\), then \(C'=W\).  Thus \(W\) is polygonally path connected.
 
 It remains to choose the occurrence cuts.  Fix a segment
 \([\alpha_i,\alpha_{i+1}]\) of \(\alpha\).  The intersection of this segment
 with \(|\gamma|\) is finite: it is contained in the finite set \(X\).  By the
 general-position conclusions above, every such point lies in the open segment
 \((\alpha_i,\alpha_{i+1})\), is transverse, and is not a point where the two
-straight pieces overlap.  Since \(N\) is an open neighborhood of each such
-crossing point and \(W=N\setminus|\gamma|\), the two sides of the segment
-immediately before and immediately after the crossing contain points of
-\(W\).  Choose \(u^-_{i,x}\) and \(u^+_{i,x}\) on the same segment of
-\(\alpha\), respectively just before and just after \(x\), so close to \(x\)
-that both lie in \(W\), the interval
-\([u^-_{i,x},u^+_{i,x}]\) is contained in \(N\), and that interval meets
-\(|\gamma|\) exactly at \(x\).  The last condition follows from transversality
-and from the absence of overlapping straight pieces.
+straight pieces overlap.  Such a point \(x\) belongs to the relative interior
+of the tail \(\tau\), because \(\tau\) contains all of \(X\) and the endpoints
+and bends of \(\gamma\) are not on \(\alpha\).  Therefore
+\(\noderef{PolygonalSideStrips}\) puts \(x\) in \(S.collar\).  Since
+\(S.collar\) is open, choose a small Euclidean ball around \(x\) contained in
+\(S.collar\).  Shrink it, using isolated transversality from
+\(\noderef{PolygonalPathInGeneralPosition}\), so that the straight segment of
+\(\alpha\) inside this ball meets \(|\gamma|\) only at \(x\).  Points of the
+\(\alpha\)-segment immediately before and after \(x\) are then in
+\(S.collar\) and not in \(|\gamma|\), hence not in
+\(\tau.relativeInterior\).  By the collar decomposition field
+\(\noderef{PolygonalSideStrips}\),
+\[
+  S.collar\setminus\tau.relativeInterior=S.leftStrip\cup S.rightStrip,
+\]
+so those nearby points lie in \(S.leftStrip\cup S.rightStrip\subseteq W\).
+Choose \(u^-_{i,x}\) and \(u^+_{i,x}\) on the same segment of \(\alpha\),
+respectively just before and just after \(x\), inside the chosen ball and so
+close to \(x\) that both lie in \(W\).  The whole interval
+\([u^-_{i,x},u^+_{i,x}]\) is contained in the ball, and by the shrinking just
+made it meets \(|\gamma|\) exactly at \(x\).
 
 There are only finitely many crossings on the fixed segment, so the cut
 intervals can be chosen successively in the linear order along that segment,
