@@ -1,0 +1,49 @@
+\begin{helper}
+Let \(G\) be a finite graph with an ordinary polygonal drawing \(D\) whose
+crossing set is empty, and let \(A\) be plane face data for this drawing.
+Then the dart arcs have the following local geometry.
+
+First, if two darts \(d_1,d_2\) satisfy \(d_1^+=d_2^-\) and are not the two
+orientations of the same edge, then their drawn arc carriers meet exactly in
+the common endpoint:
+\[
+  |A(d_1)|\cap |A(d_2)|=\{D(d_1^+)\}.
+\]
+Second, if the four endpoint vertices of \(d_1\) and \(d_2\) are pairwise
+distinct across the two darts, then the two dart-arc carriers are disjoint.
+\end{helper}
+\begin{proof}
+For each dart \(d\), the carrier of \(A(d)\) is the carrier of the stored
+drawing arc for the underlying edge, and its two endpoints are the placements
+of the two endpoints of \(d\), by the definition of plane face data
+\(\noderef{PlaneFaceData}\).  Since the relative interior of a polygonal arc is
+its carrier with its two endpoints removed, the relative interior of \(A(d)\)
+is therefore the same as the relative interior of the stored drawing arc for
+the underlying edge.
+
+Now take a point \(x\) in the intersection of two dart-arc carriers.  For each
+of the two arcs, either \(x\) lies in its relative interior or \(x\) is one of
+its two endpoints, by \(\noderef{PolygonalArc}\).  If \(x\) lies in both
+relative interiors and the two underlying edges are distinct, this contradicts
+the crossing-free interior-disjointness statement
+\(\noderef{CrossingFreeEdgeInteriorDisjoint}\).  If \(x\) is an endpoint of
+one arc and lies in the relative interior of the other, then \(x\) is the
+placement of a graph vertex lying in the relative interior of a drawn edge,
+contradicting the no-vertex-in-edge-interior field of
+\(\noderef{OrdinaryPolygonalDrawing}\).
+
+Thus any common point of two distinct-edge dart arcs must be an endpoint of
+both.  In the adjacent case \(d_1^+=d_2^-\), the endpoint \(D(d_1^+)\) belongs
+to both carriers, since endpoints of a polygonal arc lie in its carrier
+(\(\noderef{PolygonalArcVertexMemCarrier}\)).  The other endpoint coincidences
+are impossible: equality of the two initial endpoints would force
+\(d_1^-=d_1^+\), equality of the two terminal endpoints would force
+\(d_2^-=d_2^+\), and equality of \(d_1^-\) with \(d_2^+\) would make the two
+undirected edges equal.  Hence the intersection is exactly the singleton
+\(\{D(d_1^+)\}\).
+
+In the endpoint-separated case, the same endpoint/interior analysis shows that
+any common point would have to be an endpoint of both arcs, but each possible
+endpoint equality is ruled out by the four stated vertex inequalities.  Hence
+no common point exists, so the two carriers are disjoint.
+\end{proof}

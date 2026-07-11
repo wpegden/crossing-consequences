@@ -69,7 +69,7 @@
 | DeleteNonbridgePathArcList | helper | proof | closed | - | Ordered arc list from a return path and the deleted edge | OrdinaryDrawingImage, PlaneFaceData |
 | DeleteNonbridgeReturnPathWitness | helper | proof | closed | - | Non-bridge edge has a simple return path after deletion | Preamble |
 | DeleteNonbridgeSideFacesDistinct | helper | proof | closed | - | Non-bridge side faces are distinct | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, DeleteNonbridgeSimpleClosedCurveWitness, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PlaneFaceDataJordanCurveSideStripsSeparated, PolygonalJordanSeparation, PolygonalPathCarrierConnected, PolygonalSideStrips |
-| DeleteNonbridgeSimpleClosedCurveWitness | helper | proof | open | - | Non-bridge edge gives a Jordan curve in the drawing | DeleteNonbridgePathArcList, DeleteNonbridgeReturnPathWitness, OrdinaryDrawingImage, PlaneFaceData, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveOfCyclicArcList |
+| DeleteNonbridgeSimpleClosedCurveWitness | helper | proof | closed | - | Non-bridge edge gives a Jordan curve in the drawing | DeleteNonbridgePathArcList, DeleteNonbridgeReturnPathWitness, OrdinaryDrawingImage, PlaneDartArcLocalGeometry, PlaneFaceData, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveOfCyclicArcList |
 | DeletedEdgeCandidateFaceSetBasic | lemma | proof | closed | - | - | DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | DeletedEdgeCandidateFaceSetMaximal | lemma | proof | closed | - | - | DeletedEdgeCandidateFaceSetBasic, DeletedEdgePathAtomClassification, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen |
 | DeletedEdgeCandidateFacesComplete | lemma | proof | closed | - | - | DeletedEdgeCandidateFaceSetBasic, DeletedEdgeCandidateFaceSetMaximal, DeletedEdgeDrawingImageComplementIdentity, DeletedEdgePathAtomClassification, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen |
@@ -238,6 +238,7 @@
 | PlanarRot90SameSideConesDisjoint | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90ScalarSameSideConesDisjoint |
 | PlanarRot90ScalarSameSideConesDisjoint | helper | proof | closed | - | - | Preamble |
 | PlanarSlitDiskEndpointConesAvoidRay | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90Norm, PlanarRot90Orthogonal |
+| PlaneDartArcLocalGeometry | helper | proof | closed | - | - | CrossingFreeEdgeInteriorDisjoint, PlaneFaceData, PolygonalArcVertexMemCarrier |
 | PlaneDrawingDartArcData | definition | definition | closed | - | - | OrdinaryPolygonalDrawing, PolygonalArcReverse |
 | PlaneDrawingDartArcDataExists | lemma | proof | closed | - | - | OrdinaryPolygonalDrawing, PlaneDrawingDartArcData, PolygonalArc, PolygonalArcReverse |
 | PlaneDrawingDartArcEndpointAwaySeparation | lemma | proof | closed | - | - | OrdinaryDrawingImageWithoutEdge, OrdinaryPolygonalDrawing, PlaneDrawingDartArcData, PlaneDrawingSelectedEdgeAwayFromEndpointCompact, PolygonalArcCarrierCompact, PolygonalArcVertexMemCarrier, PositiveSeparation |
@@ -506,4 +507,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 502 nodes | **Closed:** 478 | **Open:** 24
+**Total:** 503 nodes | **Closed:** 480 | **Open:** 23

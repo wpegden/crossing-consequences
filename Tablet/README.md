@@ -71,7 +71,7 @@
 | DeleteNonbridgePathArcList | proof | Ordered arc list from a return path and the deleted edge | closed |
 | DeleteNonbridgeReturnPathWitness | proof | Non-bridge edge has a simple return path after deletion | closed |
 | DeleteNonbridgeSideFacesDistinct | proof | Non-bridge side faces are distinct | closed |
-| DeleteNonbridgeSimpleClosedCurveWitness | proof | Non-bridge edge gives a Jordan curve in the drawing | open |
+| DeleteNonbridgeSimpleClosedCurveWitness | proof | Non-bridge edge gives a Jordan curve in the drawing | closed |
 | DeletedEdgeCandidateFaceSetBasic | proof | - | closed |
 | DeletedEdgeCandidateFaceSetMaximal | proof | - | closed |
 | DeletedEdgeCandidateFacesComplete | proof | - | closed |
@@ -240,6 +240,7 @@
 | PlanarRot90SameSideConesDisjoint | proof | - | closed |
 | PlanarRot90ScalarSameSideConesDisjoint | proof | - | closed |
 | PlanarSlitDiskEndpointConesAvoidRay | proof | - | closed |
+| PlaneDartArcLocalGeometry | proof | - | closed |
 | PlaneDrawingDartArcData | definition | - | closed |
 | PlaneDrawingDartArcDataExists | proof | - | closed |
 | PlaneDrawingDartArcEndpointAwaySeparation | proof | - | closed |
@@ -507,4 +508,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 478/502 closed
+**Summary:** 480/503 closed
