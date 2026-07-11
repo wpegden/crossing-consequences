@@ -1,0 +1,28 @@
+\begin{lemma}[Concatenating a finite chain of safe polygonal paths]
+Let \(S\subseteq\mathbb R^2\), and let
+\(\eta_0,\eta_1,\ldots,\eta_m\) be a nonempty finite list of polygonal paths.
+Assume that each \(|\eta_j|\) is contained in \(S\), and that consecutive
+paths match endpoints:
+\[
+  \operatorname{target}(\eta_j)=\operatorname{source}(\eta_{j+1})
+  \qquad(0\le j<m).
+\]
+Then there is a polygonal path from the source of \(\eta_0\) to the target of
+\(\eta_m\) whose carrier is contained in \(S\).
+\end{lemma}
+\begin{proof}
+Induct on the number of paths in the list.  If the list has one path, that
+path itself has the required source, target, and carrier containment.
+
+For a longer list, write it as \(\eta_0\) followed by the nonempty tail
+\(\eta_1,\ldots,\eta_m\).  The tail again satisfies the same hypotheses:
+each of its paths has carrier contained in \(S\), and its consecutive endpoint
+matches are exactly the original endpoint matches after the first one.  By the
+induction hypothesis, the tail concatenates to a polygonal path \(\tau\) from
+the source of \(\eta_1\) to the target of \(\eta_m\), with
+\(|\tau|\subseteq S\).  The first endpoint match gives
+\(\operatorname{target}(\eta_0)=\operatorname{source}(\eta_1)=\operatorname{source}(\tau)\).
+Applying \(\noderef{PolygonalPathConcat}\) to \(\eta_0\) and \(\tau\) gives a
+polygonal path from the source of \(\eta_0\) to the target of \(\eta_m\), and
+its carrier is still contained in \(S\).  This completes the induction.
+\end{proof}

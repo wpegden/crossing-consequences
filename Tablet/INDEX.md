@@ -11,7 +11,7 @@
 | ArcCrossingFirstSegmentIndex | helper | proof | closed | - | First listed segment hit by a crossing path | PolygonalArc, PolygonalPath |
 | ArcCrossingFirstSegmentPrefixPoint | helper | proof | closed | - | Initial cut point before the first crossing segment | PolygonalArc, PolygonalPath |
 | ArcCrossingInitialConeAvoidsBackwardGerm | helper | proof | closed | - | The initial cone avoids the backward source germ | PlanarRot90CoefficientUniqueness, PolygonalArcInitialEndpointCone |
-| ArcCrossingLocalSideApproaches | helper | proof | open | - | Finite occurrence surgery from connected bypass cuts | PolygonalArc, PolygonalPath, PolygonallyPathConnected |
+| ArcCrossingLocalSideApproaches | helper | proof | open | - | Finite occurrence surgery from connected bypass cuts | PolygonalArc, PolygonalPath, PolygonalPathFiniteChainConcat, PolygonallyPathConnected |
 | ArcCrossingOldPrefixDisjointTail | helper | proof | closed | - | Old prefix is disjoint from the ordered tail | ArcCrossingEarlierPrefix, PolygonalArc |
 | ArcCrossingOrderedTailArc | helper | proof | closed | - | Ordered tail arc from the first crossing cut | PolygonalArc, PolygonalArcOpenSegmentSubsetRelativeInterior, PolygonalPath |
 | ArcCrossingOrientedCrossingData | helper | proof | closed | - | Orienting the pendant crossing data | PolygonalArcReverse, PolygonalPathInGeneralPosition |
@@ -340,8 +340,10 @@
 | PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
 | PolygonalPath | definition | definition | closed | - | - | Preamble |
 | PolygonalPathCarrierConnected | helper | proof | closed | - | - | PolygonalPath |
+| PolygonalPathConcat | lemma | proof | closed | - | Concatenating safe polygonal paths | PolygonalPath |
 | PolygonalPathConstant | helper | proof | closed | - | - | PolygonalPath |
 | PolygonalPathExtendSegment | helper | proof | closed | - | - | PolygonalPath |
+| PolygonalPathFiniteChainConcat | lemma | proof | closed | - | Concatenating a finite chain of safe polygonal paths | PolygonalPathConcat |
 | PolygonalPathFiniteOccurrenceLocalCuts | helper | proof | closed | - | Local windows for finite occurrences on a polygonal path | PolygonalPath |
 | PolygonalPathInGeneralPosition | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
 | PolygonalPathIntersectionMultiplicity | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
@@ -482,4 +484,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 478 nodes | **Closed:** 451 | **Open:** 27
+**Total:** 480 nodes | **Closed:** 453 | **Open:** 27

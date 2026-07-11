@@ -342,8 +342,10 @@
 | PolygonalJordanSeparation | proof | - | open |
 | PolygonalPath | definition | - | closed |
 | PolygonalPathCarrierConnected | proof | - | closed |
+| PolygonalPathConcat | proof | Concatenating safe polygonal paths | closed |
 | PolygonalPathConstant | proof | - | closed |
 | PolygonalPathExtendSegment | proof | - | closed |
+| PolygonalPathFiniteChainConcat | proof | Concatenating a finite chain of safe polygonal paths | closed |
 | PolygonalPathFiniteOccurrenceLocalCuts | proof | Local windows for finite occurrences on a polygonal path | closed |
 | PolygonalPathInGeneralPosition | definition | - | closed |
 | PolygonalPathIntersectionMultiplicity | definition | - | closed |
@@ -483,4 +485,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 451/478 closed
+**Summary:** 453/480 closed

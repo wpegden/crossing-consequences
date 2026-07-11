@@ -1,0 +1,25 @@
+\begin{lemma}[Concatenating safe polygonal paths]
+Let \(S\subseteq\mathbb R^2\).  Suppose \(\gamma\) and \(\eta\) are
+polygonal paths with \(\gamma\)'s target equal to \(\eta\)'s source.  If
+\(|\gamma|\subseteq S\) and \(|\eta|\subseteq S\), then there is a polygonal
+path \(\zeta\) from the source of \(\gamma\) to the target of \(\eta\) with
+\(|\zeta|\subseteq S\).
+\end{lemma}
+\begin{proof}
+Use the concatenated vertex list consisting of the vertices of \(\gamma\)
+followed by the vertices of \(\eta\).  This list is nonempty because
+\(\gamma\)'s vertex list is nonempty by \(\noderef{PolygonalPath}\).  Its
+first vertex is the source of \(\gamma\), and its last vertex is the target of
+\(\eta\), because \(\eta\)'s vertex list is nonempty.
+
+Every consecutive segment in the concatenated list is of one of three kinds.
+It is either one of the original consecutive segments of \(\gamma\), the
+single bridge segment from the target of \(\gamma\) to the source of \(\eta\),
+or one of the original consecutive segments of \(\eta\).  Segments of the
+first and third kind are contained in \(S\) by the assumed carrier
+containments.  The bridge segment is degenerate, since the target of
+\(\gamma\) equals the source of \(\eta\), and that common endpoint lies in
+\(|\gamma|\), hence in \(S\).  Therefore every point of the carrier defined by
+the concatenated vertex list belongs to \(S\).  The resulting polygonal path
+has the claimed source, target, and carrier containment.
+\end{proof}

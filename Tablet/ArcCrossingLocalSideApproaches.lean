@@ -1,4 +1,5 @@
 import Tablet.PolygonalArc
+import Tablet.PolygonalPathFiniteChainConcat
 import Tablet.PolygonalPath
 import Tablet.PolygonallyPathConnected
 
@@ -52,4 +53,37 @@ lemma ArcCrossingLocalSideApproaches
                           α'.target = α.target ∧
                             α'.carrier ⊆ (K ∪ γ.carrier)ᶜ := by
 -- BODY
-  sorry
+  intro hfinite hαK hαsource hαtarget hWsub hWpath hcut hordered hcover
+  let Safe : Set (EuclideanSpace ℝ (Fin 2)) := (K ∪ γ.carrier)ᶜ
+  by_cases hXempty :
+      α.carrier ∩ γ.carrier = (∅ : Set (EuclideanSpace ℝ (Fin 2)))
+  · refine ⟨α, rfl, rfl, ?_⟩
+    intro z hzα hzSafe
+    rcases hzSafe with hzK | hzγ
+    · exact hαK hzα hzK
+    · have hzX : z ∈ α.carrier ∩ γ.carrier := ⟨hzα, hzγ⟩
+      rw [hXempty] at hzX
+      exact hzX
+  · suffices hpieces :
+        ∃ (pieces : List PolygonalPath) (first last : PolygonalPath),
+          pieces.head? = some first ∧
+            pieces.getLast? = some last ∧
+              first.source = α.source ∧
+                last.target = α.target ∧
+                  (∀ η : PolygonalPath, η ∈ pieces → η.carrier ⊆ Safe) ∧
+                    (∀ (i : ℕ) (hi : i + 1 < pieces.length),
+                      (pieces[i]).target = (pieces[i + 1]).source) by
+      rcases hpieces with
+        ⟨pieces, first, last, hhead, hlast, hfirst, hlast_target,
+          hpieces_safe, hpieces_chain⟩
+      rcases
+          PolygonalPathFiniteChainConcat Safe pieces first last hhead hlast
+            hpieces_safe hpieces_chain with
+        ⟨α', hα'source, hα'target, hα'safe⟩
+      refine ⟨α', ?_, ?_, ?_⟩
+      · rw [hα'source, hfirst]
+      · rw [hα'target, hlast_target]
+      · simpa [Safe] using hα'safe
+    -- The remaining finite-surgery work is to construct this ordered list of
+    -- safe gap pieces and W-detour pieces from the occurrence windows.
+    sorry
