@@ -1,0 +1,44 @@
+\begin{helper}[No-edge tree drawing complement]
+Let \(T\) be a finite tree with an ordinary polygonal drawing \(D\).  If
+\(T\) has no edges, then \(\mathbb R^2\setminus |D|\) is polygonally path
+connected.
+\end{helper}
+\begin{proof}
+Since \(T\) is a finite tree, the graph-theoretic identity
+\(|E(T)|+1=|V(T)|\) holds.  The hypothesis that \(T\) has no edges therefore
+gives \(|V(T)|=1\); choose the unique vertex \(v_0\), and write
+\(a=D(v_0)\).
+
+By \(\noderef{OrdinaryDrawingImage}\), the drawing image is the union of the
+placed vertex set and all edge-arc carriers.  There are no edges, so the edge
+arc union is empty.  Since every vertex is \(v_0\), the placed vertex set is
+the singleton \(\{a\}\).  Hence \(|D|=\{a\}\).
+
+It remains to prove that \(\mathbb R^2\setminus\{a\}\) is polygonally path
+connected in the sense of \(\noderef{PolygonallyPathConnected}\).  Let
+\(p,q\in\mathbb R^2\setminus\{a\}\).  If \(p=q\), the constant polygonal path
+at \(p\), supplied by \(\noderef{PolygonalPathConstant}\), lies in the
+complement and joins \(p\) to \(q\).
+
+Assume \(p\ne q\).  If \(a\notin[p,q]\), then
+\(\noderef{PolygonalPathSegment}\) gives the straight segment from \(p\) to
+\(q\), and its carrier is contained in the complement because the only
+forbidden point \(a\) is not on that segment.
+
+It remains to handle the exceptional case \(a\in[p,q]\).  Since
+\(p,q\ne a\), the affine spans of \(\{p,a\}\) and \(\{q,a\}\) are genuine
+lines.  Apply \(\noderef{FinitePointLineAvoidance}\) in the whole plane, with
+no forbidden finite point set and with these two forbidden lines, to choose a
+point \(z\) on neither line.  The segment \([p,z]\) avoids \(a\): if
+\(a\in[p,z]\), then \(p,a,z\) are collinear, so \(z\) lies on the forbidden
+line through \(p\) and \(a\).  Similarly, \([z,q]\) avoids \(a\), since
+\(a\in[z,q]\) would put \(z\) on the forbidden line through \(q\) and \(a\).
+Using \(\noderef{PolygonalPathSegment}\) for \([p,z]\) and
+\(\noderef{PolygonalPathExtendSegment}\) to append \([z,q]\), we obtain a
+polygonal path from \(p\) to \(q\) whose carrier is contained in
+\(\mathbb R^2\setminus\{a\}\).
+
+Thus any two complement points are joined by a polygonal path in the
+complement.  Since \(|D|=\{a\}\), this proves
+\(\mathbb R^2\setminus |D|\) is polygonally path connected.
+\end{proof}
