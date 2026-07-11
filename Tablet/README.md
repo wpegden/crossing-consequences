@@ -17,6 +17,7 @@
 | ArcCrossingOldPrefixDisjointTail | proof | Old prefix is disjoint from the ordered tail | closed |
 | ArcCrossingOrderedTailArc | proof | Ordered tail arc from the first crossing cut | closed |
 | ArcCrossingOrientedCrossingData | proof | Orienting the pendant crossing data | closed |
+| ArcCrossingSegmentOccurrenceParameters | proof | Ordered occurrence parameters on one path segment | closed |
 | ArcCrossingTailSourcePrefixData | proof | Source-prefix avoidance data for the ordered tail | closed |
 | ArcCrossingTerminalSlitDiskData | proof | Terminal slit disk for a bypass tail | closed |
 | BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
@@ -486,4 +487,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 454/481 closed
+**Summary:** 455/482 closed

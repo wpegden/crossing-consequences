@@ -1,0 +1,74 @@
+\begin{helper}[Ordered occurrence parameters on one path segment]
+Let \(\gamma\) be a polygonal arc and let \(\alpha\) be a polygonal path.  Fix
+an index \(i\) such that \(i+1\) is still in the vertex list of \(\alpha\).
+Assume that \(|\alpha|\cap|\gamma|\) is finite, and that every listed vertex
+of \(\alpha\) avoids \(|\gamma|\).  Then there is a finite list \(L\) of real
+parameters for the occurrences of \(|\gamma|\) in the open segment
+\[
+  (\alpha_i,\alpha_{i+1})
+\]
+with the following properties.  The list \(L\) has no repetitions and is
+strictly increasing.  A real number \(t\) belongs to \(L\) if and only if
+\[
+  \operatorname{lineMap}(\alpha_i,\alpha_{i+1};t)
+    \in (\alpha_i,\alpha_{i+1})\cap|\gamma|.
+\]
+Every \(t\in L\) satisfies \(0<t<1\).  Conversely, every point
+\(x\in(\alpha_i,\alpha_{i+1})\cap|\gamma|\) is equal to
+\(\operatorname{lineMap}(\alpha_i,\alpha_{i+1};t)\) for some \(t\in L\) with
+\(0<t<1\).  Finally, if \(L_n,L_{n+1}\) are consecutive entries of \(L\), then
+\(L_n<L_{n+1}\), and no parameter \(t\in(0,1)\) with
+\[
+  \operatorname{lineMap}(\alpha_i,\alpha_{i+1};t)\in|\gamma|
+\]
+satisfies \(L_n<t<L_{n+1}\).
+\end{helper}
+\begin{proof}
+Write \(A=\alpha_i\) and \(B=\alpha_{i+1}\).  By
+\(\noderef{PolygonalPath}\), the straight segment \([A,B]\) is contained in
+the carrier \(|\alpha|\).  Hence
+\[
+  X=(A,B)\cap|\gamma|
+\]
+is a finite set: it is contained in \(|\alpha|\cap|\gamma|\), which is finite
+by hypothesis.
+
+First suppose \(A=B\).  Then every point of the open segment \((A,B)\) is the
+same point \(B\).  The vertex-avoidance hypothesis says that the listed
+vertex \(B=\alpha_{i+1}\) is not in \(|\gamma|\).  Thus
+\((A,B)\cap|\gamma|=\varnothing\), and the empty list has all the required
+properties.
+
+Now suppose \(A\ne B\).  Let
+\[
+  f:\mathbb R\to\mathbb R^2,\qquad f(t)=\operatorname{lineMap}(A,B;t).
+\]
+Since \(A\ne B\), the affine line map \(f\) is injective.  Pull the finite set
+\(X\) back along \(f\):
+\[
+  P=\{\,t\in\mathbb R: f(t)\in X\,\}.
+\]
+This set \(P\) is finite because it is the preimage of the finite set \(X\)
+under an injective map.  Let \(L\) be the increasing sorted list of \(P\).
+Sorting a finite set of real numbers gives a list with no repeated entries
+and with strictly increasing entries, and its membership condition is exactly
+\[
+  t\in L \quad\Longleftrightarrow\quad f(t)\in X.
+\]
+This is the displayed membership criterion.
+
+If \(t\in L\), then \(f(t)\in(A,B)\).  By the affine parametrization of an
+open segment, there is \(s\in(0,1)\) with \(f(s)=f(t)\).  Injectivity of
+\(f\) gives \(s=t\), so \(0<t<1\).  Conversely, if
+\(x\in(A,B)\cap|\gamma|\), then by the same affine parametrization of the
+open segment there is \(t\in(0,1)\) with \(f(t)=x\).  Since \(x\in X\), the
+membership criterion gives \(t\in L\).
+
+It remains to prove the gap property.  Let \(L_n,L_{n+1}\) be consecutive
+entries of \(L\), and suppose that \(0<t<1\) and \(f(t)\in|\gamma|\).  Then
+\(f(t)\in(A,B)\), so \(f(t)\in X\), and therefore \(t\in L\).  In a strictly
+increasing list, no entry can lie strictly between two consecutive entries:
+an entry at an index at most \(n\) is at most \(L_n\), and an entry at an
+index at least \(n+1\) is at least \(L_{n+1}\).  Hence it is impossible that
+\(L_n<t<L_{n+1}\).  This proves the final assertion.
+\end{proof}

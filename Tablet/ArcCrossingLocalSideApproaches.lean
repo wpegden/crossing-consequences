@@ -1,3 +1,4 @@
+import Tablet.ArcCrossingSegmentOccurrenceParameters
 import Tablet.PolygonalArc
 import Tablet.PolygonalPathOriginalSegmentGap
 import Tablet.PolygonalPathFiniteChainConcat
@@ -116,4 +117,27 @@ lemma ArcCrossingLocalSideApproaches
       refine ⟨η, hηsource, hηtarget, ?_⟩
       intro z hz
       exact hWsub (hηcarrier hz)
+    have segmentOccurrenceParameters :
+        ∀ (i : ℕ) (hi : i + 1 < α.vertices.length),
+          ∃ params : List ℝ,
+            params.Nodup ∧
+              params.SortedLT ∧
+                (∀ t : ℝ, t ∈ params ↔
+                  AffineMap.lineMap α.vertices[i] α.vertices[i + 1] t ∈
+                    openSegment ℝ α.vertices[i] α.vertices[i + 1] ∩ γ.carrier) ∧
+                  (∀ t : ℝ, t ∈ params → 0 < t ∧ t < 1) ∧
+                    (∀ x : EuclideanSpace ℝ (Fin 2),
+                      x ∈ openSegment ℝ α.vertices[i] α.vertices[i + 1] →
+                        x ∈ γ.carrier →
+                          ∃ t : ℝ,
+                            t ∈ params ∧ 0 < t ∧ t < 1 ∧
+                              AffineMap.lineMap α.vertices[i] α.vertices[i + 1] t = x) ∧
+                      (∀ n (hn : n + 1 < params.length), params[n] < params[n + 1]) ∧
+                        (∀ n (hn : n + 1 < params.length) t,
+                          0 < t → t < 1 →
+                            AffineMap.lineMap α.vertices[i] α.vertices[i + 1] t ∈
+                              γ.carrier →
+                              ¬ (params[n] < t ∧ t < params[n + 1])) := by
+      intro i hi
+      exact ArcCrossingSegmentOccurrenceParameters γ α i hi hfinite hαverticesAvoidγ
     sorry

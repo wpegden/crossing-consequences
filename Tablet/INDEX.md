@@ -11,10 +11,11 @@
 | ArcCrossingFirstSegmentIndex | helper | proof | closed | - | First listed segment hit by a crossing path | PolygonalArc, PolygonalPath |
 | ArcCrossingFirstSegmentPrefixPoint | helper | proof | closed | - | Initial cut point before the first crossing segment | PolygonalArc, PolygonalPath |
 | ArcCrossingInitialConeAvoidsBackwardGerm | helper | proof | closed | - | The initial cone avoids the backward source germ | PlanarRot90CoefficientUniqueness, PolygonalArcInitialEndpointCone |
-| ArcCrossingLocalSideApproaches | helper | proof | open | - | Finite occurrence surgery from connected bypass cuts | PolygonalArc, PolygonalPath, PolygonalPathFiniteChainConcat, PolygonalPathOriginalSegmentGap, PolygonallyPathConnected |
+| ArcCrossingLocalSideApproaches | helper | proof | open | - | Finite occurrence surgery from connected bypass cuts | ArcCrossingSegmentOccurrenceParameters, PolygonalArc, PolygonalPath, PolygonalPathFiniteChainConcat, PolygonalPathOriginalSegmentGap, PolygonallyPathConnected |
 | ArcCrossingOldPrefixDisjointTail | helper | proof | closed | - | Old prefix is disjoint from the ordered tail | ArcCrossingEarlierPrefix, PolygonalArc |
 | ArcCrossingOrderedTailArc | helper | proof | closed | - | Ordered tail arc from the first crossing cut | PolygonalArc, PolygonalArcOpenSegmentSubsetRelativeInterior, PolygonalPath |
 | ArcCrossingOrientedCrossingData | helper | proof | closed | - | Orienting the pendant crossing data | PolygonalArcReverse, PolygonalPathInGeneralPosition |
+| ArcCrossingSegmentOccurrenceParameters | helper | proof | closed | - | Ordered occurrence parameters on one path segment | PolygonalArc, PolygonalPath |
 | ArcCrossingTailSourcePrefixData | helper | proof | closed | - | Source-prefix avoidance data for the ordered tail | ArcCrossingOldPrefixDisjointTail, PolygonalArcCarrierCompact, PolygonalArcEndpointIsolationExists, PositiveSeparation |
 | ArcCrossingTerminalSlitDiskData | helper | proof | closed | - | Terminal slit disk for a bypass tail | ArcCrossingEarlierPrefix, PlanarSlitDiskEndpointConesAvoidRay, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcTargetEndpointRayCover, PolygonalArcTerminalEndpointLeftCone |
 | BigonCorridorSideCopy | lemma | proof | open | - | Finite-corridor side copy for a bigon | FinitePolygonalSet, PolygonalArc |
@@ -485,4 +486,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 481 nodes | **Closed:** 454 | **Open:** 27
+**Total:** 482 nodes | **Closed:** 455 | **Open:** 27
