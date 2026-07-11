@@ -213,13 +213,18 @@
 | OneEdgeRawLocalFiniteCover | proof | - | closed |
 | OpenConnectedComponentPolygonallyConnected | proof | - | closed |
 | OrdinaryDrawingAuxiliaryBendPointAvoidance | proof | Auxiliary bend point avoiding finite forbidden lines | closed |
+| OrdinaryDrawingEmptyPartialData | proof | Empty partial ordinary drawing | closed |
+| OrdinaryDrawingFiniteEdgeOrder | proof | Finite edge order | closed |
 | OrdinaryDrawingImage | definition | - | closed |
 | OrdinaryDrawingImageCompact | proof | - | closed |
 | OrdinaryDrawingImageComplementOpen | proof | - | closed |
 | OrdinaryDrawingImageContactDichotomy | proof | - | closed |
 | OrdinaryDrawingImageFinitePolygonalSet | proof | - | closed |
 | OrdinaryDrawingImageWithoutEdge | definition | - | closed |
+| OrdinaryDrawingPartialData | definition | - | closed |
+| OrdinaryDrawingPartialDataComplete | definition | - | closed |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | proof | - | closed |
+| OrdinaryDrawingVertexPlacementExists | proof | Injective finite vertex placements | closed |
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | OrdinaryPolygonalDrawingNonempty | proof | Existence of ordinary polygonal drawings | open |
 | PendantArcComplementConnected | proof | - | closed |
@@ -514,4 +519,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 490/509 closed
+**Summary:** 495/514 closed

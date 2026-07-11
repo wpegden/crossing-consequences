@@ -1,0 +1,16 @@
+\begin{lemma}[Empty partial ordinary drawing]
+For every finite simple graph \(G\), there is an ordinary partial polygonal
+drawing of the empty set of drawn edges.
+\end{lemma}
+\begin{proof}
+By \(\noderef{OrdinaryDrawingVertexPlacementExists}\), choose an injective
+placement of the vertices of \(G\) in the plane.  We verify the fields in
+\(\noderef{OrdinaryDrawingPartialData}\).  Since the drawn edge set is
+empty, there is no edge arc to specify and all edge-arc conditions are
+vacuous: there is no drawn edge interior containing a vertex, no pair or triple
+of drawn edge interiors, no possible nondegenerate common subarc, and no
+crossing point.  Take the crossing set to be empty.  Its defining property
+holds because a point belongs to it iff it belongs to the relative interiors of
+two distinct drawn edges, and there are no drawn edges.  Thus these data form
+an ordinary partial polygonal drawing of the empty drawn-edge set.
+\end{proof}

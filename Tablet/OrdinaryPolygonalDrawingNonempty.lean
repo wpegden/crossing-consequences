@@ -1,5 +1,8 @@
 import Tablet.OrdinaryPolygonalDrawing
 import Tablet.OrdinaryDrawingAuxiliaryBendPointAvoidance
+import Tablet.OrdinaryDrawingEmptyPartialData
+import Tablet.OrdinaryDrawingFiniteEdgeOrder
+import Tablet.OrdinaryDrawingPartialDataComplete
 import Tablet.TwoSegmentPolygonalArc
 
 open Classical
@@ -34,4 +37,12 @@ lemma OrdinaryPolygonalDrawingNonempty {V : Type*} [Fintype V] (G : SimpleGraph 
     obtain ⟨Γ, hΓsource, hΓtarget, _hΓcarrier, _hΓrelativeInterior⟩ :=
       TwoSegmentPolygonalArc a z b haz hncol
     exact ⟨z, Γ, hzpoints, hzlines, haz, hncol, hΓsource, hΓtarget⟩
+  obtain ⟨edgeOrder, hedgeOrder_nodup, hedgeOrder_cover⟩ :=
+    OrdinaryDrawingFiniteEdgeOrder G
+  obtain ⟨emptyPartial⟩ := OrdinaryDrawingEmptyPartialData G
+  have completeFromFullPartial :
+      ∀ P : OrdinaryDrawingPartialData G (Finset.univ : Finset G.edgeFinset),
+        OrdinaryPolygonalDrawing G := by
+    intro P
+    exact OrdinaryDrawingPartialDataComplete G P
   sorry

@@ -1,0 +1,12 @@
+\begin{lemma}[Injective finite vertex placements]
+For every finite vertex type \(V\), there is an injective placement of \(V\)
+in \(\mathbb R^2\).
+\end{lemma}
+\begin{proof}
+Choose a bijection from \(V\) to \(\{0,\ldots,|V|-1\}\), which exists because
+\(V\) is finite.  Send the vertex corresponding to \(i\) to the point
+\((i,0)\in\mathbb R^2\).  If two vertices have the same image, then their
+first coordinates are equal, hence the corresponding integers \(i\) are equal.
+The chosen bijection is injective, so the two vertices are equal.  Thus the
+placement is injective.
+\end{proof}
