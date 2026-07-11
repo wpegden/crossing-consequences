@@ -184,7 +184,7 @@
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
 | GeometricArcDrawing | definition | - | closed |
 | GeometricArcDrawingEdgeParametrization | proof | Uniform edge parametrization | closed |
-| InducedSubdrawingBridge | proof | Induced vertex subdrawings | open |
+| InducedSubdrawingBridge | proof | Induced vertex subdrawings | closed |
 | IsAffineLine | definition | - | closed |
 | IsolatedBranchComponentBypass | proof | Same-component isolated-branch bypass | open |
 | JordanComponentFrontiers | proof | - | open |
@@ -509,4 +509,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 483/504 closed
+**Summary:** 484/504 closed
