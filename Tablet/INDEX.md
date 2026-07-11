@@ -3,7 +3,8 @@
 | Name | Env | Kind | Status | Labels | Title | Imports |
 |------|-----|------|--------|--------|-------|---------|
 | AffineInterpolationInteriorZeroParity | helper | proof | closed | - | - | Preamble |
-| ArcCrossingEliminationInCollar | lemma | proof | open | - | Collar elimination of finitely many pendant-arc crossings | FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PolygonalArcCollar, PolygonalPathInGeneralPosition, PositiveSeparation |
+| ArcCrossingEliminationInCollar | lemma | proof | open | - | Collar elimination of finitely many pendant-arc crossings | ArcCrossingGeneralPositionData, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PolygonalArcCollar, PolygonalPathInGeneralPosition, PositiveSeparation |
+| ArcCrossingGeneralPositionData | helper | proof | closed | - | General-position data for pendant-arc crossing removal | PolygonalArc, PolygonalPathInGeneralPosition |
 | BigonCorridorSideCopy | lemma | proof | open | - | Finite-corridor side copy for a bigon | FinitePolygonalSet, PolygonalArc |
 | BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | BigonCorridorSideCopy, EndpointSidePrefixAttachment, EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, TerminalSectorAccess |
 | CircleLineNoThreePoints | lemma | proof | closed | - | A line contains at most two points of one circle | Preamble |
@@ -468,4 +469,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 464 nodes | **Closed:** 437 | **Open:** 27
+**Total:** 465 nodes | **Closed:** 438 | **Open:** 27
