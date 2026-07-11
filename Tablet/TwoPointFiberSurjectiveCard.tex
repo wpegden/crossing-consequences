@@ -1,0 +1,46 @@
+\begin{helper}[A finite quotient with one two-point fiber has one fewer element]
+Let \(\alpha\) and \(\beta\) be finite types, let \(a,b\in\alpha\) be
+distinct, and let \(f:\alpha\to\beta\) be surjective.  Suppose that for all
+\(x,y\in\alpha\),
+\[
+  f(x)=f(y)
+  \quad\Longleftrightarrow\quad
+  x=y\ \text{or}\ (x,y)=(a,b)\ \text{or}\ (x,y)=(b,a).
+\]
+Then
+\[
+  |\beta|+1=|\alpha|.
+\]
+\end{helper}
+\begin{proof}
+Since \(f\) is surjective, choose one representative \(r(z)\in\alpha\) for
+each \(z\in\beta\), with \(f(r(z))=z\).  This representative map is injective:
+if \(r(z)=r(z')\), then
+\[
+  z=f(r(z))=f(r(z'))=z'.
+\]
+
+Let \(z_0=f(a)=f(b)\).  The assumed fiber description implies that
+\(r(z_0)\) is either \(a\) or \(b\).  Let \(m\) be the other one of \(a,b\).
+Then \(m\) is not in the range of \(r\): if \(r(z)=m\), then
+\[
+  z=f(r(z))=f(m)=z_0,
+\]
+so \(r(z)=r(z_0)\), contradicting the choice of \(m\) as the other element of
+the two-element fiber over \(z_0\).
+
+Conversely, every element \(x\ne m\) lies in the range of \(r\).  Apply the
+representative map to \(f(x)\).  The elements \(r(f(x))\) and \(x\) have the
+same \(f\)-image, so by the fiber description either they are equal, or they
+are \(a,b\) in one of the two possible orders.  If they are equal, then
+\(x=r(f(x))\) is in the range.  In the two cross cases, the fact that
+\(x\ne m\) forces \(x\) to be the representative chosen in the special fiber,
+and \(x=r(z_0)\) is again in the range.
+
+Thus the range of the injective representative map \(r:\beta\to\alpha\) is
+exactly \(\alpha\setminus\{m\}\).  Therefore
+\[
+  |\beta|=|\operatorname{range}(r)|=|\alpha|-1,
+\]
+and hence \(|\beta|+1=|\alpha|\).
+\end{proof}

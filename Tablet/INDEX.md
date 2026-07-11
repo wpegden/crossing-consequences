@@ -64,7 +64,7 @@
 | DartSuccessorPreservesFace | lemma | proof | closed | - | - | PlaneFaceData |
 | DeleteEdgeInheritedFaceData | lemma | proof | closed | - | - | ComplementComponent, DeletedEdgeComplementComponents, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorCompatibility, PlaneDrawingDartSectorData, PlaneFaceData, PolygonalArc, PolygonalArcCollar, PolygonalSideStrips |
 | DeleteEdgeOldFaceMap | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData |
-| DeleteEdgeOldFaceMapTwoFaceQuotient | helper | proof | open | - | The deleted-edge old-face map has one two-face fiber | DeleteEdgeOldFaceMap, DeletedEdgeComplementComponents, DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData |
+| DeleteEdgeOldFaceMapTwoFaceQuotient | helper | proof | closed | - | The deleted-edge old-face map has one two-face fiber | DeleteEdgeOldFaceMap, DeletedEdgeComplementComponents, DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, TwoPointFiberSurjectiveCard |
 | DeleteNonbridgeMergesFaces | lemma | proof | closed | - | - | DeleteEdgeInheritedFaceData, DeleteEdgeOldFaceMap, DeleteEdgeOldFaceMapTwoFaceQuotient, DeleteNonbridgeSideFacesDistinct, DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArcCollar, PolygonalJordanSeparation |
 | DeleteNonbridgePathArcList | helper | proof | closed | - | Ordered arc list from a return path and the deleted edge | OrdinaryDrawingImage, PlaneFaceData |
 | DeleteNonbridgeReturnPathWitness | helper | proof | closed | - | Non-bridge edge has a simple return path after deletion | Preamble |
@@ -488,6 +488,7 @@
 | TriangleSegmentNoOverlapIntersectionSubsingleton | helper | proof | closed | - | - | Preamble |
 | TriangleSegmentParametrizationInjective | helper | proof | closed | - | - | Preamble |
 | TwoCirclesIntersectionsAtMostTwo | helper | proof | closed | - | Two circles meet in at most two points | Preamble |
+| TwoPointFiberSurjectiveCard | helper | proof | closed | - | A finite quotient with one two-point fiber has one fewer element | Preamble |
 | UnitCircle | definition | definition | closed | - | - | Preamble |
 | UnitCircleCyclicAngleArcRealization | helper | proof | closed | - | - | UnitCircle, UnitCircleCyclicAngleData |
 | UnitCircleCyclicAngleBasicOrder | helper | proof | closed | - | - | UnitCircleCyclicAngleData |
@@ -507,4 +508,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 503 nodes | **Closed:** 480 | **Open:** 23
+**Total:** 504 nodes | **Closed:** 482 | **Open:** 22

@@ -66,7 +66,7 @@
 | DartSuccessorPreservesFace | proof | - | closed |
 | DeleteEdgeInheritedFaceData | proof | - | closed |
 | DeleteEdgeOldFaceMap | proof | - | closed |
-| DeleteEdgeOldFaceMapTwoFaceQuotient | proof | The deleted-edge old-face map has one two-face fiber | open |
+| DeleteEdgeOldFaceMapTwoFaceQuotient | proof | The deleted-edge old-face map has one two-face fiber | closed |
 | DeleteNonbridgeMergesFaces | proof | - | closed |
 | DeleteNonbridgePathArcList | proof | Ordered arc list from a return path and the deleted edge | closed |
 | DeleteNonbridgeReturnPathWitness | proof | Non-bridge edge has a simple return path after deletion | closed |
@@ -489,6 +489,7 @@
 | TriangleSegmentNoOverlapIntersectionSubsingleton | proof | - | closed |
 | TriangleSegmentParametrizationInjective | proof | - | closed |
 | TwoCirclesIntersectionsAtMostTwo | proof | Two circles meet in at most two points | closed |
+| TwoPointFiberSurjectiveCard | proof | A finite quotient with one two-point fiber has one fewer element | closed |
 | UnitCircle | definition | - | closed |
 | UnitCircleCyclicAngleArcRealization | proof | - | closed |
 | UnitCircleCyclicAngleBasicOrder | proof | - | closed |
@@ -508,4 +509,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 480/503 closed
+**Summary:** 482/504 closed
