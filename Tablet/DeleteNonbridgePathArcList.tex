@@ -17,7 +17,11 @@ is \(A.\operatorname{dartArc}(d)\), every listed carrier is contained in
 \(\operatorname{OrdinaryDrawingImage}(G,D)\), consecutive listed arcs have
 matching endpoints, the first path arc starts at the target of
 \(A.\operatorname{dartArc}(d)\), and the last path arc ends at the source of
-\(A.\operatorname{dartArc}(d)\).
+\(A.\operatorname{dartArc}(d)\).  In addition, the list has no repeated arcs,
+the return path has at least two darts and hence the full cyclic list has at
+least three arcs, \(A.\operatorname{dartArc}(d)\) does not occur among the
+path-dart arcs, and the cyclic successor permutation obtained from the ordered
+list sends each listed arc to an arc whose source is the original arc's target.
 \end{helper}
 \begin{proof}
 The deleted graph is a subgraph of \(G\), so mapping the walk \(p\) along this
@@ -51,4 +55,44 @@ target of \(A.\operatorname{dartArc}(d)\), which is the placement of
 dart of \(q\) ends at \(d.\operatorname{fst}\), so the target of the last path
 arc equals the source of \(A.\operatorname{dartArc}(d)\).  These are precisely
 the claimed endpoint adjacencies.
+
+We next prove the length and no-repetition assertions.  The walk \(p\) cannot
+have length \(0\), since then its endpoints \(d.\operatorname{snd}\) and
+\(d.\operatorname{fst}\) would be equal, contradicting that \(d\) is a dart.
+It also cannot have length \(1\).  If it did, then
+\(d.\operatorname{snd}\) and \(d.\operatorname{fst}\) would be adjacent in
+the deleted graph
+\(G-\{\{d.\operatorname{snd},d.\operatorname{fst}\}\}\), which by the
+definition of edge deletion means that the unordered edge
+\(\{d.\operatorname{snd},d.\operatorname{fst}\}\) is not in the singleton set
+being deleted, an impossibility.  Thus \(p\), and hence its image \(q\), has at
+least two darts.  Adding the initial dart arc \(A.\operatorname{dartArc}(d)\)
+therefore makes the full list have at least three arcs.
+
+The map \(r\mapsto A.\operatorname{dartArc}(r)\) on darts is injective.  Indeed,
+if two dart arcs are equal, then their sources are equal and their targets are
+equal.  By \(\noderef{PlaneFaceData}\), those sources and targets are the
+placements of the two darts' tails and heads, and by
+\(\noderef{OrdinaryPolygonalDrawing}\) the vertex placement is injective.
+Hence the two darts have the same ordered pair of endpoints and are equal.
+Since \(q\) is vertex-simple, its dart list has no repeated darts, so the list
+of path-dart arcs has no repeated arcs.
+
+The initial arc \(A.\operatorname{dartArc}(d)\) is not one of the path-dart
+arcs.  If it were \(A.\operatorname{dartArc}(q_i)\), dart-arc injectivity would
+give \(q_i=d\).  Then the edge \(\{d.\operatorname{snd},d.\operatorname{fst}\}\)
+would occur among the edges of \(q\), equivalently among the edges of \(p\).
+But every edge of \(p\) belongs to the edge set of the deleted graph, so it is
+not the deleted edge.  This contradiction proves that the initial arc is absent
+from the path part, and together with the previous paragraph proves that the
+full list is nodup.
+
+Finally consider the cyclic successor permutation associated to this nodup
+ordered list.  For any listed arc which is not the last entry, the successor is
+the next entry in the displayed order, and the consecutive endpoint matching
+proved above says that the first arc's target is the next arc's source.  For
+the last entry, the successor is the first entry of the list; the last
+attachment equality proved above says exactly that the last path arc's target
+is the source of \(A.\operatorname{dartArc}(d)\).  Hence every listed arc has
+target equal to the source of its cyclic successor.
 \end{proof}

@@ -26,22 +26,28 @@ lemma DeleteNonbridgeSimpleClosedCurveWitness {V : Type*} [Fintype V] (G : Simpl
   rcases DeleteNonbridgeReturnPathWitness G e he with ⟨d, hd, p, hp⟩
   rcases DeleteNonbridgePathArcList G D A d p hp with
     ⟨q, hq_eq, hq_path, hq_nonempty, arcs, harcs, hd_mem_arcs, hhead_arcs,
-      hcarrier_arcs, hchain_arcs, hfirst_attach, hlast_attach⟩
-  have hcurve_from_certificates :
-      arcs.Nodup →
-        2 ≤ arcs.length →
-          (∀ γ : PolygonalArc, γ ∈ arcs → γ.target = (arcs.formPerm γ).source) →
-            (∀ γ : PolygonalArc, γ ∈ arcs →
-              γ.carrier ∩ (arcs.formPerm γ).carrier = {γ.target}) →
-              (∀ γ δ : PolygonalArc, γ ∈ arcs → δ ∈ arcs →
-                δ ≠ γ → δ ≠ arcs.formPerm γ → arcs.formPerm δ ≠ γ →
-                  Disjoint γ.carrier δ.carrier) →
-                ∃ J : SimpleClosedPolygonalCurve,
-                  J.edgeArcs = arcs.toFinset ∧
-                    J.carrier =
-                      ⋃ γ : {γ : PolygonalArc // γ ∈ arcs.toFinset}, γ.1.carrier ∧
-                      ∀ γ0 : PolygonalArc, arcs.head? = some γ0 →
-                        ∃ γ : {γ : PolygonalArc // γ ∈ J.edgeArcs}, γ.1 = γ0 := by
-    intro hnodup hlen hadj hend hnonadj
-    exact SimpleClosedPolygonalCurveOfCyclicArcList arcs hnodup hlen hadj hend hnonadj
-  sorry
+      hcarrier_arcs, hchain_arcs, hfirst_attach, hlast_attach, harcs_nodup,
+      hq_darts_length_two, harcs_length_three, hd_not_mem_path_arcs,
+      hform_endpoint⟩
+  have harcs_length_two : 2 ≤ arcs.length :=
+    le_trans (by decide : 2 ≤ 3) harcs_length_three
+  have h_adjacent_intersection :
+      ∀ γ : PolygonalArc, γ ∈ arcs →
+        γ.carrier ∩ (arcs.formPerm γ).carrier = {γ.target} := by
+    sorry
+  have h_nonadjacent_disjoint :
+      ∀ γ δ : PolygonalArc, γ ∈ arcs → δ ∈ arcs →
+        δ ≠ γ → δ ≠ arcs.formPerm γ → arcs.formPerm δ ≠ γ →
+          Disjoint γ.carrier δ.carrier := by
+    sorry
+  rcases SimpleClosedPolygonalCurveOfCyclicArcList arcs harcs_nodup harcs_length_two
+      hform_endpoint h_adjacent_intersection h_nonadjacent_disjoint with
+    ⟨J, hJ_edges, hJ_carrier, hhead_edge⟩
+  refine ⟨d, hd, J, ?_, ?_⟩
+  · intro x hx
+    rw [hJ_carrier] at hx
+    rcases Set.mem_iUnion.mp hx with ⟨γ, hxγ⟩
+    have hγ_mem_arcs : γ.1 ∈ arcs := List.mem_toFinset.mp γ.2
+    exact hcarrier_arcs γ.1 hγ_mem_arcs hxγ
+  · rcases hhead_edge (A.dartArc d) hhead_arcs with ⟨γ, hγ⟩
+    refine ⟨γ, ?_, ?_, ?_⟩ <;> rw [hγ]

@@ -7,16 +7,13 @@ of the oriented edge arcs of \(J\) has the same carrier, source, and target as
 the dart arc \(A.\operatorname{dartArc}(d)\).
 \end{helper}
 \begin{proof}
-Choose an arbitrary orientation \(d\) of the edge \(e\); this exists because
-\(e\) is an edge of \(G\).  Since \(e\) is not a bridge, deleting \(e\) does
-not disconnect the graph.  In particular, in \(G-e\) the two endpoints of
-\(e\) are still joined by a walk.  Remove closed subwalks from this walk as
-follows: whenever a vertex occurs twice, delete the subwalk between two
-consecutive occurrences of that vertex.  Repeating this finite operation
-terminates and leaves a vertex-simple path \(P\) in \(G-e\) from the head of
-\(d\) to the tail of \(d\).  No edge of \(P\) is \(e\), and no vertex of \(P\)
-is repeated except for the two endpoints when the path is later closed by
-adding \(e\).
+By \(\noderef{DeleteNonbridgeReturnPathWitness}\), choose an orientation \(d\)
+of \(e\), with \(d.\operatorname{edge}=e\), and a vertex-simple path \(P\) in
+the graph obtained by deleting the unordered edge
+\(\{d.\operatorname{snd},d.\operatorname{fst}\}\), starting at
+\(d.\operatorname{snd}\) and ending at \(d.\operatorname{fst}\).  Thus the path
+returns from the head of the selected dart to its tail without using the
+selected edge.
 
 For each oriented edge of \(P\), use the corresponding dart arc supplied by
 \(\noderef{PlaneFaceData}\).  Add the dart arc
@@ -26,23 +23,16 @@ as the appropriate drawn edge arc of \(D\), and that its source and target are
 the placed tail and head of the dart.  In particular, the added copy of \(e\)
 already has exactly the carrier, source, and target required in the conclusion.
 
-If the path \(P\) has more than one edge, use the dart arcs of the path
-unchanged.  If \(P\) has exactly one edge, then the path dart arc and
-\(A.\operatorname{dartArc}(d)\) have the same two endpoints, so listing only
-those two arcs would make the two listed arcs meet at both endpoints.  In that
-case subdivide the path dart arc at a point \(r\) in its relative interior,
-for instance the midpoint of its first nondegenerate segment.  Such a point
-exists because a \(\noderef{PolygonalArc}\) has at least two distinct listed
-vertices, and its first segment has nonempty open segment.  The two subarcs
-from the head of \(d\) to \(r\) and from \(r\) to the tail of \(d\) are again
-polygonal arcs, by restricting the finite vertex list of the original
-\(\noderef{PolygonalArc}\) and inserting \(r\) at the cut.  The simplicity
-fields in \(\noderef{PolygonalArc}\) show that these two subarcs meet exactly
-at \(r\) and that their union is the carrier of the original path dart arc.
-Thus, in all cases, we obtain a finite cyclic list of polygonal arcs containing
-\(A.\operatorname{dartArc}(d)\); every listed arc other than possible
-subarcs in the one-edge case is a dart arc from \(A\), and those subarcs are
-contained in the carrier of the single path dart arc.
+By \(\noderef{DeleteNonbridgePathArcList}\), the resulting ordered list
+\[
+  A.\operatorname{dartArc}(d),
+  A.\operatorname{dartArc}(q_1),\ldots,A.\operatorname{dartArc}(q_m)
+\]
+has no repeated arcs, has at least three entries, has cyclically matching
+endpoints under its list successor, and every listed carrier is contained in
+\(\operatorname{OrdinaryDrawingImage}(G,D)\).  The same helper also says that
+\(A.\operatorname{dartArc}(d)\) is the first listed arc and does not occur
+again among the path arcs.
 
 We check the intersection axioms for this cyclic list.  Consecutive arcs that
 come from two consecutive path edges meet at their common placed vertex, and
@@ -57,29 +47,21 @@ interior, forbidden by \(\noderef{OrdinaryPolygonalDrawing}\).  A point which
 is an endpoint of both arcs but is not the prescribed common endpoint would
 give either a repeated vertex of the simple path \(P\), or an occurrence of an
 endpoint of \(e\) as an interior vertex of \(P\), both impossible because
-\(P\) is vertex-simple and lies in \(G-e\).  In the one-edge case, the new
-subdivision point \(r\) is not a vertex placement and lies only on the
-subdivided path edge; the preceding crossing-free and no-vertex-in-interior
-arguments rule out any additional intersection with the edge \(e\), while the
-\(\noderef{PolygonalArc}\) simplicity fields rule out any additional
-intersection between the two subarcs.
+\(P\) is vertex-simple and lies in \(G-e\).
 
 The same case analysis proves that nonconsecutive listed arcs are disjoint.
 Two nonconsecutive pieces from distinct graph edges cannot meet in their
 relative interiors by the crossing-set argument, cannot meet by an endpoint of
 one lying in the relative interior of the other by the no-vertex-in-interior
 field of \(\noderef{OrdinaryPolygonalDrawing}\), and cannot share endpoints
-because \(P\) has no repeated vertices and avoids \(e\).  The only pieces from
-the same graph edge occur in the one-edge subdivision case, where the two
-subarcs are consecutive rather than nonconsecutive.
+because \(P\) has no repeated vertices and avoids \(e\).
 
 Therefore the cyclic list just constructed satisfies the defining fields of a
-\(\noderef{SimpleClosedPolygonalCurve}\).  Let \(J\) be the simple closed
-polygonal curve with this carrier and cyclic successor.  Its carrier is the
-union of the listed arc carriers.  Every listed carrier is contained in the
-carrier of a drawn edge arc of \(D\), and \(\noderef{OrdinaryDrawingImage}\)
-is the union of all drawn edge-arc carriers together with the vertex
-placements, so \(|J|\subseteq |D|\).  The listed arc corresponding to \(e\) is
-\(A.\operatorname{dartArc}(d)\) itself, giving the required oriented edge arc
-of \(J\).
+\(\noderef{SimpleClosedPolygonalCurveOfCyclicArcList}\).  Let \(J\) be the
+simple closed polygonal curve obtained from that helper.  Its carrier is the
+union of the listed arc carriers.  Every listed carrier is contained in
+\(\operatorname{OrdinaryDrawingImage}(G,D)\), so \(|J|\subseteq |D|\).  Since
+the first listed arc is \(A.\operatorname{dartArc}(d)\), the same helper gives
+an edge arc of \(J\) whose carrier, source, and target are exactly those of
+\(A.\operatorname{dartArc}(d)\).
 \end{proof}
