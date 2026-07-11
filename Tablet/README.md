@@ -460,6 +460,7 @@
 | SimpleClosedPolygonalCurve | definition | - | closed |
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | closed |
 | SimpleClosedPolygonalCurveEdgeArcTraversalList | proof | Cyclic traversal list of the edge arcs | closed |
+| SimpleClosedPolygonalCurveOfCyclicArcList | proof | Simple closed curve from a cyclic arc list | closed |
 | SingleVertexPolygonalScreening | proof | Single moving-vertex screening | closed |
 | SingletonPathInGeneralPosition | proof | - | closed |
 | StraightSegmentEndpointSphereBranch | proof | Endpoint sphere cut of a straight segment | closed |
@@ -506,4 +507,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 477/501 closed
+**Summary:** 478/502 closed

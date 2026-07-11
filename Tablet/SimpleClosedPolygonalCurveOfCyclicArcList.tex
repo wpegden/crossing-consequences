@@ -1,0 +1,66 @@
+\begin{helper}[Simple closed curve from a cyclic arc list]
+Let \(L\) be a finite list of polygonal arcs with no repeated entries and with
+\(|L|\geq 2\).  Let \(L.\mathrm{formPerm}\) be the cyclic permutation which
+sends each entry of \(L\) to the next entry, with the last entry sent back to
+the first.  Suppose that for every listed arc \(\gamma\), the target of
+\(\gamma\) is the source of \(L.\mathrm{formPerm}(\gamma)\), and the carriers
+of these two adjacent arcs meet exactly in the singleton
+\(\{\gamma.target\}\).  Suppose also that whenever \(\gamma\) and \(\delta\)
+are listed arcs and \(\delta\) is neither \(\gamma\), nor the cyclic successor
+of \(\gamma\), nor has \(\gamma\) as its cyclic successor, then the carriers
+of \(\gamma\) and \(\delta\) are disjoint.
+
+Then there is a simple closed polygonal curve \(J\) whose edge arcs are exactly
+the finset underlying \(L\), whose carrier is the union of the listed arc
+carriers, and whose first listed arc, if \(L\) has head \(\gamma_0\), occurs as
+an edge arc of \(J\).
+\end{helper}
+\begin{proof}
+Let \(E\) be the finset underlying the list \(L\).  Since \(|L|\geq 2\), the
+list is nonempty, so \(E\) is nonempty.  The standard list-permutation facts
+for \(L.\mathrm{formPerm}\) say first that this permutation preserves
+membership in \(L\), and hence preserves membership in \(E\).  Therefore its
+restriction to the subtype of arcs belonging to \(E\) is a well-defined
+permutation \(\sigma\) of that subtype.
+
+Define \(J.edgeArcs=E\), define
+\[
+  J.carrier=\bigcup_{\gamma\in E} |\gamma|,
+\]
+and define \(J.successor=\sigma\).  We verify the fields of
+\(\noderef{SimpleClosedPolygonalCurve}\).  The carrier equality is true by
+definition, and \(E\) is nonempty by the preceding paragraph.
+
+Because \(L\) has no repetitions and length at least two, the standard
+\(\mathrm{formPerm}\) theorem says that \(L.\mathrm{formPerm}\) is a single
+cycle on its support, namely on the entries of \(L\).  Every element of the
+subtype \(E\) is an entry of \(L\).  Thus any two subtype elements are in the
+same cycle of \(L.\mathrm{formPerm}\); restricting the permutation to the
+membership subtype preserves same-cycle relation, so some iterate of
+\(\sigma\) carries either one to the other.  This is exactly the
+single-cycle field for \(J.successor\).
+
+For an edge arc \(\gamma\in E\), the corresponding listed arc belongs to
+\(L\).  The assumed cyclic endpoint condition gives
+\(\gamma.target=\sigma(\gamma).source\), since \(\sigma\) is the restriction
+of \(L.\mathrm{formPerm}\).  The assumed adjacent-intersection condition
+similarly gives
+\[
+  |\gamma|\cap|\sigma(\gamma)|=\{\gamma.target\}.
+\]
+Thus the adjacent endpoint and adjacent intersection fields hold.
+
+Finally let \(\gamma,\delta\in E\) satisfy the three nonadjacency inequalities
+from \(\noderef{SimpleClosedPolygonalCurve}\): \(\delta\neq\gamma\),
+\(\delta\neq\sigma(\gamma)\), and \(\sigma(\delta)\neq\gamma\).  Forgetting
+the subtype membership gives exactly that the underlying listed arcs are
+distinct, not cyclic successors in the first direction, and not cyclic
+successors in the reverse direction.  The nonadjacent-disjointness hypothesis
+on \(L\) therefore gives \(|\gamma|\cap|\delta|=\varnothing\), i.e. the
+required disjointness field.
+
+The resulting structure is a simple closed polygonal curve with edge arcs
+\(E=L.toFinset\) and carrier the displayed union.  If \(L.head?=\gamma_0\),
+then \(\gamma_0\) is an entry of \(L\), hence belongs to \(E=J.edgeArcs\);
+viewing it with this membership proof gives the required edge-arc occurrence.
+\end{proof}
