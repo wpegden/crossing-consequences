@@ -68,12 +68,26 @@ carrier of \(\tau\) is contained in \(|\delta|=|\gamma|\), the hypothesis says
 contain \(a\).
 
 We next choose the collar of \(\tau\) so that it avoids all of \(K\) and also
-the old prefix of \(\delta\) cut off at the artificial endpoint \(c\).  Choose
-a point \(d\) on the same listed segment of \(\delta\), strictly between \(a\)
-and \(c\) in the local order and so close to \(c\) that the segment from \(d\)
-to \(c\) contains no point of \(X\).  Let \(P_{\mathrm{far}}\) be the compact
-old prefix from \(a\) to \(d\), and let \(P_{\mathrm{near}}\) be the remaining
-open backward germ from \(d\) to \(c\).  The compact set
+the old prefix of \(\delta\) cut off at the artificial endpoint \(c\).  First
+choose endpoint-isolating radii \(R_0,R_1\) for \(\tau\) by
+\(\noderef{PolygonalArcEndpointIsolationExists}\).  Fix a positive source
+radius \(r_0<R_0\).  Decreasing endpoint-isolating radii preserves the
+defining endpoint-isolation inequalities and carrier-inclusion fields in
+\(\noderef{PolygonalArcEndpointIsolation}\), so for every positive
+\(r'\le R_1\) the pair \(r_0,r'\) is still endpoint-isolating for \(\tau\).
+
+Since \(c\) lies in the relative interior of the listed segment
+\([\delta_j,\delta_{j+1}]\), the points of that same segment lying strictly
+before \(c\) approach \(c\).  Choose a point \(d\) on this segment, strictly
+between \(\delta_j\) and \(c\), so close to \(c\) that
+\[
+  \operatorname{dist}(c,d)<r_0
+\]
+and that the segment from \(d\) to \(c\) contains no point of \(X\).  The last
+condition is possible because \(c\) was chosen before the first point of
+\(X\) in the order from \(a\) to \(b\).  Let \(P_{\mathrm{far}}\) be the
+compact old prefix from \(a\) to \(d\), and let \(P_{\mathrm{near}}\) be the
+remaining open backward germ from \(d\) to \(c\).  The compact set
 \[
   F=K\cup P_{\mathrm{far}}
 \]
@@ -82,18 +96,25 @@ paragraph, and \(P_{\mathrm{far}}\) is disjoint from \(|\tau|\) because the
 simple arc \(\delta\) meets the tail only after \(c\).  By compactness of
 \(F\), compactness of \(|\tau|\) from \(\noderef{PolygonalArc}\), and
 \(\noderef{PositiveSeparation}\), there is positive clearance between
-\(F\) and \(|\tau|\).  The endpoint radius at the source \(c\) is chosen
-smaller than \(\operatorname{dist}(c,d)\).  Thus the only part of the old
-prefix not handled by the compact forbidden set, namely
-\(P_{\mathrm{near}}\), lies in the source endpoint ball and on the negative
-ray opposite the initial direction of \(\tau\).  Therefore, to avoid
-\(P_{\mathrm{near}}\), it is enough that the source part of the eventual
-collar, after deleting \(\tau.relativeInterior\), lie in the positive
-initial-coordinate cone of \(\noderef{PolygonalArcInitialEndpointCone}\), and
-that the collar omit the endpoint \(c\).  The construction below imposes
-exactly these source endpoint conditions.  Since the tail \(\tau\) contains
-every crossing point in \(X\), any collar neighborhood of
-\(\tau.relativeInterior\) will still contain every crossing point in \(X\).
+\(F\) and \(|\tau|\).  The only part of the old prefix not handled by the
+compact forbidden set is \(P_{\mathrm{near}}\).  Every point \(z\in
+P_{\mathrm{near}}\) has the form \(z=(1-t)c+t d\) with \(0<t<1\), so
+\[
+  \operatorname{dist}(z,c)=t\,\operatorname{dist}(d,c)<r_0 .
+\]
+Thus \(P_{\mathrm{near}}\subset B(c,r_0)\).  Also, because \(d,c,\delta_{j+1}\)
+lie on the same straight listed segment with \(d\) before \(c\), the germ
+\(P_{\mathrm{near}}\) lies on the negative ray opposite the initial direction
+of \(\tau\), whose first segment starts at \(c\) and points toward
+\(\delta_{j+1}\).  Therefore, to avoid \(P_{\mathrm{near}}\), it is enough
+that the source part of the eventual collar, after deleting
+\(\tau.relativeInterior\), lie in the positive initial-coordinate cone of
+\(\noderef{PolygonalArcInitialEndpointCone}\), that every non-source part of
+the collar be disjoint from \(B(c,r_0)\), and that the collar omit the endpoint
+\(c\).  The construction below imposes exactly these source endpoint
+conditions.  Since the tail \(\tau\) contains every crossing point in \(X\),
+any collar neighborhood of \(\tau.relativeInterior\) will still contain every
+crossing point in \(X\).
 
 Choose a disk \(B(b,\rho)\) around the free endpoint \(b\) so small that it is
 disjoint from \(K\), disjoint from the old prefix, disjoint from every
@@ -109,11 +130,9 @@ the final incoming direction \(p_{m-1}-b\), apply
     \bigl(\{b+t(p_{m-1}-b):t>0\}\cup\{b\}\bigr)
 \]
 is open and connected, and that sufficiently small lower and upper terminal
-half-cones lie in \(D^*\).  By
-\(\noderef{PolygonalArcEndpointIsolationExists}\), \(\tau\) has a target
-endpoint-isolating radius; fix positive target parameters \(r_1,K_1\) with
-\(r_1\) smaller than that target endpoint-isolating radius and with \(r_1,K_1\)
-small enough that the two slit-disk half-cones contain
+half-cones lie in \(D^*\).  Fix positive target parameters \(r_1,K_1\) with
+\(r_1<R_1\) and with \(r_1,K_1\) small enough that the two slit-disk half-cones
+contain
 \[
   \operatorname{PolygonalArcTerminalEndpointLeftCone}(\tau,r_1,K_1)
   \quad\text{and}\quad
@@ -133,14 +152,13 @@ because the only part of \(|\gamma|=|\delta|\) in the disk is the deleted
 final germ of \(\tau\) together with \(b\).
 
 Now build a single collar \(S\) carrying both the avoidance and the
-side-specific endpoint data.  Choose endpoint-isolating radii for \(\tau\) and
-decrease them if necessary; decreasing preserves the defining
-endpoint-isolation inequalities and carrier-inclusion fields in
-\(\noderef{PolygonalArcEndpointIsolation}\).  Thus we may assume the source
-radius \(r_0\) is smaller than \(\operatorname{dist}(c,d)\), and the target
-radius is exactly the \(r_1\) fixed above.  Choose the positive scale
-\(\eta\) smaller than the separation between \(F\) and \(|\tau|\), and choose
-any positive source aperture \(K_0\).
+side-specific endpoint data.  We use the source radius \(r_0\) fixed before
+choosing \(d\) and the target radius \(r_1\) fixed for the slit disk.  Since
+\(r_0<R_0\) and \(r_1<R_1\), the pair \(r_0,r_1\) is obtained from the
+endpoint-isolating pair \(R_0,R_1\) by decreasing; hence it is still an
+endpoint-isolating pair by \(\noderef{PolygonalArcEndpointIsolation}\).  Choose
+the positive scale \(\eta\) smaller than the separation between \(F\) and
+\(|\tau|\), and choose any positive source aperture \(K_0\).
 
 Apply \(\noderef{PolygonalArcCollarControlRadiiExistsBelow}\) to \(\tau\) with
 this \(\eta,r_0,r_1\).  It gives control radii whose endpoint radii are below
@@ -181,11 +199,14 @@ cone-bound inequality from
 other tubes and non-source vertex collars are disjoint from the source ball by
 the endpoint-disjointness conclusions just cited.  Hence every point of the
 assembled collar inside \(B(c,r_0)\) and outside
-\(\tau.relativeInterior\) lies in the positive initial cone.  Since
-\(P_{\mathrm{near}}\) lies in \(B(c,r_0)\) on the opposite negative ray and
-the endpoint \(c\) is omitted by the endpoint local-side data, this same
-assembled collar is disjoint from \(P_{\mathrm{near}}\).  Since every point of
-the assembled collar is within \(\eta\) of \(|\tau|\), the choice of
+\(\tau.relativeInterior\) lies in the positive initial cone.  Points of the
+assembled collar outside \(B(c,r_0)\) cannot meet \(P_{\mathrm{near}}\),
+because \(P_{\mathrm{near}}\subset B(c,r_0)\).  Points of the assembled collar
+inside \(B(c,r_0)\) and away from \(\tau.relativeInterior\) lie in the positive
+initial cone, while \(P_{\mathrm{near}}\) lies on the opposite negative ray;
+the common endpoint \(c\) is omitted by the endpoint local-side data.  Thus
+the assembled collar is disjoint from \(P_{\mathrm{near}}\).  Since every point
+of the assembled collar is within \(\eta\) of \(|\tau|\), the choice of
 \(\eta\) also makes it disjoint from \(F=K\cup P_{\mathrm{far}}\).  Thus this
 one collar avoids \(K\) and the entire old prefix.
 
