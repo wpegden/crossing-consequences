@@ -56,17 +56,81 @@ lemma ArcCrossingEliminationInCollar
         0 < ε ∧
           (∀ x, x ∈ α.carrier ∩ γ.carrier → ε ≤ dist x γ.source) ∧
             IsCompact (γ.carrier ∩ {x | ε ≤ dist x γ.source}) ∧
-              Disjoint (γ.carrier ∩ {x | ε ≤ dist x γ.source}) K) ∨
+              Disjoint (γ.carrier ∩ {x | ε ≤ dist x γ.source}) K ∧
+                γ.carrier ∩ K = ({γ.source} : Set (EuclideanSpace ℝ (Fin 2)))) ∨
         (∃ ε : ℝ,
           0 < ε ∧
             (∀ x, x ∈ α.carrier ∩ γ.carrier → ε ≤ dist x γ.target) ∧
               IsCompact (γ.carrier ∩ {x | ε ≤ dist x γ.target}) ∧
-                Disjoint (γ.carrier ∩ {x | ε ≤ dist x γ.target}) K) := by
+                Disjoint (γ.carrier ∩ {x | ε ≤ dist x γ.target}) K ∧
+                  γ.carrier ∩ K = ({γ.target} : Set (EuclideanSpace ℝ (Fin 2)))) := by
     rcases hpendant with ⟨hγK, _hγtargetK⟩ | ⟨hγK, _hγsourceK⟩
-    · exact Or.inl
-        (ArcCrossingAttachmentClearance K γ α γ.source
-          hγsource hXfinite hXnonempty hγK)
-    · exact Or.inr
-        (ArcCrossingAttachmentClearance K γ α γ.target
-          hγtarget hXfinite hXnonempty hγK)
-  sorry
+    · obtain ⟨ε, hεpos, hcrossAway, htailCompact, htailDisjoint⟩ :=
+        ArcCrossingAttachmentClearance K γ α γ.source
+          hγsource hXfinite hXnonempty hγK
+      exact Or.inl
+        ⟨ε, hεpos, hcrossAway, htailCompact, htailDisjoint, hγK⟩
+    · obtain ⟨ε, hεpos, hcrossAway, htailCompact, htailDisjoint⟩ :=
+        ArcCrossingAttachmentClearance K γ α γ.target
+          hγtarget hXfinite hXnonempty hγK
+      exact Or.inr
+        ⟨ε, hεpos, hcrossAway, htailCompact, htailDisjoint, hγK⟩
+  rcases htailClearance with hsourceClearance | htargetClearance
+  · rcases hsourceClearance with
+      ⟨ε, hεpos, hcrossAway, _htailCompact, _htailDisjoint, hγKsource⟩
+    let Kfar : Set (EuclideanSpace ℝ (Fin 2)) :=
+      K ∩ {z | ε / 2 ≤ dist z γ.source}
+    have hKfarCompact : IsCompact Kfar := by
+      have hclosed : IsClosed {z : EuclideanSpace ℝ (Fin 2) |
+          ε / 2 ≤ dist z γ.source} := by
+        exact isClosed_le continuous_const (continuous_id.dist continuous_const)
+      simpa [Kfar] using hK.inter_right hclosed
+    have hKfarDisjointCarrier : Disjoint Kfar γ.carrier := by
+      rw [Set.disjoint_left]
+      intro z hzKfar hzγ
+      have hzγK : z ∈ γ.carrier ∩ K := ⟨hzγ, hzKfar.1⟩
+      have hzSourceMem :
+          z ∈ ({γ.source} : Set (EuclideanSpace ℝ (Fin 2))) := by
+        simpa [hγKsource] using hzγK
+      have hzSource : z = γ.source := by
+        simpa using hzSourceMem
+      have hzAway : ε / 2 ≤ dist z γ.source := hzKfar.2
+      rw [hzSource, dist_self] at hzAway
+      linarith
+    obtain ⟨S, hSfar⟩ :=
+      (PolygonalArcCollar.{0} γ Kfar hKfarCompact hKfarDisjointCarrier).1
+    have hcrossAwayFar :
+        ∀ x, x ∈ α.carrier ∩ γ.carrier → ε / 2 ≤ dist x γ.source := by
+      intro x hx
+      have hxAway := hcrossAway x hx
+      linarith
+    sorry
+  · rcases htargetClearance with
+      ⟨ε, hεpos, hcrossAway, _htailCompact, _htailDisjoint, hγKtarget⟩
+    let Kfar : Set (EuclideanSpace ℝ (Fin 2)) :=
+      K ∩ {z | ε / 2 ≤ dist z γ.target}
+    have hKfarCompact : IsCompact Kfar := by
+      have hclosed : IsClosed {z : EuclideanSpace ℝ (Fin 2) |
+          ε / 2 ≤ dist z γ.target} := by
+        exact isClosed_le continuous_const (continuous_id.dist continuous_const)
+      simpa [Kfar] using hK.inter_right hclosed
+    have hKfarDisjointCarrier : Disjoint Kfar γ.carrier := by
+      rw [Set.disjoint_left]
+      intro z hzKfar hzγ
+      have hzγK : z ∈ γ.carrier ∩ K := ⟨hzγ, hzKfar.1⟩
+      have hzTargetMem :
+          z ∈ ({γ.target} : Set (EuclideanSpace ℝ (Fin 2))) := by
+        simpa [hγKtarget] using hzγK
+      have hzTarget : z = γ.target := by
+        simpa using hzTargetMem
+      have hzAway : ε / 2 ≤ dist z γ.target := hzKfar.2
+      rw [hzTarget, dist_self] at hzAway
+      linarith
+    obtain ⟨S, hSfar⟩ :=
+      (PolygonalArcCollar.{0} γ Kfar hKfarCompact hKfarDisjointCarrier).1
+    have hcrossAwayFar :
+        ∀ x, x ∈ α.carrier ∩ γ.carrier → ε / 2 ≤ dist x γ.target := by
+      intro x hx
+      have hxAway := hcrossAway x hx
+      linarith
+    sorry
