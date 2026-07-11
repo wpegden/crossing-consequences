@@ -1,0 +1,80 @@
+\begin{helper}[Extending an ordinary partial drawing by one edge]
+Let \(G\) be a finite simple graph with finite edge set.  Let \(S\) be a
+finite set of already drawn edges, let \(P\) be an ordinary partial polygonal
+drawing of \(G\) on \(S\) in the sense of
+\(\noderef{OrdinaryDrawingPartialData}\), and let \(e\in E(G)\setminus S\).
+Then there exists an ordinary partial polygonal drawing of \(G\) on
+\(S\cup\{e\}\).
+\end{helper}
+\begin{proof}
+Apply \(\noderef{OrdinaryDrawingPartialDataOneEdgeAvoidance}\) to \(P\) and
+the undrawn edge \(e\).  We obtain endpoints \(u,v\), an auxiliary point \(z\),
+and a polygonal arc \(\Gamma\) with vertex list
+\([P(u),z,P(v)]\), source \(P(u)\), target \(P(v)\), and carrier
+\([P(u),z]\cup[z,P(v)]\).  The same helper states that no placed vertex, no old
+crossing, and no old arc vertex lies in the relative interior of \(\Gamma\);
+that \(z\) lies on no old elementary segment; that neither new elementary
+segment shares a nondegenerate subsegment with an old elementary segment; and
+that every interior intersection of a new elementary segment with an old
+elementary segment is transverse.
+
+Define the enlarged partial drawing as follows.  The vertex placement is the
+one from \(P\).  The edge arc for the new edge \(e\) is \(\Gamma\), and the edge
+arc for every old edge \(f\in S\) is the old arc \(P(f)\).  The endpoint
+condition for old edges is inherited from \(P\), and the endpoint condition for
+the new edge is exactly the endpoint conclusion of the avoidance helper.
+
+It remains to define the finite crossing set and verify the ordinary partial
+drawing axioms.  Let \(X\) be the set of all points lying in the relative
+interiors of two distinct arcs in the enlarged drawing.  We first prove \(X\)
+is finite.  If both arcs are old, the point belongs to the old finite crossing
+set \(P.crossingSet\), by the crossing-set axiom of
+\(\noderef{OrdinaryDrawingPartialData}\).  If one arc is \(\Gamma\) and the
+other is an old arc, then the point lies on one of the two new elementary
+segments and on one old elementary segment.  For each such pair of elementary
+segments there is at most one such point: two distinct points would span a
+nondegenerate segment contained in both elementary segments, contradicting the
+no-overlap conclusion of
+\(\noderef{OrdinaryDrawingPartialDataOneEdgeAvoidance}\).  There are only
+finitely many old elementary segments and two new elementary segments, so
+choosing the unique point when it exists gives a finite set containing all
+new-old crossings.  Thus \(X\) is contained in the union of \(P.crossingSet\)
+with this finite new-old list, and hence \(X\) is finite.  We take the enlarged
+crossing set to be the finite set \(X\) itself.
+
+The vertex-avoidance axiom is inherited for old edges from \(P\).  For the new
+edge it is one of the conclusions of
+\(\noderef{OrdinaryDrawingPartialDataOneEdgeAvoidance}\).  For the no-three
+interiors axiom, three old edges are handled by \(P\).  If the new edge and two
+old edges met at a point, then the two old relative interiors would make that
+point an old crossing, again by the crossing-set axiom of
+\(\noderef{OrdinaryDrawingPartialData}\).  The avoidance helper says no old
+crossing lies in the relative interior of \(\Gamma\), so this is impossible.
+There cannot be two distinct copies of the new edge in a triple of distinct
+edges.
+
+For transversality, old-old intersections are inherited from \(P\).  Consider
+an intersection between \(\Gamma\) and an old edge \(f\).  The point lies on one
+of the two new elementary segments and on some elementary segment of \(P(f)\).
+Because old arc vertices do not lie in the relative interior of \(\Gamma\), an
+old endpoint occurrence is excluded; because \(z\) lies on no old elementary
+segment, the bend point occurrence is excluded; and because the relative
+interior of \(\Gamma\) deletes \(P(u)\) and \(P(v)\), the new endpoint
+occurrences are excluded.  Hence the closed-segment incidences are actually
+open-segment incidences on both elementary segments.  The nonparallel
+conclusions of
+\(\noderef{OrdinaryDrawingPartialDataOneEdgeAvoidance}\) therefore give the
+required transverse-intersection certificate.  If the old edge is listed first
+and the new edge second, the same nonparallelity is reversed by the elementary
+fact that a nonzero vector is a scalar multiple of another vector iff the
+second is a scalar multiple of the first with reciprocal nonzero scalar.
+
+Finally, the no-shared-nondegenerate-subarc axiom is inherited for two old
+edges from \(P\).  For a new-old pair, any alleged nondegenerate subsegment
+contained in both arcs is contained in one of the two elementary segments of
+\(\Gamma\) and in an old elementary segment, contradicting the corresponding
+no-overlap conclusion of
+\(\noderef{OrdinaryDrawingPartialDataOneEdgeAvoidance}\).  These verifications
+show that the enlarged data is an ordinary partial polygonal drawing on
+\(S\cup\{e\}\).
+\end{proof}

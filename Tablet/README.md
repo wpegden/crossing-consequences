@@ -224,10 +224,11 @@
 | OrdinaryDrawingPartialData | definition | - | closed |
 | OrdinaryDrawingPartialDataComplete | definition | - | closed |
 | OrdinaryDrawingPartialDataOneEdgeAvoidance | proof | One-edge bend point avoiding the old partial drawing | closed |
+| OrdinaryDrawingPartialDataOneEdgeExtension | proof | Extending an ordinary partial drawing by one edge | closed |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | proof | - | closed |
 | OrdinaryDrawingVertexPlacementExists | proof | Injective finite vertex placements | closed |
 | OrdinaryPolygonalDrawing | definition | - | closed |
-| OrdinaryPolygonalDrawingNonempty | proof | Existence of ordinary polygonal drawings | open |
+| OrdinaryPolygonalDrawingNonempty | proof | Existence of ordinary polygonal drawings | closed |
 | PendantArcComplementConnected | proof | - | closed |
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | proof | - | closed |
 | PlanarClockwiseTwoRayEndpointConesInSector | proof | - | closed |
@@ -520,4 +521,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 496/515 closed
+**Summary:** 498/516 closed

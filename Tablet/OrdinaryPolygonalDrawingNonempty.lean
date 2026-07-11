@@ -1,9 +1,8 @@
 import Tablet.OrdinaryPolygonalDrawing
-import Tablet.OrdinaryDrawingAuxiliaryBendPointAvoidance
 import Tablet.OrdinaryDrawingEmptyPartialData
 import Tablet.OrdinaryDrawingFiniteEdgeOrder
 import Tablet.OrdinaryDrawingPartialDataComplete
-import Tablet.OrdinaryDrawingPartialDataOneEdgeAvoidance
+import Tablet.OrdinaryDrawingPartialDataOneEdgeExtension
 import Tablet.TwoSegmentPolygonalArc
 
 open Classical
@@ -15,39 +14,28 @@ lemma OrdinaryPolygonalDrawingNonempty {V : Type*} [Fintype V] (G : SimpleGraph 
     Nonempty (OrdinaryPolygonalDrawing G) := by
 -- BODY
   classical
-  -- Paper construction: place the vertices injectively, then draw the edges
-  -- one at a time through bend points avoiding a finite forbidden set.
-  let E := EuclideanSpace ℝ (Fin 2)
-  have finiteForbiddenArc :
-      ∀ (a b : E)
-        (points : Finset E)
-        (segments : Finset (E × E))
-        (lines : Finset (AffineSubspace ℝ E)),
-        a ≠ b →
-          (∀ s ∈ segments, s.1 ≠ s.2) →
-            (∀ ℓ ∈ lines, (ℓ : Set E).Nonempty ∧ Module.finrank ℝ ℓ.direction = 1) →
-              ∃ z : E, ∃ Γ : PolygonalArc,
-                z ∉ (points : Set E) ∧
-                  (∀ ℓ ∈ lines, z ∉ (ℓ : Set E)) ∧
-                    a ≠ z ∧
-                      (¬ ∃ c : ℝ, b - a = c • (z - a)) ∧
-                        Γ.source = a ∧ Γ.target = b := by
-    intro a b points segments lines hab hseg hline
-    obtain ⟨z, hzpoints, hzlines, _hzsupport, _hzparallelA, _hzparallelB, haz, hncol⟩ :=
-      OrdinaryDrawingAuxiliaryBendPointAvoidance a b points segments lines hab hseg hline
-    obtain ⟨Γ, hΓsource, hΓtarget, _hΓcarrier, _hΓrelativeInterior⟩ :=
-      TwoSegmentPolygonalArc a z b haz hncol
-    exact ⟨z, Γ, hzpoints, hzlines, haz, hncol, hΓsource, hΓtarget⟩
   obtain ⟨edgeOrder, hedgeOrder_nodup, hedgeOrder_cover⟩ :=
     OrdinaryDrawingFiniteEdgeOrder G
-  obtain ⟨emptyPartial⟩ := OrdinaryDrawingEmptyPartialData G
-  have completeFromFullPartial :
-      ∀ P : OrdinaryDrawingPartialData G (Finset.univ : Finset G.edgeFinset),
-        OrdinaryPolygonalDrawing G := by
-    intro P
-    exact OrdinaryDrawingPartialDataComplete G P
-  have oneEdgeAvoidanceStep :=
-    fun {drawn : Finset G.edgeFinset} (P : OrdinaryDrawingPartialData G drawn)
-        (e : G.edgeFinset) (he : e ∉ drawn) =>
-      OrdinaryDrawingPartialDataOneEdgeAvoidance G P e he
-  sorry
+  have partialAlong :
+      ∀ l : List G.edgeFinset, l.Nodup →
+        Nonempty (OrdinaryDrawingPartialData G l.toFinset) := by
+    intro l
+    induction l with
+    | nil =>
+        intro _hnodup
+        simpa using OrdinaryDrawingEmptyPartialData G
+    | cons e l ih =>
+        intro hnodup
+        have hparts := List.nodup_cons.mp hnodup
+        have he_not : e ∉ l.toFinset := by
+          simpa using hparts.1
+        obtain ⟨Ptail⟩ := ih hparts.2
+        simpa using OrdinaryDrawingPartialDataOneEdgeExtension G Ptail e he_not
+  obtain ⟨PfullList⟩ := partialAlong edgeOrder hedgeOrder_nodup
+  have hfull :
+      edgeOrder.toFinset = (Finset.univ : Finset G.edgeFinset) := by
+    ext e
+    simp [hedgeOrder_cover e]
+  have Pfull : OrdinaryDrawingPartialData G (Finset.univ : Finset G.edgeFinset) := by
+    simpa [hfull] using PfullList
+  exact ⟨OrdinaryDrawingPartialDataComplete G Pfull⟩
