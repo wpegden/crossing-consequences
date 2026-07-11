@@ -20,6 +20,7 @@ lemma ArcCrossingLocalSideApproaches
           α.target ∈ (K ∪ γ.carrier)ᶜ →
             W ⊆ (K ∪ γ.carrier)ᶜ →
               PolygonallyPathConnected W →
+                (∀ v : EuclideanSpace ℝ (Fin 2), v ∈ α.vertices → v ∉ γ.carrier) →
                 (∀ (i : ℕ) (hi : i + 1 < α.vertices.length)
                     (x : EuclideanSpace ℝ (Fin 2)),
                     x ∈ openSegment ℝ α.vertices[i] α.vertices[i + 1] →
@@ -54,7 +55,7 @@ lemma ArcCrossingLocalSideApproaches
                           α'.target = α.target ∧
                             α'.carrier ⊆ (K ∪ γ.carrier)ᶜ := by
 -- BODY
-  intro hfinite hαK hαsource hαtarget hWsub hWpath hcut hordered hcover
+  intro hfinite hαK hαsource hαtarget hWsub hWpath hαverticesAvoidγ hcut hordered hcover
   let Safe : Set (EuclideanSpace ℝ (Fin 2)) := (K ∪ γ.carrier)ᶜ
   by_cases hXempty :
       α.carrier ∩ γ.carrier = (∅ : Set (EuclideanSpace ℝ (Fin 2)))

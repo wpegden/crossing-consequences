@@ -19,10 +19,12 @@ Set
 By \(\noderef{PolygonalPathInGeneralPosition}\), the intersection of
 \(\alpha\) with the finite polygonal set \(\Gamma\) is finite.  Since
 \(|\Gamma|=|\gamma|\), the set \(X\) is finite.  The same general-position
-hypothesis says that no listed point of \(\Gamma\) lies on \(\alpha\), and
-the listed points of \(\Gamma\) include every vertex of \(\gamma\).  Thus any
-nonempty crossing of \(\alpha\) with \(\gamma\) occurs away from the vertices
-and endpoints of \(\gamma\), on straight interior pieces.
+hypothesis says that no listed vertex of \(\alpha\) lies on \(\Gamma\), so no
+listed vertex of \(\alpha\) lies on \(|\gamma|\).  It also says that no listed
+point of \(\Gamma\) lies on \(\alpha\), and the listed points of \(\Gamma\)
+include every vertex of \(\gamma\).  Thus any nonempty crossing of \(\alpha\)
+with \(\gamma\) occurs away from the vertices and endpoints of \(\gamma\), on
+straight interior pieces.
 
 If \(X=\varnothing\), take the original path \(\alpha\).  Its source and
 target are unchanged.  If \(y\in|\alpha|\), then \(y\notin K\) by the
@@ -45,13 +47,15 @@ and, for every segment-index occurrence of a crossing of \(\alpha\) with
 disjoint, and every point of a segment of \(\alpha\) lying on \(|\gamma|\) is
 covered by one of the selected intervals for that segment.
 
-Apply \(\noderef{ArcCrossingLocalSideApproaches}\) to this bypass data.  That
+Apply \(\noderef{ArcCrossingLocalSideApproaches}\) to this bypass data, together
+with the vertex-avoidance fact just obtained from general position.  That
 helper is the finite occurrence-level surgery step: on each selected interval
 it uses polygonal path connectivity of \(W\) to replace the corresponding
 piece of \(\alpha\) by a polygonal path in \(W\), leaves the unselected
 subpaths of \(\alpha\) unchanged, and concatenates the pieces in the original
 order along \(\alpha\).  The unchanged pieces remain disjoint from \(K\) and,
-by the coverage property, from \(|\gamma|\); the replacement pieces lie in
+by the coverage property and vertex avoidance, from \(|\gamma|\); the
+replacement pieces lie in
 \(W\subseteq\mathbb R^2\setminus(K\cup|\gamma|)\).  Since all cuts are made
 away from the endpoints of \(\alpha\), the concatenated path has the same
 source and target as \(\alpha\), and its whole carrier is contained in

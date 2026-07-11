@@ -33,6 +33,10 @@ lemma ArcCrossingEliminationInCollar
   intro hK hΓ hvertices hαK hαsource hαtarget hγsource hγtarget hgp hpendant
   have hXfinite : Set.Finite (α.carrier ∩ γ.carrier) := by
     simpa [hΓ] using hgp.2.2.2.2
+  have hαverticesAvoidγ :
+      ∀ v : EuclideanSpace ℝ (Fin 2), v ∈ α.vertices → v ∉ γ.carrier := by
+    intro v hv hvγ
+    exact (hgp.1 v hv) (by simpa [hΓ] using hvγ)
   by_cases hXempty :
       α.carrier ∩ γ.carrier = (∅ : Set (EuclideanSpace ℝ (Fin 2)))
   · refine ⟨α, rfl, rfl, ?_⟩
@@ -54,4 +58,4 @@ lemma ArcCrossingEliminationInCollar
     ⟨W, cutBefore, cutAfter, hWsub, hWpath, hcut, hordered, hcover⟩
   exact
     ArcCrossingLocalSideApproaches K γ α W cutBefore cutAfter
-      hXfinite hαK hαsource hαtarget hWsub hWpath hcut hordered hcover
+      hXfinite hαK hαsource hαtarget hWsub hWpath hαverticesAvoidγ hcut hordered hcover

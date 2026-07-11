@@ -6,7 +6,8 @@ of \(\alpha\) lie outside \(K\cup|\gamma|\), and
 \[
   W\subseteq \mathbb R^2\setminus(K\cup|\gamma|)
 \]
-is polygonally path connected.  Suppose that for every occurrence of a point
+is polygonally path connected.  Suppose also that every listed vertex of
+\(\alpha\) avoids \(|\gamma|\).  Suppose that for every occurrence of a point
 \(x\in|\gamma|\) on a segment
 \([\alpha_i,\alpha_{i+1}]\) of \(\alpha\) there are cut points
 \[
@@ -55,12 +56,14 @@ complement.
 
 Now consider an unselected subpath of \(\alpha\).  Its carrier is contained in
 \(|\alpha|\), hence is disjoint from \(K\) because
-\(|\alpha|\subseteq K^c\).  If such an unselected subpath met \(|\gamma|\),
-then the coverage hypothesis would put that meeting point inside one of the
-selected intervals for the same original segment.  But the unselected subpath
-is, by construction, outside all selected intervals except possibly at cut
-endpoints; those endpoints lie in \(W\subseteq|\gamma|^c\).  Therefore every
-unselected subpath is also disjoint from \(|\gamma|\).
+\(|\alpha|\subseteq K^c\).  If such an unselected subpath met \(|\gamma|\) in
+the interior of one original segment, then the coverage hypothesis would put
+that meeting point inside one of the selected intervals for the same original
+segment.  But the unselected subpath is, by construction, outside all selected
+intervals except possibly at cut endpoints; those endpoints lie in
+\(W\subseteq|\gamma|^c\).  If the meeting point were a listed vertex of
+\(\alpha\), it would contradict the vertex-avoidance hypothesis.  Therefore
+every unselected subpath is also disjoint from \(|\gamma|\).
 
 We now build the final vertex list explicitly.  Traverse the refined list of
 pieces in the order described above.  For an unchanged piece, append its final
