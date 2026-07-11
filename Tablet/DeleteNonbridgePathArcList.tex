@@ -1,0 +1,54 @@
+\begin{helper}[Ordered arc list from a return path and the deleted edge]
+Let \(G\) be a finite simple graph with an ordinary polygonal drawing \(D\),
+and let \(A\) be plane face data for \(D\).  Let \(d\) be a dart of \(G\), and
+let \(p\) be a vertex-simple walk in
+\[
+  G-\{\{d.\operatorname{snd},d.\operatorname{fst}\}\}
+\]
+from \(d.\operatorname{snd}\) to \(d.\operatorname{fst}\).  Then \(p\),
+viewed as a walk \(q\) of \(G\), is still vertex-simple and nonempty.  Moreover
+there is a finite ordered list of polygonal arcs
+\[
+  A.\operatorname{dartArc}(d),
+  A.\operatorname{dartArc}(q_1),\ldots,A.\operatorname{dartArc}(q_m),
+\]
+where \(q_1,\ldots,q_m\) are the darts of \(q\), such that the first listed arc
+is \(A.\operatorname{dartArc}(d)\), every listed carrier is contained in
+\(\operatorname{OrdinaryDrawingImage}(G,D)\), consecutive listed arcs have
+matching endpoints, the first path arc starts at the target of
+\(A.\operatorname{dartArc}(d)\), and the last path arc ends at the source of
+\(A.\operatorname{dartArc}(d)\).
+\end{helper}
+\begin{proof}
+The deleted graph is a subgraph of \(G\), so mapping the walk \(p\) along this
+inclusion gives a walk \(q\) of \(G\) with the same ordered vertices and the
+same ordered darts, now regarded as darts of \(G\).  A graph inclusion preserves
+the property of being a path, hence \(q\) is vertex-simple.  Since \(d\) is a
+dart, its two endpoints are adjacent and therefore distinct; \(q\) starts at
+\(d.\operatorname{snd}\) and ends at \(d.\operatorname{fst}\), so \(q\) cannot
+be the empty walk.
+
+Form the ordered list whose first entry is \(A.\operatorname{dartArc}(d)\) and
+whose remaining entries are the arcs \(A.\operatorname{dartArc}(q_i)\) for the
+darts of \(q\), in their walk order.  The first-entry and membership assertions
+are immediate from this definition.
+
+For carrier containment, use \(\noderef{PlaneFaceData}\): for every dart \(r\),
+the carrier of \(A.\operatorname{dartArc}(r)\) is the carrier of the drawn edge
+arc \(D.\operatorname{edgeArc}(A.\operatorname{dartEdge}(r))\).  By
+\(\noderef{OrdinaryDrawingImage}\), the ordinary drawing image is the union of
+all vertex placements and all drawn edge-arc carriers.  Hence each listed arc
+carrier lies in \(\operatorname{OrdinaryDrawingImage}(G,D)\).
+
+It remains to check endpoint matching.  The darts of a walk form an ordered
+chain: the head of each dart is the tail of the next dart.  Applying
+\(\noderef{PlaneFaceData}\), the source of \(A.\operatorname{dartArc}(r)\) is
+the placement of \(r.\operatorname{fst}\), and its target is the placement of
+\(r.\operatorname{snd}\).  Therefore consecutive path-dart arcs have matching
+endpoints.  The first dart of \(q\) starts at \(d.\operatorname{snd}\), so the
+target of \(A.\operatorname{dartArc}(d)\), which is the placement of
+\(d.\operatorname{snd}\), equals the source of the first path arc.  The last
+dart of \(q\) ends at \(d.\operatorname{fst}\), so the target of the last path
+arc equals the source of \(A.\operatorname{dartArc}(d)\).  These are precisely
+the claimed endpoint adjacencies.
+\end{proof}

@@ -66,9 +66,10 @@
 | DeleteEdgeOldFaceMap | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData |
 | DeleteEdgeOldFaceMapTwoFaceQuotient | helper | proof | open | - | The deleted-edge old-face map has one two-face fiber | DeleteEdgeOldFaceMap, DeletedEdgeComplementComponents, DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData |
 | DeleteNonbridgeMergesFaces | lemma | proof | closed | - | - | DeleteEdgeInheritedFaceData, DeleteEdgeOldFaceMap, DeleteEdgeOldFaceMapTwoFaceQuotient, DeleteNonbridgeSideFacesDistinct, DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArcCollar, PolygonalJordanSeparation |
+| DeleteNonbridgePathArcList | helper | proof | closed | - | Ordered arc list from a return path and the deleted edge | OrdinaryDrawingImage, PlaneFaceData |
 | DeleteNonbridgeReturnPathWitness | helper | proof | closed | - | Non-bridge edge has a simple return path after deletion | Preamble |
 | DeleteNonbridgeSideFacesDistinct | helper | proof | closed | - | Non-bridge side faces are distinct | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, DeleteNonbridgeSimpleClosedCurveWitness, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PlaneFaceDataJordanCurveSideStripsSeparated, PolygonalJordanSeparation, PolygonalPathCarrierConnected, PolygonalSideStrips |
-| DeleteNonbridgeSimpleClosedCurveWitness | helper | proof | open | - | Non-bridge edge gives a Jordan curve in the drawing | DeleteNonbridgeReturnPathWitness, OrdinaryDrawingImage, PlaneFaceData, SimpleClosedPolygonalCurve |
+| DeleteNonbridgeSimpleClosedCurveWitness | helper | proof | open | - | Non-bridge edge gives a Jordan curve in the drawing | DeleteNonbridgePathArcList, DeleteNonbridgeReturnPathWitness, OrdinaryDrawingImage, PlaneFaceData, SimpleClosedPolygonalCurve |
 | DeletedEdgeCandidateFaceSetBasic | lemma | proof | closed | - | - | DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | DeletedEdgeCandidateFaceSetMaximal | lemma | proof | closed | - | - | DeletedEdgeCandidateFaceSetBasic, DeletedEdgePathAtomClassification, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen |
 | DeletedEdgeCandidateFacesComplete | lemma | proof | closed | - | - | DeletedEdgeCandidateFaceSetBasic, DeletedEdgeCandidateFaceSetMaximal, DeletedEdgeDrawingImageComplementIdentity, DeletedEdgePathAtomClassification, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen |
@@ -504,4 +505,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 500 nodes | **Closed:** 476 | **Open:** 24
+**Total:** 501 nodes | **Closed:** 477 | **Open:** 24

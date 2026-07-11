@@ -2,6 +2,7 @@ import Tablet.OrdinaryDrawingImage
 import Tablet.PlaneFaceData
 import Tablet.SimpleClosedPolygonalCurve
 import Tablet.DeleteNonbridgeReturnPathWitness
+import Tablet.DeleteNonbridgePathArcList
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 open Classical
@@ -22,4 +23,7 @@ lemma DeleteNonbridgeSimpleClosedCurveWitness {V : Type*} [Fintype V] (G : Simpl
 -- BODY
   classical
   rcases DeleteNonbridgeReturnPathWitness G e he with ⟨d, hd, p, hp⟩
+  rcases DeleteNonbridgePathArcList G D A d p hp with
+    ⟨q, hq_eq, hq_path, hq_nonempty, arcs, harcs, hd_mem_arcs, hhead_arcs,
+      hcarrier_arcs, hchain_arcs, hfirst_attach, hlast_attach⟩
   sorry
