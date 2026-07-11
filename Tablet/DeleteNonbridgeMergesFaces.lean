@@ -1,5 +1,7 @@
 import Tablet.DeleteEdgeInheritedFaceData
 import Tablet.DeleteEdgeOldFaceMap
+import Tablet.DeleteEdgeOldFaceMapTwoFaceQuotient
+import Tablet.DeleteNonbridgeSideFacesDistinct
 import Tablet.PlaneFaceData
 import Tablet.DrawingFaceComponent
 import Tablet.PolygonalArcCollar
@@ -46,4 +48,17 @@ lemma DeleteNonbridgeMergesFaces {V : Type*} [Fintype V] (G : SimpleGraph V)
                                   @Fintype.card Adel.Face Adel.faceFintype + 1 =
                                     @Fintype.card A.Face A.faceFintype := by
 -- BODY
-  sorry
+  classical
+  dsimp
+  rcases DeleteEdgeInheritedFaceData G D hD A e with
+    ⟨Ddel, Adel, hDdel, hvertex, hedges⟩
+  refine ⟨Ddel, hDdel, hvertex, hedges, ?_⟩
+  refine ⟨Adel, ?_⟩
+  rcases DeleteNonbridgeSideFacesDistinct G D hD A e hconn he with
+    ⟨d, hd, hdistinct⟩
+  refine ⟨d, hd, hdistinct, ?_⟩
+  rcases
+    DeleteEdgeOldFaceMapTwoFaceQuotient G D hD A e Ddel Adel hvertex hedges d hd
+      hdistinct with
+    ⟨oldToNew, hcontain, hmerge, hrel, hiff, hunchanged, hsurj, hcard⟩
+  exact ⟨oldToNew, hcontain, hmerge, hrel, hiff, hunchanged, hsurj, hcard⟩

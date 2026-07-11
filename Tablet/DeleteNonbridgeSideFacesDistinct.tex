@@ -1,0 +1,47 @@
+\begin{helper}[Non-bridge side faces are distinct]
+Let \(G\) be a connected graph with a crossing-free ordinary polygonal drawing
+\(D\) and plane face data \(A\).  If \(e\) is an edge of \(G\) which is not a
+bridge, then there is an orientation \(d\) of \(e\) such that the face
+containing the left local side of \(d\) is different from the face containing
+the left local side of \(d^{\rm symm}\).
+\end{helper}
+\begin{proof}
+Choose an orientation \(d\) of \(e\).  Since \(G\) is connected and \(e\) is
+not a bridge, deleting \(e\) does not disconnect the two endpoints of \(e\):
+there is a walk in \(G-e\) from the terminal endpoint of \(d\) back to the
+initial endpoint of \(d\).  Remove closed subwalks between consecutive
+repeated vertices.  The remaining walk is a simple path in \(G-e\) with the
+same endpoints.
+
+Draw this simple path using the arcs of \(D\), and add the drawn arc of \(e\).
+Because \(D\) is an ordinary crossing-free drawing, no vertex lies in an edge
+relative interior, distinct nonincident edge interiors do not meet, and
+adjacent edge arcs meet only at their common endpoint.  Hence the path arc and
+the edge arc \(e\) are internally disjoint polygonal arcs with the same two
+endpoints.  Their union is therefore a simple closed polygonal curve \(C\).
+
+By \(\noderef{PolygonalJordanSeparation}\), the two local sides of any
+interior point of the edge arc \(e\), viewed as opposite sides of the curve
+\(C\), lie in two different components of
+\(\mathbb R^2\setminus |C|\).  The carrier of \(C\) is contained in the drawing
+image \(|D|\).  Therefore every path in the old drawing complement
+\(\mathbb R^2\setminus |D|\) is also a path in
+\(\mathbb R^2\setminus |C|\).
+
+The side-strip fields in \(\noderef{PlaneFaceData}\) place the left side strip
+of \(d\) inside \(A.\operatorname{faceSet}(A.\operatorname{leftFace}(d))\) and
+the left side strip of \(d^{\rm symm}\) inside
+\(A.\operatorname{faceSet}(A.\operatorname{leftFace}(d^{\rm symm}))\).  If
+these two faces were equal, then the corresponding face set, being a connected
+component of the old drawing complement by \(\noderef{PlaneFaceData}\), would
+contain a path in \(\mathbb R^2\setminus |D|\) joining points in the two local
+side strips.  This same path would lie in
+\(\mathbb R^2\setminus |C|\), contradicting the Jordan separation just
+obtained.  Hence
+\[
+  A.\operatorname{leftFace}(d)
+  \ne
+  A.\operatorname{leftFace}(d^{\rm symm}),
+\]
+as required.
+\end{proof}

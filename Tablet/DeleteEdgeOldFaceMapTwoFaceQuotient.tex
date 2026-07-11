@@ -1,0 +1,132 @@
+\begin{helper}[The deleted-edge old-face map has one two-face fiber]
+Let \(G\) have a crossing-free ordinary polygonal drawing \(D\) with plane face
+data \(A\), let \(e\) be an edge, and let \(D_{\rm del}\) be the drawing of
+\(G-e\) obtained by keeping the same vertex placements and the same arcs for
+all remaining edges.  Let \(A_{\rm del}\) be plane face data for
+\(D_{\rm del}\).  Suppose \(d\) is an orientation of \(e\) and that the two
+old side faces
+\[
+  F_L=A.\operatorname{leftFace}(d),
+  \qquad
+  F_R=A.\operatorname{leftFace}(d^{\rm symm})
+\]
+are distinct.  Then there is a natural map
+\[
+  \operatorname{oldToNew}:A.\operatorname{Face}\to
+  A_{\rm del}.\operatorname{Face}
+\]
+such that every old face is contained in its image new face, \(F_L\) and
+\(F_R\) have the same image, the relative interior of the deleted arc is
+contained in that merged image, two old faces have the same image exactly when
+they are equal or are \(F_L,F_R\) in either order, every other old face is
+unchanged as a subset of the plane, every new face is the image of an old face,
+and
+\[
+  |A_{\rm del}.\operatorname{Face}|+1=|A.\operatorname{Face}|.
+\]
+\end{helper}
+\begin{proof}
+First apply \(\noderef{DeleteEdgeOldFaceMap}\) to the inherited deleted
+drawing \(D_{\rm del}\) and its face data \(A_{\rm del}\).  This gives a map
+\(\operatorname{oldToNew}\) such that
+\[
+  A.\operatorname{faceSet}(F)
+  \subseteq
+  A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F))
+\]
+for every old face \(F\).
+
+By \(\noderef{DeletedEdgeDrawingImageComplementIdentity}\), the complement of
+the deleted drawing is exactly the old complement together with the relative
+interior of the deleted arc:
+\[
+  |D_{\rm del}|^c=|D|^c\cup D(e)^\circ .
+\]
+For each \(x\in D(e)^\circ\), the local incident-face statement
+\(\noderef{DeletedEdgeLocalIncidentFaces}\) gives a neighborhood of \(x\) in
+which the old drawing complement is contained in
+\(A.\operatorname{faceSet}(F_L)\cup A.\operatorname{faceSet}(F_R)\).  A small
+deleted-edge crossing rectangle in this neighborhood meets both side faces and
+is contained in the deleted complement after the open edge has been removed.
+Since the two old side face sets are contained in their image new faces, the
+union of this rectangle with those two image components is connected and lies
+in the deleted complement.  The maximality part of the component definition in
+\(\noderef{PlaneFaceData}\) therefore puts both image face sets in a single
+deleted component.  The uniqueness of the face representing a component in
+\(\noderef{PlaneFaceData}\) gives
+\[
+  \operatorname{oldToNew}(F_L)=\operatorname{oldToNew}(F_R),
+\]
+and the same connected-rectangle argument, with \(x\) arbitrary, gives
+\[
+  D(e)^\circ\subseteq
+  A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F_L)).
+\]
+
+It remains to identify all fibers of \(\operatorname{oldToNew}\).  Suppose
+\(\operatorname{oldToNew}(F)=\operatorname{oldToNew}(F')\).  Choose points
+\(p\in A.\operatorname{faceSet}(F)\) and
+\(q\in A.\operatorname{faceSet}(F')\), possible because face sets are nonempty
+components by \(\noderef{PlaneFaceData}\).  Both points lie in the same
+deleted face.  The deleted complement is open by
+\(\noderef{OrdinaryDrawingImageComplementOpen}\), and
+\(\noderef{OpenConnectedComponentPolygonallyConnected}\) gives a polygonal
+path in that deleted face from \(p\) to \(q\).
+
+Apply \(\noderef{FinitePolygonalPerturbation}\) inside the open deleted
+complement, fixing the endpoints and using the deleted edge arc as the finite
+polygonal set.  We may assume that the path avoids the endpoints of \(e\) and
+meets \(D(e)^\circ\) only finitely many times, each time transversely.  Between
+two consecutive meetings with \(D(e)^\circ\), the path is outside both
+\(|D_{\rm del}|\) and the deleted relative interior; by the complement identity
+above it is therefore in the old drawing complement.  Connectedness and the
+component uniqueness fields of \(\noderef{PlaneFaceData}\) imply that each
+such subpath lies in a single old face.
+
+At a transverse meeting with \(D(e)^\circ\), the local incident-face
+neighborhood from \(\noderef{DeletedEdgeLocalIncidentFaces}\) says that the
+only old faces locally incident to the crossing are \(F_L\) and \(F_R\).
+Thus, as one follows the perturbed path, the old face label is constant except
+that at deleted-edge crossings it may switch between \(F_L\) and \(F_R\).
+Starting in \(F\) and ending in \(F'\), this proves
+\[
+  \operatorname{oldToNew}(F)=\operatorname{oldToNew}(F')
+  \Longrightarrow
+  F=F'\ \text{or}\ (F,F')=(F_L,F_R)\ \text{or}\ (F,F')=(F_R,F_L).
+\]
+The converse follows from equality and from the already proved equality of the
+two side-face images.  This is the claimed exact fiber relation.
+
+Now let \(F\ne F_L,F_R\).  The old-to-new containment gives one inclusion
+\[
+  A.\operatorname{faceSet}(F)\subseteq
+  A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F)).
+\]
+Conversely take a point in the new face on the right.  If it is in the old
+complement, \(\noderef{PlaneFaceData}\) assigns it to a unique old face \(H\);
+component maximality in the deleted drawing gives
+\(\operatorname{oldToNew}(H)=\operatorname{oldToNew}(F)\), so the exact fiber
+relation gives \(H=F\).  If the point is not in the old complement, then the
+complement identity says that it lies on \(D(e)^\circ\), hence in the merged
+side image.  That would force
+\(\operatorname{oldToNew}(F)=\operatorname{oldToNew}(F_L)\), contradicting the
+fiber relation because \(F\) is neither side face.  Hence the second case is
+impossible, and the unchanged-face equality follows.
+
+Surjectivity is proved similarly.  Given a deleted face, choose one of its
+points.  If the point is in the old complement, its unique old face maps to the
+given deleted face.  If it lies on \(D(e)^\circ\), the relative-interior
+containment puts the deleted face equal to
+\(\operatorname{oldToNew}(F_L)\).  These are the only cases by the complement
+identity.
+
+Finally, the exact fiber relation and the strict inequality \(F_L\ne F_R\)
+show that the finite fibers of \(\operatorname{oldToNew}\) consist of one
+two-element fiber \(\{F_L,F_R\}\) and singleton fibers for all other old
+faces.  Since the map is surjective, quotienting the finite set of old faces
+by these fibers gives precisely the deleted face set and removes exactly one
+element.  Therefore
+\[
+  |A_{\rm del}.\operatorname{Face}|+1=|A.\operatorname{Face}|.
+\]
+\end{proof}

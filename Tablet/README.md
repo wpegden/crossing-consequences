@@ -66,7 +66,9 @@
 | DartSuccessorPreservesFace | proof | - | closed |
 | DeleteEdgeInheritedFaceData | proof | - | closed |
 | DeleteEdgeOldFaceMap | proof | - | closed |
-| DeleteNonbridgeMergesFaces | proof | - | open |
+| DeleteEdgeOldFaceMapTwoFaceQuotient | proof | The deleted-edge old-face map has one two-face fiber | open |
+| DeleteNonbridgeMergesFaces | proof | - | closed |
+| DeleteNonbridgeSideFacesDistinct | proof | Non-bridge side faces are distinct | open |
 | DeletedEdgeCandidateFaceSetBasic | proof | - | closed |
 | DeletedEdgeCandidateFaceSetMaximal | proof | - | closed |
 | DeletedEdgeCandidateFacesComplete | proof | - | closed |
@@ -500,4 +502,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 472/495 closed
+**Summary:** 473/497 closed
