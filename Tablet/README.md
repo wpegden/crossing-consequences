@@ -44,7 +44,7 @@
 | ComponentSegmentInOpenBall | proof | - | closed |
 | ConnectedEulerFormula | proof | - | closed |
 | ConnectedGraphVertexIncidentDart | proof | - | closed |
-| ConnectedPlanarEdgeBound | proof | - | open |
+| ConnectedPlanarEdgeBound | proof | - | closed |
 | ConnectedSubsetContainedInUniqueComplementComponent | proof | - | closed |
 | CrossingFreeEdgeInteriorDisjoint | proof | - | closed |
 | CrossingInjectionIntoBranchPairs | proof | Counting crossings by injected branch pairs | closed |
@@ -509,4 +509,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 482/504 closed
+**Summary:** 483/504 closed

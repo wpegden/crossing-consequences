@@ -42,7 +42,7 @@
 | ComponentSegmentInOpenBall | helper | proof | closed | - | - | ComplementComponent |
 | ConnectedEulerFormula | lemma | proof | closed | - | - | DeleteNonbridgeMergesFaces, PlaneFaceData, PlaneTreeOneFace |
 | ConnectedGraphVertexIncidentDart | lemma | proof | closed | - | - | Preamble |
-| ConnectedPlanarEdgeBound | lemma | proof | open | - | - | ConnectedEulerFormula, FaceDegreeLowerBound, PlaneFaceData, PlaneFaceDataExists, SumFaceDegrees |
+| ConnectedPlanarEdgeBound | lemma | proof | closed | - | - | ConnectedEulerFormula, FaceDegreeLowerBound, PlaneFaceData, PlaneFaceDataExists, SumFaceDegrees |
 | ConnectedSubsetContainedInUniqueComplementComponent | lemma | proof | closed | - | - | ComplementComponent |
 | CrossingFreeEdgeInteriorDisjoint | lemma | proof | closed | - | - | OrdinaryPolygonalDrawing |
 | CrossingInjectionIntoBranchPairs | helper | proof | closed | - | Counting crossings by injected branch pairs | GeometricArcDrawing |
@@ -508,4 +508,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 504 nodes | **Closed:** 482 | **Open:** 22
+**Total:** 504 nodes | **Closed:** 483 | **Open:** 21
