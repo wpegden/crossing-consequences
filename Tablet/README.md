@@ -493,6 +493,7 @@
 | TriangleSegmentParametrizationInjective | proof | - | closed |
 | TwoCirclesIntersectionsAtMostTwo | proof | Two circles meet in at most two points | closed |
 | TwoPointFiberSurjectiveCard | proof | A finite quotient with one two-point fiber has one fewer element | closed |
+| TwoSegmentPolygonalArc | proof | Two-segment polygonal arc | closed |
 | UnitCircle | definition | - | closed |
 | UnitCircleCyclicAngleArcRealization | proof | - | closed |
 | UnitCircleCyclicAngleBasicOrder | proof | - | closed |
@@ -512,4 +513,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 488/507 closed
+**Summary:** 489/508 closed

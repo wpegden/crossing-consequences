@@ -218,7 +218,7 @@
 | OrdinaryDrawingImageWithoutEdge | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | helper | proof | closed | - | - | OrdinaryPolygonalDrawing, SegmentSameRayInitialSubsegment |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
-| OrdinaryPolygonalDrawingNonempty | lemma | proof | open | - | Existence of ordinary polygonal drawings | OrdinaryPolygonalDrawing |
+| OrdinaryPolygonalDrawingNonempty | lemma | proof | open | - | Existence of ordinary polygonal drawings | OrdinaryPolygonalDrawing, TwoSegmentPolygonalArc |
 | PendantArcComplementConnected | lemma | proof | closed | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSetWithVertices, PolygonallyPathConnected |
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarClockwiseTwoRayEndpointConesInSector, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
 | PlanarClockwiseTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
@@ -492,6 +492,7 @@
 | TriangleSegmentParametrizationInjective | helper | proof | closed | - | - | Preamble |
 | TwoCirclesIntersectionsAtMostTwo | helper | proof | closed | - | Two circles meet in at most two points | Preamble |
 | TwoPointFiberSurjectiveCard | helper | proof | closed | - | A finite quotient with one two-point fiber has one fewer element | Preamble |
+| TwoSegmentPolygonalArc | lemma | proof | closed | - | Two-segment polygonal arc | PolygonalArc |
 | UnitCircle | definition | definition | closed | - | - | Preamble |
 | UnitCircleCyclicAngleArcRealization | helper | proof | closed | - | - | UnitCircle, UnitCircleCyclicAngleData |
 | UnitCircleCyclicAngleBasicOrder | helper | proof | closed | - | - | UnitCircleCyclicAngleData |
@@ -511,4 +512,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 507 nodes | **Closed:** 488 | **Open:** 19
+**Total:** 508 nodes | **Closed:** 489 | **Open:** 19

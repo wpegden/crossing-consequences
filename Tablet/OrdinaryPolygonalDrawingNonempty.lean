@@ -1,4 +1,5 @@
 import Tablet.OrdinaryPolygonalDrawing
+import Tablet.TwoSegmentPolygonalArc
 
 open Classical
 noncomputable section

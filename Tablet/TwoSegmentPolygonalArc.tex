@@ -1,0 +1,50 @@
+\begin{lemma}[Two-segment polygonal arc]
+Let \(a,z,b\in\mathbb R^2\).  Suppose \(a\ne z\) and \(b-a\) is not a scalar
+multiple of \(z-a\).  Then the broken segment \([a,z]\cup[z,b]\) is the
+carrier of a polygonal arc \(\Gamma\), in the sense of
+\(\noderef{PolygonalArc}\), with source \(a\), target \(b\), and relative
+interior
+\[
+  \bigl([a,z]\cup[z,b]\bigr)\setminus\{a,b\}.
+\]
+\end{lemma}
+\begin{proof}
+Use the vertex list \((a,z,b)\).  The hypotheses first imply that the three
+listed vertices are distinct.  We already have \(a\ne z\).  If \(z=b\), then
+\(b-a=1\cdot(z-a)\), contrary to the noncollinearity hypothesis.  If
+\(a=b\), then \(b-a=0=0\cdot(z-a)\), again contrary to the same hypothesis.
+Thus the list has no repeated vertex and has length three, with first vertex
+\(a\) and last vertex \(b\).
+
+It remains to check the two simplicity clauses of \(\noderef{PolygonalArc}\).
+The noncollinearity hypothesis says exactly that the vectors \(z-a\) and
+\(b-a\) are linearly independent.  Hence the translated pair of vectors
+\(a-z\) and \(b-z\) is also linearly independent: if \(b-z=c(a-z)\), then
+\[
+  b-a=(b-z)+(z-a)=c(a-z)+(z-a)=(1-c)(z-a),
+\]
+which is forbidden.  The standard segment-intersection criterion for two
+linearly independent directions from the same base point therefore gives
+\[
+  [a,z]\cap[z,b]=[z,a]\cap[z,b]=\{z\}.
+\]
+This is precisely the required intersection statement for the only two
+constituent segments in the three-vertex list: adjacent segments meet exactly
+at their common listed vertex.
+
+For nonincident-vertex avoidance, the only possible cases are that \(b\) lies
+in the open segment \((a,z)\), or that \(a\) lies in the open segment
+\((z,b)\).  In the first case, \(b\in[a,z]\cap[z,b]=\{z\}\), so \(b=z\),
+contradicting the distinctness just proved.  In the second case,
+\(a\in[a,z]\cap[z,b]=\{z\}\), so \(a=z\), contradicting \(a\ne z\).  Hence no
+listed vertex lies in the relative interior of a nonincident constituent
+segment.
+
+The carrier specified by \(\noderef{PolygonalArc}\) is the union of the
+segments between consecutive listed vertices.  For the list \((a,z,b)\) those
+segments are exactly \([a,z]\) and \([z,b]\), so the carrier is
+\([a,z]\cup[z,b]\).  The relative interior field of
+\(\noderef{PolygonalArc}\) is the carrier with the source and target removed,
+which is \(([a,z]\cup[z,b])\setminus\{a,b\}\).  Therefore these data define
+the required polygonal arc.
+\end{proof}
