@@ -1,5 +1,6 @@
 import Tablet.ArcCrossingSegmentOccurrenceParameters
 import Tablet.ArcCrossingSegmentParameterGapPiece
+import Tablet.ArcCrossingCutWindowParameters
 import Tablet.PolygonalArc
 import Tablet.PolygonalPathOriginalSegmentGap
 import Tablet.PolygonalPathFiniteChainConcat
@@ -162,4 +163,24 @@ lemma ArcCrossingLocalSideApproaches
       simpa [Safe] using
         ArcCrossingSegmentParameterGapPiece K γ α i hi left right s t hαK
           hleft_s hst ht_right hleft_pos hright_lt_one hno
+    have cutWindowParameters :
+        ∀ (i : ℕ) (hi : i + 1 < α.vertices.length)
+            (x : EuclideanSpace ℝ (Fin 2)) (p : ℝ),
+          0 < p →
+            p < 1 →
+              AffineMap.lineMap α.vertices[i] α.vertices[i + 1] p = x →
+                x ∈ openSegment ℝ α.vertices[i] α.vertices[i + 1] →
+                  x ∈ γ.carrier →
+                    ∃ b a : ℝ,
+                      0 < b ∧ b < p ∧ p < a ∧ a < 1 ∧
+                        AffineMap.lineMap α.vertices[i] α.vertices[i + 1] b =
+                          cutBefore i hi x ∧
+                          AffineMap.lineMap α.vertices[i] α.vertices[i + 1] a =
+                            cutAfter i hi x := by
+      intro i hi x p hp0 hp1 hp_eq hxOpen hxγ
+      rcases hcut i hi x hxOpen hxγ with
+        ⟨hbefore, hafter, _hbeforeW, _hafterW, _hsegment⟩
+      exact
+        ArcCrossingCutWindowParameters α i hi x (cutBefore i hi x) (cutAfter i hi x) p
+          hp0 hp1 hp_eq hbefore hafter
     sorry

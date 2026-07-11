@@ -8,6 +8,7 @@
 | ArcCrossingAttachmentClearance | proof | Attachment clearance for finitely many pendant-arc crossings | closed |
 | ArcCrossingBypassRegionData | proof | Connected bypass region and occurrence cuts for a pendant arc | closed |
 | ArcCrossingCollarBridgeData | proof | Collar bridge through the terminal slit disk | closed |
+| ArcCrossingCutWindowParameters | proof | Parameters for the two endpoints of a cut window | closed |
 | ArcCrossingEarlierPrefix | definition | - | closed |
 | ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | closed |
 | ArcCrossingFirstSegmentIndex | proof | First listed segment hit by a crossing path | closed |
@@ -488,4 +489,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 456/483 closed
+**Summary:** 457/484 closed

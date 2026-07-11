@@ -1,0 +1,57 @@
+\begin{helper}[Parameters for the two endpoints of a cut window]
+Let \(\alpha\) be a polygonal path, and fix a listed segment
+\([\alpha_i,\alpha_{i+1}]\).  Put
+\[
+  f(t)=\operatorname{lineMap}(\alpha_i,\alpha_{i+1};t).
+\]
+Suppose \(0<p<1\) and \(f(p)=x\).  If
+\[
+  u^-\in(\alpha_i,x)
+  \qquad\text{and}\qquad
+  u^+\in(x,\alpha_{i+1}),
+\]
+then there are real numbers \(b,a\) such that
+\[
+  0<b<p<a<1,\qquad f(b)=u^-,\qquad f(a)=u^+ .
+\]
+\end{helper}
+\begin{proof}
+Because \(u^-\in(\alpha_i,x)\), the affine parametrization of an open
+segment gives a number \(\theta^-\in(0,1)\) with
+\[
+  u^-=\operatorname{lineMap}(\alpha_i,x;\theta^-).
+\]
+Using \(x=f(p)\) and the affine composition identity for line maps,
+\[
+  \operatorname{lineMap}(\alpha_i,f(p);\theta^-)
+    = f(\theta^-p).
+\]
+Set \(b=\theta^-p\).  Since \(0<\theta^-<1\) and \(0<p<1\), we have
+\[
+  0<b<p,
+\]
+and the displayed identity gives \(f(b)=u^-\).
+
+Similarly, \(u^+\in(x,\alpha_{i+1})\) gives a number
+\(\theta^+\in(0,1)\) with
+\[
+  u^+=\operatorname{lineMap}(x,\alpha_{i+1};\theta^+).
+\]
+Again using \(x=f(p)\), the second affine composition identity gives
+\[
+  \operatorname{lineMap}(f(p),\alpha_{i+1};\theta^+)
+    = f\bigl(1-(1-\theta^+)(1-p)\bigr).
+\]
+Set
+\[
+  a=1-(1-\theta^+)(1-p).
+\]
+Since \(0<\theta^+<1\) and \(0<p<1\), the factor
+\((1-\theta^+)(1-p)\) is positive and is strictly smaller than \(1-p\).
+Therefore
+\[
+  p<a<1.
+\]
+The displayed identity gives \(f(a)=u^+\).  Combining the two parameters
+proves \(0<b<p<a<1\) and the required endpoint identities.
+\end{proof}
