@@ -7,6 +7,7 @@
 | AffineInterpolationInteriorZeroParity | proof | - | closed |
 | ArcCrossingAttachmentClearance | proof | Attachment clearance for finitely many pendant-arc crossings | closed |
 | ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | open |
+| ArcCrossingLocalSideApproaches | proof | Local side approaches at a far crossing | closed |
 | BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
 | BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
 | CircleLineNoThreePoints | proof | A line contains at most two points of one circle | closed |
@@ -470,4 +471,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 438/465 closed
+**Summary:** 439/466 closed

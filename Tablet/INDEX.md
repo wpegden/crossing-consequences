@@ -4,7 +4,8 @@
 |------|-----|------|--------|--------|-------|---------|
 | AffineInterpolationInteriorZeroParity | helper | proof | closed | - | - | Preamble |
 | ArcCrossingAttachmentClearance | helper | proof | closed | - | Attachment clearance for finitely many pendant-arc crossings | PolygonalArcCarrierCompact, PolygonalPath |
-| ArcCrossingEliminationInCollar | lemma | proof | open | - | Collar elimination of finitely many pendant-arc crossings | ArcCrossingAttachmentClearance, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PolygonalArcCollar, PolygonalPathInGeneralPosition, PositiveSeparation |
+| ArcCrossingEliminationInCollar | lemma | proof | open | - | Collar elimination of finitely many pendant-arc crossings | ArcCrossingAttachmentClearance, ArcCrossingLocalSideApproaches, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PolygonalArcCollar, PolygonalPathInGeneralPosition, PositiveSeparation |
+| ArcCrossingLocalSideApproaches | helper | proof | closed | - | Local side approaches at a far crossing | PolygonalSideStrips |
 | BigonCorridorSideCopy | lemma | proof | open | - | Finite-corridor side copy for a bigon | FinitePolygonalSet, PolygonalArc |
 | BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | BigonCorridorSideCopy, EndpointSidePrefixAttachment, EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, TerminalSectorAccess |
 | CircleLineNoThreePoints | lemma | proof | closed | - | A line contains at most two points of one circle | Preamble |
@@ -469,4 +470,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 465 nodes | **Closed:** 438 | **Open:** 27
+**Total:** 466 nodes | **Closed:** 439 | **Open:** 27

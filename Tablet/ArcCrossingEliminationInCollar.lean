@@ -1,4 +1,5 @@
 import Tablet.ArcCrossingAttachmentClearance
+import Tablet.ArcCrossingLocalSideApproaches
 import Tablet.FinitePolygonalSet
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.PolygonalArcCollar
@@ -104,6 +105,26 @@ lemma ArcCrossingEliminationInCollar
       intro x hx
       have hxAway := hcrossAway x hx
       linarith
+    have hcrossLocalSideApproaches :
+        ∀ x, x ∈ α.carrier ∩ γ.carrier →
+          (∀ r > 0, ∃ y,
+            y ∈ S.leftStrip ∧ y ∈ Metric.ball x r ∧
+              y ∈ (K ∪ γ.carrier)ᶜ) ∧
+          (∀ r > 0, ∃ y,
+            y ∈ S.rightStrip ∧ y ∈ Metric.ball x r ∧
+              y ∈ (K ∪ γ.carrier)ᶜ) := by
+      intro x hx
+      have hxrel : x ∈ γ.relativeInterior := by
+        rw [γ.relativeInterior_eq]
+        refine ⟨hx.2, ?_⟩
+        intro hxend
+        have hxend' : x = γ.source ∨ x = γ.target := by
+          simpa using hxend
+        rcases hxend' with hxs | hxt
+        · exact hγsource (by simpa [hxs] using hx.1)
+        · exact hγtarget (by simpa [hxt] using hx.1)
+      exact ArcCrossingLocalSideApproaches K γ S γ.source x ε hεpos
+        (by simpa [Kfar] using hSfar) hxrel (hcrossAway x hx)
     sorry
   · rcases htargetClearance with
       ⟨ε, hεpos, hcrossAway, _htailCompact, _htailDisjoint, hγKtarget⟩
@@ -133,4 +154,24 @@ lemma ArcCrossingEliminationInCollar
       intro x hx
       have hxAway := hcrossAway x hx
       linarith
+    have hcrossLocalSideApproaches :
+        ∀ x, x ∈ α.carrier ∩ γ.carrier →
+          (∀ r > 0, ∃ y,
+            y ∈ S.leftStrip ∧ y ∈ Metric.ball x r ∧
+              y ∈ (K ∪ γ.carrier)ᶜ) ∧
+          (∀ r > 0, ∃ y,
+            y ∈ S.rightStrip ∧ y ∈ Metric.ball x r ∧
+              y ∈ (K ∪ γ.carrier)ᶜ) := by
+      intro x hx
+      have hxrel : x ∈ γ.relativeInterior := by
+        rw [γ.relativeInterior_eq]
+        refine ⟨hx.2, ?_⟩
+        intro hxend
+        have hxend' : x = γ.source ∨ x = γ.target := by
+          simpa using hxend
+        rcases hxend' with hxs | hxt
+        · exact hγsource (by simpa [hxs] using hx.1)
+        · exact hγtarget (by simpa [hxt] using hx.1)
+      exact ArcCrossingLocalSideApproaches K γ S γ.target x ε hεpos
+        (by simpa [Kfar] using hSfar) hxrel (hcrossAway x hx)
     sorry

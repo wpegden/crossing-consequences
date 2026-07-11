@@ -1,0 +1,34 @@
+\begin{helper}[Local side approaches at a far crossing]
+Let \(K\subseteq\mathbb R^2\), let \(\gamma\) be a polygonal arc, and let
+\(S\) be polygonal side strips for \(\gamma\).  Fix points \(a,x\in\mathbb
+R^2\) and a number \(\varepsilon>0\).  Suppose that the collar of \(S\) is
+disjoint from
+\[
+  K\cap\{z:\varepsilon/2\leq |z-a|\},
+\]
+that \(x\) lies in the relative interior of \(\gamma\), and that
+\(\varepsilon\leq |x-a|\).  Then both the left and right side strips contain
+points arbitrarily close to \(x\) which lie outside \(K\cup|\gamma|\).
+\end{helper}
+\begin{proof}
+By \(\noderef{PolygonalSideStrips}\), the relative interior of \(\gamma\) is
+contained in the closure of each side strip.  Hence, for any radius \(r>0\),
+the number \(\min(r,\varepsilon/4)\) is positive, and each side strip contains
+a point \(y\) with
+\[
+  |x-y|<\min(r,\varepsilon/4).
+\]
+This point is in the \(r\)-ball about \(x\).  The triangle inequality and
+\(\varepsilon\leq |x-a|\) give
+\[
+  |y-a|\geq |x-a|-|x-y|>\varepsilon-\varepsilon/4>\varepsilon/2.
+\]
+If \(y\) belonged to \(K\), then, since each side strip is contained in the
+collar, \(y\) would lie in
+\(S.collar\cap K\cap\{z:\varepsilon/2\leq |z-a|\}\), contradicting the
+assumed disjointness of the collar from that far part of \(K\).  Thus
+\(y\notin K\).  Again by \(\noderef{PolygonalSideStrips}\), each side strip is
+disjoint from \(|\gamma|\), so \(y\notin|\gamma|\).  Therefore
+\(y\notin K\cup|\gamma|\).  The same argument applies to the left and right
+side strips, proving the two asserted arbitrary-close approach statements.
+\end{proof}
