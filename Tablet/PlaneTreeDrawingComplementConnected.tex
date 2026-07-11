@@ -1,0 +1,41 @@
+\begin{helper}
+Let \(T\) be a finite tree with a crossing-free ordinary polygonal drawing
+\(D\).  Then the complement \(\mathbb R^2\setminus |T|_D\) is polygonally path
+connected.
+\end{helper}
+\begin{proof}
+We induct on the number of edges of \(T\).  If \(T\) has no edges, then the
+base case is exactly \(\noderef{PlaneTreeNoEdgeComplementConnected}\): a
+crossing-free ordinary drawing of an edge-free finite tree has singleton image,
+and the complement of one point in the plane is polygonally path connected.
+
+Assume now that \(T\) has at least one edge.  By
+\(\noderef{PlaneTreeLeafDeletionGraphData}\), choose a leaf \(v\), its unique
+neighbor \(w\), and the incident edge \(e=vw\), and let
+\(S=V(T)\setminus\{v\}\).  The induced graph \(T[S]\) is again a finite tree.
+By \(\noderef{PlaneTreeLeafDeletionDrawingData}\), the drawing restricts to a
+crossing-free ordinary polygonal drawing \(D'\) of \(T[S]\), the image identity
+\[
+  |T|_D=|T[S]|_{D'}\cup D(e)
+\]
+holds, \(D(w)\in |T[S]|_{D'}\), \(D(v)\notin |T[S]|_{D'}\), the edge count of
+\(T[S]\) is strictly smaller than that of \(T\), and the arc \(D(e)\) has
+endpoints \(D(v)\) and \(D(w)\) in one of the two possible orientations.
+
+The induction hypothesis applies to \(T[S]\), because its edge count is
+smaller and \(D'\) is crossing-free, so
+\(\mathbb R^2\setminus |T[S]|_{D'}\) is polygonally path connected.  The set
+\(|T[S]|_{D'}\) is compact by \(\noderef{OrdinaryDrawingImageCompact}\).
+The exact attachment condition required for the pendant-arc theorem is
+\(\noderef{PlaneTreeLeafPendantAttachment}\): the carrier of \(D(e)\) meets
+\(|T[S]|_{D'}\) in precisely the endpoint \(D(w)\), expressed according to the
+source-target orientation of the arc, and the other endpoint \(D(v)\) lies
+outside \(|T[S]|_{D'}\).  Therefore
+\(\noderef{PendantArcComplementConnected}\) shows that
+\[
+  \mathbb R^2\setminus\bigl(|T[S]|_{D'}\cup D(e)\bigr)
+\]
+is polygonally path connected.  Finally, the image identity supplied by
+\(\noderef{PlaneTreeLeafDeletionDrawingData}\) identifies this complement with
+\(\mathbb R^2\setminus |T|_D\), completing the induction.
+\end{proof}

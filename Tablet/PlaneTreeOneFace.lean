@@ -1,7 +1,9 @@
 import Tablet.PlaneFaceData
 import Tablet.PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement
+import Tablet.PlaneTreeDrawingComplementConnected
 import Tablet.PlaneTreeLeafDeletionDrawingData
 import Tablet.PlaneTreeLeafDeletionGraphData
+import Tablet.PlaneTreeLeafPendantAttachment
 import Tablet.PlaneTreeNoEdgeComplementConnected
 import Tablet.PendantArcComplementConnected
 import Tablet.OrdinaryDrawingImageCompact
@@ -24,19 +26,7 @@ lemma PlaneTreeOneFace {V : Type*} [Fintype V] (G : SimpleGraph V)
 -- BODY
   intro hTree
   exact PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement G D A
-    (by
-      by_cases hNoEdges : G.edgeSet = ∅
-      · exact PlaneTreeNoEdgeComplementConnected G D hTree hNoEdges
-      · obtain ⟨v, w, hvDegree, hvw_ne, hvw, hLeaf, hDeletedTree, e, he⟩ :=
-          PlaneTreeLeafDeletionGraphData G hTree hNoEdges
-        have hDeletedInducedTree : (G.induce ({v}ᶜ : Set V)).IsTree := hDeletedTree
-        have hDeletedLeafEdge : e.1 = Sym2.mk v w := he
-        obtain
-          ⟨D', hD'_crossing, hD'_vertex, hD'_edges, hImage, hAttach_mem,
-            hLeafEndpoint_notMem, hEdgeDecrease, hEndpointOrientation⟩ :=
-          PlaneTreeLeafDeletionDrawingData G D hD hTree hvDegree hvw_ne hvw hLeaf
-            hDeletedInducedTree e hDeletedLeafEdge
-        sorry)
+    (PlaneTreeDrawingComplementConnected G D hD hTree)
     (by
       rcases (OrdinaryDrawingImageCompact G D).isBounded.exists_norm_le with ⟨R, hR⟩
       let p : EuclideanSpace ℝ (Fin 2) := EuclideanSpace.single 0 (max R 0 + 1)

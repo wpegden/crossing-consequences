@@ -1,0 +1,54 @@
+\begin{helper}
+Let \(G\) be a finite graph with a crossing-free ordinary polygonal drawing
+\(D\).  Fix an edge \(e\) whose drawn polygonal arc has endpoints \(D(v)\) and
+\(D(w)\), in either order.  Put \(S=V(G)\setminus\{v\}\).  Let \(D'\) be an
+ordinary polygonal drawing of \(G[S]\) such that every retained vertex \(x\in S\)
+is placed at \(D(x)\), and every retained edge of \(G[S]\) is drawn by the same
+arc as its corresponding old edge of \(G\) under the inclusion
+\(S\hookrightarrow V(G)\), and that old edge is different from \(e\).  Suppose
+also that \(D(w)\in |G[S]|_{D'}\) and \(D(v)\notin |G[S]|_{D'}\).
+
+Then the deleted edge arc is pendant relative to the inherited image in the
+exact sense needed for the pendant-arc lemma: either its carrier meets
+\(|G[S]|_{D'}\) exactly in its source and its target is outside
+\(|G[S]|_{D'}\), or its carrier meets \(|G[S]|_{D'}\) exactly in its target
+and its source is outside \(|G[S]|_{D'}\).
+\end{helper}
+\begin{proof}
+Write \(\gamma=D(e)\) and \(K=|G[S]|_{D'}\).  We first prove that every point
+of \(\gamma\cap K\) is the attachment point \(D(w)\).
+
+Let \(x\in \gamma\cap K\).  By \(\noderef{OrdinaryDrawingImage}\), membership
+in \(K\) has two possible forms.  If \(x\) is the placed image of a retained
+vertex \(u\in S\), then \(x=D(u)\).  The no-vertex-in-edge-interior field of
+\(\noderef{OrdinaryPolygonalDrawing}\) says \(D(u)\notin\gamma^\circ\).  Since
+\(\gamma^\circ=\gamma\setminus\{\gamma.\mathrm{source},\gamma.\mathrm{target}\}\)
+by \(\noderef{PolygonalArc}\), the point \(x\in\gamma\) must be one of the two
+endpoints of \(\gamma\).  The endpoint \(D(v)\) is not in \(K\) by hypothesis,
+so the only endpoint of \(\gamma\) that can still be \(x\) is \(D(w)\).
+
+It remains to consider the case where \(x\) lies on the carrier of a retained
+edge of \(G[S]\).  By the retained-edge hypothesis, this carrier is the carrier
+of an old edge \(f\ne e\) of \(G\).  If \(x\) lies in both relative interiors,
+then \(\noderef{CrossingFreeEdgeInteriorDisjoint}\), applied to the
+crossing-free drawing \(D\), gives a contradiction.  Thus either \(x\) is not
+in the relative interior of \(\gamma\), or \(x\) is not in the relative
+interior of \(D(f)\).  In the first subcase, the same endpoint argument as
+above shows \(x=D(w)\).  In the second subcase, \(x\) is an endpoint of the old
+edge arc \(D(f)\); by the endpoint field of
+\(\noderef{OrdinaryPolygonalDrawing}\), \(x=D(u)\) for some vertex \(u\) of
+\(G\).  But \(x\in\gamma^\circ\) in this subcase, contradicting again the
+no-vertex-in-edge-interior field for the edge \(e\).  Hence every point of
+\(\gamma\cap K\) is \(D(w)\).
+
+By \(\noderef{PolygonalArcVertexMemCarrier}\), both endpoints of \(\gamma\)
+belong to its carrier.  Since \(D(w)\in K\), the singleton \(\{D(w)\}\) is
+contained in \(\gamma\cap K\), and the previous paragraph gives the reverse
+inclusion.  Therefore \(\gamma\cap K=\{D(w)\}\).  If
+\(\gamma.\mathrm{source}=D(v)\) and \(\gamma.\mathrm{target}=D(w)\), this is
+the second alternative in the statement, with the source outside \(K\) because
+\(D(v)\notin K\).  If \(\gamma.\mathrm{source}=D(w)\) and
+\(\gamma.\mathrm{target}=D(v)\), it is the first alternative, with the target
+outside \(K\) for the same reason.  These are exactly the two allowed
+orientations.
+\end{proof}

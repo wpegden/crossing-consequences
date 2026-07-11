@@ -267,10 +267,12 @@
 | PlaneFaceDataExists | proof | - | closed |
 | PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement | proof | - | closed |
 | PlaneFaceDataVertexSectorIncidentFace | proof | - | closed |
+| PlaneTreeDrawingComplementConnected | proof | - | closed |
 | PlaneTreeLeafDeletionDrawingData | proof | - | closed |
 | PlaneTreeLeafDeletionGraphData | proof | - | closed |
+| PlaneTreeLeafPendantAttachment | proof | - | closed |
 | PlaneTreeNoEdgeComplementConnected | proof | No-edge tree drawing complement | closed |
-| PlaneTreeOneFace | proof | - | open |
+| PlaneTreeOneFace | proof | - | closed |
 | PolygonalArc | definition | - | closed |
 | PolygonalArcAdjacentOutwardDirectionsNotSameRay | proof | Adjacent outward directions are not the same positive ray | closed |
 | PolygonalArcCappedCollarAssemblyExists | proof | - | closed |
@@ -498,4 +500,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 468/493 closed
+**Summary:** 471/495 closed
