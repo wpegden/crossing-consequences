@@ -175,7 +175,150 @@ lemma ArcCrossingBypassRegionData
       δ.carrier ⊆
         (ArcCrossingEarlierPrefix δ j₀ hj₀ ∪ segment ℝ δ.vertices[j₀] d) ∪
           segment ℝ d c ∪ τ.carrier := by
-    sorry
+    intro p hpδ
+    let u : EuclideanSpace ℝ (Fin 2) := δ.vertices[j₀]
+    let v : EuclideanSpace ℝ (Fin 2) := δ.vertices[j₀ + 1]
+    have hcOpen_uv : c ∈ openSegment ℝ u v := by
+      simpa [u, v] using hcOpenδ
+    have hdOpen_uc : d ∈ openSegment ℝ u c := by
+      simpa [u] using hdOpen
+    have hτ_first_segment : segment ℝ c v ⊆ τ.carrier := by
+      intro z hz
+      rw [τ.carrier_eq]
+      have hfirst : 0 + 1 < τ.vertices.length := by
+        have hlen := τ.length_ge_two
+        omega
+      refine ⟨0, hfirst, ?_⟩
+      have hτ0 : τ.vertices[0] = c := by
+        simpa [hτvertices]
+      have hτ1 : τ.vertices[1] = v := by
+        have hgetτ : τ.vertices[1]? = some τ.vertices[1] :=
+          List.getElem?_eq_getElem (by simpa using hfirst)
+        have hget : τ.vertices[1]? = some v := by
+          rw [hτvertices]
+          dsimp [v]
+          simp [List.getElem?_cons_succ, List.getElem?_drop]
+        exact Option.some.inj (hgetτ.symm.trans hget)
+      simpa [hτ0, hτ1] using hz
+    rw [δ.carrier_eq] at hpδ
+    rcases hpδ with ⟨m, hm, hpsegδ⟩
+    rcases lt_trichotomy m j₀ with hm_lt | hm_eq | hj_lt_m
+    · left
+      left
+      left
+      dsimp [ArcCrossingEarlierPrefix]
+      refine Set.mem_iUnion.2 ⟨⟨m, hm_lt⟩, ?_⟩
+      simpa using hpsegδ
+    · subst m
+      have hp_in_uv : p ∈ segment ℝ u v := by
+        simpa [u, v] using hpsegδ
+      by_cases hp_u : p = u
+      · left
+        left
+        right
+        simpa [u, hp_u] using left_mem_segment ℝ u d
+      by_cases hp_v : p = v
+      · right
+        exact hτ_first_segment (by simpa [hp_v] using right_mem_segment ℝ c v)
+      have hpOpen_uv : p ∈ openSegment ℝ u v :=
+        mem_openSegment_of_ne_left_right (𝕜 := ℝ)
+          (by intro h; exact hp_u h.symm) (by intro h; exact hp_v h.symm)
+          hp_in_uv
+      have hcRange :
+          c ∈ Set.range
+            (AffineMap.lineMap u v : ℝ →ᵃ[ℝ] EuclideanSpace ℝ (Fin 2)) := by
+        have hcseg : c ∈ segment ℝ u v :=
+          openSegment_subset_segment ℝ u v hcOpen_uv
+        rw [segment_eq_image_lineMap] at hcseg
+        rcases hcseg with ⟨t, _ht, ht⟩
+        exact ⟨t, ht⟩
+      have hp_split :=
+        openSegment_subset_union (𝕜 := ℝ) u v hcRange hpOpen_uv
+      rcases hp_split with hp_eq_c | hp_left_or_right
+      · left
+        right
+        simpa [hp_eq_c] using right_mem_segment ℝ d c
+      · rcases hp_left_or_right with hp_left | hp_right
+        · have hdRange :
+            d ∈ Set.range
+              (AffineMap.lineMap u c : ℝ →ᵃ[ℝ] EuclideanSpace ℝ (Fin 2)) := by
+            have hdseg : d ∈ segment ℝ u c :=
+              openSegment_subset_segment ℝ u c hdOpen_uc
+            rw [segment_eq_image_lineMap] at hdseg
+            rcases hdseg with ⟨t, _ht, ht⟩
+            exact ⟨t, ht⟩
+          have hp_split_left :=
+            openSegment_subset_union (𝕜 := ℝ) u c hdRange hp_left
+          rcases hp_split_left with hp_eq_d | hp_ud_or_dc
+          · left
+            left
+            right
+            simpa [hp_eq_d] using right_mem_segment ℝ u d
+          · rcases hp_ud_or_dc with hp_ud | hp_dc
+            · left
+              left
+              right
+              exact openSegment_subset_segment ℝ u d hp_ud
+            · left
+              right
+              exact openSegment_subset_segment ℝ d c hp_dc
+        · right
+          exact hτ_first_segment (openSegment_subset_segment ℝ c v hp_right)
+    · right
+      rw [τ.carrier_eq]
+      let n : ℕ := m - j₀
+      have hn_pos : 0 < n := by
+        dsimp [n]
+        omega
+      have hm_eq_jn : m = j₀ + n := by
+        dsimp [n]
+        omega
+      have hnτ : n + 1 < τ.vertices.length := by
+        rw [hτvertices]
+        simp [List.length_drop]
+        omega
+      refine ⟨n, hnτ, ?_⟩
+      have hτn : τ.vertices[n] = δ.vertices[m] := by
+        have hgetτ : τ.vertices[n]? = some τ.vertices[n] :=
+          List.getElem?_eq_getElem (Nat.lt_of_succ_lt hnτ)
+        have hget : τ.vertices[n]? = some δ.vertices[m] := by
+          obtain ⟨q, hq⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hn_pos)
+          have hidx : j₀ + 1 + q = m := by
+            omega
+          have hdrop :
+              (δ.vertices.drop (j₀ + 1))[q]? = some δ.vertices[m] := by
+            have hidx_lt : j₀ + 1 + q < δ.vertices.length := by
+              omega
+            rw [List.getElem?_drop]
+            simpa [hidx] using
+              (List.getElem?_eq_getElem (l := δ.vertices) hidx_lt)
+          have hcons :
+              (c :: δ.vertices.drop (j₀ + 1))[q + 1]? =
+                (δ.vertices.drop (j₀ + 1))[q]? := by
+            simp
+          simpa [hτvertices, hq, Nat.succ_eq_add_one] using hcons.trans hdrop
+        exact Option.some.inj (hgetτ.symm.trans hget)
+      have hτn1 : τ.vertices[n + 1] = δ.vertices[m + 1] := by
+        have hgetτ : τ.vertices[n + 1]? = some τ.vertices[n + 1] :=
+          List.getElem?_eq_getElem hnτ
+        have hget : τ.vertices[n + 1]? = some δ.vertices[m + 1] := by
+          have hidx : j₀ + 1 + n = m + 1 := by
+            dsimp [n] at hm_eq_jn
+            omega
+          have hdrop :
+              (δ.vertices.drop (j₀ + 1))[n]? = some δ.vertices[m + 1] := by
+            have hidx_lt : j₀ + 1 + n < δ.vertices.length := by
+              omega
+            rw [List.getElem?_drop]
+            simpa [hidx] using
+              (List.getElem?_eq_getElem (l := δ.vertices) hidx_lt)
+          have hcons :
+              (c :: δ.vertices.drop (j₀ + 1))[n + 1]? =
+                (δ.vertices.drop (j₀ + 1))[n]? := by
+            simp
+          simpa [hτvertices] using hcons.trans hdrop
+        exact Option.some.inj (hgetτ.symm.trans hget)
+      simpa [hτn, hτn1] using hpsegδ
   obtain ⟨S, W, hW_eq, hW_subset_delta, hW_open, hW_connected, hW_path,
       hDstar_left, hDstar_right, hleft_subset_W, hright_subset_W,
       hτ_relativeInterior_subset_collar, hS_collar_open,
