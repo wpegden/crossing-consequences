@@ -352,7 +352,7 @@ lemma ArcCrossingBypassRegionData
     have hxδ : x ∈ δ.carrier := by
       simpa [hδcarrier] using hxγ
     exact hτ_relativeInterior_subset_collar (hcrossings_tail ⟨hxα, hxδ⟩)
-  obtain ⟨cutBefore, cutAfter, hlocalCuts, hcover⟩ :=
+  obtain ⟨cutBefore, cutAfter, hlocalCuts, hlocalDisjoint, hcover⟩ :=
     PolygonalPathFiniteOccurrenceLocalCuts α γ.carrier S.collar hXfiniteγ
       hS_collar_open hoccurrence_in_collar hαverticesAvoidγ
   have hcollar_not_gamma_subset_W :
@@ -395,4 +395,4 @@ lemma ArcCrossingBypassRegionData
       hcollar_not_gamma_subset_W hafterUF.1 hafterUF.2, hseg⟩
   refine ⟨W, cutBefore, cutAfter, hW_subset, hW_path, hcut, ?_, hcover⟩
   intro i hi x y hxOpen hyOpen hxγ hyγ hxy
-  sorry
+  exact hlocalDisjoint i hi x y hxOpen hyOpen hxγ hyγ hxy

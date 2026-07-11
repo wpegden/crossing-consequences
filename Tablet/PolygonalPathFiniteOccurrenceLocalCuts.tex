@@ -10,6 +10,9 @@ functions \(u^-_{i,x}\) and \(u^+_{i,x}\) such that, whenever
 \[
   [u^-_{i,x},u^+_{i,x}]\cap F=\{x\}.
 \]
+If \(x\ne y\) are two such occurrences on the same listed segment of
+\(\alpha\), then the two closed windows
+\([u^-_{i,x},u^+_{i,x}]\) and \([u^-_{i,y},u^+_{i,y}]\) are disjoint.
 Moreover every point of a closed segment
 \([\alpha_i,\alpha_{i+1}]\cap F\) is covered by the window chosen for an
 open-segment occurrence on that same segment.
@@ -30,9 +33,9 @@ the preimage under \(f\) of the finite set \(|\alpha|\cap F\).
 Because \(U\) is open and \(x\in U\), choose a ball about \(x\) contained in
 \(U\).  Choose \(\varepsilon>0\) smaller than \(t_x\), smaller than
 \(1-t_x\), small enough that \(\operatorname{dist}(f(s),x)\) is inside this
-ball whenever \(|s-t_x|\le\varepsilon\), and smaller than the distance from
-\(t_x\) to every other forbidden parameter.  This is possible because only
-finitely many forbidden parameters are involved.  Put
+ball whenever \(|s-t_x|\le\varepsilon\), and smaller than one third of the
+distance from \(t_x\) to every other forbidden parameter.  This is possible
+because only finitely many forbidden parameters are involved.  Put
 \[
   u^-_{i,x}=f(t_x-\varepsilon),\qquad
   u^+_{i,x}=f(t_x+\varepsilon).
@@ -47,6 +50,22 @@ parameter is one of the forbidden parameters; the choice of \(\varepsilon\)
 forces that parameter to be \(t_x\), hence the point is \(x\).  Conversely
 \(x\) lies on the segment between the two cut points.  Thus
 \([u^-_{i,x},u^+_{i,x}]\cap F=\{x\}\).
+
+The same choice also gives disjointness for distinct occurrences on a fixed
+segment.  If \(y=f(t_y)\) is another occurrence on the same segment, then
+the construction for \(x\) made
+\(\varepsilon_x<|t_y-t_x|/3\), and the construction for \(y\) made
+\(\varepsilon_y<|t_x-t_y|/3\).  Hence
+\[
+  \varepsilon_x+\varepsilon_y < |t_y-t_x|.
+\]
+The first window has parameter interval
+\([t_x-\varepsilon_x,t_x+\varepsilon_x]\), and the second has parameter
+interval \([t_y-\varepsilon_y,t_y+\varepsilon_y]\).  No real parameter can
+belong to both intervals, since membership in both would imply
+\(|t_y-t_x|\le \varepsilon_x+\varepsilon_y\).  Injectivity of the affine
+parametrization \(f\) therefore implies that the two geometric windows are
+disjoint.
 
 For triples \((i,x)\) that are not actual open-segment occurrences, define
 the total functions arbitrarily.  The asserted properties are required only

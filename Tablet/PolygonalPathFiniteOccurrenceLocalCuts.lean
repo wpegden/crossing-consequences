@@ -33,6 +33,16 @@ lemma PolygonalPathFiniteOccurrenceLocalCuts
                               segment ℝ (cutBefore i hi x) (cutAfter i hi x) ∩ F =
                                 {x}) ∧
                 (∀ (i : ℕ) (hi : i + 1 < α.vertices.length)
+                    (x y : EuclideanSpace ℝ (Fin 2)),
+                    x ∈ openSegment ℝ α.vertices[i] α.vertices[i + 1] →
+                      y ∈ openSegment ℝ α.vertices[i] α.vertices[i + 1] →
+                        x ∈ F →
+                          y ∈ F →
+                            x ≠ y →
+                              Disjoint
+                                (segment ℝ (cutBefore i hi x) (cutAfter i hi x))
+                                (segment ℝ (cutBefore i hi y) (cutAfter i hi y))) ∧
+                (∀ (i : ℕ) (hi : i + 1 < α.vertices.length)
                     (y : EuclideanSpace ℝ (Fin 2)),
                     y ∈ segment ℝ α.vertices[i] α.vertices[i + 1] →
                       y ∈ F →
@@ -61,7 +71,19 @@ lemma PolygonalPathFiniteOccurrenceLocalCuts
                   u ∈ U \ F ∧
                     v ∈ U \ F ∧
                       x ∈ segment ℝ u v ∧
-                        segment ℝ u v ∩ F = {x} := by
+                        segment ℝ u v ∩ F = {x} ∧
+                          ∃ t ε : ℝ,
+                            0 < t ∧ t < 1 ∧ 0 < ε ∧ ε < t ∧
+                              t + ε < 1 ∧
+                                AffineMap.lineMap α.vertices[i] α.vertices[i + 1] t = x ∧
+                                  u = AffineMap.lineMap α.vertices[i] α.vertices[i + 1]
+                                    (t - ε) ∧
+                                  v = AffineMap.lineMap α.vertices[i] α.vertices[i + 1]
+                                    (t + ε) ∧
+                                  ∀ s : ℝ, s ∈ Set.Icc (0 : ℝ) 1 →
+                                    AffineMap.lineMap α.vertices[i] α.vertices[i + 1] s ∈
+                                      F →
+                                    s ≠ t → ε < |s - t| / 3 := by
     intro i hi x hxOpen hxF
     let A : E := α.vertices[i]
     let B : E := α.vertices[i + 1]
@@ -96,6 +118,17 @@ lemma PolygonalPathFiniteOccurrenceLocalCuts
     have hdistABpos : 0 < dist A B := dist_pos.mpr hAB
     let Xfin : Finset E := hfinite.toFinset
     let bad : Finset ℝ := Xfin.preimage f (AffineMap.lineMap_injective ℝ hAB).injOn
+    have param01_in_bad_of_mem :
+        ∀ {r : ℝ}, r ∈ Set.Icc (0 : ℝ) 1 → f r ∈ F → r ∈ bad := by
+      intro r hr01 hrF
+      apply Finset.mem_preimage.mpr
+      have hfr_seg : f r ∈ segment ℝ A B := by
+        rw [segment_eq_image_lineMap]
+        exact ⟨r, hr01, rfl⟩
+      have hfr_carrier : f r ∈ α.carrier :=
+        segment_subset_carrier i hi (by simpa [A, B, f] using hfr_seg)
+      have hfrX : f r ∈ α.carrier ∩ F := ⟨hfr_carrier, hrF⟩
+      exact (Set.Finite.mem_toFinset hfinite).2 hfrX
     have hxCarrier : x ∈ α.carrier := by
       exact segment_subset_carrier i hi (openSegment_subset_segment ℝ A B hxOpenAB)
     have hxX : x ∈ α.carrier ∩ F := ⟨hxCarrier, hxF⟩
@@ -215,16 +248,9 @@ lemma PolygonalPathFiniteOccurrenceLocalCuts
     have param_in_bad_of_mem :
         ∀ {r : ℝ}, r ∈ Set.Icc (t - ε) (t + ε) → f r ∈ F → r ∈ bad := by
       intro r hr hrF
-      apply Finset.mem_preimage.mpr
       have hr01 : r ∈ Set.Icc (0 : ℝ) 1 := by
         exact ⟨by linarith [hr.1], by linarith [hr.2, htv1]⟩
-      have hfr_seg : f r ∈ segment ℝ A B := by
-        rw [segment_eq_image_lineMap]
-        exact ⟨r, hr01, rfl⟩
-      have hfr_carrier : f r ∈ α.carrier :=
-        segment_subset_carrier i hi (by simpa [A, B, f] using hfr_seg)
-      have hfrX : f r ∈ α.carrier ∩ F := ⟨hfr_carrier, hrF⟩
-      exact (Set.Finite.mem_toFinset hfinite).2 hfrX
+      exact param01_in_bad_of_mem hr01 hrF
     have param_eq_t_of_mem :
         ∀ {r : ℝ}, r ∈ Set.Icc (t - ε) (t + ε) → f r ∈ F → r = t := by
       intro r hr hrF
@@ -282,13 +308,20 @@ lemma PolygonalPathFiniteOccurrenceLocalCuts
         rcases hz with ⟨hzseg, hzF⟩
         rcases segment_uv_param hzseg with ⟨r, hr, rfl⟩
         have hrt := param_eq_t_of_mem hr hzF
-        simpa [hrt, htx']
+        simp [hrt, htx']
       · intro hz
         have hz' : z = x := by simpa using hz
         subst z
         exact ⟨hx_segment_uv, hxF⟩
+    have hεsmall_all :
+        ∀ s : ℝ, s ∈ Set.Icc (0 : ℝ) 1 → f s ∈ F → s ≠ t →
+          ε < |s - t| / 3 := by
+      intro s hs01 hsF hst
+      exact hεsmallC s
+        (Finset.mem_erase.mpr ⟨hst, param01_in_bad_of_mem hs01 hsF⟩)
     exact ⟨u, v, hu_open_Ax, hv_open_xB, ⟨huU, hu_notF⟩, ⟨hvU, hv_notF⟩,
-      hx_segment_uv, hseg_inter⟩
+      hx_segment_uv, hseg_inter, t, ε, ht0, ht1, hεpos, hε_lt_t, htε_lt_one,
+      htx', rfl, rfl, hεsmall_all⟩
   let cutBefore :
       ∀ (i : ℕ), i + 1 < α.vertices.length → E → E :=
     fun i hi x =>
@@ -301,7 +334,7 @@ lemma PolygonalPathFiniteOccurrenceLocalCuts
       if h : x ∈ openSegment ℝ α.vertices[i] α.vertices[i + 1] ∧ x ∈ F then
         Classical.choose (Classical.choose_spec (exists_local i hi x h.1 h.2))
       else x
-  refine ⟨cutBefore, cutAfter, ?_, ?_⟩
+  refine ⟨cutBefore, cutAfter, ?_, ?_, ?_⟩
   · intro i hi x hxOpen hxF
     have hcond : x ∈ openSegment ℝ α.vertices[i] α.vertices[i + 1] ∧ x ∈ F :=
       ⟨hxOpen, hxF⟩
@@ -310,8 +343,122 @@ lemma PolygonalPathFiniteOccurrenceLocalCuts
     rw [dif_pos hcond]
     rcases (Classical.choose_spec
       (Classical.choose_spec (exists_local i hi x hxOpen hxF))) with
-      ⟨hbefore, hafter, hbeforeUF, hafterUF, _hxseg, hseg⟩
+      ⟨hbefore, hafter, hbeforeUF, hafterUF, _hxseg, hseg, _hparam⟩
     exact ⟨hbefore, hafter, hbeforeUF, hafterUF, hseg⟩
+  · intro i hi x y hxOpen hyOpen hxF hyF hxy
+    let A : E := α.vertices[i]
+    let B : E := α.vertices[i + 1]
+    let f : ℝ → E := fun r => AffineMap.lineMap A B r
+    have hA_notF : A ∉ F :=
+      hverticesAvoid A
+        (List.getElem_mem (l := α.vertices) (n := i) (Nat.lt_of_succ_lt hi))
+    have hAB : A ≠ B := by
+      intro hABeq
+      have hx_eq_A : x = A := by
+        simpa [A, B, hABeq] using hxOpen
+      exact hA_notF (by simpa [hx_eq_A] using hxF)
+    let exx := exists_local i hi x hxOpen hxF
+    let ux : E := Classical.choose exx
+    let vx : E := Classical.choose (Classical.choose_spec exx)
+    let exy := exists_local i hi y hyOpen hyF
+    let uy : E := Classical.choose exy
+    let vy : E := Classical.choose (Classical.choose_spec exy)
+    have hxspec :
+        ux ∈ openSegment ℝ α.vertices[i] x ∧
+          vx ∈ openSegment ℝ x α.vertices[i + 1] ∧
+            ux ∈ U \ F ∧
+              vx ∈ U \ F ∧
+                x ∈ segment ℝ ux vx ∧
+                  segment ℝ ux vx ∩ F = {x} ∧
+                    ∃ t ε : ℝ,
+                      0 < t ∧ t < 1 ∧ 0 < ε ∧ ε < t ∧ t + ε < 1 ∧
+                        f t = x ∧ ux = f (t - ε) ∧ vx = f (t + ε) ∧
+                          ∀ s : ℝ, s ∈ Set.Icc (0 : ℝ) 1 →
+                            f s ∈ F → s ≠ t → ε < |s - t| / 3 := by
+      dsimp [ux, vx, exx, f, A, B]
+      exact Classical.choose_spec (Classical.choose_spec (exists_local i hi x hxOpen hxF))
+    have hyspec :
+        uy ∈ openSegment ℝ α.vertices[i] y ∧
+          vy ∈ openSegment ℝ y α.vertices[i + 1] ∧
+            uy ∈ U \ F ∧
+              vy ∈ U \ F ∧
+                y ∈ segment ℝ uy vy ∧
+                  segment ℝ uy vy ∩ F = {y} ∧
+                    ∃ t ε : ℝ,
+                      0 < t ∧ t < 1 ∧ 0 < ε ∧ ε < t ∧ t + ε < 1 ∧
+                        f t = y ∧ uy = f (t - ε) ∧ vy = f (t + ε) ∧
+                          ∀ s : ℝ, s ∈ Set.Icc (0 : ℝ) 1 →
+                            f s ∈ F → s ≠ t → ε < |s - t| / 3 := by
+      dsimp [uy, vy, exy, f, A, B]
+      exact Classical.choose_spec (Classical.choose_spec (exists_local i hi y hyOpen hyF))
+    rcases hxspec with
+      ⟨_huxOpen, _hvxOpen, _huxUF, _hvxUF, _hxseg, _hxinter,
+        tx, εx, htx0, htx1, hεxpos, hεx_lt_tx, htxεx_lt_one, htxparam,
+        huxparam, hvxparam, hsmallx⟩
+    rcases hyspec with
+      ⟨_huyOpen, _hvyOpen, _huyUF, _hvyUF, _hyseg, _hyinter,
+        ty, εy, hty0, hty1, hεypos, hεy_lt_ty, htyεy_lt_one, htyparam,
+        huyparam, hvyparam, hsmally⟩
+    have hty_ne_tx : ty ≠ tx := by
+      intro htytx
+      exact hxy (by
+        rw [← htxparam, ← htyparam, htytx])
+    have htx_ne_ty : tx ≠ ty := fun h => hty_ne_tx h.symm
+    have hsmallx_ty : εx < |ty - tx| / 3 := by
+      exact hsmallx ty ⟨le_of_lt hty0, le_of_lt hty1⟩
+        (by simpa [← htyparam] using hyF) hty_ne_tx
+    have hsmally_tx : εy < |ty - tx| / 3 := by
+      have h := hsmally tx ⟨le_of_lt htx0, le_of_lt htx1⟩
+        (by simpa [← htxparam] using hxF) htx_ne_ty
+      rwa [abs_sub_comm] at h
+    have seg_param_x :
+        ∀ {z : E}, z ∈ segment ℝ ux vx →
+          ∃ r : ℝ, r ∈ Set.Icc (tx - εx) (tx + εx) ∧ z = f r := by
+      intro z hz
+      rw [segment_eq_image_lineMap] at hz
+      rcases hz with ⟨θ, hθ, hzθ⟩
+      let r : ℝ := (1 - θ) * (tx - εx) + θ * (tx + εx)
+      refine ⟨r, ?_, ?_⟩
+      · dsimp [r]
+        constructor <;> nlinarith [hθ.1, hθ.2, hεxpos]
+      · rw [← hzθ, huxparam, hvxparam]
+        dsimp [f, r]
+        simp [AffineMap.lineMap_apply_module]
+        module
+    have seg_param_y :
+        ∀ {z : E}, z ∈ segment ℝ uy vy →
+          ∃ r : ℝ, r ∈ Set.Icc (ty - εy) (ty + εy) ∧ z = f r := by
+      intro z hz
+      rw [segment_eq_image_lineMap] at hz
+      rcases hz with ⟨θ, hθ, hzθ⟩
+      let r : ℝ := (1 - θ) * (ty - εy) + θ * (ty + εy)
+      refine ⟨r, ?_, ?_⟩
+      · dsimp [r]
+        constructor <;> nlinarith [hθ.1, hθ.2, hεypos]
+      · rw [← hzθ, huyparam, hvyparam]
+        dsimp [f, r]
+        simp [AffineMap.lineMap_apply_module]
+        module
+    have hcondx : x ∈ openSegment ℝ α.vertices[i] α.vertices[i + 1] ∧ x ∈ F :=
+      ⟨hxOpen, hxF⟩
+    have hcondy : y ∈ openSegment ℝ α.vertices[i] α.vertices[i + 1] ∧ y ∈ F :=
+      ⟨hyOpen, hyF⟩
+    dsimp [cutBefore, cutAfter]
+    rw [dif_pos hcondx, dif_pos hcondx, dif_pos hcondy, dif_pos hcondy]
+    change Disjoint (segment ℝ ux vx) (segment ℝ uy vy)
+    rw [Set.disjoint_left]
+    intro z hzx hzy
+    rcases seg_param_x hzx with ⟨rx, hrx, hzrx⟩
+    rcases seg_param_y hzy with ⟨ry, hry, hzry⟩
+    have hrxy : rx = ry := by
+      exact (AffineMap.lineMap_injective ℝ hAB) (hzrx.symm.trans hzry)
+    subst ry
+    have hdist_le : |ty - tx| ≤ εx + εy := by
+      rw [abs_le]
+      constructor <;> nlinarith [hrx.1, hrx.2, hry.1, hry.2]
+    have hdist_pos : 0 < |ty - tx| := by
+      exact abs_pos.mpr (sub_ne_zero.mpr hty_ne_tx)
+    nlinarith [hdist_le, hsmallx_ty, hsmally_tx, hdist_pos]
   · intro i hi y hyseg hyF
     have hA_notF :
         α.vertices[i] ∉ F :=
