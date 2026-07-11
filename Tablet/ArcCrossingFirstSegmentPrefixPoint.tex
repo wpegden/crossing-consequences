@@ -1,0 +1,51 @@
+\begin{helper}[Initial cut point before the first crossing segment]
+Let \(\delta\) be a polygonal arc and let \(\alpha\) be a polygonal path.  Fix
+a listed segment \([\delta_j,\delta_{j+1}]\) of \(\delta\).  Suppose that the
+finite crossing set \(|\alpha|\cap|\delta|\) is finite, that
+\(|\alpha|\) meets this listed segment, and that both endpoints
+\(\delta_j,\delta_{j+1}\) are not in \(|\alpha|\).  Then there is a point
+\(c\) on the relative interior of \([\delta_j,\delta_{j+1}]\) such that
+\(c\notin|\alpha|\) and the initial segment \([\delta_j,c]\) is contained in
+\([\delta_j,\delta_{j+1}]\setminus|\alpha|\).
+\end{helper}
+\begin{proof}
+Let
+\[
+  X=|\alpha|\cap[\delta_j,\delta_{j+1}].
+\]
+The listed segment is contained in \(|\delta|\) by the carrier identity in
+\(\noderef{PolygonalArc}\), so \(X\) is a subset of the finite set
+\(|\alpha|\cap|\delta|\).  Hence \(X\) is finite.  It is nonempty by
+hypothesis.
+
+Choose \(x_0\in X\) minimizing the distance from the initial endpoint
+\(u=\delta_j\) among all points of \(X\).  The endpoint assumptions give
+\(x_0\ne u\) and \(x_0\ne v=\delta_{j+1}\).  Let \(c\) be the midpoint of
+the segment from \(u\) to \(x_0\).  Since \(x_0\in[u,v]\), convexity of
+\([u,v]\) gives \(c\in[u,v]\).  The midpoint is distinct from \(u\), because
+\(\operatorname{dist}(u,c)=\frac12\operatorname{dist}(u,x_0)>0\).  It is also
+distinct from \(v\): every point of \([u,v]\), in particular \(x_0\), has
+distance from \(u\) at most \(\operatorname{dist}(u,v)\), while
+\(\operatorname{dist}(u,c)=\frac12\operatorname{dist}(u,x_0)<
+\operatorname{dist}(u,x_0)\).
+
+We claim \(c\notin|\alpha|\).  If \(c\in|\alpha|\), then \(c\in X\), because
+\(c\in[u,v]\).  By the minimal choice of \(x_0\),
+\(\operatorname{dist}(u,x_0)\le \operatorname{dist}(u,c)\), contradicting
+\(\operatorname{dist}(u,c)=\frac12\operatorname{dist}(u,x_0)\) and
+\(x_0\ne u\).
+
+Finally let \(w\in[u,c]\).  Convexity of \([u,v]\) gives \(w\in[u,v]\).  If
+\(w\in|\alpha|\), then \(w\in X\), so the minimality of \(x_0\) gives
+\[
+  \operatorname{dist}(u,x_0)\le \operatorname{dist}(u,w).
+\]
+But \(w\in[u,c]\) implies
+\[
+  \operatorname{dist}(u,w)\le \operatorname{dist}(u,c)
+    =\frac12\operatorname{dist}(u,x_0)
+    <\operatorname{dist}(u,x_0),
+\]
+a contradiction.  Thus every point of \([u,c]\) lies outside
+\(|\alpha|\), and the asserted initial cut point exists.
+\end{proof}

@@ -1,4 +1,5 @@
 import Tablet.ArcCrossingAttachmentClearance
+import Tablet.ArcCrossingFirstSegmentPrefixPoint
 import Tablet.ArcCrossingFirstSegmentIndex
 import Tablet.ArcCrossingOrientedCrossingData
 import Tablet.ComplementComponent
@@ -113,4 +114,20 @@ lemma ArcCrossingBypassRegionData
   obtain ⟨j₀, hj₀, hfirstSegmentNonempty, hfirstSegment_min,
       hbeforeFirstSegment_disjoint⟩ :=
     ArcCrossingFirstSegmentIndex δ α hXnonemptyδ
+  obtain ⟨c, hcseg, hc_ne_left, hc_ne_right, hc_notα, hprefix_subset⟩ :=
+    ArcCrossingFirstSegmentPrefixPoint δ α j₀ hj₀ hXfiniteδ
+      hfirstSegmentNonempty
+      (hδverticesAvoid δ.vertices[j₀]
+        (List.getElem_mem (l := δ.vertices) (n := j₀)
+          (Nat.lt_of_succ_lt hj₀)))
+      (hδverticesAvoid δ.vertices[j₀ + 1]
+        (List.getElem_mem (l := δ.vertices) (n := j₀ + 1) hj₀))
+  have hcOpenδ : c ∈ openSegment ℝ δ.vertices[j₀] δ.vertices[j₀ + 1] := by
+    exact mem_openSegment_of_ne_left_right (𝕜 := ℝ)
+      hc_ne_left.symm hc_ne_right.symm hcseg
+  have hprefix_disjoint :
+      Disjoint (segment ℝ δ.vertices[j₀] c) α.carrier := by
+    rw [Set.disjoint_left]
+    intro z hzprefix hzα
+    exact (hprefix_subset hzprefix).2 hzα
   sorry

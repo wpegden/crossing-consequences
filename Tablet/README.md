@@ -9,6 +9,7 @@
 | ArcCrossingBypassRegionData | proof | Connected bypass region and occurrence cuts for a pendant arc | open |
 | ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | closed |
 | ArcCrossingFirstSegmentIndex | proof | First listed segment hit by a crossing path | closed |
+| ArcCrossingFirstSegmentPrefixPoint | proof | Initial cut point before the first crossing segment | closed |
 | ArcCrossingLocalSideApproaches | proof | Finite occurrence surgery from connected bypass cuts | open |
 | ArcCrossingOrientedCrossingData | proof | Orienting the pendant crossing data | closed |
 | BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
@@ -474,4 +475,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 441/469 closed
+**Summary:** 442/470 closed
