@@ -1,0 +1,54 @@
+\begin{helper}
+Let \(G\) be a finite simple graph, let \(D\) be an ordinary polygonal
+drawing of \(G\), and let \(A\) be plane face data for \(D\).  If
+\(\mathbb R^2\setminus |D|\) is nonempty and polygonally path connected, then
+the finite face type \(A.\mathrm{Face}\) has cardinality \(1\).
+\end{helper}
+\begin{proof}
+Write \(K=|D|\), the ordinary drawing image from
+\(\noderef{OrdinaryDrawingImage}\).  We first show that the polygonal path connectedness
+hypothesis implies ordinary connectedness of \(K^c\).  Let \(U\) and \(W\) be
+open sets whose union contains \(K^c\), and suppose both \(U\cap K^c\) and
+\(W\cap K^c\) are nonempty.  Choose
+\[
+  p\in U\cap K^c,\qquad q\in W\cap K^c.
+\]
+By \(\noderef{PolygonallyPathConnected}\), there is a polygonal path
+\(\gamma\) from \(p\) to \(q\) with \(\gamma.\mathrm{carrier}\subseteq K^c\).
+The source and target of a polygonal path belong to its carrier by the carrier
+formula in the definition of \(\noderef{PolygonallyPathConnected}\)'s path
+object, namely \(\noderef{PolygonalPath}\).  Hence
+\(\gamma.\mathrm{carrier}\) meets both \(U\) and \(W\).  Also
+\(\gamma.\mathrm{carrier}\subseteq U\cup W\), because it is contained in
+\(K^c\) and \(U\cup W\) covers \(K^c\).  By
+\(\noderef{PolygonalPathCarrierConnected}\), the carrier of \(\gamma\) is
+connected, so the separation test for connectedness gives a point of
+\(\gamma.\mathrm{carrier}\cap U\cap W\).  This point also lies in \(K^c\).
+Thus no such open separation of \(K^c\) exists.  Together with the assumed
+nonemptiness, this proves that \(K^c\) is connected.
+
+Now fix a face \(F\in A.\mathrm{Face}\).  By \(\noderef{PlaneFaceData}\), the
+set \(A.\mathrm{faceSet}(F)\) is a drawing face component; by
+\(\noderef{DrawingFaceComponent}\), this means it is a
+\(\noderef{ComplementComponent}\) of \(K\).  Therefore
+\(A.\mathrm{faceSet}(F)\) is a nonempty connected subset of \(K^c\) that is
+maximal among connected subsets of \(K^c\).  Since \(K^c\) itself is nonempty,
+connected, contained in \(K^c\), and contains \(A.\mathrm{faceSet}(F)\), the
+maximality clause in \(\noderef{ComplementComponent}\) gives
+\[
+  K^c\subseteq A.\mathrm{faceSet}(F).
+\]
+The component certificate already gives the reverse inclusion
+\(A.\mathrm{faceSet}(F)\subseteq K^c\).  Hence
+\[
+  A.\mathrm{faceSet}(F)=K^c
+\]
+for every face \(F\).
+
+Choose a point \(p\in K^c\), possible by the nonemptiness hypothesis.  The
+point-face uniqueness field of \(\noderef{PlaneFaceData}\) gives a unique face
+\(F_0\) whose face set contains \(p\).  But the equality just proved shows that
+\(p\in A.\mathrm{faceSet}(F)\) for every face \(F\).  By uniqueness, every
+face \(F\) equals \(F_0\).  Thus \(A.\mathrm{Face}\) has exactly one element,
+so its finite cardinality is \(1\).
+\end{proof}

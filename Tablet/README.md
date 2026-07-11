@@ -265,6 +265,7 @@
 | PlaneFaceData | definition | - | closed |
 | PlaneFaceDataEdgeInteriorLocalSideIncidentFace | proof | - | closed |
 | PlaneFaceDataExists | proof | - | closed |
+| PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement | proof | - | closed |
 | PlaneFaceDataVertexSectorIncidentFace | proof | - | closed |
 | PlaneTreeOneFace | proof | - | open |
 | PolygonalArc | definition | - | closed |
@@ -494,4 +495,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 464/489 closed
+**Summary:** 465/490 closed

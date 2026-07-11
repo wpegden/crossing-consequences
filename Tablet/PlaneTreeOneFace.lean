@@ -1,4 +1,5 @@
 import Tablet.PlaneFaceData
+import Tablet.PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement
 import Tablet.PendantArcComplementConnected
 import Tablet.OrdinaryDrawingImageCompact
 import Tablet.OrdinaryDrawingImage
@@ -18,4 +19,9 @@ lemma PlaneTreeOneFace {V : Type*} [Fintype V] (G : SimpleGraph V)
     (hD : D.crossingSet.card = 0) (A : PlaneFaceData G D) :
     G.IsTree → @Fintype.card A.Face A.faceFintype = 1 := by
 -- BODY
-  sorry
+  intro _hTree
+  exact PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement G D A
+    (by
+      sorry)
+    (by
+      sorry)

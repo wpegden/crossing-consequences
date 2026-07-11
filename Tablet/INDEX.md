@@ -263,8 +263,9 @@
 | PlaneFaceData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
 | PlaneFaceDataEdgeInteriorLocalSideIncidentFace | lemma | proof | closed | - | - | PlaneFaceData |
 | PlaneFaceDataExists | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, FinitePolygonalSetComplementComponents, OrdinaryDrawingImage, OrdinaryDrawingImageFinitePolygonalSet, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorCompatibility, PlaneDrawingDartSectorData, PlaneFaceData |
+| PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement | helper | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData, PolygonalPath, PolygonalPathCarrierConnected, PolygonallyPathConnected |
 | PlaneFaceDataVertexSectorIncidentFace | lemma | proof | closed | - | - | ComplementComponentAbsorbsConnectedSubset, PlaneFaceData |
-| PlaneTreeOneFace | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PendantArcComplementConnected, PlaneFaceData, PolygonalArc, PolygonallyPathConnected |
+| PlaneTreeOneFace | lemma | proof | open | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PendantArcComplementConnected, PlaneFaceData, PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement, PolygonalArc, PolygonallyPathConnected |
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
 | PolygonalArcAdjacentOutwardDirectionsNotSameRay | helper | proof | closed | - | Adjacent outward directions are not the same positive ray | PolygonalArc |
 | PolygonalArcCappedCollarAssemblyExists | helper | proof | closed | - | - | PlanarRot90ConeAvoidsRay, PlanarRot90SameSideConesDisjoint, PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow, PolygonalArcCollarControlRadii, PolygonalArcCollarControlRadiiExistsBelow, PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalSideDataExists, PolygonalArcCollarLocalSideDataExistsWithEndpointCaps, PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentData, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCollarVertexLocalPieceDataExists, PolygonalArcEndpointDiskCappedTaperChartTransport, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointCone, PolygonalArcInitialEndpointDiskCappedTaperSideLabelling, PolygonalArcInitialEndpointSegmentLength, PolygonalArcSideStripAssembly, PolygonalArcTerminalEndpointCone, PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling, PolygonalArcTerminalEndpointSegmentLength, PolygonalArcVertexNonincidentSegmentSeparation, PolygonalSideStrips, PositiveSeparation |
@@ -493,4 +494,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 489 nodes | **Closed:** 464 | **Open:** 25
+**Total:** 490 nodes | **Closed:** 465 | **Open:** 25
