@@ -1,4 +1,5 @@
 import Tablet.ArcCrossingAttachmentClearance
+import Tablet.ArcCrossingCollarBridgeData
 import Tablet.ArcCrossingFirstSegmentPrefixPoint
 import Tablet.ArcCrossingFirstSegmentIndex
 import Tablet.ArcCrossingOrderedTailArc
@@ -147,4 +148,43 @@ lemma ArcCrossingBypassRegionData
       hterminalLeftCone_Dstar, hterminalRightCone_Dstar⟩ :=
     ArcCrossingTerminalSlitDiskData K δ τ j₀ c d r₀ r₁ η hj₀ hcOpenδ
       hτvertices hτtarget hτEndpointIsolation hηpos hηsep
+  let hprevτ : τ.vertices.length - 2 < τ.vertices.length := by
+    have hlen := τ.length_ge_two
+    omega
+  let base : EuclideanSpace ℝ (Fin 2) :=
+    τ.vertices[τ.vertices.length - 2]'hprevτ - τ.target
+  let ray : Set (EuclideanSpace ℝ (Fin 2)) :=
+    {q | ∃ t : ℝ, 0 < t ∧ q = τ.target + t • base}
+  let Dstar : Set (EuclideanSpace ℝ (Fin 2)) :=
+    Metric.ball τ.target ρT \
+      (ray ∪ ({τ.target} : Set (EuclideanSpace ℝ (Fin 2))))
+  have hDstar_subset' : Dstar ⊆ (K ∪ δ.carrier)ᶜ := by
+    simpa [Dstar, ray, base, hprevτ] using hDstar_subset
+  have hDstar_open' : IsOpen Dstar := by
+    simpa [Dstar, ray, base, hprevτ] using hDstar_open
+  have hDstar_connected' : IsConnected Dstar := by
+    simpa [Dstar, ray, base, hprevτ] using hDstar_connected
+  have hterminalLeftCone_Dstar' :
+      PolygonalArcTerminalEndpointLeftCone τ rT K₁ ⊆ Dstar := by
+    simpa [Dstar, ray, base, hprevτ] using hterminalLeftCone_Dstar
+  have hterminalRightCone_Dstar' :
+      PolygonalArcInitialEndpointLeftCone (PolygonalArcReverse τ) rT K₁ ⊆
+        Dstar := by
+    simpa [Dstar, ray, base, hprevτ] using hterminalRightCone_Dstar
+  have hcarrier_cover :
+      δ.carrier ⊆
+        (ArcCrossingEarlierPrefix δ j₀ hj₀ ∪ segment ℝ δ.vertices[j₀] d) ∪
+          segment ℝ d c ∪ τ.carrier := by
+    sorry
+  obtain ⟨S, W, hW_eq, hW_subset_delta, hW_open, hW_connected, hW_path,
+      hDstar_left, hDstar_right, hleft_subset_W, hright_subset_W,
+      hτ_relativeInterior_subset_collar, hS_collar_open,
+      hS_collar_without_tail⟩ :=
+    ArcCrossingCollarBridgeData K Dstar δ τ j₀ c d r₀ rT K₁ η hj₀
+      hcOpenδ hτvertices hτsource hτEndpointIsolationT hK₁pos
+      hnear_germ_ball hnear_germ_negative hηpos hηsep hcarrier_cover
+      hDstar_subset' hDstar_open' hDstar_connected' hterminalLeftCone_Dstar'
+      hterminalRightCone_Dstar'
+  have hW_subset : W ⊆ (K ∪ γ.carrier)ᶜ := by
+    simpa [hδcarrier] using hW_subset_delta
   sorry

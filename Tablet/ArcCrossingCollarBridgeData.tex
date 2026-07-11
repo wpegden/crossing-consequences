@@ -1,0 +1,115 @@
+\begin{helper}[Collar bridge through the terminal slit disk]
+Let \(K\subseteq\mathbb R^2\), let \(\delta\) be the oriented pendant arc, and
+let \(\tau\) be the tail subarc beginning at a point
+\(c\in(\delta_j,\delta_{j+1})\).  Let \(d\in[c,\delta_j]\) be the point
+separating the old prefix into a compact far prefix and a short backward germ.
+Assume that \(r_0,r_T\) are endpoint-isolating radii for \(\tau\), that
+\(K_1>0\), and that the carrier of \(\delta\) is contained in the union of
+the far prefix, the short segment \([d,c]\), and the carrier of \(\tau\).
+Suppose that the set
+\[
+  K\cup\bigl(\operatorname{EarlierPrefix}(\delta,j)\cup[\delta_j,d]\bigr)
+\]
+is separated from \(|\tau|\) by the positive scale \(\eta\), that
+\([d,c]\subset B(c,r_0)\) and lies on the backward segment
+\([c,\delta_j]\), and that \(D^*\) is an open connected terminal slit disk
+contained in \(\mathbb R^2\setminus(K\cup|\delta|)\).  Suppose also that the
+terminal left cone of \(\tau\) and the terminal right cone, expressed as the
+initial left cone of the reversed arc, are contained in \(D^*\).
+
+Then there are side strips \(S\) for \(\tau\) and a set
+\[
+  W=S.leftStrip\cup S.rightStrip\cup D^*
+\]
+such that \(W\subseteq\mathbb R^2\setminus(K\cup|\delta|)\), \(W\) is open,
+connected, and polygonally path connected, \(D^*\) meets both side strips,
+and the side-strip collar fields
+\[
+  S.leftStrip\subseteq W,\quad S.rightStrip\subseteq W,\quad
+  \tau.relativeInterior\subseteq S.collar,\quad
+  S.collar\setminus\tau.relativeInterior=S.leftStrip\cup S.rightStrip
+\]
+hold, with \(S.collar\) open.
+\end{helper}
+\begin{proof}
+Apply \(\noderef{PolygonalArcCollarControlRadiiExistsBelow}\) to \(\tau\) with
+the scale \(\eta\) and endpoint radii \(r_0,r_T\).  Then choose middle segment
+data by \(\noderef{PolygonalArcCollarMiddleSegmentDataExists}\), middle
+forbidden margins by \(\noderef{PolygonalArcCollarMiddleForbiddenMarginsExists}\),
+and compatible oriented tube data by
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\), using
+the endpoint-isolation hypothesis for \(r_0,r_T\), source cone bound \(K_0=1\),
+and the positive terminal bound \(K_1\).  With these data fixed,
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\)
+produces vertex-local pieces and local side data.  Its source endpoint field
+puts the source vertex collar, after deleting \(\tau.relativeInterior\), in
+the initial endpoint cone.  Its target endpoint fields put the two target
+side pieces in the two terminal endpoint left cones.  Finally
+\(\noderef{PolygonalArcSideStripAssembly}\) assembles a
+\(\noderef{PolygonalSideStrips}\) object \(S\).  It gives the open collar, the
+open connected left and right strips, the decomposition of
+\(S.collar\setminus\tau.relativeInterior\), and the fact that every point of
+the collar lies within distance \(\eta\) of \(|\tau|\).
+
+We next derive the source-ball cone containment for the whole assembled
+collar.  Let \(z\in S.collar\cap B(\tau.source,r_0)\) and suppose
+\(z\notin\tau.relativeInterior\).  By the assembly identity for the collar,
+\(z\) lies either in one of the separated tubes or in one of the vertex
+collars.  If \(z\) lies in the first tube, the defining coordinates in
+\(\noderef{PolygonalArcCollarSeparatedTubeData}\), the positive-quarter-turn
+orientation from \(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\),
+and the initial cone-bound inequality from
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\) show
+directly that its coordinates satisfy the inequalities in
+\(\noderef{PolygonalArcInitialEndpointCone}\).  If \(z\) lies in any
+non-first tube, the source-ball disjointness conclusion of
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\) gives a
+contradiction.  If \(z\) lies in the source vertex collar, the source endpoint
+field of
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\)
+puts it in the same initial endpoint cone.  If it lies in any other vertex
+collar, the source-ball disjointness field of that same node gives a
+contradiction.  Therefore
+\[
+  (S.collar\cap B(\tau.source,r_0))\setminus\tau.relativeInterior
+    \subseteq \operatorname{PolygonalArcInitialEndpointCone}(\tau,r_0,1).
+\]
+
+The collar is disjoint from \(K\) and the compact far prefix: if
+\(z\in S.collar\) also belonged to that forbidden set, the assembly gives
+some \(p\in|\tau|\) with \(\operatorname{dist}(z,p)<\eta\), contradicting the
+assumed separation inequality \(\eta\le\operatorname{dist}(z,p)\).
+
+It remains to exclude the short backward germ.  A point of either side strip
+lies in the collar and is disjoint from \(|\tau|\), hence it is not in
+\(\tau.relativeInterior\).  If such a point also lies on \([d,c]\), then it
+lies in \(B(c,r_0)\) and therefore, by the source-cone conclusion just
+described, in the initial endpoint cone of \(\tau\).  But
+\([d,c]\subset[c,\delta_j]\), and
+\(\noderef{ArcCrossingInitialConeAvoidsBackwardGerm}\) says that this cone is
+disjoint from the backward segment.  Thus neither side strip meets the short
+backward germ.  Using the assumed carrier cover for \(\delta\), and the
+side-strip disjointness from \(|\tau|\), both side strips are contained in
+\(\mathbb R^2\setminus(K\cup|\delta|)\).  The same containment for \(D^*\) is
+one of the hypotheses, so \(W\subseteq\mathbb R^2\setminus(K\cup|\delta|)\).
+
+The terminal incoming left attachment is nonempty by
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\), lies in the target
+left side piece by \(\noderef{PolygonalArcCollarLocalSideData}\), and hence
+lies in \(S.leftStrip\) by the assembly identity.  The endpoint-left-cone
+field puts the same point in the terminal left cone, and the assumed cone
+containment puts it in \(D^*\).  Hence \(D^*\cap S.leftStrip\ne\varnothing\).
+The identical argument with the incoming right attachment and the reversed
+initial left cone gives \(D^*\cap S.rightStrip\ne\varnothing\).
+
+The set \(W\) is open because it is a finite union of the two open side
+strips and the open set \(D^*\).  It is connected because \(S.leftStrip\) and
+\(S.rightStrip\) are connected, \(D^*\) is connected, and \(D^*\) has nonempty
+intersection with each side strip.  Since \(W\) is open and connected, regard
+\(W\) as the component of the complement of \(W^c\) equal to itself; this is
+exactly the definition \(\noderef{ComplementComponent}\).  Applying
+\(\noderef{OpenConnectedComponentPolygonallyConnected}\) gives polygonal path
+connectedness of \(W\).  The remaining displayed inclusions and collar
+identity are immediate from the definition of \(W\) and from the
+\(\noderef{PolygonalSideStrips}\) fields of \(S\).
+\end{proof}

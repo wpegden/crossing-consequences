@@ -7,10 +7,12 @@
 | AffineInterpolationInteriorZeroParity | proof | - | closed |
 | ArcCrossingAttachmentClearance | proof | Attachment clearance for finitely many pendant-arc crossings | closed |
 | ArcCrossingBypassRegionData | proof | Connected bypass region and occurrence cuts for a pendant arc | open |
+| ArcCrossingCollarBridgeData | proof | Collar bridge through the terminal slit disk | closed |
 | ArcCrossingEarlierPrefix | definition | - | closed |
 | ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | closed |
 | ArcCrossingFirstSegmentIndex | proof | First listed segment hit by a crossing path | closed |
 | ArcCrossingFirstSegmentPrefixPoint | proof | Initial cut point before the first crossing segment | closed |
+| ArcCrossingInitialConeAvoidsBackwardGerm | proof | The initial cone avoids the backward source germ | closed |
 | ArcCrossingLocalSideApproaches | proof | Finite occurrence surgery from connected bypass cuts | open |
 | ArcCrossingOldPrefixDisjointTail | proof | Old prefix is disjoint from the ordered tail | closed |
 | ArcCrossingOrderedTailArc | proof | Ordered tail arc from the first crossing cut | closed |
@@ -480,4 +482,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 447/475 closed
+**Summary:** 449/477 closed

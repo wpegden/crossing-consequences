@@ -1,0 +1,35 @@
+\begin{helper}[The initial cone avoids the backward source germ]
+Let \(\delta\) be a polygonal arc, let \(c\) lie in the open segment
+\((\delta_j,\delta_{j+1})\), and let \(\tau\) be the tail arc whose vertex
+list starts with \(c,\delta_{j+1},\ldots\).  Then, for any parameters \(r\)
+and \(K_0\), the initial endpoint cone of \(\tau\) is disjoint from the
+backward segment \([c,\delta_j]\).
+\end{helper}
+\begin{proof}
+By the definition of the tail vertex list, the source of \(\tau\) is \(c\)
+and its first direction vector is \(d=\delta_{j+1}-c\).  Since
+\(c\in(\delta_j,\delta_{j+1})\), write
+\[
+  c=(1-a)\delta_j+a\delta_{j+1},\qquad 0<a<1.
+\]
+Then
+\[
+  \delta_j-c=-{a\over 1-a}\,(\delta_{j+1}-c)=-{a\over 1-a}\,d.
+\]
+Thus every point of the backward segment \([c,\delta_j]\) has displacement
+from \(c\) equal to a nonpositive scalar multiple of \(d\).
+
+On the other hand, by \(\noderef{PolygonalArcInitialEndpointCone}\), every
+point of the initial endpoint cone of \(\tau\) has displacement
+\[
+  x_0 d+x_1\operatorname{rot}_{90}(d)
+\]
+with \(x_0>0\).  The vector \(d\) is nonzero because
+\(\noderef{PolygonalArc}\) says the vertex list of \(\delta\) is simple, so
+adjacent listed vertices are distinct, and \(c\) is not the right endpoint of
+the open segment.  The decomposition in the basis
+\(d,\operatorname{rot}_{90}(d)\) is unique by
+\(\noderef{PlanarRot90CoefficientUniqueness}\).  A vector cannot have both a
+positive \(d\)-coefficient and a nonpositive \(d\)-coefficient.  Hence no
+point lies in both sets.
+\end{proof}
