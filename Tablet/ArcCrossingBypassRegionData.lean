@@ -1,4 +1,5 @@
 import Tablet.ArcCrossingAttachmentClearance
+import Tablet.ArcCrossingFirstSegmentIndex
 import Tablet.ArcCrossingOrientedCrossingData
 import Tablet.ComplementComponent
 import Tablet.FinitePolygonalSet
@@ -109,4 +110,7 @@ lemma ArcCrossingBypassRegionData
   obtain ⟨ε, hεpos, hεle_dist, hδfarCompact, hδfarDisjointK⟩ :=
     ArcCrossingAttachmentClearance K δ α δ.source hδsourceα hXfiniteδ
       hXnonemptyδ hδK
+  obtain ⟨j₀, hj₀, hfirstSegmentNonempty, hfirstSegment_min,
+      hbeforeFirstSegment_disjoint⟩ :=
+    ArcCrossingFirstSegmentIndex δ α hXnonemptyδ
   sorry

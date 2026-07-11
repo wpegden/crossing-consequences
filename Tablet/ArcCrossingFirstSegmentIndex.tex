@@ -1,0 +1,39 @@
+\begin{helper}[First listed segment hit by a crossing path]
+Let \(\delta\) be a polygonal arc and let \(\alpha\) be a polygonal path.  If
+\(|\alpha|\cap|\delta|\) is nonempty, then there is a listed segment
+\([\delta_j,\delta_{j+1}]\) of \(\delta\) such that
+\[
+  |\alpha|\cap[\delta_j,\delta_{j+1}]\ne\varnothing,
+\]
+and \(j\) is first among all listed segment indices with this property.
+Equivalently, every listed segment of \(\delta\) which meets \(|\alpha|\) has
+index at least \(j\), and every listed segment with index \(i<j\) is disjoint
+from \(|\alpha|\).
+\end{helper}
+\begin{proof}
+By the carrier description in \(\noderef{PolygonalArc}\), every point of
+\(|\delta|\) lies on at least one listed segment
+\([\delta_i,\delta_{i+1}]\).  Choose a point
+\[
+  x\in|\alpha|\cap|\delta|.
+\]
+Applying the carrier description to \(x\in|\delta|\) gives some index \(i\)
+such that \(x\in[\delta_i,\delta_{i+1}]\).  Therefore the set of natural
+numbers
+\[
+  I=\{\,i:\ i+1<\delta.vertices.length
+      \text{ and }|\alpha|\cap[\delta_i,\delta_{i+1}]\ne\varnothing\,\}
+\]
+is nonempty.  Since \(I\subseteq\mathbb N\), the well-ordering of the natural
+numbers gives a least element \(j\in I\).  The membership \(j\in I\) gives the
+valid segment bound \(j+1<\delta.vertices.length\) and the nonempty
+intersection
+\[
+  |\alpha|\cap[\delta_j,\delta_{j+1}]\ne\varnothing .
+\]
+Minimality gives that if another listed segment
+\([\delta_i,\delta_{i+1}]\) meets \(|\alpha|\), then \(j\le i\).  If
+\(i<j\), the preceding implication rules out a point of
+\(|\alpha|\cap[\delta_i,\delta_{i+1}]\); this is exactly disjointness of
+\(|\alpha|\) from that earlier segment.  These are the asserted properties.
+\end{proof}

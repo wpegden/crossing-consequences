@@ -8,6 +8,7 @@
 | ArcCrossingAttachmentClearance | proof | Attachment clearance for finitely many pendant-arc crossings | closed |
 | ArcCrossingBypassRegionData | proof | Connected bypass region and occurrence cuts for a pendant arc | open |
 | ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | closed |
+| ArcCrossingFirstSegmentIndex | proof | First listed segment hit by a crossing path | closed |
 | ArcCrossingLocalSideApproaches | proof | Finite occurrence surgery from connected bypass cuts | open |
 | ArcCrossingOrientedCrossingData | proof | Orienting the pendant crossing data | closed |
 | BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
@@ -473,4 +474,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 440/468 closed
+**Summary:** 441/469 closed
