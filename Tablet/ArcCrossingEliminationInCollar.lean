@@ -1,4 +1,3 @@
-import Tablet.ArcCrossingGeneralPositionData
 import Tablet.FinitePolygonalSet
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.PolygonalArcCollar
@@ -33,8 +32,8 @@ lemma ArcCrossingEliminationInCollar
                               α'.carrier ⊆ (K ∪ γ.carrier)ᶜ := by
 -- BODY
   intro hK hΓ hvertices hαK hαsource hαtarget hγsource hγtarget hgp hpendant
-  have hgpData := ArcCrossingGeneralPositionData γ Γ α hΓ hvertices hgp
-  have hXfinite : Set.Finite (α.carrier ∩ γ.carrier) := hgpData.1
+  have hXfinite : Set.Finite (α.carrier ∩ γ.carrier) := by
+    simpa [hΓ] using hgp.2.2.2.2
   have hverticesAvoid : ∀ v : EuclideanSpace ℝ (Fin 2), v ∈ γ.vertices → v ∉ α.carrier :=
-    hgpData.2
+    fun v hv => hgp.2.1 v (hvertices v hv)
   sorry
