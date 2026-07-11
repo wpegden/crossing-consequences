@@ -1,0 +1,34 @@
+\begin{helper}
+Let \(G\) be a finite simple graph.  Suppose that every connected component
+\(C\) of \(G\), with its induced subgraph \(G[C]\), satisfies
+\[
+  |E(G[C])|\le 3|C|.
+\]
+Then
+\[
+  |E(G)|\le 3|V(G)|.
+\]
+\end{helper}
+\begin{proof}
+Assign each edge \(e\) of \(G\) to the connected component containing one of
+its endpoints.  This is well defined because if \(e=uv\), then \(u\) and \(v\)
+are adjacent, hence reachable, and therefore lie in the same connected
+component.
+
+For a component \(C\), the edges assigned to \(C\) are exactly the edges of
+\(G\) whose two endpoints lie in \(C\).  These are precisely the edges of the
+induced subgraph \(G[C]\).  Thus the edge set of \(G\) is the disjoint union,
+over all connected components \(C\), of the edge sets \(E(G[C])\), and so
+\[
+  |E(G)|=\sum_C |E(G[C])|.
+\]
+By the assumed componentwise bound,
+\[
+  |E(G)|\le \sum_C 3|C|.
+\]
+The connected components of a graph partition its vertex set, hence
+\(\sum_C |C|=|V(G)|\).  Therefore
+\[
+  |E(G)|\le \sum_C 3|C|=3\sum_C |C|=3|V(G)|.
+\]
+\end{proof}

@@ -220,7 +220,7 @@
 | PendantArcComplementConnected | lemma | proof | closed | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSetWithVertices, PolygonallyPathConnected |
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarClockwiseTwoRayEndpointConesInSector, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
 | PlanarClockwiseTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
-| PlanarEdgeBound | lemma | proof | open | - | - | ConnectedPlanarEdgeBound, OrdinaryPolygonalDrawing |
+| PlanarEdgeBound | lemma | proof | closed | - | - | ConnectedPlanarEdgeBound, InducedSubdrawingBridge, OrdinaryPolygonalDrawing, SimpleGraphComponentEdgeSumBound |
 | PlanarNormalizedAngleRepresentation | helper | proof | closed | - | - | Preamble |
 | PlanarRot90 | definition | definition | closed | - | - | Preamble |
 | PlanarRot90AngleCoordinateDecomposition | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness |
@@ -461,6 +461,7 @@
 | SimpleClosedPolygonalCurveComplementOpen | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArc, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurveEdgeArcTraversalList | helper | proof | closed | - | Cyclic traversal list of the edge arcs | SimpleClosedPolygonalCurve |
 | SimpleClosedPolygonalCurveOfCyclicArcList | helper | proof | closed | - | Simple closed curve from a cyclic arc list | SimpleClosedPolygonalCurve |
+| SimpleGraphComponentEdgeSumBound | helper | proof | closed | - | - | Preamble |
 | SingleVertexPolygonalScreening | helper | proof | closed | - | Single moving-vertex screening | FinitePointLineAvoidance, FinitePolygonalSet |
 | SingletonPathInGeneralPosition | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
 | StraightSegmentEndpointSphereBranch | helper | proof | closed | - | Endpoint sphere cut of a straight segment | Preamble |
@@ -508,4 +509,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 504 nodes | **Closed:** 484 | **Open:** 20
+**Total:** 505 nodes | **Closed:** 486 | **Open:** 19

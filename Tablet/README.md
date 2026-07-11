@@ -222,7 +222,7 @@
 | PendantArcComplementConnected | proof | - | closed |
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | proof | - | closed |
 | PlanarClockwiseTwoRayEndpointConesInSector | proof | - | closed |
-| PlanarEdgeBound | proof | - | open |
+| PlanarEdgeBound | proof | - | closed |
 | PlanarNormalizedAngleRepresentation | proof | - | closed |
 | PlanarRot90 | definition | - | closed |
 | PlanarRot90AngleCoordinateDecomposition | proof | - | closed |
@@ -462,6 +462,7 @@
 | SimpleClosedPolygonalCurveComplementOpen | proof | - | closed |
 | SimpleClosedPolygonalCurveEdgeArcTraversalList | proof | Cyclic traversal list of the edge arcs | closed |
 | SimpleClosedPolygonalCurveOfCyclicArcList | proof | Simple closed curve from a cyclic arc list | closed |
+| SimpleGraphComponentEdgeSumBound | proof | - | closed |
 | SingleVertexPolygonalScreening | proof | Single moving-vertex screening | closed |
 | SingletonPathInGeneralPosition | proof | - | closed |
 | StraightSegmentEndpointSphereBranch | proof | Endpoint sphere cut of a straight segment | closed |
@@ -509,4 +510,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 484/504 closed
+**Summary:** 486/505 closed
