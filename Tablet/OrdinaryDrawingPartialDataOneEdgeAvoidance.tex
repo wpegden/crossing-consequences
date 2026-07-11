@@ -13,14 +13,19 @@ auxiliary point \(z\in\mathbb R^2\), and a polygonal arc \(\Gamma\) such that
 \[
   ([P(u),z]\cup[z,P(v)])\setminus\{P(u),P(v)\}.
 \]
-Moreover no placed graph vertex and no old crossing point of \(P\) lies in
-\(\Gamma\)'s relative interior.  For every old drawn edge \(f\in S\) and every
-elementary segment \([\alpha_j,\alpha_{j+1}]\) of \(P(f)\), neither
-\([P(u),z]\) nor \([z,P(v)]\) shares a nondegenerate subsegment with
-\([\alpha_j,\alpha_{j+1}]\).  Finally, whenever an interior point of one of
-the two new segments also lies in the interior of such an old elementary
-segment, the two supporting directions are not scalar multiples in the
-corresponding sense:
+Moreover no placed graph vertex, no old crossing point of \(P\), and no vertex
+appearing in the vertex list of any already drawn edge arc \(P(f)\), \(f\in S\),
+lies in \(\Gamma\)'s relative interior.  For every old drawn edge \(f\in S\)
+and every elementary segment
+\([\alpha_j,\alpha_{j+1}]\) of \(P(f)\), the new bend point satisfies
+\[
+  z\notin[\alpha_j,\alpha_{j+1}].
+\]
+For every such old elementary segment, neither \([P(u),z]\) nor \([z,P(v)]\)
+shares a nondegenerate subsegment with \([\alpha_j,\alpha_{j+1}]\).  Finally,
+whenever an interior point of one of the two new segments also lies in the
+interior of such an old elementary segment, the two supporting directions are
+not scalar multiples in the corresponding sense:
 \[
   \alpha_{j+1}-\alpha_j \ne c\,(z-P(u))
   \quad\hbox{and}\quad
@@ -34,9 +39,11 @@ edge of the simple graph, \(u\) and \(v\) are adjacent and hence distinct.
 The vertex placement in \(P\) is injective, so \(a=P(u)\) and \(b=P(v)\) are
 distinct points.
 
-Form a finite set of forbidden points consisting of all placed graph vertices
-and all old crossing points in \(P.crossingSet\).  Form also the finite set of
-old elementary segments by taking, for every drawn edge \(f\in S\), every
+Form a finite set of forbidden points consisting of all placed graph vertices,
+all old crossing points in \(P.crossingSet\), and every vertex in the vertex
+list of every already drawn arc \(P(f)\), \(f\in S\).  This last family
+contains all existing bend points of the old drawing.  Form also the finite set
+of old elementary segments by taking, for every drawn edge \(f\in S\), every
 consecutive segment in the vertex list of the polygonal arc \(P(f)\).  Each
 such old segment is nondegenerate because each \(P(f)\) is a polygonal arc, so
 its vertex list has no repeated adjacent vertices, as in
@@ -63,15 +70,19 @@ If a forbidden point \(p\) lay in the relative interior of \(\Gamma\), then
 corresponding endpoint.  On the first segment this would put \(z\) on the
 forbidden line through \(a\) and \(p\); on the second it would put \(z\) on the
 forbidden line through \(b\) and \(p\).  Both are impossible.  Since all vertex
-images and all old crossing points were included among the forbidden points,
-no such point lies in the relative interior of \(\Gamma\).
+images, all old crossing points, and all old arc vertices were included among
+the forbidden points, none of these points lies in the relative interior of
+\(\Gamma\).
 
 Let \([\alpha_j,\alpha_{j+1}]\) be an old elementary segment.  If one of the
-new segments shared a nondegenerate subsegment with it, then two distinct
-points of that subsegment would lie on both supporting affine lines.  Hence
-the supporting line of the new segment would equal the supporting line of the
-old segment, forcing \(z\) to lie on the old segment's supporting line.  This
-contradicts the support-line avoidance supplied by
+First, \(z\) cannot lie on this old segment, because the old segment is
+contained in its affine supporting line and the auxiliary choice of \(z\)
+avoids every old segment's supporting line.  If one of the new segments shared
+a nondegenerate subsegment with the old elementary segment, then two distinct
+points of that subsegment would lie on both supporting affine lines.  Hence the
+supporting line of the new segment would equal the supporting line of the old
+segment, forcing \(z\) to lie on the old segment's supporting line.  This
+again contradicts the support-line avoidance supplied by
 \(\noderef{OrdinaryDrawingAuxiliaryBendPointAvoidance}\).  Thus no
 nondegenerate overlap occurs.
 

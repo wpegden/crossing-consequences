@@ -27,39 +27,46 @@ lemma OrdinaryDrawingPartialDataOneEdgeAvoidance {V : Type*} [Fintype V]
                     (∀ p : EuclideanSpace ℝ (Fin 2),
                       p ∈ P.crossingSet → p ∉ Γ.relativeInterior) ∧
                       (∀ old : {f : G.edgeFinset // f ∈ drawn},
-                        ∀ j : ℕ, ∀ hj : j + 1 < (P.edgeArc old).vertices.length,
-                          ¬ ∃ p q : EuclideanSpace ℝ (Fin 2), p ≠ q ∧
-                            segment ℝ p q ⊆
-                              segment ℝ (P.vertexPlacement u) z ∩
-                                segment ℝ (P.edgeArc old).vertices[j]
-                                  (P.edgeArc old).vertices[j + 1]) ∧
+                        ∀ k : ℕ, ∀ hk : k < (P.edgeArc old).vertices.length,
+                          (P.edgeArc old).vertices[k] ∉ Γ.relativeInterior) ∧
+                        (∀ old : {f : G.edgeFinset // f ∈ drawn},
+                          ∀ j : ℕ, ∀ hj : j + 1 < (P.edgeArc old).vertices.length,
+                            z ∉ segment ℝ (P.edgeArc old).vertices[j]
+                              (P.edgeArc old).vertices[j + 1]) ∧
                         (∀ old : {f : G.edgeFinset // f ∈ drawn},
                           ∀ j : ℕ, ∀ hj : j + 1 < (P.edgeArc old).vertices.length,
                             ¬ ∃ p q : EuclideanSpace ℝ (Fin 2), p ≠ q ∧
                               segment ℝ p q ⊆
-                                segment ℝ z (P.vertexPlacement v) ∩
+                                segment ℝ (P.vertexPlacement u) z ∩
                                   segment ℝ (P.edgeArc old).vertices[j]
                                     (P.edgeArc old).vertices[j + 1]) ∧
                           (∀ old : {f : G.edgeFinset // f ∈ drawn},
                             ∀ j : ℕ, ∀ hj : j + 1 < (P.edgeArc old).vertices.length,
-                              ∀ p : EuclideanSpace ℝ (Fin 2),
-                                p ∈ openSegment ℝ (P.vertexPlacement u) z →
-                                  p ∈ openSegment ℝ (P.edgeArc old).vertices[j]
-                                    (P.edgeArc old).vertices[j + 1] →
-                                    ¬ ∃ c : ℝ,
-                                      (P.edgeArc old).vertices[j + 1] -
-                                          (P.edgeArc old).vertices[j] =
-                                        c • (z - P.vertexPlacement u)) ∧
+                              ¬ ∃ p q : EuclideanSpace ℝ (Fin 2), p ≠ q ∧
+                                segment ℝ p q ⊆
+                                  segment ℝ z (P.vertexPlacement v) ∩
+                                    segment ℝ (P.edgeArc old).vertices[j]
+                                      (P.edgeArc old).vertices[j + 1]) ∧
                             (∀ old : {f : G.edgeFinset // f ∈ drawn},
                               ∀ j : ℕ, ∀ hj : j + 1 < (P.edgeArc old).vertices.length,
                                 ∀ p : EuclideanSpace ℝ (Fin 2),
-                                  p ∈ openSegment ℝ z (P.vertexPlacement v) →
+                                  p ∈ openSegment ℝ (P.vertexPlacement u) z →
                                     p ∈ openSegment ℝ (P.edgeArc old).vertices[j]
                                       (P.edgeArc old).vertices[j + 1] →
                                       ¬ ∃ c : ℝ,
                                         (P.edgeArc old).vertices[j + 1] -
                                             (P.edgeArc old).vertices[j] =
-                                          c • (P.vertexPlacement v - z)) := by
+                                          c • (z - P.vertexPlacement u)) ∧
+                              (∀ old : {f : G.edgeFinset // f ∈ drawn},
+                                ∀ j : ℕ, ∀ hj : j + 1 < (P.edgeArc old).vertices.length,
+                                  ∀ p : EuclideanSpace ℝ (Fin 2),
+                                    p ∈ openSegment ℝ z (P.vertexPlacement v) →
+                                      p ∈ openSegment ℝ (P.edgeArc old).vertices[j]
+                                        (P.edgeArc old).vertices[j + 1] →
+                                        ¬ ∃ c : ℝ,
+                                          (P.edgeArc old).vertices[j + 1] -
+                                              (P.edgeArc old).vertices[j] =
+                                            c • (P.vertexPlacement v - z)) := by
 -- BODY
   classical
   have _he_not_drawn : e ∉ drawn := he
@@ -76,7 +83,10 @@ lemma OrdinaryDrawingPartialDataOneEdgeAvoidance {V : Type*} [Fintype V]
     intro h
     exact huv.ne (P.vertexPlacement_injective h)
   let vertexPoints : Finset E := (Finset.univ : Finset V).image P.vertexPlacement
-  let points : Finset E := vertexPoints ∪ P.crossingSet
+  let oldArcVertices : Finset E :=
+    drawn.attach.biUnion (fun old : {f : G.edgeFinset // f ∈ drawn} =>
+      (P.edgeArc old).vertices.toFinset)
+  let points : Finset E := vertexPoints ∪ P.crossingSet ∪ oldArcVertices
   let oldSegments : Finset (E × E) :=
     drawn.attach.biUnion (fun old : {f : G.edgeFinset // f ∈ drawn} =>
       (Finset.univ : Finset (Fin ((P.edgeArc old).vertices.length - 1))).image
@@ -262,13 +272,28 @@ lemma OrdinaryDrawingPartialDataOneEdgeAvoidance {V : Type*} [Fintype V]
     dsimp [points, vertexPoints]
     rw [Finset.mem_union]
     left
+    rw [Finset.mem_union]
+    left
     exact Finset.mem_image.mpr ⟨w, by simp, rfl⟩
   have crossing_in_points :
       ∀ {p : E}, p ∈ P.crossingSet → p ∈ points := by
     intro p hp
     dsimp [points]
     rw [Finset.mem_union]
+    left
+    rw [Finset.mem_union]
     exact Or.inr hp
+  have old_arc_vertex_in_points :
+      ∀ (old : {f : G.edgeFinset // f ∈ drawn}) (k : ℕ)
+        (hk : k < (P.edgeArc old).vertices.length),
+          (P.edgeArc old).vertices[k] ∈ points := by
+    intro old k hk
+    dsimp [points, oldArcVertices]
+    rw [Finset.mem_union]
+    right
+    rw [Finset.mem_biUnion]
+    refine ⟨old, by simp, ?_⟩
+    exact List.mem_toFinset.mpr (List.getElem_mem (l := (P.edgeArc old).vertices) hk)
   have no_point_rel :
       ∀ {p : E}, p ∈ points → p ∉ Γ.relativeInterior := by
     intro p hp hprel
@@ -416,11 +441,22 @@ lemma OrdinaryDrawingPartialDataOneEdgeAvoidance {V : Type*} [Fintype V]
     have h := smul_vsub_vadd_mem_affineSpan_pair (k := ℝ)
       (p₁ := b) (p₂ := b + (s.2 - s.1)) (d⁻¹)
     simpa [vsub_eq_sub, add_comm, add_left_comm, add_assoc] using h
-  refine ⟨u, v, z, Γ, huv, heuv, rfl, rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨u, v, z, Γ, huv, heuv, rfl, rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_,
+    ?_, ?_⟩
   · intro w
     exact no_point_rel (point_in_points_vertex w)
   · intro p hp
     exact no_point_rel (crossing_in_points hp)
+  · intro old k hk
+    exact no_point_rel (old_arc_vertex_in_points old k hk)
+  · intro old j hj hzseg
+    let s : E × E :=
+      ((P.edgeArc old).vertices[j]'(Nat.lt_of_succ_lt hj),
+        (P.edgeArc old).vertices[j + 1]'hj)
+    have hs : s ∈ oldSegments := old_segment_mem old j hj
+    have hz_support : z ∈ (affineSpan ℝ ({s.1, s.2} : Set E) : Set E) := by
+      exact segment_subset_line s.1 s.2 (by simpa [s] using hzseg)
+    exact hzsupport s hs hz_support
   · intro old j hj
     have hs := old_segment_mem old j hj
     simpa using no_overlap_left_all
