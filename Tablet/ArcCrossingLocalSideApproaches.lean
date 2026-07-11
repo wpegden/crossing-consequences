@@ -1,4 +1,5 @@
 import Tablet.PolygonalArc
+import Tablet.PolygonalPathOriginalSegmentGap
 import Tablet.PolygonalPathFiniteChainConcat
 import Tablet.PolygonalPath
 import Tablet.PolygonallyPathConnected
@@ -86,4 +87,32 @@ lemma ArcCrossingLocalSideApproaches
       · simpa [Safe] using hα'safe
     -- The remaining finite-surgery work is to construct this ordered list of
     -- safe gap pieces and W-detour pieces from the occurrence windows.
+    have originalGapPiece :
+        ∀ (i : ℕ) (hi : i + 1 < α.vertices.length)
+            (p q : EuclideanSpace ℝ (Fin 2)),
+          segment ℝ p q ⊆ segment ℝ α.vertices[i] α.vertices[i + 1] →
+            Disjoint (segment ℝ p q) γ.carrier →
+              ∃ η : PolygonalPath,
+                η.source = p ∧ η.target = q ∧ η.carrier ⊆ Safe := by
+      intro i hi p q hpq_subset hpq_disjoint
+      simpa [Safe] using
+        PolygonalPathOriginalSegmentGap K γ.carrier α i hi p q hαK
+          hpq_subset hpq_disjoint
+    have detourPiece :
+        ∀ (i : ℕ) (hi : i + 1 < α.vertices.length)
+            (x : EuclideanSpace ℝ (Fin 2)),
+          x ∈ openSegment ℝ α.vertices[i] α.vertices[i + 1] →
+            x ∈ γ.carrier →
+              ∃ η : PolygonalPath,
+                η.source = cutBefore i hi x ∧
+                  η.target = cutAfter i hi x ∧
+                    η.carrier ⊆ Safe := by
+      intro i hi x hxOpen hxγ
+      rcases hcut i hi x hxOpen hxγ with
+        ⟨_hbefore, _hafter, hbeforeW, hafterW, _hsegment⟩
+      rcases hWpath hbeforeW hafterW with
+        ⟨η, hηsource, hηtarget, hηcarrier⟩
+      refine ⟨η, hηsource, hηtarget, ?_⟩
+      intro z hz
+      exact hWsub (hηcarrier hz)
     sorry

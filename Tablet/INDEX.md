@@ -11,7 +11,7 @@
 | ArcCrossingFirstSegmentIndex | helper | proof | closed | - | First listed segment hit by a crossing path | PolygonalArc, PolygonalPath |
 | ArcCrossingFirstSegmentPrefixPoint | helper | proof | closed | - | Initial cut point before the first crossing segment | PolygonalArc, PolygonalPath |
 | ArcCrossingInitialConeAvoidsBackwardGerm | helper | proof | closed | - | The initial cone avoids the backward source germ | PlanarRot90CoefficientUniqueness, PolygonalArcInitialEndpointCone |
-| ArcCrossingLocalSideApproaches | helper | proof | open | - | Finite occurrence surgery from connected bypass cuts | PolygonalArc, PolygonalPath, PolygonalPathFiniteChainConcat, PolygonallyPathConnected |
+| ArcCrossingLocalSideApproaches | helper | proof | open | - | Finite occurrence surgery from connected bypass cuts | PolygonalArc, PolygonalPath, PolygonalPathFiniteChainConcat, PolygonalPathOriginalSegmentGap, PolygonallyPathConnected |
 | ArcCrossingOldPrefixDisjointTail | helper | proof | closed | - | Old prefix is disjoint from the ordered tail | ArcCrossingEarlierPrefix, PolygonalArc |
 | ArcCrossingOrderedTailArc | helper | proof | closed | - | Ordered tail arc from the first crossing cut | PolygonalArc, PolygonalArcOpenSegmentSubsetRelativeInterior, PolygonalPath |
 | ArcCrossingOrientedCrossingData | helper | proof | closed | - | Orienting the pendant crossing data | PolygonalArcReverse, PolygonalPathInGeneralPosition |
@@ -348,7 +348,9 @@
 | PolygonalPathInGeneralPosition | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
 | PolygonalPathIntersectionMultiplicity | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
 | PolygonalPathMultiplicityCyclicPresentation | lemma | proof | closed | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity |
+| PolygonalPathOfSegmentSubset | lemma | proof | closed | - | Straight segment as a polygonal path | PolygonalPath |
 | PolygonalPathOrderedFirstHitPrefix | helper | proof | closed | - | - | PolygonalPath, StraightSegmentFirstHitPrefix |
+| PolygonalPathOriginalSegmentGap | lemma | proof | closed | - | Safe gap subpath on an original segment | PolygonalPathOfSegmentSubset |
 | PolygonalPathSegment | helper | proof | closed | - | - | PolygonalPath |
 | PolygonalPathToPolygonalArc | lemma | proof | open | - | Simple subarc of a polygonal path | PolygonalArc, PolygonalPath |
 | PolygonalReplacementBoundaryPointData | definition | definition | closed | - | - | PolygonalReplacementControlDiskData |
@@ -484,4 +486,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 480 nodes | **Closed:** 453 | **Open:** 27
+**Total:** 482 nodes | **Closed:** 455 | **Open:** 27

@@ -350,7 +350,9 @@
 | PolygonalPathInGeneralPosition | definition | - | closed |
 | PolygonalPathIntersectionMultiplicity | definition | - | closed |
 | PolygonalPathMultiplicityCyclicPresentation | proof | - | closed |
+| PolygonalPathOfSegmentSubset | proof | Straight segment as a polygonal path | closed |
 | PolygonalPathOrderedFirstHitPrefix | proof | - | closed |
+| PolygonalPathOriginalSegmentGap | proof | Safe gap subpath on an original segment | closed |
 | PolygonalPathSegment | proof | - | closed |
 | PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | open |
 | PolygonalReplacementBoundaryPointData | definition | - | closed |
@@ -485,4 +487,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 453/480 closed
+**Summary:** 455/482 closed

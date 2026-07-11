@@ -1,0 +1,23 @@
+\begin{lemma}[Safe gap subpath on an original segment]
+Let \(K,F\subseteq\mathbb R^2\), let \(\alpha\) be a polygonal path, and fix a
+listed segment \([\alpha_i,\alpha_{i+1}]\) of \(\alpha\).  Suppose
+\(|\alpha|\subseteq K^c\).  If \(p,q\in\mathbb R^2\) are such that
+\([p,q]\subseteq[\alpha_i,\alpha_{i+1}]\) and \([p,q]\) is disjoint from
+\(F\), then there is a polygonal path \(\eta\) from \(p\) to \(q\) with
+\[
+  |\eta|\subseteq \mathbb R^2\setminus(K\cup F).
+\]
+\end{lemma}
+\begin{proof}
+The segment \([p,q]\) is contained in the listed segment
+\([\alpha_i,\alpha_{i+1}]\).  By the carrier description in
+\(\noderef{PolygonalPath}\), every point of this listed segment belongs to
+\(|\alpha|\).  Since \(|\alpha|\subseteq K^c\), every point of \([p,q]\)
+avoids \(K\).  The assumed disjointness of \([p,q]\) from \(F\) says that the
+same points also avoid \(F\).  Hence
+\([p,q]\subseteq\mathbb R^2\setminus(K\cup F)\).
+
+Applying \(\noderef{PolygonalPathOfSegmentSubset}\) to the set
+\(\mathbb R^2\setminus(K\cup F)\) gives a polygonal path with source \(p\),
+target \(q\), and carrier contained in that complement.
+\end{proof}
