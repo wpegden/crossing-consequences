@@ -68,6 +68,7 @@
 | DeleteEdgeOldFaceMap | proof | - | closed |
 | DeleteEdgeOldFaceMapTwoFaceQuotient | proof | The deleted-edge old-face map has one two-face fiber | open |
 | DeleteNonbridgeMergesFaces | proof | - | closed |
+| DeleteNonbridgeReturnPathWitness | proof | Non-bridge edge has a simple return path after deletion | closed |
 | DeleteNonbridgeSideFacesDistinct | proof | Non-bridge side faces are distinct | closed |
 | DeleteNonbridgeSimpleClosedCurveWitness | proof | Non-bridge edge gives a Jordan curve in the drawing | open |
 | DeletedEdgeCandidateFaceSetBasic | proof | - | closed |
@@ -504,4 +505,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 475/499 closed
+**Summary:** 476/500 closed

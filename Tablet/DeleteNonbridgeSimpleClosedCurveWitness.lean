@@ -1,6 +1,7 @@
 import Tablet.OrdinaryDrawingImage
 import Tablet.PlaneFaceData
 import Tablet.SimpleClosedPolygonalCurve
+import Tablet.DeleteNonbridgeReturnPathWitness
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 open Classical
@@ -19,4 +20,6 @@ lemma DeleteNonbridgeSimpleClosedCurveWitness {V : Type*} [Fintype V] (G : Simpl
               γ.1.source = (A.dartArc d).source ∧
                 γ.1.target = (A.dartArc d).target := by
 -- BODY
+  classical
+  rcases DeleteNonbridgeReturnPathWitness G e he with ⟨d, hd, p, hp⟩
   sorry

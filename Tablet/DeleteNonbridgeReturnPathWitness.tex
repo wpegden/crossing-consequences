@@ -1,0 +1,30 @@
+\begin{helper}[Non-bridge edge has a simple return path after deletion]
+Let \(G\) be a finite simple graph and let \(e\) be an edge of \(G\).  If
+\(e\) is not a bridge, then there is a dart \(d\) of \(G\) with
+\(d.\operatorname{edge}=e\) and a path in the graph obtained from \(G\) by
+deleting the unordered edge between \(d.\operatorname{snd}\) and
+\(d.\operatorname{fst}\), starting at \(d.\operatorname{snd}\) and ending at
+\(d.\operatorname{fst}\).
+\end{helper}
+\begin{proof}
+Write the edge \(e\) as the unordered pair \(\{u,v\}\).  Since \(e\) is an
+edge of \(G\), the vertices \(u\) and \(v\) are adjacent.  Orient this edge
+from \(u\) to \(v\), and call the resulting dart \(d\).  Then
+\(d.\operatorname{edge}=e\), \(d.\operatorname{fst}=u\), and
+\(d.\operatorname{snd}=v\).
+
+Suppose, for contradiction, that after deleting the unordered edge
+\(\{v,u\}\) from \(G\), the vertex \(v=d.\operatorname{snd}\) is not
+reachable from \(u=d.\operatorname{fst}\).  The edge \(\{v,u\}\) is the same
+unordered edge as \(e=\{u,v\}\).  By the definition of bridge, an adjacent
+pair whose endpoints become unreachable after deleting their edge is a bridge.
+Thus \(e\) would be a bridge, contradicting the hypothesis.
+
+Therefore \(v\) is reachable from \(u\) in the graph with \(e\) deleted.  A
+standard loop-erasure argument converts any walk witnessing this reachability
+to a vertex-simple walk with the same endpoints: whenever a vertex appears
+twice in the walk, delete the closed subwalk between two consecutive
+occurrences, and repeat until no repetition remains.  The resulting walk is a
+path in \(G-\{e\}\) from \(d.\operatorname{snd}\) to
+\(d.\operatorname{fst}\), as required.
+\end{proof}
