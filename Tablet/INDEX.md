@@ -221,10 +221,11 @@
 | OrdinaryDrawingImageWithoutEdge | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingPartialData | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingPartialDataComplete | definition | definition | closed | - | - | OrdinaryDrawingPartialData |
+| OrdinaryDrawingPartialDataOneEdgeAvoidance | helper | proof | closed | - | One-edge bend point avoiding the old partial drawing | OrdinaryDrawingAuxiliaryBendPointAvoidance, OrdinaryDrawingPartialData |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | helper | proof | closed | - | - | OrdinaryPolygonalDrawing, SegmentSameRayInitialSubsegment |
 | OrdinaryDrawingVertexPlacementExists | lemma | proof | closed | - | Injective finite vertex placements | Preamble |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
-| OrdinaryPolygonalDrawingNonempty | lemma | proof | open | - | Existence of ordinary polygonal drawings | OrdinaryDrawingAuxiliaryBendPointAvoidance, OrdinaryDrawingEmptyPartialData, OrdinaryDrawingFiniteEdgeOrder, OrdinaryDrawingPartialDataComplete, OrdinaryPolygonalDrawing, TwoSegmentPolygonalArc |
+| OrdinaryPolygonalDrawingNonempty | lemma | proof | open | - | Existence of ordinary polygonal drawings | OrdinaryDrawingAuxiliaryBendPointAvoidance, OrdinaryDrawingEmptyPartialData, OrdinaryDrawingFiniteEdgeOrder, OrdinaryDrawingPartialDataComplete, OrdinaryDrawingPartialDataOneEdgeAvoidance, OrdinaryPolygonalDrawing, TwoSegmentPolygonalArc |
 | PendantArcComplementConnected | lemma | proof | closed | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSetWithVertices, PolygonallyPathConnected |
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarClockwiseTwoRayEndpointConesInSector, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
 | PlanarClockwiseTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
@@ -518,4 +519,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 514 nodes | **Closed:** 495 | **Open:** 19
+**Total:** 515 nodes | **Closed:** 496 | **Open:** 19

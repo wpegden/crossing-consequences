@@ -1,0 +1,86 @@
+\begin{helper}[One-edge bend point avoiding the old partial drawing]
+Let \(G\) be a finite simple graph, let \(S\) be a finite set of already drawn
+edges, and let \(P\) be an ordinary partial polygonal drawing of \(G\) on
+\(S\) in the sense of \(\noderef{OrdinaryDrawingPartialData}\).  If
+\(e\in E(G)\) is an edge not in \(S\), then there are vertices \(u,v\), an
+auxiliary point \(z\in\mathbb R^2\), and a polygonal arc \(\Gamma\) such that
+\(uv=e\), the vertex list of \(\Gamma\) is
+\[
+  [P(u),z,P(v)],
+\]
+\(\Gamma\) has source \(P(u)\), target \(P(v)\), carrier
+\([P(u),z]\cup[z,P(v)]\), and relative interior
+\[
+  ([P(u),z]\cup[z,P(v)])\setminus\{P(u),P(v)\}.
+\]
+Moreover no placed graph vertex and no old crossing point of \(P\) lies in
+\(\Gamma\)'s relative interior.  For every old drawn edge \(f\in S\) and every
+elementary segment \([\alpha_j,\alpha_{j+1}]\) of \(P(f)\), neither
+\([P(u),z]\) nor \([z,P(v)]\) shares a nondegenerate subsegment with
+\([\alpha_j,\alpha_{j+1}]\).  Finally, whenever an interior point of one of
+the two new segments also lies in the interior of such an old elementary
+segment, the two supporting directions are not scalar multiples in the
+corresponding sense:
+\[
+  \alpha_{j+1}-\alpha_j \ne c\,(z-P(u))
+  \quad\hbox{and}\quad
+  \alpha_{j+1}-\alpha_j \ne c\,(P(v)-z)
+\]
+for every real scalar \(c\), respectively.
+\end{helper}
+\begin{proof}
+Choose representatives \(u,v\) for the unordered edge \(e\).  Since \(e\) is an
+edge of the simple graph, \(u\) and \(v\) are adjacent and hence distinct.
+The vertex placement in \(P\) is injective, so \(a=P(u)\) and \(b=P(v)\) are
+distinct points.
+
+Form a finite set of forbidden points consisting of all placed graph vertices
+and all old crossing points in \(P.crossingSet\).  Form also the finite set of
+old elementary segments by taking, for every drawn edge \(f\in S\), every
+consecutive segment in the vertex list of the polygonal arc \(P(f)\).  Each
+such old segment is nondegenerate because each \(P(f)\) is a polygonal arc, so
+its vertex list has no repeated adjacent vertices, as in
+\(\noderef{PolygonalArc}\).  In addition, include the finite family of affine
+lines through \(a\) and through \(b\) to every forbidden point different from
+the relevant endpoint.  These are genuine affine lines.
+
+Apply \(\noderef{OrdinaryDrawingAuxiliaryBendPointAvoidance}\) to \(a,b\), the
+finite forbidden point set, the finite old-segment set, and the finite line
+family just described.  It gives a point \(z\) outside the forbidden points,
+outside all listed endpoint lines, outside every old segment supporting line,
+outside the two endpoint-parallel lines attached to every old segment, with
+\(a\ne z\), and with \(b-a\) not a scalar multiple of \(z-a\).
+
+The non-collinearity of \(a,z,b\) gives a simple two-segment polygonal arc
+\(\Gamma\) with vertex list \([a,z,b]\), source \(a\), target \(b\), carrier
+\([a,z]\cup[z,b]\), and relative interior obtained by deleting \(a\) and \(b\).
+The two consecutive segments meet only at \(z\), and the endpoint exclusions
+follow from the same non-collinearity, so this data satisfies the
+polygonal-arc requirements of \(\noderef{PolygonalArc}\).
+
+If a forbidden point \(p\) lay in the relative interior of \(\Gamma\), then
+\(p\) would lie on one of the two closed segments and would not be the
+corresponding endpoint.  On the first segment this would put \(z\) on the
+forbidden line through \(a\) and \(p\); on the second it would put \(z\) on the
+forbidden line through \(b\) and \(p\).  Both are impossible.  Since all vertex
+images and all old crossing points were included among the forbidden points,
+no such point lies in the relative interior of \(\Gamma\).
+
+Let \([\alpha_j,\alpha_{j+1}]\) be an old elementary segment.  If one of the
+new segments shared a nondegenerate subsegment with it, then two distinct
+points of that subsegment would lie on both supporting affine lines.  Hence
+the supporting line of the new segment would equal the supporting line of the
+old segment, forcing \(z\) to lie on the old segment's supporting line.  This
+contradicts the support-line avoidance supplied by
+\(\noderef{OrdinaryDrawingAuxiliaryBendPointAvoidance}\).  Thus no
+nondegenerate overlap occurs.
+
+Finally suppose an interior point of \([a,z]\) also lies in the interior of
+\([\alpha_j,\alpha_{j+1}]\) and that
+\(\alpha_{j+1}-\alpha_j=c(z-a)\).  Because the old elementary segment is
+nondegenerate, this scalar relation implies \(z\) lies on the line through
+\(a\) parallel to that old segment, one of the endpoint-parallel forbidden
+lines.  This is impossible.  The same argument at \(b\), rewriting a scalar
+multiple of \(b-z\) as a scalar multiple of \(z-b\), proves the corresponding
+nonparallel statement for the segment \([z,b]\).
+\end{proof}

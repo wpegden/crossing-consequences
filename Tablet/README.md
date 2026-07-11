@@ -223,6 +223,7 @@
 | OrdinaryDrawingImageWithoutEdge | definition | - | closed |
 | OrdinaryDrawingPartialData | definition | - | closed |
 | OrdinaryDrawingPartialDataComplete | definition | - | closed |
+| OrdinaryDrawingPartialDataOneEdgeAvoidance | proof | One-edge bend point avoiding the old partial drawing | closed |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | proof | - | closed |
 | OrdinaryDrawingVertexPlacementExists | proof | Injective finite vertex placements | closed |
 | OrdinaryPolygonalDrawing | definition | - | closed |
@@ -519,4 +520,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 495/514 closed
+**Summary:** 496/515 closed

@@ -3,6 +3,7 @@ import Tablet.OrdinaryDrawingAuxiliaryBendPointAvoidance
 import Tablet.OrdinaryDrawingEmptyPartialData
 import Tablet.OrdinaryDrawingFiniteEdgeOrder
 import Tablet.OrdinaryDrawingPartialDataComplete
+import Tablet.OrdinaryDrawingPartialDataOneEdgeAvoidance
 import Tablet.TwoSegmentPolygonalArc
 
 open Classical
@@ -45,4 +46,8 @@ lemma OrdinaryPolygonalDrawingNonempty {V : Type*} [Fintype V] (G : SimpleGraph 
         OrdinaryPolygonalDrawing G := by
     intro P
     exact OrdinaryDrawingPartialDataComplete G P
+  have oneEdgeAvoidanceStep :=
+    fun {drawn : Finset G.edgeFinset} (P : OrdinaryDrawingPartialData G drawn)
+        (e : G.edgeFinset) (he : e ∉ drawn) =>
+      OrdinaryDrawingPartialDataOneEdgeAvoidance G P e he
   sorry
