@@ -36,4 +36,16 @@ lemma ArcCrossingEliminationInCollar
     simpa [hΓ] using hgp.2.2.2.2
   have hverticesAvoid : ∀ v : EuclideanSpace ℝ (Fin 2), v ∈ γ.vertices → v ∉ α.carrier :=
     fun v hv => hgp.2.1 v (hvertices v hv)
+  by_cases hXempty :
+      α.carrier ∩ γ.carrier = (∅ : Set (EuclideanSpace ℝ (Fin 2)))
+  · refine ⟨α, rfl, rfl, ?_⟩
+    intro x hxα
+    have hxK : x ∉ K := hαK hxα
+    have hxγ : x ∉ γ.carrier := by
+      intro hxγ
+      have hxX : x ∈ α.carrier ∩ γ.carrier := ⟨hxα, hxγ⟩
+      rw [hXempty] at hxX
+      exact hxX
+    intro hxUnion
+    exact hxUnion.elim hxK hxγ
   sorry
