@@ -1,0 +1,152 @@
+\begin{helper}[Connected bypass region and occurrence cuts for a pendant arc]
+Let \(K\subseteq\mathbb R^2\) be compact, let \(\gamma\) be a polygonal arc,
+let \(\Gamma\) be a finite polygonal set with \(|\Gamma|=|\gamma|\) whose
+listed points contain every vertex of \(\gamma\), and let \(\alpha\) be a
+polygonal path with carrier contained in \(K^c\).  Suppose the endpoints of
+\(\alpha\) lie outside \(K\cup|\gamma|\), neither endpoint of \(\gamma\) lies
+on \(\alpha\), and \(\alpha\) is in general position with \(\Gamma\).  Suppose
+also that \(|\gamma|\cap K\) is exactly one endpoint of \(\gamma\), with the
+other endpoint outside \(K\).  If
+\[
+  |\alpha|\cap|\gamma|\ne\varnothing,
+\]
+then there are a set \(W\subseteq\mathbb R^2\setminus(K\cup|\gamma|)\) and,
+for every segment-index occurrence of a point of \(|\alpha|\cap|\gamma|\),
+cut points \(u^-_{i,x},u^+_{i,x}\) on the same segment of \(\alpha\), such
+that \(W\) is polygonally path connected, the cut points lie in \(W\), the
+small interval \([u^-_{i,x},u^+_{i,x}]\) meets \(|\gamma|\) exactly in \(x\),
+the chosen intervals for distinct crossings on the same segment of
+\(\alpha\) are disjoint, and every point where a segment of \(\alpha\) meets
+\(|\gamma|\) is contained in one of the chosen intervals for that segment.
+\end{helper}
+\begin{proof}
+Let \(a\) be the endpoint of \(\gamma\) lying in \(K\), and let \(b\) be the
+other endpoint.  There are two cases.  If \(a=\gamma.source\), use the given
+orientation of \(\gamma\).  If \(a=\gamma.target\), replace \(\gamma\) by
+\(\noderef{PolygonalArcReverse}\); this reverses source and target but keeps
+the same carrier and the same relative interior.  Thus, in either case, we
+work with an oriented polygonal arc \(\delta\) with carrier \(|\gamma|\),
+source \(a\), and target \(b\).  At the end we translate every statement about
+\(|\delta|\) back to \(|\gamma|\), since the carriers are equal.
+
+Put \(X=|\alpha|\cap|\gamma|\).  By
+\(\noderef{PolygonalPathInGeneralPosition}\), the set
+\(|\alpha|\cap|\Gamma|\) is finite, and since \(|\Gamma|=|\gamma|\), the set
+\(X\) is finite.  The same general-position hypothesis says that no listed
+point of \(\Gamma\) lies on \(\alpha\).  Because the listed points contain all
+vertices of \(\gamma\), no endpoint or bend of \(\gamma\) lies on \(\alpha\).
+Together with the explicit assumptions that the two endpoints of \(\gamma\)
+are not on \(\alpha\), every point of \(X\) lies in the relative interior of a
+straight subsegment of \(\gamma\).  General position also rules out overlap of
+a segment of \(\alpha\) with a segment of \(\gamma\); hence each occurrence is
+an isolated transverse interior crossing on a segment of \(\alpha\).
+
+Since \(X\) is finite and nonempty and avoids the attached endpoint \(a\),
+\(\noderef{ArcCrossingAttachmentClearance}\) gives a positive distance from
+\(a\) to all points of \(X\) and a compact tail of \(|\delta|\), away from
+\(a\), which is disjoint from \(K\).  Choose a point \(c\) on the ordered arc
+strictly between \(a\) and the first point of \(X\), avoiding all vertices of
+\(\delta\).  Let \(\tau\) be the tail subarc from \(c\) to \(b\).  We spell out
+the construction of \(\tau\).  If \(c\) lies in the relative interior of the
+listed segment \([\delta_j,\delta_{j+1}]\), insert \(c\) between
+\(\delta_j\) and \(\delta_{j+1}\) and take the finite vertex list
+\[
+  c,\delta_{j+1},\delta_{j+2},\ldots,\delta_{\mathrm{last}}=b.
+\]
+The fields in \(\noderef{PolygonalArc}\) are inherited from the corresponding
+tail of the simple vertex list of \(\delta\): adjacent segment intersections
+are the inherited endpoint intersections, nonadjacent intersections are still
+empty, and the new initial segment is a subsegment of the old segment
+\([\delta_j,\delta_{j+1}]\).  Hence \(\tau\) is a polygonal arc.  Its carrier
+contains all of \(X\), because \(c\) was chosen before the first point of
+\(X\) in the order from \(a\) to \(b\).  It is disjoint from \(K\), since the
+only point of \(|\delta|=|\gamma|\) lying in \(K\) is \(a\), while \(a\notin
+|\tau|\).
+
+Compactness of \(K\), compactness of the tail carrier supplied by
+\(\noderef{PolygonalArc}\), and their disjointness give positive clearance;
+when \(K\ne\varnothing\) this is exactly \(\noderef{PositiveSeparation}\), and
+when \(K=\varnothing\) there is no obstacle to avoid.  The part of
+\(|\delta|\) before \(c\) is a finite union of compact subsegments meeting
+\(|\tau|\) only at the artificial endpoint \(c\).  Nonincident pieces have
+positive distance from the relative interior of \(\tau\), and near \(c\) the
+endpoint-taper control from
+\(\noderef{PolygonalArcSideStripsAvoidCompactWithEndpointConeCaps}\) lets the
+collar be chosen inside a cone on the \(\tau\)-side of \(c\).  Thus the collar
+can be chosen disjoint from \(K\) and from the old prefix of \(\delta\), while
+still containing every point of \(X\).
+
+Apply \(\noderef{PolygonalArcCollar}\), in this capped form, to \(\tau\) with
+the compact forbidden data just described.  The resulting side-strip object
+has the fields recorded in \(\noderef{PolygonalSideStrips}\): the left and
+right strips are open, connected, disjoint from the tail carrier, and their
+closures contain the relative interior of \(\tau\).  Around the free endpoint
+\(b\), choose a disk so small that it is disjoint from \(K\), meets
+\(|\gamma|=|\delta|\) only in the final straight germ of \(\tau\), and is
+inside the endpoint scale used for the capped collar.  This is possible
+because \(b\notin K\), \(K\) is closed, and the nonincident pieces of the
+finite polygonal arc have positive distance from \(b\).
+
+Let \(N\) be the union of the shrunken collar and the interior of this free
+endpoint disk, and set
+\[
+  W=N\setminus|\gamma|.
+\]
+Then \(W\subseteq\mathbb R^2\setminus(K\cup|\gamma|)\).  The two side strips
+of the collar are connected by the fields of \(\noderef{PolygonalSideStrips}\).
+In coordinates in which the final germ of \(\tau\) is the positive ray from
+\(b\), \(\noderef{PlanarSlitDiskEndpointConesAvoidRay}\) says that deleting
+that ray from a small endpoint disk leaves an open connected slit disk and
+that sufficiently narrow endpoint cones on both sides of the ray lie in this
+slit disk.  The capped-collar endpoint control cited above places the terminal
+left and right endpoint wedges inside those two cones.  Hence the slit disk
+meets both side strips and joins them.  Therefore \(W\) is connected and
+open.  Applying the open-component
+polygonal-connectivity result \(\noderef{OpenConnectedComponentPolygonallyConnected}\)
+to the component \(W\) of the open set \(W\) itself gives polygonal path
+connectivity of \(W\).  More explicitly, \(W\) is nonempty because it contains
+points in the side strips near any point of \(X\).  By
+\(\noderef{ComplementComponent}\), \(W\) is a complement component of
+\(W^c\): it is contained in \((W^c)^c=W\), it is connected as just shown, and
+if a connected set \(C\subseteq W\) contains \(W\), then automatically
+\(C\subseteq W\).  Thus the hypotheses of
+\(\noderef{OpenConnectedComponentPolygonallyConnected}\) hold for the open set
+\(W\) and its component \(W\).
+
+It remains to choose the occurrence cuts.  Fix a segment
+\([\alpha_i,\alpha_{i+1}]\) of \(\alpha\).  The intersection of this segment
+with \(|\gamma|\) is finite: it is contained in the finite set \(X\).  By the
+general-position conclusions above, every such point lies in the open segment
+\((\alpha_i,\alpha_{i+1})\), is transverse, and is not a point where the two
+straight pieces overlap.  Since \(N\) is an open neighborhood of each such
+crossing point and \(W=N\setminus|\gamma|\), the two sides of the segment
+immediately before and immediately after the crossing contain points of
+\(W\).  Choose \(u^-_{i,x}\) and \(u^+_{i,x}\) on the same segment of
+\(\alpha\), respectively just before and just after \(x\), so close to \(x\)
+that both lie in \(W\), the interval
+\([u^-_{i,x},u^+_{i,x}]\) is contained in \(N\), and that interval meets
+\(|\gamma|\) exactly at \(x\).  The last condition follows from transversality
+and from the absence of overlapping straight pieces.
+
+There are only finitely many crossings on the fixed segment, so the cut
+intervals can be chosen successively in the linear order along that segment,
+with closures disjoint from one another and with no other crossing point in
+any one selected interval.  Doing this for every segment of \(\alpha\) gives
+the desired functions \(u^-_{i,x}\) and \(u^+_{i,x}\).  Crossings at the same
+geometric point but on different traversed segments are treated as distinct
+occurrences; the construction is made independently on those segment indices,
+which is exactly what the occurrence-indexed data records.
+
+For each selected occurrence, the construction gives
+\[
+  u^-_{i,x}\in(\alpha_i,x),\qquad
+  u^+_{i,x}\in(x,\alpha_{i+1}),\qquad
+  u^-_{i,x},u^+_{i,x}\in W,
+\]
+and
+\([u^-_{i,x},u^+_{i,x}]\cap|\gamma|=\{x\}\).  The same-segment disjointness
+was imposed in the preceding paragraph.  Finally, if a point \(y\) of a
+segment of \(\alpha\) lies on \(|\gamma|\), then \(y\) is one of the finitely
+many crossings on that segment, hence is contained in its own chosen interval
+\([u^-_{i,y},u^+_{i,y}]\).  This proves the asserted coverage property.
+\end{proof}

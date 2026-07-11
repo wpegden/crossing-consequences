@@ -6,8 +6,9 @@
 |------|------|-------|--------|
 | AffineInterpolationInteriorZeroParity | proof | - | closed |
 | ArcCrossingAttachmentClearance | proof | Attachment clearance for finitely many pendant-arc crossings | closed |
-| ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | open |
-| ArcCrossingLocalSideApproaches | proof | Local side approaches at a far crossing | closed |
+| ArcCrossingBypassRegionData | proof | Connected bypass region and occurrence cuts for a pendant arc | open |
+| ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | closed |
+| ArcCrossingLocalSideApproaches | proof | Finite occurrence surgery from connected bypass cuts | open |
 | BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
 | BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
 | CircleLineNoThreePoints | proof | A line contains at most two points of one circle | closed |
@@ -471,4 +472,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 439/466 closed
+**Summary:** 439/467 closed

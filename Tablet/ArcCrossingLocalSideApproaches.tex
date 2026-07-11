@@ -1,34 +1,90 @@
-\begin{helper}[Local side approaches at a far crossing]
-Let \(K\subseteq\mathbb R^2\), let \(\gamma\) be a polygonal arc, and let
-\(S\) be polygonal side strips for \(\gamma\).  Fix points \(a,x\in\mathbb
-R^2\) and a number \(\varepsilon>0\).  Suppose that the collar of \(S\) is
-disjoint from
+\begin{helper}[Finite occurrence surgery from connected bypass cuts]
+Let \(K\subseteq\mathbb R^2\), let \(\gamma\) be a polygonal arc, let
+\(\alpha\) be a polygonal path, and let \(W\subseteq\mathbb R^2\).  Suppose
+\(|\alpha|\cap|\gamma|\) is finite, \(|\alpha|\subseteq K^c\), the endpoints
+of \(\alpha\) lie outside \(K\cup|\gamma|\), and
 \[
-  K\cap\{z:\varepsilon/2\leq |z-a|\},
+  W\subseteq \mathbb R^2\setminus(K\cup|\gamma|)
 \]
-that \(x\) lies in the relative interior of \(\gamma\), and that
-\(\varepsilon\leq |x-a|\).  Then both the left and right side strips contain
-points arbitrarily close to \(x\) which lie outside \(K\cup|\gamma|\).
+is polygonally path connected.  Suppose that for every occurrence of a point
+\(x\in|\gamma|\) on a segment
+\([\alpha_i,\alpha_{i+1}]\) of \(\alpha\) there are cut points
+\[
+  u^-_{i,x}\in(\alpha_i,x),\qquad
+  u^+_{i,x}\in(x,\alpha_{i+1})
+\]
+lying in \(W\), such that
+\[
+  [u^-_{i,x},u^+_{i,x}]\cap|\gamma|=\{x\}.
+\]
+Assume further that the chosen intervals belonging to distinct crossings on
+the same segment of \(\alpha\) are disjoint, and that every point of
+\([\alpha_i,\alpha_{i+1}]\cap|\gamma|\) is contained in one of the chosen
+intervals for that segment.  Then there is a polygonal path \(\alpha'\) with
+the same source and target as \(\alpha\) and with
+\[
+  |\alpha'|\subseteq\mathbb R^2\setminus(K\cup|\gamma|).
+\]
 \end{helper}
 \begin{proof}
-By \(\noderef{PolygonalSideStrips}\), the relative interior of \(\gamma\) is
-contained in the closure of each side strip.  Hence, for any radius \(r>0\),
-the number \(\min(r,\varepsilon/4)\) is positive, and each side strip contains
-a point \(y\) with
-\[
-  |x-y|<\min(r,\varepsilon/4).
-\]
-This point is in the \(r\)-ball about \(x\).  The triangle inequality and
-\(\varepsilon\leq |x-a|\) give
-\[
-  |y-a|\geq |x-a|-|x-y|>\varepsilon-\varepsilon/4>\varepsilon/2.
-\]
-If \(y\) belonged to \(K\), then, since each side strip is contained in the
-collar, \(y\) would lie in
-\(S.collar\cap K\cap\{z:\varepsilon/2\leq |z-a|\}\), contradicting the
-assumed disjointness of the collar from that far part of \(K\).  Thus
-\(y\notin K\).  Again by \(\noderef{PolygonalSideStrips}\), each side strip is
-disjoint from \(|\gamma|\), so \(y\notin|\gamma|\).  Therefore
-\(y\notin K\cup|\gamma|\).  The same argument applies to the left and right
-side strips, proving the two asserted arbitrary-close approach statements.
+The path \(\alpha\) has only finitely many listed segments by
+\(\noderef{PolygonalPath}\).  On each listed segment, the selected crossing
+intervals are pairwise disjoint and every crossing point of that segment with
+\(|\gamma|\) lies in one of them.  Since \(|\alpha|\cap|\gamma|\) is finite,
+there are only finitely many selected occurrence intervals in total.  Order
+them first by their segment index in the vertex list of \(\alpha\), and, among
+the intervals on a fixed segment, by the usual linear order along that
+segment from \(\alpha_i\) to \(\alpha_{i+1}\).
+
+Insert all cut points \(u^-_{i,x},u^+_{i,x}\) into the vertex list of
+\(\alpha\), in this order.  The definition \(\noderef{PolygonalPath}\) then
+decomposes the original path into finitely many consecutive polygonal
+subpaths: the selected subpaths with endpoints
+\(u^-_{i,x},u^+_{i,x}\), and the unselected subpaths between consecutive
+selected intervals and between the endpoints of \(\alpha\) and the nearest
+selected interval.  The disjointness and ordering assumptions on each segment
+ensure that these subpaths occur in the same order as the original traversal
+and that consecutive pieces share the correct endpoint.
+
+For every selected interval, both endpoints lie in \(W\).  By
+\(\noderef{PolygonallyPathConnected}\), there is a polygonal path
+\(\beta_{i,x}\) in \(W\) from \(u^-_{i,x}\) to \(u^+_{i,x}\).  Replace the
+selected subpath of \(\alpha\) by \(\beta_{i,x}\).  Each replacement lies in
+\(\mathbb R^2\setminus(K\cup|\gamma|)\), since \(W\) is contained in that
+complement.
+
+Now consider an unselected subpath of \(\alpha\).  Its carrier is contained in
+\(|\alpha|\), hence is disjoint from \(K\) because
+\(|\alpha|\subseteq K^c\).  If such an unselected subpath met \(|\gamma|\),
+then the coverage hypothesis would put that meeting point inside one of the
+selected intervals for the same original segment.  But the unselected subpath
+is, by construction, outside all selected intervals except possibly at cut
+endpoints; those endpoints lie in \(W\subseteq|\gamma|^c\).  Therefore every
+unselected subpath is also disjoint from \(|\gamma|\).
+
+We now build the final vertex list explicitly.  Traverse the refined list of
+pieces in the order described above.  For an unchanged piece, append its final
+endpoint after its initial endpoint has already appeared.  For a replacement
+piece \(\beta_{i,x}\), append the vertices of \(\beta_{i,x}\) after deleting
+the first vertex, which is already the current endpoint
+\(u^-_{i,x}\).  The last vertex appended from \(\beta_{i,x}\) is
+\(u^+_{i,x}\), so the next unchanged piece starts at the current endpoint.
+Because there are finitely many refined pieces and each polygonal path
+\(\beta_{i,x}\) has a finite vertex list by \(\noderef{PolygonalPath}\), this
+produces a finite nonempty list.  Its first vertex is \(\alpha.source\), its
+last vertex is \(\alpha.target\), and each consecutive pair of vertices spans
+one straight subsegment either of an unchanged subpath of \(\alpha\) or of one
+replacement path.  Defining the carrier to be the union of the source and
+target with these consecutive straight subsegments verifies the fields in
+\(\noderef{PolygonalPath}\), so the list defines a polygonal path
+\(\alpha'\).
+
+The first and last pieces begin at \(\alpha.source\) and end at
+\(\alpha.target\), because the cut points lie on open segments around interior
+crossings and the endpoints of \(\alpha\) are outside \(K\cup|\gamma|\).  Thus
+\(\alpha'\) has the same source and target as \(\alpha\).  Every point of
+\(|\alpha'|\) is either on an unchanged unselected subpath, which was shown to
+avoid \(K\cup|\gamma|\), or on one of the replacement paths in \(W\), which
+also avoids \(K\cup|\gamma|\).  Hence
+\(|\alpha'|\subseteq\mathbb R^2\setminus(K\cup|\gamma|)\), as required.
 \end{proof}

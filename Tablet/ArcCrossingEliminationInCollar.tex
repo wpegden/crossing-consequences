@@ -12,15 +12,6 @@ as \(\alpha\) whose carrier is contained in
 \(\mathbb R^2\setminus(K\cup\gamma)\).
 \end{lemma}
 \begin{proof}
-Let \(a\) be the endpoint of \(\gamma\) which lies in \(K\), and let \(b\)
-be the other endpoint.  If the endpoint in \(K\) is \(\gamma.target\) rather
-than \(\gamma.source\), reverse the listed order of \(\gamma\).  Reversal does
-not change the carrier, the endpoint-avoidance hypotheses for \(\alpha\), or
-the conclusion, so we may suppose that the ordered arc runs from \(a\) to
-\(b\).  By \(\noderef{PolygonalArc}\), the carrier of \(\gamma\) is a finite
-union of straight closed subsegments arranged as a simple arc, with the
-linear order induced by this traversal.
-
 Set
 \[
   X=|\alpha|\cap|\gamma|.
@@ -28,114 +19,41 @@ Set
 By \(\noderef{PolygonalPathInGeneralPosition}\), the intersection of
 \(\alpha\) with the finite polygonal set \(\Gamma\) is finite.  Since
 \(|\Gamma|=|\gamma|\), the set \(X\) is finite.  The same general-position
-condition says that no listed point of \(\Gamma\) lies on \(\alpha\).  The
-listed points of \(\Gamma\) contain every vertex of \(\gamma\), so no endpoint
-or bend of \(\gamma\) lies on \(\alpha\).  Hence every point of \(X\) lies in
-the relative interior of a unique straight subsegment of \(\gamma\).  At such
-a point, general position also says that the meeting with the relevant
-straight subsegment of \(\alpha\) is an interior--interior transverse
-intersection, and no segment of \(\alpha\) overlaps a segment of \(\gamma\).
-The hypotheses \(a,b\notin|\alpha|\) are consistent with this conclusion and
-exclude contacts at the two endpoints.  If \(X=\varnothing\), the original
-path \(\alpha\) already has carrier in
-\(\mathbb R^2\setminus(K\cup\gamma)\), because its carrier is contained in
-\(K^c\).  Thus assume \(X\ne\varnothing\).
+hypothesis says that no listed point of \(\Gamma\) lies on \(\alpha\), and
+the listed points of \(\Gamma\) include every vertex of \(\gamma\).  Thus any
+nonempty crossing of \(\alpha\) with \(\gamma\) occurs away from the vertices
+and endpoints of \(\gamma\), on straight interior pieces.
 
-Because \(X\) is a finite subset of the open ordered arc
-\(|\gamma|\setminus\{a,b\}\), it has a first point in the order from \(a\) to
-\(b\).  Choose a point \(c\) on \(\gamma\), strictly between \(a\) and that
-first point, and choose \(c\) away from the finitely many vertices of
-\(\gamma\).  Let \(\tau\) be the closed subarc of \(\gamma\) from \(c\) to
-\(b\).  Subdividing the vertex list of \(\gamma\) at the additional point
-\(c\) gives another simple polygonal arc by \(\noderef{PolygonalArc}\).  Its
-carrier is a finite union of closed segments, contains every point of \(X\),
-and is disjoint from \(K\): the only point of \(|\gamma|\cap K\) is \(a\),
-while \(a\notin|\tau|\).  If \(K\ne\varnothing\), apply
-\(\noderef{PositiveSeparation}\) to the compact sets \(K\) and \(|\tau|\);
-if \(K=\varnothing\), there is no compact obstacle to avoid.  In either case
-all neighborhoods chosen below are taken small enough to be disjoint from
-\(K\).
+If \(X=\varnothing\), take the original path \(\alpha\).  Its source and
+target are unchanged.  If \(y\in|\alpha|\), then \(y\notin K\) by the
+hypothesis \(|\alpha|\subseteq K^c\).  Also \(y\notin|\gamma|\), for otherwise
+\(y\in X\), contradicting \(X=\varnothing\).  Hence
+\(|\alpha|\subseteq\mathbb R^2\setminus(K\cup|\gamma|)\), giving the required
+path in the empty-intersection case.
 
-Apply \(\noderef{PolygonalArcCollar}\) to the arc \(\tau\) and the compact
-forbidden set \(K\).  We obtain a polygonal collar of the relative interior of
-\(\tau\), disjoint from \(K\), whose complement after deleting
-\(|\tau|^\circ\) consists of two open connected side strips.  Shrink this
-collar, using the finite straight-segment description in
-\(\noderef{PolygonalArc}\), so that it still contains all points of \(X\), is
-disjoint from \(K\), meets \(\gamma\) only on the tail \(\tau\), and near the
-artificial endpoint \(c\) stays on the \(\tau\)-side of \(c\).  Around the
-free endpoint \(b\), choose a closed disk \(D\) so small that \(D\cap
-K=\varnothing\), \(D\) meets \(\gamma\) only in the final straight germ of
-\(\tau\), and the two endpoint wedges of the collar meet
-\(\operatorname{int}D\) on the two sides of that germ.  Such a disk exists
-because \(b\notin K\), because \(K\) is compact and hence closed, and because
-the nonincident pieces of the finite polygonal arc have positive distance
-from \(b\).
-
-Let \(N\) be the union of the shrunken collar and \(\operatorname{int}D\).
-Then \(N\) is open, \(N\cap K=\varnothing\), every point of \(X\) lies in
-\(N\), and \(N\cap|\gamma|\subseteq|\tau|\).  The set
+Assume now that \(X\ne\varnothing\).  The hypotheses are exactly those of
+\(\noderef{ArcCrossingBypassRegionData}\).  Therefore there is a
+polygonally path connected set
 \[
-  W=N\setminus|\gamma|
+  W\subseteq\mathbb R^2\setminus(K\cup|\gamma|)
 \]
-is open and connected.  Indeed, away from \(D\) the two side strips are the
-two connected components supplied by \(\noderef{PolygonalArcCollar}\); inside
-\(\operatorname{int}D\), deleting the single radial germ of \(\gamma\) ending
-at \(b\) leaves a connected slit disk.  This slit disk meets both endpoint
-wedges of the collar, so it joins the two side strips into one connected open
-set.  Viewing \(W\) as the connected component of the open set \(W\) itself,
-\(\noderef{OpenConnectedComponentPolygonallyConnected}\) gives polygonal path
-connectivity of \(W\).
+and, for every segment-index occurrence of a crossing of \(\alpha\) with
+\(\gamma\), cut points \(u^-_{i,x}\) and \(u^+_{i,x}\) on the same segment of
+\(\alpha\).  These cut points lie in \(W\), each selected interval
+\([u^-_{i,x},u^+_{i,x}]\) meets \(|\gamma|\) exactly in the crossing point
+\(x\), selected intervals for distinct crossings on the same segment are
+disjoint, and every point of a segment of \(\alpha\) lying on \(|\gamma|\) is
+covered by one of the selected intervals for that segment.
 
-We now cut \(\alpha\), not at \(\partial N\), but at points of \(\alpha\)
-which already lie in \(W\).  Use the ordered vertex list of
-\(\noderef{PolygonalPath}\) to traverse \(\alpha\) segment by segment.  The
-set \(X\) is finite, and every occurrence of a point of \(X\) on this
-traversal lies in the relative interior of a straight segment of \(\alpha\),
-not at a vertex.  For each such occurrence \(x\), choose two points
-\(u_x^-\) and \(u_x^+\) on that same straight segment of \(\alpha\), one just
-before and one just after \(x\) in the traversal order, with the following
-properties:
-\[
-  u_x^-,u_x^+\in W,\qquad
-  [u_x^-,u_x^+]\subset N,\qquad
-  [u_x^-,u_x^+]\cap|\gamma|=\{x\}.
-\]
-This is possible because \(N\) is an open neighborhood of \(x\), because the
-intersection at \(x\) is transverse and occurs in the relative interiors of
-both straight segments, and because no segment of \(\alpha\) overlaps a
-segment of \(\gamma\).  Since there are only finitely many occurrences, choose
-these small intervals pairwise disjoint in the traversal parameter and with no
-other point of \(X\) in any one of them.
-
-Insert all chosen cut points \(u_x^-\) and \(u_x^+\) into the vertex list of
-\(\alpha\).  The definition \(\noderef{PolygonalPath}\) then decomposes
-\(\alpha\) into finitely many consecutive polygonal subpaths.  The small
-subpath from \(u_x^-\) to \(u_x^+\) is the only piece containing the
-corresponding occurrence \(x\), and every occurrence of
-\(|\alpha|\cap|\gamma|\) is contained in one of these selected small pieces.
-Consequently every unselected subpath is disjoint from \(|\gamma|\).  It is
-also disjoint from \(K\), because the original carrier of \(\alpha\) is
-contained in \(K^c\).
-
-For each selected small subpath, its two endpoints \(u_x^-,u_x^+\) lie in
-\(W\).  By polygonal path connectivity of \(W\), replace that selected subpath
-by a polygonal path in \(W\) with the same two endpoints.  The replacement is
-disjoint from \(\gamma\) by the definition of \(W\), and it is disjoint from
-\(K\) because \(W\subseteq N\) and \(N\cap K=\varnothing\).  This replacement may
-route through the free-end slit disk and the side strips of the collar; no
-parity pairing of crossings is required, and multiple parameter branches
-through the same geometric point are handled one occurrence at a time because
-only finitely many selected pieces were chosen.
-
-Concatenate, in the original order along \(\alpha\), the unchanged unselected
-subpaths and the newly chosen replacement paths.  Consecutive pieces have the
-same endpoints by construction, so \(\noderef{PolygonalPath}\) gives a
-polygonal path \(\alpha'\).  The first and last cut intervals were chosen
-away from the original endpoints of \(\alpha\), since those endpoints lie
-outside \(\gamma\); therefore \(\alpha'\) has the same source and target as
-\(\alpha\).  Every point of \(|\alpha'|\) lies either on an unchanged piece of
-\(\alpha\), hence outside \(K\cup\gamma\), or on one of the replacement paths
-inside \(W\subseteq\mathbb R^2\setminus(K\cup\gamma)\).  Thus
-\(\alpha'\) has the required carrier containment.
+Apply \(\noderef{ArcCrossingLocalSideApproaches}\) to this bypass data.  That
+helper is the finite occurrence-level surgery step: on each selected interval
+it uses polygonal path connectivity of \(W\) to replace the corresponding
+piece of \(\alpha\) by a polygonal path in \(W\), leaves the unselected
+subpaths of \(\alpha\) unchanged, and concatenates the pieces in the original
+order along \(\alpha\).  The unchanged pieces remain disjoint from \(K\) and,
+by the coverage property, from \(|\gamma|\); the replacement pieces lie in
+\(W\subseteq\mathbb R^2\setminus(K\cup|\gamma|)\).  Since all cuts are made
+away from the endpoints of \(\alpha\), the concatenated path has the same
+source and target as \(\alpha\), and its whole carrier is contained in
+\(\mathbb R^2\setminus(K\cup|\gamma|)\).
 \end{proof}

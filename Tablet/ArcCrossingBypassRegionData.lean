@@ -1,0 +1,86 @@
+import Tablet.ArcCrossingAttachmentClearance
+import Tablet.ComplementComponent
+import Tablet.FinitePolygonalSet
+import Tablet.OpenConnectedComponentPolygonallyConnected
+import Tablet.PlanarSlitDiskEndpointConesAvoidRay
+import Tablet.PolygonalArc
+import Tablet.PolygonalArcCollar
+import Tablet.PolygonalArcReverse
+import Tablet.PolygonalArcSideStripsAvoidCompactWithEndpointConeCaps
+import Tablet.PolygonalPathInGeneralPosition
+import Tablet.PolygonallyPathConnected
+import Tablet.PolygonalSideStrips
+import Tablet.PositiveSeparation
+
+open Classical
+noncomputable section
+
+-- [TABLET NODE: ArcCrossingBypassRegionData]
+lemma ArcCrossingBypassRegionData
+    (K : Set (EuclideanSpace ℝ (Fin 2))) (γ : PolygonalArc)
+    (Γ : FinitePolygonalSet) (α : PolygonalPath) :
+    IsCompact K →
+      Γ.carrier = γ.carrier →
+        (∀ v : EuclideanSpace ℝ (Fin 2), v ∈ γ.vertices → v ∈ Γ.points) →
+          α.carrier ⊆ Kᶜ →
+            α.source ∈ (K ∪ γ.carrier)ᶜ →
+              α.target ∈ (K ∪ γ.carrier)ᶜ →
+                γ.source ∉ α.carrier →
+                  γ.target ∉ α.carrier →
+                    PolygonalPathInGeneralPosition α Γ →
+                      ((γ.carrier ∩ K =
+                          ({γ.source} : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                            γ.target ∉ K) ∨
+                        (γ.carrier ∩ K =
+                          ({γ.target} : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                            γ.source ∉ K)) →
+                        (α.carrier ∩ γ.carrier).Nonempty →
+                          ∃ (W : Set (EuclideanSpace ℝ (Fin 2)))
+                            (cutBefore cutAfter :
+                              ∀ (i : ℕ), i + 1 < α.vertices.length →
+                                EuclideanSpace ℝ (Fin 2) →
+                                  EuclideanSpace ℝ (Fin 2)),
+                            W ⊆ (K ∪ γ.carrier)ᶜ ∧
+                              PolygonallyPathConnected W ∧
+                                (∀ (i : ℕ) (hi : i + 1 < α.vertices.length)
+                                    (x : EuclideanSpace ℝ (Fin 2)),
+                                    x ∈ openSegment ℝ α.vertices[i]
+                                        α.vertices[i + 1] →
+                                      x ∈ γ.carrier →
+                                        cutBefore i hi x ∈
+                                            openSegment ℝ α.vertices[i] x ∧
+                                          cutAfter i hi x ∈
+                                            openSegment ℝ x α.vertices[i + 1] ∧
+                                            cutBefore i hi x ∈ W ∧
+                                              cutAfter i hi x ∈ W ∧
+                                                segment ℝ (cutBefore i hi x)
+                                                    (cutAfter i hi x) ∩
+                                                    γ.carrier =
+                                                  {x}) ∧
+                                  (∀ (i : ℕ) (hi : i + 1 < α.vertices.length)
+                                      (x y : EuclideanSpace ℝ (Fin 2)),
+                                      x ∈ openSegment ℝ α.vertices[i]
+                                          α.vertices[i + 1] →
+                                        y ∈ openSegment ℝ α.vertices[i]
+                                            α.vertices[i + 1] →
+                                          x ∈ γ.carrier →
+                                            y ∈ γ.carrier →
+                                              x ≠ y →
+                                                Disjoint
+                                                  (segment ℝ (cutBefore i hi x)
+                                                    (cutAfter i hi x))
+                                                  (segment ℝ (cutBefore i hi y)
+                                                    (cutAfter i hi y))) ∧
+                                    (∀ (i : ℕ) (hi : i + 1 < α.vertices.length)
+                                        (y : EuclideanSpace ℝ (Fin 2)),
+                                        y ∈ segment ℝ α.vertices[i]
+                                            α.vertices[i + 1] →
+                                          y ∈ γ.carrier →
+                                            ∃ x : EuclideanSpace ℝ (Fin 2),
+                                              x ∈ openSegment ℝ α.vertices[i]
+                                                  α.vertices[i + 1] ∧
+                                                x ∈ γ.carrier ∧
+                                                  y ∈ segment ℝ (cutBefore i hi x)
+                                                    (cutAfter i hi x)) := by
+-- BODY
+  sorry
