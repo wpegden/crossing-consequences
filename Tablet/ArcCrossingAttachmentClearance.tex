@@ -1,0 +1,39 @@
+\begin{helper}[Attachment clearance for finitely many pendant-arc crossings]
+Let \(K\subseteq\mathbb R^2\), let \(\gamma\) be a polygonal arc, let
+\(\alpha\) be a polygonal path, and let \(a\in\mathbb R^2\).  Suppose that
+\(a\notin|\alpha|\), that
+\[
+  X=|\alpha|\cap|\gamma|
+\]
+is finite and nonempty, and that \(|\gamma|\cap K=\{a\}\).  Then there is
+\(\varepsilon>0\) such that every point of \(X\) has distance at least
+\(\varepsilon\) from \(a\).  Moreover the closed tail region
+\[
+  T_\varepsilon=\{y\in|\gamma|:\operatorname{dist}(y,a)\ge\varepsilon\}
+\]
+is compact and is disjoint from \(K\).
+\end{helper}
+\begin{proof}
+Because \(X\) is finite and nonempty, the distance function
+\(x\mapsto\operatorname{dist}(x,a)\) attains a minimum on \(X\); choose
+\(x_0\in X\) with
+\[
+  \operatorname{dist}(x_0,a)\le \operatorname{dist}(x,a)
+  \quad\text{for every }x\in X.
+\]
+The point \(x_0\) is in \(|\alpha|\), while \(a\notin|\alpha|\), so
+\(x_0\ne a\).  Hence \(\operatorname{dist}(x_0,a)>0\).  Set
+\(\varepsilon=\operatorname{dist}(x_0,a)/2\).  Then \(\varepsilon>0\), and for
+every \(x\in X\),
+\[
+  \varepsilon\le\operatorname{dist}(x_0,a)\le\operatorname{dist}(x,a).
+\]
+
+The set \(\{y:\operatorname{dist}(y,a)\ge\varepsilon\}\) is closed, and
+\(|\gamma|\) is compact by \(\noderef{PolygonalArcCarrierCompact}\).
+Therefore their intersection \(T_\varepsilon\) is compact.  Finally, if
+\(y\in T_\varepsilon\cap K\), then \(y\in|\gamma|\cap K=\{a\}\), so
+\(y=a\).  But the defining inequality for \(T_\varepsilon\) gives
+\(\varepsilon\le\operatorname{dist}(a,a)=0\), contradicting
+\(\varepsilon>0\).  Thus \(T_\varepsilon\cap K=\varnothing\).
+\end{proof}

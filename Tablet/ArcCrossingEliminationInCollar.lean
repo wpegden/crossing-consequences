@@ -1,3 +1,4 @@
+import Tablet.ArcCrossingAttachmentClearance
 import Tablet.FinitePolygonalSet
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.PolygonalArcCollar
@@ -48,4 +49,24 @@ lemma ArcCrossingEliminationInCollar
       exact hxX
     intro hxUnion
     exact hxUnion.elim hxK hxγ
+  have hXnonempty : (α.carrier ∩ γ.carrier).Nonempty :=
+    Set.nonempty_iff_ne_empty.2 hXempty
+  have htailClearance :
+      (∃ ε : ℝ,
+        0 < ε ∧
+          (∀ x, x ∈ α.carrier ∩ γ.carrier → ε ≤ dist x γ.source) ∧
+            IsCompact (γ.carrier ∩ {x | ε ≤ dist x γ.source}) ∧
+              Disjoint (γ.carrier ∩ {x | ε ≤ dist x γ.source}) K) ∨
+        (∃ ε : ℝ,
+          0 < ε ∧
+            (∀ x, x ∈ α.carrier ∩ γ.carrier → ε ≤ dist x γ.target) ∧
+              IsCompact (γ.carrier ∩ {x | ε ≤ dist x γ.target}) ∧
+                Disjoint (γ.carrier ∩ {x | ε ≤ dist x γ.target}) K) := by
+    rcases hpendant with ⟨hγK, _hγtargetK⟩ | ⟨hγK, _hγsourceK⟩
+    · exact Or.inl
+        (ArcCrossingAttachmentClearance K γ α γ.source
+          hγsource hXfinite hXnonempty hγK)
+    · exact Or.inr
+        (ArcCrossingAttachmentClearance K γ α γ.target
+          hγtarget hXfinite hXnonempty hγK)
   sorry

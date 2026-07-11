@@ -5,6 +5,7 @@
 | Name | Kind | Title | Status |
 |------|------|-------|--------|
 | AffineInterpolationInteriorZeroParity | proof | - | closed |
+| ArcCrossingAttachmentClearance | proof | Attachment clearance for finitely many pendant-arc crossings | closed |
 | ArcCrossingEliminationInCollar | proof | Collar elimination of finitely many pendant-arc crossings | open |
 | BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
 | BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
@@ -469,4 +470,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 437/464 closed
+**Summary:** 438/465 closed
