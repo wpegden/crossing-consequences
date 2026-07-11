@@ -267,6 +267,7 @@
 | PlaneFaceData | definition | - | closed |
 | PlaneFaceDataEdgeInteriorLocalSideIncidentFace | proof | - | closed |
 | PlaneFaceDataExists | proof | - | closed |
+| PlaneFaceDataJordanCurveSideStripsSeparated | proof | Stored side strips are Jordan local sides | open |
 | PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement | proof | - | closed |
 | PlaneFaceDataVertexSectorIncidentFace | proof | - | closed |
 | PlaneTreeDrawingComplementConnected | proof | - | closed |
@@ -502,4 +503,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 473/497 closed
+**Summary:** 473/498 closed

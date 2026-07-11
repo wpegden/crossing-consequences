@@ -7,37 +7,63 @@ the left local side of \(d^{\rm symm}\).
 \end{helper}
 \begin{proof}
 Choose an orientation \(d\) of \(e\).  Since \(G\) is connected and \(e\) is
-not a bridge, deleting \(e\) does not disconnect the two endpoints of \(e\):
+not a bridge, deleting \(e\) leaves the endpoints of \(e\) connected.  Thus
 there is a walk in \(G-e\) from the terminal endpoint of \(d\) back to the
 initial endpoint of \(d\).  Remove closed subwalks between consecutive
 repeated vertices.  The remaining walk is a simple path in \(G-e\) with the
 same endpoints.
 
-Draw this simple path using the arcs of \(D\), and add the drawn arc of \(e\).
-Because \(D\) is an ordinary crossing-free drawing, no vertex lies in an edge
-relative interior, distinct nonincident edge interiors do not meet, and
-adjacent edge arcs meet only at their common endpoint.  Hence the path arc and
-the edge arc \(e\) are internally disjoint polygonal arcs with the same two
-endpoints.  Their union is therefore a simple closed polygonal curve \(C\).
+Draw this simple path using the arcs of \(D\), and add the drawn arc of \(e\),
+oriented as \(d\).  Because \(D\) is an ordinary crossing-free drawing, no
+vertex lies in an edge relative interior, distinct nonincident edge interiors
+do not meet, and adjacent edge arcs meet only at their common endpoint.  The
+path arc and the edge arc \(e\) are therefore internally disjoint polygonal
+arcs with the same two endpoints, and their union is a simple closed
+polygonal curve \(C\).  The carrier of \(C\) is contained in the drawing image
+\(|D|\).
 
-By \(\noderef{PolygonalJordanSeparation}\), the two local sides of any
-interior point of the edge arc \(e\), viewed as opposite sides of the curve
-\(C\), lie in two different components of
-\(\mathbb R^2\setminus |C|\).  The carrier of \(C\) is contained in the drawing
-image \(|D|\).  Therefore every path in the old drawing complement
-\(\mathbb R^2\setminus |D|\) is also a path in
-\(\mathbb R^2\setminus |C|\).
+The compatibility between the stored side strips and the Jordan local sides is
+exactly \(\noderef{PlaneFaceDataJordanCurveSideStripsSeparated}\), applied to
+the simple closed curve \(C\), the dart \(d\), and the edge arc of \(C\)
+coming from \(e\).  Its hypotheses hold because \(|C|\subseteq |D|\) and the
+dart-arc fields of \(\noderef{PlaneFaceData}\) identify
+\(A.\operatorname{dartArc}(d)\) with that oriented edge arc: the carrier is
+the drawn edge \(D(e)\), and the source and target are the placed tail and
+head of \(d\).  Therefore there are distinct components \(U_L,U_R\) of
+\(\mathbb R^2\setminus |C|\) such that
+\[
+  A.\operatorname{leftSideStrip}(d)\subseteq U_L,\qquad
+  A.\operatorname{leftSideStrip}(d^{\rm symm})\subseteq U_R,
+\]
+and both stored side strips are nonempty.  Choose
+\[
+  p\in A.\operatorname{leftSideStrip}(d),
+  \qquad
+  q\in A.\operatorname{leftSideStrip}(d^{\rm symm}).
+\]
+Then \(p\in U_L\), \(q\in U_R\), and \(U_L\ne U_R\).  The side-strip
+containment fields in \(\noderef{PlaneFaceData}\) give
+\[
+  p\in A.\operatorname{faceSet}(A.\operatorname{leftFace}(d)),
+  \qquad
+  q\in A.\operatorname{faceSet}(A.\operatorname{leftFace}(d^{\rm symm})).
+\]
 
-The side-strip fields in \(\noderef{PlaneFaceData}\) place the left side strip
-of \(d\) inside \(A.\operatorname{faceSet}(A.\operatorname{leftFace}(d))\) and
-the left side strip of \(d^{\rm symm}\) inside
-\(A.\operatorname{faceSet}(A.\operatorname{leftFace}(d^{\rm symm}))\).  If
-these two faces were equal, then the corresponding face set, being a connected
-component of the old drawing complement by \(\noderef{PlaneFaceData}\), would
-contain a path in \(\mathbb R^2\setminus |D|\) joining points in the two local
-side strips.  This same path would lie in
-\(\mathbb R^2\setminus |C|\), contradicting the Jordan separation just
-obtained.  Hence
+Suppose, for contradiction, that the two displayed faces are equal; call the
+common face \(F\).  The field
+\(\operatorname{face\_component}\) in \(\noderef{PlaneFaceData}\), together
+with \(\noderef{DrawingFaceComponent}\) and \(\noderef{ComplementComponent}\),
+says that \(A.\operatorname{faceSet}(F)\) is a connected component of
+\(\mathbb R^2\setminus |D|\).  The old drawing complement is open by
+\(\noderef{OrdinaryDrawingImageComplementOpen}\).  Therefore
+\(\noderef{OpenConnectedComponentPolygonallyConnected}\) gives a polygonal
+path in \(A.\operatorname{faceSet}(F)\) from \(p\) to \(q\).  This path lies in
+\(\mathbb R^2\setminus |D|\), and since \(|C|\subseteq |D|\), it also lies in
+\(\mathbb R^2\setminus |C|\).  By the maximality clause in
+\(\noderef{ComplementComponent}\), a connected subset of
+\(\mathbb R^2\setminus |C|\) meeting the component \(U_L\) is contained in
+\(U_L\).  Applying this to the union of the path with \(U_L\), we get
+\(q\in U_L\), contradicting \(q\in U_R\) and \(U_L\ne U_R\).  Hence
 \[
   A.\operatorname{leftFace}(d)
   \ne

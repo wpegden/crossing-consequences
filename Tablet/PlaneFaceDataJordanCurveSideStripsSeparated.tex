@@ -1,0 +1,103 @@
+\begin{helper}[Stored side strips are Jordan local sides]
+Let \(D\) be an ordinary crossing-free plane drawing with plane face data
+\(A\).  Let \(J\) be a simple closed polygonal curve whose carrier is contained
+in the drawing image \(|D|\).  Suppose that an oriented edge arc of \(J\) has
+the same carrier, source, and target as the dart arc
+\(A.\operatorname{dartArc}(d)\).  Then the two stored side strips
+\[
+  A.\operatorname{leftSideStrip}(d),
+  \qquad
+  A.\operatorname{leftSideStrip}(d^{\rm symm})
+\]
+are nonempty and are contained in two distinct connected components of
+\(\mathbb R^2\setminus J\).
+\end{helper}
+\begin{proof}
+Let \(\gamma=A.\operatorname{dartArc}(d)\), and let
+\(\gamma_J\) be the oriented edge arc of \(J\) whose carrier, source, and
+target agree with \(\gamma\).  The agreement of carrier and endpoints implies
+\[
+  \gamma_J.\operatorname{relativeInterior}
+  =
+  \gamma.\operatorname{relativeInterior},
+\]
+by the relative-interior formula in \(\noderef{PolygonalArc}\).
+
+Apply the side-strip field of \(\noderef{PlaneFaceData}\) to the dart \(d\).
+It gives side-strip data \(S\) for \(\gamma\) such that
+\[
+  S.leftStrip=A.\operatorname{leftSideStrip}(d),
+  \qquad
+  S.rightStrip=A.\operatorname{rightSideStrip}(d).
+\]
+The reversal-coherence field in \(\noderef{PlaneFaceData}\) gives
+\[
+  A.\operatorname{rightSideStrip}(d)
+  =
+  A.\operatorname{leftSideStrip}(d^{\rm symm}).
+\]
+Thus the two stored sets in the statement are exactly the left and right
+strips of one side-strip datum for the oriented boundary arc \(\gamma_J\),
+after transporting across the displayed equality of relative interiors.
+
+Both stored strips lie in \(\mathbb R^2\setminus J\).  Indeed, the
+\(\operatorname{leftFace\_contains}\) field of \(\noderef{PlaneFaceData}\)
+puts \(A.\operatorname{leftSideStrip}(d)\) inside the old face set
+\(A.\operatorname{faceSet}(A.\operatorname{leftFace}(d))\).  The
+\(\operatorname{face\_component}\) field, together with
+\(\noderef{DrawingFaceComponent}\) and \(\noderef{ComplementComponent}\),
+puts this old face set in \(\mathbb R^2\setminus |D|\).  Since
+\(J\subseteq |D|\), it is also contained in \(\mathbb R^2\setminus J\).  The
+same argument applied to \(d^{\rm symm}\) puts
+\(A.\operatorname{leftSideStrip}(d^{\rm symm})\) in
+\(\mathbb R^2\setminus J\).
+
+The strips are nonempty.  Choose a point \(x\) in the relative interior of a
+straight subsegment of \(\gamma_J\); such a point exists because an edge arc
+of a simple closed polygonal curve is a polygonal arc with at least one
+nondegenerate segment.  The closure fields in
+\(\noderef{PolygonalSideStrips}\) say that \(x\) belongs to the closure of
+both \(S.leftStrip\) and \(S.rightStrip\), so neither strip can be empty.
+
+We next prove that the complement components containing the two strips are
+different.  Since \(S.collar\) is open and contains \(x\), shrink to a small
+Euclidean disk \(B\subseteq S.collar\) centered at \(x\).  Choose \(B\) so
+small that it avoids every vertex of \(J\) and every edge arc of \(J\) except
+the straight subsegment of \(\gamma_J\) through \(x\); this is possible from
+the simplicity fields in \(\noderef{SimpleClosedPolygonalCurve}\) and
+\(\noderef{PolygonalArc}\).  Then \(B\setminus J\) is the disjoint union of
+the two open half-disks on the two local sides of that subsegment.  The
+collar identity in \(\noderef{PolygonalSideStrips}\),
+\[
+  S.collar\setminus\gamma.\operatorname{relativeInterior}
+  =
+  S.leftStrip\cup S.rightStrip,
+\]
+restricts on \(B\) to a cover of these two half-disks by the two disjoint open
+sets \(S.leftStrip\) and \(S.rightStrip\).  Each half-disk is connected, and
+the closure condition at \(x\) ensures that both strips meet \(B\).  Therefore
+one half-disk lies in \(S.leftStrip\) and the other lies in \(S.rightStrip\).
+
+Apply \(\noderef{PolygonalJordanSeparation}\) to the simple closed curve
+\(J\).  Its local-side separation clause says that the two local half-disks
+at the interior point \(x\) lie in two different components of
+\(\mathbb R^2\setminus J\).  Choose
+\[
+  p\in A.\operatorname{leftSideStrip}(d),
+  \qquad
+  q\in A.\operatorname{leftSideStrip}(d^{\rm symm})
+\]
+inside the two corresponding half-disks.  Let \(C_{\ell}\) and \(C_r\) be the
+two complement components of \(\mathbb R^2\setminus J\) containing \(p\) and
+\(q\), respectively.  The preceding paragraph and
+\(\noderef{PolygonalJordanSeparation}\) give \(C_{\ell}\ne C_r\).
+
+Finally, the whole left stored strip is contained in \(C_{\ell}\), and the
+whole reverse-left stored strip is contained in \(C_r\).  Each stored strip is
+connected by \(\noderef{PolygonalSideStrips}\), and we already proved that it
+is contained in \(\mathbb R^2\setminus J\).  A connected subset of the
+complement that meets a complement component is contained in that component by
+the maximality clause in \(\noderef{ComplementComponent}\).  Applying this to
+the left strip, which contains \(p\), and to the reverse-left strip, which
+contains \(q\), gives the two desired containments in distinct components.
+\end{proof}

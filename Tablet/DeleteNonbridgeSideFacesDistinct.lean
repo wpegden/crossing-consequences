@@ -1,5 +1,11 @@
+import Tablet.ComplementComponent
+import Tablet.DrawingFaceComponent
 import Tablet.PlaneFaceData
+import Tablet.PolygonalSideStrips
 import Tablet.PolygonalJordanSeparation
+import Tablet.OpenConnectedComponentPolygonallyConnected
+import Tablet.OrdinaryDrawingImageComplementOpen
+import Tablet.PlaneFaceDataJordanCurveSideStripsSeparated
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 open Classical

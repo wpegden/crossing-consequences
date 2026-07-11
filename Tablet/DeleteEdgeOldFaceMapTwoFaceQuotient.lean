@@ -1,9 +1,11 @@
 import Tablet.DeleteEdgeOldFaceMap
+import Tablet.DeletedEdgeComplementComponents
 import Tablet.DeletedEdgeDrawingImageComplementIdentity
 import Tablet.DeletedEdgeLocalIncidentFaces
 import Tablet.FinitePolygonalPerturbation
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Tablet.OrdinaryDrawingImageComplementOpen
+import Tablet.PlaneFaceData
 
 open Classical
 noncomputable section

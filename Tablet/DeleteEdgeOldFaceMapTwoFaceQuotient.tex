@@ -26,106 +26,135 @@ and
 \]
 \end{helper}
 \begin{proof}
-First apply \(\noderef{DeleteEdgeOldFaceMap}\) to the inherited deleted
-drawing \(D_{\rm del}\) and its face data \(A_{\rm del}\).  This gives a map
-\(\operatorname{oldToNew}\) such that
+Apply \(\noderef{DeletedEdgeComplementComponents}\) to
+\(G,D,A,e,D_{\rm del}\) and the chosen dart \(d\).  It gives a finite type
+\(Q\) of deleted-complement components, a map
 \[
-  A.\operatorname{faceSet}(F)
-  \subseteq
-  A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F))
+  q:\{\ast\}\sqcup A.\operatorname{Face}\to Q,
 \]
-for every old face \(F\).
+and component sets \(U_Q\) with the following properties.  First,
+\[
+  \mathbb R^2\setminus |D_{\rm del}|
+  =
+  \bigl(\mathbb R^2\setminus |D|\bigr)\cup D(e)^\circ .
+\]
+Second,
+\[
+  q(x)=q(y)
+  \quad\Longleftrightarrow\quad
+  x=y\ \text{or both }x,y\text{ lie in }\{\ast,F_L,F_R\}.
+\]
+Third, membership in \(U_Q\) is exactly
+\[
+  p\in U_Q
+  \Longleftrightarrow
+  \bigl(\exists F,\ q(F)=Q\ \text{and}\ p\in A.\operatorname{faceSet}(F)\bigr)
+  \ \text{or}\ 
+  \bigl(q(\ast)=Q\ \text{and}\ p\in D(e)^\circ\bigr),
+\]
+and the sets \(U_Q\) are precisely the connected components of
+\(\mathbb R^2\setminus |D_{\rm del}|\).
 
-By \(\noderef{DeletedEdgeDrawingImageComplementIdentity}\), the complement of
-the deleted drawing is exactly the old complement together with the relative
-interior of the deleted arc:
+The given face data \(A_{\rm del}\) lists the same connected components, by
+the \(\operatorname{faces\_complete}\) field in \(\noderef{PlaneFaceData}\).
+For each \(Q\), let \(\Phi(Q)\) be the unique face of \(A_{\rm del}\) whose
+face set is \(U_Q\).  Define
 \[
-  |D_{\rm del}|^c=|D|^c\cup D(e)^\circ .
+  \operatorname{oldToNew}(F)=\Phi(q(F)).
 \]
-For each \(x\in D(e)^\circ\), the local incident-face statement
-\(\noderef{DeletedEdgeLocalIncidentFaces}\) gives a neighborhood of \(x\) in
-which the old drawing complement is contained in
-\(A.\operatorname{faceSet}(F_L)\cup A.\operatorname{faceSet}(F_R)\).  A small
-deleted-edge crossing rectangle in this neighborhood meets both side faces and
-is contained in the deleted complement after the open edge has been removed.
-Since the two old side face sets are contained in their image new faces, the
-union of this rectangle with those two image components is connected and lies
-in the deleted complement.  The maximality part of the component definition in
-\(\noderef{PlaneFaceData}\) therefore puts both image face sets in a single
-deleted component.  The uniqueness of the face representing a component in
-\(\noderef{PlaneFaceData}\) gives
+This is the natural map used below.
+
+For every old face \(F\), the membership formula with \(Q=q(F)\) gives
+\[
+  A.\operatorname{faceSet}(F)\subseteq U_{q(F)}
+  =
+  A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F)).
+\]
+Also, since \(F_L\), \(F_R\), and \(\ast\) all lie in the distinguished
+three-atom set, the quotient relation gives
+\[
+  q(F_L)=q(F_R)=q(\ast).
+\]
+Hence
 \[
   \operatorname{oldToNew}(F_L)=\operatorname{oldToNew}(F_R),
 \]
-and the same connected-rectangle argument, with \(x\) arbitrary, gives
+and the membership formula with \(Q=q(F_L)=q(\ast)\) gives the whole
+relative-interior containment
 \[
   D(e)^\circ\subseteq
   A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F_L)).
 \]
+This is the deleted-edge side-approach step: the connected component
+classification already includes the attachment of \(D(e)^\circ\) to both side
+faces, so no conclusion is being inferred from the weaker no-third-face
+neighborhood statement alone.
 
-It remains to identify all fibers of \(\operatorname{oldToNew}\).  Suppose
-\(\operatorname{oldToNew}(F)=\operatorname{oldToNew}(F')\).  Choose points
-\(p\in A.\operatorname{faceSet}(F)\) and
-\(q\in A.\operatorname{faceSet}(F')\), possible because face sets are nonempty
-components by \(\noderef{PlaneFaceData}\).  Both points lie in the same
-deleted face.  The deleted complement is open by
-\(\noderef{OrdinaryDrawingImageComplementOpen}\), and
-\(\noderef{OpenConnectedComponentPolygonallyConnected}\) gives a polygonal
-path in that deleted face from \(p\) to \(q\).
-
-Apply \(\noderef{FinitePolygonalPerturbation}\) inside the open deleted
-complement, fixing the endpoints and using the deleted edge arc as the finite
-polygonal set.  We may assume that the path avoids the endpoints of \(e\) and
-meets \(D(e)^\circ\) only finitely many times, each time transversely.  Between
-two consecutive meetings with \(D(e)^\circ\), the path is outside both
-\(|D_{\rm del}|\) and the deleted relative interior; by the complement identity
-above it is therefore in the old drawing complement.  Connectedness and the
-component uniqueness fields of \(\noderef{PlaneFaceData}\) imply that each
-such subpath lies in a single old face.
-
-At a transverse meeting with \(D(e)^\circ\), the local incident-face
-neighborhood from \(\noderef{DeletedEdgeLocalIncidentFaces}\) says that the
-only old faces locally incident to the crossing are \(F_L\) and \(F_R\).
-Thus, as one follows the perturbed path, the old face label is constant except
-that at deleted-edge crossings it may switch between \(F_L\) and \(F_R\).
-Starting in \(F\) and ending in \(F'\), this proves
+We next prove the exact fiber relation.  If
+\(\operatorname{oldToNew}(F)=\operatorname{oldToNew}(F')\), then the two
+deleted face sets
+\[
+  U_{q(F)}
+  \quad\text{and}\quad
+  U_{q(F')}
+\]
+are equal, because both are the face set of the same
+\(A_{\rm del}\)-face.  The component-uniqueness part of
+\(\noderef{DeletedEdgeComplementComponents}\) therefore gives
+\[
+  q(F)=q(F').
+\]
+The quotient relation now says that either \(F=F'\), or both \(F\) and \(F'\)
+belong to the side pair \(\{F_L,F_R\}\).  Since \(F_L\ne F_R\), the latter
+case is exactly
+\[
+  (F,F')=(F_L,F_R)
+  \quad\text{or}\quad
+  (F,F')=(F_R,F_L),
+\]
+apart from the already included equality cases.  Conversely, equality of
+faces gives equality of images, and the displayed equality
+\(\operatorname{oldToNew}(F_L)=\operatorname{oldToNew}(F_R)\) gives the two
+cross-side cases.  This proves the required equivalence
 \[
   \operatorname{oldToNew}(F)=\operatorname{oldToNew}(F')
-  \Longrightarrow
+  \Longleftrightarrow
   F=F'\ \text{or}\ (F,F')=(F_L,F_R)\ \text{or}\ (F,F')=(F_R,F_L).
 \]
-The converse follows from equality and from the already proved equality of the
-two side-face images.  This is the claimed exact fiber relation.
 
-Now let \(F\ne F_L,F_R\).  The old-to-new containment gives one inclusion
+Let \(F\) be different from both \(F_L\) and \(F_R\).  Then the quotient
+relation shows that the only old atom mapping to \(q(F)\) is \(F\) itself,
+and \(q(\ast)\ne q(F)\).  The membership formula for \(U_{q(F)}\) therefore
+reduces to
 \[
-  A.\operatorname{faceSet}(F)\subseteq
-  A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F)).
+  U_{q(F)}=A.\operatorname{faceSet}(F).
 \]
-Conversely take a point in the new face on the right.  If it is in the old
-complement, \(\noderef{PlaneFaceData}\) assigns it to a unique old face \(H\);
-component maximality in the deleted drawing gives
-\(\operatorname{oldToNew}(H)=\operatorname{oldToNew}(F)\), so the exact fiber
-relation gives \(H=F\).  If the point is not in the old complement, then the
-complement identity says that it lies on \(D(e)^\circ\), hence in the merged
-side image.  That would force
-\(\operatorname{oldToNew}(F)=\operatorname{oldToNew}(F_L)\), contradicting the
-fiber relation because \(F\) is neither side face.  Hence the second case is
-impossible, and the unchanged-face equality follows.
+Since
+\(U_{q(F)}=
+A_{\rm del}.\operatorname{faceSet}(\operatorname{oldToNew}(F))\), this is
+the claimed unchanged-face equality.
 
-Surjectivity is proved similarly.  Given a deleted face, choose one of its
-points.  If the point is in the old complement, its unique old face maps to the
-given deleted face.  If it lies on \(D(e)^\circ\), the relative-interior
-containment puts the deleted face equal to
-\(\operatorname{oldToNew}(F_L)\).  These are the only cases by the complement
-identity.
+The same classification proves surjectivity.  Let \(F_{\rm del}\) be a face
+of \(A_{\rm del}\).  Its face set is a connected component of the deleted
+complement by \(\noderef{PlaneFaceData}\).  The completeness clause in
+\(\noderef{DeletedEdgeComplementComponents}\) gives a unique \(Q\) with
+\[
+  A_{\rm del}.\operatorname{faceSet}(F_{\rm del})=U_Q.
+\]
+Since \(q\) is surjective, choose an atom mapping to \(Q\).  If the atom is an
+old face \(F\), then \(F_{\rm del}=\operatorname{oldToNew}(F)\) by uniqueness
+of the \(A_{\rm del}\)-face representing \(U_Q\).  If the atom is \(\ast\),
+then \(Q=q(\ast)=q(F_L)\), so the same uniqueness gives
+\(F_{\rm del}=\operatorname{oldToNew}(F_L)\).  Thus every deleted face is in
+the image of \(\operatorname{oldToNew}\).
 
-Finally, the exact fiber relation and the strict inequality \(F_L\ne F_R\)
-show that the finite fibers of \(\operatorname{oldToNew}\) consist of one
-two-element fiber \(\{F_L,F_R\}\) and singleton fibers for all other old
-faces.  Since the map is surjective, quotienting the finite set of old faces
-by these fibers gives precisely the deleted face set and removes exactly one
-element.  Therefore
+Finally compute the finite cardinality.  The exact fiber relation and the
+hypothesis \(F_L\ne F_R\) say that \(\operatorname{oldToNew}\) has one
+two-element fiber, namely \(\{F_L,F_R\}\), and every other fiber is a
+singleton.  The surjectivity just proved identifies the set of deleted faces
+with the quotient of the finite old face set by these fibers.  Collapsing the
+two distinct elements \(F_L\) and \(F_R\) to one element removes exactly one
+element and leaves all other elements unchanged.  Therefore
 \[
   |A_{\rm del}.\operatorname{Face}|+1=|A.\operatorname{Face}|.
 \]

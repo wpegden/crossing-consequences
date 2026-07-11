@@ -64,9 +64,9 @@
 | DartSuccessorPreservesFace | lemma | proof | closed | - | - | PlaneFaceData |
 | DeleteEdgeInheritedFaceData | lemma | proof | closed | - | - | ComplementComponent, DeletedEdgeComplementComponents, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImage, OrdinaryDrawingImageComplementOpen, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorCompatibility, PlaneDrawingDartSectorData, PlaneFaceData, PolygonalArc, PolygonalArcCollar, PolygonalSideStrips |
 | DeleteEdgeOldFaceMap | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData |
-| DeleteEdgeOldFaceMapTwoFaceQuotient | helper | proof | open | - | The deleted-edge old-face map has one two-face fiber | DeleteEdgeOldFaceMap, DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen |
+| DeleteEdgeOldFaceMapTwoFaceQuotient | helper | proof | open | - | The deleted-edge old-face map has one two-face fiber | DeleteEdgeOldFaceMap, DeletedEdgeComplementComponents, DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData |
 | DeleteNonbridgeMergesFaces | lemma | proof | closed | - | - | DeleteEdgeInheritedFaceData, DeleteEdgeOldFaceMap, DeleteEdgeOldFaceMapTwoFaceQuotient, DeleteNonbridgeSideFacesDistinct, DrawingFaceComponent, FinitePolygonalPerturbation, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PolygonalArcCollar, PolygonalJordanSeparation |
-| DeleteNonbridgeSideFacesDistinct | helper | proof | open | - | Non-bridge side faces are distinct | PlaneFaceData, PolygonalJordanSeparation |
+| DeleteNonbridgeSideFacesDistinct | helper | proof | open | - | Non-bridge side faces are distinct | ComplementComponent, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen, PlaneFaceData, PlaneFaceDataJordanCurveSideStripsSeparated, PolygonalJordanSeparation, PolygonalSideStrips |
 | DeletedEdgeCandidateFaceSetBasic | lemma | proof | closed | - | - | DeletedEdgeDrawingImageComplementIdentity, DeletedEdgeLocalIncidentFaces, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PlaneFaceData, PolygonalArc, PolygonalSideStrips |
 | DeletedEdgeCandidateFaceSetMaximal | lemma | proof | closed | - | - | DeletedEdgeCandidateFaceSetBasic, DeletedEdgePathAtomClassification, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen |
 | DeletedEdgeCandidateFacesComplete | lemma | proof | closed | - | - | DeletedEdgeCandidateFaceSetBasic, DeletedEdgeCandidateFaceSetMaximal, DeletedEdgeDrawingImageComplementIdentity, DeletedEdgePathAtomClassification, DrawingFaceComponent, OpenConnectedComponentPolygonallyConnected, OrdinaryDrawingImageComplementOpen |
@@ -265,6 +265,7 @@
 | PlaneFaceData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
 | PlaneFaceDataEdgeInteriorLocalSideIncidentFace | lemma | proof | closed | - | - | PlaneFaceData |
 | PlaneFaceDataExists | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, FinitePolygonalSetComplementComponents, OrdinaryDrawingImage, OrdinaryDrawingImageFinitePolygonalSet, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorCompatibility, PlaneDrawingDartSectorData, PlaneFaceData |
+| PlaneFaceDataJordanCurveSideStripsSeparated | helper | proof | open | - | Stored side strips are Jordan local sides | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData, PolygonalArc, PolygonalJordanSeparation, PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement | helper | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData, PolygonalPath, PolygonalPathCarrierConnected, PolygonallyPathConnected |
 | PlaneFaceDataVertexSectorIncidentFace | lemma | proof | closed | - | - | ComplementComponentAbsorbsConnectedSubset, PlaneFaceData |
 | PlaneTreeDrawingComplementConnected | helper | proof | closed | - | - | OrdinaryDrawingImageCompact, PendantArcComplementConnected, PlaneTreeLeafDeletionDrawingData, PlaneTreeLeafDeletionGraphData, PlaneTreeLeafPendantAttachment, PlaneTreeNoEdgeComplementConnected, PolygonallyPathConnected |
@@ -501,4 +502,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 497 nodes | **Closed:** 473 | **Open:** 24
+**Total:** 498 nodes | **Closed:** 473 | **Open:** 25
