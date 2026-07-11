@@ -1,0 +1,48 @@
+\begin{helper}[Safe original gap between consecutive occurrence parameters]
+Let \(K\subseteq\mathbb R^2\), let \(\gamma\) be a polygonal arc, and let
+\(\alpha\) be a polygonal path.  Fix a listed segment
+\([\alpha_i,\alpha_{i+1}]\) of \(\alpha\).  Let
+\[
+  f(u)=\operatorname{lineMap}(\alpha_i,\alpha_{i+1};u).
+\]
+Suppose \(|\alpha|\subseteq K^c\).  If real numbers
+\[
+  \ell < s \le t < r,\qquad 0<\ell,\qquad r<1
+\]
+are such that no \(u\in(0,1)\) with \(f(u)\in|\gamma|\) satisfies
+\(\ell<u<r\), then there is a polygonal path \(\eta\) from \(f(s)\) to
+\(f(t)\) whose carrier is contained in
+\[
+  \mathbb R^2\setminus(K\cup|\gamma|).
+\]
+\end{helper}
+\begin{proof}
+Since \(0<\ell<s\le t<r<1\), both \(s\) and \(t\) lie in the unit interval.
+Thus the points \(f(s)\) and \(f(t)\) lie on the original listed segment
+\([\alpha_i,\alpha_{i+1}]\).  The straight segment
+\([f(s),f(t)]\) is therefore contained in
+\([\alpha_i,\alpha_{i+1}]\), because a straight segment is convex.
+
+We next show that \([f(s),f(t)]\) is disjoint from \(|\gamma|\).  Let
+\(y\in[f(s),f(t)]\).  Then \(y\) has the form
+\[
+  y=\operatorname{lineMap}(f(s),f(t);\theta)
+\]
+for some \(0\le\theta\le1\).  The affine-line identity gives
+\[
+  \operatorname{lineMap}(f(s),f(t);\theta)
+    = f(\operatorname{lineMap}(s,t;\theta)).
+\]
+Put \(u=\operatorname{lineMap}(s,t;\theta)\).  Since \(s\le t\) and
+\(0\le\theta\le1\), we have \(s\le u\le t\).  Hence
+\(\ell<u<r\).  Also \(0<u<1\), because \(0<\ell<u<r<1\).  If \(y\) belonged
+to \(|\gamma|\), then \(f(u)\in|\gamma|\) with \(u\in(0,1)\) and
+\(\ell<u<r\), contradicting the assumed no-occurrence condition.  Therefore
+\([f(s),f(t)]\cap|\gamma|=\varnothing\).
+
+The segment \([f(s),f(t)]\) is contained in the original listed segment of
+\(\alpha\), and it is disjoint from \(|\gamma|\).  Applying
+\(\noderef{PolygonalPathOriginalSegmentGap}\) with \(F=|\gamma|\) gives a
+polygonal path from \(f(s)\) to \(f(t)\) whose carrier is contained in
+\(\mathbb R^2\setminus(K\cup|\gamma|)\), as required.
+\end{proof}

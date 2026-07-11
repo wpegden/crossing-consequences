@@ -1,4 +1,5 @@
 import Tablet.ArcCrossingSegmentOccurrenceParameters
+import Tablet.ArcCrossingSegmentParameterGapPiece
 import Tablet.PolygonalArc
 import Tablet.PolygonalPathOriginalSegmentGap
 import Tablet.PolygonalPathFiniteChainConcat
@@ -140,4 +141,25 @@ lemma ArcCrossingLocalSideApproaches
                               ¬ (params[n] < t ∧ t < params[n + 1])) := by
       intro i hi
       exact ArcCrossingSegmentOccurrenceParameters γ α i hi hfinite hαverticesAvoidγ
+    have parameterGapPiece :
+        ∀ (i : ℕ) (hi : i + 1 < α.vertices.length)
+            (left right s t : ℝ),
+          left < s →
+            s ≤ t →
+              t < right →
+                0 < left →
+                  right < 1 →
+                    (∀ u : ℝ, 0 < u → u < 1 →
+                      (AffineMap.lineMap α.vertices[i] α.vertices[i + 1]) u ∈ γ.carrier →
+                        ¬ (left < u ∧ u < right)) →
+                      ∃ η : PolygonalPath,
+                        η.source =
+                            (AffineMap.lineMap α.vertices[i] α.vertices[i + 1]) s ∧
+                          η.target =
+                            (AffineMap.lineMap α.vertices[i] α.vertices[i + 1]) t ∧
+                            η.carrier ⊆ Safe := by
+      intro i hi left right s t hleft_s hst ht_right hleft_pos hright_lt_one hno
+      simpa [Safe] using
+        ArcCrossingSegmentParameterGapPiece K γ α i hi left right s t hαK
+          hleft_s hst ht_right hleft_pos hright_lt_one hno
     sorry
