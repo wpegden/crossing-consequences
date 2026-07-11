@@ -214,7 +214,7 @@
 | OrdinaryDrawingImageWithoutEdge | definition | - | closed |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | proof | - | closed |
 | OrdinaryPolygonalDrawing | definition | - | closed |
-| PendantArcComplementConnected | proof | - | open |
+| PendantArcComplementConnected | proof | - | closed |
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | proof | - | closed |
 | PlanarClockwiseTwoRayEndpointConesInSector | proof | - | closed |
 | PlanarEdgeBound | proof | - | open |
@@ -312,6 +312,7 @@
 | PolygonalArcEndpointLeftHalfTubeSubsetLeftCones | proof | - | closed |
 | PolygonalArcEndpointTaperedWedgeModel | proof | - | closed |
 | PolygonalArcFinitePolygonalSet | proof | - | closed |
+| PolygonalArcFinitePolygonalSetWithVertices | proof | - | closed |
 | PolygonalArcFromCircularOrderedSamples | definition | - | closed |
 | PolygonalArcFromConcatenatedPieces | proof | Concatenating checked polygonal pieces | closed |
 | PolygonalArcFromEndpointGluedPieces | proof | Endpoint-glued polygonal arc from certified pieces | closed |
@@ -493,4 +494,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 462/488 closed
+**Summary:** 464/489 closed

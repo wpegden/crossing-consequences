@@ -1,0 +1,24 @@
+\begin{lemma}
+For every polygonal arc \(\Gamma\), there is a finite polygonal set whose
+carrier is \(|\Gamma|\) and whose finite point set contains every vertex of
+\(\Gamma\).
+\end{lemma}
+\begin{proof}
+By \(\noderef{PolygonalArcFinitePolygonalSet}\), choose a finite polygonal set
+\(K_0\) whose carrier is \(|\Gamma|\).  Enlarge its finite point set by adding
+all vertices from the finite vertex list of \(\Gamma\), and keep the same
+carrier and the same listed segments.
+
+The segment nondegeneracy condition is unchanged.  Every endpoint of a listed
+segment was already a point of \(K_0\), so it remains listed after enlarging the
+point set.  Likewise, every intersection point of two distinct listed segments
+was already a point of \(K_0\), so it remains listed.
+
+It remains to check that the carrier has not changed.  The old listed points
+and old listed segments still give the old carrier.  Conversely, the only new
+listed points are vertices of \(\Gamma\), and each such vertex lies in
+\(|\Gamma|\) by \(\noderef{PolygonalArcVertexMemCarrier}\).  Since
+\(|K_0|=|\Gamma|\), the added points were already in the carrier.  Thus the
+enlarged finite polygonal set has carrier exactly \(|\Gamma|\), and by
+construction every vertex of \(\Gamma\) is in its point set.
+\end{proof}
