@@ -265,7 +265,7 @@
 | PlaneFaceData | definition | definition | closed | - | - | DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalSideStrips |
 | PlaneFaceDataEdgeInteriorLocalSideIncidentFace | lemma | proof | closed | - | - | PlaneFaceData |
 | PlaneFaceDataExists | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, FinitePolygonalSetComplementComponents, OrdinaryDrawingImage, OrdinaryDrawingImageFinitePolygonalSet, OrdinaryPolygonalDrawing, PlaneDrawingDartSectorCompatibility, PlaneDrawingDartSectorData, PlaneFaceData |
-| PlaneFaceDataJordanCurveSideStripsSeparated | helper | proof | open | - | Stored side strips are Jordan local sides | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData, PolygonalArc, PolygonalJordanSeparation, PolygonalSideStrips, SimpleClosedPolygonalCurve |
+| PlaneFaceDataJordanCurveSideStripsSeparated | helper | proof | closed | - | Stored side strips are Jordan local sides | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData, PolygonalArc, PolygonalArcOpenSegmentSubsetRelativeInterior, PolygonalJordanSeparation, PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement | helper | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, PlaneFaceData, PolygonalPath, PolygonalPathCarrierConnected, PolygonallyPathConnected |
 | PlaneFaceDataVertexSectorIncidentFace | lemma | proof | closed | - | - | ComplementComponentAbsorbsConnectedSubset, PlaneFaceData |
 | PlaneTreeDrawingComplementConnected | helper | proof | closed | - | - | OrdinaryDrawingImageCompact, PendantArcComplementConnected, PlaneTreeLeafDeletionDrawingData, PlaneTreeLeafDeletionGraphData, PlaneTreeLeafPendantAttachment, PlaneTreeNoEdgeComplementConnected, PolygonallyPathConnected |
@@ -502,4 +502,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 498 nodes | **Closed:** 473 | **Open:** 25
+**Total:** 498 nodes | **Closed:** 474 | **Open:** 24
