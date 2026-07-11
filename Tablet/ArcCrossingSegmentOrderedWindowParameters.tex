@@ -1,0 +1,61 @@
+\begin{helper}[Ordered cut-window parameters on one segment]
+Let \(\alpha\) be a polygonal path, fix an index \(i\) with
+\(i+1<\alpha.\mathrm{vertices.length}\), and write
+\[
+  f(t)=(1-t)\alpha_i+t\alpha_{i+1}.
+\]
+Let \(p_0,\ldots,p_{m-1}\) be a finite list of parameters on this segment.
+Suppose that, for each \(n<m\), there are parameters \(b_n,a_n\) such that
+\[
+  0<b_n<p_n<a_n<1,\qquad
+  f(b_n)=u^-_n,\qquad f(a_n)=u^+_n,
+\]
+where \(u^-_n\) and \(u^+_n\) are the prescribed cut-before and cut-after
+points for \(f(p_n)\).  Suppose also that
+\[
+  p_n<p_{n+1}
+\]
+for every consecutive pair in the list, and that the corresponding cut
+segments \([u^-_n,u^+_n]\) and \([u^-_{n+1},u^+_{n+1}]\) are disjoint.  Then
+the parameters may be chosen as functions \(b_n,a_n\) of \(n\), satisfying the
+same endpoint equations and inequalities, and every consecutive pair is
+ordered by
+\[
+  a_n<b_{n+1}.
+\]
+\end{helper}
+\begin{proof}
+For each index \(n<m\), choose one pair of parameters \(b_n,a_n\) whose
+existence is assumed.  This gives the two parameter functions.  The stated
+pointwise inequalities and endpoint equations are exactly the chosen
+witnesses, so it remains only to prove the consecutive ordering.
+
+Fix \(n\) with \(n+1<m\).  We know
+\[
+  b_n<p_n<a_n,\qquad b_{n+1}<p_{n+1}<a_{n+1},\qquad p_n<p_{n+1},
+\]
+and the two geometric cut segments are disjoint.  Suppose for contradiction
+that \(a_n\ge b_{n+1}\).  Let
+\[
+  s=\max(b_n,b_{n+1}).
+\]
+Since \(b_n<a_n\) and \(b_{n+1}\le a_n\), we have \(b_n\le s\le a_n\).
+Also \(b_{n+1}\le s\), and \(s\le a_{n+1}\): indeed \(b_{n+1}<a_{n+1}\), and
+\(b_n\le a_{n+1}\) follows from \(b_n<p_n<p_{n+1}<a_{n+1}\).  Therefore
+\[
+  f(s)\in [f(b_n),f(a_n)]\cap [f(b_{n+1}),f(a_{n+1})].
+\]
+Using the endpoint equations, this says
+\[
+  f(s)\in [u^-_n,u^+_n]\cap [u^-_{n+1},u^+_{n+1}],
+\]
+contradicting the assumed disjointness of those two cut segments.  Hence the
+contradictory inequality \(a_n\ge b_{n+1}\) is impossible, and so
+\(a_n<b_{n+1}\).
+
+The only structural property of \(\alpha\) used here is that the symbols
+\(\alpha_i\) and \(\alpha_{i+1}\) denote consecutive listed vertices of the
+polygonal path, as provided by \(\noderef{PolygonalPath}\).  The rest of the
+argument is the elementary one-dimensional order argument along the affine
+parameter line.
+\end{proof}

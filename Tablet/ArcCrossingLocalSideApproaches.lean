@@ -1,6 +1,7 @@
 import Tablet.ArcCrossingSegmentOccurrenceParameters
 import Tablet.ArcCrossingSegmentParameterGapPiece
 import Tablet.ArcCrossingCutWindowParameters
+import Tablet.ArcCrossingSegmentOrderedWindowParameters
 import Tablet.PolygonalArc
 import Tablet.PolygonalPathOriginalSegmentGap
 import Tablet.PolygonalPathFiniteChainConcat
@@ -183,4 +184,67 @@ lemma ArcCrossingLocalSideApproaches
       exact
         ArcCrossingCutWindowParameters α i hi x (cutBefore i hi x) (cutAfter i hi x) p
           hp0 hp1 hp_eq hbefore hafter
+    have orderedWindowParameters :
+        ∀ (i : ℕ) (hi : i + 1 < α.vertices.length) (params : List ℝ),
+          (∀ t : ℝ, t ∈ params ↔
+            AffineMap.lineMap α.vertices[i] α.vertices[i + 1] t ∈
+              openSegment ℝ α.vertices[i] α.vertices[i + 1] ∩ γ.carrier) →
+            (∀ t : ℝ, t ∈ params → 0 < t ∧ t < 1) →
+              (∀ n (hn : n + 1 < params.length), params[n] < params[n + 1]) →
+                ∃ left right : (n : ℕ) → n < params.length → ℝ,
+                  (∀ n (hn : n < params.length),
+                    0 < left n hn ∧ left n hn < params[n] ∧
+                      params[n] < right n hn ∧ right n hn < 1 ∧
+                        AffineMap.lineMap α.vertices[i] α.vertices[i + 1]
+                            (left n hn) =
+                          cutBefore i hi
+                            (AffineMap.lineMap α.vertices[i] α.vertices[i + 1]
+                              params[n]) ∧
+                          AffineMap.lineMap α.vertices[i] α.vertices[i + 1]
+                              (right n hn) =
+                            cutAfter i hi
+                              (AffineMap.lineMap α.vertices[i] α.vertices[i + 1]
+                                params[n])) ∧
+                    (∀ n (hn : n + 1 < params.length),
+                      right n (Nat.lt_of_succ_lt hn) < left (n + 1) hn) := by
+      intro i hi params hmem hbounds hparam_order
+      refine
+        ArcCrossingSegmentOrderedWindowParameters α i hi
+          (fun x => cutBefore i hi x) (fun x => cutAfter i hi x) params ?_ hparam_order ?_
+      · intro n hn
+        have hn_mem : params[n] ∈ params := List.getElem_mem hn
+        have hp_bounds := hbounds params[n] hn_mem
+        have hx_occ := (hmem params[n]).mp hn_mem
+        exact
+          cutWindowParameters i hi
+            (AffineMap.lineMap α.vertices[i] α.vertices[i + 1] params[n])
+            params[n] hp_bounds.1 hp_bounds.2 rfl hx_occ.1 hx_occ.2
+      · intro n hn
+        have hn0 : n < params.length := Nat.lt_of_succ_lt hn
+        have hn1 : n + 1 < params.length := hn
+        have hx_occ := (hmem params[n]).mp (List.getElem_mem hn0)
+        have hy_occ := (hmem params[n + 1]).mp (List.getElem_mem hn1)
+        have hxy :
+            AffineMap.lineMap α.vertices[i] α.vertices[i + 1] params[n] ≠
+              AffineMap.lineMap α.vertices[i] α.vertices[i + 1] params[n + 1] := by
+          have hA_notγ :
+              α.vertices[i] ∉ γ.carrier :=
+            hαverticesAvoidγ α.vertices[i]
+              (List.getElem_mem (l := α.vertices) (n := i) (Nat.lt_of_succ_lt hi))
+          have hAB : α.vertices[i] ≠ α.vertices[i + 1] := by
+            intro hABeq
+            have hx_eq : AffineMap.lineMap α.vertices[i] α.vertices[i + 1] params[n] =
+                α.vertices[i] := by
+              simpa [hABeq] using hx_occ.1
+            exact hA_notγ (by simpa [hx_eq] using hx_occ.2)
+          intro hsame
+          have hparam_same :
+              params[n] = params[n + 1] :=
+            (AffineMap.lineMap_injective ℝ hAB) hsame
+          exact (ne_of_lt (hparam_order n hn)) hparam_same
+        exact
+          hordered i hi
+            (AffineMap.lineMap α.vertices[i] α.vertices[i + 1] params[n])
+            (AffineMap.lineMap α.vertices[i] α.vertices[i + 1] params[n + 1])
+            hx_occ.1 hy_occ.1 hx_occ.2 hy_occ.2 hxy
     sorry
