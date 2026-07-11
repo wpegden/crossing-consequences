@@ -1,4 +1,4 @@
-import Tablet.PolygonalPathOfSegmentSubset
+import Tablet.PolygonalPathSegment
 
 open Classical
 noncomputable section
@@ -31,4 +31,7 @@ lemma PolygonalPathOriginalSegmentGap
       exact (Set.disjoint_left.mp hdisj) hz hzF
     exact by
       simp [hz_notK, hz_notF]
-  exact PolygonalPathOfSegmentSubset (K ∪ F)ᶜ p q hpq_safe
+  rcases PolygonalPathSegment p q with ⟨η, hηsource, hηtarget, hηcarrier⟩
+  refine ⟨η, hηsource, hηtarget, ?_⟩
+  intro z hz
+  exact hpq_safe (by simpa [hηcarrier] using hz)

@@ -348,9 +348,8 @@
 | PolygonalPathInGeneralPosition | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
 | PolygonalPathIntersectionMultiplicity | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalPath |
 | PolygonalPathMultiplicityCyclicPresentation | lemma | proof | closed | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity |
-| PolygonalPathOfSegmentSubset | lemma | proof | closed | - | Straight segment as a polygonal path | PolygonalPath |
 | PolygonalPathOrderedFirstHitPrefix | helper | proof | closed | - | - | PolygonalPath, StraightSegmentFirstHitPrefix |
-| PolygonalPathOriginalSegmentGap | lemma | proof | closed | - | Safe gap subpath on an original segment | PolygonalPathOfSegmentSubset |
+| PolygonalPathOriginalSegmentGap | lemma | proof | closed | - | Safe gap subpath on an original segment | PolygonalPathSegment |
 | PolygonalPathSegment | helper | proof | closed | - | - | PolygonalPath |
 | PolygonalPathToPolygonalArc | lemma | proof | open | - | Simple subarc of a polygonal path | PolygonalArc, PolygonalPath |
 | PolygonalReplacementBoundaryPointData | definition | definition | closed | - | - | PolygonalReplacementControlDiskData |
@@ -486,4 +485,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 482 nodes | **Closed:** 455 | **Open:** 27
+**Total:** 481 nodes | **Closed:** 454 | **Open:** 27

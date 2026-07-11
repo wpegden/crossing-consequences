@@ -17,7 +17,8 @@ avoids \(K\).  The assumed disjointness of \([p,q]\) from \(F\) says that the
 same points also avoid \(F\).  Hence
 \([p,q]\subseteq\mathbb R^2\setminus(K\cup F)\).
 
-Applying \(\noderef{PolygonalPathOfSegmentSubset}\) to the set
-\(\mathbb R^2\setminus(K\cup F)\) gives a polygonal path with source \(p\),
-target \(q\), and carrier contained in that complement.
+By \(\noderef{PolygonalPathSegment}\), choose a polygonal path \(\eta\) from
+\(p\) to \(q\) whose carrier is exactly the straight segment \([p,q]\).  The
+inclusion just proved, together with this carrier equality, gives
+\(|\eta|\subseteq\mathbb R^2\setminus(K\cup F)\).
 \end{proof}
