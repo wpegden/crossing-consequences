@@ -18,6 +18,7 @@
 | ArcCrossingOldPrefixDisjointTail | proof | Old prefix is disjoint from the ordered tail | closed |
 | ArcCrossingOrderedTailArc | proof | Ordered tail arc from the first crossing cut | closed |
 | ArcCrossingOrientedCrossingData | proof | Orienting the pendant crossing data | closed |
+| ArcCrossingSegmentBoundaryGapPiece | proof | Safe boundary or empty original gap on one segment | closed |
 | ArcCrossingSegmentOccurrenceParameters | proof | Ordered occurrence parameters on one path segment | closed |
 | ArcCrossingSegmentOrderedWindowParameters | proof | Ordered cut-window parameters on one segment | closed |
 | ArcCrossingSegmentParameterGapPiece | proof | Safe original gap between consecutive occurrence parameters | closed |
@@ -490,4 +491,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 458/485 closed
+**Summary:** 459/486 closed

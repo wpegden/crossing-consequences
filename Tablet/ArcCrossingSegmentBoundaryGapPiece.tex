@@ -1,0 +1,54 @@
+\begin{helper}[Safe boundary or empty original gap on one segment]
+Let \(K\subseteq\mathbb R^2\), let \(\gamma\) be a polygonal arc, and let
+\(\alpha\) be a polygonal path.  Fix a listed segment
+\([\alpha_i,\alpha_{i+1}]\) of \(\alpha\), and write
+\[
+  f(u)=\operatorname{lineMap}(\alpha_i,\alpha_{i+1};u).
+\]
+Suppose that \(|\alpha|\subseteq K^c\), that
+\(\alpha_i,\alpha_{i+1}\notin|\gamma|\), and that real numbers \(s,t\)
+satisfy
+\[
+  0\le s\le t\le 1.
+\]
+Assume also that no parameter \(u\in(0,1)\) with \(f(u)\in|\gamma|\) lies in
+the closed interval \([s,t]\).  Then there is a polygonal path \(\eta\) from
+\(f(s)\) to \(f(t)\) whose carrier is contained in
+\[
+  \mathbb R^2\setminus(K\cup|\gamma|).
+\]
+\end{helper}
+\begin{proof}
+Put \(A=\alpha_i\), \(B=\alpha_{i+1}\), \(P=f(s)\), and \(Q=f(t)\).  Since
+\(0\le s\le t\le1\), both \(P\) and \(Q\) lie on the segment \([A,B]\).
+The segment \([A,B]\) is convex, so the whole segment \([P,Q]\) is contained
+in \([A,B]\).
+
+We prove that \([P,Q]\cap|\gamma|=\varnothing\).  Let
+\(y\in[P,Q]\).  Then for some \(\theta\in[0,1]\),
+\[
+  y=\operatorname{lineMap}(P,Q;\theta).
+\]
+The affine-line identity gives
+\[
+  \operatorname{lineMap}(P,Q;\theta)
+    = f(\operatorname{lineMap}(s,t;\theta)).
+\]
+Write \(u=\operatorname{lineMap}(s,t;\theta)\).  Because
+\(\theta\in[0,1]\) and \(s\le t\), we have \(s\le u\le t\).  Together with
+\(0\le s\) and \(t\le1\), this gives \(0\le u\le1\).
+
+If \(u=0\), then \(y=f(0)=A=\alpha_i\), which is not in \(|\gamma|\) by the
+vertex-avoidance hypothesis.  If \(u=1\), then
+\(y=f(1)=B=\alpha_{i+1}\), again not in \(|\gamma|\).  In the remaining case
+\(0<u<1\).  If \(y\in|\gamma|\), then \(f(u)\in|\gamma|\) and
+\(s\le u\le t\), contradicting the assumed absence of gamma-occurrence
+parameters in \([s,t]\).  Hence no point \(y\in[P,Q]\) belongs to
+\(|\gamma|\), as claimed.
+
+We have shown that \([P,Q]\subseteq[A,B]\) and that this segment is disjoint
+from \(|\gamma|\).  Applying \(\noderef{PolygonalPathOriginalSegmentGap}\)
+with \(F=|\gamma|\), using the hypothesis \(|\alpha|\subseteq K^c\), gives a
+polygonal path from \(P=f(s)\) to \(Q=f(t)\) whose carrier is contained in
+\(\mathbb R^2\setminus(K\cup|\gamma|)\).
+\end{proof}

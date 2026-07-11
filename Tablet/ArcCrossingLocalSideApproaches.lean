@@ -1,5 +1,6 @@
 import Tablet.ArcCrossingSegmentOccurrenceParameters
 import Tablet.ArcCrossingSegmentParameterGapPiece
+import Tablet.ArcCrossingSegmentBoundaryGapPiece
 import Tablet.ArcCrossingCutWindowParameters
 import Tablet.ArcCrossingSegmentOrderedWindowParameters
 import Tablet.PolygonalArc
@@ -164,6 +165,94 @@ lemma ArcCrossingLocalSideApproaches
       simpa [Safe] using
         ArcCrossingSegmentParameterGapPiece K γ α i hi left right s t hαK
           hleft_s hst ht_right hleft_pos hright_lt_one hno
+    have boundaryGapPiece :
+        ∀ (i : ℕ) (hi : i + 1 < α.vertices.length) (s t : ℝ),
+          0 ≤ s →
+            s ≤ t →
+              t ≤ 1 →
+                (∀ u : ℝ, 0 < u → u < 1 →
+                  (AffineMap.lineMap α.vertices[i] α.vertices[i + 1]) u ∈ γ.carrier →
+                    ¬ (s ≤ u ∧ u ≤ t)) →
+                  ∃ η : PolygonalPath,
+                    η.source =
+                        (AffineMap.lineMap α.vertices[i] α.vertices[i + 1]) s ∧
+                      η.target =
+                        (AffineMap.lineMap α.vertices[i] α.vertices[i + 1]) t ∧
+                        η.carrier ⊆ Safe := by
+      intro i hi s t hs0 hst ht1 hno
+      have hA_notγ :
+          α.vertices[i] ∉ γ.carrier :=
+        hαverticesAvoidγ α.vertices[i]
+          (List.getElem_mem (l := α.vertices) (n := i) (Nat.lt_of_succ_lt hi))
+      have hB_notγ :
+          α.vertices[i + 1] ∉ γ.carrier :=
+        hαverticesAvoidγ α.vertices[i + 1]
+          (List.getElem_mem (l := α.vertices) (n := i + 1) hi)
+      simpa [Safe] using
+        ArcCrossingSegmentBoundaryGapPiece K γ α i hi s t hαK hs0 hst ht1
+          hA_notγ hB_notγ hno
+    have occurrenceFreeClosedGapPiece :
+        ∀ (i : ℕ) (hi : i + 1 < α.vertices.length) (params : List ℝ)
+            (s t : ℝ),
+          (∀ u : ℝ, u ∈ params ↔
+            AffineMap.lineMap α.vertices[i] α.vertices[i + 1] u ∈
+              openSegment ℝ α.vertices[i] α.vertices[i + 1] ∩ γ.carrier) →
+            0 ≤ s →
+              s ≤ t →
+                t ≤ 1 →
+                  (∀ u : ℝ, u ∈ params → ¬ (s ≤ u ∧ u ≤ t)) →
+                    ∃ η : PolygonalPath,
+                      η.source =
+                          (AffineMap.lineMap α.vertices[i] α.vertices[i + 1]) s ∧
+                        η.target =
+                          (AffineMap.lineMap α.vertices[i] α.vertices[i + 1]) t ∧
+                          η.carrier ⊆ Safe := by
+      intro i hi params s t hmem hs0 hst ht1 hnoParams
+      exact
+        boundaryGapPiece i hi s t hs0 hst ht1
+          (by
+            intro u hu0 hu1 huγ hu_bounds
+            have huOpen :
+                AffineMap.lineMap α.vertices[i] α.vertices[i + 1] u ∈
+                  openSegment ℝ α.vertices[i] α.vertices[i + 1] :=
+              lineMap_mem_openSegment (𝕜 := ℝ)
+                α.vertices[i] α.vertices[i + 1] ⟨hu0, hu1⟩
+            have hu_mem : u ∈ params := (hmem u).mpr ⟨huOpen, huγ⟩
+            exact hnoParams u hu_mem hu_bounds)
+    have noParamBeforeFirst :
+        ∀ (params : List ℝ), params.SortedLT →
+          ∀ (hpos : 0 < params.length) (left : ℝ),
+            left < params[0]'hpos →
+              ∀ u : ℝ, u ∈ params → ¬ (0 ≤ u ∧ u ≤ left) := by
+      intro params hsorted hpos left hleft u hu hubounds
+      rcases List.mem_iff_get.mp hu with ⟨k, hk⟩
+      subst u
+      have hle : params[0]'hpos ≤ params.get k := by
+        have hzero_le : (⟨0, hpos⟩ : Fin params.length) ≤ k := by
+          exact Nat.zero_le k.1
+        exact hsorted.monotone hzero_le
+      have hfirst_le_left : params[0]'hpos ≤ left := le_trans hle hubounds.2
+      exact (not_lt_of_ge hfirst_le_left) hleft
+    have noParamAfterLast :
+        ∀ (params : List ℝ), params.SortedLT →
+          ∀ (hpos : 0 < params.length) (right : ℝ),
+            params[params.length - 1]'(Nat.sub_lt hpos (by decide)) < right →
+              ∀ u : ℝ, u ∈ params → ¬ (right ≤ u ∧ u ≤ 1) := by
+      intro params hsorted hpos right hright u hu hubounds
+      rcases List.mem_iff_get.mp hu with ⟨k, hk⟩
+      subst u
+      let last : Fin params.length := ⟨params.length - 1, Nat.sub_lt hpos (by decide)⟩
+      have hk_le_last : k ≤ last := by
+        change (k : ℕ) ≤ params.length - 1
+        exact Nat.le_pred_of_lt k.isLt
+      have hle : params.get k ≤ params.get last := hsorted.monotone hk_le_last
+      have hright_le_last : right ≤ params.get last := le_trans hubounds.1 hle
+      exact (not_lt_of_ge hright_le_last) hright
+    have noParamEmpty :
+        ∀ (params : List ℝ), params = [] →
+          ∀ u : ℝ, u ∈ params → False := by
+      intro params hparams u hu
+      simp [hparams] at hu
     have cutWindowParameters :
         ∀ (i : ℕ) (hi : i + 1 < α.vertices.length)
             (x : EuclideanSpace ℝ (Fin 2)) (p : ℝ),
