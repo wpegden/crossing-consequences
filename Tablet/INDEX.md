@@ -89,7 +89,7 @@
 | EndpointUnitDiskWireConstruction | lemma | proof | closed | - | Endpoint-fixed polygonal filling of the unit disk | EndpointRectangularWireReplacement, EndpointUnitDiskAssemblyFromLocalReplacements, EndpointUnitDiskLocalReplacement, EndpointUnitMultiplePointDisks |
 | EndpointUnitMultiplePointDisks | lemma | proof | closed | - | Isolating the multiple chord-intersection points | EndpointUnitChordMultiplePointControl |
 | EveryFaceIncidentDart | lemma | proof | closed | - | - | ComplementComponent, ComplementComponentNearestPointContactApproach, ConnectedGraphVertexIncidentDart, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryDrawingImageContactDichotomy, OrdinaryPolygonalDrawing, PlaneFaceData, PlaneFaceDataEdgeInteriorLocalSideIncidentFace, PlaneFaceDataVertexSectorIncidentFace, PolygonalArc, PolygonalSideStrips |
-| FaceDegreeLowerBound | lemma | proof | open | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
+| FaceDegreeLowerBound | lemma | proof | closed | - | - | DartSuccessorPreservesFace, EveryFaceIncidentDart, PlaneFaceData |
 | FinalVertexPolygonalScreening | helper | proof | closed | - | Final moving-vertex screening | FinitePointLineAvoidance, FinitePolygonalSet |
 | FiniteAnchorListPolygonalScreening | helper | proof | closed | - | - | FinalVertexPolygonalScreening, SingleVertexPolygonalScreening |
 | FiniteAuxiliaryFaceQuotient | helper | proof | closed | - | - | Preamble |
@@ -468,4 +468,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 464 nodes | **Closed:** 436 | **Open:** 28
+**Total:** 464 nodes | **Closed:** 437 | **Open:** 27

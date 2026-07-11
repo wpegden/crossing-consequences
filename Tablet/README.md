@@ -91,7 +91,7 @@
 | EndpointUnitDiskWireConstruction | proof | Endpoint-fixed polygonal filling of the unit disk | closed |
 | EndpointUnitMultiplePointDisks | proof | Isolating the multiple chord-intersection points | closed |
 | EveryFaceIncidentDart | proof | - | closed |
-| FaceDegreeLowerBound | proof | - | open |
+| FaceDegreeLowerBound | proof | - | closed |
 | FinalVertexPolygonalScreening | proof | Final moving-vertex screening | closed |
 | FiniteAnchorListPolygonalScreening | proof | - | closed |
 | FiniteAuxiliaryFaceQuotient | proof | - | closed |
@@ -469,4 +469,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 436/464 closed
+**Summary:** 437/464 closed
