@@ -50,7 +50,7 @@
 | CrossingInjectionIntoBranchPairs | proof | Counting crossings by injected branch pairs | closed |
 | CrossingLemma | proof | - | open |
 | CrossingNumber | definition | - | closed |
-| CrossingNumberAttained | proof | Attainment of the ordinary crossing number | open |
+| CrossingNumberAttained | proof | Attainment of the ordinary crossing number | closed |
 | CurveLocalSideSeparation | definition | - | closed |
 | CyclicCurvePresentation | definition | - | closed |
 | CyclicCurvePresentationIntersectionMultiplicity | definition | - | closed |
@@ -220,6 +220,7 @@
 | OrdinaryDrawingImageWithoutEdge | definition | - | closed |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | proof | - | closed |
 | OrdinaryPolygonalDrawing | definition | - | closed |
+| OrdinaryPolygonalDrawingNonempty | proof | Existence of ordinary polygonal drawings | open |
 | PendantArcComplementConnected | proof | - | closed |
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | proof | - | closed |
 | PlanarClockwiseTwoRayEndpointConesInSector | proof | - | closed |
@@ -511,4 +512,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 487/506 closed
+**Summary:** 488/507 closed

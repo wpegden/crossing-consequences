@@ -48,7 +48,7 @@
 | CrossingInjectionIntoBranchPairs | helper | proof | closed | - | Counting crossings by injected branch pairs | GeometricArcDrawing |
 | CrossingLemma | theorem | proof | open | - | - | CrossingNumberAttained, InducedSubdrawingBridge, LinearCrossingInequality, NoAdjacentMinimalDrawing |
 | CrossingNumber | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
-| CrossingNumberAttained | lemma | proof | open | - | Attainment of the ordinary crossing number | CrossingNumber, NatSInfRangeAttained, OrdinaryPolygonalDrawing |
+| CrossingNumberAttained | lemma | proof | closed | - | Attainment of the ordinary crossing number | CrossingNumber, NatSInfRangeAttained, OrdinaryPolygonalDrawing, OrdinaryPolygonalDrawingNonempty |
 | CurveLocalSideSeparation | definition | definition | closed | - | - | PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | CyclicCurvePresentation | definition | definition | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | CyclicCurvePresentationIntersectionMultiplicity | definition | definition | closed | - | - | CyclicCurvePresentation, PolygonalPath |
@@ -218,6 +218,7 @@
 | OrdinaryDrawingImageWithoutEdge | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | helper | proof | closed | - | - | OrdinaryPolygonalDrawing, SegmentSameRayInitialSubsegment |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
+| OrdinaryPolygonalDrawingNonempty | lemma | proof | open | - | Existence of ordinary polygonal drawings | OrdinaryPolygonalDrawing |
 | PendantArcComplementConnected | lemma | proof | closed | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSetWithVertices, PolygonallyPathConnected |
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarClockwiseTwoRayEndpointConesInSector, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
 | PlanarClockwiseTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
@@ -510,4 +511,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 506 nodes | **Closed:** 487 | **Open:** 19
+**Total:** 507 nodes | **Closed:** 488 | **Open:** 19

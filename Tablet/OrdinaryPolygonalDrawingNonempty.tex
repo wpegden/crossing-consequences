@@ -1,0 +1,84 @@
+\begin{lemma}[Existence of ordinary polygonal drawings]
+Every finite simple graph \(G\) whose edge set is finite admits an ordinary
+polygonal drawing in the sense of \(\noderef{OrdinaryPolygonalDrawing}\).
+\end{lemma}
+\begin{proof}
+Let \(V\) be the finite vertex set of \(G\).  Choose an enumeration of \(V\) and
+place the \(i\)-th vertex at the point \((i,0)\in\mathbb R^2\).  This gives an
+injective vertex placement.  Enumerate the finite edge set of \(G\), and draw
+the edges inductively.  During the induction we maintain the following finite
+data for the edges already drawn: the list of all bend points, the finite list
+of all straight segments occurring in the already drawn polygonal arcs, and
+the finite set of old crossings, namely points lying in the relative interiors
+of two distinct already drawn edge arcs.  We also maintain all ordinary drawing
+conditions for the partial drawing: no vertex image lies in a drawn edge
+interior, no three drawn edge interiors meet at one point, every pairwise
+interior intersection is transverse, and no two drawn edges share a
+nondegenerate subarc.
+
+The empty partial drawing satisfies these conditions.  Suppose the first
+\(k\) edges have been drawn and the next edge has endpoints \(u\) and \(v\).
+Since \(G\) is a simple graph, \(u\ne v\), and the injective placement gives
+distinct points \(p_u\) and \(p_v\).  Form a finite forbidden set as follows.
+Include all placed vertex points, all old bend points, and all old crossings.
+Include every old straight segment.  Include the line through \(p_u\) and
+\(p_v\).  For every placed vertex point, old bend point, or old crossing point
+\(q\ne p_u\), include the line through \(p_u\) and \(q\); include the analogous
+lines through \(p_v\).  Finally, for every old segment \(S\), include the line
+through \(p_u\) parallel to the supporting line of \(S\) and the line through
+\(p_v\) parallel to the supporting line of \(S\).  This is a finite union of
+points, segments, and affine lines, hence it is contained in a finite union of
+affine lines.  A finite union of affine lines cannot cover the plane: choose a
+line whose direction is not parallel to any of the finitely many listed line
+directions; it meets each listed affine line in at most one point, so points on
+that new line outside the resulting finite set avoid the whole union.  Choose
+such a point \(z\).
+
+Draw the new edge by the two-segment polygonal arc
+\([p_u,z]\cup[z,p_v]\), with vertex list \(p_u,z,p_v\).  Because \(z\) is not on
+the line through \(p_u\) and \(p_v\), these three listed vertices are distinct
+and the two new segments meet only at the common endpoint \(z\).  Thus the new
+edge is a polygonal arc of the kind required in
+\(\noderef{OrdinaryPolygonalDrawing}\), with endpoints \(p_u\) and \(p_v\).
+
+We check that adjoining this edge preserves the ordinary-drawing conditions.
+No placed vertex lies in the relative interior of the new arc.  Indeed, if a
+vertex point other than \(p_u\) lay on the open segment from \(p_u\) to \(z\),
+then \(z\) would lie on one of the forbidden lines through \(p_u\); the same
+argument applies to the segment from \(z\) to \(p_v\).  The endpoints
+\(p_u,p_v\) are removed when taking the relative interior, and \(z\) itself was
+chosen outside the finite set of vertex points.  The old edges already avoided
+all vertex interiors by the induction hypothesis.
+
+The new edge has no nondegenerate overlap with an old edge.  If one of the two
+new segments shared a nondegenerate subsegment with an old segment, their
+supporting lines would be the same and therefore parallel.  For the segment
+starting at \(p_u\), this would put \(z\) on the forbidden line through \(p_u\)
+parallel to that old segment; for the segment ending at \(p_v\), it would put
+\(z\) on the corresponding forbidden line through \(p_v\).  Thus no such
+overlap is possible.  The same parallel-line exclusion shows that every
+intersection between a new segment and an old segment is transverse: their
+supporting directions cannot be parallel.
+
+No triple intersection is created.  The old drawing had none by the induction
+hypothesis.  A new triple point would have to lie on the new edge and on two
+old edge interiors.  The two old interiors would make it an old crossing
+point.  But the forbidden lines through \(p_u\) and \(p_v\) to every old
+crossing point prevent either new segment from passing through such a point.
+Therefore the enlarged partial drawing again has no point common to the
+relative interiors of three distinct edge arcs.
+
+The set of crossings remains finite after the new edge is added.  The old
+crossings are finite by induction.  The new crossings lie among intersections
+of one of the two new segments with one of the finitely many old segments; each
+such pair contributes at most one point because overlaps and parallel
+coincidences have just been excluded.  Taking the union of the old crossing
+set with these finitely many new points gives exactly the crossing set for the
+enlarged partial drawing, and the adjacent-edge crossing count is the finite
+subcollection obtained by filtering this set for adjacent edge pairs.
+
+By induction over the finite edge enumeration, all edges of \(G\) are drawn by
+polygonal arcs with the prescribed endpoints, and all fields in
+\(\noderef{OrdinaryPolygonalDrawing}\) are satisfied.  Hence the type of
+ordinary polygonal drawings of \(G\) is nonempty.
+\end{proof}
