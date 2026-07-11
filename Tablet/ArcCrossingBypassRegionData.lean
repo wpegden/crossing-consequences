@@ -1,4 +1,5 @@
 import Tablet.ArcCrossingAttachmentClearance
+import Tablet.ArcCrossingOrientedCrossingData
 import Tablet.ComplementComponent
 import Tablet.FinitePolygonalSet
 import Tablet.OpenConnectedComponentPolygonallyConnected
@@ -97,4 +98,15 @@ lemma ArcCrossingBypassRegionData
                                                   y ∈ segment ℝ (cutBefore i hi x)
                                                     (cutAfter i hi x)) := by
 -- BODY
+  intro hK hΓcarrier hγvertices hαK hαsource hαtarget hγsourceα hγtargetα
+    hgp hattach hXnonempty
+  obtain ⟨δ, hδcarrier, hδrelativeInterior, hδvertices, hδverticesAvoid,
+      hXfiniteδ, hδsourceα, hδtargetα, hδK, hδtargetK⟩ :=
+    ArcCrossingOrientedCrossingData K γ Γ α hΓcarrier hγvertices hγsourceα
+      hγtargetα hgp hattach
+  have hXnonemptyδ : (α.carrier ∩ δ.carrier).Nonempty := by
+    rwa [hδcarrier]
+  obtain ⟨ε, hεpos, hεle_dist, hδfarCompact, hδfarDisjointK⟩ :=
+    ArcCrossingAttachmentClearance K δ α δ.source hδsourceα hXfiniteδ
+      hXnonemptyδ hδK
   sorry

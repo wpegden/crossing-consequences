@@ -1,0 +1,45 @@
+\begin{helper}[Orienting the pendant crossing data]
+Let \(K\subseteq\mathbb R^2\), let \(\gamma\) be a polygonal arc, let
+\(\Gamma\) be a finite polygonal set with \(|\Gamma|=|\gamma|\), and let
+\(\alpha\) be a polygonal path in general position with \(\Gamma\).  Suppose
+every vertex of \(\gamma\) is listed as a point of \(\Gamma\), neither
+endpoint of \(\gamma\) lies on \(\alpha\), and
+\[
+  |\gamma|\cap K=\{\gamma.source\}\text{ with }\gamma.target\notin K,
+  \quad\text{or}\quad
+  |\gamma|\cap K=\{\gamma.target\}\text{ with }\gamma.source\notin K .
+\]
+Then, after possibly replacing \(\gamma\) by its reversal, there is a
+polygonal arc \(\delta\) with the same carrier and relative interior as
+\(\gamma\), whose vertices are still listed in \(\Gamma\), such that no vertex
+of \(\delta\) lies on \(\alpha\), the set
+\(|\alpha|\cap|\delta|\) is finite, neither endpoint of \(\delta\) lies on
+\(\alpha\), and
+\[
+  |\delta|\cap K=\{\delta.source\},\qquad \delta.target\notin K .
+\]
+\end{helper}
+\begin{proof}
+By \(\noderef{PolygonalPathInGeneralPosition}\), the intersection
+\(|\alpha|\cap|\Gamma|\) is finite, and every listed point of \(\Gamma\) is
+outside \(|\alpha|\).  Since \(|\Gamma|=|\gamma|\), this gives finiteness of
+\(|\alpha|\cap|\gamma|\).  Since every vertex of \(\gamma\) is listed in
+\(\Gamma\), no vertex of \(\gamma\) lies on \(\alpha\).
+
+If \(|\gamma|\cap K=\{\gamma.source\}\) and \(\gamma.target\notin K\), take
+\(\delta=\gamma\).  All asserted properties are exactly the hypotheses and
+the preceding general-position consequences.
+
+In the other case, take
+\(\delta=\noderef{PolygonalArcReverse}(\gamma)\).  That node states that the
+reversed arc has the same carrier and relative interior as \(\gamma\), and
+that its source and target are respectively \(\gamma.target\) and
+\(\gamma.source\).  Reversal only reverses the vertex list, so its vertices
+are the same listed points of \(\Gamma\), and the already proved
+general-position avoidance applies to them as well.  The finiteness of
+\(|\alpha|\cap|\delta|\) follows from \(|\delta|=|\gamma|=|\Gamma|\).  The
+assumptions that neither endpoint of \(\gamma\) lies on \(\alpha\) become the
+corresponding endpoint statements for \(\delta\), and the second alternative
+\(|\gamma|\cap K=\{\gamma.target\}\) with \(\gamma.source\notin K\) becomes
+\(|\delta|\cap K=\{\delta.source\}\) with \(\delta.target\notin K\).
+\end{proof}
