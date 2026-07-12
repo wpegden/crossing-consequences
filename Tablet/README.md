@@ -389,7 +389,7 @@
 | PolygonalPathRawStraightLineComplexExists | proof | Raw refinement of a polygonal path | open |
 | PolygonalPathSegment | proof | - | closed |
 | PolygonalPathStraightLineComplex | definition | Straight-line complex carried by a polygonal path | closed |
-| PolygonalPathStraightLineComplexOfRaw | proof | Cycle erasure packages a raw refinement | open |
+| PolygonalPathStraightLineComplexOfRaw | proof | Cycle erasure packages a raw refinement | closed |
 | PolygonalPathStraightLineComplexToArc | proof | A normalized path complex realizes a polygonal arc | closed |
 | PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | closed |
 | PolygonalReplacementBoundaryPointData | definition | - | closed |
@@ -528,4 +528,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 505/523 closed
+**Summary:** 506/523 closed

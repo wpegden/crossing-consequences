@@ -387,7 +387,7 @@
 | PolygonalPathRawStraightLineComplexExists | helper | proof | open | - | Raw refinement of a polygonal path | PolygonalPathRawStraightLineComplex |
 | PolygonalPathSegment | helper | proof | closed | - | - | PolygonalPath |
 | PolygonalPathStraightLineComplex | definition | definition | closed | - | Straight-line complex carried by a polygonal path | PolygonalPath |
-| PolygonalPathStraightLineComplexOfRaw | helper | proof | open | - | Cycle erasure packages a raw refinement | FiniteWalkCycleErasure, PolygonalPathRawStraightLineComplex, PolygonalPathStraightLineComplex |
+| PolygonalPathStraightLineComplexOfRaw | helper | proof | closed | - | Cycle erasure packages a raw refinement | FiniteWalkCycleErasure, PolygonalPathRawStraightLineComplex, PolygonalPathStraightLineComplex |
 | PolygonalPathStraightLineComplexToArc | helper | proof | closed | - | A normalized path complex realizes a polygonal arc | PolygonalArc, PolygonalPathStraightLineComplex |
 | PolygonalPathToPolygonalArc | lemma | proof | closed | - | Simple subarc of a polygonal path | FiniteWalkCycleErasure, PolygonalArc, PolygonalPath, PolygonalPathRawStraightLineComplexExists, PolygonalPathStraightLineComplexOfRaw, PolygonalPathStraightLineComplexToArc |
 | PolygonalReplacementBoundaryPointData | definition | definition | closed | - | - | PolygonalReplacementControlDiskData |
@@ -527,4 +527,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 523 nodes | **Closed:** 505 | **Open:** 18
+**Total:** 523 nodes | **Closed:** 506 | **Open:** 17
