@@ -388,6 +388,8 @@
 | PolygonalPathPairwiseCutVertexSetExists | proof | Finite pairwise cut vertices for a polygonal path | closed |
 | PolygonalPathRawStraightLineComplex | definition | - | closed |
 | PolygonalPathRawStraightLineComplexExists | proof | Raw refinement of a polygonal path | open |
+| PolygonalPathRetainedElementaryEdges | definition | - | closed |
+| PolygonalPathRetainedElementaryEdgesExists | proof | Retained elementary edge representatives | closed |
 | PolygonalPathSegment | proof | - | closed |
 | PolygonalPathSegmentSubdivisionDataExists | proof | One-segment subdivision by cut vertices | closed |
 | PolygonalPathStraightLineComplex | definition | Straight-line complex carried by a polygonal path | closed |
@@ -530,4 +532,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 508/525 closed
+**Summary:** 510/527 closed

@@ -1,0 +1,54 @@
+\begin{helper}[Retained elementary edge representatives]
+Let \(\gamma\) be a polygonal path and let \(V\) be a finite set containing
+every listed vertex of \(\gamma\).  Then there is a retained elementary edge
+datum for \((\gamma,V)\) in the sense of
+\(\noderef{PolygonalPathRetainedElementaryEdges}\).
+\end{helper}
+\begin{proof}
+For each listed segment \([v_i,v_{i+1}]\), do the following.  If the segment is
+degenerate, assign it the empty parameter list; it contributes no elementary
+edge.  If it is nondegenerate, apply
+\(\noderef{PolygonalPathSegmentSubdivisionDataExists}\) to \(\gamma\), the set
+\(V\), and the index \(i\).  This gives a finite sorted cut list \(L_i\) with
+all the required subdivision properties: the membership criterion for
+parameters, the endpoints \(0,1\), bounds in \([0,1]\), strict order for
+consecutive entries, absence of any \(V\)-cut point between consecutive
+entries, endpoint membership in \(V\), nondegeneracy, containment in the
+original segment and in \(|\gamma|\), no \(V\)-point in the open elementary
+subsegment, and coverage of the original segment.
+
+Let \(F\) be the finite set of all oriented elementary edges obtained from
+these lists, oriented in the direction of the original listed segment:
+\[
+  \bigl(\operatorname{lineMap}(v_i,v_{i+1};L_{i,k}),
+        \operatorname{lineMap}(v_i,v_{i+1};L_{i,k+1})\bigr).
+\]
+There are finitely many listed segments and finitely many consecutive pairs in
+each list, so \(F\) is finite.  Map \(F\) to unordered endpoint pairs by
+\[
+  (a,b)\longmapsto \{a,b\}\in\operatorname{Sym}^2(\mathbb R^2).
+\]
+The image \(Q\) is finite.  For each \(q\in Q\), choose one edge of \(F\) whose
+unordered endpoint pair is \(q\), and let \(E\) be the set of all chosen
+edges.
+
+By construction every retained edge belongs to \(F\).  Therefore the
+subdivision properties already obtained from
+\(\noderef{PolygonalPathSegmentSubdivisionDataExists}\) give its endpoint
+membership in \(V\), nondegeneracy, containment in its parent listed segment,
+and containment in \(|\gamma|\).  Also, every elementary edge of \(F\) has an
+unordered endpoint key \(q\in Q\), and the representative chosen for \(q\) has
+the same unordered endpoints.  Hence for an elementary subsegment with
+endpoints \(a,b\), the chosen representative is either \((a,b)\) or
+\((b,a)\), so at least one of those two orientations lies in \(E\).
+
+There is at most one retained edge with any fixed unordered endpoint pair,
+because \(E\) contains exactly one chosen representative for each key
+\(q\in Q\).  Since every elementary subsegment is nondegenerate, \((a,b)\) and
+\((b,a)\) are distinct oriented pairs but have the same unordered endpoint
+pair; the preceding uniqueness rules out retaining both.  Thus exactly one
+orientation of each elementary geometric subsegment is retained.  The same
+uniqueness statement is precisely the injectivity of the unordered-endpoint
+map on \(E\).  These are all the fields required by
+\(\noderef{PolygonalPathRetainedElementaryEdges}\).
+\end{proof}
