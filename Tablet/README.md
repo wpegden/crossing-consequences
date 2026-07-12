@@ -390,6 +390,7 @@
 | PolygonalPathRawStraightLineComplexExists | proof | Raw refinement of a polygonal path | open |
 | PolygonalPathRetainedElementaryEdgeNoCutOpen | proof | Retained elementary edges have no cut vertex in their interiors | closed |
 | PolygonalPathRetainedElementaryEdges | definition | - | closed |
+| PolygonalPathRetainedElementaryEdgesDistinctMeetAtCommonEndpoints | proof | - | closed |
 | PolygonalPathRetainedElementaryEdgesExists | proof | Retained elementary edge representatives | closed |
 | PolygonalPathSegment | proof | - | closed |
 | PolygonalPathSegmentSubdivisionDataExists | proof | One-segment subdivision by cut vertices | closed |
@@ -533,4 +534,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 511/528 closed
+**Summary:** 512/529 closed
