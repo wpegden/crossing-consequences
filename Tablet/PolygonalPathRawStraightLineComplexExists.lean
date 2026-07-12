@@ -3,6 +3,7 @@ import Tablet.PolygonalPathRawStraightLineComplex
 import Tablet.PolygonalPathRetainedElementaryEdgeNoCutOpen
 import Tablet.PolygonalPathRetainedElementaryEdgesExists
 import Tablet.PolygonalPathRetainedElementaryEdgesDistinctMeetAtCommonEndpoints
+import Tablet.PolygonalPathRetainedElementaryRawWalkExists
 
 open Classical
 noncomputable section
@@ -31,4 +32,53 @@ lemma PolygonalPathRawStraightLineComplexExists (γ : PolygonalPath) :
                   ({f.1, f.2} : Set (EuclideanSpace ℝ (Fin 2))) :=
     PolygonalPathRetainedElementaryEdgesDistinctMeetAtCommonEndpoints
       γ cutVertices hcut_finite_pair retainedEdgesData
-  sorry
+  rcases PolygonalPathRetainedElementaryRawWalkExists
+      γ cutVertices hcut_original retainedEdgesData with
+    ⟨rawWalk, hraw_head, hraw_last, hraw_len, hraw_mem, hraw_steps⟩
+  have hsource_vertex : γ.source ∈ γ.vertices := by
+    cases hverts : γ.vertices with
+    | nil => exact False.elim (γ.vertices_nonempty hverts)
+    | cons x xs =>
+        have hx : x = γ.source := by
+          simpa [hverts] using γ.source_eq_head
+        simp [hx]
+  have htarget_vertex : γ.target ∈ γ.vertices := by
+    have hlast : γ.vertices.getLast γ.vertices_nonempty = γ.target := by
+      simpa [List.getLast?_eq_getLast_of_ne_nil γ.vertices_nonempty] using
+        γ.target_eq_last
+    rw [← hlast]
+    exact List.getLast_mem γ.vertices_nonempty
+  refine ⟨
+    { vertices := cutVertices
+      edges := retainedEdgesData.retainedEdges
+      original_vertices_mem := hcut_original
+      source_mem := hcut_original γ.source hsource_vertex
+      target_mem := hcut_original γ.target htarget_vertex
+      edge_source_mem := ?_
+      edge_target_mem := ?_
+      edge_nondegenerate := ?_
+      edge_refines_path_segment := ?_
+      edge_subset_carrier := ?_
+      no_vertex_in_edge_interior := retained_no_cut_open
+      distinct_edges_meet_at_common_endpoints :=
+        retained_distinct_edges_meet_at_common_endpoints
+      rawWalk := rawWalk
+      rawWalk_head := hraw_head
+      rawWalk_last := hraw_last
+      rawWalk_length_ge_two := hraw_len
+      rawWalk_vertices_mem := hraw_mem
+      rawWalk_steps := hraw_steps }⟩
+  · intro e he
+    exact (retainedEdgesData.retained_edge_data e he).1
+  · intro e he
+    exact (retainedEdgesData.retained_edge_data e he).2.1
+  · intro e he
+    exact (retainedEdgesData.retained_edge_data e he).2.2.1
+  · intro e he
+    rcases (retainedEdgesData.retained_edge_data e he).2.2.2 with
+      ⟨i, _hseg, _k, _hk, _horient, hsub, _hcarrier⟩
+    exact ⟨i.1, by omega, hsub⟩
+  · intro e he
+    rcases (retainedEdgesData.retained_edge_data e he).2.2.2 with
+      ⟨_i, _hseg, _k, _hk, _horient, _hsub, hcarrier⟩
+    exact hcarrier

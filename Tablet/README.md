@@ -387,11 +387,12 @@
 | PolygonalPathOriginalSegmentGap | proof | Safe gap subpath on an original segment | closed |
 | PolygonalPathPairwiseCutVertexSetExists | proof | Finite pairwise cut vertices for a polygonal path | closed |
 | PolygonalPathRawStraightLineComplex | definition | - | closed |
-| PolygonalPathRawStraightLineComplexExists | proof | Raw refinement of a polygonal path | open |
+| PolygonalPathRawStraightLineComplexExists | proof | Raw refinement of a polygonal path | closed |
 | PolygonalPathRetainedElementaryEdgeNoCutOpen | proof | Retained elementary edges have no cut vertex in their interiors | closed |
 | PolygonalPathRetainedElementaryEdges | definition | - | closed |
 | PolygonalPathRetainedElementaryEdgesDistinctMeetAtCommonEndpoints | proof | - | closed |
 | PolygonalPathRetainedElementaryEdgesExists | proof | Retained elementary edge representatives | closed |
+| PolygonalPathRetainedElementaryRawWalkExists | proof | Raw walk through retained elementary edges | closed |
 | PolygonalPathSegment | proof | - | closed |
 | PolygonalPathSegmentSubdivisionDataExists | proof | One-segment subdivision by cut vertices | closed |
 | PolygonalPathStraightLineComplex | definition | Straight-line complex carried by a polygonal path | closed |
@@ -534,4 +535,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 512/529 closed
+**Summary:** 514/530 closed
