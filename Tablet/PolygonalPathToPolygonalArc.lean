@@ -1,6 +1,7 @@
 import Tablet.FiniteWalkCycleErasure
 import Tablet.PolygonalArc
 import Tablet.PolygonalPath
+import Tablet.PolygonalPathStraightLineComplexToArc
 
 open Classical
 noncomputable section

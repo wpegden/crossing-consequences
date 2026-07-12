@@ -386,6 +386,8 @@
 | PolygonalPathOrderedFirstHitPrefix | proof | - | closed |
 | PolygonalPathOriginalSegmentGap | proof | Safe gap subpath on an original segment | closed |
 | PolygonalPathSegment | proof | - | closed |
+| PolygonalPathStraightLineComplex | definition | Straight-line complex carried by a polygonal path | closed |
+| PolygonalPathStraightLineComplexToArc | proof | A normalized path complex realizes a polygonal arc | closed |
 | PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | open |
 | PolygonalReplacementBoundaryPointData | definition | - | closed |
 | PolygonalReplacementBoundaryPointDataExists | proof | Finite control-boundary points on the original arcs | closed |
@@ -523,4 +525,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 501/518 closed
+**Summary:** 503/520 closed

@@ -1,0 +1,24 @@
+\begin{definition}[Straight-line complex carried by a polygonal path]
+Let \(\gamma\) be a polygonal path in the sense of
+\(\noderef{PolygonalPath}\).  A
+\(\mathrm{PolygonalPathStraightLineComplex}(\gamma)\) is the following
+normalized finite straight-line complex carried by \(|\gamma|\).
+
+It consists of a finite vertex set \(V\subset\mathbb R^2\), a finite directed
+edge set \(E\subset V\times V\), and a finite list
+\[
+  z_0,z_1,\ldots,z_m
+\]
+of vertices.  The source and target \(s(\gamma)\) and \(t(\gamma)\) belong to
+\(V\).  Each edge \(e=(a,b)\in E\) has \(a,b\in V\), is nondegenerate, and its
+closed segment \([a,b]\) is contained in \(|\gamma|\).  No vertex of \(V\) lies
+in the relative interior of any edge segment.  Distinct directed edges meet
+only at common endpoints: for \(e=(a,b)\ne f=(c,d)\) in \(E\),
+\[
+  [a,b]\cap[c,d]=\{a,b\}\cap\{c,d\}.
+\]
+Finally, the list \(z_0,\ldots,z_m\) is a cycle-erased walk through the
+complex: it has no repeated vertices, begins at \(s(\gamma)\), ends at
+\(t(\gamma)\), has length at least two, every \(z_i\) lies in \(V\), and every
+successive directed edge \((z_i,z_{i+1})\) belongs to \(E\).
+\end{definition}
