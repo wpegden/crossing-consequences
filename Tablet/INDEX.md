@@ -186,7 +186,7 @@
 | GeometricArcDrawingEdgeParametrization | helper | proof | closed | - | Uniform edge parametrization | GeometricArcDrawing |
 | InducedSubdrawingBridge | lemma | proof | closed | - | Induced vertex subdrawings | OrdinaryPolygonalDrawing |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
-| IsolatedBranchComponentBypass | lemma | proof | open | - | Same-component isolated-branch bypass | ComplementComponent, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalPath, PolygonallyPathConnected |
+| IsolatedBranchComponentBypass | lemma | proof | closed | - | Same-component isolated-branch bypass | ComplementComponent, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalPath, PolygonalPathToPolygonalArc, PolygonallyPathConnected |
 | JordanComponentFrontiers | lemma | proof | open | - | - | ComplementComponent, JordanLocalSideData, SimpleClosedPolygonalCurveComplementOpen |
 | JordanExteriorLocalSideUnbounded | lemma | proof | open | - | - | JordanLocalSideData |
 | JordanGenericRayReachesLocalSide | lemma | proof | open | - | - | FinitePolygonalSet, JordanExteriorLocalSideUnbounded, JordanLocalSideData, PolygonalArc, PolygonalSideStrips, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
@@ -534,4 +534,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 530 nodes | **Closed:** 514 | **Open:** 16
+**Total:** 530 nodes | **Closed:** 515 | **Open:** 15
