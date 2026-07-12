@@ -385,10 +385,13 @@
 | PolygonalPathMultiplicityCyclicPresentation | proof | - | closed |
 | PolygonalPathOrderedFirstHitPrefix | proof | - | closed |
 | PolygonalPathOriginalSegmentGap | proof | Safe gap subpath on an original segment | closed |
+| PolygonalPathRawStraightLineComplex | definition | - | closed |
+| PolygonalPathRawStraightLineComplexExists | proof | Raw refinement of a polygonal path | open |
 | PolygonalPathSegment | proof | - | closed |
 | PolygonalPathStraightLineComplex | definition | Straight-line complex carried by a polygonal path | closed |
+| PolygonalPathStraightLineComplexOfRaw | proof | Cycle erasure packages a raw refinement | open |
 | PolygonalPathStraightLineComplexToArc | proof | A normalized path complex realizes a polygonal arc | closed |
-| PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | open |
+| PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | closed |
 | PolygonalReplacementBoundaryPointData | definition | - | closed |
 | PolygonalReplacementBoundaryPointDataExists | proof | Finite control-boundary points on the original arcs | closed |
 | PolygonalReplacementBoundaryPointParametersExist | proof | Boundary points have unique owner-edge parameters | closed |
@@ -525,4 +528,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 503/520 closed
+**Summary:** 505/523 closed

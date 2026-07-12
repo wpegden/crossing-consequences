@@ -1,0 +1,105 @@
+\begin{helper}[Raw refinement of a polygonal path]
+Every polygonal path \(\gamma\), in the sense of \(\noderef{PolygonalPath}\),
+admits a raw straight-line refinement in the sense of
+\(\noderef{PolygonalPathRawStraightLineComplex}\).
+\end{helper}
+\begin{proof}
+Write the listed vertices of \(\gamma\) as
+\[
+  v_0,v_1,\ldots,v_n,
+\]
+with \(v_0=s(\gamma)\) and \(v_n=t(\gamma)\).  For each \(i<n\), put
+\(\sigma_i=[v_i,v_{i+1}]\).  If \(\sigma_i\) is degenerate, it contributes no
+edge, but its endpoint is still one of the original vertices.
+
+For every nondegenerate original segment \(\sigma_i=[a,b]\), parameterize it
+by
+\[
+  \phi_i(t)=(1-t)a+tb,\qquad 0\le t\le 1 .
+\]
+For two nondegenerate segments \(\sigma_i,\sigma_j\), compare their supporting
+affine lines.  If the direction vectors are not parallel, the equation
+\(\phi_i(t)=\phi_j(u)\) is a nonsingular \(2\times2\) linear system in
+\((t,u)\), so there is at most one intersection point, and it is kept exactly
+when the solution has \(t,u\in[0,1]\).  If the supporting lines are parallel
+and distinct, the intersection is empty.  If the supporting lines coincide,
+use the affine coordinate \(t\) on \(\sigma_i\).  The second segment then
+corresponds to a compact interval of \(t\)-values, so
+\(\sigma_i\cap\sigma_j\) is the intersection of two compact intervals in
+\(\mathbb R\): it is empty, a singleton endpoint, or a compact interval.  In
+the last case its two endpoints are well-defined points of both segments.
+
+Define a finite set \(V\) by including all original vertices \(v_i\), every
+singleton intersection point \(\sigma_i\cap\sigma_j\), and, whenever the
+intersection is a nondegenerate compact segment, the two endpoints of that
+overlap.  Degenerate original segments add only their endpoint, already among
+the original vertices.  There are only finitely many pairs \((i,j)\), and
+each pair contributes at most two new points, so \(V\) is finite.  The source
+and target are original vertices, hence lie in \(V\).
+
+Now fix a nondegenerate original segment \(\sigma_i\).  The set
+\(V\cap\sigma_i\) is finite and contains both endpoints \(v_i,v_{i+1}\).
+Transport it by the affine coordinate \(t\) above and sort the resulting
+finite subset of \([0,1]\) increasingly:
+\[
+  0=t_0<t_1<\cdots<t_r=1 .
+\]
+Replace \(\sigma_i\) by the nondegenerate closed subsegments
+\([\phi_i(t_k),\phi_i(t_{k+1})]\).  These subsegments cover \(\sigma_i\):
+given \(x=\phi_i(t)\in\sigma_i\), either \(t=t_r\), or there is a unique
+\(k<r\) with \(t_k\le t\le t_{k+1}\).  Every such subsegment is contained in
+\(\sigma_i\), hence in \(|\gamma|\) by the carrier equality in
+\(\noderef{PolygonalPath}\).  After doing this for every \(i\), identify
+duplicate geometric subsegments: if two constructed subsegments have the same
+two endpoints, keep just one of the two possible orientations.  Let \(E\) be
+the resulting finite set of oriented edges.  By construction each edge is
+nondegenerate, has endpoints in \(V\), refines an original listed segment,
+and is contained in \(|\gamma|\).
+
+No vertex of \(V\) lies in the relative interior of an edge.  Indeed, each
+edge was chosen between consecutive points of \(V\cap\sigma_i\) on some
+original segment \(\sigma_i\).  If a vertex of \(V\) lay strictly between its
+endpoints on that segment, then those endpoints would not have been
+consecutive in the ordered list.
+
+Distinct edges meet only at common endpoints.  Let \(e\) and \(f\) be retained
+edges, coming respectively from consecutive coordinate intervals
+\([t_k,t_{k+1}]\) on \(\sigma_i\) and \([u_\ell,u_{\ell+1}]\) on
+\(\sigma_j\).  Suppose first that a point \(p\) lies in the relative interior
+of both edge segments.  Then \(p\in\sigma_i\cap\sigma_j\).  In the
+nonparallel case this intersection is a singleton; that singleton was put in
+\(V\), so it would be an interior point of \(e\), contradicting the
+consecutiveness of the endpoints of \(e\) in \(V\cap\sigma_i\).  In the
+parallel-distinct case there is no intersection.  In the collinear case, use
+one affine coordinate on the common line.  The overlap
+\(\sigma_i\cap\sigma_j\) is a compact interval whose endpoints belong to
+\(V\).  Inside this overlap the two ordered cut sets agree: a point of \(V\)
+lying in the overlap lies on both original segments, so it belongs to both
+\(V\cap\sigma_i\) and \(V\cap\sigma_j\).  Therefore two consecutive
+subintervals from the two subdivisions whose interiors overlap must have the
+same two endpoints in the common coordinate.  The two edge segments are the
+same geometric subsegment, and the duplicate-identification step would have
+kept only one oriented representative.  Thus distinct retained edges cannot
+share a relative-interior point.
+
+It remains to exclude endpoint-interior intersections.  If an endpoint of
+one retained edge lay in the relative interior of another retained edge, that
+endpoint is a point of \(V\), contradicting the no-vertex-in-edge-interior
+property already proved.  Hence an intersection point of two distinct edge
+segments can only be an endpoint of each.  This is exactly the equality
+between their closed-segment intersection and the intersection of their two
+endpoint sets.
+
+Finally form the walk \(W\).  Traverse the original vertex list from
+\(v_0\) to \(v_n\).  On each nondegenerate segment \(\sigma_i\), insert the
+ordered subdivision points of \(V\cap\sigma_i\), moving from \(v_i\) to
+\(v_{i+1}\), and traverse the consecutive elementary subsegments.  On a
+degenerate segment, add no edge and simply remain at the same point; then
+delete stationary repetitions.  The resulting list begins at \(s(\gamma)\)
+and ends at \(t(\gamma)\).  Each listed point lies in \(V\), and each
+nonstationary consecutive pair is one of the retained elementary edges, in
+the retained orientation or the reverse orientation.  If
+\(s(\gamma)\ne t(\gamma)\), the first and last entries of \(W\) are distinct,
+so the list has at least two entries.  Therefore \(V,E,W\) satisfy every
+field required by \(\noderef{PolygonalPathRawStraightLineComplex}\).
+\end{proof}

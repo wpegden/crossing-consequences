@@ -383,10 +383,13 @@
 | PolygonalPathMultiplicityCyclicPresentation | lemma | proof | closed | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity |
 | PolygonalPathOrderedFirstHitPrefix | helper | proof | closed | - | - | PolygonalPath, StraightSegmentFirstHitPrefix |
 | PolygonalPathOriginalSegmentGap | lemma | proof | closed | - | Safe gap subpath on an original segment | PolygonalPathSegment |
+| PolygonalPathRawStraightLineComplex | definition | definition | closed | - | - | PolygonalPath |
+| PolygonalPathRawStraightLineComplexExists | helper | proof | open | - | Raw refinement of a polygonal path | PolygonalPathRawStraightLineComplex |
 | PolygonalPathSegment | helper | proof | closed | - | - | PolygonalPath |
 | PolygonalPathStraightLineComplex | definition | definition | closed | - | Straight-line complex carried by a polygonal path | PolygonalPath |
+| PolygonalPathStraightLineComplexOfRaw | helper | proof | open | - | Cycle erasure packages a raw refinement | FiniteWalkCycleErasure, PolygonalPathRawStraightLineComplex, PolygonalPathStraightLineComplex |
 | PolygonalPathStraightLineComplexToArc | helper | proof | closed | - | A normalized path complex realizes a polygonal arc | PolygonalArc, PolygonalPathStraightLineComplex |
-| PolygonalPathToPolygonalArc | lemma | proof | open | - | Simple subarc of a polygonal path | FiniteWalkCycleErasure, PolygonalArc, PolygonalPath, PolygonalPathStraightLineComplexToArc |
+| PolygonalPathToPolygonalArc | lemma | proof | closed | - | Simple subarc of a polygonal path | FiniteWalkCycleErasure, PolygonalArc, PolygonalPath, PolygonalPathRawStraightLineComplexExists, PolygonalPathStraightLineComplexOfRaw, PolygonalPathStraightLineComplexToArc |
 | PolygonalReplacementBoundaryPointData | definition | definition | closed | - | - | PolygonalReplacementControlDiskData |
 | PolygonalReplacementBoundaryPointDataExists | helper | proof | closed | - | Finite control-boundary points on the original arcs | PolygonalReplacementBoundaryPointData |
 | PolygonalReplacementBoundaryPointParametersExist | helper | proof | closed | - | Boundary points have unique owner-edge parameters | GeometricArcDrawingEdgeParametrization, PolygonalReplacementBoundaryPointData |
@@ -524,4 +527,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 520 nodes | **Closed:** 503 | **Open:** 17
+**Total:** 523 nodes | **Closed:** 505 | **Open:** 18
