@@ -385,7 +385,8 @@
 | PolygonalPathOriginalSegmentGap | lemma | proof | closed | - | Safe gap subpath on an original segment | PolygonalPathSegment |
 | PolygonalPathPairwiseCutVertexSetExists | helper | proof | closed | - | Finite pairwise cut vertices for a polygonal path | PolygonalPath |
 | PolygonalPathRawStraightLineComplex | definition | definition | closed | - | - | PolygonalPath |
-| PolygonalPathRawStraightLineComplexExists | helper | proof | open | - | Raw refinement of a polygonal path | PolygonalPathPairwiseCutVertexSetExists, PolygonalPathRawStraightLineComplex, PolygonalPathRetainedElementaryEdgesExists |
+| PolygonalPathRawStraightLineComplexExists | helper | proof | open | - | Raw refinement of a polygonal path | PolygonalPathPairwiseCutVertexSetExists, PolygonalPathRawStraightLineComplex, PolygonalPathRetainedElementaryEdgeNoCutOpen, PolygonalPathRetainedElementaryEdgesExists |
+| PolygonalPathRetainedElementaryEdgeNoCutOpen | helper | proof | closed | - | Retained elementary edges have no cut vertex in their interiors | PolygonalPathRetainedElementaryEdges |
 | PolygonalPathRetainedElementaryEdges | definition | definition | closed | - | - | PolygonalPath |
 | PolygonalPathRetainedElementaryEdgesExists | helper | proof | closed | - | Retained elementary edge representatives | PolygonalPathRetainedElementaryEdges, PolygonalPathSegmentSubdivisionDataExists |
 | PolygonalPathSegment | helper | proof | closed | - | - | PolygonalPath |
@@ -531,4 +532,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 527 nodes | **Closed:** 510 | **Open:** 17
+**Total:** 528 nodes | **Closed:** 511 | **Open:** 17
