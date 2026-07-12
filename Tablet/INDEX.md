@@ -385,8 +385,9 @@
 | PolygonalPathOriginalSegmentGap | lemma | proof | closed | - | Safe gap subpath on an original segment | PolygonalPathSegment |
 | PolygonalPathPairwiseCutVertexSetExists | helper | proof | closed | - | Finite pairwise cut vertices for a polygonal path | PolygonalPath |
 | PolygonalPathRawStraightLineComplex | definition | definition | closed | - | - | PolygonalPath |
-| PolygonalPathRawStraightLineComplexExists | helper | proof | open | - | Raw refinement of a polygonal path | PolygonalPathPairwiseCutVertexSetExists, PolygonalPathRawStraightLineComplex |
+| PolygonalPathRawStraightLineComplexExists | helper | proof | open | - | Raw refinement of a polygonal path | PolygonalPathPairwiseCutVertexSetExists, PolygonalPathRawStraightLineComplex, PolygonalPathSegmentSubdivisionDataExists |
 | PolygonalPathSegment | helper | proof | closed | - | - | PolygonalPath |
+| PolygonalPathSegmentSubdivisionDataExists | helper | proof | closed | - | One-segment subdivision by cut vertices | FiniteElementarySegmentCutParameterList, FiniteSortedRealCutListCoversUnitInterval, PolygonalPath |
 | PolygonalPathStraightLineComplex | definition | definition | closed | - | Straight-line complex carried by a polygonal path | PolygonalPath |
 | PolygonalPathStraightLineComplexOfRaw | helper | proof | closed | - | Cycle erasure packages a raw refinement | FiniteWalkCycleErasure, PolygonalPathRawStraightLineComplex, PolygonalPathStraightLineComplex |
 | PolygonalPathStraightLineComplexToArc | helper | proof | closed | - | A normalized path complex realizes a polygonal arc | PolygonalArc, PolygonalPathStraightLineComplex |
@@ -528,4 +529,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 524 nodes | **Closed:** 507 | **Open:** 17
+**Total:** 525 nodes | **Closed:** 508 | **Open:** 17

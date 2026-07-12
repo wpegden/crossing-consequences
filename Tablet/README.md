@@ -389,6 +389,7 @@
 | PolygonalPathRawStraightLineComplex | definition | - | closed |
 | PolygonalPathRawStraightLineComplexExists | proof | Raw refinement of a polygonal path | open |
 | PolygonalPathSegment | proof | - | closed |
+| PolygonalPathSegmentSubdivisionDataExists | proof | One-segment subdivision by cut vertices | closed |
 | PolygonalPathStraightLineComplex | definition | Straight-line complex carried by a polygonal path | closed |
 | PolygonalPathStraightLineComplexOfRaw | proof | Cycle erasure packages a raw refinement | closed |
 | PolygonalPathStraightLineComplexToArc | proof | A normalized path complex realizes a polygonal arc | closed |
@@ -529,4 +530,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 507/524 closed
+**Summary:** 508/525 closed

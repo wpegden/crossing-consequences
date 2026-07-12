@@ -1,0 +1,87 @@
+\begin{helper}[One-segment subdivision by cut vertices]
+Let \(\gamma\) be a polygonal path, and let \(V\) be a finite set of points
+which contains every listed vertex of \(\gamma\).  Fix an index \(i\) with
+\(i+1<|\gamma.vertices|\), and write
+\[
+  A=\gamma.vertices_i,\qquad B=\gamma.vertices_{i+1}.
+\]
+Assume \(A\ne B\).  Then there is a finite list \(L\) of real parameters with
+no repetitions such that \(L\) is strictly increasing,
+\[
+  t\in L
+  \quad\Longleftrightarrow\quad
+  t=0\ \text{or}\ t=1\ \text{or}\
+  \bigl(0\le t\le 1\ \text{and}\ \operatorname{lineMap}(A,B;t)\in V\bigr),
+\]
+\[
+  0,1\in L,\qquad t\in L\Rightarrow 0\le t\le 1,
+\]
+and for consecutive entries \(L_k,L_{k+1}\) one has \(L_k<L_{k+1}\) and no
+parameter \(t\in[0,1]\) with \(\operatorname{lineMap}(A,B;t)\in V\) satisfies
+\[
+  L_k<t<L_{k+1}.
+\]
+Moreover, for every consecutive pair \(L_k,L_{k+1}\), the subsegment
+\[
+  [\operatorname{lineMap}(A,B;L_k),
+    \operatorname{lineMap}(A,B;L_{k+1})]
+\]
+has both endpoints in \(V\), is nondegenerate, is contained in the original
+segment \([A,B]\) and in \(\gamma.carrier\), and has no point of \(V\) in its
+relative interior.  The union of all these consecutive subsegments covers the
+whole original segment \([A,B]\).
+\end{helper}
+\begin{proof}
+Apply \(\noderef{FiniteElementarySegmentCutParameterList}\) to the distinct
+points \(A,B\) and to the finite set \(V\).  This gives a finite list \(L\)
+with no repetitions, strict increasing order, the displayed membership
+criterion, endpoint membership \(0,1\in L\), bounds \(0\le t\le1\) for each
+listed parameter, strict inequalities for consecutive entries, and the
+absence of a listed cut parameter strictly between consecutive entries.
+
+The endpoints of every consecutive subsegment are in \(V\).  Indeed, if
+\(u\in L\), then either \(u=0\), \(u=1\), or
+\(\operatorname{lineMap}(A,B;u)\in V\) by the membership criterion.  In the
+first two cases \(\operatorname{lineMap}(A,B;u)\) is \(A\) or \(B\), and
+these are listed vertices of \(\gamma\), hence lie in \(V\) by hypothesis.
+
+For consecutive entries \(u=L_k\) and \(w=L_{k+1}\), strict increase gives
+\(u<w\).  Since the affine parametrization of a nondegenerate segment is
+injective, the two endpoint points
+\(\operatorname{lineMap}(A,B;u)\) and \(\operatorname{lineMap}(A,B;w)\) are
+distinct.  Both parameters lie in \([0,1]\), so both endpoints lie on
+\([A,B]\).  Convexity of the segment \([A,B]\) then implies that the whole
+subsegment between them is contained in \([A,B]\).  Because this original
+listed segment is one of the segments appearing in the carrier identity from
+\(\noderef{PolygonalPath}\), the subsegment is also contained in
+\(\gamma.carrier\).
+
+Now let \(v\in V\), and suppose that \(v\) lies in the open subsegment between
+\(\operatorname{lineMap}(A,B;u)\) and \(\operatorname{lineMap}(A,B;w)\).
+Then for some \(0<\theta<1\),
+\[
+  v=
+  \operatorname{lineMap}\bigl(\operatorname{lineMap}(A,B;u),
+    \operatorname{lineMap}(A,B;w);\theta\bigr).
+\]
+Set \(t=(1-\theta)u+\theta w\).  Affine-line calculus gives
+\[
+  \operatorname{lineMap}(A,B;t)=v.
+\]
+Since \(u,w\in[0,1]\) and \(0<\theta<1\), also \(t\in[0,1]\); and since
+\(u<w\), one has \(u<t<w\).  Thus \(t\) is a cut parameter associated to the
+point \(v\in V\) lying strictly between the consecutive entries \(u,w\),
+contradicting the gap property supplied by
+\(\noderef{FiniteElementarySegmentCutParameterList}\).  Hence no point of
+\(V\) lies in the relative interior of any consecutive subsegment.
+
+Finally take any point \(x\in[A,B]\).  Write
+\(x=\operatorname{lineMap}(A,B;t)\) with \(t\in[0,1]\).  The list \(L\) is
+strictly increasing, contains \(0\) and \(1\), and all of its entries lie in
+\([0,1]\).  Therefore \(\noderef{FiniteSortedRealCutListCoversUnitInterval}\)
+gives a consecutive pair \(L_k,L_{k+1}\) with
+\(t\in[L_k,L_{k+1}]\).  Applying the affine map
+\(\operatorname{lineMap}(A,B;\cdot)\), the point \(x\) lies in the
+corresponding consecutive subsegment.  Thus those subsegments cover
+\([A,B]\).
+\end{proof}
