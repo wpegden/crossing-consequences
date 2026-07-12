@@ -181,6 +181,7 @@
 | FiniteStraightLineComplexCarrierCompact | proof | - | closed |
 | FiniteStraightLineComplexComplementComponents | proof | - | closed |
 | FiniteStraightLineComplexOneEdgeComplementComponents | proof | - | closed |
+| FiniteWalkCycleErasure | proof | Cycle erasure for a finite graph walk | closed |
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
 | GeometricArcDrawing | definition | - | closed |
@@ -522,4 +523,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 500/517 closed
+**Summary:** 501/518 closed

@@ -179,6 +179,7 @@
 | FiniteStraightLineComplexCarrierCompact | lemma | proof | closed | - | - | Preamble |
 | FiniteStraightLineComplexComplementComponents | helper | proof | closed | - | - | FinitePointComplementBaseCase |
 | FiniteStraightLineComplexOneEdgeComplementComponents | helper | proof | closed | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ComplementComponentsFiniteHitFamily, ConnectedSubsetContainedInUniqueComplementComponent, FiniteConnectedIntersectionGrouping, FiniteStraightLineComplexCarrierCompact, OneEdgeEndpointNonincidentFeatureSeparation, OneEdgeEndpointRadiusRefinement, OneEdgeEndpointSectorComplementPackage, OneEdgeGroupedLocalPieceHit, OneEdgeMiddleOpenSegmentNeighborhood, OneEdgeMiddleParametersFromEndpointRadii, OneEdgeMiddleRectangleEndpointBallOverlaps, OneEdgeMiddleRectangleSidePieces, OneEdgeOldComponentBookkeeping, OneEdgeRawLocalFiniteCover, OpenConnectedComponentPolygonallyConnected, PolygonalPathOrderedFirstHitPrefix, PositiveSeparation |
+| FiniteWalkCycleErasure | helper | proof | closed | - | Cycle erasure for a finite graph walk | Preamble |
 | GeometricArcCarrierCompact | helper | proof | closed | - | Compact nonempty geometric edge carriers | GeometricArcDrawing |
 | GeometricArcCarrierEndpointOrInterior | helper | proof | closed | - | Carrier points are endpoints or relative-interior points | GeometricArcDrawing |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
@@ -383,7 +384,7 @@
 | PolygonalPathOrderedFirstHitPrefix | helper | proof | closed | - | - | PolygonalPath, StraightSegmentFirstHitPrefix |
 | PolygonalPathOriginalSegmentGap | lemma | proof | closed | - | Safe gap subpath on an original segment | PolygonalPathSegment |
 | PolygonalPathSegment | helper | proof | closed | - | - | PolygonalPath |
-| PolygonalPathToPolygonalArc | lemma | proof | open | - | Simple subarc of a polygonal path | PolygonalArc, PolygonalPath |
+| PolygonalPathToPolygonalArc | lemma | proof | open | - | Simple subarc of a polygonal path | FiniteWalkCycleErasure, PolygonalArc, PolygonalPath |
 | PolygonalReplacementBoundaryPointData | definition | definition | closed | - | - | PolygonalReplacementControlDiskData |
 | PolygonalReplacementBoundaryPointDataExists | helper | proof | closed | - | Finite control-boundary points on the original arcs | PolygonalReplacementBoundaryPointData |
 | PolygonalReplacementBoundaryPointParametersExist | helper | proof | closed | - | Boundary points have unique owner-edge parameters | GeometricArcDrawingEdgeParametrization, PolygonalReplacementBoundaryPointData |
@@ -521,4 +522,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 517 nodes | **Closed:** 500 | **Open:** 17
+**Total:** 518 nodes | **Closed:** 501 | **Open:** 17

@@ -1,3 +1,4 @@
+import Tablet.FiniteWalkCycleErasure
 import Tablet.PolygonalArc
 import Tablet.PolygonalPath
 
