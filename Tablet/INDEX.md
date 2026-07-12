@@ -25,7 +25,7 @@
 | ArcCrossingTailSourcePrefixData | helper | proof | closed | - | Source-prefix avoidance data for the ordered tail | ArcCrossingOldPrefixDisjointTail, PolygonalArcCarrierCompact, PolygonalArcEndpointIsolationExists, PositiveSeparation |
 | ArcCrossingTerminalSlitDiskData | helper | proof | closed | - | Terminal slit disk for a bypass tail | ArcCrossingEarlierPrefix, PlanarSlitDiskEndpointConesAvoidRay, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcTargetEndpointRayCover, PolygonalArcTerminalEndpointLeftCone |
 | BigonCorridorChargeCardBound | helper | proof | closed | - | Injective charge bound for a bigon corridor | Preamble |
-| BigonCorridorSideCopy | lemma | proof | open | - | Finite-corridor side copy for a bigon | BigonCorridorChargeCardBound, FinitePolygonalSet, PolygonalArc |
+| BigonCorridorSideCopy | lemma | proof | open | - | Finite-corridor side copy for a bigon | BigonCorridorChargeCardBound, FinitePolygonalSet, PolygonalArc, PolygonalArcEndpointGluedSegmentCertificates, PolygonalArcFromEndpointGluedPieces |
 | BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | BigonCorridorSideCopy, EndpointSidePrefixAttachment, EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, TerminalSectorAccess |
 | CircleLineNoThreePoints | lemma | proof | closed | - | A line contains at most two points of one circle | Preamble |
 | CircularArcEndpointSphereBranch | helper | proof | closed | - | Endpoint sphere cuts of an injective circular arc | Preamble |
