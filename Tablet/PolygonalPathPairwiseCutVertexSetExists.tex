@@ -1,0 +1,39 @@
+\begin{helper}[Finite pairwise cut vertices for a polygonal path]
+Let \(\gamma\) be a polygonal path, with finite listed vertex sequence
+\(v_0,\ldots,v_n\).  There is a finite set \(V\subset\mathbb R^2\) such that:
+
+\[
+  v_k\in V\quad\text{for every listed vertex }v_k,
+\]
+and, for every pair of listed closed segments
+\([v_i,v_{i+1}]\) and \([v_j,v_{j+1}]\), the following two alternatives are
+recorded.  If their closed intersection is finite, then every point of that
+intersection belongs to \(V\).  If their closed intersection is not finite,
+then the four listed endpoints
+\[
+  v_i,\ v_{i+1},\ v_j,\ v_{j+1}
+\]
+belong to \(V\).
+\end{helper}
+\begin{proof}
+There are only finitely many listed consecutive segments of \(\gamma\).  For
+each ordered pair of such segments \(\sigma,\tau\), look at the closed
+intersection \(\sigma\cap\tau\).  If this intersection is finite, put every
+point of \(\sigma\cap\tau\) into the pair contribution.  This is a finite
+contribution by the assumption in that case.  If the intersection is not
+finite, put instead the four endpoints of \(\sigma\) and \(\tau\) into the
+pair contribution; this is again finite.
+
+Define \(V\) to be the union of the finite set of all listed vertices of
+\(\gamma\) with all pair contributions over all ordered pairs of listed
+segments.  A finite union of finite sets is finite, because there are finitely
+many listed segments and hence finitely many ordered pairs.
+
+Every listed vertex belongs to \(V\) by the first part of the union.  Now fix
+two listed segments.  If their intersection is finite, then the corresponding
+pair contribution was defined to be precisely that finite intersection, so
+every point of the intersection belongs to \(V\).  If their intersection is
+not finite, then the corresponding pair contribution contains the four
+endpoints of the two segments, so those four endpoints belong to \(V\).  These
+are exactly the asserted properties.
+\end{proof}

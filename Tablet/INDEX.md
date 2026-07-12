@@ -383,8 +383,9 @@
 | PolygonalPathMultiplicityCyclicPresentation | lemma | proof | closed | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity |
 | PolygonalPathOrderedFirstHitPrefix | helper | proof | closed | - | - | PolygonalPath, StraightSegmentFirstHitPrefix |
 | PolygonalPathOriginalSegmentGap | lemma | proof | closed | - | Safe gap subpath on an original segment | PolygonalPathSegment |
+| PolygonalPathPairwiseCutVertexSetExists | helper | proof | closed | - | Finite pairwise cut vertices for a polygonal path | PolygonalPath |
 | PolygonalPathRawStraightLineComplex | definition | definition | closed | - | - | PolygonalPath |
-| PolygonalPathRawStraightLineComplexExists | helper | proof | open | - | Raw refinement of a polygonal path | PolygonalPathRawStraightLineComplex |
+| PolygonalPathRawStraightLineComplexExists | helper | proof | open | - | Raw refinement of a polygonal path | PolygonalPathPairwiseCutVertexSetExists, PolygonalPathRawStraightLineComplex |
 | PolygonalPathSegment | helper | proof | closed | - | - | PolygonalPath |
 | PolygonalPathStraightLineComplex | definition | definition | closed | - | Straight-line complex carried by a polygonal path | PolygonalPath |
 | PolygonalPathStraightLineComplexOfRaw | helper | proof | closed | - | Cycle erasure packages a raw refinement | FiniteWalkCycleErasure, PolygonalPathRawStraightLineComplex, PolygonalPathStraightLineComplex |
@@ -527,4 +528,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 523 nodes | **Closed:** 506 | **Open:** 17
+**Total:** 524 nodes | **Closed:** 507 | **Open:** 17

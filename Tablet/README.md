@@ -385,6 +385,7 @@
 | PolygonalPathMultiplicityCyclicPresentation | proof | - | closed |
 | PolygonalPathOrderedFirstHitPrefix | proof | - | closed |
 | PolygonalPathOriginalSegmentGap | proof | Safe gap subpath on an original segment | closed |
+| PolygonalPathPairwiseCutVertexSetExists | proof | Finite pairwise cut vertices for a polygonal path | closed |
 | PolygonalPathRawStraightLineComplex | definition | - | closed |
 | PolygonalPathRawStraightLineComplexExists | proof | Raw refinement of a polygonal path | open |
 | PolygonalPathSegment | proof | - | closed |
@@ -528,4 +529,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 506/523 closed
+**Summary:** 507/524 closed
