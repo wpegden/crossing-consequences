@@ -1,5 +1,6 @@
 import Tablet.FinitePolygonalSet
 import Tablet.PolygonalArc
+import Tablet.BigonCorridorChargeCardBound
 
 open Classical
 noncomputable section
@@ -216,4 +217,16 @@ lemma BigonCorridorSideCopy
                                                                                                         (B'.vertices[j + 1] -
                                                                                                           B'.vertices[j])) := by
 -- BODY
+  intro hK hBad hKpts hAsrc hAtgt hBpsrc hAne hAtgt_ne hAsrc_ne
+    hAB hABp hBBp hBplusH hRsub hytail hRtail hyA hXA hAno
+    hP0 hPn hsucc hadj hdisj hjoin hpieceAvoid hXnew hcharge hinj
+    hXnewClean hsameBeta
+  have hcard : Xnew.card ≤ XA.card :=
+    BigonCorridorChargeCardBound XA Xnew charge
+      (by
+        intro z hz
+        exact (hcharge z hz).1)
+      (by
+        intro z w hz hw hzw
+        exact hinj z w hz hw hzw)
   sorry
