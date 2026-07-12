@@ -27,7 +27,7 @@
 | ArcCrossingTailSourcePrefixData | proof | Source-prefix avoidance data for the ordered tail | closed |
 | ArcCrossingTerminalSlitDiskData | proof | Terminal slit disk for a bypass tail | closed |
 | BigonCorridorChargeCardBound | proof | Injective charge bound for a bigon corridor | closed |
-| BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | open |
+| BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | closed |
 | BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
 | CircleLineNoThreePoints | proof | A line contains at most two points of one circle | closed |
 | CircularArcEndpointSphereBranch | proof | Endpoint sphere cuts of an injective circular arc | closed |
@@ -522,4 +522,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 499/517 closed
+**Summary:** 500/517 closed
