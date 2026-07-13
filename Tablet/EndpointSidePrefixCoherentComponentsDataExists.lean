@@ -1,8 +1,6 @@
 import Tablet.EndpointSidePrefixCoherentComponentsData
-import Tablet.EndpointSidePrefixMarkedEventCellsDataExists
-import Tablet.FinitePolygonalPerturbation
-import Tablet.IsolatedBranchComponentBypass
-import Tablet.PolygonalPathToPolygonalArc
+import Tablet.EndpointSidePrefixCoherentConstructionDataExists
+import Tablet.EndpointSidePrefixConstructiveMarkedEventCellsDataExists
 
 open Classical
 noncomputable section
@@ -22,4 +20,14 @@ lemma EndpointSidePrefixCoherentComponentsDataExists
       (EndpointSidePrefixCoherentComponentsData
         Aarc Barc BplusArc Rbeta H Bad StartSector DeltaX Qx K XA T I) := by
 -- BODY
-  sorry
+  rcases EndpointSidePrefixConstructiveMarkedEventCellsDataExists
+      (Aarc := Aarc) (Barc := Barc) (BplusArc := BplusArc)
+      (Rbeta := Rbeta) (H := H) (Bad := Bad)
+      (StartSector := StartSector) (DeltaX := DeltaX) (Qx := Qx)
+      (K := K) (XA := XA) (T := T) I with ⟨M⟩
+  rcases EndpointSidePrefixCoherentConstructionDataExists
+      (Aarc := Aarc) (Barc := Barc) (BplusArc := BplusArc)
+      (Rbeta := Rbeta) (H := H) (Bad := Bad)
+      (StartSector := StartSector) (DeltaX := DeltaX) (Qx := Qx)
+      (K := K) (XA := XA) (T := T) I M with ⟨C⟩
+  exact ⟨C.toEndpointSidePrefixCoherentComponentsData⟩

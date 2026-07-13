@@ -1,6 +1,4 @@
-import Tablet.EndpointSidePrefixMarkedEventCellsData
-import Tablet.PolygonalArcCollar
-import Tablet.PositiveSeparation
+import Tablet.EndpointSidePrefixConstructiveMarkedEventCellsDataExists
 
 open Classical
 noncomputable section
@@ -20,4 +18,9 @@ lemma EndpointSidePrefixMarkedEventCellsDataExists
       (EndpointSidePrefixMarkedEventCellsData
         Aarc Barc BplusArc Rbeta H Bad StartSector DeltaX Qx K XA T I) := by
 -- BODY
-  sorry
+  rcases EndpointSidePrefixConstructiveMarkedEventCellsDataExists
+      (Aarc := Aarc) (Barc := Barc) (BplusArc := BplusArc)
+      (Rbeta := Rbeta) (H := H) (Bad := Bad)
+      (StartSector := StartSector) (DeltaX := DeltaX) (Qx := Qx)
+      (K := K) (XA := XA) (T := T) I with ⟨M⟩
+  exact ⟨M.toEndpointSidePrefixMarkedEventCellsData⟩

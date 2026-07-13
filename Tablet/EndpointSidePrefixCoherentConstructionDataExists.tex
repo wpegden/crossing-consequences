@@ -1,0 +1,102 @@
+\begin{helper}[Terminalized coherent endpoint components from constructive cells]
+Let \(A,B,B^+,R_\beta,H,Z,S_0,\Delta_x,Q_x,K,X_A,T\) be equipped with an
+endpoint side-prefix corridor input datum, and let \(M\) be constructive
+marked event-cell data for this input in the sense of
+\(\noderef{EndpointSidePrefixConstructiveMarkedEventCellsData}\).  Then
+there exists coherent construction data over \(M\) in the sense of
+\(\noderef{EndpointSidePrefixCoherentConstructionData}\).
+\end{helper}
+\begin{proof}
+Write \(S\) for the traversal schedule underlying \(M\).  The constructive
+marked-cell datum already gives the endpoint-fixed arcs for the initial,
+ordinary, non-\(R_\beta\), same-\(R_\beta\), and terminal incoming local
+models, and it gives compact reserved sets \(R_{\rm fin}\) and
+\(R_{\rm term}\) satisfying the terminal access admissibility relations.
+We assemble the realized prefix data and terminal assembly from these
+choices in one step, so the final prefix is not chosen independently of the
+terminal step.
+
+For the initial cell use the initial arc stored in \(M\).  It starts at
+\(s(A)\), ends at the first target gate, and has carrier contained in the
+initial marked cell together with \(s(A)\).  For every ordinary side-slot or
+bend index \(i\), use the ordinary endpoint-fixed arc stored in \(M\).  Its
+carrier is contained in the \(i\)-th marked cell together with its two gates,
+and its relative interior is disjoint from \(H\) and from the old forbidden
+set.  For every \(p\in X_A\setminus R_\beta\), use the crossing arc stored in
+\(M\).  It lies in the scheduled crossing cell, joins the scheduled gates,
+and has relative interior meeting \(H\) in exactly one point \(z_p\); this
+point is outside \(Z\) and outside the listed points of \(K\).  Put all such
+points \(z_p\) into \(X_{\rm pre}\) and define the charge map by
+\(\chi_{\rm pre}(z_p)=p\).
+
+The non-\(R_\beta\) crossing cells have disjoint closures, so two distinct
+charged points cannot coincide.  The clean local disk for \(p\), recorded in
+\(\noderef{EndpointSidePrefixConstructiveMarkedEventCellsData}\) through the
+underlying marked-cell local model, gives the unique listed segment of \(K\)
+through \(z_p\) and the required transversality with the corresponding
+prefix segment.  Thus the contact-set, charge-membership, charge-injectivity,
+and clean-contact fields of
+\(\noderef{EndpointSidePrefixRealizedPieceData}\) hold for the
+non-\(R_\beta\) crossings.
+
+For each \(p\in X_A\cap R_\beta\), use the five arcs and the bypass
+certificate stored in \(M\).  These are placed in the five scheduled cells
+\[
+  i-2,\ i-1,\ i,\ i+1,\ i+2,
+  \qquad i=S.\mathrm{sameBetaBypassIndex}(p).
+\]
+The certificate is exactly the same-\(\beta\) block data required by
+\(\noderef{EndpointSidePrefixSameBetaBlockData}\).  Its component and
+avoidance fields give the stored bypass source, target, open bypass region,
+and component in the realized-piece datum, and its consecutive and
+nonconsecutive intersection fields give the same-\(\beta\) neighbor and outer
+splice fields.
+
+For the terminal incoming event use the terminal incoming arc stored in
+\(M\).  It ends at \(g=T.\mathrm{terminalGate}(Z)\), so the realized prefix
+has the terminal-incoming target field.  Now apply the
+`choose_terminal_step' operation of \(\noderef{TerminalSectorAccess}\) to
+the finite set \(Z\), the compact set \(R_{\rm fin}\), and the compact set
+\(R_{\rm term}\).  The compactness and the three hypotheses required by that
+operation are precisely the terminal reserved-set fields of \(M\).  It
+returns a final access prefix \(C_r\), a terminal side arc \(T^-\), a
+terminal connector \(T^+\), and a point \(\omega\).  Define the last prefix
+piece \(P_r\) to be this returned access prefix.  Because the marked schedule
+records
+\[
+  S.\mathrm{terminalAccessIndex}=S.r,\qquad
+  S.\mathrm{terminalAccessIndex}
+    =S.\mathrm{terminalIncomingIndex}+1,
+\]
+this last piece is attached immediately after the incoming terminal piece.
+
+Define the prefix-piece function by the local pieces just described, using
+the access prefix returned by \(\noderef{TerminalSectorAccess}\) at the last
+index \(r\).  The target of each piece is the source of the next because the
+constructive cells use the same gates as the schedule.  Consecutive carrier
+intersections are singletons at those gates by the endpoint-fixed local
+constructions; nonconsecutive disjointness follows from the disjoint closures
+of nonconsecutive marked cells and from the reserved-set avoidance used in
+the terminal step.  The relative-interior avoidance fields follow from the
+ordinary, crossing, same-\(\beta\), terminal incoming, and terminal access
+local models.
+
+Store \(R_{\rm fin}\) and \(R_{\rm term}\) as the prepared reserved sets of
+the realized-piece datum.  Store \(T^-,T^+,\omega\) and the same reserved
+sets as the terminal assembly datum.  By construction, every prefix carrier
+already present before the terminal access step is contained in
+\(R_{\rm term}\), and every earlier prefix carrier nonconsecutive to the
+final access prefix is contained in \(R_{\rm fin}\).  The terminal-step
+conclusions therefore give the disjointness of earlier prefix carriers from
+the terminal side and connector, and the disjointness of the final access
+prefix from all nonconsecutive earlier prefix carriers.  The remaining
+terminal-step conclusions give the source, target, carrier-containment,
+relative-interior containment, reserved-set disjointness, terminal-side
+attachment, connector disjointness, and terminal-side and connector avoidance
+fields.  Hence the realized-piece
+record \(P\), the terminal assembly record \(U\), and the marked data
+underlying \(M\) satisfy every field of
+\(\noderef{EndpointSidePrefixCoherentComponentsData}\), with the additional
+construction provenance required by
+\(\noderef{EndpointSidePrefixCoherentConstructionData}\).
+\end{proof}

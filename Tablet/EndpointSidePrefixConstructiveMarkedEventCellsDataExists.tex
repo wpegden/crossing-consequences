@@ -1,0 +1,128 @@
+\begin{helper}[Constructive marked endpoint event cells]
+Let \(A,B,B^+,R_\beta,H,Z,S_0,\Delta_x,Q_x,K,X_A,T\) be equipped with an
+endpoint side-prefix corridor input datum in the sense of
+\(\noderef{EndpointSidePrefixCorridorInputData}\).  Then there exists
+constructive marked event-cell data in the sense of
+\(\noderef{EndpointSidePrefixConstructiveMarkedEventCellsData}\).
+\end{helper}
+\begin{proof}
+We follow the corridor construction in the proof of the bigon rerouting
+lemma.  The input datum identifies
+\[
+  X_A=(|A|\setminus\{s(A),t(A)\})\cap H
+\]
+as a finite set and, for each \(p\in X_A\), gives a clean disk in which
+\(H\) is exactly one listed segment of \(K\).  If \(p\notin R_\beta\), this
+disk is disjoint from \(R_\beta\); if \(p\in R_\beta\), the same listed
+segment is the local branch of \(R_\beta\).  Since \(X_A\) is finite, shrink
+these clean disks simultaneously so that distinct disks are disjoint, no
+shrunk disk meets an endpoint disk except at the intended \(A\)-subarc, and
+each shrunk disk remains inside its original clean disk.  The local equalities
+with \(H\) and \(R_\beta\) are preserved by containment.
+
+Apply the collar construction \(\noderef{PolygonalArcCollar}\) to the arc
+\(A\).  Select the side strip specified by the input sector \(S_0\) at
+\(s(A)\).  Outside the endpoint disks and the clean crossing disks, remove
+from consideration the compact forbidden pieces
+\[
+  |B|\cup |B^+|\cup R_\beta\cup H\cup Z .
+\]
+The compactness of polygonal arc carriers comes from \(\noderef{PolygonalArc}\),
+and \(H\) is the carrier of the finite polygonal set \(K\) by the input
+datum.  The finitely many closed pieces to be kept apart are pairwise
+disjoint after the chosen endpoint and crossing neighborhoods are removed;
+therefore \(\noderef{PositiveSeparation}\) gives a positive lower bound on
+the distances between every nonincident pair.  Shrink every side rectangle,
+bend disk, crossing disk, and endpoint cell to have closure inside its
+assigned piece and diameter smaller than half of each relevant separation
+bound.  This gives disjoint closures for nonconsecutive cells while
+preserving the order along \(A\).
+
+Index the cells in traversal order.  The first cell is the initial sector
+\(S_0\), with source gate \(s(A)\).  Between special neighborhoods insert
+ordinary side-slot cells and bend cells in the chosen side strip.  At
+\(p\in X_A\setminus R_\beta\) insert one crossing cell in the clean disk at
+\(p\).  At \(p\in X_A\cap R_\beta\) insert five consecutive cells: the left
+side slot, input slot, bypass core, output slot, and right side slot.  The
+middle index is the same-\(\beta\) bypass index.  The last two cells are the
+terminal incoming cell \(V_{\rm in}\) supplied by the terminal compatibility
+field of \(\noderef{EndpointSidePrefixCorridorInputData}\), followed by the
+access cell \(T.\mathrm{terminalRegion}(Z)\).  Thus the terminal access
+index is \(r\) and is one more than the terminal incoming index.
+
+The gates are chosen on the common boundary of consecutive shrunk cells.  In
+each open cell choose interior access and exit points close to the respective
+gates.  Convexity of the initial sector and terminal incoming cell, and the
+rectangular or disk form of the other cells, makes the gate-to-interior
+segments lie in the cell together with the endpoint gate.  The same local
+models are polygonally connected, so any two interior points in a cell are
+joined by a polygonal arc contained in that cell.  These choices give the
+access fields of the constructive datum and the ordinary marked-cell fields
+of \(\noderef{EndpointSidePrefixMarkedEventCellsData}\).
+
+For ordinary side-slot and bend cells, use polygonal connectedness to join
+the two gate access points inside the cell, then attach the two gate access
+segments.  Because the ordinary cells are contained in the chosen side strip
+outside the forbidden compact set, their relative interiors are disjoint from
+\(H\), \(R_\beta\), \(Z\), and the old arcs.  If an intermediate polygonal
+path has redundant vertices or self-touches, replace it by a polygonal arc
+with the same endpoints and carrier contained in the path by
+\(\noderef{PolygonalPathToPolygonalArc}\).  This proves the ordinary
+endpoint-fixed arc fields.
+
+At \(p\in X_A\setminus R_\beta\), the clean disk contains one listed segment
+of \(K\) as the whole local portion of \(H\), and is disjoint from
+\(R_\beta\).  The input datum also records that \(p\) lies on an elementary
+segment of \(A\) and on a unique listed segment of \(K\), with nonparallel
+directions.  Choose a sufficiently close translate of the \(A\)-segment
+joining the two gates in the crossing cell.  In the clean disk this segment
+meets the listed \(K\)-segment in one point \(z\), and by the finite
+avoidance construction of \(\noderef{FinitePolygonalPerturbation}\) the
+translate can be chosen to avoid \(Z\), the listed point set of \(K\), all
+other gates, and all nonconsecutive cell closures.  Hence the relative
+interior of the local crossing arc meets \(H\) exactly in \(z\), and \(z\)
+lies in the relative interior of the selected crossing segment.  The clean
+disk contains no listed \(K\)-segment other than the one through \(p\), and
+the translate was chosen nonparallel to that segment, so \(z\) lies in the
+relative interior of a unique listed segment of \(K\) and the two supporting
+directions are nonparallel.  Thus \(z\) has all clean-point properties
+required in the constructive datum.  Choosing these translates independently
+inside pairwise closure-disjoint crossing cells makes the charged point
+attached to \(p\) a function of \(p\); two different non-\(R_\beta\) crossing
+points lie in different clean cells, so their charged points are distinct.
+This gives the injectivity field for the non-\(R_\beta\) charge map.
+
+At \(p\in X_A\cap R_\beta\), work in the corresponding clean disk where the
+local branch of \(R_\beta\) is exactly the listed segment through \(p\).
+Choose the input and output ports on the selected side of that branch and a
+small open bypass region in the disk avoiding
+\[
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z .
+\]
+The two ports lie in the same component of this bypass region.  Applying
+\(\noderef{IsolatedBranchComponentBypass}\) gives the middle bypass arc; the
+two side access arcs and the two outer side-slot arcs are obtained by the
+ordinary endpoint-fixed finite-avoidance construction in their marked cells.
+The disjoint closures of nonconsecutive cells and the local disk separation
+give exactly the five-piece same-\(\beta\) certificate of
+\(\noderef{EndpointSidePrefixSameBetaBlockData}\).  The arcs were chosen
+with endpoints at the scheduled gates of the five cells, so their source and
+target identities are the scheduled gate identities required by the
+constructive datum.
+
+For the terminal incoming cell, the input terminal compatibility gives a
+point \(h\in V_{\rm in}\) and gate \(g=T.\mathrm{terminalGate}(Z)\) with
+\([h,g]\subseteq V_{\rm in}\cup\{g\}\) and \((h,g)\subseteq V_{\rm in}\).
+Taking this segment as the incoming terminal arc gives the terminal incoming
+piece field.  Finally let \(R_{\rm fin}\) be the finite union of the closed
+carriers of all already chosen prefix pieces which must be avoided by the
+terminal access piece, and let \(R_{\rm term}\) be the finite union of the
+already chosen prefix carriers that may meet the access piece only at
+\(g\).  These are compact because the union is finite and each carrier is
+compact by \(\noderef{PolygonalArc}\).  The terminal incoming/access
+separation fields and the previous nonconsecutive-closure shrinkings give
+the three displayed admissibility relations with
+\(T.\mathrm{terminalRegion}(Z)\cup\{g\}\).  Therefore all fields of
+\(\noderef{EndpointSidePrefixConstructiveMarkedEventCellsData}\) are
+constructed.
+\end{proof}

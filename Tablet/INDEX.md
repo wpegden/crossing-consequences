@@ -90,12 +90,16 @@
 | EndpointRectangularWireReplacement | lemma | proof | closed | - | Two-segment wires in a rectangle | EndpointRectangularGoodHeights, PolygonalArc, StraightSegmentPolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | ComplementComponent, FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixCoherentComponentsData | definition | definition | closed | - | - | EndpointSidePrefixMarkedEventCellsData, EndpointSidePrefixRealizedPieceData, EndpointSidePrefixTerminalAssemblyData |
-| EndpointSidePrefixCoherentComponentsDataExists | helper | proof | open | - | Coherent endpoint side-prefix components | EndpointSidePrefixCoherentComponentsData, EndpointSidePrefixMarkedEventCellsDataExists, FinitePolygonalPerturbation, IsolatedBranchComponentBypass, PolygonalPathToPolygonalArc |
+| EndpointSidePrefixCoherentComponentsDataExists | helper | proof | closed | - | Coherent endpoint side-prefix components | EndpointSidePrefixCoherentComponentsData, EndpointSidePrefixCoherentConstructionDataExists, EndpointSidePrefixConstructiveMarkedEventCellsDataExists |
+| EndpointSidePrefixCoherentConstructionData | definition | definition | closed | - | - | EndpointSidePrefixCoherentComponentsData, EndpointSidePrefixConstructiveMarkedEventCellsData |
+| EndpointSidePrefixCoherentConstructionDataExists | helper | proof | open | - | Terminalized coherent endpoint components from constructive cells | EndpointSidePrefixCoherentConstructionData, FinitePolygonalPerturbation, IsolatedBranchComponentBypass, PolygonalPathToPolygonalArc |
 | EndpointSidePrefixConstruction | lemma | proof | open | - | Endpoint side-prefix copy construction | BigonCorridorSideCopy, EndpointSidePrefixOrderedCorridorDataExists |
+| EndpointSidePrefixConstructiveMarkedEventCellsData | definition | definition | closed | - | - | EndpointSidePrefixMarkedEventCellsData, EndpointSidePrefixSameBetaBlockData |
+| EndpointSidePrefixConstructiveMarkedEventCellsDataExists | helper | proof | open | - | Constructive marked endpoint event cells | EndpointSidePrefixConstructiveMarkedEventCellsData, FinitePolygonalPerturbation, IsolatedBranchComponentBypass, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation |
 | EndpointSidePrefixCorridorInputData | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc, TerminalSectorAccess |
 | EndpointSidePrefixEventKind | definition | definition | closed | - | - | Preamble |
 | EndpointSidePrefixMarkedEventCellsData | definition | definition | closed | - | - | EndpointSidePrefixCorridorInputData, EndpointSidePrefixTraversalScheduleData |
-| EndpointSidePrefixMarkedEventCellsDataExists | helper | proof | open | - | Marked endpoint side-collar event cells | EndpointSidePrefixMarkedEventCellsData, PolygonalArcCollar, PositiveSeparation |
+| EndpointSidePrefixMarkedEventCellsDataExists | helper | proof | closed | - | Marked endpoint side-collar event cells | EndpointSidePrefixConstructiveMarkedEventCellsDataExists |
 | EndpointSidePrefixOrderedCorridorData | definition | definition | closed | - | - | EndpointSidePrefixAttachment, EndpointSidePrefixEventKind, EndpointSidePrefixSameBetaBlockData, FinitePolygonalSet, TerminalSectorAccess |
 | EndpointSidePrefixOrderedCorridorDataExists | lemma | proof | closed | - | Existence of ordered endpoint side-prefix corridor data | EndpointSidePrefixCorridorInputData, EndpointSidePrefixOrderedCorridorData, EndpointSidePrefixOrderedCorridorDataFromComponents, EndpointSidePrefixRealizedPieceDataExists, EndpointSidePrefixTerminalAssemblyDataExists, EndpointSidePrefixTraversalScheduleDataExists, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
 | EndpointSidePrefixOrderedCorridorDataFromComponents | helper | proof | closed | - | Assembling ordered corridor data from component records | EndpointSidePrefixOrderedCorridorData, EndpointSidePrefixTerminalAssemblyData |
@@ -553,4 +557,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 549 nodes | **Closed:** 532 | **Open:** 17
+**Total:** 553 nodes | **Closed:** 536 | **Open:** 17

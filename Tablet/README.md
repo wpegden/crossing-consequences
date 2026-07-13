@@ -92,12 +92,16 @@
 | EndpointRectangularWireReplacement | proof | Two-segment wires in a rectangle | closed |
 | EndpointSidePrefixAttachment | definition | - | closed |
 | EndpointSidePrefixCoherentComponentsData | definition | - | closed |
-| EndpointSidePrefixCoherentComponentsDataExists | proof | Coherent endpoint side-prefix components | open |
+| EndpointSidePrefixCoherentComponentsDataExists | proof | Coherent endpoint side-prefix components | closed |
+| EndpointSidePrefixCoherentConstructionData | definition | - | closed |
+| EndpointSidePrefixCoherentConstructionDataExists | proof | Terminalized coherent endpoint components from constructive cells | open |
 | EndpointSidePrefixConstruction | proof | Endpoint side-prefix copy construction | open |
+| EndpointSidePrefixConstructiveMarkedEventCellsData | definition | - | closed |
+| EndpointSidePrefixConstructiveMarkedEventCellsDataExists | proof | Constructive marked endpoint event cells | open |
 | EndpointSidePrefixCorridorInputData | definition | - | closed |
 | EndpointSidePrefixEventKind | definition | - | closed |
 | EndpointSidePrefixMarkedEventCellsData | definition | - | closed |
-| EndpointSidePrefixMarkedEventCellsDataExists | proof | Marked endpoint side-collar event cells | open |
+| EndpointSidePrefixMarkedEventCellsDataExists | proof | Marked endpoint side-collar event cells | closed |
 | EndpointSidePrefixOrderedCorridorData | definition | - | closed |
 | EndpointSidePrefixOrderedCorridorDataExists | proof | Existence of ordered endpoint side-prefix corridor data | closed |
 | EndpointSidePrefixOrderedCorridorDataFromComponents | proof | Assembling ordered corridor data from component records | closed |
@@ -554,4 +558,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 532/549 closed
+**Summary:** 536/553 closed
