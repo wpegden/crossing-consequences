@@ -92,10 +92,18 @@
 | EndpointRectangularWireReplacement | proof | Two-segment wires in a rectangle | closed |
 | EndpointSidePrefixAttachment | definition | - | closed |
 | EndpointSidePrefixConstruction | proof | Endpoint side-prefix copy construction | open |
+| EndpointSidePrefixCorridorInputData | definition | - | closed |
 | EndpointSidePrefixEventKind | definition | - | closed |
 | EndpointSidePrefixOrderedCorridorData | definition | - | closed |
-| EndpointSidePrefixOrderedCorridorDataExists | proof | Existence of ordered endpoint side-prefix corridor data | open |
+| EndpointSidePrefixOrderedCorridorDataExists | proof | Existence of ordered endpoint side-prefix corridor data | closed |
+| EndpointSidePrefixOrderedCorridorDataFromComponents | proof | Assembling ordered corridor data from component records | closed |
+| EndpointSidePrefixRealizedPieceData | definition | - | closed |
+| EndpointSidePrefixRealizedPieceDataExists | proof | Realized ordered side-prefix pieces | open |
 | EndpointSidePrefixSameBetaBlockData | definition | - | closed |
+| EndpointSidePrefixTerminalAssemblyData | definition | - | closed |
+| EndpointSidePrefixTerminalAssemblyDataExists | proof | Terminal reserved-set assembly for the side prefix | open |
+| EndpointSidePrefixTraversalScheduleData | definition | - | closed |
+| EndpointSidePrefixTraversalScheduleDataExists | proof | Traversal-ordered endpoint side-prefix schedule | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |
 | EndpointUnitDiskAlternatingVertexListArc | proof | Alternating vertex list gives a polygonal arc | closed |
@@ -542,4 +550,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 521/537 closed
+**Summary:** 527/545 closed

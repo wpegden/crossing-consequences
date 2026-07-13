@@ -1,0 +1,57 @@
+\begin{helper}[Assembling ordered corridor data from component records]
+Fix a traversal schedule \(S\), realized side-prefix piece data \(P\) over
+\(S\), and terminal assembly data \(U\) over \(S\) and \(P\), in the senses
+of \(\noderef{EndpointSidePrefixTraversalScheduleData}\),
+\(\noderef{EndpointSidePrefixRealizedPieceData}\), and
+\(\noderef{EndpointSidePrefixTerminalAssemblyData}\).  Then these three
+component records determine an ordered endpoint side-prefix corridor data
+package in the sense of \(\noderef{EndpointSidePrefixOrderedCorridorData}\).
+\end{helper}
+\begin{proof}
+Use the objects stored in the component records.  The number of prefix pieces,
+event count, event kinds, gates, event regions, ordinary-slot indices,
+crossing-event indices, same-\(\beta\) middle indices, and terminal event
+indices are taken from the traversal schedule \(S\).  The prefix arcs
+\(C_i\), the contact set \(X_{\rm pre}\), the charge map, and the
+same-\(\beta\) ports and permitted sets are taken from the realized-piece
+record \(P\).  The terminal arcs \(T^-,T^+\), the point \(\omega\), and the
+two compact reserved sets are taken from the terminal assembly record \(U\).
+
+Every schedule-only field of
+\(\noderef{EndpointSidePrefixOrderedCorridorData}\) is exactly a field of
+\(S\): positive event count, prefix indices bounded by event count, the
+initial event kind, the terminal incoming and terminal access kinds, the
+terminal access region and source, openness of event regions,
+nonconsecutive event-region disjointness, ordinary-slot bounds and kinds,
+the same-\(\beta\) middle-index identity, and the terminal incoming bound and
+\(Q_x\)-avoidance.
+
+Every prefix-piece field is exactly a field of \(P\): scheduled source and
+target identities, carrier containment in the event region, ordinary-slot
+\(H\)-avoidance, the initial-sector containment, consecutive source and
+intersection identities, nonconsecutive prefix disjointness, internal-gate
+avoidance, relative-interior avoidance, the definition of \(X_{\rm pre}\),
+the injective charge into \(X_A\setminus R_\beta\), the clean transverse
+listed-segment property, the same-\(\beta\) bypass existence, the attached
+same-\(\beta\) port data, the neighboring joints, and the outer-splice
+certificates.
+
+For a non-\(R_\beta\) crossing \(p\), the ordered corridor record asks for
+both the scheduled event kind and the charged connector point.  The event
+kind and bound are supplied by \(S\), while the charged point and charge
+identity are supplied by \(P\); combining these two fields gives the required
+non-\(R_\beta\) connector specification.
+
+Every terminal field is exactly a field of \(U\): compactness of the reserved
+sets, the three reserved-set hypotheses for the terminal access region, the
+source, target, containment, \(Q_x\)-meeting, and avoidance properties of
+\(T^-\) and \(T^+\), the properties of \(\omega\), and the intersections of
+the terminal arcs with the prefix.  The target of the final prefix piece is
+also the corresponding field of \(U\), while the target of the terminal
+incoming prefix piece is the corresponding field of \(P\).
+
+Thus the record obtained by copying the fields from \(S\), \(P\), and \(U\)
+has every field required by
+\(\noderef{EndpointSidePrefixOrderedCorridorData}\).  This is the desired
+ordered corridor data package.
+\end{proof}

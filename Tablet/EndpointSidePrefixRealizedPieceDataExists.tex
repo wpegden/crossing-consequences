@@ -1,0 +1,107 @@
+\begin{helper}[Realized ordered side-prefix pieces]
+Let \(A,B,B^+,R_\beta,H,Z,S_0,\Delta_x,Q_x,K,X_A,T\) be equipped with an
+endpoint side-prefix corridor input datum in the sense of
+\(\noderef{EndpointSidePrefixCorridorInputData}\).  Then there are a
+traversal schedule \(S\) as in
+\(\noderef{EndpointSidePrefixTraversalScheduleData}\) and realized
+side-prefix piece data over \(S\) in the sense of
+\(\noderef{EndpointSidePrefixRealizedPieceData}\).
+\end{helper}
+\begin{proof}
+Start with the traversal schedule supplied by
+\(\noderef{EndpointSidePrefixTraversalScheduleDataExists}\).  Its local
+regions have already been shrunk so that nonconsecutive regions are disjoint
+and so that the ordinary regions lie on the selected side of \(A\), away from
+the forbidden old pieces except at their prescribed boundary gates.
+
+For the initial event, choose the first polygonal piece in the open convex
+sector \(S_0\).  Since \(s(A)\in\overline{S_0}\), \(s(A)\notin S_0\), and
+\(S_0\) is disjoint from the old drawing and \(Z\), a sufficiently short
+segment from \(s(A)\) into \(S_0\) gives the first prefix piece.  Its carrier
+lies in \(S_0\cup\{s(A)\}\), and its relative interior lies in \(S_0\).
+
+For every ordinary side-slot and bend event, the two adjacent gates lie in a
+single open side-strip or bend region.  Apply the endpoint-fixed finite
+avoidance construction of \(\noderef{FinitePolygonalPerturbation}\) inside
+that region, forbidding \(Z\), the old drawing pieces, all nonadjacent
+reserved regions, and the finitely many other gates.  If the resulting
+endpoint-fixed path has redundant self-touching, replace it by a polygonal
+arc with the same endpoints and carrier contained in the path using
+\(\noderef{PolygonalPathToPolygonalArc}\).  Containment in the same open
+region and avoidance of the forbidden finite polygonal set transfer to the
+arc.  Thus ordinary slots and bend pieces have relative interiors disjoint
+from \(H\) and the stated old set, and consecutive pieces meet only at their
+common gate.
+
+For a scheduled non-\(R_\beta\) crossing at \(p\in X_A\setminus R_\beta\),
+use the clean local disk from the input datum.  In that disk, \(H\) is
+exactly the listed segment of \(K\) through \(p\), the disk is disjoint from
+\(R_\beta\), and the local \(A\)-branch is transverse to the listed segment.
+The two neighboring side gates lie on the same close copy of the \(A\)-branch
+through the disk.  A small translate of that local branch joins the gates and
+meets the listed \(K\)-segment in one relative-interior point \(z_p\).  Only
+finitely many translates hit a forbidden gate, listed point, or previously
+reserved nonadjacent carrier; choose a translate avoiding all of them.  Put
+\(z_p\) into \(X_{\rm pre}\) and define
+\(\chi_{\rm pre}(z_p)=p\).  Disjointness of crossing disks makes the charge
+assignment injective, and the clean local model supplies the unique listed
+segment of \(K\) through \(z_p\).
+
+For a scheduled same-\(R_\beta\) crossing at \(p\in X_A\cap R_\beta\), use
+the five scheduled events, not a single local connectivity assertion.  The
+two outer side-collar pieces are chosen by the ordinary finite-avoidance
+step above.  The input and output pieces go from those ordinary side gates
+to ports \(a_p,b_p\) on an open subcorridor \(U_p\) chosen in the crossing
+disk on the permitted side of the \(R_\beta\)-branch.  The subcorridor avoids
+the old drawing and \(Z\), and the ports lie in one component of \(U_p^c\).
+Applying \(\noderef{IsolatedBranchComponentBypass}\) gives the middle arc
+\(\Gamma_p\) from \(a_p\) to \(b_p\) inside \(U_p\).  The five pieces
+\[
+  L^-_p,\ I_p,\ \Gamma_p,\ O_p,\ L^+_p
+\]
+are then recorded with their four consecutive intersections, all
+nonconsecutive disjointness relations, outer splice gates, and
+relative-interior avoidance fields.  This is exactly the
+\(\noderef{EndpointSidePrefixSameBetaBlockData}\) certificate required by
+the realized-piece datum.
+
+Finally, define \(X_{\rm pre}\) to be the finite set of charged points
+created at non-\(R_\beta\) crossing events and define \(\chi_{\rm pre}\) by
+their original crossing points.  Ordinary and same-\(R_\beta\) bypass pieces
+have relative interiors disjoint from \(H\), while each non-\(R_\beta\)
+connector has precisely its one charged contact with \(H\).  Hence
+\(X_{\rm pre}\) is exactly the set of \(H\)-contacts in prefix-piece relative
+interiors, the charge lands in \(X_A\setminus R_\beta\), it is injective,
+and every charged point has the clean transverse listed-segment certificate.
+
+Before the terminal access step is applied, record the two reserved sets used
+by that step.  Let \(R_{\rm fin}\) be the finite union of carriers of prefix
+pieces that are nonconsecutive to the final terminal access piece, and let
+\(R_{\rm term}\) be the finite union of the prefix carriers already built
+when the terminal access region is reached.  Each carrier is compact by
+\(\noderef{PolygonalArc}\), so these are compact finite unions.  The
+nonconsecutive region separation in the schedule, the
+nonconsecutive-disjointness fields for realized prefix pieces, and the
+incoming terminal compatibility in
+\(\noderef{EndpointSidePrefixCorridorInputData}\) give
+\[
+  (T.\mathrm{terminalRegion}(Z)\cup\{T.\mathrm{terminalGate}(Z)\})
+  \cap\bigl((|A|\cup |B|\cup |B^+|\cup R_\beta\cup H)\cup Z\cup
+  R_{\rm fin}\bigr)=\emptyset,
+\]
+\[
+  (T.\mathrm{terminalRegion}(Z)\cup\{T.\mathrm{terminalGate}(Z)\})
+  \cap R_{\rm term}=\{T.\mathrm{terminalGate}(Z)\},
+\]
+and
+\[
+  Q_x\cap R_{\rm term}=\emptyset .
+\]
+These three displayed facts are stored in the realized-piece datum, so the
+later terminal step will not have to reconstruct them from prose.
+
+Together with the scheduled source, target, region-containment, consecutive
+join, nonconsecutive disjointness, terminal-reserved-set, and
+same-\(\beta\) block certificates constructed above, these data form realized
+side-prefix piece data over the chosen schedule.
+\end{proof}

@@ -90,10 +90,18 @@
 | EndpointRectangularWireReplacement | lemma | proof | closed | - | Two-segment wires in a rectangle | EndpointRectangularGoodHeights, PolygonalArc, StraightSegmentPolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | ComplementComponent, FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixConstruction | lemma | proof | open | - | Endpoint side-prefix copy construction | BigonCorridorSideCopy, EndpointSidePrefixOrderedCorridorDataExists |
+| EndpointSidePrefixCorridorInputData | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc, TerminalSectorAccess |
 | EndpointSidePrefixEventKind | definition | definition | closed | - | - | Preamble |
 | EndpointSidePrefixOrderedCorridorData | definition | definition | closed | - | - | EndpointSidePrefixAttachment, EndpointSidePrefixEventKind, EndpointSidePrefixSameBetaBlockData, FinitePolygonalSet, TerminalSectorAccess |
-| EndpointSidePrefixOrderedCorridorDataExists | lemma | proof | open | - | Existence of ordered endpoint side-prefix corridor data | EndpointSidePrefixOrderedCorridorData, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
+| EndpointSidePrefixOrderedCorridorDataExists | lemma | proof | closed | - | Existence of ordered endpoint side-prefix corridor data | EndpointSidePrefixCorridorInputData, EndpointSidePrefixOrderedCorridorData, EndpointSidePrefixOrderedCorridorDataFromComponents, EndpointSidePrefixRealizedPieceDataExists, EndpointSidePrefixTerminalAssemblyDataExists, EndpointSidePrefixTraversalScheduleDataExists, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
+| EndpointSidePrefixOrderedCorridorDataFromComponents | helper | proof | closed | - | Assembling ordered corridor data from component records | EndpointSidePrefixOrderedCorridorData, EndpointSidePrefixTerminalAssemblyData |
+| EndpointSidePrefixRealizedPieceData | definition | definition | closed | - | - | EndpointSidePrefixSameBetaBlockData, EndpointSidePrefixTraversalScheduleData |
+| EndpointSidePrefixRealizedPieceDataExists | helper | proof | open | - | Realized ordered side-prefix pieces | EndpointSidePrefixCorridorInputData, EndpointSidePrefixRealizedPieceData, EndpointSidePrefixTraversalScheduleDataExists, FinitePolygonalPerturbation, IsolatedBranchComponentBypass, PolygonalPathToPolygonalArc |
 | EndpointSidePrefixSameBetaBlockData | definition | definition | closed | - | - | ComplementComponent, PolygonalArc |
+| EndpointSidePrefixTerminalAssemblyData | definition | definition | closed | - | - | EndpointSidePrefixRealizedPieceData |
+| EndpointSidePrefixTerminalAssemblyDataExists | helper | proof | open | - | Terminal reserved-set assembly for the side prefix | EndpointSidePrefixRealizedPieceDataExists, EndpointSidePrefixTerminalAssemblyData |
+| EndpointSidePrefixTraversalScheduleData | definition | definition | closed | - | - | EndpointSidePrefixEventKind, FinitePolygonalSet, PolygonalArc, TerminalSectorAccess |
+| EndpointSidePrefixTraversalScheduleDataExists | helper | proof | open | - | Traversal-ordered endpoint side-prefix schedule | EndpointSidePrefixCorridorInputData, EndpointSidePrefixTraversalScheduleData, PolygonalArcCollar, PositiveSeparation |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
 | EndpointUnitDiskAlternatingVertexList | definition | definition | closed | - | - | Preamble |
 | EndpointUnitDiskAlternatingVertexListArc | helper | proof | closed | - | Alternating vertex list gives a polygonal arc | EndpointUnitDiskAlternatingVertexList, PolygonalArc |
@@ -541,4 +549,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 537 nodes | **Closed:** 521 | **Open:** 16
+**Total:** 545 nodes | **Closed:** 527 | **Open:** 18

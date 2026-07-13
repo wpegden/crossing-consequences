@@ -1,4 +1,9 @@
+import Tablet.EndpointSidePrefixCorridorInputData
 import Tablet.EndpointSidePrefixOrderedCorridorData
+import Tablet.EndpointSidePrefixOrderedCorridorDataFromComponents
+import Tablet.EndpointSidePrefixRealizedPieceDataExists
+import Tablet.EndpointSidePrefixTerminalAssemblyDataExists
+import Tablet.EndpointSidePrefixTraversalScheduleDataExists
 import Tablet.FinitePolygonalPerturbation
 import Tablet.FinitePolygonalSet
 import Tablet.IsolatedBranchComponentBypass
@@ -197,4 +202,58 @@ lemma EndpointSidePrefixOrderedCorridorDataExists
                                                                     Rbeta H Bad StartSector
                                                                     DeltaX Qx K XA T) := by
 -- BODY
-  sorry
+  intro hK hBad hKpts hAsrc hAtgt hBpsrc hAne hAtgt_ne hAsrc_ne
+  intro hAB hABp hBBp hBplusH hRsub hytail hRtail hyA
+  intro hXA hAno hXclean hlocal
+  intro hStartOpen hStartConv hStartClosure hStartNot hStartDisj
+  intro hxDelta hyDelta hBplusDelta hQsub hQconv hxQclosure hQnontriv
+  intro hyQ hxnotQ hQold T hTerminal
+  let I : EndpointSidePrefixCorridorInputData
+      Aarc Barc BplusArc Rbeta H Bad StartSector DeltaX Qx K XA T :=
+    {
+      hK := hK
+      hBad := hBad
+      hKpts := hKpts
+      hAsrc := hAsrc
+      hAtgt := hAtgt
+      hBpsrc := hBpsrc
+      hAne := hAne
+      hAtgt_ne := hAtgt_ne
+      hAsrc_ne := hAsrc_ne
+      hAB := hAB
+      hABp := hABp
+      hBBp := hBBp
+      hBplusH := hBplusH
+      hRsub := hRsub
+      hytail := hytail
+      hRtail := hRtail
+      hyA := hyA
+      hXA := hXA
+      hAno := hAno
+      hXclean := hXclean
+      hlocal := hlocal
+      hStartOpen := hStartOpen
+      hStartConv := hStartConv
+      hStartClosure := hStartClosure
+      hStartNot := hStartNot
+      hStartDisj := hStartDisj
+      hxDelta := hxDelta
+      hyDelta := hyDelta
+      hBplusDelta := hBplusDelta
+      hQsub := hQsub
+      hQconv := hQconv
+      hxQclosure := hxQclosure
+      hQnontriv := hQnontriv
+      hyQ := hyQ
+      hxnotQ := hxnotQ
+      hQold := hQold
+      hTerminal := hTerminal
+    }
+  rcases EndpointSidePrefixTerminalAssemblyDataExists
+      (Aarc := Aarc) (Barc := Barc) (BplusArc := BplusArc)
+      (Rbeta := Rbeta) (H := H) (Bad := Bad)
+      (StartSector := StartSector) (DeltaX := DeltaX) (Qx := Qx)
+      (K := K) (XA := XA) (T := T) I with ⟨S, P, hU⟩
+  rcases hU with ⟨U⟩
+  exact EndpointSidePrefixOrderedCorridorDataFromComponents
+    Aarc Barc BplusArc Rbeta H Bad StartSector DeltaX Qx K XA T S P U

@@ -1,0 +1,92 @@
+\begin{definition}
+For polygonal arcs \(A,B,B^+\), sets
+\(R_\beta,H,Z,S_0,\Delta_x,Q_x\subseteq\mathbb R^2\), a finite polygonal
+set \(K\), a finite set \(X_A\), and a terminal-sector access datum \(T\),
+an endpoint side-prefix corridor input datum is the full hypothesis package
+used in the ordered corridor construction.
+
+It records that \(K\) has carrier \(H\), that \(Z\) is finite and contains
+the listed points of \(K\), and that
+\[
+  s(A)=s(B),\qquad t(A)=t(B),\qquad s(B^+)=t(A),
+\]
+with \(s(A),t(A),t(B^+)\) pairwise distinct.  It records the old bigon
+intersection equalities
+\[
+  |A|\cap |B|=\{s(A),t(A)\},\quad
+  |A|\cap |B^+|=\{t(A)\},\quad
+  |B|\cap |B^+|=\{t(A)\},
+\]
+and the \(\beta\)-tail relations
+\[
+  |B^+|\cap H=\{t(A),t(B^+)\},\quad
+  R_\beta\subseteq H,\quad t(B^+)\in R_\beta,
+\]
+\[
+  R_\beta\cap(|B|\cup |B^+|)=\{t(B^+)\},\qquad
+  t(B^+)\notin |A|.
+\]
+
+The datum also states that \(X_A\) is exactly
+\[
+  |A|\setminus\{s(A),t(A)\}\cap H,
+\]
+that no nondegenerate segment of \(|A|\) lies in \(H\), and that each
+\(p\in X_A\) is a clean transverse contact: it is not a listed point of
+\(K\), lies in the relative interior of an elementary segment of \(A\),
+lies in the relative interior of a unique listed segment of \(K\), and the
+two supporting directions are not parallel.  For each \(p\in X_A\) the datum
+includes a clean local disk in which \(H\) is exactly the listed segment
+through \(p\), and in which either that segment is the local branch of
+\(R_\beta\) or the disk is disjoint from \(R_\beta\).
+
+Finally, the datum records the two endpoint controls used by the paper's
+side-prefix corridor.  The initial sector \(S_0\) is open and convex, has
+\[
+  s(A)\in\overline{S_0},\qquad s(A)\notin S_0,
+\]
+and is disjoint from
+\[
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z .
+\]
+The terminal disk data satisfy
+\[
+  t(A),t(B^+)\in\Delta_x,\quad |B^+|\subseteq\Delta_x,\quad
+  Q_x\subseteq\Delta_x,
+\]
+\[
+  Q_x\text{ is convex},\quad
+  t(A)\in\overline{Q_x},\quad t(B^+)\in Q_x,\quad
+  Q_x\setminus\{t(B^+)\}\ne\emptyset,\quad t(A)\notin Q_x,
+\]
+and
+\[
+  Q_x\cap(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H)=\{t(B^+)\}.
+\]
+The datum includes the incoming terminal compatibility: for every finite
+set \(Z'\), if \(g=T.\mathrm{terminalGate}(Z')\), then there are a point
+\(h\) and an open convex set \(V_{\rm in}\) with
+\[
+  h\in V_{\rm in},\quad h\ne g,\quad h\notin
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z',
+\]
+\[
+  V_{\rm in}\subseteq\Delta_x,\quad V_{\rm in}\cap Q_x=\emptyset,\quad
+  V_{\rm in}\cap\bigl((|A|\cup |B|\cup |B^+|\cup R_\beta\cup H)\cup Z'\bigr)
+  =\emptyset,
+\]
+\[
+  g\in\overline{V_{\rm in}},\quad g\notin V_{\rm in},
+\quad
+  [h,g]\subseteq V_{\rm in}\cup\{g\},\quad (h,g)\subseteq V_{\rm in},
+\]
+\[
+  [h,g]\cap(T.\mathrm{terminalRegion}(Z')\cup\{g\})=\{g\},
+\]
+and
+\[
+  \overline{V_{\rm in}}\cap
+    \overline{T.\mathrm{terminalRegion}(Z')}=\{g\},\qquad
+  V_{\rm in}\cap T.\mathrm{terminalRegion}(Z')=\emptyset .
+\]
+\end{definition}

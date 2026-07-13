@@ -1,0 +1,43 @@
+\begin{definition}
+Fix a traversal schedule \(S\) and realized side-prefix piece data \(P\) in
+the senses of \(\noderef{EndpointSidePrefixTraversalScheduleData}\) and
+\(\noderef{EndpointSidePrefixRealizedPieceData}\).  A terminal assembly datum
+over \(S\) and \(P\) consists of the compact reserved sets used for the final
+terminal call, the two terminal arcs \(T^-\) and \(T^+\), and their joining
+point \(\omega\).
+
+The last prefix piece has target \(s(T^-)\).  The final reserved set and the
+terminal reserved set are compact and satisfy exactly the three hypotheses
+required by the `choose_terminal_step' field of
+\(\noderef{TerminalSectorAccess}\):
+\[
+  \bigl(T.\mathrm{terminalRegion}(Z)\cup\{T.\mathrm{terminalGate}(Z)\}\bigr)
+   \cap
+   \bigl((|A|\cup |B|\cup |B^+|\cup R_\beta\cup H)\cup Z\cup
+     R_{\rm fin}\bigr)=\emptyset,
+\]
+\[
+  \bigl(T.\mathrm{terminalRegion}(Z)\cup\{T.\mathrm{terminalGate}(Z)\}\bigr)
+   \cap R_{\rm term}=\{T.\mathrm{terminalGate}(Z)\},
+\]
+and
+\[
+  Q_x\cap R_{\rm term}=\emptyset .
+\]
+
+The terminal side arc \(T^-\) starts in \(\Delta_x\setminus Q_x\), outside
+the old drawing and \(Z\), ends at \(\omega\), has carrier in \(\Delta_x\),
+meets \(Q_x\) exactly at \(\omega\), and has relative interior disjoint from
+\[
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z .
+\]
+The terminal connector \(T^+\) starts at \(\omega\), ends at \(t(B^+)\), has
+carrier contained in \(Q_x\), and has relative interior disjoint from the
+same old set.  The point \(\omega\) belongs to \(Q_x\), is different from
+\(t(B^+)\), and avoids the old set and \(Z\).
+
+Finally, \(T^-\) attaches to the final prefix piece in exactly one endpoint,
+every earlier prefix piece is disjoint from \(T^-\), and every prefix piece
+is disjoint from \(T^+\).  Thus the terminal step is glued to the already
+ordered side-prefix rather than chosen independently.
+\end{definition}
