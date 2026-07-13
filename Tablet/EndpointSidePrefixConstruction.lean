@@ -1,4 +1,6 @@
 import Tablet.EndpointSidePrefixAttachment
+import Tablet.EndpointSidePrefixOrderedCorridorDataExists
+import Tablet.EndpointSidePrefixOrderedCorridorDataToAttachment
 import Tablet.FinitePolygonalPerturbation
 import Tablet.FinitePolygonalSet
 import Tablet.IsolatedBranchComponentBypass
@@ -204,7 +206,23 @@ lemma EndpointSidePrefixConstruction
                                                                             Set
                                                                               (EuclideanSpace ℝ
                                                                                 (Fin 2))) ∧
-                                                                      (E.prefixPiece 0).relativeInterior ⊆
+                                                                  (E.prefixPiece 0).relativeInterior ⊆
                                                                         StartSector := by
 -- BODY
-  sorry
+  intro hK hBad hKpts hAsrc hAtgt hBpsrc hAne hAtgt_ne hAsrc_ne
+    hAB hABp hBBp hBplusH hRsub hytail hRtail hyA hXA hAno
+    hXclean hlocal hStartOpen hStartConv hStartClosure hStartNot
+    hStartDisj hxDelta hyDelta hBplusDelta hQsub hQconv hxQclosure
+    hQnontriv hyQ hxnotQ hQold T hTerminal
+  rcases
+    EndpointSidePrefixOrderedCorridorDataExists
+      Aarc Barc BplusArc Rbeta H Bad StartSector DeltaX Qx K XA
+      hK hBad hKpts hAsrc hAtgt hBpsrc hAne hAtgt_ne hAsrc_ne
+      hAB hABp hBBp hBplusH hRsub hytail hRtail hyA hXA hAno
+      hXclean hlocal hStartOpen hStartConv hStartClosure hStartNot
+      hStartDisj hxDelta hyDelta hBplusDelta hQsub hQconv hxQclosure
+      hQnontriv hyQ hxnotQ hQold T hTerminal with
+    ⟨C⟩
+  exact
+    EndpointSidePrefixOrderedCorridorDataToAttachment
+      Aarc Barc BplusArc Rbeta H Bad StartSector DeltaX Qx K XA T C

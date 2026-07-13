@@ -88,7 +88,12 @@
 | EndpointRectangularGoodHeights | proof | Generic middle heights for rectangular wires | closed |
 | EndpointRectangularWireReplacement | proof | Two-segment wires in a rectangle | closed |
 | EndpointSidePrefixAttachment | definition | - | closed |
-| EndpointSidePrefixConstruction | proof | Ordered endpoint side-prefix construction | open |
+| EndpointSidePrefixConstruction | proof | Endpoint side-prefix construction | closed |
+| EndpointSidePrefixEventKind | definition | - | closed |
+| EndpointSidePrefixOrderedCorridorData | definition | - | closed |
+| EndpointSidePrefixOrderedCorridorDataExists | proof | Existence of ordered endpoint side-prefix corridor data | open |
+| EndpointSidePrefixOrderedCorridorDataToAttachment | proof | - | closed |
+| EndpointSidePrefixSameBetaBlockData | definition | - | closed |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |
 | EndpointUnitDiskAlternatingVertexListArc | proof | Alternating vertex list gives a polygonal arc | closed |
@@ -535,4 +540,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 515/530 closed
+**Summary:** 520/535 closed

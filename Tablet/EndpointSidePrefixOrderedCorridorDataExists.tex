@@ -1,0 +1,252 @@
+\begin{lemma}[Existence of ordered endpoint side-prefix corridor data]
+Let \(A\), \(B\), and \(B^+\) be polygonal arcs in \(\mathbb R^2\), with
+carriers \(|A|\), \(|B|\), and \(|B^+|\), and let
+\(R_\beta,H,Z,S_0,\Delta_x,Q_x\subseteq\mathbb R^2\).  Let \(K\) be a finite
+polygonal set with carrier \(H\), and let \(X_A\) be a finite set.  Assume
+that \(Z\) is finite and contains the listed points of \(K\).  Assume
+\[
+  s(A)=s(B),\qquad t(A)=t(B),\qquad s(B^+)=t(A),
+\]
+that \(s(A),t(A),t(B^+)\) are pairwise distinct, and that
+\[
+  |A|\cap|B|=\{s(A),t(A)\},\qquad
+  |A|\cap|B^+|=\{t(A)\},\qquad
+  |B|\cap|B^+|=\{t(A)\}.
+\]
+Assume also
+\[
+  |B^+|\cap H=\{t(A),t(B^+)\},\qquad
+  R_\beta\subseteq H,\qquad t(B^+)\in R_\beta,
+\]
+\[
+  R_\beta\cap(|B|\cup |B^+|)=\{t(B^+)\},\qquad
+  t(B^+)\notin |A|.
+\]
+The finite set \(X_A\) is exactly
+\[
+  |A|\setminus\{s(A),t(A)\}\cap H.
+\]
+The arc \(|A|\) contains no nondegenerate segment lying in \(H\).  For every
+\(p\in X_A\), the point \(p\) is not a listed point of \(K\), lies in the
+relative interior of one elementary segment of \(A\), and lies in the relative
+interior of a unique listed segment of \(K\); the two supporting lines are not
+parallel.  For each \(p\in X_A\) there is a clean local disk: in that disk
+\(H\) is exactly the listed segment of \(K\) through \(p\), and either this
+segment is the local branch of \(R_\beta\), or the disk is disjoint from
+\(R_\beta\).
+
+Assume that \(S_0\) is an open convex initial sector with
+\[
+  s(A)\in\overline{S_0},\qquad s(A)\notin S_0,
+\]
+and
+\[
+  S_0\cap(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z)=\emptyset.
+\]
+Assume
+\[
+  t(A),t(B^+)\in\Delta_x,\quad |B^+|\subseteq\Delta_x,\quad
+  Q_x\subseteq\Delta_x,\quad Q_x\text{ is convex},
+\]
+\[
+  t(A)\in\overline{Q_x},\quad t(B^+)\in Q_x,\quad
+  Q_x\setminus\{t(B^+)\}\ne\emptyset,\quad t(A)\notin Q_x,
+\]
+and
+\[
+  Q_x\cap(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H)=\{t(B^+)\}.
+\]
+Let \(T\) be a terminal-sector access datum in the sense of
+\(\noderef{TerminalSectorAccess}\) for
+\[
+  Old=|A|\cup |B|\cup |B^+|\cup R_\beta\cup H
+\]
+inside \(\Delta_x,Q_x\), with terminal point \(t(B^+)\).  Finally assume the
+incoming terminal compatibility used by the endpoint side construction: for
+every finite set \(Z'\), if \(g=T.\mathrm{terminalGate}(Z')\), then there are
+a point \(h\) and an open convex set \(V_{\rm in}\) such that
+\[
+  h\in V_{\rm in},\quad h\ne g,\quad h\notin Old\cup Z',
+\]
+\[
+  V_{\rm in}\subseteq\Delta_x,\quad
+  V_{\rm in}\cap Q_x=\emptyset,\quad
+  V_{\rm in}\cap(Old\cup Z')=\emptyset,
+\]
+\[
+  g\in\overline{V_{\rm in}},\quad g\notin V_{\rm in},
+\]
+\[
+  [h,g]\subseteq V_{\rm in}\cup\{g\},\qquad
+  (h,g)\subseteq V_{\rm in},
+\]
+\[
+  [h,g]\cap(T.\mathrm{terminalRegion}(Z')\cup\{g\})=\{g\},
+\]
+and
+\[
+  \overline{V_{\rm in}}\cap
+    \overline{T.\mathrm{terminalRegion}(Z')}=\{g\},\qquad
+  V_{\rm in}\cap T.\mathrm{terminalRegion}(Z')=\emptyset .
+\]
+Then there exists an ordered endpoint side-prefix corridor data package in the
+sense of \(\noderef{EndpointSidePrefixOrderedCorridorData}\) for
+\[
+  A,B,B^+,R_\beta,H,Z,S_0,\Delta_x,Q_x,K,X_A,T.
+\]
+\end{lemma}
+\begin{proof}
+Put
+\[
+  u=s(A),\qquad x=t(A),\qquad y=t(B^+),
+\]
+and keep
+\[
+  Old=|A|\cup |B|\cup |B^+|\cup R_\beta\cup H.
+\]
+The construction follows the finite corridor described in the paper: start in
+the endpoint sector at \(u\), traverse the chosen side of \(A\), process the
+crossing disks in traversal order, reserve the terminal incoming sector before
+the last side-collar choice, and then apply the terminal access datum.
+
+First choose the local cells.  The arc \(A\) has finitely many elementary
+segments by \(\noderef{PolygonalArc}\), and \(X_A\) is finite.  For each
+\(p\in X_A\), the clean local-disk hypothesis gives a listed segment of
+\(\noderef{FinitePolygonalSet}\) and a radius on which \(H\) is exactly that
+segment.  Shrink these disks so that each meets \(|A|\) only in the single
+elementary segment of \(A\) containing \(p\), and so that distinct crossing
+disks, endpoint disks, bend disks, and terminal disk pieces are pairwise
+separated.  The shrinkings are possible by applying
+\(\noderef{PositiveSeparation}\) to the finite family of compact pieces that
+must remain disjoint.
+
+Now form the event schedule.  Traverse \(A\) from \(u\) to \(x\).  Insert the
+initial sector event, the ordinary side-slot intervals between local cells,
+the bend events, all crossing events in their order along \(A\), the incoming
+terminal side-collar slot, and finally the terminal access step.  This gives a
+finite list of event kinds as in \(\noderef{EndpointSidePrefixEventKind}\),
+with a source gate, target gate, and open local region for each event.  The
+regions are chosen simultaneously, after shrinking, so that nonconsecutive
+regions are disjoint.  Ordinary side-slot regions lie in the selected collar
+side and have relative interiors disjoint from \(H\); the finite-avoidance
+choices below will keep their chosen arcs inside those regions.
+
+The initial event uses the sector \(S_0\).  Since \(S_0\) is open and convex,
+\(u\in\overline{S_0}\), and \(u\notin S_0\), choose a gate \(g_0\in S_0\)
+arbitrarily close to \(u\), outside the finite set of later gates and outside
+all nonadjacent reserved cells.  The segment from \(u\) to \(g_0\) is contained
+in \(S_0\cup\{u\}\), and its relative interior lies in \(S_0\).  By the
+one-segment case of \(\noderef{PolygonalArc}\), this gives the first prefix
+piece \(C_0\) with the required initial-sector fields.
+
+On ordinary side-slots and bend cells, choose the endpoint-fixed polygonal
+piece inside the assigned open cell by the finite-avoidance construction of
+\(\noderef{FinitePolygonalPerturbation}\).  At each step the forbidden set is
+the old finite bad set \(Z\), the old drawing pieces in \(Old\), the compact
+carriers of all nonadjacent previously chosen pieces, the future terminal
+reserved cells, and the finitely many gates not assigned to this event.  The
+piece is chosen with its prescribed endpoints, contained in its event region,
+and disjoint from that forbidden family except for the one allowed consecutive
+gate.  When the preliminary path is not already an arc, replace it by the
+arc with the same endpoints and carrier contained in the path using
+\(\noderef{PolygonalPathToPolygonalArc}\).  Since the replacement carrier is
+contained in the preliminary carrier, all avoidance and region-containment
+certificates transfer.
+
+For a crossing event \(p\in X_A\setminus R_\beta\), the local disk contains
+the \(A\)-branch and one transverse listed segment of \(K\), and no
+\(R_\beta\)-branch.  Choose the connector as a small translate of the local
+\(A\)-branch between the two side gates.  Because the two supporting lines
+are not parallel, the connector meets the listed segment in exactly one
+relative-interior point \(q_p\).  Varying the translate excludes only finitely
+many forbidden choices, so choose \(q_p\notin Z\), \(q_p\notin K.points\), and
+avoid all other forbidden gates and nonadjacent carriers.  Record the
+connector's event index, put \(q_p\) in \(X_{\rm pre}\), and set
+\(\chi_{\rm pre}(q_p)=p\).  Distinct crossing disks are disjoint, so this
+charge assignment is injective, and the clean local model supplies the unique
+listed segment of \(K\) through \(q_p\).
+
+For a crossing event \(p\in X_A\cap R_\beta\), do not use a bare assertion
+that the selected half-disk remains connected after deleting the
+\(R_\beta\)-branch.  Instead choose and record the whole five-piece block
+\[
+  L^-_p,\quad I_p,\quad \Gamma_p,\quad O_p,\quad L^+_p .
+\]
+The two outer pieces \(L^-_p,L^+_p\) are ordinary side-collar pieces in the
+global event list.  The pieces \(I_p\) and \(O_p\) run from the ordinary
+side-collar gates to two ports \(a_p,b_p\) on an explicitly chosen open
+subcorridor \(U_p\) adjacent to the local branch.  The subcorridor is chosen
+disjoint from \(Old\cup Z\) and from all nonadjacent reserved cells, and the
+two ports lie in one complement component \(C_p\) of \(U_p^c\).  Applying
+\(\noderef{IsolatedBranchComponentBypass}\) to \(U_p\), \(C_p\), and the
+ports gives the middle arc \(\Gamma_p\) from \(a_p\) to \(b_p\), with carrier
+in \(U_p\) and relative interior disjoint from \(Old\cup Z\).  The four joins
+and all nonconsecutive disjointness relations inside the five-piece block are
+then part of the data specified in
+\(\noderef{EndpointSidePrefixSameBetaBlockData}\).  This is exactly the
+additional ordered side-collar access required for a same-\(\beta\) crossing.
+
+Before choosing the final terminal prefix piece, reserve the terminal data.
+Apply the terminal-region field of \(\noderef{TerminalSectorAccess}\) with
+the finite set \(Z\), and write
+\[
+  U_{\rm term}=T.\mathrm{terminalRegion}(Z),\qquad
+  g=T.\mathrm{terminalGate}(Z).
+\]
+The terminal compatibility hypothesis supplies an incoming gate \(h\) and an
+open convex set \(V_{\rm in}\) with the displayed boundary-segment and
+separation properties.  The event immediately before terminal access is the
+one-segment side-collar piece from \(h\) to \(g\).  Its carrier is contained
+in \(V_{\rm in}\cup\{g\}\), its relative interior is contained in
+\(V_{\rm in}\), it is disjoint from \(Q_x\), and it meets
+\(U_{\rm term}\cup\{g\}\) only at \(g\).
+
+Let \(R_{\rm fin}\) be the finite union of carriers of all prefix pieces
+nonconsecutive to the final terminal prefix piece, and let \(R_{\rm term}\)
+be the finite union of all prefix carriers already chosen before the terminal
+access step.  These sets are compact because they are finite unions of compact
+polygonal-arc carriers from \(\noderef{PolygonalArc}\).  The event-schedule
+avoidance and the incoming terminal compatibility give
+\[
+  (U_{\rm term}\cup\{g\})\cap(Old\cup Z\cup R_{\rm fin})=\emptyset,
+\]
+\[
+  (U_{\rm term}\cup\{g\})\cap R_{\rm term}=\{g\},\qquad
+  Q_x\cap R_{\rm term}=\emptyset .
+\]
+These are precisely the three reserved-set hypotheses of the
+`choose_terminal_step' field of \(\noderef{TerminalSectorAccess}\).  Applying
+that field gives the final prefix arc \(C_{\rm term}\), the terminal side arc
+\(T^-\), the connector \(T^+\), and the point \(\omega\), with all terminal
+containment, avoidance, and carrier-intersection properties.
+
+Concatenate the pieces in event order:
+all ordinary and bend pieces, the non-\(R_\beta\) crossing connectors, every
+same-\(\beta\) five-piece block, the incoming terminal slot, and the final
+terminal prefix arc.  Call this final list \(C_0,\ldots,C_r\).  The
+construction of the event regions gives consecutive source identities and
+consecutive carrier intersections.  Nonconsecutive disjointness follows
+because the later event always treated earlier nonconsecutive carriers as
+forbidden; the same-\(\beta\) internal cases are supplied by the block data,
+and the final terminal cases are supplied by the reserved-set conclusion of
+\(\noderef{TerminalSectorAccess}\).
+
+Define \(X_{\rm pre}\) to be the set of charged points \(q_p\) from the
+non-\(R_\beta\) crossing events, with charge map \(q_p\mapsto p\).  The
+ordinary slots and same-\(\beta\) blocks have relative interiors disjoint from
+\(H\), while each non-\(R_\beta\) connector has exactly its one charged
+intersection with \(H\).  Hence \(X_{\rm pre}\) is exactly the set of
+relative-interior prefix contacts with \(H\), the charge map lands in
+\(X_A\setminus R_\beta\), is injective, and satisfies the clean listed-segment
+condition.  The same-\(\beta\) block certificates give the same-\(\beta\)
+fields, and the terminal access output gives all fields involving \(T^-\),
+\(T^+\), and \(\omega\).
+
+Collect these objects and certificates into an
+\(\noderef{EndpointSidePrefixOrderedCorridorData}\) record.  Every field of
+that record has been constructed above: the event schedule and local regions,
+the ordinary slot chain, the non-\(R_\beta\) charge data, the same-\(\beta\)
+five-piece block data, the terminal reserved sets, all attachment-level
+fields, and the initial-sector containment of \(C_0\).  Therefore the ordered
+endpoint side-prefix corridor data package exists.
+\end{proof}

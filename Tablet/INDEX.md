@@ -86,7 +86,12 @@
 | EndpointRectangularGoodHeights | helper | proof | closed | - | Generic middle heights for rectangular wires | PolygonalArc |
 | EndpointRectangularWireReplacement | lemma | proof | closed | - | Two-segment wires in a rectangle | EndpointRectangularGoodHeights, PolygonalArc, StraightSegmentPolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | ComplementComponent, FinitePolygonalSet, PolygonalArc |
-| EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
+| EndpointSidePrefixConstruction | lemma | proof | closed | - | Endpoint side-prefix construction | EndpointSidePrefixAttachment, EndpointSidePrefixOrderedCorridorDataExists, EndpointSidePrefixOrderedCorridorDataToAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
+| EndpointSidePrefixEventKind | definition | definition | closed | - | - | Preamble |
+| EndpointSidePrefixOrderedCorridorData | definition | definition | closed | - | - | EndpointSidePrefixAttachment, EndpointSidePrefixEventKind, EndpointSidePrefixSameBetaBlockData, FinitePolygonalSet, TerminalSectorAccess |
+| EndpointSidePrefixOrderedCorridorDataExists | lemma | proof | open | - | Existence of ordered endpoint side-prefix corridor data | EndpointSidePrefixOrderedCorridorData, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
+| EndpointSidePrefixOrderedCorridorDataToAttachment | helper | proof | closed | - | - | EndpointSidePrefixAttachment, EndpointSidePrefixOrderedCorridorData |
+| EndpointSidePrefixSameBetaBlockData | definition | definition | closed | - | - | ComplementComponent, PolygonalArc |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
 | EndpointUnitDiskAlternatingVertexList | definition | definition | closed | - | - | Preamble |
 | EndpointUnitDiskAlternatingVertexListArc | helper | proof | closed | - | Alternating vertex list gives a polygonal arc | EndpointUnitDiskAlternatingVertexList, PolygonalArc |
@@ -534,4 +539,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 530 nodes | **Closed:** 515 | **Open:** 15
+**Total:** 535 nodes | **Closed:** 520 | **Open:** 15
