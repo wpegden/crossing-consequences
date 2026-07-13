@@ -16,7 +16,11 @@ point \(z_p\in X_{\rm pre}\) on the scheduled non-\(R_\beta\) crossing
 connector, with \(\chi_{\rm pre}(z_p)=p\) and \(z_p\in H\).  For every
 \(p\in X_A\cap R_\beta\), the datum supplies a
 \(\noderef{EndpointSidePrefixSameBetaBlockData}\) certificate for the five
-scheduled pieces centered at the same-\(\beta\) bypass index.
+scheduled pieces centered at the scheduled same-\(\beta\) event index
+\(S.\mathrm{sameBetaEventIndex}(p)\).  The traversal schedule
+\(\noderef{EndpointSidePrefixTraversalScheduleData}\) identifies this
+same-\(\beta\) event index with the bypass index
+\(S.\mathrm{sameBetaBypassIndex}(p)\).
 
 The datum also includes the prefix attachment fields later needed by the
 side-copy argument: the prefix starts at \(s(A)\), consecutive pieces join
@@ -30,16 +34,16 @@ The set \(X_{\rm pre}\) is exactly the set of \(H\)-contacts in the relative
 interiors of prefix pieces, the charge map is injective into
 \(X_A\setminus R_\beta\), and each charged point is a clean transverse
 intersection with a unique listed segment of \(K\).  For same-\(R_\beta\)
-events, the datum records the bypass piece, its open permitted set, its
+events indexed in this way, the datum records the bypass piece, its open
+permitted set, its
 same-component ports, the two neighboring joints, the two outer splices, and
 all nonconsecutive disjointness and relative-interior avoidance certificates
 inside the five-piece block.
 
 The realized-piece datum also carries the compact reserved sets prepared for
-the terminal step.  The final reserved set is the finite union of prefix
-carriers that are nonconsecutive to the final terminal prefix piece, and the
-terminal reserved set is the finite union of prefix carriers already built
-when the terminal access step is applied.  These sets are compact and satisfy
+the terminal step.  These are named sets \(R_{\rm fin}\) and
+\(R_{\rm term}\); the datum requires them to be compact and to satisfy the
+following terminal-access conditions:
 \[
   \bigl(T.\mathrm{terminalRegion}(Z)\cup\{T.\mathrm{terminalGate}(Z)\}\bigr)
   \cap\bigl((|A|\cup |B|\cup |B^+|\cup R_\beta\cup H)\cup Z\cup
