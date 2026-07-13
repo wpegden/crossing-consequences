@@ -12,6 +12,7 @@ structure BigonRerouteOrderedBetaTailData {V : Type*} [Fintype V]
 -- BODY
   tailArc : PolygonalArc
   farEndpoint : V
+  u_mem_beta : u ∈ beta.1
   farEndpoint_mem_beta : farEndpoint ∈ beta.1
   farEndpoint_ne_u : farEndpoint ≠ u
   source_eq : tailArc.source = y
