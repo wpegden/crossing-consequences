@@ -100,6 +100,8 @@
 | EndpointSidePrefixConstructiveMarkedEventCellsDataExists | proof | Constructive marked endpoint event cells | open |
 | EndpointSidePrefixCorridorInputData | definition | - | closed |
 | EndpointSidePrefixEventKind | definition | - | closed |
+| EndpointSidePrefixFiniteCorridorCellData | definition | - | closed |
+| EndpointSidePrefixFiniteCorridorCellDataExists | proof | Finite ordered cells for the endpoint corridor | open |
 | EndpointSidePrefixMarkedCellControlsData | definition | - | closed |
 | EndpointSidePrefixMarkedCellControlsDataExists | proof | Marked cell controls for the endpoint corridor | closed |
 | EndpointSidePrefixMarkedEventCellsData | definition | - | closed |
@@ -572,4 +574,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 544/567 closed
+**Summary:** 545/569 closed

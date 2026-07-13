@@ -6,159 +6,56 @@ shrunk marked-cell data in the sense of
 \(\noderef{EndpointSidePrefixShrunkMarkedCellData}\).
 \end{helper}
 \begin{proof}
-SKETCH:
-We construct exactly the finite corridor described in the proof of the
-bigon-reroute lemma: source sector, side-strip rectangles and bend disks
-along \(A\), clean crossing disks at the finitely many points of \(X_A\),
-five local same-\(R_\beta\) cells at the contacts with the unreplaced
-\(\beta\)-tail, and the terminal incoming cell.  The terminal access region
-is appended as the last event, but it is not included among the cells for
-which compact closure or arbitrary within-cell access is asserted.
+Choose finite corridor-cell data from
+\(\noderef{EndpointSidePrefixFiniteCorridorCellDataExists}\).  We build the
+shrunk marked-cell data by copying the ordered schedule, side region, cells,
+and gates from that finite corridor datum.
 
-The input datum \(\noderef{EndpointSidePrefixCorridorInputData}\) supplies
-the finite set \(X_A\), characterized as
-\[
-  X_A=(|A|\setminus\{s(A),t(A)\})\cap H,
-\]
-and, for each \(p\in X_A\), a clean local model.  Namely there are a listed
-segment \(s\in K.\mathrm{segments}\) and a radius \(\rho>0\) such that
-\[
-  p\in (s_1,s_2),\qquad
-  B(p,\rho)\cap H=B(p,\rho)\cap [s_1,s_2],
-\]
-and either \(p\notin R_\beta\) with
-\[
-  B(p,\rho)\cap R_\beta=\emptyset,
-\]
-or \(p\in R_\beta\) with
-\[
-  [s_1,s_2]\subseteq R_\beta,\qquad
-  B(p,\rho)\cap R_\beta=B(p,\rho)\cap [s_1,s_2].
-\]
-Shrinking these finitely many radii, if necessary, makes the corresponding
-closed crossing disks pairwise disjoint, disjoint from the endpoint cells,
-and disjoint from all nonincident pieces of the arc and forbidden set.  This
-shrinking is legitimate because the listed crossing set is finite and each
-unwanted pair consists of compact disjoint pieces; the positive lower bounds
-are supplied by \(\noderef{PositiveSeparation}\).
+First form the underlying marked event-cell data.  The finite corridor datum
+states that its schedule is an
+\(\noderef{EndpointSidePrefixTraversalScheduleData}\), that every listed cell
+agrees with the corresponding event region of that schedule, and that the
+listed source and target gates agree with the event source and target.  It
+also supplies openness of all event cells, closure membership of both gates,
+consecutive gate equality along the prefix, disjointness of nonconsecutive
+cells and of their closures, the initial cell and source identities, the
+ordinary side-region containment and old-set avoidance fields, the clean
+non-\(R_\beta\) crossing-disk models, the ordered five-cell same-\(R_\beta\)
+block models, and all terminal incoming and terminal access identities.  These
+are exactly the fields of
+\(\noderef{EndpointSidePrefixMarkedEventCellsData}\), so copying them gives
+the marked event-cell component of the desired shrunk data.
 
-Away from those disks and from the endpoint neighborhoods, apply
-\(\noderef{PolygonalArcCollar}\) to the polygonal arc \(A\), using as
-forbidden compact set the finite union of the old pieces that must be avoided
-off the prescribed local disks.  Choose the side whose source-end germ agrees
-with the sector \(S_0\) in the input datum.  The collar is a finite chain of
-rectangles along the elementary straight subsegments of \(A\), joined by bend
-neighborhoods.  On each elementary subsegment, insert the crossing disks in
-their affine order along that subsegment.  The remaining portions of the
-chosen side strip are ordinary side slots, and the vertex neighborhoods are
-bend cells.  At a point of \(X_A\setminus R_\beta\) insert one crossing cell.
-At a point of \(X_A\cap R_\beta\), insert five consecutive cells in the order
-left side slot, input slot, bypass core, output slot, right side slot.  The
-terminal compatibility field of
-\(\noderef{EndpointSidePrefixCorridorInputData}\), applied to the same finite
-bad set \(Z\), gives a point \(h\) and an open convex cell \(V_{\rm in}\)
-inside \(\Delta_x\), disjoint from \(Q_x\) and from the old forbidden set,
-with boundary gate \(g=T.\mathrm{terminalGate}(Z)\) and
-\[
-  [h,g]\subseteq V_{\rm in}\cup\{g\},\qquad
-  (h,g)\subseteq V_{\rm in},
-\]
-\[
-  [h,g]\cap(T.\mathrm{terminalRegion}(Z)\cup\{g\})=\{g\},
-\]
-\[
-  \overline{V_{\rm in}}\cap
-    \overline{T.\mathrm{terminalRegion}(Z)}=\{g\},\qquad
-  V_{\rm in}\cap T.\mathrm{terminalRegion}(Z)=\emptyset .
-\]
-The terminal access cell is \(T.\mathrm{terminalRegion}(Z)\), whose openness
-and boundary gate properties are part of \(\noderef{TerminalSectorAccess}\).
-It is kept as the final access event only; the later terminal arc inside this
-region is supplied by \(T.\mathrm{choose\_terminal\_step}\), not by a generic
-cell-connectivity assertion here.
+It remains to provide only the extra preterminal control fields required by
+\(\noderef{EndpointSidePrefixShrunkMarkedCellData}\).  The finite corridor
+datum explicitly records that the initial event, every ordinary side-slot or
+bend event, every non-\(R_\beta\) crossing event, all five events in each
+same-\(R_\beta\) bypass block, and the terminal incoming event have indices
+strictly smaller than \(S.r\).  It also records that the terminal access event
+is \(S.r\) and follows the terminal incoming event.  Therefore the terminal
+access region \(T.\mathrm{terminalRegion}(Z)\) is not among the cells over
+which the compact-closure, gate-access, or within-cell path-access fields are
+quantified.
 
-The preceding paragraph gives a finite linearly ordered list of preliminary
-preterminal subcells and preliminary gates: the initial sector, ordinary
-side-strip slots and bend neighborhoods, the non-\(R_\beta\) crossing cells,
-all five members of each same-\(R_\beta\) bypass block, and the terminal
-incoming cell \(V_{\rm in}\).  Consecutive preterminal subcells meet only at
-the intended gate, while nonconsecutive subcells are disjoint.  Each
-forbidden condition involves only finitely many compact sets: compactness of
-the arc carriers and of the finite polygonal set is supplied by
-\(\noderef{PolygonalArc}\), \(\noderef{EndpointSidePrefixCorridorInputData}\),
-and the finite carrier description in \(\noderef{FinitePolygonalSet}\).
-Applying
-\(\noderef{PositiveSeparation}\) to every nonincident pair and taking the
-minimum of the resulting positive bounds gives a single positive clearance.
-Shrink every preliminary rectangle, sector, and disk by less than half of the
-clearance, while keeping each consecutive gate fixed on the common boundary
-of its two adjacent cells.  Since the shrinkings are inside the original
-local models, they preserve the side-strip, crossing-disk, same-\(\beta\),
-and terminal incoming placements.  Since the shrink amount is below the
-clearance, the closures of nonconsecutive marked cells are disjoint.  Because
-\(Q_x\) was included among the terminal forbidden compact sets for all cells
-preceding the terminal access event, every preterminal marked-cell closure is
-disjoint from \(Q_x\).
+For each preterminal index \(i<S.r\), use the preterminal control field of
+\(\noderef{EndpointSidePrefixFiniteCorridorCellData}\).  It gives compactness
+of \(\overline{U_i}\), disjointness of \(\overline{U_i}\) from \(Q_x\),
+distinctness of the two gates, an access point and an exit point in \(U_i\),
+the two gate-to-interior segment containments, and polygonal path access
+between any two points of \(U_i\).  Choosing these access and exit points for
+all preterminal \(i\) gives the functions
+\(\mathrm{cellAccessPoint}\) and \(\mathrm{cellExitPoint}\).  For indices that
+are not preterminal, choose arbitrary values; the shrunk-cell fields never
+ask for their access data.  The segment containments, compactness,
+\(Q_x\)-disjointness, gate distinctness, and path-access assertions for
+preterminal indices are then exactly the corresponding finite-corridor
+controls.
 
-Index the resulting open marked cells in traversal order.  Define the
-traversal schedule \(S\) by recording the number of prefix cells, the event
-kind, event region, source gate, target gate, ordinary side-slot indices,
-non-\(R_\beta\) crossing indices, same-\(R_\beta\) middle indices, and the two
-terminal indices.  The first event is the source sector.  The terminal access
-event is last and follows the terminal incoming event, so
-\[
-  S.\mathrm{terminalAccessIndex}=S.r,\qquad
-  S.\mathrm{terminalAccessIndex}
-    =S.\mathrm{terminalIncomingIndex}+1 .
-\]
-The initial event, every ordinary side-slot or bend event, every
-non-\(R_\beta\) crossing event, all five events in each same-\(R_\beta\)
-block, and the terminal incoming event were placed before this final access
-event; hence their indices are strictly smaller than \(S.r\).  The gates are
-chosen on distinct boundary points of the corresponding positive-width
-sector, rectangle, disk, or terminal incoming cell.  In particular, the first
-target gate differs from \(s(A)\), every ordinary source gate differs from
-its target gate, and the terminal compatibility field gives
-\(h\neq T.\mathrm{terminalGate}(Z)\) for the terminal incoming pair.  Thus
-every preterminal source gate is distinct from its target gate.
-
-For consecutive cells, the target gate of the first is, by construction, the
-same point as the source gate of the next.  The clean local disk alternatives
-above give the non-\(R_\beta\) and same-\(R_\beta\) local model fields.  The
-chosen side strip is open, disjoint from \(|A|\), and has \(A^\circ\) in its
-closure by \(\noderef{PolygonalArcCollar}\).  The ordinary side-slot and bend
-cells lie in this side strip and avoid
-\[
-  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z
-\]
-because all such old pieces were placed in the finite forbidden family before
-the side strip and its subcells were shrunk.  These facts are exactly the
-fields of \(\noderef{EndpointSidePrefixMarkedEventCellsData}\).
-
-It remains to record the preterminal access fields.  In each preterminal
-marked cell choose an access point and an exit point close enough to the
-corresponding source and target gates.  The preterminal cells are sectors,
-rectangles, bend disks, crossing disks, same-\(\beta\) subdisk cells, or the
-convex terminal incoming cell \(V_{\rm in}\), possibly after replacing a
-cell by a smaller open subcell inside the same local model.  Hence the
-straight segment from a gate to a sufficiently near interior point remains in
-the cell together with the gate, and similarly for the exit point and target
-gate.  Each preterminal closure is compact because it is a closed subset of
-one of the finitely many compact closed sectors, rectangles, or disks used in
-the construction.
-
-Finally, any two points of a single preterminal marked cell are joined by a
-polygonal path inside that cell.  For a convex sector, rectangle, disk, or
-terminal incoming cell this is the straight segment.  For a side-collar or
-bypass cell assembled from finitely many overlapping rectangular or disk
-pieces, choose a finite chain of overlaps connecting the two points and
-concatenate the corresponding straight subsegments; the carrier stays inside
-the marked cell because each subsegment is chosen inside one member of the
-chain.  This produces polygonal paths, not polygonal arcs, and therefore it
-also covers the case of equal endpoints without invoking a degenerate arc.
-These choices give exactly the access points, gate-access segments,
-preterminal compact closure fields, preterminal closure disjointness from
-\(Q_x\), strict preterminal index bounds, distinct preterminal gate fields,
-and polygonal path access fields required by
-\(\noderef{EndpointSidePrefixShrunkMarkedCellData}\).
+Combining the copied marked event-cell data with these chosen preterminal
+access controls gives all fields of
+\(\noderef{EndpointSidePrefixShrunkMarkedCellData}\).  The construction makes
+no compactness, gate-access, or path-access assertion for the final terminal
+access cell; that cell remains governed later by
+\(\noderef{TerminalSectorAccess}\) through
+\(T.\mathrm{choose\_terminal\_step}\).
 \end{proof}

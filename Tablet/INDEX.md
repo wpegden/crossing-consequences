@@ -98,6 +98,8 @@
 | EndpointSidePrefixConstructiveMarkedEventCellsDataExists | helper | proof | open | - | Constructive marked endpoint event cells | EndpointSidePrefixConstructiveMarkedEventCellsData, EndpointSidePrefixMarkedCellControlsData, EndpointSidePrefixMarkedCellControlsDataExists, EndpointSidePrefixMarkedEventCellsData, EndpointSidePrefixNonBetaCrossingPiecesData, EndpointSidePrefixNonBetaCrossingPiecesDataExists, EndpointSidePrefixSameBetaBlockData, EndpointSidePrefixSameBetaBlockPiecesData, EndpointSidePrefixSameBetaBlockPiecesDataExists, EndpointSidePrefixTerminalReservedSetData, EndpointSidePrefixTerminalReservedSetDataExists |
 | EndpointSidePrefixCorridorInputData | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc, TerminalSectorAccess |
 | EndpointSidePrefixEventKind | definition | definition | closed | - | - | Preamble |
+| EndpointSidePrefixFiniteCorridorCellData | definition | definition | closed | - | - | EndpointSidePrefixCorridorInputData, EndpointSidePrefixTraversalScheduleData, PolygonalPath |
+| EndpointSidePrefixFiniteCorridorCellDataExists | helper | proof | open | - | Finite ordered cells for the endpoint corridor | EndpointSidePrefixCorridorInputData, EndpointSidePrefixFiniteCorridorCellData, EndpointSidePrefixTraversalScheduleData, FinitePolygonalSet, PolygonalArc, PolygonalArcCollar, PolygonalPath, PolygonalPathConcat, PolygonalPathSegment, PositiveSeparation, TerminalSectorAccess |
 | EndpointSidePrefixMarkedCellControlsData | definition | definition | closed | - | - | EndpointSidePrefixMarkedEventCellsData, PolygonalPath |
 | EndpointSidePrefixMarkedCellControlsDataExists | helper | proof | closed | - | Marked cell controls for the endpoint corridor | EndpointSidePrefixMarkedCellControlsData, EndpointSidePrefixNonCrossingCellPieceData, EndpointSidePrefixNonCrossingCellPieceDataExists, EndpointSidePrefixShrunkMarkedCellData, EndpointSidePrefixShrunkMarkedCellDataExists |
 | EndpointSidePrefixMarkedEventCellsData | definition | definition | closed | - | - | EndpointSidePrefixCorridorInputData, EndpointSidePrefixTraversalScheduleData |
@@ -117,7 +119,7 @@
 | EndpointSidePrefixSameBetaBlockPiecesData | definition | definition | closed | - | - | EndpointSidePrefixMarkedCellControlsData, EndpointSidePrefixSameBetaBlockData |
 | EndpointSidePrefixSameBetaBlockPiecesDataExists | helper | proof | open | - | Five-piece same-\(R_\beta\) bypass blocks | EndpointSidePrefixMarkedCellControlsData, EndpointSidePrefixSameBetaBlockData, EndpointSidePrefixSameBetaBlockPiecesData, FinitePolygonalPerturbation, IsolatedBranchComponentBypass, PositiveSeparation |
 | EndpointSidePrefixShrunkMarkedCellData | definition | definition | closed | - | - | EndpointSidePrefixMarkedEventCellsData, PolygonalPath |
-| EndpointSidePrefixShrunkMarkedCellDataExists | helper | proof | open | - | Shrunk marked cells for the endpoint corridor | EndpointSidePrefixCorridorInputData, EndpointSidePrefixMarkedEventCellsData, EndpointSidePrefixShrunkMarkedCellData, FinitePolygonalSet, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
+| EndpointSidePrefixShrunkMarkedCellDataExists | helper | proof | open | - | Shrunk marked cells for the endpoint corridor | EndpointSidePrefixFiniteCorridorCellData, EndpointSidePrefixFiniteCorridorCellDataExists, EndpointSidePrefixMarkedEventCellsData, EndpointSidePrefixShrunkMarkedCellData, EndpointSidePrefixTraversalScheduleData, TerminalSectorAccess |
 | EndpointSidePrefixTerminalAssemblyData | definition | definition | closed | - | - | EndpointSidePrefixRealizedPieceData |
 | EndpointSidePrefixTerminalAssemblyDataExists | helper | proof | closed | - | Terminal reserved-set assembly for the side prefix | EndpointSidePrefixCoherentComponentsDataExists, EndpointSidePrefixRealizedPieceDataExists, EndpointSidePrefixTerminalAssemblyData |
 | EndpointSidePrefixTerminalReservedSetData | definition | definition | closed | - | - | EndpointSidePrefixMarkedCellControlsData |
@@ -571,4 +573,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 567 nodes | **Closed:** 544 | **Open:** 23
+**Total:** 569 nodes | **Closed:** 545 | **Open:** 24

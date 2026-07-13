@@ -1,11 +1,8 @@
-import Tablet.EndpointSidePrefixCorridorInputData
-import Tablet.FinitePolygonalSet
+import Tablet.EndpointSidePrefixFiniteCorridorCellData
+import Tablet.EndpointSidePrefixFiniteCorridorCellDataExists
 import Tablet.EndpointSidePrefixMarkedEventCellsData
 import Tablet.EndpointSidePrefixShrunkMarkedCellData
-import Tablet.PolygonalArc
-import Tablet.PolygonalArcCollar
-import Tablet.PolygonalPathToPolygonalArc
-import Tablet.PositiveSeparation
+import Tablet.EndpointSidePrefixTraversalScheduleData
 import Tablet.TerminalSectorAccess
 
 open Classical
