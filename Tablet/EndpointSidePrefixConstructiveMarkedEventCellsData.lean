@@ -1,5 +1,6 @@
 import Tablet.EndpointSidePrefixMarkedEventCellsData
 import Tablet.EndpointSidePrefixSameBetaBlockData
+import Tablet.PolygonalPath
 
 open Classical
 noncomputable section
@@ -21,25 +22,25 @@ structure EndpointSidePrefixConstructiveMarkedEventCellsData
   cellAccessPoint : ℕ → EuclideanSpace ℝ (Fin 2)
   cellExitPoint : ℕ → EuclideanSpace ℝ (Fin 2)
   cell_access_mem :
-    ∀ i : ℕ, i < S.eventCount → cellAccessPoint i ∈ markedCell i
+    ∀ i : ℕ, i < S.r → cellAccessPoint i ∈ markedCell i
   cell_exit_mem :
-    ∀ i : ℕ, i < S.eventCount → cellExitPoint i ∈ markedCell i
+    ∀ i : ℕ, i < S.r → cellExitPoint i ∈ markedCell i
   source_gate_access_segment :
-    ∀ i : ℕ, i < S.eventCount →
+    ∀ i : ℕ, i < S.r →
       segment ℝ (sourceGate i) (cellAccessPoint i) ⊆
         markedCell i ∪
           ({sourceGate i} : Set (EuclideanSpace ℝ (Fin 2)))
   target_gate_access_segment :
-    ∀ i : ℕ, i < S.eventCount →
+    ∀ i : ℕ, i < S.r →
       segment ℝ (cellExitPoint i) (targetGate i) ⊆
         markedCell i ∪
           ({targetGate i} : Set (EuclideanSpace ℝ (Fin 2)))
   cell_polygonal_access :
-    ∀ i : ℕ, i < S.eventCount →
+    ∀ i : ℕ, i < S.r →
       ∀ a : EuclideanSpace ℝ (Fin 2), a ∈ markedCell i →
         ∀ b : EuclideanSpace ℝ (Fin 2), b ∈ markedCell i →
-          ∃ C : PolygonalArc,
-            C.source = a ∧ C.target = b ∧ C.carrier ⊆ markedCell i
+          ∃ γ : PolygonalPath,
+            γ.source = a ∧ γ.target = b ∧ γ.carrier ⊆ markedCell i
   initial_piece_available :
     ∃ C : PolygonalArc,
       C.source = Aarc.source ∧

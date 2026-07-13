@@ -46,6 +46,19 @@ slot.  At each bend of \(A\), retain the bend disk on the same side of the
 arc.  The finiteness of the vertices of \(A\) and of \(X_A\) makes this a
 finite ordered list.
 
+At the source endpoint do not use the whole input sector \(S_0\) as the first
+cell.  The input datum gives that \(S_0\) is open and convex, that
+\(s(A)\in\overline{S_0}\setminus S_0\), and that \(S_0\) avoids the old
+forbidden set.  Choose a smaller open polygonal sector \(U_0\subset S_0\) on
+the selected side, with \(s(A)\in\overline{U_0}\), whose closure is compact,
+disjoint from \(Q_x\), and contained in the endpoint disk and collar side
+chosen above.  Choose its target gate on the adjacent side-corridor boundary
+and choose it so that it lies in \(\overline{U_0}\) and is distinct from
+\(s(A)\).  The source gate of the first event is \(s(A)\).  Because \(U_0\)
+is a positive-width polygonal sector, it has the required gate access and
+within-cell polygonal path access.  This is the initial corridor cell; the
+raw sector \(S_0\) remains only the ambient source sector containing it.
+
 At a crossing point \(p\in X_A\setminus R_\beta\), put one clean crossing cell
 inside the disk \(B(p,\rho_p)\).  Its source and target gates are chosen on
 the two adjacent side-strip slots.  Since \(R_\beta\) is absent from the disk
@@ -81,7 +94,7 @@ closure or generic path access in this terminal access region; it is kept only
 as the final event that will later be consumed by
 \(T.\mathrm{choose\_terminal\_step}\).
 
-Order all the cells in traversal order: the initial sector \(S_0\), the
+Order all the cells in traversal order: the shrunken initial cell \(U_0\), the
 ordinary side-strip and bend cells along the selected side of \(A\), the
 single non-\(R_\beta\) crossing cells, the five-cell same-\(R_\beta\) bypass
 blocks, the terminal incoming cell \(V_{\rm in}\), and finally the terminal
@@ -96,8 +109,11 @@ holding the consecutive gate points fixed.  The shrinkings stay inside the
 same local models, so they preserve the side-strip, crossing-disk,
 same-\(R_\beta\), and terminal incoming properties.  They also make the
 closures of nonconsecutive event cells disjoint and keep every preterminal
-closure disjoint from \(Q_x\), because \(Q_x\) was included in the forbidden
-family for all preterminal cells.
+closure disjoint from \(Q_x\): the initial cell was chosen in the source
+endpoint disk away from \(Q_x\), the ordinary and crossing cells lie in the
+side-corridor and crossing neighborhoods chosen away from the terminal
+quadrant \(Q_x\), and the terminal incoming cell has \(Q_x\)-disjointness
+from the terminal compatibility field.
 
 Define the traversal schedule \(S\) from this ordered finite list.  Its
 event count is the length of the list.  The prefix length \(S.r\) is the
@@ -139,9 +155,11 @@ points coincide, without producing or requiring a degenerate polygonal arc.
 
 All fields in \(\noderef{EndpointSidePrefixFiniteCorridorCellData}\) have now
 been assigned: the ordered schedule, the side region, the marked cells, their
-gates, the clean local crossing and same-\(R_\beta\) disk models, the terminal
-incoming and terminal access relations, consecutive gate equality,
-nonconsecutive closure disjointness after simultaneous shrinking, and the
-preterminal compactness, gate-distinctness, gate-access, and polygonal-path
-access controls.  Hence the required finite corridor-cell data exists.
+gates, the containment of the shrunken initial cell in \(S_0\) with \(s(A)\)
+in its closure, the clean local crossing and same-\(R_\beta\) disk models,
+the terminal incoming and terminal access relations, consecutive gate
+equality, nonconsecutive closure disjointness after simultaneous shrinking,
+and the preterminal compactness, gate-distinctness, gate-access, and
+polygonal-path access controls.  Hence the required finite corridor-cell data
+exists.
 \end{proof}

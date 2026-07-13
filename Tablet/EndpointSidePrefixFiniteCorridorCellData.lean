@@ -47,7 +47,8 @@ structure EndpointSidePrefixFiniteCorridorCellData
     ∀ i j : ℕ, i < S.eventCount → j < S.eventCount → i + 1 < j →
       Disjoint (closure (cell i)) (closure (cell j))
   initial_index_preterminal : 0 < S.r
-  initial_cell_region : cell 0 = StartSector
+  initial_cell_subset_start : cell 0 ⊆ StartSector
+  initial_source_mem_cell_closure : Aarc.source ∈ closure (cell 0)
   initial_cell_source : sourceGate 0 = Aarc.source
   ordinary_corridor_cell :
     ∀ i : ℕ, i ∈ S.ordinarySlotIndices →

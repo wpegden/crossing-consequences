@@ -45,7 +45,8 @@ structure EndpointSidePrefixMarkedEventCellsData
   nonconsecutive_marked_cell_closures_disjoint :
     ∀ i j : ℕ, i < S.eventCount → j < S.eventCount → i + 1 < j →
       Disjoint (closure (markedCell i)) (closure (markedCell j))
-  initial_cell_region : markedCell 0 = StartSector
+  initial_cell_subset_start : markedCell 0 ⊆ StartSector
+  initial_source_mem_cell_closure : Aarc.source ∈ closure (markedCell 0)
   initial_cell_source : sourceGate 0 = Aarc.source
   ordinary_cell_subset_side :
     ∀ i : ℕ, i ∈ S.ordinarySlotIndices → markedCell i ⊆ sideRegion

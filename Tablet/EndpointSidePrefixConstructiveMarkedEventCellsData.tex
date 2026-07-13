@@ -6,14 +6,15 @@ marked event-cell data in the sense of
 extra construction information needed to realize the cells by polygonal
 pieces.
 
-For each scheduled cell the data give interior access and exit points joined
-to the source and target gates by straight segments contained in the cell
-together with the relevant gate.  Any two interior points of a marked cell
-can be joined by a polygonal arc inside that cell.  The initial cell has an
-endpoint-fixed initial arc from \(s(A)\) to the first target gate.  Every
-ordinary side-slot or bend cell has an endpoint-fixed polygonal arc from its
-source gate to its target gate whose relative interior avoids \(H\) and the
-old forbidden set.
+For each preterminal scheduled cell \(i<S.r\) the data give interior access
+and exit points joined to the source and target gates by straight segments
+contained in the cell together with the relevant gate.  Any two interior
+points of such a preterminal marked cell can be joined by a polygonal path
+inside that cell.  No corresponding generic access assertion is made for the
+final terminal access region.  The initial cell has an endpoint-fixed initial
+arc from \(s(A)\) to the first target gate.  Every ordinary side-slot or bend
+cell has an endpoint-fixed polygonal arc from its source gate to its target
+gate whose relative interior avoids \(H\) and the old forbidden set.
 
 For each non-\(R_\beta\) crossing point \(p\in X_A\setminus R_\beta\), the
 data give an endpoint-fixed local crossing arc in the scheduled crossing
