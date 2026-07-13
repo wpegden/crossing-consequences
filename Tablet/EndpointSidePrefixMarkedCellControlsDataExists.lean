@@ -1,11 +1,8 @@
-import Tablet.EndpointSidePrefixCorridorInputData
-import Tablet.EndpointSidePrefixMarkedEventCellsData
 import Tablet.EndpointSidePrefixMarkedCellControlsData
-import Tablet.FinitePolygonalPerturbation
-import Tablet.PolygonalArc
-import Tablet.PolygonalArcCollar
-import Tablet.PolygonalPathToPolygonalArc
-import Tablet.PositiveSeparation
+import Tablet.EndpointSidePrefixNonCrossingCellPieceData
+import Tablet.EndpointSidePrefixNonCrossingCellPieceDataExists
+import Tablet.EndpointSidePrefixShrunkMarkedCellData
+import Tablet.EndpointSidePrefixShrunkMarkedCellDataExists
 
 open Classical
 noncomputable section
@@ -25,4 +22,32 @@ lemma EndpointSidePrefixMarkedCellControlsDataExists
       (EndpointSidePrefixMarkedCellControlsData
         Aarc Barc BplusArc Rbeta H Bad StartSector DeltaX Qx K XA T I) := by
 -- BODY
-  sorry
+  rcases EndpointSidePrefixShrunkMarkedCellDataExists
+      (Aarc := Aarc) (Barc := Barc) (BplusArc := BplusArc)
+      (Rbeta := Rbeta) (H := H) (Bad := Bad)
+      (StartSector := StartSector) (DeltaX := DeltaX) (Qx := Qx)
+      (K := K) (XA := XA) (T := T) I with ⟨M⟩
+  rcases EndpointSidePrefixNonCrossingCellPieceDataExists
+      (Aarc := Aarc) (Barc := Barc) (BplusArc := BplusArc)
+      (Rbeta := Rbeta) (H := H) (Bad := Bad)
+      (StartSector := StartSector) (DeltaX := DeltaX) (Qx := Qx)
+      (K := K) (XA := XA) (T := T) I M with ⟨P⟩
+  exact
+    ⟨{
+      toEndpointSidePrefixMarkedEventCellsData :=
+        M.toEndpointSidePrefixMarkedEventCellsData
+      cellAccessPoint := M.cellAccessPoint
+      cellExitPoint := M.cellExitPoint
+      cell_access_mem := M.cell_access_mem
+      cell_exit_mem := M.cell_exit_mem
+      marked_cell_closure_compact := M.marked_cell_closure_compact
+      prefix_marked_cell_closure_disjoint_Q :=
+        M.prefix_marked_cell_closure_disjoint_Q
+      source_gate_access_segment := M.source_gate_access_segment
+      target_gate_access_segment := M.target_gate_access_segment
+      cell_polygonal_access := M.cell_polygonal_access
+      initial_piece_available := P.initial_piece_available
+      ordinary_piece_available := P.ordinary_piece_available
+      terminal_incoming_piece_available :=
+        P.terminal_incoming_piece_available
+    }⟩

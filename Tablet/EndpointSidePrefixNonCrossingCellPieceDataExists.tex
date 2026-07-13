@@ -1,0 +1,72 @@
+\begin{helper}[Non-crossing pieces inside the marked cells]
+Let \(M\) be shrunk marked-cell data for an endpoint side-prefix corridor in
+the sense of \(\noderef{EndpointSidePrefixShrunkMarkedCellData}\).  Then
+there exists non-crossing cell-piece data for \(M\) in the sense of
+\(\noderef{EndpointSidePrefixNonCrossingCellPieceData}\).
+\end{helper}
+\begin{proof}
+We build only the initial, ordinary side-slot and bend, and terminal incoming
+pieces.  The non-\(R_\beta\) crossing pieces and same-\(R_\beta\) five-piece
+blocks are deliberately not part of this node; they are handled by the
+separate crossing-model nodes downstream.
+
+For the initial piece, the marked-cell fields inherited by
+\(\noderef{EndpointSidePrefixShrunkMarkedCellData}\) say that the first cell
+is the source sector \(S_0\), that the first source gate is \(s(A)\), and
+that the first target gate lies in the closure of the first marked cell.  The
+shrunk data also provide an interior access point, an interior exit point,
+the gate-to-interior segment containments, and a polygonal arc inside the
+first marked cell between the two interior points.  Concatenating the segment
+from \(s(A)\) to the access point, the interior polygonal arc, and the
+segment from the exit point to the first target gate gives a polygonal path
+from \(s(A)\) to that target gate whose carrier lies in the first marked cell
+together with the two endpoint gates and whose relative interior lies in the
+first marked cell.  If the concatenated path has redundant vertices or a
+self-intersection, apply \(\noderef{PolygonalPathToPolygonalArc}\) to extract
+a simple polygonal subarc with the same endpoints and carrier contained in
+the path carrier.  This is the initial piece.
+
+Fix an ordinary side-slot or bend index \(i\).  By the definition of marked
+event cells, cited through
+\(\noderef{EndpointSidePrefixShrunkMarkedCellData}\), the marked cell for
+\(i\) lies in the chosen side region and is disjoint from
+\[
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z .
+\]
+The same access-point, exit-point, gate-segment, and within-cell polygonal
+access fields used in the initial case give a polygonal path from the
+scheduled source gate to the scheduled target gate whose carrier lies in the
+marked cell together with those two gates and whose open part lies in the
+cell.  Applying \(\noderef{PolygonalPathToPolygonalArc}\) removes redundant
+vertices and self-intersections while preserving the endpoints and keeping
+the carrier inside the original path carrier.  The resulting polygonal arc
+therefore has carrier contained in the marked cell together with the two
+scheduled gates, and its relative interior is contained in the marked cell.
+Since the marked cell is disjoint from \(H\) and from
+\(|A|\cup |B|\cup |B^+|\cup R_\beta\cup Z\), this relative interior is
+disjoint from \(H\) and from
+\[
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup Z .
+\]
+This gives the required ordinary piece for \(i\).  The construction is
+uniform in \(i\), so it gives the ordinary-piece field for every scheduled
+ordinary side-slot and bend index.
+
+For the terminal incoming piece, the terminal fields inherited by
+\(\noderef{EndpointSidePrefixShrunkMarkedCellData}\) give the source gate
+\(h\), the boundary gate \(g=T.\mathrm{terminalGate}(Z)\), the convex terminal
+incoming cell \(V_{\rm in}\), and the containments
+\[
+  [h,g]\subseteq V_{\rm in}\cup\{g\},\qquad
+  (h,g)\subseteq V_{\rm in}.
+\]
+The straight segment from \(h\) to \(g\), viewed as a polygonal path and then
+as a polygonal arc after applying \(\noderef{PolygonalPathToPolygonalArc}\)
+if necessary, therefore has source \(h\), target \(g\), carrier contained in
+the terminal incoming marked cell together with its endpoints, and relative
+interior contained in that marked cell.  This is exactly the terminal
+incoming field.
+
+The three constructions supply all fields of
+\(\noderef{EndpointSidePrefixNonCrossingCellPieceData}\).
+\end{proof}

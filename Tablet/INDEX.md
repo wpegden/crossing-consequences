@@ -99,11 +99,13 @@
 | EndpointSidePrefixCorridorInputData | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc, TerminalSectorAccess |
 | EndpointSidePrefixEventKind | definition | definition | closed | - | - | Preamble |
 | EndpointSidePrefixMarkedCellControlsData | definition | definition | closed | - | - | EndpointSidePrefixMarkedEventCellsData |
-| EndpointSidePrefixMarkedCellControlsDataExists | helper | proof | open | - | Marked cell controls for the endpoint corridor | EndpointSidePrefixCorridorInputData, EndpointSidePrefixMarkedCellControlsData, EndpointSidePrefixMarkedEventCellsData, FinitePolygonalPerturbation, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation |
+| EndpointSidePrefixMarkedCellControlsDataExists | helper | proof | closed | - | Marked cell controls for the endpoint corridor | EndpointSidePrefixMarkedCellControlsData, EndpointSidePrefixNonCrossingCellPieceData, EndpointSidePrefixNonCrossingCellPieceDataExists, EndpointSidePrefixShrunkMarkedCellData, EndpointSidePrefixShrunkMarkedCellDataExists |
 | EndpointSidePrefixMarkedEventCellsData | definition | definition | closed | - | - | EndpointSidePrefixCorridorInputData, EndpointSidePrefixTraversalScheduleData |
 | EndpointSidePrefixMarkedEventCellsDataExists | helper | proof | closed | - | Marked endpoint side-collar event cells | EndpointSidePrefixConstructiveMarkedEventCellsDataExists |
 | EndpointSidePrefixNonBetaCrossingPiecesData | definition | definition | closed | - | - | EndpointSidePrefixMarkedCellControlsData |
 | EndpointSidePrefixNonBetaCrossingPiecesDataExists | helper | proof | open | - | Fixed-gate non-\(R_\beta\) crossing pieces | EndpointSidePrefixCorridorInputData, EndpointSidePrefixMarkedCellControlsData, EndpointSidePrefixNonBetaCrossingPiecesData, FinitePolygonalPerturbation, PositiveSeparation |
+| EndpointSidePrefixNonCrossingCellPieceData | definition | definition | closed | - | - | EndpointSidePrefixShrunkMarkedCellData |
+| EndpointSidePrefixNonCrossingCellPieceDataExists | helper | proof | open | - | Non-crossing pieces inside the marked cells | EndpointSidePrefixNonCrossingCellPieceData, EndpointSidePrefixShrunkMarkedCellData, PolygonalPathToPolygonalArc |
 | EndpointSidePrefixOrderedCorridorData | definition | definition | closed | - | - | EndpointSidePrefixAttachment, EndpointSidePrefixEventKind, EndpointSidePrefixSameBetaBlockData, FinitePolygonalSet, TerminalSectorAccess |
 | EndpointSidePrefixOrderedCorridorDataExists | lemma | proof | closed | - | Existence of ordered endpoint side-prefix corridor data | EndpointSidePrefixCorridorInputData, EndpointSidePrefixOrderedCorridorData, EndpointSidePrefixOrderedCorridorDataFromComponents, EndpointSidePrefixRealizedPieceDataExists, EndpointSidePrefixTerminalAssemblyDataExists, EndpointSidePrefixTraversalScheduleDataExists, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
 | EndpointSidePrefixOrderedCorridorDataFromComponents | helper | proof | closed | - | Assembling ordered corridor data from component records | EndpointSidePrefixOrderedCorridorData, EndpointSidePrefixTerminalAssemblyData |
@@ -114,6 +116,8 @@
 | EndpointSidePrefixSameBetaBlockData | definition | definition | closed | - | - | ComplementComponent, PolygonalArc |
 | EndpointSidePrefixSameBetaBlockPiecesData | definition | definition | closed | - | - | EndpointSidePrefixMarkedCellControlsData, EndpointSidePrefixSameBetaBlockData |
 | EndpointSidePrefixSameBetaBlockPiecesDataExists | helper | proof | open | - | Five-piece same-\(R_\beta\) bypass blocks | EndpointSidePrefixMarkedCellControlsData, EndpointSidePrefixSameBetaBlockData, EndpointSidePrefixSameBetaBlockPiecesData, FinitePolygonalPerturbation, IsolatedBranchComponentBypass, PositiveSeparation |
+| EndpointSidePrefixShrunkMarkedCellData | definition | definition | closed | - | - | EndpointSidePrefixMarkedEventCellsData |
+| EndpointSidePrefixShrunkMarkedCellDataExists | helper | proof | open | - | Shrunk marked cells for the endpoint corridor | EndpointSidePrefixCorridorInputData, EndpointSidePrefixMarkedEventCellsData, EndpointSidePrefixShrunkMarkedCellData, FinitePolygonalSet, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
 | EndpointSidePrefixTerminalAssemblyData | definition | definition | closed | - | - | EndpointSidePrefixRealizedPieceData |
 | EndpointSidePrefixTerminalAssemblyDataExists | helper | proof | closed | - | Terminal reserved-set assembly for the side prefix | EndpointSidePrefixCoherentComponentsDataExists, EndpointSidePrefixRealizedPieceDataExists, EndpointSidePrefixTerminalAssemblyData |
 | EndpointSidePrefixTerminalReservedSetData | definition | definition | closed | - | - | EndpointSidePrefixMarkedCellControlsData |
@@ -567,4 +571,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 563 nodes | **Closed:** 541 | **Open:** 22
+**Total:** 567 nodes | **Closed:** 544 | **Open:** 23

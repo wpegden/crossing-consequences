@@ -101,11 +101,13 @@
 | EndpointSidePrefixCorridorInputData | definition | - | closed |
 | EndpointSidePrefixEventKind | definition | - | closed |
 | EndpointSidePrefixMarkedCellControlsData | definition | - | closed |
-| EndpointSidePrefixMarkedCellControlsDataExists | proof | Marked cell controls for the endpoint corridor | open |
+| EndpointSidePrefixMarkedCellControlsDataExists | proof | Marked cell controls for the endpoint corridor | closed |
 | EndpointSidePrefixMarkedEventCellsData | definition | - | closed |
 | EndpointSidePrefixMarkedEventCellsDataExists | proof | Marked endpoint side-collar event cells | closed |
 | EndpointSidePrefixNonBetaCrossingPiecesData | definition | - | closed |
 | EndpointSidePrefixNonBetaCrossingPiecesDataExists | proof | Fixed-gate non-\(R_\beta\) crossing pieces | open |
+| EndpointSidePrefixNonCrossingCellPieceData | definition | - | closed |
+| EndpointSidePrefixNonCrossingCellPieceDataExists | proof | Non-crossing pieces inside the marked cells | open |
 | EndpointSidePrefixOrderedCorridorData | definition | - | closed |
 | EndpointSidePrefixOrderedCorridorDataExists | proof | Existence of ordered endpoint side-prefix corridor data | closed |
 | EndpointSidePrefixOrderedCorridorDataFromComponents | proof | Assembling ordered corridor data from component records | closed |
@@ -116,6 +118,8 @@
 | EndpointSidePrefixSameBetaBlockData | definition | - | closed |
 | EndpointSidePrefixSameBetaBlockPiecesData | definition | - | closed |
 | EndpointSidePrefixSameBetaBlockPiecesDataExists | proof | Five-piece same-\(R_\beta\) bypass blocks | open |
+| EndpointSidePrefixShrunkMarkedCellData | definition | - | closed |
+| EndpointSidePrefixShrunkMarkedCellDataExists | proof | Shrunk marked cells for the endpoint corridor | open |
 | EndpointSidePrefixTerminalAssemblyData | definition | - | closed |
 | EndpointSidePrefixTerminalAssemblyDataExists | proof | Terminal reserved-set assembly for the side prefix | closed |
 | EndpointSidePrefixTerminalReservedSetData | definition | - | closed |
@@ -568,4 +572,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 541/563 closed
+**Summary:** 544/567 closed
