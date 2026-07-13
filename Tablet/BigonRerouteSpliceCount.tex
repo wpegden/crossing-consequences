@@ -1,0 +1,78 @@
+\begin{helper}[Splicing a copied prefix to an ordered beta tail]
+Let \(G\) be a finite simple graph with finite edge set, let \(D\) be an
+ordinary polygonal drawing of \(G\), let \(\beta\) be an edge incident to
+\(u\), and let \(x,y\in\mathbb R^2\).  Let \(B,B^+,R_\beta,H\subseteq
+\mathbb R^2\), let \(X_A,X_B,X_{\rm new}\) and \(C_{\rm new}\) be finite sets
+of points, let \(B'\) be the copied prefix arc, and let \(\mathcal T\) be an
+ordered beta-tail datum in the sense of
+\(\noderef{BigonRerouteOrderedBetaTailData}\).  Suppose that \(x\) is an old
+crossing, that \(x\notin X_B\), that \(X_B\) is a subset of the old crossing
+set, that \(|X_{\rm new}|\le |X_A|\), and that
+\[
+  C_{\rm new}\subseteq
+    \bigl((D.\mathrm{crossingSet}\setminus\{x\})\setminus X_B\bigr)
+      \cup X_{\rm new}.
+\]
+Suppose further that an ordered concatenation of \(B'\) with the tail arc from
+\(\mathcal T\) has been carried out: there is a polygonal arc \(\beta'\) and
+an edge-arc assignment \(\Gamma'\) such that \(\Gamma'(\beta)=\beta'\),
+\(\Gamma'(e)=\gamma_D(e)\) for every \(e\ne\beta\),
+\[
+  B'.source=D(u),\qquad B'.target=y,\qquad
+  |B'|\cap|\mathcal T.\tau|=\{y\},
+\]
+\[
+  \beta'.source=D(u),\qquad
+  \beta'.target=D(\mathcal T.v_\beta),
+\]
+\[
+  |\beta'|=|B'|\cup|\mathcal T.\tau|,\qquad |B'|\subseteq|\beta'|.
+\]
+Finally suppose the ordinary-drawing certificates for this edge-arc assignment
+are available: the assigned arcs have the correct graph endpoints, no vertex
+image lies in an edge relative interior, no three edge interiors meet, every
+two-edge interior meeting is transverse, no two distinct edge arcs share a
+nondegenerate subarc, and \(C_{\rm new}\) is exactly the set of pairwise
+edge-interior meetings for \(\Gamma'\).
+
+Then there is an ordinary polygonal drawing \(D'\) of \(G\) whose vertex
+placement is \(D\)'s vertex placement, whose non-\(\beta\) edge arcs are the
+old arcs, whose \(\beta\)-edge contains \(B'\), and such that
+\[
+  |D'.\mathrm{crossingSet}|+|X_B|+1
+    \le |D.\mathrm{crossingSet}|+|X_A|.
+\]
+\end{helper}
+\begin{proof}
+Use the supplied edge-arc assignment \(\Gamma'\) and the finite set
+\(C_{\rm new}\) to define \(D'\).  The vertex placement is the old placement
+of \(D\), so injectivity is inherited from \(\noderef{OrdinaryPolygonalDrawing}\).
+The endpoint certificate says that every assigned edge arc has the endpoints
+prescribed by the graph edge.  The no-vertex, no-three-interiors,
+transversality, no-shared-subarc, and crossing-set certificates are exactly
+the remaining ordinary-drawing fields in
+\(\noderef{OrdinaryPolygonalDrawing}\).  Thus \(D'\) is an ordinary polygonal
+drawing.  Because \(\Gamma'(e)=\gamma_D(e)\) for \(e\ne\beta\), all
+non-\(\beta\) edge arcs are unchanged.  Because
+\(\Gamma'(\beta)=\beta'\) and \(|B'|\subseteq|\beta'|\), the copied prefix is
+contained in the new \(\beta\)-edge.
+
+It remains only to count.  Apply
+\(\noderef{BigonRerouteCrossingCountBound}\) with
+\[
+  C_{\rm old}=D.\mathrm{crossingSet},\quad
+  C_{\rm new}=D'.\mathrm{crossingSet},\quad
+  X_{\rm del}=X_B,\quad
+  X_{\rm cre}=X_{\rm new},\quad
+  X_{\rm charge}=X_A .
+\]
+The hypotheses give \(x\in C_{\rm old}\), \(x\notin X_B\),
+\(X_B\subseteq C_{\rm old}\), \(|X_{\rm new}|\le |X_A|\), and the displayed
+containment of \(C_{\rm new}\).  The finite-cardinality helper therefore
+gives
+\[
+  |D'.\mathrm{crossingSet}|+|X_B|+1
+    \le |D.\mathrm{crossingSet}|+|X_A|,
+\]
+which is the desired inequality.
+\end{proof}

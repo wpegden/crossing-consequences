@@ -1,7 +1,9 @@
+import Tablet.BigonRerouteSpliceCount
 import Tablet.EndpointSidePrefixConstruction
 import Tablet.FinitePolygonalSet
 import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArc
+import Tablet.PolygonalArcFromEndpointGluedPieces
 import Tablet.TerminalSectorAccess
 
 open Classical
@@ -48,6 +50,8 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                     (D.edgeArc edge).carrier) ∪
                                 {p : EuclideanSpace ℝ (Fin 2) |
                                   ∃ v : V, v ≠ u ∧ p = D.vertexPlacement v} →
+                            (Tail : BigonRerouteOrderedBetaTailData
+                              G D beta u y B Bplus Rbeta H) →
                             (∃ Aarc : PolygonalArc,
                               Aarc.carrier = A ∧
                                 Aarc.source = D.vertexPlacement u ∧ Aarc.target = x) →
@@ -78,12 +82,63 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                                         (∃ K : FinitePolygonalSet, K.carrier = H) →
                                                           (∀ v : V,
                                                             v ≠ u → D.vertexPlacement v ∈ H) →
-                                                            (∀ p : EuclideanSpace ℝ (Fin 2),
+                                                          (∀ p : EuclideanSpace ℝ (Fin 2),
                                                               p ∈ XA ↔
                                                                 p ∈ A \
                                                                   ({D.vertexPlacement u, x} :
                                                                     Set (EuclideanSpace ℝ (Fin 2))) ∧
                                                                   p ∈ H) →
+                                                              (∃ Aclean : PolygonalArc,
+                                                                ∃ Kclean : FinitePolygonalSet,
+                                                                  Aclean.carrier = A ∧
+                                                                    Aclean.source = D.vertexPlacement u ∧
+                                                                      Aclean.target = x ∧
+                                                                        Kclean.carrier = H ∧
+                                                                          (∀ p : EuclideanSpace ℝ (Fin 2),
+                                                                            p ∈ XA →
+                                                                              p ∉
+                                                                                  (Kclean.points :
+                                                                                    Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                                                                ∃ j : ℕ,
+                                                                                  ∃ hj : j + 1 < Aclean.vertices.length,
+                                                                                    p ∈
+                                                                                        openSegment ℝ
+                                                                                          Aclean.vertices[j]
+                                                                                          Aclean.vertices[j + 1] ∧
+                                                                                      ∃! s :
+                                                                                        EuclideanSpace ℝ (Fin 2) ×
+                                                                                          EuclideanSpace ℝ (Fin 2),
+                                                                                        s ∈ Kclean.segments ∧
+                                                                                          p ∈ openSegment ℝ s.1 s.2 ∧
+                                                                                            ¬ ∃ c : ℝ,
+                                                                                              s.2 - s.1 =
+                                                                                                c •
+                                                                                                  (Aclean.vertices[j + 1] -
+                                                                                                    Aclean.vertices[j])) ∧
+                                                                            (∀ p : EuclideanSpace ℝ (Fin 2),
+                                                                              p ∈ XA →
+                                                                                ∃ s :
+                                                                                  EuclideanSpace ℝ (Fin 2) ×
+                                                                                    EuclideanSpace ℝ (Fin 2),
+                                                                                  ∃ ρ : ℝ,
+                                                                                    0 < ρ ∧
+                                                                                      s ∈ Kclean.segments ∧
+                                                                                        p ∈ openSegment ℝ s.1 s.2 ∧
+                                                                                          Metric.ball p ρ ∩ H =
+                                                                                            Metric.ball p ρ ∩
+                                                                                              segment ℝ s.1 s.2 ∧
+                                                                                            ((p ∈ Rbeta ∧
+                                                                                                segment ℝ s.1 s.2 ⊆
+                                                                                                  Rbeta ∧
+                                                                                                  Metric.ball p ρ ∩ Rbeta =
+                                                                                                    Metric.ball p ρ ∩
+                                                                                                      segment ℝ s.1 s.2) ∨
+                                                                                              (p ∉ Rbeta ∧
+                                                                                                Metric.ball p ρ ∩ Rbeta =
+                                                                                                  (∅ :
+                                                                                                    Set
+                                                                                                      (EuclideanSpace ℝ
+                                                                                                        (Fin 2))))))) →
                                                               x ∈ DeltaX →
                                                                   y ∈ DeltaX →
                                                                     Bplus ⊆ DeltaX →

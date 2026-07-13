@@ -1,0 +1,45 @@
+\begin{helper}[Finite crossing-count replacement bound]
+Let \(C_{\rm old}\), \(C_{\rm new}\), \(X_{\rm del}\), \(X_{\rm cre}\), and
+\(X_{\rm charge}\) be finite sets of points, and let \(x\) be a point.  Assume
+\[
+  x\in C_{\rm old},\qquad x\notin X_{\rm del},\qquad
+  X_{\rm del}\subseteq C_{\rm old},
+\]
+assume \(|X_{\rm cre}|\le |X_{\rm charge}|\), and assume
+\[
+  C_{\rm new}\subseteq
+    \bigl((C_{\rm old}\setminus\{x\})\setminus X_{\rm del}\bigr)
+      \cup X_{\rm cre}.
+\]
+Then
+\[
+  |C_{\rm new}|+|X_{\rm del}|+1
+    \le |C_{\rm old}|+|X_{\rm charge}|.
+\]
+\end{helper}
+\begin{proof}
+Because \(X_{\rm del}\subseteq C_{\rm old}\) and \(x\notin X_{\rm del}\), the
+set \(X_{\rm del}\) is contained in \(C_{\rm old}\setminus\{x\}\).  Hence
+\[
+  |(C_{\rm old}\setminus\{x\})\setminus X_{\rm del}|+|X_{\rm del}|
+    = |C_{\rm old}\setminus\{x\}|.
+\]
+Since \(x\in C_{\rm old}\), also
+\[
+  |C_{\rm old}\setminus\{x\}|+1=|C_{\rm old}|.
+\]
+The assumed containment of \(C_{\rm new}\) gives
+\[
+  |C_{\rm new}|
+    \le |(C_{\rm old}\setminus\{x\})\setminus X_{\rm del}|
+      + |X_{\rm cre}|.
+\]
+Adding \(|X_{\rm del}|+1\) to both sides and using the two displayed
+equalities gives
+\[
+  |C_{\rm new}|+|X_{\rm del}|+1
+    \le |C_{\rm old}|+|X_{\rm cre}|.
+\]
+Finally \(|X_{\rm cre}|\le |X_{\rm charge}|\), so the desired inequality
+follows.
+\end{proof}

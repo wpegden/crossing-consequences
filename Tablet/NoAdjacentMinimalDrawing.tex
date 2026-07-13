@@ -92,6 +92,14 @@ also lies geometrically on \(A\).  Because an ordinary drawing has finitely
 many polygonal edge arcs, deleting these finitely many subarcs edge by edge
 and adding finitely many vertex points gives a finite polygonal set
 representing \(H_f\).
+The old \(f\)-edge is an ordered polygonal arc.  Following that ordered arc
+from \(y\) to the endpoint of \(f\) different from \(u\), and retaining the
+vertex order of the old arc, gives the ordered tail required by
+\(\noderef{BigonRerouteOrderedBetaTailData}\): its carrier is \(R_f\), its
+source is \(y\), its target is the old far endpoint image, its relative
+interior is contained in the old \(f\)-relative interior, it meets
+\(B\cup B^+\) only at \(y\), and its endpoint agrees with the old orientation
+of the \(f\)-arc.
 
 The terminal sector chosen in \(\Delta_x\) is convex, is contained in
 \(\Delta_x\), contains \(y\), contains points other than \(y\), has \(x\) on
@@ -302,12 +310,32 @@ with the old crossings, other than \(x\), involving the relative interior of
 \(B\) and any edge portion not contained in \(A\).  Thus \(a\) and \(b\) are
 the two numbers used in the paper's comparison.
 
+The concrete drawing also supplies the clean \(A\)-contact package required by
+\(\noderef{BigonReroute}\).  Use the actual ordered subarc of \(e\) from
+\(u\) to \(x\) as the \(A\)-arc.  Present \(H_f\) by the edge-indexed finite
+polygonal set described above, subdividing old remaining edge portions at
+their old vertices, bends, and mutual intersections, but not inserting an
+extra listed point at a crossing merely because \(A\) meets that remaining
+edge there.  For each \(p\in X_A\), ordinaryness of \(D\) says that \(p\) is
+an interior crossing of the \(e\)-arc with a unique remaining edge branch, is
+not a vertex image, is not a bend endpoint of either participating elementary
+segment, has no third edge-interior branch through it, and is transverse.
+Choose the ordinary crossing disk around \(p\) so small that it meets only the
+two participating straight branches.  If the remaining branch is the
+unreplaced \(f\)-tail, the disk identifies the listed \(H_f\)-segment with
+the local branch of \(R_f\); otherwise the disk is disjoint from \(R_f\).
+These choices give exactly the open elementary \(A\)-segment, unique
+transverse listed \(H_f\)-segment, non-listed-point condition, and local
+\(R_f\)-classification required by the strengthened statement of
+\(\noderef{BigonReroute}\).
+
 Assume first that \(a\le b\).  The subarcs \(A\), \(B\), and \(B^+\), the
 displayed formulas for \(R_f\) and \(H_f\), the terminal disk and free-sector
-data \((\Delta_x,Q_x)\), and the preceding finiteness and endpoint checks are
-exactly the hypotheses of \(\noderef{BigonReroute}\).  Contacts of \(A\) with
-the unreplaced \(f\)-tail, if any, are included in \(X_A\) and are handled by
-the same-\(\beta\) bypass part of that lemma.  Applying
+data \((\Delta_x,Q_x)\), the ordered \(f\)-tail datum, the clean contact
+package, and the preceding finiteness and endpoint checks are exactly the
+hypotheses of \(\noderef{BigonReroute}\).  Contacts of \(A\) with the
+unreplaced \(f\)-tail, if any, are included in \(X_A\) and are handled by the
+same-\(\beta\) bypass part of that lemma.  Applying
 \(\noderef{BigonReroute}\) to reroute the old subarc \(B\cup B^+\) along the
 side of \(A\) gives an ordinary drawing \(D'\) of the same graph satisfying
 \[
@@ -326,10 +354,11 @@ has at least \(\operatorname{cr}(G)\) crossings, a contradiction.
 If \(b<a\), repeat the same construction with the roles of the adjacent edges
 interchanged.  Choose \(y'\) immediately after \(x\) on the \(e\)-edge, define
 the corresponding terminal disk sector, remaining tail \(R_e\), remaining
-drawing set \(H_e\), and finite contact sets with \(B\) now playing the side
-to copy and \(A\) the side to replace.  The hypotheses of
-\(\noderef{BigonReroute}\) are symmetric in this way because the lemma is
-universally quantified over the ordered pair \((\alpha,\beta)\).  It gives an
+drawing set \(H_e\), ordered \(e\)-tail datum, clean contact package, and
+finite contact sets with \(B\) now playing the side to copy and \(A\) the side
+to replace.  The hypotheses of \(\noderef{BigonReroute}\) are symmetric in
+this way because the lemma is universally quantified over the ordered pair
+\((\alpha,\beta)\).  It gives an
 ordinary drawing \(D''\) with
 \[
   |D''.\mathrm{crossingSet}|+a+1

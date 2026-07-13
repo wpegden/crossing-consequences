@@ -38,11 +38,18 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
       \bigcup_{\substack{e\in E(G)\\ e\ne\alpha,\ e\ne\beta}}
           |\gamma_D(e)|
       \;\cup\; \{D(v):v\neq u\}.
-      \end{aligned}
+    \end{aligned}
     \]
     Thus only the indicated portions of their own edge arcs are removed; a
     point lying on another edge portion is not deleted merely because it also
-    lies on \(A\), \(B\), or \(B^+\).
+    lies on \(A\), \(B\), or \(B^+\).  The unreplaced \(\beta\)-tail is not
+    only this set \(R_\beta\): it is supplied with ordered tail data in the
+    sense of \(\noderef{BigonRerouteOrderedBetaTailData}\).  Thus there is a
+    polygonal arc \(\tau\) from \(y\) to the old endpoint of the
+    \(\beta\)-edge different from \(u\), with carrier \(R_\beta\), with
+    relative interior contained in the old \(\beta\)-relative interior,
+    meeting \(B\cup B^+\) only at \(y\), and compatible with the old
+    orientation of the \(\beta\)-arc.
   \item The sets \(A\), \(B\), and \(B^+\) are carriers of polygonal arcs, in
     the sense of \(\noderef{PolygonalArc}\), respectively from \(D(u)\) to
     \(x\), from \(D(u)\) to \(x\), and from \(x\) to \(y\).  Moreover
@@ -53,7 +60,16 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
     every crossing point of \(D\) that lies on \(B^+\) is equal to \(x\); and
     no vertex image \(D(v)\) lies on \(B^+\).
   \item The set \(H\) is represented by a finite polygonal set in the sense of
-    \(\noderef{FinitePolygonalSet}\).
+    \(\noderef{FinitePolygonalSet}\).  In addition, the \(A\)-arc and one such
+    finite polygonal presentation of \(H\) are supplied with the clean contact
+    witnesses needed for the endpoint side-prefix construction: for every
+    \(p\in X_A\), the point \(p\) lies in an open elementary segment of the
+    chosen \(A\)-arc, is not a listed point of the chosen finite polygonal set,
+    lies in a unique listed segment of that set, and the two supporting
+    directions are not parallel.  Around each such \(p\) there is also a clean
+    local disk in which \(H\) is exactly that listed segment; in the
+    same-\(\beta\) case the local segment is the local branch of \(R_\beta\),
+    and in the non-\(R_\beta\) case the disk is disjoint from \(R_\beta\).
   \item The finite sets \(X_A\) and \(X_B\) are defined by the exact
     membership conditions
     \[
@@ -155,70 +171,35 @@ only \(B\setminus\{u_0,x\}\) and \(B^+\setminus\{x,y\}\), so the unreplaced
 \(y\notin A\), for otherwise \(A\) would meet \(B^+\) away from \(x\), giving
 another crossing on \(B^+\).
 
-We next prepare the finite data for the support lemmas.  Although (H5)
-only asserts that \(H\) has some finite polygonal presentation, take a
-presentation \(K\) directly from the displayed edge-indexed formula for \(H\):
-the remaining \(\alpha\)-piece, the remaining \(\beta\)-piece, every full
-edge arc other than \(\alpha,\beta\), and the isolated non-\(u\) vertex
-points.  Subdivide these finitely many polygonal pieces at their endpoints,
-bends, and mutual intersections, but not at a point of \(X_A\) merely because
-the deleted \(A\)-arc crossed a remaining edge there.  This gives, by
-\(\noderef{FinitePolygonalSet}\), a finite polygonal set whose carrier is
-exactly \(H\).  Let \(Z\) be the finite set consisting of all non-\(u\) vertex
-images, all old crossing points, and all listed points in the presentations of
-\(K,A_0,B_0\), and \(B^+_0\).  Then \(Z\) is finite and contains every listed
-point of \(K\).
+We next prepare the finite data for the support lemmas without extracting it
+from carrier equality alone.  By the strengthened clean-prefix hypothesis in
+(H5), choose the \(A\)-arc \(A_{\rm clean}\) and a finite polygonal set \(K\)
+with \(K.carrier=H\) such that every \(p\in X_A\) has the recorded open
+elementary \(A_{\rm clean}\)-segment, unique transverse listed \(K\)-segment,
+and clean local disk.  In the same-\(\beta\) case that local disk identifies
+the listed \(K\)-segment with the local branch of \(R_\beta\); in the
+non-\(R_\beta\) case it is disjoint from \(R_\beta\).  These are data, not
+consequences of the set equality \(A_{\rm clean}.carrier=A\).  Let \(Z\) be
+the finite set consisting of all non-\(u\) vertex images, all old crossing
+points, and all listed points in the presentations of
+\(K,A_{\rm clean},B_0\), and \(B^+_0\).  Then \(Z\) is finite, contains every
+listed point of \(K\), and contains the old vertices and crossings needed
+later for the drawing splice.
 
 The carrier \(A\) has no nondegenerate segment in common with \(H\).  A common
 segment with the \(\alpha\)-summand was removed from the relative interior of
 \(A\); a common segment with a different edge arc would contradict the
 no-shared-nondegenerate-subarc condition in
 \(\noderef{OrdinaryPolygonalDrawing}\); and a finite set of vertex points has
-no nondegenerate segment.  If \(p\in X_A\), then by (H6) it lies on
-\(A\setminus\{u_0,x\}\) and in \(H\).  Thus \(p\) is an old crossing of the
-\(\alpha\)-edge with one remaining old edge portion, possibly the unreplaced
-\(\beta\)-tail \(R_\beta\): it is not a vertex image, because
-\(\noderef{OrdinaryPolygonalDrawing}\) excludes vertices from edge interiors,
-and it is not a bend or endpoint of a remaining segment after the chosen
-subdivision.  Ordinaryness also rules out a third edge-interior branch through
-\(p\) and rules out any nondegenerate overlap.  Hence \(p\) lies in the
-relative interior of exactly one segment of \(A_0\) and in the relative
-interior of a unique listed segment of \(K\), and the two supporting lines are
-not parallel.  By the way \(K\) was chosen, \(p\) was not inserted as a listed
-point of \(K\): it is not an endpoint or bend of a remaining old edge portion,
-not an intersection of two remaining \(H\)-segments, and not listed merely
-because the deleted \(A\)-arc crossed the remaining segment there.  This is
-the clean local-contact input needed by
-\(\noderef{EndpointSidePrefixConstruction}\).
-
-We also verify the strengthened local \(R_\beta\)-classification required by
-the same construction.  Let \(S_p\) be the unique listed segment of \(K\) through
-\(p\in X_A\).  If \(p\in R_\beta\), then \(p\) lies on the unreplaced portion
-of the \(\beta\)-edge, and the edge-indexed construction of \(K\) makes
-\(S_p\) one of the listed subsegments of that unreplaced \(\beta\)-tail; hence
-\(S_p\subseteq R_\beta\).  Ordinaryness excludes every third branch through
-\(p\), and the subdivision of \(K\) puts all intersections of distinct
-remaining \(H\)-segments into the listed point set.  Since \(p\) is not a
-listed point of \(K\), there is a sufficiently small disk around \(p\) in
-which \(H\) is exactly \(S_p\), and in the \(p\in R_\beta\) case the same disk
-has \(R_\beta\) exactly equal to \(S_p\).  If \(p\notin R_\beta\), then no
-listed \(R_\beta\)-segment passes through \(p\); the finitely many listed
-\(R_\beta\)-segments and listed \(R_\beta\)-points are closed and avoid \(p\),
-so after shrinking the same local disk is disjoint from \(R_\beta\).  Thus
-each point of \(X_A\) has the required disk model: the unique \(K\)-segment is
-identified as the \(R_\beta\)-branch precisely in the same-\(\beta\) case, and
-the non-\(R_\beta\) case contains no \(R_\beta\)-branch at all.
-
-At this point no independent same-\(\beta\) port shell remains to be supplied
-in the present proof.  The clean local classification just proved is exactly
-the local input required by
-\(\noderef{EndpointSidePrefixConstruction}\): for a point
+no nondegenerate segment.  Together with the clean-prefix package just chosen,
+this is exactly the local input required by
+\(\noderef{EndpointSidePrefixConstruction}\).  For
 \(p\in X_A\cap R_\beta\), the local disk has the \(H\)-branch equal to the
 unreplaced \(\beta\)-tail, while for \(p\in X_A\setminus R_\beta\), the local
-disk has no \(R_\beta\)-branch.  Together with the initial boundary sector and
-the terminal free quadrant, these are the hypotheses under which that theorem
-returns the copied arc \(B'\), the finite set of its new contacts with \(H\),
-and the bound charging those contacts to \(X_A\).
+disk has no \(R_\beta\)-branch.  The initial boundary sector and terminal free
+quadrant constructed below then put the endpoint side-prefix theorem in
+position to return the copied arc \(B'\), the finite set of its new contacts
+with \(H\), and the bound charging those contacts to \(X_A\).
 
 At the initial endpoint \(u_0\), ordinaryness gives the boundary free sector
 needed to start the ordered side-prefix corridor.  In a sufficiently small disk
@@ -293,53 +274,105 @@ segment of \(B'\) and a unique listed segment of \(K\).  The construction
 therefore reaches \(y\) through the terminal sector, with the last connector
 contained in \(Q_x\) and \(x\notin Q_x\), and bypasses the old crossing \(x\).
 
-Define a new drawing \(D'\) by keeping the vertex placement of \(D\), keeping
-every edge arc except \(\beta\), and replacing the old \(\beta\)-subarc
-\(B\cup B^+\) by \(B'\), spliced at \(y\) to the unreplaced old tail
-\(R_\beta\).  The equality defining \(R_\beta\) says that this uses exactly
-the old \(\beta\)-edge outside the removed subarc, and
-\(|B'|\cap R_\beta=\{y\}\) prevents a self-overlap at the splice.  Hence the
-new \(\beta\)-edge is a polygonal arc with the same graph endpoints as before,
-and \(B'\) is contained in its carrier, by \(\noderef{PolygonalArc}\).  This
-proves (R1)--(R3).
+Now use the ordered beta-tail datum.  Let \(\tau\) be the tail arc supplied by
+\(\noderef{BigonRerouteOrderedBetaTailData}\).  Then
+\[
+  \tau.source=y,\qquad |\tau|=R_\beta,\qquad
+  \tau^\circ\subseteq\gamma_D(\beta)^\circ,
+\]
+and \(\tau\) ends at the old endpoint of the \(\beta\)-edge different from
+\(u\), with the recorded orientation compatibility.  Since
+\(B'.target=y=\tau.source\) and
+\[
+  |B'|\cap|\tau|=|B'|\cap R_\beta=\{y\},
+\]
+concatenate the ordered vertex list of \(B'\) with the ordered vertex list of
+\(\tau\), omitting the duplicated join vertex \(y\).  The endpoint-gluing
+certificates are exactly the following: each piece is a polygonal arc, the two
+pieces attach at \(y\), their carriers meet only at \(y\), and the relative
+interiors of the two pieces avoid the two final endpoints
+\(u_0\) and \(D(v_\beta)\).  The last avoidance holds because \(B'\) avoids all
+non-\(u\) vertex images, because \(\tau^\circ\) is contained in the old
+\(\beta\)-relative interior, and because \(y\) is not a vertex image.  Thus the
+endpoint-gluing theorem \(\noderef{PolygonalArcFromEndpointGluedPieces}\)
+gives a polygonal arc \(\beta'\) from \(u_0\) to \(D(v_\beta)\) with
+\[
+  |\beta'|=|B'|\cup|\tau|=|B'|\cup R_\beta,\qquad |B'|\subseteq|\beta'|.
+\]
 
-For (R4), every non-\(u\) vertex image belongs to \(Z\).  Such a vertex is not
-the endpoint \(u_0\), and it is not \(y\) because no vertex image lies on
-\(B^+\).  Since the relative interior of \(B'\) is disjoint from \(Z\), no
-non-\(u\) vertex lies on \(B'\).
+Define an edge-arc assignment \(\Gamma'\) by setting
+\(\Gamma'(\beta)=\beta'\) and \(\Gamma'(e)=\gamma_D(e)\) for
+\(e\ne\beta\).  We record the ordinary-drawing certificates for this
+assignment.  The endpoint certificate holds for unchanged edges because it
+held in \(D\).  For \(\beta\), the source is \(D(u)\) and the target is
+\(D(v_\beta)\), with \(v_\beta\in\beta\) and \(v_\beta\ne u\), so the new arc
+has the graph endpoints of the old \(\beta\)-edge.  No vertex image lies in a
+new edge interior: unchanged edges inherit this from \(D\); points of
+\(\tau^\circ\) lie in the old \(\beta\)-relative interior; and points of
+\((B')^\circ\) avoid \(Z\), which contains every non-\(u\) vertex image, while
+\(u_0\) is the source endpoint of \(B'\).
 
-The drawing \(D'\) is ordinary.  Away from the replaced \(\beta\)-subarc it is
-identical to the old ordinary drawing.  The new arc avoids \(A\), \(B\),
-\(B^+\), and \(R_\beta\) except at the endpoint contacts already listed, so it
-creates no self-intersection of the \(\beta\)-edge and no forbidden contact
-with the adjacent old pieces.  Every remaining meeting of the relative
-interior of \(B'\) with the old drawing lies in \(H\), hence is a point of
-\(X_{\rm new}\).  At such a point the side-copy lemma supplies a transverse
-intersection with a unique listed segment of \(K\), and the point is outside
-\(Z\).  Because \(Z\) contains all old crossing points, all non-\(u\) vertex
-images, and all listed endpoints and segment-intersection points of \(K\), no
-new triple edge-interior meeting is created, no vertex lies in an edge
-interior, no nondegenerate overlap is created, and every new crossing is
-transverse.  Thus \(D'\) satisfies the ordinary-drawing conditions of
-\(\noderef{OrdinaryPolygonalDrawing}\).
+The no-triple, transversality, and no-shared-subarc certificates are checked
+by separating the cases.  Intersections between two unchanged edges are the
+old ones.  Intersections involving \(\tau^\circ\) are old intersections on the
+old \(\beta\)-edge, so their ordinaryness is inherited from \(D\).  The prefix
+\((B')^\circ\) avoids \(A\), \(B\), \(B^+\), \(R_\beta\), and \(Z\), and its
+only meetings with the remaining old drawing \(H\) are the points of
+\(X_{\rm new}\).  At each point of \(X_{\rm new}\),
+\(\noderef{EndpointSidePrefixConstruction}\) gives a clean transverse contact
+between one elementary segment of \(B'\) and a unique listed segment of \(K\),
+with the point outside \(Z\) and outside the listed point set of \(K\).  Since
+\(Z\) contains the old crossing points, vertex images, and listed endpoints
+and segment-intersection points of \(K\), such a contact cannot be a vertex
+contact, a triple edge-interior meeting, or part of a nondegenerate overlap.
+Thus every two-edge meeting for \(\Gamma'\) is transverse, no three edge
+interiors meet, and no two distinct edge arcs share a nondegenerate subarc.
 
-It remains to count crossings.  The old adjacent crossing \(x\) disappears:
-the subarc \(B\cup B^+\) has been removed, and the new corridor reaches \(y\)
-inside the free terminal sector \(Q_x\), which does not contain \(x\).  By
-(H6), every point of \(X_B\) lies in \(B\setminus\{u_0,x\}\) and in \(H\).
-Ordinaryness of \(D\) rules out vertices and overlapping subarcs at such a
-point, so each point of \(X_B\) is an old crossing on the removed relative
-interior of \(B\) with a remaining edge portion.  Those crossings disappear
-when \(B\) is removed.  Crossings between pairs of old edge portions not
-involving the removed \(\beta\)-subarc are unchanged.
+Let \(C_{\rm new}\) be the finite set of all pairwise edge-interior meetings
+for \(\Gamma'\).  The preceding ordinaryness certificates identify
+\(C_{\rm new}\) as the crossing set of the drawing built from \(\Gamma'\).  We
+also have the required crossing localization:
+\[
+  C_{\rm new}\subseteq
+    \bigl((D.\mathrm{crossingSet}\setminus\{x\})\setminus X_B\bigr)
+      \cup X_{\rm new}.
+\]
+Indeed, a crossing between two unchanged edge portions is an old crossing and
+is not affected unless it is on the removed \(\beta\)-subarc.  A crossing on
+the retained tail \(\tau\) is likewise an old crossing on the unreplaced
+\(\beta\)-tail.  The old point \(x\) is absent because \(B\cup B^+\) was
+removed and the terminal connector reaches \(y\) inside \(Q_x\), with
+\(x\notin Q_x\).  A point of \(X_B\) lies, by (H6), on
+\(B\setminus\{u_0,x\}\) and in \(H\), so it is an old crossing on the removed
+relative interior of \(B\) with a remaining edge portion; those crossings are
+absent after replacement.  Finally every crossing involving
+\((B')^\circ\) and a remaining edge portion is, by the definition returned by
+\(\noderef{EndpointSidePrefixConstruction}\), a point of \(X_{\rm new}\).
+Thus the displayed localization holds.  Also \(x\notin X_B\), because \(X_B\)
+is defined using \(B\setminus\{u_0,x\}\), and \(X_B\subseteq D.\mathrm{crossingSet}\)
+because each of its points is an old edge-interior meeting in the ordinary
+drawing \(D\).
 
-Conversely, every new crossing involving the replacement arc is in
-\(X_{\rm new}\), and \(|X_{\rm new}|\le |X_A|\).  Therefore \(D'\) has at most
-\(|X_A|\) new crossings, while the crossing \(x\) and all \(|X_B|\) crossings
-on the removed relative interior of \(B\) have been deleted.  Hence
+Apply \(\noderef{BigonRerouteSpliceCount}\) to the old drawing \(D\), the
+copied prefix \(B'\), the concatenated arc \(\beta'\), the edge assignment
+\(\Gamma'\), the finite set \(C_{\rm new}\), and the ordered tail datum.  The
+hypotheses just verified are exactly the helper's splice, ordinaryness,
+crossing-set, and finite-count hypotheses, and the endpoint side-prefix
+construction supplied \(|X_{\rm new}|\le |X_A|\).  The helper returns an
+ordinary polygonal drawing \(D'\), with the same vertex placement as \(D\),
+with all non-\(\beta\) edge arcs unchanged, with
+\(|B'|\subseteq|\gamma_{D'}(\beta)|\), and with
 \[
   |D'.\mathrm{crossingSet}|+|X_B|+1
-    \le |D.\mathrm{crossingSet}|+|X_A|,
+    \le |D.\mathrm{crossingSet}|+|X_A|.
 \]
-which is (R5).  The construction of \(B'\) and \(D'\) is complete.
+This proves (R1), the containment part of (R2), and (R5).  The source and
+target of \(B'\), the three displayed intersection equalities, and the
+avoidance of non-\(u\) vertices are the direct outputs of
+\(\noderef{EndpointSidePrefixConstruction}\) together with the choice of
+\(Z\): every non-\(u\) vertex image lies in \(Z\), the relative interior of
+\(B'\) avoids \(Z\), the endpoint \(u_0\) is the only allowed source vertex,
+and \(y\) is not a vertex image because no vertex image lies on \(B^+\).
+Therefore (R2)--(R4) also hold.  The construction of \(B'\) and \(D'\) is
+complete.
 \end{proof}

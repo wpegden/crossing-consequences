@@ -29,6 +29,9 @@
 | BigonCorridorChargeCardBound | proof | Injective charge bound for a bigon corridor | closed |
 | BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | closed |
 | BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
+| BigonRerouteCrossingCountBound | proof | Finite crossing-count replacement bound | closed |
+| BigonRerouteOrderedBetaTailData | definition | - | closed |
+| BigonRerouteSpliceCount | proof | Splicing a copied prefix to an ordered beta tail | closed |
 | CircleLineNoThreePoints | proof | A line contains at most two points of one circle | closed |
 | CircularArcEndpointSphereBranch | proof | Endpoint sphere cuts of an injective circular arc | closed |
 | CircularArcInteriorSphereBranch | proof | Interior sphere cut of an injective circular arc | closed |
@@ -539,4 +542,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 518/534 closed
+**Summary:** 521/537 closed

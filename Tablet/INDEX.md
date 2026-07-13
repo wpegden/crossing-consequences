@@ -26,7 +26,10 @@
 | ArcCrossingTerminalSlitDiskData | helper | proof | closed | - | Terminal slit disk for a bypass tail | ArcCrossingEarlierPrefix, PlanarSlitDiskEndpointConesAvoidRay, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcTargetEndpointRayCover, PolygonalArcTerminalEndpointLeftCone |
 | BigonCorridorChargeCardBound | helper | proof | closed | - | Injective charge bound for a bigon corridor | Preamble |
 | BigonCorridorSideCopy | lemma | proof | closed | - | Finite-corridor side copy for a bigon | BigonCorridorChargeCardBound, FinitePolygonalSet, PolygonalArc, PolygonalArcEndpointGluedSegmentCertificates, PolygonalArcFromEndpointGluedPieces |
-| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, TerminalSectorAccess |
+| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | BigonRerouteSpliceCount, EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcFromEndpointGluedPieces, TerminalSectorAccess |
+| BigonRerouteCrossingCountBound | helper | proof | closed | - | Finite crossing-count replacement bound | Preamble |
+| BigonRerouteOrderedBetaTailData | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
+| BigonRerouteSpliceCount | helper | proof | closed | - | Splicing a copied prefix to an ordered beta tail | BigonRerouteCrossingCountBound, BigonRerouteOrderedBetaTailData, OrdinaryPolygonalDrawing |
 | CircleLineNoThreePoints | lemma | proof | closed | - | A line contains at most two points of one circle | Preamble |
 | CircularArcEndpointSphereBranch | helper | proof | closed | - | Endpoint sphere cuts of an injective circular arc | Preamble |
 | CircularArcInteriorSphereBranch | helper | proof | closed | - | Interior sphere cut of an injective circular arc | TwoCirclesIntersectionsAtMostTwo |
@@ -203,7 +206,7 @@
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
 | LocalSubdivisionWindowControl | helper | proof | closed | - | - | PolygonalPath |
 | NatSInfRangeAttained | helper | proof | closed | - | Attainment of the infimum of a nonempty natural range | Preamble |
-| NoAdjacentMinimalDrawing | lemma | proof | open | - | - | BigonReroute, CrossingNumber, CrossingNumberAttained, OrdinaryPolygonalDrawing, TerminalSectorAccess |
+| NoAdjacentMinimalDrawing | lemma | proof | open | - | - | BigonReroute, BigonRerouteOrderedBetaTailData, CrossingNumber, CrossingNumberAttained, OrdinaryPolygonalDrawing, TerminalSectorAccess |
 | OneEdgeEndpointGermPositiveRayDistinct | helper | proof | closed | - | - | Preamble |
 | OneEdgeEndpointNonincidentFeatureSeparation | helper | proof | closed | - | - | PositiveSeparation |
 | OneEdgeEndpointRadiusRefinement | helper | proof | closed | - | - | Preamble |
@@ -538,4 +541,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 534 nodes | **Closed:** 518 | **Open:** 16
+**Total:** 537 nodes | **Closed:** 521 | **Open:** 16

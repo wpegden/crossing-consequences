@@ -1,4 +1,5 @@
 import Tablet.BigonReroute
+import Tablet.BigonRerouteOrderedBetaTailData
 import Tablet.CrossingNumber
 import Tablet.CrossingNumberAttained
 import Tablet.OrdinaryPolygonalDrawing
