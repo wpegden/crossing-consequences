@@ -20,11 +20,20 @@ disjoint, internal gates avoid the old forbidden set, and the relative
 interiors of all preterminal pieces avoid the old arcs, \(R_\beta\), and
 \(Z\).
 
-For each non-\(R_\beta\) contact \(p\in X_A\setminus R_\beta\), the
-corresponding preterminal piece contains exactly one charged point in
-\(H\), the charge map sends that point to \(p\), the charge map is injective,
-and every charged point has the clean elementary-segment and unique
-listed-segment certificate required for a transverse new crossing.  For each
+The data also include a finite set \(x_{\mathrm{prefix}}\) of charged
+preterminal \(H\)-contacts: a point \(z\) lies in \(x_{\mathrm{prefix}}\)
+exactly when \(z\in H\) and \(z\) lies in the relative interior of some
+preterminal prefix piece with index \(i<M.S.r\).  For each non-\(R_\beta\)
+contact \(p\in X_A\setminus R_\beta\), there is a charged point
+\(z\in x_{\mathrm{prefix}}\) lying in the relative interior of the scheduled
+piece \(M.S.\mathrm{nonBetaEventIndex}(p)\), with \(z\in H\) and with the
+charge map sending \(z\) to \(p\).  Conversely, every charged point in
+\(x_{\mathrm{prefix}}\) maps to a member of \(X_A\setminus R_\beta\), the
+charge map is injective on \(x_{\mathrm{prefix}}\), and every charged point
+avoids \(Z\) and the point set of \(K\), lies on an open elementary segment
+of some preterminal prefix piece, and lies on a unique open listed segment
+of \(K\); that listed segment is not parallel to the prefix elementary
+segment.  For each
 same-\(R_\beta\) contact \(p\in X_A\cap R_\beta\), the five preterminal
 pieces centered at \(M.S.\mathrm{sameBetaBypassIndex}(p)\) carry the
 \(\noderef{EndpointSidePrefixSameBetaBlockData}\) certificate, including the
