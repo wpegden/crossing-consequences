@@ -20,10 +20,15 @@ adjacency
   S.\mathrm{terminalAccessIndex}
     =S.\mathrm{terminalIncomingIndex}+1 .
 \]
-It also supplies the access and exit points in each cell, compactness of
-marked-cell closures, prefix closure disjointness from \(Q_x\), the two
-gate-to-interior segment containments, and polygonal access between any two
-interior points of one marked cell.
+It also supplies the access and exit points in each preterminal cell,
+compactness of preterminal marked-cell closures, prefix closure disjointness
+from \(Q_x\),
+the strict preterminal bounds for the initial, ordinary, non-\(R_\beta\),
+same-\(R_\beta\), and terminal incoming events, distinctness of every
+preterminal source and target gate, the two gate-to-interior segment
+containments on preterminal cells, and polygonal path access between any two
+points of one preterminal marked cell.  It does not assert these generic
+compactness or access facts for the final terminal access region.
 
 Next apply
 \(\noderef{EndpointSidePrefixNonCrossingCellPieceDataExists}\) to this same
@@ -41,10 +46,12 @@ event-cell fields and all access fields from \(M\), and by copying the three
 families of non-crossing local pieces from the non-crossing cell-piece datum.
 The copied fields are, one by one, precisely the fields listed in
 \(\noderef{EndpointSidePrefixMarkedCellControlsData}\): the inherited marked
-event-cell datum, the two point choices in each marked cell, the membership
-of those points, compactness of each marked-cell closure, disjointness of
-prefix-cell closures from \(Q_x\), the two gate-to-interior segment
-containments, polygonal access inside each cell, the initial piece, all
-ordinary side-slot and bend pieces, and the terminal incoming piece.  Hence
-marked cell-control data exists.
+event-cell datum, the two point choices in each preterminal marked cell, the
+membership of those points, compactness of each preterminal marked-cell
+closure, disjointness of preterminal closures from \(Q_x\), the strict
+preterminal index bounds, distinctness of preterminal source and target
+gates, the two gate-to-interior segment containments, polygonal path access
+inside each preterminal cell, the initial piece, all ordinary side-slot and
+bend pieces, and the terminal incoming piece.  Hence marked cell-control data
+exists.
 \end{proof}

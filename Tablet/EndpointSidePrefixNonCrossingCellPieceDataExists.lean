@@ -1,5 +1,7 @@
 import Tablet.EndpointSidePrefixNonCrossingCellPieceData
 import Tablet.EndpointSidePrefixShrunkMarkedCellData
+import Tablet.PolygonalPathConcat
+import Tablet.PolygonalPathSegment
 import Tablet.PolygonalPathToPolygonalArc
 
 open Classical

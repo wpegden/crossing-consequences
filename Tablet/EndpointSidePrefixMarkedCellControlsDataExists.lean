@@ -43,6 +43,13 @@ lemma EndpointSidePrefixMarkedCellControlsDataExists
       marked_cell_closure_compact := M.marked_cell_closure_compact
       prefix_marked_cell_closure_disjoint_Q :=
         M.prefix_marked_cell_closure_disjoint_Q
+      initial_index_preterminal := M.initial_index_preterminal
+      ordinary_index_preterminal := M.ordinary_index_preterminal
+      nonbeta_index_preterminal := M.nonbeta_index_preterminal
+      same_beta_block_preterminal := M.same_beta_block_preterminal
+      terminal_incoming_index_preterminal :=
+        M.terminal_incoming_index_preterminal
+      preterminal_gate_distinct := M.preterminal_gate_distinct
       source_gate_access_segment := M.source_gate_access_segment
       target_gate_access_segment := M.target_gate_access_segment
       cell_polygonal_access := M.cell_polygonal_access
