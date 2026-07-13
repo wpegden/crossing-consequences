@@ -1,0 +1,180 @@
+\begin{helper}[Coherent endpoint side-prefix components]
+Let \(A,B,B^+,R_\beta,H,Z,S_0,\Delta_x,Q_x,K,X_A,T\) be equipped with an
+endpoint side-prefix corridor input datum in the sense of
+\(\noderef{EndpointSidePrefixCorridorInputData}\).  Then there exists
+coherent endpoint side-prefix component data in the sense of
+\(\noderef{EndpointSidePrefixCoherentComponentsData}\).
+\end{helper}
+\begin{proof}
+Choose marked event-cell data \(M\) from
+\(\noderef{EndpointSidePrefixMarkedEventCellsDataExists}\).  Write \(S\) for
+the traversal schedule stored in \(M\).  We construct all prefix pieces over
+this one schedule and do not make any later independent schedule choice.
+
+For the initial event, use the input-sector fields in
+\(\noderef{EndpointSidePrefixCorridorInputData}\).  The sector \(S_0\) is
+open and convex, \(s(A)\in\overline{S_0}\setminus S_0\), and \(S_0\) is
+disjoint from
+\[
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z .
+\]
+Choose a gate of the first marked cell close to \(s(A)\), and take the
+straight segment from \(s(A)\) to that gate, shortened if necessary inside
+\(S_0\).  Convexity gives carrier containment in \(S_0\cup\{s(A)\}\), and
+the open segment lies in \(S_0\).
+
+For an ordinary side-slot or bend event \(i\), the marked-cell data give a
+single open cell \(U_i\) in the chosen side region, its two gates in
+\(\overline{U_i}\), and
+\[
+  U_i\cap(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z)=\emptyset .
+\]
+Choose small endpoint balls around the two gates inside
+\(U_i\cup\{\text{gate}\}\).  Join the gates by an endpoint-fixed polygonal
+path inside \(U_i\), and apply \(\noderef{FinitePolygonalPerturbation}\) in
+\(U_i\) with forbidden finite polygonal set \(K\), the finite set \(Z\), the
+other gates, and the finitely many nonconsecutive marked-cell closures as
+the compact set to avoid.  If the perturbed path has repeated vertices or
+self-touching, pass to a polygonal arc with the same endpoints and carrier
+contained in it by \(\noderef{PolygonalPathToPolygonalArc}\).  The resulting
+piece \(C_i\) lies in \(U_i\) together with its two gates, has relative
+interior disjoint from \(H\), and is disjoint from all nonconsecutive cells
+because \(M\) records disjoint closures for those cells.
+
+For a non-\(R_\beta\) crossing point \(p\in X_A\setminus R_\beta\), use the
+marked non-\(R_\beta\) local model.  It gives a listed segment
+\([s_1,s_2]\) of \(K\) and a disk \(B(p,\rho)\) such that the marked cell is
+contained in the disk,
+\[
+  B(p,\rho)\cap H=B(p,\rho)\cap [s_1,s_2],
+  \qquad B(p,\rho)\cap R_\beta=\emptyset .
+\]
+The input datum also says that \(p\) lies in the relative interior of an
+elementary segment of \(A\) and in the relative interior of this unique listed
+segment of \(K\), with the two directions nonparallel.  Choose the two
+neighboring gates on a sufficiently close translate of the \(A\)-segment
+inside the marked cell.  Since the directions are nonparallel, this translate
+meets \([s_1,s_2]\) in exactly one point \(z_p\), and by choosing the
+translate generically it avoids \(Z\), the listed points of \(K\), all other
+gates, and the finitely many nonconsecutive marked cells.  Record \(z_p\) in
+the prefix contact set and set \(\chi_{\rm pre}(z_p)=p\).  The clean local
+model gives the unique listed segment through \(z_p\), and the marked cells
+for different non-\(R_\beta\) crossings are disjoint, so these charged points
+are distinct and the charge map is injective.
+
+For a same-\(R_\beta\) contact \(p\in X_A\cap R_\beta\), use the five marked
+cells stored in \(M\).  If \(i=S.\mathrm{sameBetaBypassIndex}(p)\), then
+\[
+  i-2,\ i-1,\ i,\ i+1,\ i+2
+\]
+are the left side slot, input slot, bypass core, output slot, and right side
+slot.  The marked local model gives one clean disk in which the local branch
+of \(R_\beta\) is exactly the listed segment of \(K\) through \(p\).  Choose
+the two outer side-collar pieces by the ordinary construction above.  Choose
+ports \(a_p,b_p\) in the input and output cells on the permitted side of the
+\(R_\beta\)-branch, and choose an open bypass subcorridor \(U_p\) in the clean
+disk with
+\[
+  U_p\cap(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z)=\emptyset .
+\]
+The two ports lie in the same component of \(U_p\) by the side of the disk
+selected by the marked-cell construction.  Therefore
+\(\noderef{IsolatedBranchComponentBypass}\) supplies the middle bypass arc
+\(\Gamma_p\) from \(a_p\) to \(b_p\) with carrier in \(U_p\) and relative
+interior avoiding the old drawing and \(Z\).  The input and output side arcs
+from the neighboring gates to \(a_p\) and from \(b_p\) to the neighboring gate
+are chosen inside their marked cells by the same endpoint-fixed finite
+avoidance argument.  The disjoint-closure fields of \(M\), together with the
+choice of the four adjacent ports, give the four consecutive one-point
+intersections and all nonconsecutive disjointness relations of
+\(\noderef{EndpointSidePrefixSameBetaBlockData}\).  Thus the realized pieces
+over this five-event block carry the required same-\(\beta\) certificate.
+
+After all nonterminal prefix pieces have been chosen, define
+\(X_{\rm pre}\) to be exactly the charged points \(z_p\) coming from the
+non-\(R_\beta\) crossing cells, and define \(\chi_{\rm pre}(z_p)=p\).  The
+ordinary and same-\(\beta\) pieces have relative interiors disjoint from
+\(H\); each non-\(R_\beta\) connector has precisely the one charged
+intersection with \(H\); and no other intersections with \(H\) occur because
+all marked cells outside the clean crossing disks avoid \(H\).  This proves
+the contact-set, charge-membership, injectivity, and clean-contact fields of
+\(\noderef{EndpointSidePrefixRealizedPieceData}\).  Consecutive source
+identities and one-point consecutive intersections use the shared gate
+choices of \(M\); nonconsecutive disjointness follows from disjoint closures
+of nonconsecutive marked cells and from the compact sets avoided during each
+finite perturbation.
+
+Now handle the terminal boundary before constructing the terminal assembly.
+The marked-cell data say that the terminal incoming event targets
+\[
+  g=T.\mathrm{terminalGate}(Z),
+\]
+that the terminal access event follows it, and that the terminal access event
+is the last prefix event \(S.r\).  The terminal incoming segment lies in the
+incoming cell together with \(g\), and the incoming cell is disjoint from
+\(Q_x\) and from the old drawing and \(Z\).  Construct the incoming prefix
+piece inside this incoming cell, ending at \(g\), by the same convex
+endpoint-fixed argument used above.  This gives the realized-piece field
+saying that the terminal incoming prefix piece ends at \(g\).
+
+Let \(R_{\rm fin}\) be the finite union of prefix carriers which are
+nonconsecutive to the terminal access prefix, and let \(R_{\rm term}\) be the
+finite union of all prefix carriers already present when the terminal access
+step begins, including the incoming piece ending at \(g\).  Each prefix
+carrier is compact by \(\noderef{PolygonalArc}\), hence both reserved sets
+are compact.  The disjointness of nonconsecutive marked-cell closures,
+ordinary old-set avoidance, and the terminal incoming/access separation in
+\(\noderef{EndpointSidePrefixMarkedEventCellsData}\) give
+\[
+  (T.\mathrm{terminalRegion}(Z)\cup\{g\})
+    \cap\bigl((|A|\cup |B|\cup |B^+|\cup R_\beta\cup H)\cup Z\cup
+      R_{\rm fin}\bigr)=\emptyset ,
+\]
+\[
+  (T.\mathrm{terminalRegion}(Z)\cup\{g\})\cap R_{\rm term}=\{g\},
+  \qquad
+  Q_x\cap R_{\rm term}=\emptyset .
+\]
+Store these compact sets as the prepared terminal reserved sets in the
+realized-piece datum.
+
+Apply the `choose_terminal_step' field of \(\noderef{TerminalSectorAccess}\)
+with \(Z,R_{\rm fin},R_{\rm term}\).  Its hypotheses are exactly the three
+displayed reserved-set relations and compactness facts.  It returns a final
+access prefix \(C\), terminal side arc \(T^-\), terminal connector \(T^+\),
+and point \(\omega\), satisfying
+\[
+  s(C)=g,\qquad t(C)=s(T^-),\qquad
+  |C|\subseteq T.\mathrm{terminalRegion}(Z)\cup\{g\},\qquad
+  C^\circ\subseteq T.\mathrm{terminalRegion}(Z),
+\]
+\[
+  |C|\cap R_{\rm fin}=\emptyset,\qquad
+  |C|\cap R_{\rm term}=\{g\},\qquad
+  C^\circ\cap((|A|\cup |B|\cup |B^+|\cup R_\beta\cup H)\cup Z)=\emptyset ,
+\]
+and the stated one-point attachment to \(T^-\), disjointness from \(T^+\),
+terminal-side, connector, and \(\omega\) fields.  Define the last prefix
+piece \(C_{S.r}\) to be this returned access prefix \(C\).  Because the
+marked schedule already records \(S.\mathrm{terminalAccessIndex}=S.r\) and
+that this event follows the terminal incoming event, this definition is
+compatible with the realized prefix order rather than an independent terminal
+choice.
+
+Take \(P\) to be the realized-piece record assembled from the pieces,
+charged contacts, same-\(\beta\) certificates, and prepared reserved sets
+just constructed.  Take \(U\) to be the terminal assembly record with terminal
+side \(T^-\), terminal connector \(T^+\), point \(\omega\), and the same
+reserved sets \(R_{\rm fin},R_{\rm term}\).  The equalities
+\[
+  U.\mathrm{finalReserved}=P.\mathrm{preparedFinalReserved},\qquad
+  U.\mathrm{terminalReserved}=P.\mathrm{preparedTerminalReserved}
+\]
+hold by this definition.  The terminal access prefix facts listed in
+\(\noderef{EndpointSidePrefixCoherentComponentsData}\) are exactly the
+conclusions of `choose_terminal_step' for the piece \(C=C_{S.r}\).  The
+ordinary, non-\(R_\beta\), and same-\(R_\beta\) realization fields are the
+containment and local-model facts proved in the preceding paragraphs.
+Therefore \(M,P,U\), with these compatibility certificates, form coherent
+endpoint side-prefix component data.
+\end{proof}

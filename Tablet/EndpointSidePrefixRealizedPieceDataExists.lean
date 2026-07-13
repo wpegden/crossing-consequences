@@ -1,9 +1,6 @@
+import Tablet.EndpointSidePrefixCoherentComponentsDataExists
 import Tablet.EndpointSidePrefixCorridorInputData
 import Tablet.EndpointSidePrefixRealizedPieceData
-import Tablet.EndpointSidePrefixTraversalScheduleDataExists
-import Tablet.FinitePolygonalPerturbation
-import Tablet.IsolatedBranchComponentBypass
-import Tablet.PolygonalPathToPolygonalArc
 
 open Classical
 noncomputable section
@@ -25,4 +22,9 @@ lemma EndpointSidePrefixRealizedPieceDataExists
         (EndpointSidePrefixRealizedPieceData
           Aarc Barc BplusArc Rbeta H Bad StartSector DeltaX Qx K XA T S) := by
 -- BODY
-  sorry
+  rcases EndpointSidePrefixCoherentComponentsDataExists
+      (Aarc := Aarc) (Barc := Barc) (BplusArc := BplusArc)
+      (Rbeta := Rbeta) (H := H) (Bad := Bad)
+      (StartSector := StartSector) (DeltaX := DeltaX) (Qx := Qx)
+      (K := K) (XA := XA) (T := T) I with ⟨C⟩
+  exact ⟨C.marked.S, ⟨C.P⟩⟩

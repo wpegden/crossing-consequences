@@ -1,7 +1,6 @@
 import Tablet.EndpointSidePrefixCorridorInputData
+import Tablet.EndpointSidePrefixMarkedEventCellsDataExists
 import Tablet.EndpointSidePrefixTraversalScheduleData
-import Tablet.PolygonalArcCollar
-import Tablet.PositiveSeparation
 
 open Classical
 noncomputable section
@@ -21,4 +20,9 @@ lemma EndpointSidePrefixTraversalScheduleDataExists
       (EndpointSidePrefixTraversalScheduleData
         Aarc Barc BplusArc Rbeta H Bad StartSector DeltaX Qx K XA T) := by
 -- BODY
-  sorry
+  rcases EndpointSidePrefixMarkedEventCellsDataExists
+      (Aarc := Aarc) (Barc := Barc) (BplusArc := BplusArc)
+      (Rbeta := Rbeta) (H := H) (Bad := Bad)
+      (StartSector := StartSector) (DeltaX := DeltaX) (Qx := Qx)
+      (K := K) (XA := XA) (T := T) I with ⟨M⟩
+  exact ⟨M.S⟩

@@ -6,55 +6,12 @@ traversal schedule in the sense of
 \(\noderef{EndpointSidePrefixTraversalScheduleData}\).
 \end{helper}
 \begin{proof}
-Traverse the polygonal arc \(A\) from \(s(A)\) to \(t(A)\).  The list of
-vertices of \(A\) is finite by \(\noderef{PolygonalArc}\), and \(X_A\) is a
-finite set because it is a finset in the input datum.  The input datum says
-that \(X_A\) is exactly the set of interior contacts of \(|A|\) with \(H\),
-and for every \(p\in X_A\) it gives one elementary segment of \(A\), one
-listed segment of \(K\), and a clean transverse local disk at \(p\).
-
-Choose the side strip of the open arc \(A\) supplied by
-\(\noderef{PolygonalArcCollar}\).  The finitely many objects that must be
-kept apart are the two endpoint disks, the bend neighborhoods, and one clean
-crossing disk for each \(p\in X_A\).  Shrink them simultaneously.  Since the
-relevant closed pieces are finite and pairwise disjoint after the usual
-initial choices, \(\noderef{PositiveSeparation}\) gives positive distances
-between nonincident pieces, so the shrinkings can be made with
-nonconsecutive neighborhoods disjoint.  The shrinking is performed without
-changing the traversal order of \(A\).
-
-Now form the event list.  Put the initial-sector event first.  Between two
-successive local cells along the traversal of \(A\), insert an ordinary
-side-slot event; at every bend of \(A\), insert a bend-connector event; at a
-point \(p\in X_A\setminus R_\beta\), insert a non-\(R_\beta\) crossing
-event; and at a point \(p\in X_A\cap R_\beta\), reserve five consecutive
-events for the left ordinary side slot, the input slot, the middle bypass,
-the output slot, and the right ordinary side slot.  After the last ordinary
-side slot before \(\Delta_x\), insert the terminal incoming event and finally
-the terminal access event.
-
-The source and target gates are chosen in the corresponding adjacent local
-regions in the same traversal order.  At the first event the source is
-\(s(A)\), and the initial region is \(S_0\).  At the final access event the
-region and source are, by definition,
-\[
-  T.\mathrm{terminalRegion}(Z)
-  \quad\text{and}\quad
-  T.\mathrm{terminalGate}(Z).
-\]
-All ordinary side-slot indices are therefore prefix indices, and their event
-kinds are ordinary side-slot or bend connector.  The indices assigned to
-non-\(R_\beta\) points have kind non-\(R_\beta\) crossing.  The middle index
-of a same-\(R_\beta\) five-event block is, by construction, the same-beta
-bypass index.
-
-Each local region is open: side-strip rectangles, bend disks, crossing disks,
-the initial sector \(S_0\), the incoming terminal sector, and
-\(T.\mathrm{terminalRegion}(Z)\) are all open by construction or by the input
-datum and \(\noderef{TerminalSectorAccess}\).  Nonconsecutive regions are
-disjoint by the simultaneous shrinking above.  The terminal incoming region
-is chosen inside the incoming set \(V_{\rm in}\) supplied by the input datum
-for the finite set \(Z\); that set is disjoint from \(Q_x\), so the terminal
-incoming region is disjoint from \(Q_x\).  These choices give exactly the
-fields required for a traversal schedule.
+Apply
+\(\noderef{EndpointSidePrefixMarkedEventCellsDataExists}\) to the given
+endpoint side-prefix corridor input datum.  It returns marked event-cell data
+\(M\).  By the definition
+\(\noderef{EndpointSidePrefixMarkedEventCellsData}\), the first field of
+\(M\) is a traversal schedule \(M.S\) in the sense of
+\(\noderef{EndpointSidePrefixTraversalScheduleData}\).  Hence \(M.S\) is the
+required traversal schedule.
 \end{proof}

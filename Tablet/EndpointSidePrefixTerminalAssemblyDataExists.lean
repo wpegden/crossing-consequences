@@ -1,3 +1,4 @@
+import Tablet.EndpointSidePrefixCoherentComponentsDataExists
 import Tablet.EndpointSidePrefixRealizedPieceDataExists
 import Tablet.EndpointSidePrefixTerminalAssemblyData
 
@@ -23,4 +24,9 @@ lemma EndpointSidePrefixTerminalAssemblyDataExists
           (EndpointSidePrefixTerminalAssemblyData
             Aarc Barc BplusArc Rbeta H Bad StartSector DeltaX Qx K XA T S P) := by
 -- BODY
-  sorry
+  rcases EndpointSidePrefixCoherentComponentsDataExists
+      (Aarc := Aarc) (Barc := Barc) (BplusArc := BplusArc)
+      (Rbeta := Rbeta) (H := H) (Bad := Bad)
+      (StartSector := StartSector) (DeltaX := DeltaX) (Qx := Qx)
+      (K := K) (XA := XA) (T := T) I with ⟨C⟩
+  exact ⟨C.marked.S, C.P, ⟨C.U⟩⟩

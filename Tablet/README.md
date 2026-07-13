@@ -91,19 +91,23 @@
 | EndpointRectangularGoodHeights | proof | Generic middle heights for rectangular wires | closed |
 | EndpointRectangularWireReplacement | proof | Two-segment wires in a rectangle | closed |
 | EndpointSidePrefixAttachment | definition | - | closed |
+| EndpointSidePrefixCoherentComponentsData | definition | - | closed |
+| EndpointSidePrefixCoherentComponentsDataExists | proof | Coherent endpoint side-prefix components | open |
 | EndpointSidePrefixConstruction | proof | Endpoint side-prefix copy construction | open |
 | EndpointSidePrefixCorridorInputData | definition | - | closed |
 | EndpointSidePrefixEventKind | definition | - | closed |
+| EndpointSidePrefixMarkedEventCellsData | definition | - | closed |
+| EndpointSidePrefixMarkedEventCellsDataExists | proof | Marked endpoint side-collar event cells | open |
 | EndpointSidePrefixOrderedCorridorData | definition | - | closed |
 | EndpointSidePrefixOrderedCorridorDataExists | proof | Existence of ordered endpoint side-prefix corridor data | closed |
 | EndpointSidePrefixOrderedCorridorDataFromComponents | proof | Assembling ordered corridor data from component records | closed |
 | EndpointSidePrefixRealizedPieceData | definition | - | closed |
-| EndpointSidePrefixRealizedPieceDataExists | proof | Realized ordered side-prefix pieces | open |
+| EndpointSidePrefixRealizedPieceDataExists | proof | Realized ordered side-prefix pieces | closed |
 | EndpointSidePrefixSameBetaBlockData | definition | - | closed |
 | EndpointSidePrefixTerminalAssemblyData | definition | - | closed |
-| EndpointSidePrefixTerminalAssemblyDataExists | proof | Terminal reserved-set assembly for the side prefix | open |
+| EndpointSidePrefixTerminalAssemblyDataExists | proof | Terminal reserved-set assembly for the side prefix | closed |
 | EndpointSidePrefixTraversalScheduleData | definition | - | closed |
-| EndpointSidePrefixTraversalScheduleDataExists | proof | Traversal-ordered endpoint side-prefix schedule | open |
+| EndpointSidePrefixTraversalScheduleDataExists | proof | Traversal-ordered endpoint side-prefix schedule | closed |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |
 | EndpointUnitDiskAlternatingVertexListArc | proof | Alternating vertex list gives a polygonal arc | closed |
@@ -550,4 +554,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 527/545 closed
+**Summary:** 532/549 closed

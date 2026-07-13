@@ -7,55 +7,24 @@ and terminal assembly data over \(S\) and \(P\) in the sense of
 \(\noderef{EndpointSidePrefixTerminalAssemblyData}\).
 \end{helper}
 \begin{proof}
-Use the construction of
-\(\noderef{EndpointSidePrefixRealizedPieceDataExists}\) to choose a schedule
-\(S\) and realized prefix data \(P\).  The terminal incoming event in \(S\)
-is a prefix event, its region is disjoint from \(Q_x\), and \(P\) says that
-the terminal incoming prefix piece ends at
-\[
-  g=T.\mathrm{terminalGate}(Z).
-\]
-The same realized-piece record already stores the compact reserved sets
-\[
-  R_{\rm fin}=P.\mathrm{preparedFinalReserved},\qquad
-  R_{\rm term}=P.\mathrm{preparedTerminalReserved}.
-\]
-By the reserved-set fields of
-\(\noderef{EndpointSidePrefixRealizedPieceData}\), these two sets are compact
-and satisfy
-\[
-  (T.\mathrm{terminalRegion}(Z)\cup\{g\})
-    \cap\bigl((|A|\cup |B|\cup |B^+|\cup R_\beta\cup H)\cup Z\cup
-      R_{\rm fin}\bigr)=\emptyset .
-\]
-\[
-  (T.\mathrm{terminalRegion}(Z)\cup\{g\})\cap R_{\rm term}=\{g\},
-  \qquad Q_x\cap R_{\rm term}=\emptyset .
-\]
+Apply
+\(\noderef{EndpointSidePrefixCoherentComponentsDataExists}\) to the given
+endpoint side-prefix corridor input datum.  It returns coherent component
+data \(C\).  By the definition
+\(\noderef{EndpointSidePrefixCoherentComponentsData}\), \(C\) contains marked
+event-cell data \(C.\mathrm{marked}\), realized-piece data \(C.P\) over the
+schedule \(C.\mathrm{marked}.S\), and terminal assembly data \(C.U\) over
+that same schedule and realized-piece datum.
 
-These are exactly the three compact-reserved hypotheses of the
-`choose_terminal_step' field of \(\noderef{TerminalSectorAccess}\).  Applying
-that field to \(Z,R_{\rm fin},R_{\rm term}\) gives a terminal access prefix,
-the terminal side arc \(T^-\), the terminal connector \(T^+\), and the point
-\(\omega\).  In the simultaneous construction of \(P\) and the terminal
-assembly record, the last prefix piece \(C_r\) is this terminal access
-prefix.  Therefore its target is \(s(T^-)\), and the one-point attachment of
-that access prefix to \(T^-\) is the predecessor-terminal field required in
-the terminal assembly datum.
-
-The conclusion of `choose_terminal_step' also supplies the containment of
-\(T^-\) in \(\Delta_x\), the singleton meeting of \(T^-\) with \(Q_x\), the
-containment of \(T^+\) in \(Q_x\), the avoidance of old drawing pieces and
-\(Z\) by the terminal relative interiors, and the terminal endpoint
-identities
+The same coherent record also states the terminal compatibility which is
+needed here: the terminal access event is the last prefix event, it follows
+the terminal incoming event, the last prefix piece is the access prefix
+returned by \(\noderef{TerminalSectorAccess}\), and the reserved sets in the
+terminal assembly datum are the prepared reserved sets from the realized
+prefix data.  Thus no new terminal choice is made in this proof.  Taking
 \[
-  t(T^-)=\omega,\qquad s(T^+)=\omega,\qquad t(T^+)=t(B^+).
+  S=C.\mathrm{marked}.S,\qquad P=C.P,\qquad U=C.U
 \]
-The same conclusion gives disjointness from the final reserved set and the
-terminal reserved set.  Interpreting \(R_{\rm fin}\) as the union of
-nonconsecutive earlier prefix carriers gives disjointness of earlier prefix
-pieces from \(T^-\), and interpreting \(R_{\rm term}\) as the union of all
-previous prefix carriers gives disjointness of every prefix piece from
-\(T^+\).  Recording \(R_{\rm fin},R_{\rm term},T^-,T^+\), and \(\omega\) with
-these certificates gives the terminal assembly datum.
+gives the required traversal schedule, realized-piece datum, and terminal
+assembly datum.
 \end{proof}
