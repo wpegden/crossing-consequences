@@ -209,28 +209,16 @@ each point of \(X_A\) has the required disk model: the unique \(K\)-segment is
 identified as the \(R_\beta\)-branch precisely in the same-\(\beta\) case, and
 the non-\(R_\beta\) case contains no \(R_\beta\)-branch at all.
 
-At this point no independent same-\(\beta\) port shell remains to be supplied.
-The clean local classification just proved is exactly the local input used by
-the ordered side-prefix construction.  For a point
-\(p\in X_A\cap R_\beta\), the local disk has the transverse diameter model in
-which the \(H\)-branch is the unreplaced \(\beta\)-tail; for
-\(p\in X_A\setminus R_\beta\), the local disk has no \(R_\beta\)-branch.  The
-support lemma \(\noderef{EndpointSidePrefixConstruction}\) takes these clean
-disk data, together with the initial boundary sector and the terminal free quadrant,
-and constructs one traversal-order prefix list.  In that list a
-non-\(R_\beta\) event contributes one crossing connector and one charged point,
-while a same-\(\beta\) event contributes the entire five-piece block
-\[
-  L^-_p,\ I_p,\ \Gamma_p,\ O_p,\ L^+_p
-\]
-at the moment the event is reached.  The middle arc \(\Gamma_p\) is the
-same-component bypass, but the neighboring pieces and both outer joins are
-ordinary consecutive pieces of the same global list; they are not later
-existential data attached to an already chosen prefix.  The same lemma checks
-the source, target, consecutive-meeting, nonconsecutive-disjointness,
-gate-avoidance, relative-interior, charge, and same-\(\beta\) index fields of
-the resulting endpoint side-prefix attachment by cases on that final ordered
-list.
+At this point no independent same-\(\beta\) port shell remains to be supplied
+in the present proof.  The clean local classification just proved is exactly
+the local input required by
+\(\noderef{EndpointSidePrefixConstruction}\): for a point
+\(p\in X_A\cap R_\beta\), the local disk has the \(H\)-branch equal to the
+unreplaced \(\beta\)-tail, while for \(p\in X_A\setminus R_\beta\), the local
+disk has no \(R_\beta\)-branch.  Together with the initial boundary sector and
+the terminal free quadrant, these are the hypotheses under which that theorem
+returns the copied arc \(B'\), the finite set of its new contacts with \(H\),
+and the bound charging those contacts to \(X_A\).
 
 At the initial endpoint \(u_0\), ordinaryness gives the boundary free sector
 needed to start the ordered side-prefix corridor.  In a sufficiently small disk
@@ -277,127 +265,33 @@ sector \(V_{\rm in}\) on the incoming side of that gate.  The sector is outside
 \(Q_x\), outside the old set and the bad set, has \(g\) as its boundary gate,
 and is chosen so that the segment \([h,g]\) lies in
 \(V_{\rm in}\cup\{g\}\), its open part lies in \(V_{\rm in}\), and it meets
-the terminal wedge \(U_{\rm term}\cup\{g\}\) only at \(g\).  Thus
-\(\noderef{EndpointSidePrefixConstruction}\) keeps this incoming sector, the
-terminal wedge together with the boundary gate, and \(Q_x\) reserved while it
-builds the selected side-prefix up to \(h\), appends the explicit boundary
-side-collar segment from \(h\) to \(g\), and only then applies the
-compact-reserved terminal step to obtain the final prefix piece, the terminal
-side arc, and the connector to \(y\) with the required carrier-level
-disjointness.
+the terminal wedge \(U_{\rm term}\cup\{g\}\) only at \(g\).  These displayed
+properties are precisely the incoming terminal compatibility hypothesis
+required by \(\noderef{EndpointSidePrefixConstruction}\).
 
 Now apply \(\noderef{EndpointSidePrefixConstruction}\) with the bad set equal
 to \(Z\), with the boundary initial sector \(S_0\) just constructed, with the
 terminal access datum, and with the local endpoint-sector compatibility on the
-selected side of \(A\).  Unpack
-the resulting endpoint side-prefix attachment, in the sense of
-\(\noderef{EndpointSidePrefixAttachment}\), as
-\[
-  C_0,\ldots,C_r,\qquad X_{\rm pre},\qquad
-  \chi_{\rm pre},\qquad \omega,\qquad T^-,\qquad T^+ .
-\]
-The same construction also returns the initial boundary-sector facts
-\[
-  s(C_0)=u_0,\qquad |C_0|\subseteq S_0\cup\{u_0\},\qquad
-  C_0^\circ\subseteq S_0 .
-\]
-Here the prefix list starts at \(u_0\), immediately leaves \(u_0\) through the
-open sector \(S_0\), the last prefix piece ends at \(s(T^-)\), the consecutive
-prefix pieces meet exactly at their common endpoints, nonconsecutive prefix
-pieces are disjoint, all internal prefix gates avoid
-\[
-  A\cup B\cup B^+\cup R_\beta\cup H\cup Z,
-\]
-and all prefix relative interiors avoid
-\[
-  A\cup B\cup B^+\cup R_\beta\cup Z.
-\]
-The same attachment identifies \(X_{\rm pre}\) exactly with the contacts of
-the prefix relative interiors with \(H\), supplies an injective charge map
-into \(X_A\setminus R_\beta\), gives the clean transverse-intersection
-description for each new contact, records the same-\(\beta\) bypass piece for
-each \(p\in X_A\cap R_\beta\), and attaches \(T^-\) and \(T^+\) to the actual
-last prefix piece rather than to an independently chosen terminal point.
-
-Define the finite corridor list used by \(\noderef{BigonCorridorSideCopy}\)
-inside this proof by
-\[
-  n=r+2,\qquad
-  P_i=C_i\quad(0\le i\le r),\qquad
-  P_{r+1}=T^-,\qquad
-  P_{r+2}=T^+,
-\]
-and set \(X_{\rm new}=X_{\rm pre}\) and
-\(\chi=\chi_{\rm pre}\).  The carrier identity \(K.\mathrm{carrier}=H\),
-finiteness of \(Z\), and containment of the listed points of \(K\) in \(Z\)
-were proved when \(K\) and \(Z\) were chosen.
-
-We check the list fields directly.  The first source is
-\(s(P_0)=s(C_0)=u_0\), and the last target is
-\(t(P_n)=t(T^+)=y\).  Consecutive source matching and consecutive carrier
-intersection are the prefix fields for adjacent \(C_i,C_{i+1}\), the
-predecessor-terminal field for the join \(C_r,T^-\), and the terminal fields
-\[
-  t(T^-)=\omega=s(T^+),\qquad |T^-|\cap Q_x=\{\omega\},\qquad
-  |T^+|\subseteq Q_x
-\]
-for the join \(T^-,T^+\).  Since endpoints belong to the carriers of
-polygonal arcs by \(\noderef{PolygonalArc}\), this last join has intersection
-\(|T^-|\cap |T^+|=\{\omega\}\).  Nonconsecutive pairs are also covered by the
-attachment: prefix-prefix pairs are disjoint, earlier prefix pieces are
-disjoint from \(T^-\), and every prefix piece is disjoint from \(T^+\).
-
-The internal-gate avoidance field is inherited from the prefix internal gates,
-from the terminal-source avoidance of \(s(T^-)\), and from the
-\(\omega\)-avoidance field.  Relative-interior avoidance is inherited from
-the prefix relative-interior field for the \(C_i\), from the terminal-side
-field for \(T^-\), and from the terminal-connector field for \(T^+\); the
-terminal fields avoid the larger set including \(H\), so they imply the
-required avoidance of \(A\cup B\cup B^+\cup R_\beta\cup Z\).
-
-For contacts with \(H\), the attachment gives
-\[
-  q\in X_{\rm pre}
-  \quad\Longleftrightarrow\quad
-  q\in\bigcup_{i=0}^r C_i^\circ\ \text{and}\ q\in H.
-\]
-The relative interiors of \(T^-\) and \(T^+\) are disjoint from \(H\), so the
-same equivalence is exactly
-\[
-  q\in X_{\rm new}
-    \quad\Longleftrightarrow\quad
-  q\in \bigcup_{i=0}^n P_i^\circ\ \text{and}\ q\in H.
-\]
-The charge map \(\chi\) is injective with values in
-\(X_A\setminus R_\beta\), and every point of \(X_{\rm new}\) is outside
-\(Z\) and outside the listed point set of \(K\), and is a clean transverse
-intersection with a unique listed segment of \(K\), by the corresponding
-prefix-attachment fields.  Finally, for each same-\(\beta\) point
-\(p\in X_A\cap R_\beta\), the prefix attachment supplies an index
-\(i\le r\) whose prefix piece has relative interior disjoint from both \(H\)
-and \(R_\beta\); since \(r\le n\), the same \(i\) is the required
-same-\(\beta\) bypass index in the appended list.  Thus the corridor reaches
-\(y\) through the terminal sector, with \(T^+\subseteq Q_x\) and \(x\notin
-Q_x\), and bypasses the old crossing \(x\).
-
-The preceding paragraph is exactly the finite-corridor input required by
-\(\noderef{BigonCorridorSideCopy}\), including the nonvacuous
-same-\(\beta\) bypass data for contacts of \(A\) with the unreplaced
-\(\beta\)-tail.  The remaining hypotheses of that lemma were proved above:
-the pairwise intersections among \(A,B,B^+\), the equality
-\(B^+\cap H=\{x,y\}\), the containment \(R_\beta\subseteq H\), the equality
-\(R_\beta\cap(B\cup B^+)=\{y\}\), the fact \(y\notin A\), the defining
-equivalence for \(X_A\), and the absence of a common segment between \(A\) and
-\(H\).  Therefore \(\noderef{BigonCorridorSideCopy}\) gives a polygonal arc
-\(B'\) from \(u_0\) to \(y\) such that
+selected side of \(A\).  The endpoint, disjointness, \(R_\beta\), \(H\),
+\(X_A\), common-segment, local-disk, initial-sector, and terminal-sector
+hypotheses required by that theorem have all been verified above.  It gives a
+polygonal arc \(B'\) from \(u_0\) to \(y\), together with a finite set
+\(X_{\rm new}\) of new contacts with \(H\), such that
 \[
   |B'|\cap A=\{u_0\},\qquad
   |B'|\cap(B\cup B^+)=\{u_0,y\},\qquad
   |B'|\cap R_\beta=\{y\},
 \]
 the relative interior of \(B'\) avoids \(Z\), and the points where
-\((B')^\circ\) meets \(H\) are exactly \(X_{\rm new}\), each as the clean
-transverse contact just described.
+\((B')^\circ\) meets \(H\) are exactly \(X_{\rm new}\).  Moreover
+\[
+  |X_{\rm new}|\le |X_A|,
+\]
+and every point of \(X_{\rm new}\) is outside \(Z\), outside the listed point
+set of \(K\), and is a clean transverse contact between one elementary
+segment of \(B'\) and a unique listed segment of \(K\).  The construction
+therefore reaches \(y\) through the terminal sector, with the last connector
+contained in \(Q_x\) and \(x\notin Q_x\), and bypasses the old crossing \(x\).
 
 Define a new drawing \(D'\) by keeping the vertex placement of \(D\), keeping
 every edge arc except \(\beta\), and replacing the old \(\beta\)-subarc

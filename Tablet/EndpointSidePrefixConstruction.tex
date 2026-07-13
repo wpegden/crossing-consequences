@@ -1,4 +1,4 @@
-\begin{lemma}[Endpoint side-prefix construction]
+\begin{lemma}[Endpoint side-prefix copy construction]
 Let \(A\), \(B\), and \(B^+\) be polygonal arcs in \(\mathbb R^2\), with
 carriers \(|A|\), \(|B|\), and \(|B^+|\), and let
 \(R_\beta,H,Z,S_0,\Delta_x,Q_x\subseteq\mathbb R^2\).  Let \(K\) be a finite
@@ -93,33 +93,109 @@ and
     \overline{T.\mathrm{terminalRegion}(Z')}=\{g\},\qquad
   V_{\rm in}\cap T.\mathrm{terminalRegion}(Z')=\emptyset .
 \]
-Then there is an endpoint side-prefix attachment in the sense of
-\(\noderef{EndpointSidePrefixAttachment}\).  Moreover, if \(C_0\) is its first
-prefix piece, then
+Then there are a polygonal arc \(B'\) from \(s(A)\) to \(t(B^+)\) and a
+finite set \(X_{\rm new}\) such that
 \[
-  s(C_0)=s(A),\qquad |C_0|\subseteq S_0\cup\{s(A)\},\qquad
-  C_0^\circ\subseteq S_0 .
+  |B'|\cap |A|=\{s(A)\},\qquad
+  |B'|\cap(|B|\cup |B^+|)=\{s(A),t(B^+)\},\qquad
+  |B'|\cap R_\beta=\{t(B^+)\}.
 \]
+The relative interior of \(B'\) is disjoint from \(Z\), and for every point
+\(z\),
+\[
+  z\in X_{\rm new}
+  \quad\Longleftrightarrow\quad
+  z\in (B')^\circ\ \text{and}\ z\in H .
+\]
+Moreover \(|X_{\rm new}|\le |X_A|\), and every point of \(X_{\rm new}\) lies
+outside \(Z\) and outside the listed point set of \(K\), where it is a
+transverse intersection of one elementary segment of \(B'\) with a unique
+listed segment of \(K\).
 \end{lemma}
 \begin{proof}
-The hypotheses are exactly the hypotheses of
-\(\noderef{EndpointSidePrefixOrderedCorridorDataExists}\).  That node
-constructs an ordered endpoint side-prefix corridor data package for
+Apply \(\noderef{EndpointSidePrefixOrderedCorridorDataExists}\) to the
+displayed endpoint, local crossing, initial-sector, and terminal-sector
+hypotheses.  This gives an
+\(\noderef{EndpointSidePrefixOrderedCorridorData}\) package \(C\) for
 \[
   A,B,B^+,R_\beta,H,Z,S_0,\Delta_x,Q_x,K,X_A,T.
 \]
-The package includes the traversal-ordered event list, the source and target
-gates, local cells and separation data, ordinary side-slot chain, non-\(R_\beta\)
-charge data, same-\(\beta\) five-piece blocks, terminal reserved sets, and the
-initial-sector containment of its first prefix piece.
-
-Apply \(\noderef{EndpointSidePrefixOrderedCorridorDataToAttachment}\) to this
-ordered corridor package.  That assembly lemma copies the package's
-attachment-level fields into an \(\noderef{EndpointSidePrefixAttachment}\) and
-retains the three initial-sector fields for the first prefix piece.  The
-result is the required endpoint side-prefix attachment with
+Write its prefix pieces as
 \[
-  s(C_0)=s(A),\qquad |C_0|\subseteq S_0\cup\{s(A)\},\qquad
-  C_0^\circ\subseteq S_0 .
+  C_0,\ldots,C_r,
 \]
+write \(X_{\rm pre}\) for its charged prefix-contact set, write
+\(\chi_{\rm pre}\) for its charge map, and write \(T^-\) and \(T^+\) for its
+two terminal arcs.
+
+Form the finite corridor list used by \(\noderef{BigonCorridorSideCopy}\) by
+appending the two terminal arcs to the prefix:
+\[
+  n=r+2,\qquad
+  P_i=C_i\ (0\le i\le r),\qquad
+  P_{r+1}=T^-,\qquad
+  P_{r+2}=T^+ .
+\]
+The source of \(P_0\) is \(s(A)\), and the target of \(P_n\) is
+\(t(B^+)\), by the prefix-source field and the terminal-connector target
+field of \(C\).  Consecutive source matching and consecutive carrier
+intersection are the prefix fields of \(C\) for adjacent \(C_i,C_{i+1}\), the
+predecessor-terminal field of \(C\) for \(C_r,T^-\), and the terminal fields
+for \(T^-,T^+\).  In the last case, \(T^-\) ends at the point
+\(\omega=s(T^+)\), the carrier of \(T^+\) is contained in \(Q_x\), and
+\(|T^-|\cap Q_x=\{\omega\}\), so the two terminal arcs meet exactly at
+\(\omega\).
+
+The nonconsecutive-disjointness hypotheses for the appended list are also
+fields of \(C\): prefix-prefix pairs are separated by the prefix
+nonconsecutive field, earlier prefix pieces are disjoint from \(T^-\), and
+every prefix piece is disjoint from \(T^+\).  The internal gate avoidance
+required by \(\noderef{BigonCorridorSideCopy}\) is supplied by the prefix
+internal-gate field for the prefix joins, by the terminal-source avoidance
+field for the join \(C_r,T^-\), and by the \(\omega\)-avoidance field for the
+join \(T^-,T^+\).  The relative interiors of all pieces avoid
+\[
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup Z
+\]
+by the prefix relative-interior field and the two terminal relative-interior
+fields.
+
+Now take \(X_{\rm new}=X_{\rm pre}\) and
+\(\chi=\chi_{\rm pre}\).  The package \(C\) says that \(X_{\rm pre}\) is
+exactly the set of contacts of prefix-piece relative interiors with \(H\).
+The relative interiors of \(T^-\) and \(T^+\) are disjoint from \(H\), so this
+same equivalence is exactly
+\[
+  z\in X_{\rm new}
+  \quad\Longleftrightarrow\quad
+  z\in\bigcup_{i=0}^n P_i^\circ\ \text{and}\ z\in H .
+\]
+The charge fields of \(C\) say that \(\chi\) maps \(X_{\rm new}\) into
+\(X_A\setminus R_\beta\) and is injective.  The clean-contact field of \(C\)
+gives, for every \(z\in X_{\rm new}\), that \(z\) is outside \(Z\) and
+outside the listed point set of \(K\), and that \(z\) is a transverse
+intersection of one prefix segment with a unique listed segment of \(K\).
+For every \(p\in X_A\cap R_\beta\), the same-\(\beta\) bypass field of \(C\)
+gives a prefix index \(i\le r\), hence \(i\le n\), whose relative interior is
+disjoint from both \(H\) and \(R_\beta\).
+
+All remaining hypotheses of \(\noderef{BigonCorridorSideCopy}\) are exactly
+the endpoint, disjointness, \(R_\beta\), \(H\), \(X_A\), and common-segment
+hypotheses displayed in the statement of the present lemma.  Applying
+\(\noderef{BigonCorridorSideCopy}\) to the list \(P_0,\ldots,P_n\), the set
+\(X_{\rm new}\), and the charge map \(\chi\) produces a polygonal arc \(B'\)
+from \(s(A)\) to \(t(B^+)\).  Its conclusion gives
+\[
+  |B'|\cap |A|=\{s(A)\},\qquad
+  |B'|\cap(|B|\cup |B^+|)=\{s(A),t(B^+)\},\qquad
+  |B'|\cap R_\beta=\{t(B^+)\},
+\]
+the disjointness of \((B')^\circ\) from \(Z\), the equivalence
+\[
+  z\in X_{\rm new}
+  \quad\Longleftrightarrow\quad
+  z\in (B')^\circ\ \text{and}\ z\in H,
+\]
+the cardinal bound \(|X_{\rm new}|\le |X_A|\), and the stated clean
+transverse-intersection property for every point of \(X_{\rm new}\).
 \end{proof}

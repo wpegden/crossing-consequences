@@ -1,5 +1,3 @@
-import Tablet.BigonCorridorSideCopy
-import Tablet.EndpointSidePrefixAttachment
 import Tablet.EndpointSidePrefixConstruction
 import Tablet.FinitePolygonalSet
 import Tablet.OrdinaryPolygonalDrawing

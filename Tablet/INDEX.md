@@ -26,7 +26,7 @@
 | ArcCrossingTerminalSlitDiskData | helper | proof | closed | - | Terminal slit disk for a bypass tail | ArcCrossingEarlierPrefix, PlanarSlitDiskEndpointConesAvoidRay, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcTargetEndpointRayCover, PolygonalArcTerminalEndpointLeftCone |
 | BigonCorridorChargeCardBound | helper | proof | closed | - | Injective charge bound for a bigon corridor | Preamble |
 | BigonCorridorSideCopy | lemma | proof | closed | - | Finite-corridor side copy for a bigon | BigonCorridorChargeCardBound, FinitePolygonalSet, PolygonalArc, PolygonalArcEndpointGluedSegmentCertificates, PolygonalArcFromEndpointGluedPieces |
-| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | BigonCorridorSideCopy, EndpointSidePrefixAttachment, EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, TerminalSectorAccess |
+| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, TerminalSectorAccess |
 | CircleLineNoThreePoints | lemma | proof | closed | - | A line contains at most two points of one circle | Preamble |
 | CircularArcEndpointSphereBranch | helper | proof | closed | - | Endpoint sphere cuts of an injective circular arc | Preamble |
 | CircularArcInteriorSphereBranch | helper | proof | closed | - | Interior sphere cut of an injective circular arc | TwoCirclesIntersectionsAtMostTwo |
@@ -86,11 +86,10 @@
 | EndpointRectangularGoodHeights | helper | proof | closed | - | Generic middle heights for rectangular wires | PolygonalArc |
 | EndpointRectangularWireReplacement | lemma | proof | closed | - | Two-segment wires in a rectangle | EndpointRectangularGoodHeights, PolygonalArc, StraightSegmentPolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | ComplementComponent, FinitePolygonalSet, PolygonalArc |
-| EndpointSidePrefixConstruction | lemma | proof | closed | - | Endpoint side-prefix construction | EndpointSidePrefixAttachment, EndpointSidePrefixOrderedCorridorDataExists, EndpointSidePrefixOrderedCorridorDataToAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
+| EndpointSidePrefixConstruction | lemma | proof | open | - | Endpoint side-prefix copy construction | BigonCorridorSideCopy, EndpointSidePrefixOrderedCorridorDataExists |
 | EndpointSidePrefixEventKind | definition | definition | closed | - | - | Preamble |
 | EndpointSidePrefixOrderedCorridorData | definition | definition | closed | - | - | EndpointSidePrefixAttachment, EndpointSidePrefixEventKind, EndpointSidePrefixSameBetaBlockData, FinitePolygonalSet, TerminalSectorAccess |
 | EndpointSidePrefixOrderedCorridorDataExists | lemma | proof | open | - | Existence of ordered endpoint side-prefix corridor data | EndpointSidePrefixOrderedCorridorData, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
-| EndpointSidePrefixOrderedCorridorDataToAttachment | helper | proof | closed | - | - | EndpointSidePrefixAttachment, EndpointSidePrefixOrderedCorridorData |
 | EndpointSidePrefixSameBetaBlockData | definition | definition | closed | - | - | ComplementComponent, PolygonalArc |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
 | EndpointUnitDiskAlternatingVertexList | definition | definition | closed | - | - | Preamble |
@@ -539,4 +538,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 535 nodes | **Closed:** 520 | **Open:** 15
+**Total:** 534 nodes | **Closed:** 518 | **Open:** 16
