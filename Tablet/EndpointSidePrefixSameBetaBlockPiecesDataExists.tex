@@ -1,0 +1,63 @@
+\begin{helper}[Five-piece same-\(R_\beta\) bypass blocks]
+Let \(M\) be marked cell-control data for an endpoint side-prefix corridor.
+Then there exists same-\(R_\beta\) block-piece data over \(M\) in the sense
+of \(\noderef{EndpointSidePrefixSameBetaBlockPiecesData}\).
+\end{helper}
+\begin{proof}
+Fix \(p\in X_A\cap R_\beta\) and put
+\[
+  i=M.S.\mathrm{sameBetaBypassIndex}(p).
+\]
+The marked-cell fields of
+\(\noderef{EndpointSidePrefixMarkedCellControlsData}\) give
+\[
+  1<i,\qquad i+2\le M.S.r,
+\]
+and identify \(i-2,i-1,i,i+1,i+2\) as the left side-slot, input-slot,
+bypass-core, output-slot, and right side-slot events.  They also give a
+clean disk around \(p\) in which the branch of \(R_\beta\) is exactly the
+listed segment of \(K\) through \(p\).
+
+Choose the input and output ports on the selected side of that local
+\(R_\beta\)-branch, inside the input and output slots.  The two adjacent
+side-slot cells connect the ordinary side-collar corridor to these ports;
+the input and output slots connect the ports to the bypass core.  Shrink the
+disk and the five marked cells, using \(\noderef{PositiveSeparation}\), so
+that the only intended incidences among the five carriers are the four
+consecutive joins and so that the bypass-core open set is disjoint from
+\[
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z .
+\]
+The two ports lie in the same connected component of this bypass-core open
+set: locally the chosen side of a straight branch is a half-disk, and the
+shrinking does not cross the branch.
+
+Apply \(\noderef{IsolatedBranchComponentBypass}\) to this isolated local
+branch and the two same-side ports.  It gives a polygonal bypass arc in the
+bypass-core open set joining the input port to the output port and recording
+the complement component containing both ports.  The two outer side-slot
+pieces and the input and output access pieces are obtained inside their
+marked cells with endpoints fixed at the scheduled gates and ports by the
+finite-avoidance construction
+\(\noderef{FinitePolygonalPerturbation}\).  Because those marked cells were
+shrunk inside the clean disk and outside the forbidden old set, the relative
+interior of each such piece avoids the old arcs, \(R_\beta\), \(H\), and
+\(Z\).
+
+The scheduled gates are consecutive by
+\(\noderef{EndpointSidePrefixMarkedCellControlsData}\): the target gate of
+the left side slot is the source gate of the input slot, the target gate of
+the input slot is the source of the bypass core, the target of the bypass
+core is the source of the output slot, and the output slot target is the
+source of the right side slot.  The local shrinkings make each consecutive
+carrier intersection exactly the corresponding gate or port and make all
+nonconsecutive carrier pairs disjoint.  The bypass arc lies in the chosen
+bypass open set, that open set is disjoint from the old forbidden set, and
+the two ports lie in its recorded component.  These are precisely the fields of
+\(\noderef{EndpointSidePrefixSameBetaBlockData}\).  Since each of the five
+pieces was built with its scheduled source and target gate and inside its
+scheduled marked cell, the carrier-containment and gate-equality fields of
+\(\noderef{EndpointSidePrefixSameBetaBlockPiecesData}\) hold.  Performing
+this construction for every \(p\in X_A\cap R_\beta\) gives the required
+data.
+\end{proof}

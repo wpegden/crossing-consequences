@@ -1,4 +1,6 @@
 import Tablet.EndpointSidePrefixCoherentConstructionData
+import Tablet.EndpointSidePrefixPreterminalPieceData
+import Tablet.EndpointSidePrefixPreterminalPieceDataExists
 import Tablet.FinitePolygonalPerturbation
 import Tablet.IsolatedBranchComponentBypass
 import Tablet.PolygonalPathToPolygonalArc

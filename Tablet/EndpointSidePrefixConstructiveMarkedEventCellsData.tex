@@ -34,9 +34,9 @@ certificate of \(\noderef{EndpointSidePrefixSameBetaBlockData}\).
 
 Finally, the data give an endpoint-fixed terminal incoming arc from the
 terminal incoming source gate to \(T.\mathrm{terminalGate}(Z)\), contained in
-the terminal incoming cell together with its endpoints, and compact reserved
-sets \(R_{\rm fin}\) and \(R_{\rm term}\) satisfying the three admissibility
-relations required to apply
+the terminal incoming cell together with its endpoints.  They also name
+compact reserved sets \(R_{\rm fin}\) and \(R_{\rm term}\) satisfying the
+three admissibility relations required to apply
 \(\noderef{TerminalSectorAccess}\)'s terminal-step operation:
 \[
  (T.\mathrm{terminalRegion}(Z)\cup\{T.\mathrm{terminalGate}(Z)\})
@@ -49,4 +49,14 @@ relations required to apply
  \qquad
  Q_x\cap R_{\rm term}=\emptyset .
 \]
+These are not merely existential terminal sets: for every scheduled event
+index \(i<S.r\), the event region and its two gates are contained in
+\(R_{\rm term}\), and for every \(i\) with \(i+1<S.r\), the event region and
+its two gates are contained in \(R_{\rm fin}\).  Thus every preterminal
+prefix piece built inside its marked event cell is already known to lie in
+the terminal reserved set, and every piece nonconsecutive to the final
+terminal access piece is already known to lie in the final reserved set.
+For compatibility with older consumers, the datum also includes the
+existential assertion that such compact terminal reserved sets are
+available.
 \end{definition}

@@ -1,0 +1,115 @@
+\begin{helper}[Marked cell controls for the endpoint corridor]
+Let \(A,B,B^+,R_\beta,H,Z,S_0,\Delta_x,Q_x,K,X_A,T\) be equipped with an
+endpoint side-prefix corridor input datum in the sense of
+\(\noderef{EndpointSidePrefixCorridorInputData}\).  Then there exists marked
+cell-control data in the sense of
+\(\noderef{EndpointSidePrefixMarkedCellControlsData}\).
+\end{helper}
+\begin{proof}
+The input datum fixes the endpoint sector \(S_0\), the terminal access datum
+\(T\), the finite crossing set
+\[
+  X_A=(|A|\setminus\{s(A),t(A)\})\cap H,
+\]
+and, for each \(p\in X_A\), a clean local disk in which \(H\) is exactly the
+listed segment of \(K\) through \(p\); these are precisely the fields of
+\(\noderef{EndpointSidePrefixCorridorInputData}\).  Around \(s(A)\) keep the
+given sector \(S_0\).  Around \(t(A)\), apply the terminal compatibility
+field of \(\noderef{EndpointSidePrefixCorridorInputData}\) to the same bad
+set \(Z\).  It gives an open convex terminal incoming cell \(V_{\rm in}\), a
+source gate \(h\in V_{\rm in}\), and the terminal gate
+\(g=T.\mathrm{terminalGate}(Z)\), with
+\[
+  [h,g]\subseteq V_{\rm in}\cup\{g\},\qquad
+  (h,g)\subseteq V_{\rm in},
+\]
+with \(V_{\rm in}\subseteq\Delta_x\), with \(V_{\rm in}\) disjoint from
+\(Q_x\) and from the old forbidden set, and with the terminal incoming cell
+meeting the terminal access region only at \(g\) after taking closures.
+
+For the portion of \(A\) away from these endpoint cells and away from the
+clean crossing disks, use the side strip supplied by
+\(\noderef{PolygonalArcCollar}\).  Choose the side agreeing with \(S_0\) at
+the source.  The collar is a finite chain of rectangles along the straight
+elementary segments of \(A\), together with finitely many bend neighborhoods
+at the listed vertices of \(A\).  Insert, in the affine order along the
+corresponding elementary segment of \(A\), the clean crossing disk for every
+point of \(X_A\) lying on that segment.  Thus each elementary segment is cut
+into finitely many side-slot intervals separated by crossing disks, and the
+whole arc \(A\) gives a finite linearly ordered list whose entries are:
+the initial sector, ordinary side slots, bend cells, one-cell
+non-\(R_\beta\) crossing models, five-cell same-\(R_\beta\) crossing
+models, the terminal incoming cell, and finally the terminal access region.
+
+Choose preliminary closed subcells inside the corresponding collar
+rectangle, bend disk, clean crossing disk, \(S_0\), \(V_{\rm in}\), or
+\(T.\mathrm{terminalRegion}(Z)\).  Consecutive preliminary subcells are
+allowed to touch only at their intended gate on the close copy of \(A\);
+nonconsecutive preliminary subcells and all forbidden compact pieces are
+disjoint.  Compactness of polygonal arc carriers comes from
+\(\noderef{PolygonalArc}\), compactness of the finite polygonal set follows
+from the carrier equality in
+\(\noderef{EndpointSidePrefixCorridorInputData}\), and there are only
+finitely many preliminary subcells.  Applying
+\(\noderef{PositiveSeparation}\) to every nonincident pair gives a positive
+minimum separation.  Shrink each preliminary rectangle or disk by less than
+half of every relevant separation bound and keep it inside its original
+local model.  The shrinkings preserve the linear order, make the closure of
+each marked cell compact, make nonconsecutive closures disjoint, and keep
+every prefix-cell closure before the terminal access event disjoint from
+\(Q_x\).  They also keep ordinary side-slot and bend cells inside the chosen
+side strip and away from
+\[
+  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z .
+\]
+
+Index the shrunk cells in the order in which a close copy of \(A\) traverses
+them.  The first event is the source sector.  A non-\(R_\beta\) crossing of
+\(A\) contributes one crossing event.  A same-\(R_\beta\) crossing
+contributes five consecutive events: left side slot, input slot, bypass
+core, output slot, and right side slot.  The terminal incoming event is
+followed by the terminal access event \(T.\mathrm{terminalRegion}(Z)\), so
+\[
+  S.\mathrm{terminalAccessIndex}=S.r,\qquad
+  S.\mathrm{terminalAccessIndex}
+    =S.\mathrm{terminalIncomingIndex}+1 .
+\]
+The gates are chosen in order.  The source gate of the first event is
+\(s(A)\).  For two consecutive cells, take their common gate to be the
+chosen point where the close-copy centerline exits the first shrunk cell and
+enters the next one; declare it simultaneously to be the target gate of the
+first cell and the source gate of the second.  For the terminal incoming
+cell, use the point \(h\in V_{\rm in}\) as the source gate and
+\(g=T.\mathrm{terminalGate}(Z)\) as the target gate; for the terminal access
+cell, use \(g\) as its source gate.  This gives the consecutive gate
+equalities and the identities
+\[
+  S.\mathrm{terminalAccessIndex}=S.r,\qquad
+  S.\mathrm{terminalAccessIndex}
+    =S.\mathrm{terminalIncomingIndex}+1 .
+\]
+The clean local disk fields from
+\(\noderef{EndpointSidePrefixCorridorInputData}\) give the non-\(R_\beta\)
+and same-\(R_\beta\) disk models recorded in
+\(\noderef{EndpointSidePrefixMarkedEventCellsData}\), and the terminal
+compatibility fields give all terminal incoming and terminal access fields.
+
+In each marked cell choose access and exit points sufficiently close to the
+corresponding gates.  Convexity of \(S_0\), \(V_{\rm in}\), rectangles, and
+small disks gives the required gate-to-interior segment containments.  The
+same convexity, and polygonal connectedness of a finite union of the
+rectangular or disk cell pieces inside a single cell, gives a polygonal arc
+between any two interior points of one cell.  Applying
+\(\noderef{PolygonalPathToPolygonalArc}\) removes redundant vertices while
+preserving endpoints and carrier containment.  The initial and terminal
+incoming pieces are the corresponding gate-to-interior and
+terminal-incoming segments, again converted to polygonal arcs if necessary.
+For ordinary side-slot and bend cells, use the polygonal connectivity inside
+the shrunk cell and then \(\noderef{FinitePolygonalPerturbation}\) with the
+two endpoints fixed to avoid the finite polygonal set made from \(H\), the
+old arcs, \(R_\beta\), and \(Z\).  Since each ordinary cell lies in the
+chosen side strip outside that forbidden set, the produced relative
+interior is disjoint from \(H\) and from the old forbidden set.  These
+objects are exactly the fields of
+\(\noderef{EndpointSidePrefixMarkedCellControlsData}\).
+\end{proof}

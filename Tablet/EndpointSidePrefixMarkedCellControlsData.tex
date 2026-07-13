@@ -1,0 +1,25 @@
+\begin{definition}
+Let \(A,B,B^+,R_\beta,H,Z,S_0,\Delta_x,Q_x,K,X_A,T\) carry an endpoint
+side-prefix corridor input datum.  Marked cell-control data is marked
+event-cell data in the sense of
+\(\noderef{EndpointSidePrefixMarkedEventCellsData}\), together with the
+local access information which makes the cells usable for fixed-endpoint
+polygonal pieces.
+
+For each scheduled event \(i\), the data choose an access point and an exit
+point inside the \(i\)-th marked cell.  The segment from the source gate to
+the access point is contained in the cell together with that source gate,
+and the segment from the exit point to the target gate is contained in the
+cell together with that target gate.  The closure of every marked cell is
+compact, and before the final terminal access event the marked-cell closure
+is disjoint from \(Q_x\).  Any two interior points of a marked cell can be
+joined by a polygonal arc whose carrier is contained in the cell.
+
+The data also include the fixed-endpoint pieces for the non-crossing local
+models: an initial piece from \(s(A)\) to the first target gate, ordinary
+side-slot and bend pieces from each scheduled source gate to the
+corresponding target gate with relative interior avoiding \(H\) and the old
+forbidden set, and the terminal incoming piece from the terminal incoming
+source gate to \(T.\mathrm{terminalGate}(Z)\) with relative interior inside
+the terminal incoming cell.
+\end{definition}

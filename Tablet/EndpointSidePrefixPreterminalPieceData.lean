@@ -1,0 +1,248 @@
+import Tablet.EndpointSidePrefixConstructiveMarkedEventCellsData
+import Tablet.EndpointSidePrefixSameBetaBlockData
+
+open Classical
+noncomputable section
+
+-- [TABLET NODE: EndpointSidePrefixPreterminalPieceData]
+structure EndpointSidePrefixPreterminalPieceData
+    (Aarc Barc BplusArc : PolygonalArc)
+    (Rbeta H Bad StartSector DeltaX Qx : Set (EuclideanSpace ℝ (Fin 2)))
+    (K : FinitePolygonalSet)
+    (XA : Finset (EuclideanSpace ℝ (Fin 2)))
+    (T : TerminalSectorAccess
+      (Aarc.carrier ∪ Barc.carrier ∪ BplusArc.carrier ∪ Rbeta ∪ H)
+      DeltaX Qx BplusArc.target)
+    (I : EndpointSidePrefixCorridorInputData
+      Aarc Barc BplusArc Rbeta H Bad StartSector DeltaX Qx K XA T)
+    (M : EndpointSidePrefixConstructiveMarkedEventCellsData
+      Aarc Barc BplusArc Rbeta H Bad StartSector DeltaX Qx K XA T I) where
+-- BODY
+  prefixPiece : ℕ → PolygonalArc
+  xPrefix : Finset (EuclideanSpace ℝ (Fin 2))
+  chargePrefix :
+    EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)
+  sameBetaBypassSource :
+    EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)
+  sameBetaBypassTarget :
+    EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)
+  sameBetaBypassOpen :
+    EuclideanSpace ℝ (Fin 2) → Set (EuclideanSpace ℝ (Fin 2))
+  sameBetaBypassComponent :
+    EuclideanSpace ℝ (Fin 2) → Set (EuclideanSpace ℝ (Fin 2))
+  event_piece_source_preterminal :
+    ∀ i : ℕ, i < M.S.r → M.S.eventSource i = (prefixPiece i).source
+  event_piece_target_preterminal :
+    ∀ i : ℕ, i < M.S.r → M.S.eventTarget i = (prefixPiece i).target
+  event_piece_carrier_subset_preterminal :
+    ∀ i : ℕ, i < M.S.r →
+      (prefixPiece i).carrier ⊆
+        M.S.eventRegion i ∪
+          ({M.S.eventSource i, M.S.eventTarget i} :
+            Set (EuclideanSpace ℝ (Fin 2)))
+  ordinary_slot_relativeInterior_avoids_H :
+    ∀ i : ℕ, i ∈ M.S.ordinarySlotIndices →
+      (prefixPiece i).relativeInterior ∩ H =
+        (∅ : Set (EuclideanSpace ℝ (Fin 2)))
+  nonbeta_connector_spec :
+    ∀ p : EuclideanSpace ℝ (Fin 2),
+      p ∈ XA →
+        p ∉ Rbeta →
+          ∃ z : EuclideanSpace ℝ (Fin 2),
+            z ∈ xPrefix ∧
+              chargePrefix z = p ∧
+                z ∈
+                  (prefixPiece (M.S.nonBetaEventIndex p)).relativeInterior ∧
+                  z ∈ H
+  same_beta_block_data :
+    ∀ p : EuclideanSpace ℝ (Fin 2),
+      p ∈ XA →
+        p ∈ Rbeta →
+          EndpointSidePrefixSameBetaBlockData
+            Aarc Barc BplusArc Rbeta H Bad p
+            (prefixPiece (M.S.sameBetaEventIndex p - 2))
+            (prefixPiece (M.S.sameBetaEventIndex p - 1))
+            (prefixPiece (M.S.sameBetaEventIndex p))
+            (prefixPiece (M.S.sameBetaEventIndex p + 1))
+            (prefixPiece (M.S.sameBetaEventIndex p + 2))
+  terminal_incoming_target :
+    (prefixPiece M.S.terminalIncomingIndex).target = T.terminalGate Bad
+  initial_piece_source :
+    (prefixPiece 0).source = Aarc.source
+  initial_piece_carrier_subset :
+    (prefixPiece 0).carrier ⊆
+      StartSector ∪
+        ({Aarc.source} : Set (EuclideanSpace ℝ (Fin 2)))
+  initial_piece_relativeInterior_subset :
+    (prefixPiece 0).relativeInterior ⊆ StartSector
+  prefix_source : (prefixPiece 0).source = Aarc.source
+  prefix_consecutive_sources_preterminal :
+    ∀ i : ℕ, i + 1 < M.S.r →
+      (prefixPiece i).target = (prefixPiece (i + 1)).source
+  prefix_consecutive_meets_preterminal :
+    ∀ i : ℕ, i + 1 < M.S.r →
+      (prefixPiece i).carrier ∩ (prefixPiece (i + 1)).carrier =
+        ({(prefixPiece i).target} : Set (EuclideanSpace ℝ (Fin 2)))
+  prefix_nonconsecutive_disjoint_preterminal :
+    ∀ i j : ℕ, i < M.S.r → j < M.S.r → i + 1 < j →
+      Disjoint (prefixPiece i).carrier (prefixPiece j).carrier
+  prefix_internal_gates_avoid_preterminal :
+    ∀ i : ℕ, i < M.S.r →
+      (prefixPiece i).target ∉
+        (Aarc.carrier ∪ Barc.carrier ∪ BplusArc.carrier ∪
+          Rbeta ∪ H ∪ Bad)
+  prefix_relative_interiors_avoid_preterminal :
+    ∀ i : ℕ, i < M.S.r →
+      (prefixPiece i).relativeInterior ∩
+          (Aarc.carrier ∪ Barc.carrier ∪ BplusArc.carrier ∪
+            Rbeta ∪ Bad) =
+        (∅ : Set (EuclideanSpace ℝ (Fin 2)))
+  xPrefix_spec :
+    ∀ z : EuclideanSpace ℝ (Fin 2),
+      z ∈ xPrefix ↔
+        (∃ i : ℕ, i < M.S.r ∧ z ∈ (prefixPiece i).relativeInterior) ∧
+          z ∈ H
+  chargePrefix_mem :
+    ∀ z : EuclideanSpace ℝ (Fin 2),
+      z ∈ xPrefix → chargePrefix z ∈ XA ∧ chargePrefix z ∉ Rbeta
+  chargePrefix_injective :
+    ∀ z w : EuclideanSpace ℝ (Fin 2),
+      z ∈ xPrefix → w ∈ xPrefix →
+        chargePrefix z = chargePrefix w → z = w
+  xPrefix_clean :
+    ∀ z : EuclideanSpace ℝ (Fin 2),
+      z ∈ xPrefix →
+        z ∉ Bad ∧
+          z ∉ (K.points : Set (EuclideanSpace ℝ (Fin 2))) ∧
+            ∃ i : ℕ,
+              i < M.S.r ∧
+                ∃ j : ℕ,
+                  ∃ hj : j + 1 < (prefixPiece i).vertices.length,
+                    z ∈
+                        openSegment ℝ
+                          (prefixPiece i).vertices[j]
+                          (prefixPiece i).vertices[j + 1] ∧
+                      ∃! s :
+                        EuclideanSpace ℝ (Fin 2) ×
+                          EuclideanSpace ℝ (Fin 2),
+                        s ∈ K.segments ∧
+                          z ∈ openSegment ℝ s.1 s.2 ∧
+                            ¬ ∃ c : ℝ,
+                              s.2 - s.1 =
+                                c •
+                                  ((prefixPiece i).vertices[j + 1] -
+                                    (prefixPiece i).vertices[j])
+  same_beta_bypass :
+    ∀ p : EuclideanSpace ℝ (Fin 2),
+      p ∈ XA →
+        p ∈ Rbeta →
+          ∃ i : ℕ,
+            i < M.S.r ∧
+              (prefixPiece i).relativeInterior ∩ H =
+                (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                (prefixPiece i).relativeInterior ∩ Rbeta =
+                  (∅ : Set (EuclideanSpace ℝ (Fin 2)))
+  same_beta_bypass_attached :
+    ∀ p : EuclideanSpace ℝ (Fin 2),
+      p ∈ XA →
+        p ∈ Rbeta →
+          0 < M.S.sameBetaBypassIndex p ∧
+            M.S.sameBetaBypassIndex p < M.S.r ∧
+              (prefixPiece (M.S.sameBetaBypassIndex p)).source =
+                sameBetaBypassSource p ∧
+                (prefixPiece (M.S.sameBetaBypassIndex p)).target =
+                  sameBetaBypassTarget p ∧
+                  (prefixPiece (M.S.sameBetaBypassIndex p)).carrier ⊆
+                    sameBetaBypassOpen p ∧
+                    IsOpen (sameBetaBypassOpen p) ∧
+                      ComplementComponent
+                        (sameBetaBypassOpen p)ᶜ
+                        (sameBetaBypassComponent p) ∧
+                        sameBetaBypassSource p ∈
+                          sameBetaBypassComponent p ∧
+                          sameBetaBypassTarget p ∈
+                            sameBetaBypassComponent p ∧
+                            sameBetaBypassOpen p ∩
+                                (Aarc.carrier ∪ Barc.carrier ∪
+                                  BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
+                              (∅ : Set (EuclideanSpace ℝ (Fin 2)))
+  same_beta_bypass_neighbor_joints :
+    ∀ p : EuclideanSpace ℝ (Fin 2),
+      p ∈ XA →
+        p ∈ Rbeta →
+          (prefixPiece (M.S.sameBetaBypassIndex p - 1)).target =
+            sameBetaBypassSource p ∧
+            (prefixPiece (M.S.sameBetaBypassIndex p + 1)).source =
+              sameBetaBypassTarget p ∧
+              (prefixPiece (M.S.sameBetaBypassIndex p - 1)).carrier ∩
+                  (prefixPiece (M.S.sameBetaBypassIndex p)).carrier =
+                ({sameBetaBypassSource p} :
+                  Set (EuclideanSpace ℝ (Fin 2))) ∧
+                (prefixPiece (M.S.sameBetaBypassIndex p)).carrier ∩
+                    (prefixPiece (M.S.sameBetaBypassIndex p + 1)).carrier =
+                  ({sameBetaBypassTarget p} :
+                    Set (EuclideanSpace ℝ (Fin 2))) ∧
+                  Disjoint
+                    (prefixPiece (M.S.sameBetaBypassIndex p - 1)).carrier
+                    (prefixPiece (M.S.sameBetaBypassIndex p + 1)).carrier
+  same_beta_bypass_outer_splices :
+    ∀ p : EuclideanSpace ℝ (Fin 2),
+      p ∈ XA →
+        p ∈ Rbeta →
+          1 < M.S.sameBetaBypassIndex p ∧
+            M.S.sameBetaBypassIndex p + 1 < M.S.r ∧
+              (prefixPiece (M.S.sameBetaBypassIndex p - 2)).target =
+                (prefixPiece (M.S.sameBetaBypassIndex p - 1)).source ∧
+                (prefixPiece (M.S.sameBetaBypassIndex p + 1)).target =
+                  (prefixPiece (M.S.sameBetaBypassIndex p + 2)).source ∧
+                  (prefixPiece (M.S.sameBetaBypassIndex p - 2)).carrier ∩
+                      (prefixPiece (M.S.sameBetaBypassIndex p - 1)).carrier =
+                    ({(prefixPiece (M.S.sameBetaBypassIndex p - 2)).target} :
+                      Set (EuclideanSpace ℝ (Fin 2))) ∧
+                    (prefixPiece (M.S.sameBetaBypassIndex p + 1)).carrier ∩
+                        (prefixPiece (M.S.sameBetaBypassIndex p + 2)).carrier =
+                      ({(prefixPiece (M.S.sameBetaBypassIndex p + 1)).target} :
+                        Set (EuclideanSpace ℝ (Fin 2))) ∧
+                      Disjoint
+                        (prefixPiece (M.S.sameBetaBypassIndex p - 2)).carrier
+                        (prefixPiece (M.S.sameBetaBypassIndex p)).carrier ∧
+                        Disjoint
+                          (prefixPiece (M.S.sameBetaBypassIndex p - 2)).carrier
+                          (prefixPiece (M.S.sameBetaBypassIndex p + 1)).carrier ∧
+                          Disjoint
+                            (prefixPiece (M.S.sameBetaBypassIndex p - 2)).carrier
+                            (prefixPiece (M.S.sameBetaBypassIndex p + 2)).carrier ∧
+                            Disjoint
+                              (prefixPiece (M.S.sameBetaBypassIndex p - 1)).carrier
+                              (prefixPiece (M.S.sameBetaBypassIndex p + 2)).carrier ∧
+                              Disjoint
+                                (prefixPiece (M.S.sameBetaBypassIndex p)).carrier
+                                (prefixPiece (M.S.sameBetaBypassIndex p + 2)).carrier ∧
+                                (prefixPiece (M.S.sameBetaBypassIndex p - 2)).target ∉
+                                  (Aarc.carrier ∪ Barc.carrier ∪
+                                    BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) ∧
+                                  (prefixPiece (M.S.sameBetaBypassIndex p + 1)).target ∉
+                                    (Aarc.carrier ∪ Barc.carrier ∪
+                                      BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) ∧
+                                    (prefixPiece (M.S.sameBetaBypassIndex p - 2)).relativeInterior ∩
+                                        (Aarc.carrier ∪ Barc.carrier ∪
+                                          BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
+                                      (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                      (prefixPiece (M.S.sameBetaBypassIndex p - 1)).relativeInterior ∩
+                                          (Aarc.carrier ∪ Barc.carrier ∪
+                                            BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
+                                        (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                        (prefixPiece (M.S.sameBetaBypassIndex p + 1)).relativeInterior ∩
+                                            (Aarc.carrier ∪ Barc.carrier ∪
+                                              BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
+                                          (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                          (prefixPiece (M.S.sameBetaBypassIndex p + 2)).relativeInterior ∩
+                                              (Aarc.carrier ∪ Barc.carrier ∪
+                                                BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
+                                            (∅ : Set (EuclideanSpace ℝ (Fin 2)))
+  preterminal_carriers_subset_terminalReserved :
+    ∀ i : ℕ, i < M.S.r →
+      (prefixPiece i).carrier ⊆ M.terminalReserved
+  preterminal_nonconsecutive_carriers_subset_finalReserved :
+    ∀ i : ℕ, i + 1 < M.S.r →
+      (prefixPiece i).carrier ⊆ M.finalReserved

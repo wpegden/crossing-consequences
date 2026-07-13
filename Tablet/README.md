@@ -100,16 +100,26 @@
 | EndpointSidePrefixConstructiveMarkedEventCellsDataExists | proof | Constructive marked endpoint event cells | open |
 | EndpointSidePrefixCorridorInputData | definition | - | closed |
 | EndpointSidePrefixEventKind | definition | - | closed |
+| EndpointSidePrefixMarkedCellControlsData | definition | - | closed |
+| EndpointSidePrefixMarkedCellControlsDataExists | proof | Marked cell controls for the endpoint corridor | open |
 | EndpointSidePrefixMarkedEventCellsData | definition | - | closed |
 | EndpointSidePrefixMarkedEventCellsDataExists | proof | Marked endpoint side-collar event cells | closed |
+| EndpointSidePrefixNonBetaCrossingPiecesData | definition | - | closed |
+| EndpointSidePrefixNonBetaCrossingPiecesDataExists | proof | Fixed-gate non-\(R_\beta\) crossing pieces | open |
 | EndpointSidePrefixOrderedCorridorData | definition | - | closed |
 | EndpointSidePrefixOrderedCorridorDataExists | proof | Existence of ordered endpoint side-prefix corridor data | closed |
 | EndpointSidePrefixOrderedCorridorDataFromComponents | proof | Assembling ordered corridor data from component records | closed |
+| EndpointSidePrefixPreterminalPieceData | definition | - | closed |
+| EndpointSidePrefixPreterminalPieceDataExists | proof | Preterminal prefix pieces from constructive cells | open |
 | EndpointSidePrefixRealizedPieceData | definition | - | closed |
 | EndpointSidePrefixRealizedPieceDataExists | proof | Realized ordered side-prefix pieces | closed |
 | EndpointSidePrefixSameBetaBlockData | definition | - | closed |
+| EndpointSidePrefixSameBetaBlockPiecesData | definition | - | closed |
+| EndpointSidePrefixSameBetaBlockPiecesDataExists | proof | Five-piece same-\(R_\beta\) bypass blocks | open |
 | EndpointSidePrefixTerminalAssemblyData | definition | - | closed |
 | EndpointSidePrefixTerminalAssemblyDataExists | proof | Terminal reserved-set assembly for the side prefix | closed |
+| EndpointSidePrefixTerminalReservedSetData | definition | - | closed |
+| EndpointSidePrefixTerminalReservedSetDataExists | proof | Terminal reserved sets containing earlier cells | open |
 | EndpointSidePrefixTraversalScheduleData | definition | - | closed |
 | EndpointSidePrefixTraversalScheduleDataExists | proof | Traversal-ordered endpoint side-prefix schedule | closed |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
@@ -558,4 +568,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 536/553 closed
+**Summary:** 541/563 closed

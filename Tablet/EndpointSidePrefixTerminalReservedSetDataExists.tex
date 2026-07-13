@@ -1,0 +1,63 @@
+\begin{helper}[Terminal reserved sets containing earlier cells]
+Let \(M\) be marked cell-control data for an endpoint side-prefix corridor.
+Then there exists terminal reserved-set data over \(M\) in the sense of
+\(\noderef{EndpointSidePrefixTerminalReservedSetData}\).
+\end{helper}
+\begin{proof}
+The marked cells and gates in \(M\) are finite in the only range used for
+the prefix: by \(\noderef{EndpointSidePrefixMarkedCellControlsData}\), the
+schedule has a last prefix index \(M.S.r\), and each prefix index
+\(i\le M.S.r\) is an event.  The terminal incoming cell is immediately
+followed by the terminal access cell, and the terminal access cell is
+\(T.\mathrm{terminalRegion}(Z)\).  Nonconsecutive marked-cell closures are
+disjoint, and the closure of the terminal incoming cell meets the closure of
+the terminal access region only at
+\(g=T.\mathrm{terminalGate}(Z)\).
+
+Let \(R_{\rm term}\) be a compact finite union consisting of the closures of
+all scheduled event regions with index \(i<M.S.r\), together with all their
+source and target gates.  Let \(R_{\rm fin}\) be the corresponding compact
+finite union over the stricter range \(i+1<M.S.r\).  Compactness follows
+from the marked-cell closure compactness field of
+\(\noderef{EndpointSidePrefixMarkedCellControlsData}\), compactness of
+singletons, and finite-union compactness as used throughout
+\(\noderef{PolygonalArc}\).
+
+By construction, every event region and its two gates in the range
+\(i<M.S.r\) is contained in \(R_{\rm term}\), and every event region and
+its two gates in the range \(i+1<M.S.r\) is contained in \(R_{\rm fin}\).
+It remains to check the three terminal admissibility relations.  The
+terminal access region is nonconsecutive to every event used in
+\(R_{\rm fin}\), so its closure is disjoint from the corresponding closed
+pieces by the nonconsecutive closure-disjointness field of
+\(\noderef{EndpointSidePrefixMarkedCellControlsData}\).  The old forbidden
+set and \(Z\) are also disjoint from the terminal access region by the
+terminal-sector access hypotheses in
+\(\noderef{EndpointSidePrefixCorridorInputData}\).  Hence
+\[
+ (T.\mathrm{terminalRegion}(Z)\cup\{g\})\cap
+  ((|A|\cup |B|\cup |B^+|\cup R_\beta\cup H)\cup Z\cup R_{\rm fin})
+  =\emptyset .
+\]
+
+For \(R_{\rm term}\), the only scheduled piece whose closure can meet the
+terminal access region is the terminal incoming cell, and the terminal
+incoming/access boundary field of
+\(\noderef{EndpointSidePrefixMarkedCellControlsData}\) says this
+intersection is exactly \(\{g\}\).  All earlier cells are nonconsecutive to
+the terminal access cell and hence have closure disjoint from it.  Therefore
+\[
+  (T.\mathrm{terminalRegion}(Z)\cup\{g\})\cap R_{\rm term}=\{g\}.
+\]
+Finally, \(Q_x\) is disjoint from the closure of every marked cell with
+index \(i<M.S.r\) by the prefix closure-disjointness field of
+\(\noderef{EndpointSidePrefixMarkedCellControlsData}\).  The scheduled
+source and target gates for such an \(i\) lie in the same closure by the
+gate-closure fields of
+\(\noderef{EndpointSidePrefixMarkedEventCellsData}\), so they also avoid
+\(Q_x\).  Thus
+\[
+  Q_x\cap R_{\rm term}=\emptyset .
+\]
+These compact sets are exactly the terminal reserved-set data.
+\end{proof}
