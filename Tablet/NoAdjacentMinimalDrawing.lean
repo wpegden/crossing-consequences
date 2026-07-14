@@ -1,18 +1,6 @@
-import Tablet.BigonReroute
-import Tablet.BigonRerouteOrderedBetaTailData
+import Tablet.AdjacentCrossingTailFreeReduction
 import Tablet.CrossingNumber
 import Tablet.CrossingNumberAttained
-import Tablet.OrdinaryPolygonalDrawing
-import Tablet.PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow
-import Tablet.PolygonalArcCollarControlRadiiExistsBelow
-import Tablet.PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones
-import Tablet.PolygonalArcCollarMiddleForbiddenMarginsExists
-import Tablet.PolygonalArcCollarMiddleSegmentDataExists
-import Tablet.PolygonalArcEndpointIsolationExists
-import Tablet.PolygonalArcSideStripAssembly
-import Tablet.PolygonalSideStrips
-import Tablet.PositiveSeparation
-import Tablet.TerminalSectorAccess
 
 open Classical
 noncomputable section
@@ -23,4 +11,9 @@ lemma NoAdjacentMinimalDrawing {V : Type*} [Fintype V] (G : SimpleGraph V)
     ∃ D : OrdinaryPolygonalDrawing G,
       D.crossingSet.card = CrossingNumber G ∧ D.adjacentEdgeCrossingCount = 0 := by
 -- BODY
-  sorry
+  obtain ⟨D, hDmin, hminimal⟩ := CrossingNumberAttained G
+  refine ⟨D, hDmin, ?_⟩
+  by_contra hadj
+  obtain ⟨D', hdecrease⟩ := AdjacentCrossingTailFreeReduction G D hadj
+  have hlower := hminimal D'
+  omega

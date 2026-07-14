@@ -3,13 +3,17 @@ For polygonal arcs \(A,B,B^+\), sets
 \(R_\beta,H,Z,\Delta_x,Q_x\subseteq\mathbb R^2\), a finite polygonal
 presentation \(K\) of \(H\), and a finite set \(X_A\), an endpoint
 side-prefix attachment consists of the following data.
+The copied carrier is tail-free:
+\[
+  |A|\cap R_\beta=\varnothing.
+\]
 There is a finite ordered family of polygonal arcs
 \[
   C_0,\ldots,C_r
 \]
 forming the ordinary side-collar prefix on the selected side of \(A\), a
 finite set \(X_{\rm pre}\), an injective charging map
-\(\chi_{\rm pre}:X_{\rm pre}\to X_A\setminus R_\beta\), a gate point
+\(\chi_{\rm pre}:X_{\rm pre}\to X_A\), a gate point
 \(\omega\), and two polygonal arcs \(T^-\) and \(T^+\).  The prefix begins at
 \(s(A)\), the last prefix piece ends at \(s(T^-)\), consecutive prefix pieces
 meet exactly in their common endpoint, and nonconsecutive prefix pieces are
@@ -23,71 +27,12 @@ and every prefix relative interior is disjoint from
 \]
 The finite set \(X_{\rm pre}\) is exactly the set of points where the relative
 interiors of prefix pieces meet \(H\); the map \(\chi_{\rm pre}\) is injective,
-takes values in \(X_A\setminus R_\beta\), and every point of \(X_{\rm pre}\)
+takes values in \(X_A\), and every point of \(X_{\rm pre}\)
 lies outside \(Z\) and outside the listed point set of \(K\), where it is a
 transverse intersection between one prefix segment and a unique listed segment
-of \(K\).  For each \(p\in X_A\cap R_\beta\), one prefix piece is the local
-same-\(\beta\) bypass whose relative interior is disjoint from both \(H\) and
-\(R_\beta\).  This bypass is not an anonymous existence witness: the data also
-name an index \(i_p\), an incoming port \(a_p\), an outgoing port \(b_p\), an
-open permitted set \(U_p\), and a component \(C_p\) of \(U_p\).  They satisfy
-\[
-  0<i_p<r,\qquad s(C_{i_p})=a_p,\qquad t(C_{i_p})=b_p,\qquad
-  |C_{i_p}|\subseteq U_p,
-\]
-\[
-  a_p,b_p\in C_p,\qquad
-  C_p\text{ is a connected component of }U_p,
-\]
-and
-\[
-  U_p\cap
-  \bigl(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z\bigr)=\varnothing .
-\]
-The neighboring prefix pieces are recorded as part of the same datum:
-\[
-  t(C_{i_p-1})=a_p,\qquad s(C_{i_p+1})=b_p,
-\]
-\[
-  |C_{i_p-1}|\cap |C_{i_p}|=\{a_p\},\qquad
-  |C_{i_p}|\cap |C_{i_p+1}|=\{b_p\},
-\]
-and \(C_{i_p-1}\) is disjoint from \(C_{i_p+1}\).  Thus the
-same-\(\beta\) bypass is tied to the actual neighboring prefix pieces by its
-source and target ports, by the consecutive-intersection equalities, and by a
-same-component certificate in the allowed local complement.
-
-The same datum also records the two outer splices of this local block into
-the ordinary side-collar prefix.  The bypass piece is separated from the
-endpoints of the prefix by at least one ordinary side-collar piece on each
-side:
-\[
-  1<i_p,\qquad i_p+1<r.
-\]
-The incoming local piece \(C_{i_p-1}\) is attached to the preceding ordinary
-piece, and the outgoing local piece \(C_{i_p+1}\) is attached to the following
-ordinary piece:
-\[
-  t(C_{i_p-2})=s(C_{i_p-1}),\qquad
-  t(C_{i_p+1})=s(C_{i_p+2}),
-\]
-\[
-  |C_{i_p-2}|\cap |C_{i_p-1}|=\{t(C_{i_p-2})\},\qquad
-  |C_{i_p+1}|\cap |C_{i_p+2}|=\{t(C_{i_p+1})\}.
-\]
-All nonconsecutive pairs inside the five-piece block
-\[
-  C_{i_p-2},\ C_{i_p-1},\ C_{i_p},\ C_{i_p+1},\ C_{i_p+2}
-\]
-are disjoint, except for the already displayed consecutive intersections.
-The two outer splice gates \(t(C_{i_p-2})\) and \(t(C_{i_p+1})\) lie outside
-\[
-  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z,
-\]
-and the relative interiors of the four ordinary/local side-collar pieces
-\(C_{i_p-2},C_{i_p-1},C_{i_p+1},C_{i_p+2}\) are disjoint from this same set.
-Thus the same-\(\beta\) block is part of the final ordered prefix, not an
-independent bypass inserted after the prefix has already been chosen.
+of \(K\).  Because \(|A|\cap R_\beta=\varnothing\), no chargeable event lies
+on the retained tail, so the attachment contains no local same-tail bypass
+datum.
 
 The terminal arc \(T^-\) starts at the target of \(C_r\), lies in
 \(\Delta_x\), starts outside \(Q_x\), and has source outside

@@ -57,6 +57,7 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                             (Tail : BigonRerouteOrderedBetaTailData
                               G D beta u y B Bplus Rbeta H) →
                             Aarc.carrier = A →
+                              Disjoint Aarc.carrier Rbeta →
                                 Aarc.source = D.vertexPlacement u →
                                 Aarc.target = x →
                                   (SelectedSide = S.leftStrip ∨
@@ -135,18 +136,11 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                                                                           Metric.ball p ρ ∩ H =
                                                                                             Metric.ball p ρ ∩
                                                                                               segment ℝ s.1 s.2 ∧
-                                                                                            ((p ∈ Rbeta ∧
-                                                                                                segment ℝ s.1 s.2 ⊆
-                                                                                                  Rbeta ∧
-                                                                                                  Metric.ball p ρ ∩ Rbeta =
-                                                                                                    Metric.ball p ρ ∩
-                                                                                                      segment ℝ s.1 s.2) ∨
-                                                                                              (p ∉ Rbeta ∧
-                                                                                                Metric.ball p ρ ∩ Rbeta =
-                                                                                                  (∅ :
-                                                                                                    Set
-                                                                                                      (EuclideanSpace ℝ
-                                                                                                        (Fin 2))))))) →
+                                                                                            Metric.ball p ρ ∩ Rbeta =
+                                                                                              (∅ :
+                                                                                                Set
+                                                                                                  (EuclideanSpace ℝ
+                                                                                                    (Fin 2))))) →
                                                               x ∈ DeltaX →
                                                                   y ∈ DeltaX →
                                                                     Bplus ⊆ DeltaX →

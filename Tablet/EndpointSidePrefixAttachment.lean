@@ -1,4 +1,3 @@
-import Tablet.ComplementComponent
 import Tablet.FinitePolygonalSet
 import Tablet.PolygonalArc
 
@@ -20,6 +19,7 @@ structure EndpointSidePrefixAttachment
   omega : EuclideanSpace ℝ (Fin 2)
   terminalSide : PolygonalArc
   terminalConnector : PolygonalArc
+  copied_prefix_disjoint_tail : Disjoint Aarc.carrier Rbeta
   prefix_source : (prefixPiece 0).source = Aarc.source
   prefix_target : (prefixPiece r).target = terminalSide.source
   prefix_consecutive_sources :
@@ -50,7 +50,7 @@ structure EndpointSidePrefixAttachment
           z ∈ H
   chargePrefix_mem :
     ∀ z : EuclideanSpace ℝ (Fin 2),
-      z ∈ xPrefix → chargePrefix z ∈ XA ∧ chargePrefix z ∉ Rbeta
+      z ∈ xPrefix → chargePrefix z ∈ XA
   chargePrefix_injective :
     ∀ z w : EuclideanSpace ℝ (Fin 2),
       z ∈ xPrefix → w ∈ xPrefix →
@@ -78,123 +78,6 @@ structure EndpointSidePrefixAttachment
                                 c •
                                   ((prefixPiece i).vertices[j + 1] -
                                     (prefixPiece i).vertices[j])
-  same_beta_bypass :
-    ∀ p : EuclideanSpace ℝ (Fin 2),
-      p ∈ XA →
-        p ∈ Rbeta →
-          ∃ i : ℕ,
-            i ≤ r ∧
-              (prefixPiece i).relativeInterior ∩ H =
-                (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
-                (prefixPiece i).relativeInterior ∩ Rbeta =
-                  (∅ : Set (EuclideanSpace ℝ (Fin 2)))
-  sameBetaBypassIndex : EuclideanSpace ℝ (Fin 2) → ℕ
-  sameBetaBypassSource :
-    EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)
-  sameBetaBypassTarget :
-    EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)
-  sameBetaBypassOpen :
-    EuclideanSpace ℝ (Fin 2) → Set (EuclideanSpace ℝ (Fin 2))
-  sameBetaBypassComponent :
-    EuclideanSpace ℝ (Fin 2) → Set (EuclideanSpace ℝ (Fin 2))
-  same_beta_bypass_attached :
-    ∀ p : EuclideanSpace ℝ (Fin 2),
-      p ∈ XA →
-        p ∈ Rbeta →
-          0 < sameBetaBypassIndex p ∧
-            sameBetaBypassIndex p < r ∧
-              (prefixPiece (sameBetaBypassIndex p)).source =
-                sameBetaBypassSource p ∧
-                (prefixPiece (sameBetaBypassIndex p)).target =
-                  sameBetaBypassTarget p ∧
-                  (prefixPiece (sameBetaBypassIndex p)).carrier ⊆
-                    sameBetaBypassOpen p ∧
-                    IsOpen (sameBetaBypassOpen p) ∧
-                      ComplementComponent
-                        (sameBetaBypassOpen p)ᶜ
-                        (sameBetaBypassComponent p) ∧
-                        sameBetaBypassSource p ∈
-                          sameBetaBypassComponent p ∧
-                          sameBetaBypassTarget p ∈
-                            sameBetaBypassComponent p ∧
-                            sameBetaBypassOpen p ∩
-                                (Aarc.carrier ∪ Barc.carrier ∪
-                                  BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
-                              (∅ : Set (EuclideanSpace ℝ (Fin 2)))
-  same_beta_bypass_neighbor_joints :
-    ∀ p : EuclideanSpace ℝ (Fin 2),
-      p ∈ XA →
-        p ∈ Rbeta →
-          (prefixPiece (sameBetaBypassIndex p - 1)).target =
-            sameBetaBypassSource p ∧
-            (prefixPiece (sameBetaBypassIndex p + 1)).source =
-              sameBetaBypassTarget p ∧
-              (prefixPiece (sameBetaBypassIndex p - 1)).carrier ∩
-                  (prefixPiece (sameBetaBypassIndex p)).carrier =
-                ({sameBetaBypassSource p} :
-                  Set (EuclideanSpace ℝ (Fin 2))) ∧
-                (prefixPiece (sameBetaBypassIndex p)).carrier ∩
-                    (prefixPiece (sameBetaBypassIndex p + 1)).carrier =
-                  ({sameBetaBypassTarget p} :
-                    Set (EuclideanSpace ℝ (Fin 2))) ∧
-                  Disjoint
-                    (prefixPiece (sameBetaBypassIndex p - 1)).carrier
-                    (prefixPiece (sameBetaBypassIndex p + 1)).carrier
-  same_beta_bypass_outer_splices :
-    ∀ p : EuclideanSpace ℝ (Fin 2),
-      p ∈ XA →
-        p ∈ Rbeta →
-          1 < sameBetaBypassIndex p ∧
-            sameBetaBypassIndex p + 1 < r ∧
-              (prefixPiece (sameBetaBypassIndex p - 2)).target =
-                (prefixPiece (sameBetaBypassIndex p - 1)).source ∧
-                (prefixPiece (sameBetaBypassIndex p + 1)).target =
-                  (prefixPiece (sameBetaBypassIndex p + 2)).source ∧
-                  (prefixPiece (sameBetaBypassIndex p - 2)).carrier ∩
-                      (prefixPiece (sameBetaBypassIndex p - 1)).carrier =
-                    ({(prefixPiece (sameBetaBypassIndex p - 2)).target} :
-                      Set (EuclideanSpace ℝ (Fin 2))) ∧
-                    (prefixPiece (sameBetaBypassIndex p + 1)).carrier ∩
-                        (prefixPiece (sameBetaBypassIndex p + 2)).carrier =
-                      ({(prefixPiece (sameBetaBypassIndex p + 1)).target} :
-                        Set (EuclideanSpace ℝ (Fin 2))) ∧
-                      Disjoint
-                        (prefixPiece (sameBetaBypassIndex p - 2)).carrier
-                        (prefixPiece (sameBetaBypassIndex p)).carrier ∧
-                        Disjoint
-                          (prefixPiece (sameBetaBypassIndex p - 2)).carrier
-                          (prefixPiece (sameBetaBypassIndex p + 1)).carrier ∧
-                          Disjoint
-                            (prefixPiece (sameBetaBypassIndex p - 2)).carrier
-                            (prefixPiece (sameBetaBypassIndex p + 2)).carrier ∧
-                            Disjoint
-                              (prefixPiece (sameBetaBypassIndex p - 1)).carrier
-                              (prefixPiece (sameBetaBypassIndex p + 2)).carrier ∧
-                              Disjoint
-                                (prefixPiece (sameBetaBypassIndex p)).carrier
-                                (prefixPiece (sameBetaBypassIndex p + 2)).carrier ∧
-                                (prefixPiece (sameBetaBypassIndex p - 2)).target ∉
-                                  (Aarc.carrier ∪ Barc.carrier ∪
-                                    BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) ∧
-                                  (prefixPiece (sameBetaBypassIndex p + 1)).target ∉
-                                    (Aarc.carrier ∪ Barc.carrier ∪
-                                      BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) ∧
-                                    (prefixPiece (sameBetaBypassIndex p - 2)).relativeInterior ∩
-                                        (Aarc.carrier ∪ Barc.carrier ∪
-                                          BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
-                                      (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
-                                      (prefixPiece (sameBetaBypassIndex p - 1)).relativeInterior ∩
-                                          (Aarc.carrier ∪ Barc.carrier ∪
-                                            BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
-                                        (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
-                                        (prefixPiece (sameBetaBypassIndex p + 1)).relativeInterior ∩
-                                            (Aarc.carrier ∪ Barc.carrier ∪
-                                              BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
-                                          (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
-                                          (prefixPiece (sameBetaBypassIndex p + 2)).relativeInterior ∩
-                                              (Aarc.carrier ∪ Barc.carrier ∪
-                                                BplusArc.carrier ∪ Rbeta ∪ H ∪ Bad) =
-                                            (∅ : Set (EuclideanSpace ℝ (Fin 2)))
   terminal_source_mem_delta : terminalSide.source ∈ DeltaX
   terminal_source_not_mem_Q : terminalSide.source ∉ Qx
   terminal_source_avoid :

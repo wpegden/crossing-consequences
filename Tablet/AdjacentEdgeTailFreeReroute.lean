@@ -1,0 +1,25 @@
+import Tablet.ArcCrossingOldPrefixDisjointTail
+import Tablet.BigonReroute
+import Tablet.OrdinaryPolygonalDrawing
+import Tablet.PolygonalArcReverse
+import Tablet.PolygonalArcFiniteInteriorFirstPoint
+
+open Classical
+noncomputable section
+
+-- [TABLET NODE: AdjacentEdgeTailFreeReroute]
+lemma AdjacentEdgeTailFreeReroute {V : Type*} [Fintype V]
+    (G : SimpleGraph V) [Fintype G.edgeSet]
+    (D : OrdinaryPolygonalDrawing G)
+    (alpha beta : G.edgeFinset) (u : V) :
+    alpha ≠ beta →
+      u ∈ alpha.1 →
+        u ∈ beta.1 →
+          (∃ x : EuclideanSpace ℝ (Fin 2),
+            x ∈ D.crossingSet ∧
+              x ∈ (D.edgeArc alpha).relativeInterior ∧
+                x ∈ (D.edgeArc beta).relativeInterior) →
+            ∃ D' : OrdinaryPolygonalDrawing G,
+              D'.crossingSet.card < D.crossingSet.card := by
+-- BODY
+  sorry

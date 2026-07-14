@@ -1,0 +1,133 @@
+\begin{lemma}[Tail-free reduction for a crossed adjacent pair]
+Let \(D\) be an ordinary polygonal drawing of a finite simple graph \(G\).
+Let \(\alpha\ne\beta\) be edges incident with the same vertex \(u\), and
+suppose that their relative interiors meet.  Then there is an ordinary
+polygonal drawing \(D'\) of \(G\) with strictly fewer crossings than \(D\).
+\end{lemma}
+\begin{proof}
+First clean the finitely many old crossing points that occur at a listed bend
+of one of their two edge arcs.  Choose pairwise disjoint closed disks around
+those points, containing no graph vertex, no other old crossing, and no edge
+portion except the two local branches involved.  On the boundary of one such
+disk, each branch has two entry points.  If the two pairs of entry points do
+not alternate, join each pair by a polygonal chord in disjoint thin boundary
+corridors; this removes the old meeting.  If they alternate, join one pair by
+a chord and join the other pair by a two-segment polygonal arc transverse to
+that chord at one interior point; the two new local branches then meet exactly
+once, in the open elementary segments containing that point.  In both cases
+the replacement pieces meet the old portions only at their four prescribed
+boundary gates.  Choosing their internal bend points off the finite family of
+old supporting lines also preserves transversality, prevents triple meetings,
+and prevents a shared nondegenerate subarc.  Because the disks are disjoint,
+these replacements can be made simultaneously and change no edge portion or
+crossing outside them.  They create at most one crossing for each old crossing
+disk, so they produce an ordinary drawing \(D_0\) with no more crossings than
+\(D\), and every retained crossing lies in open elementary segments of its
+two participating arcs.  If the inequality is strict, \(D_0\) already proves
+the lemma.  Otherwise no old crossing was removed; in particular the chosen
+adjacent pair still crosses.  In this equality case replace \(D\) by \(D_0\)
+for the remainder of the proof.  At the end, a strict decrease from this
+cleaned drawing is also a strict decrease from the original drawing.
+
+Orient both edge arcs from \(D(u)\), using
+\(\noderef{PolygonalArcReverse}\) when the stored orientation points toward
+\(u\).  Reversal preserves the carrier and relative interior and reverses the
+elementary-segment order.  Let \(X\) be the set of common relative-interior
+points of the two oriented arcs.  By the hypothesis and the crossing-set
+specification in \(\noderef{OrdinaryPolygonalDrawing}\), \(X\) is nonempty;
+it is finite because it is contained in the finite crossing set of \(D\).
+
+Choose \(x_\alpha\in X\) first in the vertex-and-affine order along
+\(\alpha\), and choose \(x_\beta\in X\) first in the corresponding order
+along \(\beta\).  These points and their exact prefix-exclusion properties
+are supplied by \(\noderef{PolygonalArcFiniteInteriorFirstPoint}\), applied
+to the finite set \(X\) on each oriented arc.  Thus no earlier elementary
+segment or earlier part of the selected segment contains a point of \(X\).
+Thus the initial subarc \(A_\alpha\) of \(\alpha\) ending at
+\(x_\alpha\) meets the whole \(\beta\)-arc only at \(D(u)\) and
+\(x_\alpha\).  Symmetrically, the initial subarc \(B_\beta\) of \(\beta\)
+ending at \(x_\beta\) meets the whole \(\alpha\)-arc only at \(D(u)\) and
+\(x_\beta\).
+
+For the candidate \(x_\alpha\), let \(B_\alpha\) be the \(\beta\)-prefix
+ending at \(x_\alpha\), and let \(R_{\beta,\alpha}\) be the retained
+\(\beta\)-tail after a short outgoing piece beyond \(x_\alpha\).  The
+preceding firstness statement gives
+\[
+  |A_\alpha|\cap R_{\beta,\alpha}=\varnothing.
+\]
+This is also the ordered-prefix/tail separation expressed segmentwise by
+\(\noderef{ArcCrossingOldPrefixDisjointTail}\): the earlier-segment union
+and the final affine prefix are disjoint from the ordered tail beginning
+beyond the cut.  The symmetric candidate satisfies
+\[
+  |B_\beta|\cap R_{\alpha,\beta}=\varnothing.
+\]
+Hence both candidates satisfy the new tail-free hypothesis of
+\(\noderef{BigonReroute}\); no transverse branch of a retained tail is ever
+bypassed locally.
+
+Remove the two selected adjacent edges from the contact bookkeeping and let
+\(H_0\) be the union of all remaining edge portions and all non-\(u\) vertex
+images.  Define
+\[
+ a_\alpha=|A_\alpha^\circ\cap H_0|,\quad
+ a_\beta=|A_\beta^\circ\cap H_0|,
+\]
+where \(A_\beta\) is the \(\alpha\)-prefix ending at \(x_\beta\), and define
+similarly
+\[
+ b_\alpha=|B_\alpha^\circ\cap H_0|,\quad
+ b_\beta=|B_\beta^\circ\cap H_0|.
+\]
+All four sets are finite subsets of the old crossing set.  Since
+\(x_\alpha\) is first along \(\alpha\), it occurs no later on \(\alpha\)
+than the common point \(x_\beta\); hence
+\(A_\alpha\subseteq A_\beta\).  Likewise firstness of \(x_\beta\) along
+\(\beta\) gives \(B_\beta\subseteq B_\alpha\).  Intersecting with the same
+set \(H_0\), deleting the two possible terminal crossing points, and using
+that neither terminal point is a contact with a third edge (ordinary drawings
+have no triple edge-interior meeting), gives injections
+\[
+ A_\alpha^\circ\cap H_0\hookrightarrow A_\beta^\circ\cap H_0,
+ \qquad
+ B_\beta^\circ\cap H_0\hookrightarrow B_\alpha^\circ\cap H_0.
+\]
+Consequently
+\[
+  a_\alpha\le a_\beta,qquad b_\beta\le b_\alpha.
+\]
+
+At least one tail-free direction is favorable.  Indeed, if both failed, then
+\(b_\alpha<a_\alpha\) and \(a_\beta<b_\beta\), and the two displayed
+monotonicity inequalities would give the impossible strict cycle
+\[
+  a_\alpha>b_\alpha\ge b_\beta>a_\beta\ge a_\alpha.
+\]
+Thus either \(a_\alpha\le b_\alpha\) or
+\(b_\beta\le a_\beta\).
+
+In the first case, use the candidate at \(x_\alpha\).  Choose the short
+outgoing subarc, clean crossing disk, initial empty angular sector, selected
+side strip, finite polygonal presentation of the remaining drawing, and
+terminal quadrant exactly as in the construction underlying
+\(\noderef{BigonReroute}\).  The firstness argument above supplies its
+copied-prefix/retained-tail disjointness.  The preliminary disk replacements
+put every contact in open elementary segments; shrinking pairwise disjoint
+control disks around those finitely many contacts supplies the non-tail clean
+disk models.  That theorem yields an ordinary drawing \(D'\)
+with
+\[
+ |D'.\operatorname{crossingSet}|+b_\alpha+1
+   \le |D.\operatorname{crossingSet}|+a_\alpha.
+\]
+Since \(a_\alpha\le b_\alpha\), cancellation in the natural numbers gives
+\(|D'.\operatorname{crossingSet}|<|D.\operatorname{crossingSet}|\).
+In the second case interchange \(\alpha\) and \(\beta\), use the candidate
+at \(x_\beta\), and obtain
+\[
+ |D'.\operatorname{crossingSet}|+a_\beta+1
+   \le |D.\operatorname{crossingSet}|+b_\beta;
+\]
+the inequality \(b_\beta\le a_\beta\) gives the same strict decrease.
+\end{proof}

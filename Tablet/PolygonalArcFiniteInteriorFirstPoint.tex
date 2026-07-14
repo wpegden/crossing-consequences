@@ -1,0 +1,24 @@
+\begin{lemma}[First point of a finite interior set on a polygonal arc]
+Let \(\delta\) be an oriented polygonal arc and let \(X\) be a nonempty finite
+subset of its relative interior.  There are \(x\in X\) and a listed segment
+\([v_j,v_{j+1}]\) containing \(x\) such that the union of all earlier listed
+segments with \([v_j,x]\) contains no point of \(X\) other than \(x\).
+\end{lemma}
+\begin{proof}
+For each \(z\in X\), the carrier equation in \(\noderef{PolygonalArc}\)
+gives at least one listed-segment index containing \(z\).  Choose the least
+such index \(i(z)\).  Because \(X\) is a nonempty finite set, the finite set
+of indices \(i(z)\) has a least member; call it \(j\).  Let
+\(X_j=\{z\in X:i(z)=j\}\), which is nonempty by the definition of \(j\).
+
+The endpoints \(v_j,v_{j+1}\) are distinct, since the listed vertices of a
+polygonal arc have no repetitions.  Hence every point of their segment has a
+unique affine coordinate \(t\in[0,1]\) measured from \(v_j\).  Choose
+\(x\in X_j\) whose coordinate is least; this is possible because \(X_j\) is
+finite and nonempty.  If \(z\in X\) lies on an earlier listed segment, then
+\(i(z)<j\), contradicting minimality of \(j\).  If instead
+\(z\in[v_j,x]\), its affine coordinate is at most that of \(x\).  Minimality
+of the coordinate of \(x\) gives equality, and uniqueness of affine
+coordinates gives \(z=x\).  These two alternatives prove the asserted
+exclusion from the earlier-segment union and the final prefix segment.
+\end{proof}

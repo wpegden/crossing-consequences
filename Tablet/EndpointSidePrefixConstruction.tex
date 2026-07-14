@@ -24,7 +24,11 @@ and
 \[
   |B^+|\cap H=\{t(A),t(B^+)\}.
 \]
-Moreover \(R_\beta\subseteq H\), \(t(B^+)\in R_\beta\),
+Moreover \(R_\beta\subseteq H\), the copied prefix is tail-free,
+\[
+  |A|\cap R_\beta=\varnothing,
+\]
+and \(t(B^+)\in R_\beta\),
 \[
   R_\beta\cap(|B|\cup |B^+|)=\{t(B^+)\},
 \]
@@ -41,11 +45,7 @@ listed segment \(S_p\) of \(K\) and some \(\rho_p>0\),
 \[
   B(p,\rho_p)\cap H=B(p,\rho_p)\cap S_p,
 \]
-and either \(p\in R_\beta\), \(S_p\subseteq R_\beta\), and
-\[
-  B(p,\rho_p)\cap R_\beta=B(p,\rho_p)\cap S_p,
-\]
-or \(p\notin R_\beta\) and
+and its control disk avoids the retained tail:
 \[
   B(p,\rho_p)\cap R_\beta=\varnothing .
 \]
@@ -85,8 +85,8 @@ the compact-reserved terminal step after the side-prefix has already reached
 that gate.  It does not supply an incoming side-region, a predecessor arc, or
 any other side-collar reachability datum.  The final incoming side-collar piece
 ending at the terminal gate is part of the same ordered finite-avoidance
-corridor as the ordinary rectangles, bend sectors, crossing disks, endpoint
-sector, and same-\(\beta\) blocks.  After the preceding prefix carriers have
+corridor as the ordinary rectangles, bend sectors, non-tail crossing disks,
+and endpoint sector.  After the preceding prefix carriers have
 been reserved with this terminal region together with the gate and with \(Q_x\)
 kept out of all earlier choices, the terminal access datum supplies the final
 prefix piece, the terminal side arc entering \(Q_x\), and the terminal
@@ -213,9 +213,9 @@ crossing events.  For \(p\in X_A\), the clean local model gives a segment
 \(S_p\) of \(\noderef{FinitePolygonalSet}\) and a radius \(\rho_p>0\) for
 which \(H\) is exactly \(S_p\) in \(B(p,\rho_p)\).  Because \(p\) lies in the
 relative interior of one segment of \(A\), shrink the radius so the same disk
-meets \(|A|\) only in that segment of \(A\).  If \(p\in R_\beta\), the disk
-meets \(R_\beta\) exactly in \(S_p\); if \(p\notin R_\beta\), it is disjoint
-from \(R_\beta\).  Applying \(\noderef{PositiveSeparation}\) to the finitely
+meets \(|A|\) only in that segment of \(A\).  By the stated clean local model
+the disk is disjoint from \(R_\beta\).  Applying
+\(\noderef{PositiveSeparation}\) to the finitely
 many compact pieces that must remain apart, choose pairwise disjoint closed
 subdisks \(\Delta_p\subset B(p,\rho_p)\), disjoint from the endpoint and bend
 control disks, such that each \(\Delta_p\) contains exactly the local
@@ -228,7 +228,7 @@ which they occur along \(A\), and the terminal event at \(x\).  Refine this
 list by the boundary gates of the chosen endpoint, bend, and crossing disks.
 Consequently every slot of \(\mathcal E\) is one of the following: an initial
   sector piece, an ordinary side-collar interval, a bend connector, a
-  non-\(R_\beta\) crossing connector, a same-\(\beta\) five-piece bypass block,
+  non-\(R_\beta\) crossing connector,
   the terminal incoming side-collar slot ending at the boundary terminal gate,
   or the ordered terminal event that supplies the final prefix piece together
   with the two terminal arcs.
@@ -376,17 +376,15 @@ and
   |C_{\rm in}|\cap Q_x=\emptyset,\qquad
   C_{\rm in}^{\circ}\cap(Old\cup Z)=\emptyset .
 \]
-The source \(h\) of \(C_{\rm in}\) is the target of the preceding event in
-\(\mathcal E\), because the compatibility datum chose \(h\) as exactly that
-incoming terminal gate.  The preceding induction stage was run with target
-\(h\), and all later nonadjacent pieces had the preceding carrier in their
-forbidden family except for this allowed source gate.  Hence the carrier of
-the preceding prefix piece meets \(C_{\rm in}\) exactly at \(h\), while
-nonconsecutive earlier pieces are disjoint from \(C_{\rm in}\).  We use the
-arcification step
-for ordinary side-collar intervals, bend connectors, the nonmiddle
-same-\(\beta\) pieces \(L^-_p,I_p,O_p,L^+_p\); the marked non-\(R_\beta\)
-crossing connectors and the boundary segment \(C_{\rm in}\) are constructed
+The source \(h\) of \(C_{\rm in}\) is the target of the supplied approach
+arc \(P_{\rm in}\).  The preceding induction stage ends at the source of
+\(C_{\rm prev}\), and the two supplied consecutive selected-strip arcs
+\(C_{\rm prev}\) and \(P_{\rm in}\) then reach \(h\); their stated
+intersection and separation fields give the intended joins with
+\(C_{\rm in}\).  All later nonadjacent pieces have these carriers in their
+forbidden family except for the allowed consecutive source gates.  We use the
+arcification step for ordinary side-collar intervals and bend connectors;
+the marked crossing connectors and the boundary segment \(C_{\rm in}\) are constructed
 directly in their respective local disks/sectors.  The final terminal prefix
 piece is constructed by \(\noderef{TerminalSectorAccess}\) only after
 \(C_{\rm in}\) has reached \(g\).
@@ -418,7 +416,7 @@ have relative interiors disjoint from
   |A|\cup |B|\cup |B^+|\cup R_\beta\cup Z.
 \]
 
-Consider a crossing event \(p\in X_A\setminus R_\beta\).  In \(\Delta_p\) the
+Consider a crossing event \(p\in X_A\).  In \(\Delta_p\) the
 only branch of \(H\) is the listed segment \(S_p\), and there is no
 \(R_\beta\)-branch.  After shrinking, the local \(A\)-branch and the segment
 \(S_p\) are straight transverse chords of the disk.  Choose the two side gates
@@ -451,66 +449,10 @@ segment of \(K\) through the crossing disk, so \(q_p\) is the unique listed
 segment contact used in the \(xPrefix\) cleanliness field.  The event
 contributes this one prefix piece and this one charged point.
 
-Now consider a crossing event \(p\in X_A\cap R_\beta\).  In the disk
-\(\Delta_p\), the local \(H\)-branch is the unreplaced \(\beta\)-tail.  The
-local \(A\)-branch and this \(R_\beta\)-branch are transverse diameters after
-shrinking and straightening the control disk.  On the selected side of \(A\),
-choose the two side-strip gates just before and just after the \(R_\beta\)
-diameter.  Choose a smaller open region \(U_p\) in the same side-collar disk,
-disjoint from
-\[
-  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z
-\]
-and disjoint from every nonadjacent reserved control piece.  The two ports
-\(a_p,b_p\) are chosen in the same connected component \(C_p\) of \(U_p\),
-near the incoming and outgoing side gates respectively, and are distinct.
-This is possible because, on one side of the \(A\)-branch, deleting the
-\(R_\beta\)-diameter leaves a small polygonal open corridor around the end of
-that diameter; the chosen region \(U_p\) is a connected subcorridor of it.
-
-The event \(p\) is not attached after the fact.  It contributes five
-consecutive slots to the final traversal list:
-\[
-  L^-_p,\quad I_p,\quad \Gamma_p,\quad O_p,\quad L^+_p .
-\]
-The pieces \(L^-_p\) and \(L^+_p\) are the ordinary side-collar pieces in the
-global induction immediately before and immediately after the local bypass
-inside \(\Delta_p\).  The piece \(I_p\) runs from the first local gate to
-\(a_p\), and \(O_p\) runs from \(b_p\) to the second local gate.  These four
-pieces are chosen by the same endpoint-fixed finite-avoidance induction as
-all other prefix pieces, before the construction proceeds to the next event.
-Thus their outer joins to the preceding and following event blocks are
-ordinary consecutive joins of the master list, not extra hypotheses.
-
-The middle piece is supplied by \(\noderef{IsolatedBranchComponentBypass}\).
-Apply it to \(U_p\), to the component \(C_p\), to the forbidden set
-\[
-  |A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z,
-\]
-and to the two ports \(a_p,b_p\).  It gives a polygonal arc
-\(\Gamma_p\) with
-\[
-  s(\Gamma_p)=a_p,\qquad t(\Gamma_p)=b_p,\qquad
-  |\Gamma_p|\subseteq U_p,
-\]
-and with \(\Gamma_p^\circ\) disjoint from the old drawing and \(Z\).  Since
-\(|I_p|\cap U_p=\{a_p\}\) and \(|O_p|\cap U_p=\{b_p\}\), the two inner
-carrier intersections are
-\[
-  |I_p|\cap|\Gamma_p|=\{a_p\},\qquad
-  |\Gamma_p|\cap|O_p|=\{b_p\}.
-\]
-The outer intersections
-\[
-  |L^-_p|\cap |I_p|=\{s(I_p)\},\qquad
-  |O_p|\cap |L^+_p|=\{t(O_p)\}
-\]
-are consecutive joins produced by the induction.  The nonconsecutive pairs
-inside the five-piece block are disjoint: pairs not involving \(\Gamma_p\)
-were separated by the finite-avoidance schedule, while
-\(|\Gamma_p|\subseteq U_p\) and \(L^-_p,L^+_p\) avoid \(U_p\).  The internal
-ports \(a_p,b_p\) lie in \(U_p\), hence outside the old drawing and \(Z\), and
-the two outer splice gates were chosen outside the same forbidden set.
+There is no same-tail event.  Indeed, the exact definition of \(X_A\) puts
+every \(p\in X_A\) in \(|A|\), while the tail-free hypothesis says
+\(|A|\cap R_\beta=\varnothing\).  Thus every crossing event has already been
+handled by the single transverse connector construction above.
 
 The terminal event is chosen before the prefix list is closed.  The gate
 \(g\) and the open terminal side-region \(U_{\rm term}\) come from
@@ -652,7 +594,7 @@ Let
 \]
 be the finite list obtained by concatenating, in traversal order, all
 one-piece ordinary and bend blocks, all non-\(R_\beta\) crossing connectors,
-all same-\(\beta\) five-piece blocks, the preceding side-collar arc
+the preceding side-collar arc
 \(C_{\rm prev}\), the approach arc \(P_{\rm in}\), the boundary segment
 \(C_{\rm in}\), and finally the terminal
 prefix piece \(C_{\rm term}\), which
@@ -670,7 +612,6 @@ The source field is the initial-sector choice \(s(C_0)=u=s(A)\), and the
 target field is \(t(C_r)=z=s(T^-)\).  For consecutive source and
 intersection fields, ordinary-to-ordinary, ordinary-to-bend,
 bend-to-ordinary, ordinary-to-non-\(R_\beta\), non-\(R_\beta\)-to-ordinary,
-entry into a same-\(\beta\) block, exit from a same-\(\beta\) block, and the
 joins between distinct nonterminal event blocks before the terminal endpoint
 sector are all induction joins: the later piece was chosen with source equal
 to the previous target and with the earlier carrier forbidden except at that
@@ -686,40 +627,26 @@ the carrier-level contact
 \[
   |C_{\rm in}|\cap |C_r|=\{g\}.
 \]
-The four internal joins of a
-same-\(\beta\) block are precisely
-\[
-  |L^-_p|\cap |I_p|,\quad |I_p|\cap|\Gamma_p|,\quad
-  |\Gamma_p|\cap|O_p|,\quad |O_p|\cap |L^+_p|,
-\]
-which were checked in the same-\(\beta\) paragraph above.
 
-For nonconsecutive disjointness, first take two pieces in the same
-same-\(\beta\) block; the preceding paragraph proved the required
-nonconsecutive disjointness there.  For pieces in different blocks, or for an
+For nonconsecutive disjointness, for pieces in different blocks, or for an
 ordinary piece and a nonadjacent later piece of the same refined event list,
 the earlier carrier was part of the forbidden compact family when the later
 piece was chosen.  Because the pieces are not consecutive, there is no gate
 exception, so the carriers are disjoint.  This covers ordinary pieces
 separated by another ordinary piece, ordinary pieces separated by a
-non-\(R_\beta\) connector, pieces in distinct same-\(\beta\) blocks, and any
-piece of a same-\(\beta\) block against a later ordinary, bend, terminal, or
-non-\(R_\beta\) connector.  If the later piece is the final terminal prefix
+non-\(R_\beta\) connector, and crossing connectors against later ordinary,
+bend, terminal, or non-\(R_\beta\) connectors.  If the later piece is the final terminal prefix
 piece \(C_r\), the earlier nonconsecutive carrier lies in \(R_{\rm fin}\), and
 the ordered terminal access field gives \(|C_r|\cap R_{\rm fin}=\emptyset\).
 
 The internal-gate avoidance field is also a case check.  Ordinary and bend
 gates were chosen outside the old forbidden set.  The gates of a
 non-\(R_\beta\) crossing connector lie on the side strip outside \(H\),
-\(R_\beta\), and \(Z\).  In a same-\(\beta\) block, the ports \(a_p,b_p\) lie
-in \(U_p\), and \(U_p\) is disjoint from the old forbidden set; the two outer
-splice gates are ordinary induction gates chosen outside the same set.  The
+\(R_\beta\), and \(Z\).  The
 final prefix target \(z\) was chosen outside the same set.  Relative-interior
 avoidance follows from the same cases: ordinary and bend pieces lie in the
 shrunken side strip, non-\(R_\beta\) connectors have only their single
-transverse contact with \(H\), the four nonmiddle same-\(\beta\) pieces were
-chosen by finite avoidance, and \(\Gamma_p^\circ\) avoids the forbidden set by
-\(\noderef{IsolatedBranchComponentBypass}\).  For the final prefix piece
+transverse contact with \(H\).  For the final prefix piece
 \(C_r=C_{\rm term}\), the ordered terminal access field gives
 \[
   C_r^\circ\cap(Old\cup Z)=\emptyset,
@@ -728,10 +655,10 @@ which is stronger than the required avoidance for that prefix piece.
 
 Set
 \[
-  X_{\rm pre}=\{q_p:p\in X_A\setminus R_\beta\}
+  X_{\rm pre}=\{q_p:p\in X_A\}
 \]
 and define \(\chi_{\rm pre}(q_p)=p\).  The crossing disks are pairwise
-disjoint, each non-\(R_\beta\) disk contains exactly one chosen charged point,
+disjoint, each crossing disk contains exactly one chosen charged point,
 and no other event block meets \(H\) in its relative interior.  Therefore
 \[
   q\in X_{\rm pre}
@@ -739,39 +666,13 @@ and no other event block meets \(H\) in its relative interior.  Therefore
   q\in\bigcup_{i=0}^r C_i^\circ\ \text{and}\ q\in H .
 \]
 The map \(\chi_{\rm pre}\) is injective because distinct crossing disks are
-disjoint, and its image lies in \(X_A\setminus R_\beta\) by definition.  The
+disjoint, and its image lies in \(X_A\) by definition.  The
 clean crossing-disk construction gives, for each \(q_p\), that \(q_p\notin Z\),
 that \(q_p\) is not a listed point of \(K\), and that it is a transverse
 intersection of one segment of the connector \(C_i\) with the unique listed
 segment of \(K\) through \(p\).  These are exactly the \(xPrefix\), charge,
-injectivity, and clean-intersection fields.
-
-For \(p\in X_A\cap R_\beta\), let \(i_p\) be the index of the middle bypass
-\(\Gamma_p\) in the final list.  The event block is
-\[
-  C_{i_p-2}=L^-_p,\quad C_{i_p-1}=I_p,\quad
-  C_{i_p}=\Gamma_p,\quad C_{i_p+1}=O_p,\quad C_{i_p+2}=L^+_p,
-\]
-so \(1<i_p\) and \(i_p+1<r\).  The source, target, open-set, and component
-fields are
-\[
-  s(C_{i_p})=a_p,\qquad t(C_{i_p})=b_p,\qquad
-  |C_{i_p}|\subseteq U_p,\qquad a_p,b_p\in C_p,
-\]
-together with the facts that \(U_p\) is open, \(C_p\) is its component, and
-\[
-  U_p\cap(|A|\cup |B|\cup |B^+|\cup R_\beta\cup H\cup Z)=\varnothing .
-\]
-The same middle piece gives the basic same-\(\beta\) bypass field because
-\(\Gamma_p^\circ\) avoids both \(H\) and \(R_\beta\).  The neighbor-joint
-fields are the two inner consecutive intersections with \(I_p\) and \(O_p\),
-and the outer-splice fields are the two outer consecutive intersections
-\[
-  |L^-_p|\cap|I_p|=\{t(L^-_p)\},\qquad
-  |O_p|\cap|L^+_p|=\{t(O_p)\},
-\]
-plus the nonconsecutive disjointness, gate avoidance, and relative-interior
-avoidance already proved by cases on the same final list.
+injectivity, and clean-intersection fields.  The copied-prefix/tail field is
+the tail-free hypothesis itself.
 
 It remains to record the terminal fields.  The terminal side arc is \(T^-\)
 and the terminal connector is \(T^+\).  The ordered terminal access step gives

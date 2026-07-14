@@ -42,6 +42,7 @@ lemma EndpointSidePrefixConstruction
                             ({Aarc.target, BplusArc.target} :
                               Set (EuclideanSpace ℝ (Fin 2))) →
                           Rbeta ⊆ H →
+                            Disjoint Aarc.carrier Rbeta →
                             BplusArc.target ∈ Rbeta →
                               Rbeta ∩ (Barc.carrier ∪ BplusArc.carrier) =
                                   ({BplusArc.target} :
@@ -90,18 +91,11 @@ lemma EndpointSidePrefixConstruction
                                                       Metric.ball p ρ ∩ H =
                                                         Metric.ball p ρ ∩
                                                           segment ℝ s.1 s.2 ∧
-                                                        ((p ∈ Rbeta ∧
-                                                            segment ℝ s.1 s.2 ⊆
-                                                              Rbeta ∧
-                                                              Metric.ball p ρ ∩ Rbeta =
-                                                                Metric.ball p ρ ∩
-                                                                  segment ℝ s.1 s.2) ∨
-                                                          (p ∉ Rbeta ∧
-                                                            Metric.ball p ρ ∩ Rbeta =
-                                                              (∅ :
-                                                                Set
-                                                                  (EuclideanSpace ℝ
-                                                                    (Fin 2)))))) →
+                                                        Metric.ball p ρ ∩ Rbeta =
+                                                          (∅ :
+                                                            Set
+                                                              (EuclideanSpace ℝ
+                                                                (Fin 2)))) →
                                           IsOpen StartSector →
                                             Convex ℝ StartSector →
                                               Aarc.source ∈ closure StartSector →

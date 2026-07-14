@@ -4,6 +4,8 @@
 
 | Name | Kind | Title | Status |
 |------|------|-------|--------|
+| AdjacentCrossingTailFreeReduction | proof | Extracting a crossed adjacent pair | closed |
+| AdjacentEdgeTailFreeReroute | proof | Tail-free reduction for a crossed adjacent pair | open |
 | AffineInterpolationInteriorZeroParity | proof | - | closed |
 | ArcCrossingAttachmentClearance | proof | Attachment clearance for finitely many pendant-arc crossings | closed |
 | ArcCrossingBypassRegionData | proof | Connected bypass region and occurrence cuts for a pendant arc | closed |
@@ -202,7 +204,7 @@
 | LinearCrossingInequality | proof | - | open |
 | LocalSubdivisionWindowControl | proof | - | closed |
 | NatSInfRangeAttained | proof | Attainment of the infimum of a nonempty natural range | closed |
-| NoAdjacentMinimalDrawing | proof | - | open |
+| NoAdjacentMinimalDrawing | proof | - | closed |
 | OneEdgeEndpointGermPositiveRayDistinct | proof | - | closed |
 | OneEdgeEndpointNonincidentFeatureSeparation | proof | - | closed |
 | OneEdgeEndpointRadiusRefinement | proof | - | closed |
@@ -337,6 +339,7 @@
 | PolygonalArcEndpointIsolationExists | proof | - | closed |
 | PolygonalArcEndpointLeftHalfTubeSubsetLeftCones | proof | - | closed |
 | PolygonalArcEndpointTaperedWedgeModel | proof | - | closed |
+| PolygonalArcFiniteInteriorFirstPoint | proof | First point of a finite interior set on a polygonal arc | closed |
 | PolygonalArcFinitePolygonalSet | proof | - | closed |
 | PolygonalArcFinitePolygonalSetWithVertices | proof | - | closed |
 | PolygonalArcFromCircularOrderedSamples | definition | - | closed |
@@ -536,4 +539,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 516/531 closed
+**Summary:** 519/534 closed

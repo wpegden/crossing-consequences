@@ -55,6 +55,10 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
     carrier \(A\).  Side-strip data \(\mathcal S\) for \(A_0\), in the sense of
     \(\noderef{PolygonalSideStrips}\), and a selected strip \(\Sigma\), equal
     to either the left or the right strip of \(\mathcal S\), are also supplied.
+    The copied prefix is disjoint from the retained tail:
+    \[
+      A\cap R_\beta=\varnothing.
+    \]
     The selected strip is identified at the source by
     \(D(u)\in\overline{\Sigma}\).
     The sets \(B\) and \(B^+\) are carriers of polygonal arcs, respectively
@@ -73,10 +77,9 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
     chosen \(A\)-arc, is not a listed point of the chosen finite polygonal set,
     lies in a unique listed segment of that set, and the two supporting
     directions are not parallel.  The chosen arc here is the same \(A_0\) that
-    carries \(\mathcal S\) and \(\Sigma\).  Around each such \(p\) there is also a clean
-    local disk in which \(H\) is exactly that listed segment; in the
-    same-\(\beta\) case the local segment is the local branch of \(R_\beta\),
-    and in the non-\(R_\beta\) case the disk is disjoint from \(R_\beta\).
+    carries \(\mathcal S\) and \(\Sigma\).  Around each such \(p\) there is
+    also a clean local disk in which \(H\) is exactly that listed segment and
+    which is disjoint from \(R_\beta\).
   \item The finite sets \(X_A\) and \(X_B\) are defined by the exact
     membership conditions
     \[
@@ -204,9 +207,7 @@ from carrier equality alone.  By the strengthened clean-prefix hypothesis in
 (H5), choose the \(A\)-arc \(A_{\rm clean}\) and a finite polygonal set \(K\)
 with \(K.carrier=H\) such that every \(p\in X_A\) has the recorded open
 elementary \(A_{\rm clean}\)-segment, unique transverse listed \(K\)-segment,
-and clean local disk.  In the same-\(\beta\) case that local disk identifies
-the listed \(K\)-segment with the local branch of \(R_\beta\); in the
-non-\(R_\beta\) case it is disjoint from \(R_\beta\).  These are data, not
+and clean local disk disjoint from \(R_\beta\).  These are data, not
 consequences of the set equality \(A_{\rm clean}.carrier=A\).  Let \(Z\) be
 the finite set consisting of all non-\(u\) vertex images, all old crossing
 points, and all listed points in the presentations of
@@ -222,9 +223,9 @@ no-shared-nondegenerate-subarc condition in
 no nondegenerate segment.  Together with the clean-prefix package just chosen,
 this is exactly the local input required by
 \(\noderef{EndpointSidePrefixConstruction}\).  For
-\(p\in X_A\cap R_\beta\), the local disk has the \(H\)-branch equal to the
-unreplaced \(\beta\)-tail, while for \(p\in X_A\setminus R_\beta\), the local
-disk has no \(R_\beta\)-branch.  The initial boundary sector and terminal free
+every \(p\in X_A\), the local disk has no \(R_\beta\)-branch.  Indeed
+\(p\in A\) by (H6), while (H3) gives \(A\cap R_\beta=\varnothing\).
+The initial boundary sector and terminal free
 quadrant constructed below then put the endpoint side-prefix theorem in
 position to return the copied arc \(B'\), the finite set of its new contacts
 with \(H\), and the bound charging those contacts to \(X_A\).
