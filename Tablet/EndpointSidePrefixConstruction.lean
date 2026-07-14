@@ -4,6 +4,7 @@ import Tablet.FinitePolygonalSet
 import Tablet.IsolatedBranchComponentBypass
 import Tablet.PolygonalArc
 import Tablet.PolygonalArcCollar
+import Tablet.PolygonalSideStrips
 import Tablet.PolygonalPathToPolygonalArc
 import Tablet.PositiveSeparation
 import Tablet.TerminalSectorAccess
@@ -14,12 +15,16 @@ noncomputable section
 -- [TABLET NODE: EndpointSidePrefixConstruction]
 lemma EndpointSidePrefixConstruction
     (Aarc Barc BplusArc : PolygonalArc)
+    (S : PolygonalSideStrips Aarc)
+    (SelectedSide : Set (EuclideanSpace ℝ (Fin 2)))
     (Rbeta H Bad StartSector DeltaX Qx : Set (EuclideanSpace ℝ (Fin 2)))
     (K : FinitePolygonalSet)
     (XA : Finset (EuclideanSpace ℝ (Fin 2))) :
     K.carrier = H →
       Set.Finite Bad →
         (K.points : Set (EuclideanSpace ℝ (Fin 2))) ⊆ Bad →
+      (SelectedSide = S.leftStrip ∨ SelectedSide = S.rightStrip) →
+        Aarc.source ∈ closure SelectedSide →
       Aarc.source = Barc.source →
         Aarc.target = Barc.target →
           BplusArc.source = Aarc.target →
@@ -138,6 +143,24 @@ lemma EndpointSidePrefixConstruction
                                                                     Set.Finite Bad' →
                                                                       ∃ h : EuclideanSpace ℝ (Fin 2),
                                                                         ∃ Vin : Set (EuclideanSpace ℝ (Fin 2)),
+                                                                          ∃ predecessor : PolygonalArc,
+                                                                            ∃ approach : PolygonalArc,
+                                                                              ∃ lastGate : EuclideanSpace ℝ (Fin 2),
+                                                                          predecessor.carrier ⊆ SelectedSide ∩ Vin ∧
+                                                                            approach.carrier ⊆ SelectedSide ∩ Vin ∧
+                                                                              predecessor.target = lastGate ∧
+                                                                                approach.source = lastGate ∧
+                                                                                  predecessor.carrier ∩ approach.carrier =
+                                                                                    ({lastGate} :
+                                                                                      Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                                                                    approach.target = h ∧
+                                                                                      approach.carrier ∩
+                                                                                          segment ℝ h (T.terminalGate Bad') =
+                                                                                        ({h} :
+                                                                                          Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                                                                        Disjoint predecessor.carrier
+                                                                                          (segment ℝ h
+                                                                                            (T.terminalGate Bad')) ∧
                                                                           IsOpen Vin ∧
                                                                             Convex ℝ Vin ∧
                                                                               h ∈ Vin ∧
@@ -205,6 +228,45 @@ lemma EndpointSidePrefixConstruction
                                                                               (EuclideanSpace ℝ
                                                                                 (Fin 2))) ∧
                                                                       (E.prefixPiece 0).relativeInterior ⊆
-                                                                        StartSector := by
+                                                                        StartSector ∧
+                                                                        3 ≤ E.r ∧
+                                                                          ∃ h lastGate :
+                                                                              EuclideanSpace ℝ (Fin 2),
+                                                                            ∃ Vin : Set (EuclideanSpace ℝ (Fin 2)),
+                                                                              (E.prefixPiece (E.r - 3)).carrier ⊆
+                                                                                  SelectedSide ∩ Vin ∧
+                                                                                (E.prefixPiece (E.r - 2)).carrier ⊆
+                                                                                    SelectedSide ∩ Vin ∧
+                                                                                  (E.prefixPiece (E.r - 3)).target =
+                                                                                      lastGate ∧
+                                                                                    (E.prefixPiece (E.r - 2)).source =
+                                                                                        lastGate ∧
+                                                                                      (E.prefixPiece (E.r - 3)).carrier ∩
+                                                                                          (E.prefixPiece (E.r - 2)).carrier =
+                                                                                        ({lastGate} :
+                                                                                          Set
+                                                                                            (EuclideanSpace ℝ (Fin 2))) ∧
+                                                                                        (E.prefixPiece (E.r - 2)).target = h ∧
+                                                                                          (E.prefixPiece (E.r - 1)).source = h ∧
+                                                                                            (E.prefixPiece (E.r - 1)).target =
+                                                                                                T.terminalGate Bad ∧
+                                                                                              (E.prefixPiece (E.r - 2)).carrier ∩
+                                                                                                  (E.prefixPiece (E.r - 1)).carrier =
+                                                                                                ({h} :
+                                                                                                  Set
+                                                                                                    (EuclideanSpace ℝ (Fin 2))) ∧
+                                                                                                (E.prefixPiece (E.r - 1)).carrier =
+                                                                                                  segment ℝ h
+                                                                                                    (T.terminalGate Bad) ∧
+                                                                                                  Disjoint
+                                                                                                    (E.prefixPiece (E.r - 3)).carrier
+                                                                                                    (E.prefixPiece (E.r - 1)).carrier ∧
+                                                                                                  (E.prefixPiece E.r).source =
+                                                                                                      T.terminalGate Bad ∧
+                                                                                                    (E.prefixPiece (E.r - 1)).carrier ∩
+                                                                                                        (E.prefixPiece E.r).carrier =
+                                                                                                      ({T.terminalGate Bad} :
+                                                                                                        Set
+                                                                                                          (EuclideanSpace ℝ (Fin 2))) := by
 -- BODY
   sorry

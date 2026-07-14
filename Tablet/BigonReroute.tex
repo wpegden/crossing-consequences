@@ -50,9 +50,15 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
     relative interior contained in the old \(\beta\)-relative interior,
     meeting \(B\cup B^+\) only at \(y\), and compatible with the old
     orientation of the \(\beta\)-arc.
-  \item The sets \(A\), \(B\), and \(B^+\) are carriers of polygonal arcs, in
-    the sense of \(\noderef{PolygonalArc}\), respectively from \(D(u)\) to
-    \(x\), from \(D(u)\) to \(x\), and from \(x\) to \(y\).  Moreover
+  \item A specific polygonal arc \(A_0\), in the sense of
+    \(\noderef{PolygonalArc}\), is supplied from \(D(u)\) to \(x\), with
+    carrier \(A\).  Side-strip data \(\mathcal S\) for \(A_0\), in the sense of
+    \(\noderef{PolygonalSideStrips}\), and a selected strip \(\Sigma\), equal
+    to either the left or the right strip of \(\mathcal S\), are also supplied.
+    The selected strip is identified at the source by
+    \(D(u)\in\overline{\Sigma}\).
+    The sets \(B\) and \(B^+\) are carriers of polygonal arcs, respectively
+    from \(D(u)\) to \(x\) and from \(x\) to \(y\).  Moreover
     \(D(u),x\in A\), \(D(u),x\in B\), and \(x,y\in B^+\).
   \item \(A\cap B=\{D(u),x\}\);
     \(B\cap B^+=\{x\}\);
@@ -66,7 +72,8 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
     \(p\in X_A\), the point \(p\) lies in an open elementary segment of the
     chosen \(A\)-arc, is not a listed point of the chosen finite polygonal set,
     lies in a unique listed segment of that set, and the two supporting
-    directions are not parallel.  Around each such \(p\) there is also a clean
+    directions are not parallel.  The chosen arc here is the same \(A_0\) that
+    carries \(\mathcal S\) and \(\Sigma\).  Around each such \(p\) there is also a clean
     local disk in which \(H\) is exactly that listed segment; in the
     same-\(\beta\) case the local segment is the local branch of \(R_\beta\),
     and in the non-\(R_\beta\) case the disk is disjoint from \(R_\beta\).
@@ -103,10 +110,31 @@ and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
     construction on the selected side of \(A\).  The chosen terminal disk also
     has the corresponding local endpoint-sector compatibility: for each finite
     bad set, the terminal side-region and boundary gate supplied by this access
-    have an incoming gate \(h\) on the selected side-collar corridor and an
-    adjacent open convex incoming sector \(V_{\rm in}\) on the selected side of
-    \(A\).  The gate \(h\) is the target reserved for the preceding
-    side-collar event, lies in \(V_{\rm in}\), is different from the terminal
+    have a preceding side-collar arc \(C_{\rm prev}\), an explicit polygonal
+    approach arc \(P_{\rm in}\), a last preterminal gate \(\ell\), an incoming
+    gate \(h\), and an adjacent open convex incoming sector \(V_{\rm in}\).
+    They satisfy
+    \[
+      |C_{\rm prev}|\subseteq\Sigma\cap V_{\rm in},\qquad
+      |P_{\rm in}|\subseteq\Sigma\cap V_{\rm in},\qquad
+    \]
+    \[
+      t(C_{\rm prev})=\ell=s(P_{\rm in}),\qquad
+      |C_{\rm prev}|\cap|P_{\rm in}|=\{\ell\},
+    \]
+    and
+    \[
+      t(P_{\rm in})=h.
+    \]
+    The two selected-strip arcs are separated from the final incoming segment:
+    \[
+      |P_{\rm in}|\cap[h,g]=\{h\},\qquad
+      |C_{\rm prev}|\cap[h,g]=\emptyset .
+    \]
+    Thus \(\ell\) is explicitly the target of the preceding event and the
+    source of the endpoint-fixed approach, while \(h\) is the source of the
+    incoming segment ending at the terminal gate.  The gate \(h\) lies
+    in \(V_{\rm in}\), is different from the terminal
     gate \(g\), and avoids the old set and the bad set.  Moreover
     \(V_{\rm in}\subseteq\Delta_x\), \(V_{\rm in}\cap Q_x=\emptyset\), and
     \(V_{\rm in}\) avoids the old set and the bad set;
@@ -201,20 +229,15 @@ quadrant constructed below then put the endpoint side-prefix theorem in
 position to return the copied arc \(B'\), the finite set of its new contacts
 with \(H\), and the bound charging those contacts to \(X_A\).
 
-At the initial endpoint \(u_0\), ordinaryness gives the boundary free sector
-needed to start the ordered side-prefix corridor.  In a sufficiently small disk
-around \(u_0\), the incident edge germs are finitely many straight radial arcs.
-The definition of \(\noderef{OrdinaryPolygonalDrawing}\) gives injective vertex
-placement, excludes vertex images from edge interiors, and forbids two edge
-arcs from sharing a nondegenerate initial subarc.  Hence, after shrinking the
-disk, no nonincident edge portion and no non-\(u\) vertex image enters the disk,
-and the incident germs have distinct radial directions.  On the side of \(A\)
-selected for the collar, choose the open angular sector \(S_0\) adjacent to the
-\(A\)-germ, with the \(A\)-germ as a boundary ray rather than as part of the
-sector, and free of all other incident germs.  Shrinking the radius once more
-away from the finite set \(Z\) and the finitely many local control pieces gives
+At the initial endpoint \(u_0\), the incident edge germs of the ordinary
+drawing are finitely many radial segments with distinct directions.  Choose
+the angular component adjacent to the germ of \(A_0\) on the side labelled by
+\(\Sigma\).  A sufficiently small open triangular sector \(S_0\) in that
+component is convex, has \(u_0\) as an omitted boundary point, and misses all
+nonincident old edge portions.  Shrink it further to miss the finite set
+\(Z\setminus\{u_0\}\).  Thus
 \[
-  S_0\text{ open and convex},\qquad
+  S_0\text{ is open and convex},\qquad
   u_0\in\overline{S_0},\qquad u_0\notin S_0,
 \]
 and
@@ -237,12 +260,28 @@ point of \(Q_x\) other than \(y\), with \(x\notin Q_x\), and
 It also supplies the exposed terminal-sector access.  This access includes
 finite avoidance for terminal entry points, the boundary terminal side-region,
 and the compact-reserved terminal step.  The access datum does not provide the
-incoming side-collar approach.  The chosen side of the \(A\)-collar supplies
-the separate compatibility input: in the same terminal crossing disk, for each
-finite bad set and for the terminal side-region and gate chosen by the access
-datum, take the incoming gate \(h\) already reserved as the target of the
-previous side-collar event, and take the adjacent open convex terminal endpoint
-sector \(V_{\rm in}\) on the incoming side of that gate.  The sector is outside
+incoming side-collar approach.  The chosen strip \(\Sigma\) of the supplied
+side-strip data for \(A_0\) gives the separate compatibility input.  In the
+same terminal crossing disk, for each finite bad set and for the terminal
+side-region and gate chosen by the access datum, take a preceding side-collar
+arc \(C_{\rm prev}\), a last gate \(\ell\), and the explicit endpoint-fixed
+approach arc \(P_{\rm in}\) in \(\Sigma\), with final target \(h\).  Take also
+the adjacent open convex terminal endpoint sector \(V_{\rm in}\).  These arcs
+satisfy
+\[
+  |C_{\rm prev}|,|P_{\rm in}|\subseteq\Sigma\cap V_{\rm in},
+\]
+\[
+  t(C_{\rm prev})=\ell=s(P_{\rm in}),\qquad
+  |C_{\rm prev}|\cap|P_{\rm in}|=\{\ell\},\qquad t(P_{\rm in})=h.
+\]
+They also satisfy
+\[
+  |P_{\rm in}|\cap[h,g]=\{h\},\qquad
+  |C_{\rm prev}|\cap[h,g]=\emptyset .
+\]
+Thus \(\ell\) is the last preterminal gate and \(h\) is the source of the
+segment ending at the terminal gate \(g\).  The sector is outside
 \(Q_x\), outside the old set and the bad set, has \(g\) as its boundary gate,
 and is chosen so that the segment \([h,g]\) lies in
 \(V_{\rm in}\cup\{g\}\), its open part lies in \(V_{\rm in}\), and it meets

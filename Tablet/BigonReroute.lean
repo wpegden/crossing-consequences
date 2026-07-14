@@ -4,6 +4,7 @@ import Tablet.FinitePolygonalSet
 import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArc
 import Tablet.PolygonalArcFromEndpointGluedPieces
+import Tablet.PolygonalSideStrips
 import Tablet.TerminalSectorAccess
 
 open Classical
@@ -15,6 +16,9 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
     (alpha beta : G.edgeFinset) (u : V)
     (x y : EuclideanSpace ℝ (Fin 2))
     (A B Bplus Rbeta H DeltaX Qx : Set (EuclideanSpace ℝ (Fin 2)))
+    (Aarc : PolygonalArc)
+    (S : PolygonalSideStrips Aarc)
+    (SelectedSide : Set (EuclideanSpace ℝ (Fin 2)))
     (XA XB : Finset (EuclideanSpace ℝ (Fin 2))) :
     alpha ≠ beta →
       u ∈ alpha.1 →
@@ -52,9 +56,12 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                   ∃ v : V, v ≠ u ∧ p = D.vertexPlacement v} →
                             (Tail : BigonRerouteOrderedBetaTailData
                               G D beta u y B Bplus Rbeta H) →
-                            (∃ Aarc : PolygonalArc,
-                              Aarc.carrier = A ∧
-                                Aarc.source = D.vertexPlacement u ∧ Aarc.target = x) →
+                            Aarc.carrier = A →
+                                Aarc.source = D.vertexPlacement u →
+                                Aarc.target = x →
+                                  (SelectedSide = S.leftStrip ∨
+                                    SelectedSide = S.rightStrip) →
+                                    D.vertexPlacement u ∈ closure SelectedSide →
                               (∃ Barc : PolygonalArc,
                                 Barc.carrier = B ∧
                                   Barc.source = D.vertexPlacement u ∧ Barc.target = x) →
@@ -90,7 +97,8 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                                                   p ∈ H) →
                                                               (∃ Aclean : PolygonalArc,
                                                                 ∃ Kclean : FinitePolygonalSet,
-                                                                  Aclean.carrier = A ∧
+                                                                  Aclean = Aarc ∧
+                                                                    Aclean.carrier = A ∧
                                                                     Aclean.source = D.vertexPlacement u ∧
                                                                       Aclean.target = x ∧
                                                                         Kclean.carrier = H ∧
@@ -160,6 +168,24 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                                                                       Set.Finite Bad →
                                                                                         ∃ h : EuclideanSpace ℝ (Fin 2),
                                                                                           ∃ Vin : Set (EuclideanSpace ℝ (Fin 2)),
+                                                                                            ∃ predecessor : PolygonalArc,
+                                                                                              ∃ approach : PolygonalArc,
+                                                                                                ∃ lastGate : EuclideanSpace ℝ (Fin 2),
+                                                                                            predecessor.carrier ⊆ SelectedSide ∩ Vin ∧
+                                                                                              approach.carrier ⊆ SelectedSide ∩ Vin ∧
+                                                                                                predecessor.target = lastGate ∧
+                                                                                                  approach.source = lastGate ∧
+                                                                                                    predecessor.carrier ∩ approach.carrier =
+                                                                                                      ({lastGate} :
+                                                                                                        Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                                                                                      approach.target = h ∧
+                                                                                                        approach.carrier ∩
+                                                                                                            segment ℝ h (T.terminalGate Bad) =
+                                                                                                          ({h} :
+                                                                                                            Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                                                                                          Disjoint predecessor.carrier
+                                                                                                            (segment ℝ h
+                                                                                                              (T.terminalGate Bad)) ∧
                                                                                             IsOpen Vin ∧
                                                                                               Convex ℝ Vin ∧
                                                                                                 h ∈ Vin ∧

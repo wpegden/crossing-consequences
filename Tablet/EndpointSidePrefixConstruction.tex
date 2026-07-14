@@ -4,7 +4,11 @@ respective carriers \(|A|\), \(|B|\), and \(|B^+|\), satisfying
 \[
   s(A)=s(B),\qquad t(A)=t(B),\qquad s(B^+)=t(A),
 \]
-and with \(s(A)\), \(t(A)\), and \(t(B^+)\) pairwise distinct.  Let
+and with \(s(A)\), \(t(A)\), and \(t(B^+)\) pairwise distinct.  Fix side-strip
+data \(\mathcal S\) for \(A\), in the sense of
+\(\noderef{PolygonalSideStrips}\), and let \(\Sigma\) be either the left strip
+or the right strip of \(\mathcal S\).  Assume that
+\(s(A)\in\overline{\Sigma}\).  Let
 \(R_\beta,H,Z,S_0,\Delta_x,Q_x\subseteq\mathbb R^2\), let \(K\) be a finite
 polygonal set with carrier \(H\), and let \(X_A\) be a finite set.  Assume the
 following.
@@ -46,8 +50,8 @@ or \(p\notin R_\beta\) and
   B(p,\rho_p)\cap R_\beta=\varnothing .
 \]
 
-Assume also that \(S_0\) is an open initial side sector on the selected side of
-the germ of \(A\), with \(s(A)\) as a boundary gate:
+Assume also that \(S_0\) is an open free initial sector adjacent to the germ of
+\(A\), with \(s(A)\) as a boundary gate:
 \[
   S_0\text{ is open and convex},\qquad
   s(A)\in\overline{S_0},\qquad
@@ -91,10 +95,31 @@ Assume also that this terminal access is compatible with the chosen side of
 the \(A\)-collar in the following local boundary-gate sense.  For every finite
 set \(Bad\), if \(U_{\rm term}(Bad)\) and \(g(Bad)\) are the terminal
 side-region and boundary gate supplied by \(\noderef{TerminalSectorAccess}\),
-then there are a point \(h(Bad)\) and an open convex incoming terminal side
-sector \(V_{\rm in}(Bad)\) such that \(h(Bad)\) is the incoming gate already
-reserved as the target of the preceding side-collar event on the selected side
-of \(A\), and
+then there are a preceding side-collar arc \(C_{\rm prev}(Bad)\), a polygonal
+approach arc \(P_{\rm in}(Bad)\), points \(\ell(Bad)\) and \(h(Bad)\), and an
+open convex incoming terminal side sector \(V_{\rm in}(Bad)\).  The point
+\(\ell(Bad)\) is explicitly the last preterminal gate: it is the target of the
+preceding event and the source of the approach arc.  The point \(h(Bad)\) is
+the target of the approach arc and the source of the incoming segment ending
+at \(g(Bad)\).  Precisely,
+\[
+  |C_{\rm prev}(Bad)|\subseteq \Sigma\cap V_{\rm in}(Bad),\qquad
+  |P_{\rm in}(Bad)|\subseteq \Sigma\cap V_{\rm in}(Bad),\qquad
+\]
+\[
+  t(C_{\rm prev}(Bad))=\ell(Bad)=s(P_{\rm in}(Bad)),\qquad
+  |C_{\rm prev}(Bad)|\cap|P_{\rm in}(Bad)|=\{\ell(Bad)\},
+\]
+and
+\[
+  t(P_{\rm in}(Bad))=h(Bad).
+\]
+The supplied arcs are already separated from the final incoming segment:
+\[
+  |P_{\rm in}(Bad)|\cap[h(Bad),g(Bad)]=\{h(Bad)\},qquad
+  |C_{\rm prev}(Bad)|\cap[h(Bad),g(Bad)]=\emptyset .
+\]
+Moreover,
 \[
   h(Bad)\in V_{\rm in}(Bad),\qquad h(Bad)\ne g(Bad),\qquad
   h(Bad)\notin Old\cup Bad,
@@ -134,6 +159,35 @@ prefix piece, then
 \[
   s(C_0)=s(A),\qquad |C_0|\subseteq S_0\cup\{s(A)\},\qquad
   C_0^\circ\subseteq S_0 .
+\]
+Writing \(r\) for the last prefix index, one has \(3\le r\).  There are points
+\(\ell,h\) and a set \(V_{\rm in}\) such that, with
+\[
+  C_{\rm prev}=C_{r-3},\qquad P_{\rm in}=C_{r-2},\qquad
+  C_{\rm in}=C_{r-1},\qquad C_{\rm term}=C_r,
+\]
+the final boundary package is realized inside the resulting attachment:
+\[
+  |C_{\rm prev}|,|P_{\rm in}|\subseteq\Sigma\cap V_{\rm in},qquad
+  t(C_{\rm prev})=\ell=s(P_{\rm in}),qquad
+  |C_{\rm prev}|\cap|P_{\rm in}|=\{\ell\},
+\]
+\[
+  t(P_{\rm in})=h=s(C_{\rm in}),qquad
+  |P_{\rm in}|\cap|C_{\rm in}|=\{h\},
+\]
+and
+\[
+  t(C_{\rm in})=g(Z),\qquad |C_{\rm in}|=[h,g(Z)].
+\]
+Finally,
+\[
+  s(C_{\rm term})=g(Z),\qquad
+  |C_{\rm in}|\cap|C_{\rm term}|=\{g(Z)\}.
+\]
+The nonconsecutive pair is separated as well:
+\[
+  |C_{\rm prev}|\cap|C_{\rm in}|=\emptyset .
 \]
 \end{lemma}
 \begin{proof}
@@ -179,8 +233,10 @@ Consequently every slot of \(\mathcal E\) is one of the following: an initial
   or the ordered terminal event that supplies the final prefix piece together
   with the two terminal arcs.
 
-The side of the collar is fixed once and for all by the initial boundary sector
-\(S_0\) and the terminal sector \(Q_x\).  The open convex set \(S_0\) does not
+The side of the collar is the fixed strip \(\Sigma\); the hypothesis
+\(u\in\overline\Sigma\) identifies it at the source, while the terminal
+compatibility below identifies it at the terminal disk.  The independent open
+convex initial sector \(S_0\) does not
 contain the endpoint \(u\); instead \(u\) is a boundary point of \(S_0\), and
 the first prefix piece is allowed to use \(u\) as its boundary source while all
 positive length immediately enters \(S_0\).  On the compact subarcs of \(A\)
@@ -203,12 +259,29 @@ and it makes \(g\) a boundary gate of this terminal wedge:
 
 The incoming approach to \(g\) is now chosen from the same side-collar
 corridor, not from \(\noderef{TerminalSectorAccess}\).  Apply the terminal
-side-compatibility hypothesis with the finite set \(Z\).  It gives an incoming
-gate \(h\) and an open convex last side-collar sector \(V_{\rm in}\) on the
-selected side of \(A\).  The point \(h\) is, by this compatibility datum, the
-gate already reserved as the target of the preceding side-collar event; the
-terminal gate \(g\) is the boundary point at the other end of the incoming
-terminal sector.  The data satisfy
+side-compatibility hypothesis with the finite set \(Z\).  It gives a preceding
+side-collar arc \(C_{\rm prev}\), a polygonal approach arc \(P_{\rm in}\), the
+last preterminal gate \(\ell\), an incoming gate \(h\), and an open convex last
+side-collar sector \(V_{\rm in}\), with
+\[
+  |C_{\rm prev}|\subseteq\Sigma\cap V_{\rm in},\qquad
+  |P_{\rm in}|\subseteq\Sigma\cap V_{\rm in},\qquad t(P_{\rm in})=h.
+\]
+Moreover,
+\[
+  t(C_{\rm prev})=\ell=s(P_{\rm in}),\qquad
+  |C_{\rm prev}|\cap|P_{\rm in}|=\{\ell\}.
+\]
+The same compatibility datum gives
+\[
+  |P_{\rm in}|\cap[h,g]=\{h\},\qquad
+  |C_{\rm prev}|\cap[h,g]=\emptyset .
+\]
+Thus the last-gate incidence is concrete selected-collar geometry, not a
+set-only reachability assertion.  The target \(h\) of \(P_{\rm in}\) is the
+source of the segment from \(h\) to \(g\), and the terminal gate \(g\) is the
+boundary point at the other end of that incoming segment.  The remaining data
+satisfy
 \[
   h\in V_{\rm in},\qquad h\ne g,\qquad h\notin Old\cup Z,
 \]
@@ -231,8 +304,10 @@ and
   V_{\rm in}\cap U_{\rm term}=\emptyset .
 \]
 This is the terminal endpoint sector of the chosen side strip.  The refined
-event list therefore has the ordinary side-collar traversal reach the gate
-\(h\) first.  The final incoming side-collar piece is then the explicit
+event list has the ordinary side-collar traversal reach
+\(s(C_{\rm prev})\), then uses \(C_{\rm prev}\) to reach the last preterminal
+gate \(\ell=s(P_{\rm in})\), and then uses the approach arc to reach
+\(t(P_{\rm in})=h\).  The final incoming side-collar piece is the explicit
 boundary-gate segment from \(h\) to \(g\); it is not obtained by applying an
 open-set perturbation theorem with target \(g\) outside the open set.
 
@@ -247,7 +322,9 @@ and all nonadjacent reserved control pieces, with \(V_{\rm in}\),
 \(U_{\rm term}\cup\{g\}\), and \(Q_x\) included in the reserved terminal
 control family from the start.  Hence each local region is available only to
 the piece or block assigned to the corresponding event, the last ordinary
-finite-avoidance stage ends at the already reserved gate \(h\), and
+finite-avoidance stage ends at the already reserved gate
+\(s(C_{\rm prev})\), after which the supplied consecutive arcs reach
+\(\ell\) and then \(h\), and
 nonadjacent regions are separated before any final polygonal arc is chosen.
 
 We choose the actual prefix pieces by induction over the ordered list
@@ -258,7 +335,7 @@ earlier accepted pieces except for the single source gate at which the new
 piece is supposed to begin.  The source and target gates for the new piece
 have already been reserved on adjacent control pieces; for the last ordinary
 stage before the terminal endpoint sector, the prescribed target is the
-incoming gate \(h\).  Inside the corresponding open rectangle, bend sector,
+source \(s(C_{\rm prev})\) of the supplied boundary pair.  Inside the corresponding open rectangle, bend sector,
 endpoint sector, or disk, \(\noderef{FinitePolygonalPerturbation}\) chooses a polygonal path
 \(\gamma_\nu\) with the prescribed endpoints fixed, with \(|\gamma_\nu|\)
 contained in that local region, in general position with \(K\), and disjoint
@@ -440,10 +517,14 @@ The terminal event is chosen before the prefix list is closed.  The gate
 \(\noderef{TerminalSectorAccess}\), but the last incoming side-collar piece
 \(C_{\rm in}\) does not.  The finite-avoidance induction just described was
 run with \(V_{\rm in}\), \(U_{\rm term}\cup\{g\}\), and \(Q_x\) in the
-reserved terminal control family only up to the incoming gate \(h\), which is
-the target of the preceding side-collar event.  The compatibility hypothesis
-then supplies \(C_{\rm in}\) as the one-segment boundary-gate side-collar
-piece from \(h\) to \(g\).  Hence
+reserved terminal control family only up to the gate \(s(C_{\rm prev})\).
+The compatibility hypothesis supplies the concrete consecutive arcs
+\(C_{\rm prev}\) and \(P_{\rm in}\), whose common gate is \(\ell\) and whose
+final target is \(h\), and the segment facts needed to define
+\(C_{\rm in}\) as the one-segment boundary-gate side-collar piece from \(h\)
+to \(g\).  Its two supplied separation fields give the intended consecutive
+contact with \(P_{\rm in}\) and disjointness from the nonconsecutive
+\(C_{\rm prev}\).  Hence
 \[
   s(C_{\rm in})=h,\qquad
   t(C_{\rm in})=g,\qquad
@@ -452,9 +533,10 @@ piece from \(h\) to \(g\).  Hence
 \]
 Thus, when all nonterminal events have been processed, the target of the last
 accepted nonterminal prefix piece is already the terminal boundary gate \(g\);
-the predecessor first reached the side-collar gate \(h\), and the explicit
-segment \([h,g]\) is the final consecutive side-collar piece.  No incoming arc
-is exported by terminal access.
+the ordinary traversal first reached \(s(C_{\rm prev})\), the supplied
+consecutive arcs reached \(\ell\) and then \(h\), and the explicit segment
+\([h,g]\) is the final consecutive side-collar piece.  No incoming arc is
+exported by terminal access.
 
 Let \(R_{\rm fin}\) be the finite union of the carriers of all already chosen
 prefix pieces that are nonconsecutive to the final prefix piece, and let
@@ -570,8 +652,10 @@ Let
 \]
 be the finite list obtained by concatenating, in traversal order, all
 one-piece ordinary and bend blocks, all non-\(R_\beta\) crossing connectors,
-all same-\(\beta\) five-piece blocks, the incoming terminal side-collar arc
-\(C_{\rm in}\), and finally the terminal prefix piece \(C_{\rm term}\), which
+all same-\(\beta\) five-piece blocks, the preceding side-collar arc
+\(C_{\rm prev}\), the approach arc \(P_{\rm in}\), the boundary segment
+\(C_{\rm in}\), and finally the terminal
+prefix piece \(C_{\rm term}\), which
 is \(C_r\).  The
 first piece in this list is the initial boundary-sector piece
 constructed in \(S_0\), so it satisfies
@@ -591,9 +675,11 @@ joins between distinct nonterminal event blocks before the terminal endpoint
 sector are all induction joins: the later piece was chosen with source equal
 to the previous target and with the earlier carrier forbidden except at that
 gate.  The join into the terminal approach slot uses the boundary-gate
-compatibility instead: the preceding side-collar event has target \(h\), the
-boundary segment \(C_{\rm in}\) has source \(h\), and the reserved-sector
-separation gives intersection only at that common gate.  The final join into
+compatibility instead: the preceding ordinary side-collar event has target
+\(s(C_{\rm prev})\), the supplied preceding arc and approach arc share only
+\(\ell=t(C_{\rm prev})=s(P_{\rm in})\), the approach arc has target \(h\), and
+the boundary segment \(C_{\rm in}\) has source \(h\).  The reserved-sector
+separation gives intersection only at each of those common gates.  The final join into
 \(C_r\) is the terminal step:
 \(s(C_r)=g=t(C_{\rm in})\), and the reserved-set contact derived above gives
 the carrier-level contact

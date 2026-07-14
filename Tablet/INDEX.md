@@ -24,7 +24,7 @@
 | ArcCrossingSegmentParameterGapPiece | helper | proof | closed | - | Safe original gap between consecutive occurrence parameters | PolygonalArc, PolygonalPathOriginalSegmentGap |
 | ArcCrossingTailSourcePrefixData | helper | proof | closed | - | Source-prefix avoidance data for the ordered tail | ArcCrossingOldPrefixDisjointTail, PolygonalArcCarrierCompact, PolygonalArcEndpointIsolationExists, PositiveSeparation |
 | ArcCrossingTerminalSlitDiskData | helper | proof | closed | - | Terminal slit disk for a bypass tail | ArcCrossingEarlierPrefix, PlanarSlitDiskEndpointConesAvoidRay, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcTargetEndpointRayCover, PolygonalArcTerminalEndpointLeftCone |
-| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | BigonRerouteSpliceCount, EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcFromEndpointGluedPieces, TerminalSectorAccess |
+| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | BigonRerouteSpliceCount, EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcFromEndpointGluedPieces, PolygonalSideStrips, TerminalSectorAccess |
 | BigonRerouteCrossingCountBound | helper | proof | closed | - | Finite crossing-count replacement bound | Preamble |
 | BigonRerouteOrderedBetaTailData | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | BigonRerouteSpliceCount | helper | proof | closed | - | Splicing a copied prefix to an ordered beta tail | BigonRerouteCrossingCountBound, BigonRerouteOrderedBetaTailData, OrdinaryPolygonalDrawing |
@@ -87,7 +87,7 @@
 | EndpointRectangularGoodHeights | helper | proof | closed | - | Generic middle heights for rectangular wires | PolygonalArc |
 | EndpointRectangularWireReplacement | lemma | proof | closed | - | Two-segment wires in a rectangle | EndpointRectangularGoodHeights, PolygonalArc, StraightSegmentPolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | ComplementComponent, FinitePolygonalSet, PolygonalArc |
-| EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PositiveSeparation, TerminalSectorAccess |
+| EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PolygonalSideStrips, PositiveSeparation, TerminalSectorAccess |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
 | EndpointUnitDiskAlternatingVertexList | definition | definition | closed | - | - | Preamble |
 | EndpointUnitDiskAlternatingVertexListArc | helper | proof | closed | - | Alternating vertex list gives a polygonal arc | EndpointUnitDiskAlternatingVertexList, PolygonalArc |
@@ -200,7 +200,7 @@
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
 | LocalSubdivisionWindowControl | helper | proof | closed | - | - | PolygonalPath |
 | NatSInfRangeAttained | helper | proof | closed | - | Attainment of the infimum of a nonempty natural range | Preamble |
-| NoAdjacentMinimalDrawing | lemma | proof | open | - | - | BigonReroute, BigonRerouteOrderedBetaTailData, CrossingNumber, CrossingNumberAttained, OrdinaryPolygonalDrawing, TerminalSectorAccess |
+| NoAdjacentMinimalDrawing | lemma | proof | open | - | - | BigonReroute, BigonRerouteOrderedBetaTailData, CrossingNumber, CrossingNumberAttained, OrdinaryPolygonalDrawing, PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow, PolygonalArcCollarControlRadiiExistsBelow, PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcEndpointIsolationExists, PolygonalArcSideStripAssembly, PolygonalSideStrips, PositiveSeparation, TerminalSectorAccess |
 | OneEdgeEndpointGermPositiveRayDistinct | helper | proof | closed | - | - | Preamble |
 | OneEdgeEndpointNonincidentFeatureSeparation | helper | proof | closed | - | - | PositiveSeparation |
 | OneEdgeEndpointRadiusRefinement | helper | proof | closed | - | - | Preamble |

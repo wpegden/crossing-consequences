@@ -3,6 +3,15 @@ import Tablet.BigonRerouteOrderedBetaTailData
 import Tablet.CrossingNumber
 import Tablet.CrossingNumberAttained
 import Tablet.OrdinaryPolygonalDrawing
+import Tablet.PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow
+import Tablet.PolygonalArcCollarControlRadiiExistsBelow
+import Tablet.PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones
+import Tablet.PolygonalArcCollarMiddleForbiddenMarginsExists
+import Tablet.PolygonalArcCollarMiddleSegmentDataExists
+import Tablet.PolygonalArcEndpointIsolationExists
+import Tablet.PolygonalArcSideStripAssembly
+import Tablet.PolygonalSideStrips
+import Tablet.PositiveSeparation
 import Tablet.TerminalSectorAccess
 
 open Classical

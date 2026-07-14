@@ -33,9 +33,48 @@ intersection of the two adjacent edges.  Its parameters are at most \(s\) and
 Choose the ordinary crossing disk \(\Delta_x\) at \(x\) before choosing
 \(y\).  Shrink it so that it contains no vertex, contains no crossing point
 other than \(x\), and meets the two edges \(e\) and \(f\) only in the two
-straight transverse crossing branches through \(x\).  We choose the side of
-the \(A\)-collar which, inside \(\Delta_x\), is adjacent to the quadrant
-bounded by the incoming \(A\)-branch and the outgoing \(f\)-branch.  Now choose
+straight transverse crossing branches through \(x\).
+
+We now make the collar data explicitly, retaining its endpoint pieces.  First
+use \(\noderef{PolygonalArcEndpointIsolationExists}\) and shrink the two
+endpoint-isolating radii inside the chosen endpoint disks.  Fix a positive
+collar scale and apply \(\noderef{PolygonalArcCollarControlRadiiExistsBelow}\),
+then \(\noderef{PolygonalArcCollarMiddleSegmentDataExists}\), and then
+\(\noderef{PolygonalArcCollarMiddleForbiddenMarginsExists}\).  Choose positive
+source and terminal cone apertures inside the two free angular sectors that
+will be used below, and apply
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\) to the
+same control radii, middle segments, and margins.  Thus all endpoint radius and
+cone bounds needed by
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\) hold
+for one fixed data package.  Choose the vertex-local pieces and local side data
+given by that node, and apply \(\noderef{PolygonalArcSideStripAssembly}\) to
+these same objects.  The assembly equations identify the global left and right
+strips with the unions containing the corresponding endpoint local pieces.
+
+Choose the global label \(\Sigma\) so that its terminal local side piece lies
+in the endpoint cone contained in the quadrant bounded by the incoming
+\(A\)-branch and the outgoing \(f\)-branch.  Call this terminal piece
+\(L_x\), and call the source local piece with the same left/right label
+\(L_u\).  The local-side-data fields say that both pieces are open and
+nonempty, and the endpoint-cone fields put \(L_x\) in the chosen free
+quadrant.  The assembly equality gives
+\[
+  L_u\subseteq\Sigma,\qquad L_x\subseteq\Sigma .
+\]
+For every sufficiently short positive parameter \(t\), the point at parameter
+\(t\) on the first germ of \(A\) lies in \(\overline{L_u}\), by the exported
+outgoing-germ closure field of the local side data.  These points tend to
+\(D(u)\).  Since \(L_u\subseteq\Sigma\) and \(\overline\Sigma\) is closed,
+it follows that
+\[
+  D(u)\in\overline\Sigma .
+\]
+Write \(\mathcal S\) for the assembled side-strip data.  This proves the
+source relation required by \(\noderef{BigonReroute}\) using only the
+exported local-piece and assembly fields.
+
+Now choose
 a point \(y\) on \(f\) immediately after \(x\), inside this disk and so close
 to \(x\) that the subarc \(B^+\) of \(\beta\) from \(x\) to \(y\) is contained
 in \(\Delta_x\) and contains no vertex and no crossing point of \(D\) except
@@ -57,11 +96,10 @@ drawing only at \(y\).  For example, take a sufficiently small triangular
 sector whose endpoint on the outgoing \(f\)-branch is \(y\), whose
 two-dimensional part lies in the free quadrant, and whose side adjacent to the
 incoming \(A\)-branch has \(x\) in its closure but does not include \(x\).
-The sector has points other than \(y\), all in the free quadrant.  The point
-\(y\) was chosen on the outgoing \(f\)-branch and \(B^+\subseteq\Delta_x\).
-The chosen side of the \(A\)-collar has its terminal wedge in the same free
-quadrant, adjacent to the incoming \(A\)-branch and to the side of \(Q_x\)
-whose closure contains \(x\).
+Choose it thin enough to be disjoint from the terminal endpoint cone containing
+\(L_x\).  The sector has points other than \(y\), all in the free quadrant.
+The point \(y\) was chosen on the outgoing \(f\)-branch and
+\(B^+\subseteq\Delta_x\).
 
 Define
 \[
@@ -132,62 +170,97 @@ except for the endpoint \(y\), which is not in either open segment and is not
 \(\omega\).  This proves the finite-point gate clause of
 \(\noderef{TerminalSectorAccess}\).
 
-Next fix a finite set \(Bad\).  Work in a still smaller triangular
-neighbourhood inside the same free quadrant, outside \(Q_x\), adjacent to the
-selected side of the \(A\)-collar and to the side of \(Q_x\) whose closure
-contains \(x\).  Since the old drawing meets this free quadrant only at
-\(y\in Q_x\), and since \(Bad\) is finite, choose a boundary point
+Next fix a finite set \(Bad\).  The terminal local side piece \(L_x\) is a
+nonempty open subset of \(\Sigma\), lies in the chosen endpoint cone, and is
+therefore contained in the free quadrant and disjoint from \(Q_x\) and the old
+drawing.  Choose an entry point \(\omega_{Bad}\in Q_x\), distinct from \(y\),
+on the side of \(Q_x\) facing \(L_x\).  As in the finite-point gate clause,
+choose it outside \(Bad\) and off every line through \(y\) and a point of
+\(Bad\).  Removing the finite set \(Bad\) from \(L_x\) leaves a nonempty open
+subset.  Remove also the finitely many lines through \(\omega_{Bad}\) and a
+point of \(Bad\), and choose \(h\) in what remains.  Put
 \[
-  g\in\Delta_x\setminus\bigl(Q_x\cup(A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)
+  v=\frac{\omega_{Bad}-h}{\|\omega_{Bad}-h\|}.
 \]
-on that small terminal interface, avoiding the finitely many bad points.
-Then choose an open triangular wedge \(U_{\rm term}\), contained in
-\(\Delta_x\setminus Q_x\), with vertex closure point \(g\), on the terminal
-side of the interface, and so small that it is disjoint from
+Openness and finite avoidance give a radius
+\(r>0\), smaller than \(\|\omega_{Bad}-h\|\), such that the closed ball
+\(\overline B(h,r)\) is contained in
 \[
-  (A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad .
+  L_x\cap\Delta_x\setminus
+    \bigl(Q_x\cup(A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr).
 \]
-Thus
+Let \(V_{\rm in}=B(h,r)\) and put \(g=h+rv\).  Then
+\(V_{\rm in}\) is open and convex,
+\(g\in\overline{V_{\rm in}}\setminus V_{\rm in}\), and
 \[
-  U_{\rm term}\subseteq\Delta_x,\qquad
-  U_{\rm term}\cap Q_x=\emptyset,\qquad
-  U_{\rm term}\cap
-    \bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)=\emptyset,
+  [h,g]\subseteq V_{\rm in}\cup\{g\},\qquad
+  (h,g)\subseteq V_{\rm in}.
+\]
+Use affine coordinates with longitudinal axis from \(g\) to
+\(\omega_{Bad}\) and a transverse normal coordinate.  For sufficiently small
+\(\varepsilon>0\), let \(U_{\rm term}\) be the open diamond described in
+these coordinates by
+\[
+  0<t<1,\qquad |s|<\varepsilon t,\qquad
+  |s|<\varepsilon(1-t).
+\]
+These are strict linear inequalities, so \(U_{\rm term}\) is open and convex.
+Its two longitudinal closure points are \(g\) and \(\omega_{Bad}\).  The
+terminal crossing disk and the side of \(Q_x\) facing \(L_x\) were chosen in
+one free quadrant; hence shrinking \(\varepsilon\) puts the diamond in
+\(\Delta_x\setminus Q_x\), except for the closure point
+\(\omega_{Bad}\in Q_x\), and makes it avoid the old set and \(Bad\).  The
+diamond lies strictly beyond the supporting tangent line to
+\(\overline B(h,r)\) at \(g\), and tapers to \(g\) on that line.  Consequently
+\[
+  g\in\overline{U_{\rm term}}\setminus U_{\rm term},\qquad
+  \overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\},
 \]
 \[
-  g\in\Delta_x,\qquad g\notin Q_x,\qquad
-  g\notin (A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad,
+  V_{\rm in}\cap U_{\rm term}=\emptyset,\qquad
+  [h,g]\cap(U_{\rm term}\cup\{g\})=\{g\}.
+\]
+Moreover, for every \(z\in U_{\rm term}\), its defining strict inequalities
+give
+\[
+  [z,\omega_{Bad})\subseteq U_{\rm term},\qquad
+  [z,\omega_{Bad}]\cap Q_x=\{\omega_{Bad}\}.
+\]
+This defines the terminal region and boundary gate assigned to \(Bad\) in the
+\(\noderef{TerminalSectorAccess}\) datum, and at the same time gives the
+incoming selected-strip sector required by \(\noderef{BigonReroute}\).
+
+Choose \(k\) in a small ball about \(h\) contained in \(V_{\rm in}\), off the
+line through \(h\) and \(g\).  Then \([k,h]\cap[h,g]=\{h\}\).  Since
+\(k\notin[h,g]\), positive separation of the point \(k\) from the compact
+segment \([h,g]\) gives a still smaller ball about \(k\), contained in
+\(V_{\rm in}\) and disjoint from \([h,g]\).  Choose \(\ell\) in this second
+ball but off the line through \(k\) and \(h\).  Convexity of the two balls
+gives \([\ell,k]\cup[k,h]\subseteq V_{\rm in}\subseteq\Sigma\),
+noncollinearity gives \([\ell,k]\cap[k,h]=\{k\}\), and the second ball gives
+\([\ell,k]\cap[h,g]=\emptyset\).  Let \(C_{\rm prev}\) be the one-segment
+polygonal arc from \(\ell\) to \(k\), and let \(P_{\rm in}\) be the
+one-segment polygonal arc from \(k\) to \(h\).  Then
+\[
+  |C_{\rm prev}|\subseteq\Sigma\cap V_{\rm in},\qquad
+  |P_{\rm in}|\subseteq\Sigma\cap V_{\rm in},\qquad
+\]
+\[
+  t(C_{\rm prev})=k=s(P_{\rm in}),\qquad
+  |C_{\rm prev}|\cap|P_{\rm in}|=\{k\},
 \]
 and
 \[
-  g\in\overline{U_{\rm term}},\qquad g\notin U_{\rm term}.
+  t(P_{\rm in})=h.
 \]
-This proves the terminal-region and boundary-gate clause of
-\(\noderef{TerminalSectorAccess}\).  The point \(g\) is not an incoming
-side-collar reachability witness.  It is only the terminal boundary gate; the
-later \(\noderef{EndpointSidePrefixConstruction}\) proof constructs the
-incoming side-collar slot ending at \(g\) as part of its own ordered corridor.
-
-The same terminal crossing disk verifies the separate local endpoint-sector
-compatibility required by \(\noderef{BigonReroute}\).  Beside
-\(U_{\rm term}\), on the incoming side of the selected \(A\)-collar, choose an
-open triangular sector \(V_{\rm in}\subseteq\Delta_x\setminus Q_x\) with
-vertex closure point \(g\), disjoint from \(U_{\rm term}\), and so small that
-it avoids
+The choices also give
 \[
-  (A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad .
+  |P_{\rm in}|\cap[h,g]=\{h\},\qquad
+  |C_{\rm prev}|\cap[h,g]=\emptyset .
 \]
-Choose a point \(h\in V_{\rm in}\), close to \(g\), avoiding the finite bad set
-and the old drawing.  This point is taken on the selected side-collar
-interface immediately before the terminal endpoint sector; in the later
-ordered side-prefix construction it is the target gate of the preceding
-side-collar event.  Since \(V_{\rm in}\) is a convex triangular sector with
-vertex \(g\), choose \(h\) so that the straight segment from \(h\) to \(g\) is
-contained in \(V_{\rm in}\cup\{g\}\) and its open part is contained in
-\(V_{\rm in}\).  The two sectors are chosen in the free quadrant on opposite
-sides of their common interface, so their open parts are disjoint, their
-closures meet only at \(g\), and this segment meets
-\(U_{\rm term}\cup\{g\}\) only at \(g\).  Thus
+The point \(k\) is now concretely the target of the preceding selected-collar
+event and the source of the approach arc, while \(h\) is the target of that
+approach and the source of the incoming segment ending at \(g\).  Thus
 \[
   h\in V_{\rm in},\qquad h\ne g,\qquad
   h\notin (A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad,
@@ -213,10 +286,11 @@ and
   \overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\},\qquad
   V_{\rm in}\cap U_{\rm term}=\emptyset .
 \]
-No terminal-access predecessor is chosen here.  This paragraph identifies the
-local incoming endpoint sector and the boundary gate \(h\) that the later
-ordered side-prefix construction reaches before using the explicit segment
-\([h,g]\) as its final incoming side-collar piece.
+The terminal-access datum itself supplies no predecessor.  The separate pair
+\(C_{\rm prev},P_{\rm in}\) just constructed is the consecutive
+selected-collar boundary package required by \(\noderef{BigonReroute}\);
+after it reaches \(k\) and then \(h\), the explicit segment \([h,g]\) is the
+final incoming side-collar piece.
 
 For the ordered terminal-step clause, keep the same finite set \(Bad\), and
 let \(U_{\rm term}\) and \(g\) be the data just assigned.  Now fix compact reserved sets
@@ -231,22 +305,21 @@ let \(U_{\rm term}\) and \(g\) be the data just assigned.  Now fix compact reser
   (U_{\rm term}\cup\{g\})\cap R_{\rm term}=\{g\},\qquad
   Q_x\cap R_{\rm term}=\emptyset .
 \]
-Choose a point \(z\in U_{\rm term}\) close enough to \(g\) that the straight
-segment \([g,z]\) has carrier in \(U_{\rm term}\cup\{g\}\) and relative
-interior in \(U_{\rm term}\).  Let \(C\) be the one-segment polygonal arc from
-\(g\) to \(z\).  The displayed reserved-set assumptions give
+Choose a point \(z\in U_{\rm term}\), off the line through \(g\) and
+\(\omega_{Bad}\), close enough to \(g\) that the straight segment \([g,z]\)
+has carrier in \(U_{\rm term}\cup\{g\}\) and relative interior in
+\(U_{\rm term}\).  Let \(C\) be the one-segment polygonal arc from \(g\) to
+\(z\).  The displayed reserved-set assumptions give
 \[
   |C|\cap R_{\rm fin}=\emptyset,\qquad
   |C|\cap R_{\rm term}=\{g\},\qquad
   C^\circ\cap\bigl((A\cup B\cup B^+\cup R_f\cup H_f)\cup Bad\bigr)
   =\emptyset .
 \]
-Next choose \(\omega\in Q_x\), \(\omega\ne y\), avoiding \(Bad\) and avoiding
-every line through \(y\) and a point of \(Bad\), and so close to the side of
-\(Q_x\) adjacent to \(U_{\rm term}\) that the segment
-\([z,\omega]\) lies in \(\Delta_x\), meets \(Q_x\) only at \(\omega\), and its
-half-open part from \(z\) up to \(\omega\) lies in \(U_{\rm term}\) and avoids
-the already chosen compact arc \(C\) except at \(z\).  Since
+Set \(\omega=\omega_{Bad}\).  The diamond construction gives
+\([z,\omega)\subseteq U_{\rm term}\) and
+\([z,\omega]\cap Q_x=\{\omega\}\).  The noncollinear choice of \(z\) gives
+\([g,z]\cap[z,\omega]=\{z\}\).  Since
 \(U_{\rm term}\cap R_{\rm term}=\emptyset\) follows from the displayed
 reserved-set equality, and since \(Q_x\cap R_{\rm term}=\emptyset\), this
 segment is disjoint from \(R_{\rm term}\).  It also avoids the old set and
