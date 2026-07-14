@@ -26,8 +26,6 @@
 | ArcCrossingSegmentParameterGapPiece | proof | Safe original gap between consecutive occurrence parameters | closed |
 | ArcCrossingTailSourcePrefixData | proof | Source-prefix avoidance data for the ordered tail | closed |
 | ArcCrossingTerminalSlitDiskData | proof | Terminal slit disk for a bypass tail | closed |
-| BigonCorridorChargeCardBound | proof | Injective charge bound for a bigon corridor | closed |
-| BigonCorridorSideCopy | proof | Finite-corridor side copy for a bigon | closed |
 | BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
 | BigonRerouteCrossingCountBound | proof | Finite crossing-count replacement bound | closed |
 | BigonRerouteOrderedBetaTailData | definition | - | closed |
@@ -91,43 +89,7 @@
 | EndpointRectangularGoodHeights | proof | Generic middle heights for rectangular wires | closed |
 | EndpointRectangularWireReplacement | proof | Two-segment wires in a rectangle | closed |
 | EndpointSidePrefixAttachment | definition | - | closed |
-| EndpointSidePrefixCoherentComponentsData | definition | - | closed |
-| EndpointSidePrefixCoherentComponentsDataExists | proof | Coherent endpoint side-prefix components | closed |
-| EndpointSidePrefixCoherentConstructionData | definition | - | closed |
-| EndpointSidePrefixCoherentConstructionDataExists | proof | Terminalized coherent endpoint components from constructive cells | open |
-| EndpointSidePrefixConstruction | proof | Endpoint side-prefix copy construction | open |
-| EndpointSidePrefixConstructiveMarkedEventCellsData | definition | - | closed |
-| EndpointSidePrefixConstructiveMarkedEventCellsDataExists | proof | Constructive marked endpoint event cells | open |
-| EndpointSidePrefixCorridorInputData | definition | - | closed |
-| EndpointSidePrefixEventKind | definition | - | closed |
-| EndpointSidePrefixFiniteCorridorCellData | definition | - | closed |
-| EndpointSidePrefixFiniteCorridorCellDataExists | proof | Finite ordered cells for the endpoint corridor | open |
-| EndpointSidePrefixMarkedCellControlsData | definition | - | closed |
-| EndpointSidePrefixMarkedCellControlsDataExists | proof | Marked cell controls for the endpoint corridor | closed |
-| EndpointSidePrefixMarkedEventCellsData | definition | - | closed |
-| EndpointSidePrefixMarkedEventCellsDataExists | proof | Marked endpoint side-collar event cells | closed |
-| EndpointSidePrefixNonBetaCrossingPiecesData | definition | - | closed |
-| EndpointSidePrefixNonBetaCrossingPiecesDataExists | proof | Fixed-gate non-\(R_\beta\) crossing pieces | open |
-| EndpointSidePrefixNonCrossingCellPieceData | definition | - | closed |
-| EndpointSidePrefixNonCrossingCellPieceDataExists | proof | Non-crossing pieces inside the marked cells | open |
-| EndpointSidePrefixOrderedCorridorData | definition | - | closed |
-| EndpointSidePrefixOrderedCorridorDataExists | proof | Existence of ordered endpoint side-prefix corridor data | closed |
-| EndpointSidePrefixOrderedCorridorDataFromComponents | proof | Assembling ordered corridor data from component records | closed |
-| EndpointSidePrefixPreterminalPieceData | definition | - | closed |
-| EndpointSidePrefixPreterminalPieceDataExists | proof | Preterminal prefix pieces from constructive cells | open |
-| EndpointSidePrefixRealizedPieceData | definition | - | closed |
-| EndpointSidePrefixRealizedPieceDataExists | proof | Realized ordered side-prefix pieces | closed |
-| EndpointSidePrefixSameBetaBlockData | definition | - | closed |
-| EndpointSidePrefixSameBetaBlockPiecesData | definition | - | closed |
-| EndpointSidePrefixSameBetaBlockPiecesDataExists | proof | Five-piece same-\(R_\beta\) bypass blocks | open |
-| EndpointSidePrefixShrunkMarkedCellData | definition | - | closed |
-| EndpointSidePrefixShrunkMarkedCellDataExists | proof | Shrunk marked cells for the endpoint corridor | open |
-| EndpointSidePrefixTerminalAssemblyData | definition | - | closed |
-| EndpointSidePrefixTerminalAssemblyDataExists | proof | Terminal reserved-set assembly for the side prefix | closed |
-| EndpointSidePrefixTerminalReservedSetData | definition | - | closed |
-| EndpointSidePrefixTerminalReservedSetDataExists | proof | Terminal reserved sets containing earlier cells | open |
-| EndpointSidePrefixTraversalScheduleData | definition | - | closed |
-| EndpointSidePrefixTraversalScheduleDataExists | proof | Traversal-ordered endpoint side-prefix schedule | closed |
+| EndpointSidePrefixConstruction | proof | Ordered endpoint side-prefix construction | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |
 | EndpointUnitDiskAlternatingVertexListArc | proof | Alternating vertex list gives a polygonal arc | closed |
@@ -574,4 +536,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 545/569 closed
+**Summary:** 516/531 closed
