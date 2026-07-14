@@ -1,13 +1,7 @@
 import Tablet.EndpointSidePrefixAttachment
-import Tablet.FinitePolygonalPerturbation
 import Tablet.FinitePolygonalSet
-import Tablet.IsolatedBranchComponentBypass
 import Tablet.PolygonalArc
-import Tablet.PolygonalArcCollar
 import Tablet.PolygonalSideStrips
-import Tablet.PolygonalPathToPolygonalArc
-import Tablet.PositiveSeparation
-import Tablet.TerminalSectorAccess
 
 open Classical
 noncomputable section
@@ -17,7 +11,12 @@ lemma EndpointSidePrefixConstruction
     (Aarc Barc BplusArc : PolygonalArc)
     (S : PolygonalSideStrips Aarc)
     (SelectedSide : Set (EuclideanSpace ℝ (Fin 2)))
-    (Rbeta H Bad StartSector DeltaX Qx : Set (EuclideanSpace ℝ (Fin 2)))
+    (Rbeta H Bad StartSector DeltaX Qx
+      TerminalSideRegion TerminalBridgeRegion :
+        Set (EuclideanSpace ℝ (Fin 2)))
+    (terminalGate terminalSideSource quadrantGate :
+      EuclideanSpace ℝ (Fin 2))
+    (eventRadius : EuclideanSpace ℝ (Fin 2) → ℝ)
     (K : FinitePolygonalSet)
     (XA : Finset (EuclideanSpace ℝ (Fin 2))) :
     K.carrier = H →
@@ -81,23 +80,42 @@ lemma EndpointSidePrefixConstruction
                                                             Aarc.vertices[j])) →
                                         (∀ p : EuclideanSpace ℝ (Fin 2),
                                           p ∈ XA →
+                                            0 < eventRadius p ∧
+                                            Convex ℝ
+                                              (SelectedSide ∩
+                                                Metric.ball p (eventRadius p)) ∧
                                             ∃ s :
                                               EuclideanSpace ℝ (Fin 2) ×
                                                 EuclideanSpace ℝ (Fin 2),
-                                              ∃ ρ : ℝ,
-                                                0 < ρ ∧
-                                                  s ∈ K.segments ∧
+                                                s ∈ K.segments ∧
                                                     p ∈ openSegment ℝ s.1 s.2 ∧
-                                                      Metric.ball p ρ ∩ H =
-                                                        Metric.ball p ρ ∩
+                                                      Metric.ball p (eventRadius p) ∩ H =
+                                                        Metric.ball p (eventRadius p) ∩
                                                           segment ℝ s.1 s.2 ∧
-                                                        Metric.ball p ρ ∩ Rbeta =
+                                                        Metric.ball p (eventRadius p) ∩ Rbeta =
                                                           (∅ :
                                                             Set
                                                               (EuclideanSpace ℝ
                                                                 (Fin 2)))) →
+                                          (∀ p q : EuclideanSpace ℝ (Fin 2),
+                                            p ∈ XA → q ∈ XA → p ≠ q →
+                                              Disjoint
+                                                (Metric.closedBall p (eventRadius p))
+                                                (Metric.closedBall q (eventRadius q))) →
+                                            SelectedSide ∩
+                                                (Barc.carrier ∪ BplusArc.carrier ∪
+                                                  Rbeta ∪ Bad) =
+                                              (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
+                                              SelectedSide ∩
+                                                  (closure TerminalSideRegion ∪
+                                                    closure TerminalBridgeRegion ∪ closure Qx) =
+                                                (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
+                                              SelectedSide ∩ H ⊆
+                                                ⋃ p ∈ (XA : Set (EuclideanSpace ℝ (Fin 2))),
+                                                  Metric.ball p (eventRadius p) →
                                           IsOpen StartSector →
                                             Convex ℝ StartSector →
+                                              StartSector ⊆ SelectedSide →
                                               Aarc.source ∈ closure StartSector →
                                                 Aarc.source ∉ StartSector →
                                                   StartSector ∩
@@ -111,6 +129,7 @@ lemma EndpointSidePrefixConstruction
                                                   BplusArc.carrier ⊆ DeltaX →
                                                     Qx ⊆ DeltaX →
                                                       Convex ℝ Qx →
+                                                        IsCompact (closure Qx) →
                                                         Aarc.target ∈ closure Qx →
                                                           (∃ q : EuclideanSpace ℝ (Fin 2),
                                                             q ∈ Qx ∧
@@ -126,17 +145,72 @@ lemma EndpointSidePrefixConstruction
                                                                 Set
                                                                   (EuclideanSpace ℝ
                                                                     (Fin 2))) →
-                                                                (T : TerminalSectorAccess
-                                                                  (Aarc.carrier ∪
-                                                                    Barc.carrier ∪
-                                                                      BplusArc.carrier ∪
-                                                                        Rbeta ∪ H)
-                                                                  DeltaX Qx
-                                                                  BplusArc.target) →
-                                                                  (∀ Bad' : Set (EuclideanSpace ℝ (Fin 2)),
-                                                                    Set.Finite Bad' →
-                                                                      ∃ h : EuclideanSpace ℝ (Fin 2),
-                                                                        ∃ Vin : Set (EuclideanSpace ℝ (Fin 2)),
+                                                                IsOpen TerminalSideRegion →
+                                                                  Convex ℝ TerminalSideRegion →
+                                                                    IsCompact (closure TerminalSideRegion) →
+                                                                      TerminalSideRegion ⊆ DeltaX →
+                                                                        (TerminalSideRegion ∪
+                                                                            ({terminalGate, terminalSideSource} :
+                                                                              Set (EuclideanSpace ℝ (Fin 2)))) ∩
+                                                                            ((Aarc.carrier ∪ Barc.carrier ∪
+                                                                                BplusArc.carrier ∪ Rbeta ∪ H) ∪ Bad) =
+                                                                          (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
+                                                                          terminalGate ∈ DeltaX →
+                                                                            terminalGate ∈ closure TerminalSideRegion →
+                                                                              terminalGate ∉ TerminalSideRegion →
+                                                                                terminalGate ∉ Qx →
+                                                                                  terminalSideSource ∈ closure TerminalSideRegion →
+                                                                                    terminalSideSource ∈ DeltaX →
+                                                                                      terminalSideSource ∉ TerminalSideRegion →
+                                                                                      terminalGate ≠ terminalSideSource →
+                                                                                      segment ℝ terminalGate terminalSideSource ⊆
+                                                                                        TerminalSideRegion ∪
+                                                                                          ({terminalGate, terminalSideSource} :
+                                                                                            Set (EuclideanSpace ℝ (Fin 2))) →
+                                                                                        openSegment ℝ terminalGate terminalSideSource ⊆
+                                                                                          TerminalSideRegion →
+                                                                                          IsOpen TerminalBridgeRegion →
+                                                                                            Convex ℝ TerminalBridgeRegion →
+                                                                                              IsCompact (closure TerminalBridgeRegion) →
+                                                                                                TerminalBridgeRegion ⊆ DeltaX →
+                                                                                                  (TerminalBridgeRegion ∪
+                                                                                                      ({terminalSideSource, quadrantGate} :
+                                                                                                        Set (EuclideanSpace ℝ (Fin 2)))) ∩
+                                                                                                      ((Aarc.carrier ∪ Barc.carrier ∪
+                                                                                                          BplusArc.carrier ∪ Rbeta ∪ H) ∪ Bad) =
+                                                                                                    (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
+                                                                                                    terminalSideSource ∈ closure TerminalBridgeRegion →
+                                                                                                      terminalSideSource ∉ TerminalBridgeRegion →
+                                                                                                        quadrantGate ∈ closure TerminalBridgeRegion →
+                                                                                                          quadrantGate ∉ TerminalBridgeRegion →
+                                                                                                            terminalSideSource ≠ quadrantGate →
+                                                                                                              segment ℝ terminalSideSource quadrantGate ⊆
+                                                                                                                TerminalBridgeRegion ∪
+                                                                                                                  ({terminalSideSource, quadrantGate} :
+                                                                                                                    Set (EuclideanSpace ℝ (Fin 2))) →
+                                                                                                                openSegment ℝ terminalSideSource quadrantGate ⊆
+                                                                                                                  TerminalBridgeRegion →
+                                                                                                                  quadrantGate ∈ Qx →
+                                                                                                                    quadrantGate ≠ BplusArc.target →
+                                                                                                                      segment ℝ terminalSideSource quadrantGate ∩ Qx =
+                                                                                                                        ({quadrantGate} :
+                                                                                                                          Set (EuclideanSpace ℝ (Fin 2))) →
+                                                                                                                        closure TerminalSideRegion ∩
+                                                                                                                            closure TerminalBridgeRegion =
+                                                                                                                          ({terminalSideSource} :
+                                                                                                                            Set (EuclideanSpace ℝ (Fin 2))) →
+                                                                                                                          closure TerminalSideRegion ∩ closure Qx =
+                                                                                                                            (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
+                                                                                                                            closure TerminalBridgeRegion ∩ closure Qx =
+                                                                                                                              ({quadrantGate} :
+                                                                                                                                Set (EuclideanSpace ℝ (Fin 2))) →
+                                                                                                                              segment ℝ quadrantGate BplusArc.target ⊆ Qx →
+                                                                                                                                openSegment ℝ quadrantGate BplusArc.target ∩
+                                                                                                                                    ((Aarc.carrier ∪ Barc.carrier ∪
+                                                                                                                                        BplusArc.carrier ∪ Rbeta ∪ H) ∪ Bad) =
+                                                                                                                                  (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
+                                                                  (∃ h : EuclideanSpace ℝ (Fin 2),
+                                                                      ∃ Vin : Set (EuclideanSpace ℝ (Fin 2)),
                                                                           ∃ predecessor : PolygonalArc,
                                                                             ∃ approach : PolygonalArc,
                                                                               ∃ lastGate : EuclideanSpace ℝ (Fin 2),
@@ -149,21 +223,25 @@ lemma EndpointSidePrefixConstruction
                                                                                       Set (EuclideanSpace ℝ (Fin 2))) ∧
                                                                                     approach.target = h ∧
                                                                                       approach.carrier ∩
-                                                                                          segment ℝ h (T.terminalGate Bad') =
+                                                                                          segment ℝ h terminalGate =
                                                                                         ({h} :
                                                                                           Set (EuclideanSpace ℝ (Fin 2))) ∧
                                                                                         Disjoint predecessor.carrier
                                                                                           (segment ℝ h
-                                                                                            (T.terminalGate Bad')) ∧
+                                                                                            terminalGate) ∧
                                                                           IsOpen Vin ∧
                                                                             Convex ℝ Vin ∧
                                                                               h ∈ Vin ∧
-                                                                                h ≠ T.terminalGate Bad' ∧
+                                                                                h ≠ terminalGate ∧
                                                                                   h ∉
                                                                                       (Aarc.carrier ∪
                                                                                         Barc.carrier ∪
                                                                                           BplusArc.carrier ∪
-                                                                                            Rbeta ∪ H ∪ Bad') ∧
+                                                                                            Rbeta ∪ H ∪ Bad) ∧
+                                                                                    Vin ⊆ SelectedSide ∧
+                                                                                      Aarc.target ∈ closure Vin ∧
+                                                                                        (∃ ε : ℝ, 0 < ε ∧
+                                                                                          SelectedSide ∩ Metric.ball Aarc.target ε ⊆ Vin) ∧
                                                                                     Vin ⊆ DeltaX ∧
                                                                                       Vin ∩ Qx =
                                                                                         (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
@@ -172,38 +250,44 @@ lemma EndpointSidePrefixConstruction
                                                                                                   Barc.carrier ∪
                                                                                                     BplusArc.carrier ∪
                                                                                                       Rbeta ∪ H) ∪
-                                                                                              Bad') =
+                                                                                              Bad) =
                                                                                           (∅ :
                                                                                             Set
                                                                                               (EuclideanSpace ℝ
                                                                                                 (Fin 2))) ∧
-                                                                                          T.terminalGate Bad' ∈ closure Vin ∧
-                                                                                            T.terminalGate Bad' ∉ Vin ∧
-                                                                                              segment ℝ h (T.terminalGate Bad') ⊆
+                                                                                          terminalGate ∈ closure Vin ∧
+                                                                                            terminalGate ∉ Vin ∧
+                                                                                              segment ℝ h terminalGate ⊆
                                                                                                 Vin ∪
-                                                                                                  ({T.terminalGate Bad'} :
+                                                                                                  ({terminalGate} :
                                                                                                     Set
                                                                                                       (EuclideanSpace ℝ
                                                                                                         (Fin 2))) ∧
-                                                                                                openSegment ℝ h (T.terminalGate Bad') ⊆
+                                                                                                openSegment ℝ h terminalGate ⊆
                                                                                                   Vin ∧
-                                                                                                  segment ℝ h (T.terminalGate Bad') ∩
-                                                                                                      (T.terminalRegion Bad' ∪
-                                                                                                        ({T.terminalGate Bad'} :
+                                                                                                  segment ℝ h terminalGate ∩
+                                                                                                      (TerminalSideRegion ∪
+                                                                                                        ({terminalGate} :
                                                                                                           Set
                                                                                                             (EuclideanSpace ℝ
                                                                                                               (Fin 2)))) =
-                                                                                                    ({T.terminalGate Bad'} :
+                                                                                                    ({terminalGate} :
                                                                                                       Set
                                                                                                         (EuclideanSpace ℝ
                                                                                                           (Fin 2))) ∧
                                                                                                     closure Vin ∩
-                                                                                                        closure (T.terminalRegion Bad') =
-                                                                                                      ({T.terminalGate Bad'} :
+                                                                                                        closure TerminalSideRegion =
+                                                                                                      ({terminalGate} :
                                                                                                         Set
                                                                                                           (EuclideanSpace ℝ
                                                                                                             (Fin 2))) ∧
-                                                                                                      Vin ∩ T.terminalRegion Bad' =
+                                                                                                      closure Vin ∩
+                                                                                                          closure TerminalBridgeRegion =
+                                                                                                        (∅ :
+                                                                                                          Set
+                                                                                                            (EuclideanSpace ℝ
+                                                                                                              (Fin 2))) ∧
+                                                                                                      Vin ∩ TerminalSideRegion =
                                                                                                         (∅ :
                                                                                                           Set
                                                                                                             (EuclideanSpace ℝ
@@ -243,7 +327,7 @@ lemma EndpointSidePrefixConstruction
                                                                                         (E.prefixPiece (E.r - 2)).target = h ∧
                                                                                           (E.prefixPiece (E.r - 1)).source = h ∧
                                                                                             (E.prefixPiece (E.r - 1)).target =
-                                                                                                T.terminalGate Bad ∧
+                                                                                                terminalGate ∧
                                                                                               (E.prefixPiece (E.r - 2)).carrier ∩
                                                                                                   (E.prefixPiece (E.r - 1)).carrier =
                                                                                                 ({h} :
@@ -251,16 +335,22 @@ lemma EndpointSidePrefixConstruction
                                                                                                     (EuclideanSpace ℝ (Fin 2))) ∧
                                                                                                 (E.prefixPiece (E.r - 1)).carrier =
                                                                                                   segment ℝ h
-                                                                                                    (T.terminalGate Bad) ∧
+                                                                                                    terminalGate ∧
                                                                                                   Disjoint
                                                                                                     (E.prefixPiece (E.r - 3)).carrier
                                                                                                     (E.prefixPiece (E.r - 1)).carrier ∧
                                                                                                   (E.prefixPiece E.r).source =
-                                                                                                      T.terminalGate Bad ∧
+                                                                                                      terminalGate ∧
                                                                                                     (E.prefixPiece (E.r - 1)).carrier ∩
                                                                                                         (E.prefixPiece E.r).carrier =
-                                                                                                      ({T.terminalGate Bad} :
+                                                                                                      ({terminalGate} :
                                                                                                         Set
-                                                                                                          (EuclideanSpace ℝ (Fin 2))) := by
+                                                                                                          (EuclideanSpace ℝ (Fin 2))) ∧
+                                                                                                      (E.prefixPiece E.r).carrier =
+                                                                                                        segment ℝ terminalGate terminalSideSource ∧
+                                                                                                        E.terminalSide.carrier =
+                                                                                                          segment ℝ terminalSideSource quadrantGate ∧
+                                                                                                          E.terminalConnector.carrier =
+                                                                                                            segment ℝ quadrantGate BplusArc.target := by
 -- BODY
   sorry

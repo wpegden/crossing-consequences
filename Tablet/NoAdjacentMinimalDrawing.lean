@@ -1,4 +1,4 @@
-import Tablet.AdjacentCrossingTailFreeReduction
+import Tablet.AdjacentEdgeTailFreeReroute
 import Tablet.CrossingNumber
 import Tablet.CrossingNumberAttained
 
@@ -14,6 +14,12 @@ lemma NoAdjacentMinimalDrawing {V : Type*} [Fintype V] (G : SimpleGraph V)
   obtain ⟨D, hDmin, hminimal⟩ := CrossingNumberAttained G
   refine ⟨D, hDmin, ?_⟩
   by_contra hadj
-  obtain ⟨D', hdecrease⟩ := AdjacentCrossingTailFreeReduction G D hadj
+  rw [D.adjacentEdgeCrossingCount_eq] at hadj
+  obtain ⟨x, hx⟩ := Finset.card_ne_zero.mp hadj
+  rw [Finset.mem_filter] at hx
+  rcases hx with ⟨hxCross, alpha, beta, hab, ⟨u, hua, hub⟩, hxa, hxb⟩
+  obtain ⟨D', hdecrease⟩ :=
+    AdjacentEdgeTailFreeReroute G D alpha beta u hab hua hub
+      ⟨x, hxCross, hxa, hxb⟩
   have hlower := hminimal D'
   omega

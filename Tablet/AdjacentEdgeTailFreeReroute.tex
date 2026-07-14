@@ -1,4 +1,4 @@
-\begin{lemma}[Tail-free reduction for a crossed adjacent pair]
+\begin{lemma}[The tail-free strict-reduction primitive]
 Let \(D\) be an ordinary polygonal drawing of a finite simple graph \(G\).
 Let \(\alpha\ne\beta\) be edges incident with the same vertex \(u\), and
 suppose that their relative interiors meet.  Then there is an ordinary
@@ -108,26 +108,128 @@ Thus either \(a_\alpha\le b_\alpha\) or
 \(b_\beta\le a_\beta\).
 
 In the first case, use the candidate at \(x_\alpha\).  Choose the short
-outgoing subarc, clean crossing disk, initial empty angular sector, selected
-side strip, finite polygonal presentation of the remaining drawing, and
-terminal quadrant exactly as in the construction underlying
-\(\noderef{BigonReroute}\).  The firstness argument above supplies its
-copied-prefix/retained-tail disjointness.  The preliminary disk replacements
-put every contact in open elementary segments; shrinking pairwise disjoint
-control disks around those finitely many contacts supplies the non-tail clean
-disk models.  That theorem yields an ordinary drawing \(D'\)
+outgoing subarc beyond \(x_\alpha\) and a clean closed disk
+\(\Delta_{x_\alpha}\) in which the two participating elementary segments are
+straight transverse diameters and no other old edge portion appears.  The
+firstness argument supplies copied-prefix/retained-tail disjointness.  The
+preliminary disk replacements put every remaining contact in open elementary
+segments; shrinking pairwise disjoint control disks around those contacts
+supplies the non-tail clean disk models.  In the explicit signed-rectangle
+collar construction below, shrink each control disk once more so that its
+intersection with the chosen strip is the convex side rectangle cut out by
+the local straight branch.  The closed disks remain pairwise disjoint.
+
+Construct the collar with its source sector as one coherent object.  List the
+segments and bends of the copied prefix.  Choose disjoint vertex disks and
+thin middle rectangles by finite compact separation, and in each disk join
+the same signed half-rectangles by the corresponding bend sector.  At
+\(D(u)\), the finitely many incident straight germs have distinct directions;
+choose the taper for the selected sign inside the empty angular sector
+adjacent to the copied germ.  A smaller open convex triangle \(U_0\) in that
+taper has \(D(u)\) as an omitted closure point and avoids the remaining
+drawing and the finite bad set.  The union of the signed half-rectangles,
+bend sectors, and this endpoint taper is open, connected, disjoint from the
+copied arc, and is one component of the collar with the open arc removed.
+The opposite signed union is the other component.  Thus these unions satisfy
+the fields of the side-strip data constructed in
+\(\noderef{PolygonalArcCollar}\), and, crucially,
+\[
+  U_0\subseteq\Sigma.
+\]
+This supplies the initial-sector compatibility required by
+\(\noderef{BigonReroute}\), rather than choosing an unrelated sector with the
+same boundary point.
+
+Choose all middle rectangles and bend sectors thin enough, after deleting the
+pairwise disjoint event disks, to avoid the compact old portions disjoint from
+the copied prefix, the retained tail, and the finite bad set, outside a small
+terminal taper reserved at \(x_\alpha\).  Positive separation applies to these
+finitely many compact pieces.
+Inside an event disk the only remaining old portion is its unique transverse
+segment, while outside the event disks the selected strip is disjoint from
+the remaining drawing.  Consequently the constructed strip satisfies the
+global avoidance and event-ball coverage hypotheses of
+\(\noderef{BigonReroute}\), including convexity of every event-ball slice.
+
+It remains to construct, rather than assume, the fixed terminal geometry
+required by \(\noderef{BigonReroute}\).  In affine coordinates on
+\(\Delta_{x_\alpha}\), take the copied \(A_\alpha\)-branch as the horizontal
+diameter and the outgoing \(\beta\)-branch as the positive vertical diameter.
+Choose the collar side that enters one of the two intervening open quadrants.
+Inside that quadrant choose, in order, three sufficiently small polygonal
+cells: an incoming open triangle \(V_{\rm in}\) contained in the terminal
+taper of \(\Sigma\), an open terminal-side
+triangle \(U_{\rm term}\), and an open bridge triangle \(W_{\rm term}\).
+Choose \(V_{\rm in}\) so that \(x_\alpha\) lies in its closure and, for some
+small \(\varepsilon>0\), every point of \(\Sigma\) within \(\varepsilon\) of
+\(x_\alpha\) belongs to \(V_{\rm in}\).  Choose the cells with pairwise
+disjoint interiors, with consecutive closures
+meeting respectively in single gates \(g\) and \(z\).  Choose the last bridge
+gate \(\omega\) on the boundary of a bounded convex triangular carrier
+\(Q_x\), with compact closure and the crossing vertex omitted, running to the
+selected point \(y\) on the outgoing
+\(\beta\)-diameter.  Because the open quadrant contains no old branch, the
+cells may be shrunk so their closures avoid the entire old set and the finite
+bad set, except that \(Q_x\) ends at \(y\).  Straight segments through the
+successive gates then satisfy
+\[
+ [h,g]\subseteq V_{\rm in}\cup\{g\},\quad
+ [g,z]\subseteq U_{\rm term}\cup\{g,z\},\quad
+ [z,\omega]\subseteq W_{\rm term}\cup\{z,\omega\},\quad
+ [\omega,y]\subseteq Q_x,
+\]
+with each open segment in its named free cell and with exactly the one-point
+closure intersections stated in \(\noderef{BigonReroute}\).
+
+Make the terminal taper of \(\Sigma\) narrow enough that it is contained in
+\(V_{\rm in}\) near \(x_\alpha\), while the closures of
+\(U_{\rm term},W_{\rm term},Q_x\) lie on the other side of its final boundary
+gates.  Compact separation from the already fixed middle collar then gives
+\[
+ \Sigma\cap
+  (\overline{U_{\rm term}}\cup\overline{W_{\rm term}}\cup
+    \overline{Q_x})=\emptyset.
+\]
+Together with the event-disk construction above, this verifies all three
+global selected-strip hypotheses before the application of
+\(\noderef{BigonReroute}\).
+
+The selected collar strip itself supplies the preceding collar arc and its
+short approach to \(h\): stop the ordered side copy before
+\(\Delta_{x_\alpha}\), take its last collar piece as \(C_{\rm prev}\), and
+take a short continuation inside the same selected strip as
+\(P_{\rm in}\).  Shrinking \(V_{\rm in}\) about those final two pieces gives
+their one-point contact at the last preterminal gate and separates both from
+\([h,g]\) except at \(h\).  Thus all terminal data passed to
+\(\noderef{BigonReroute}\) come from this one clean two-diameter disk; no
+universal terminal-access or arbitrary-compact avoidance package is used.
+For this candidate the copied-side set \(X_A\) in
+\(\noderef{BigonReroute}\) has exactly \(a_\alpha\) points: the
+\(\alpha\)-prefix has no self-contact, no contact with the retained
+\(\beta\)-tail by firstness, and no non-\(u\) vertex in its relative
+interior.  Let \(\widehat b_\alpha\) be the theorem's full replaced-side
+count.  It contains every third-edge contact counted by \(b_\alpha\), and may
+also contain further contacts of the removed \(\beta\)-prefix with the
+retained \(\alpha\)-tail.  Hence
+\[
+  b_\alpha\le\widehat b_\alpha.
+\]
+The theorem yields an ordinary drawing \(D'\)
 with
 \[
- |D'.\operatorname{crossingSet}|+b_\alpha+1
+ |D'.\operatorname{crossingSet}|+\widehat b_\alpha+1
    \le |D.\operatorname{crossingSet}|+a_\alpha.
 \]
-Since \(a_\alpha\le b_\alpha\), cancellation in the natural numbers gives
+Since \(a_\alpha\le b_\alpha\le\widehat b_\alpha\), cancellation in the
+natural numbers gives
 \(|D'.\operatorname{crossingSet}|<|D.\operatorname{crossingSet}|\).
 In the second case interchange \(\alpha\) and \(\beta\), use the candidate
-at \(x_\beta\), and obtain
+at \(x_\beta\), and let \(\widehat a_\beta\) be the full replaced-side
+count, so \(a_\beta\le\widehat a_\beta\).  The symmetric reroute gives
 \[
- |D'.\operatorname{crossingSet}|+a_\beta+1
+ |D'.\operatorname{crossingSet}|+\widehat a_\beta+1
    \le |D.\operatorname{crossingSet}|+b_\beta;
 \]
-the inequality \(b_\beta\le a_\beta\) gives the same strict decrease.
+the inequalities \(b_\beta\le a_\beta\le\widehat a_\beta\) give the same
+strict decrease.
 \end{proof}

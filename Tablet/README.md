@@ -4,8 +4,7 @@
 
 | Name | Kind | Title | Status |
 |------|------|-------|--------|
-| AdjacentCrossingTailFreeReduction | proof | Extracting a crossed adjacent pair | closed |
-| AdjacentEdgeTailFreeReroute | proof | Tail-free reduction for a crossed adjacent pair | open |
+| AdjacentEdgeTailFreeReroute | proof | The tail-free strict-reduction primitive | open |
 | AffineInterpolationInteriorZeroParity | proof | - | closed |
 | ArcCrossingAttachmentClearance | proof | Attachment clearance for finitely many pendant-arc crossings | closed |
 | ArcCrossingBypassRegionData | proof | Connected bypass region and occurrence cuts for a pendant arc | closed |
@@ -28,7 +27,7 @@
 | ArcCrossingSegmentParameterGapPiece | proof | Safe original gap between consecutive occurrence parameters | closed |
 | ArcCrossingTailSourcePrefixData | proof | Source-prefix avoidance data for the ordered tail | closed |
 | ArcCrossingTerminalSlitDiskData | proof | Terminal slit disk for a bypass tail | closed |
-| BigonReroute | proof | Rerouting one side of a polygonal bigon | open |
+| BigonReroute | proof | Tail-free rerouting of one side of a polygonal bigon | open |
 | BigonRerouteCrossingCountBound | proof | Finite crossing-count replacement bound | closed |
 | BigonRerouteOrderedBetaTailData | definition | - | closed |
 | BigonRerouteSpliceCount | proof | Splicing a copied prefix to an ordered beta tail | closed |
@@ -91,7 +90,7 @@
 | EndpointRectangularGoodHeights | proof | Generic middle heights for rectangular wires | closed |
 | EndpointRectangularWireReplacement | proof | Two-segment wires in a rectangle | closed |
 | EndpointSidePrefixAttachment | definition | - | closed |
-| EndpointSidePrefixConstruction | proof | Ordered endpoint side-prefix construction | open |
+| EndpointSidePrefixConstruction | proof | Tail-free side-prefix corridor with fixed terminal geometry | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |
 | EndpointUnitDiskAlternatingVertexListArc | proof | Alternating vertex list gives a polygonal arc | closed |
@@ -184,14 +183,12 @@
 | FiniteStraightLineComplexCarrierCompact | proof | - | closed |
 | FiniteStraightLineComplexComplementComponents | proof | - | closed |
 | FiniteStraightLineComplexOneEdgeComplementComponents | proof | - | closed |
-| FiniteWalkCycleErasure | proof | Cycle erasure for a finite graph walk | closed |
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
 | GeometricArcDrawing | definition | - | closed |
 | GeometricArcDrawingEdgeParametrization | proof | Uniform edge parametrization | closed |
 | InducedSubdrawingBridge | proof | Induced vertex subdrawings | closed |
 | IsAffineLine | definition | - | closed |
-| IsolatedBranchComponentBypass | proof | Same-component isolated-branch bypass | closed |
 | JordanComponentFrontiers | proof | - | open |
 | JordanExteriorLocalSideUnbounded | proof | - | open |
 | JordanGenericRayReachesLocalSide | proof | - | open |
@@ -389,20 +386,7 @@
 | PolygonalPathMultiplicityCyclicPresentation | proof | - | closed |
 | PolygonalPathOrderedFirstHitPrefix | proof | - | closed |
 | PolygonalPathOriginalSegmentGap | proof | Safe gap subpath on an original segment | closed |
-| PolygonalPathPairwiseCutVertexSetExists | proof | Finite pairwise cut vertices for a polygonal path | closed |
-| PolygonalPathRawStraightLineComplex | definition | - | closed |
-| PolygonalPathRawStraightLineComplexExists | proof | Raw refinement of a polygonal path | closed |
-| PolygonalPathRetainedElementaryEdgeNoCutOpen | proof | Retained elementary edges have no cut vertex in their interiors | closed |
-| PolygonalPathRetainedElementaryEdges | definition | - | closed |
-| PolygonalPathRetainedElementaryEdgesDistinctMeetAtCommonEndpoints | proof | - | closed |
-| PolygonalPathRetainedElementaryEdgesExists | proof | Retained elementary edge representatives | closed |
-| PolygonalPathRetainedElementaryRawWalkExists | proof | Raw walk through retained elementary edges | closed |
 | PolygonalPathSegment | proof | - | closed |
-| PolygonalPathSegmentSubdivisionDataExists | proof | One-segment subdivision by cut vertices | closed |
-| PolygonalPathStraightLineComplex | definition | Straight-line complex carried by a polygonal path | closed |
-| PolygonalPathStraightLineComplexOfRaw | proof | Cycle erasure packages a raw refinement | closed |
-| PolygonalPathStraightLineComplexToArc | proof | A normalized path complex realizes a polygonal arc | closed |
-| PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | closed |
 | PolygonalReplacementBoundaryPointData | definition | - | closed |
 | PolygonalReplacementBoundaryPointDataExists | proof | Finite control-boundary points on the original arcs | closed |
 | PolygonalReplacementBoundaryPointParametersExist | proof | Boundary points have unique owner-edge parameters | closed |
@@ -499,7 +483,6 @@
 | StraightSegmentPolygonalArc | proof | A nondegenerate segment is a polygonal arc | closed |
 | SumFaceDegrees | proof | - | closed |
 | SzemerediTrotter | proof | - | open |
-| TerminalSectorAccess | definition | - | closed |
 | ThreeCoordinateInsideToOutsideSideCountOdd | proof | - | closed |
 | ThreeCoordinateOutsideToOutsideSideCountEven | proof | - | closed |
 | ThreeCoordinateSideEventNonconstantOfFinite | proof | - | closed |
@@ -539,4 +522,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 519/534 closed
+**Summary:** 502/517 closed

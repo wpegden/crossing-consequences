@@ -1,418 +1,291 @@
-\begin{lemma}[Rerouting one side of a polygonal bigon]
-Let \(G\) be a finite simple graph with finite edge set, and let \(D\) be an
-ordinary polygonal drawing of \(G\), in the sense of
-\(\noderef{OrdinaryPolygonalDrawing}\).  Write \(D(v)\) for the placement of a
-vertex \(v\), write \(|\gamma_D(e)|\) for the carrier of the edge arc assigned
-to an edge \(e\), and write \(\gamma_D(e)^\circ\) for its relative interior.
-Let \(\alpha\) and \(\beta\) be distinct edges of \(G\), let \(u\) be a vertex
-incident to both \(\alpha\) and \(\beta\), let \(x,y\in\mathbb R^2\), let
+\begin{lemma}[Tail-free rerouting of one side of a polygonal bigon]
+Let \(D\) be an ordinary polygonal drawing of a finite simple graph \(G\).
+Let distinct edges \(\alpha,\beta\) be incident with \(u\), and let
+\(x\in\gamma_D(\alpha)^\circ\cap\gamma_D(\beta)^\circ\) be a crossing.
+Choose \(y\in\gamma_D(\beta)^\circ\), \(y\ne x\).  Let
 \[
-  A,\ B,\ B^+,\ R_\beta,\ H,\ \Delta_x,\ Q_x\subseteq \mathbb R^2,
+ A,B,B^+,R_\beta,H,Z,\Delta_x,Q_x,U_{\rm term},W_{\rm term}
+   \subseteq\mathbb R^2
 \]
-and let \(X_A\) and \(X_B\) be finite sets of points.  Assume the following.
-\begin{enumerate}[label=\textup{(H\arabic*)}]
-  \item \(x\) is a crossing point of \(D\), with
-    \(x\in \gamma_D(\alpha)^\circ\cap\gamma_D(\beta)^\circ\), and
-    \(y\in\gamma_D(\beta)^\circ\) with \(y\neq x\).
-  \item \(A\subseteq |\gamma_D(\alpha)|\), \(B\subseteq|\gamma_D(\beta)|\),
-    and \(B^+\subseteq|\gamma_D(\beta)|\).  The set \(R_\beta\) is exactly
-    the remaining old part of the \(\beta\)-edge after the subarc
-    \(B\cup B^+\) has been removed but the gluing endpoint \(y\) has been
-    retained:
-    \[
-      R_\beta
-        =|\gamma_D(\beta)|
-          \setminus\bigl((B\cup B^+)\setminus\{y\}\bigr).
-    \]
-    The remaining drawing set \(H\) is defined edge by edge:
-    \[
-      \begin{aligned}
-      H={}&
-      \Bigl(|\gamma_D(\alpha)|
-          \setminus (A\setminus\{D(u),x\})\Bigr) \\
-      &{}\cup
-      \Bigl(|\gamma_D(\beta)|
-          \setminus\bigl((B\setminus\{D(u),x\})
-                    \cup (B^+\setminus\{x,y\})\bigr)\Bigr) \\
-      &{}\cup
-      \bigcup_{\substack{e\in E(G)\\ e\ne\alpha,\ e\ne\beta}}
-          |\gamma_D(e)|
-      \;\cup\; \{D(v):v\neq u\}.
-    \end{aligned}
-    \]
-    Thus only the indicated portions of their own edge arcs are removed; a
-    point lying on another edge portion is not deleted merely because it also
-    lies on \(A\), \(B\), or \(B^+\).  The unreplaced \(\beta\)-tail is not
-    only this set \(R_\beta\): it is supplied with ordered tail data in the
-    sense of \(\noderef{BigonRerouteOrderedBetaTailData}\).  Thus there is a
-    polygonal arc \(\tau\) from \(y\) to the old endpoint of the
-    \(\beta\)-edge different from \(u\), with carrier \(R_\beta\), with
-    relative interior contained in the old \(\beta\)-relative interior,
-    meeting \(B\cup B^+\) only at \(y\), and compatible with the old
-    orientation of the \(\beta\)-arc.
-  \item A specific polygonal arc \(A_0\), in the sense of
-    \(\noderef{PolygonalArc}\), is supplied from \(D(u)\) to \(x\), with
-    carrier \(A\).  Side-strip data \(\mathcal S\) for \(A_0\), in the sense of
-    \(\noderef{PolygonalSideStrips}\), and a selected strip \(\Sigma\), equal
-    to either the left or the right strip of \(\mathcal S\), are also supplied.
-    The copied prefix is disjoint from the retained tail:
-    \[
-      A\cap R_\beta=\varnothing.
-    \]
-    The selected strip is identified at the source by
-    \(D(u)\in\overline{\Sigma}\).
-    The sets \(B\) and \(B^+\) are carriers of polygonal arcs, respectively
-    from \(D(u)\) to \(x\) and from \(x\) to \(y\).  Moreover
-    \(D(u),x\in A\), \(D(u),x\in B\), and \(x,y\in B^+\).
-  \item \(A\cap B=\{D(u),x\}\);
-    \(B\cap B^+=\{x\}\);
-    \(B^+\setminus\{x\}\subseteq\gamma_D(\beta)^\circ\);
-    every crossing point of \(D\) that lies on \(B^+\) is equal to \(x\); and
-    no vertex image \(D(v)\) lies on \(B^+\).
-  \item The set \(H\) is represented by a finite polygonal set in the sense of
-    \(\noderef{FinitePolygonalSet}\).  In addition, the \(A\)-arc and one such
-    finite polygonal presentation of \(H\) are supplied with the clean contact
-    witnesses needed for the endpoint side-prefix construction: for every
-    \(p\in X_A\), the point \(p\) lies in an open elementary segment of the
-    chosen \(A\)-arc, is not a listed point of the chosen finite polygonal set,
-    lies in a unique listed segment of that set, and the two supporting
-    directions are not parallel.  The chosen arc here is the same \(A_0\) that
-    carries \(\mathcal S\) and \(\Sigma\).  Around each such \(p\) there is
-    also a clean local disk in which \(H\) is exactly that listed segment and
-    which is disjoint from \(R_\beta\).
-  \item The finite sets \(X_A\) and \(X_B\) are defined by the exact
-    membership conditions
-    \[
-      p\in X_A\quad\Longleftrightarrow\quad
-      p\in A\setminus\{D(u),x\}\ \text{and}\ p\in H
-    \]
-    and
-    \[
-      p\in X_B\quad\Longleftrightarrow\quad
-      p\in B\setminus\{D(u),x\}\ \text{and}\ p\in H
-    \]
-    for every point \(p\in\mathbb R^2\).
-  \item The terminal crossing disk and free endpoint sector have been chosen
-    after the side of the \(A\)-collar is fixed.  The set \(\Delta_x\) is the
-    terminal crossing neighbourhood, \(x,y\in\Delta_x\), \(B^+\subseteq
-    \Delta_x\), \(Q_x\subseteq\Delta_x\), \(Q_x\) is convex,
-    \(x\in\overline{Q_x}\), \(y\in Q_x\), \(Q_x\) contains a point other than
-    \(y\), \(x\notin Q_x\), and
-    \[
-      Q_x\cap(A\cup B\cup B^+\cup R_\beta\cup H)=\{y\}.
-    \]
-    The side of the \(A\)-collar is the side adjacent, inside \(\Delta_x\), to
-    this free quadrant.  Moreover this terminal disk has exposed ordered
-    terminal access to \(Q_x\), in the sense of
-    \(\noderef{TerminalSectorAccess}\), for the old set
-    \(A\cup B\cup B^+\cup R_\beta\cup H\) and the terminal point \(y\).  This
-    access includes the boundary terminal side-region and the compact-reserved
-    terminal step after the selected side-prefix has already reached its
-    boundary gate.  It does not supply an incoming side-collar predecessor; the
-    final incoming side-collar slot is part of the ordered endpoint-prefix
-    construction on the selected side of \(A\).  The chosen terminal disk also
-    has the corresponding local endpoint-sector compatibility: for each finite
-    bad set, the terminal side-region and boundary gate supplied by this access
-    have a preceding side-collar arc \(C_{\rm prev}\), an explicit polygonal
-    approach arc \(P_{\rm in}\), a last preterminal gate \(\ell\), an incoming
-    gate \(h\), and an adjacent open convex incoming sector \(V_{\rm in}\).
-    They satisfy
-    \[
-      |C_{\rm prev}|\subseteq\Sigma\cap V_{\rm in},\qquad
-      |P_{\rm in}|\subseteq\Sigma\cap V_{\rm in},\qquad
-    \]
-    \[
-      t(C_{\rm prev})=\ell=s(P_{\rm in}),\qquad
-      |C_{\rm prev}|\cap|P_{\rm in}|=\{\ell\},
-    \]
-    and
-    \[
-      t(P_{\rm in})=h.
-    \]
-    The two selected-strip arcs are separated from the final incoming segment:
-    \[
-      |P_{\rm in}|\cap[h,g]=\{h\},\qquad
-      |C_{\rm prev}|\cap[h,g]=\emptyset .
-    \]
-    Thus \(\ell\) is explicitly the target of the preceding event and the
-    source of the endpoint-fixed approach, while \(h\) is the source of the
-    incoming segment ending at the terminal gate.  The gate \(h\) lies
-    in \(V_{\rm in}\), is different from the terminal
-    gate \(g\), and avoids the old set and the bad set.  Moreover
-    \(V_{\rm in}\subseteq\Delta_x\), \(V_{\rm in}\cap Q_x=\emptyset\), and
-    \(V_{\rm in}\) avoids the old set and the bad set;
-    \(g\in\overline{V_{\rm in}}\setminus V_{\rm in}\);
-    \[
-      [h,g]\subseteq V_{\rm in}\cup\{g\},\qquad
-      (h,g)\subseteq V_{\rm in};
-    \]
-    and
-    \[
-      [h,g]\cap(U_{\rm term}\cup\{g\})=\{g\},\qquad
-      \overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\},\qquad
-      V_{\rm in}\cap U_{\rm term}=\emptyset .
-    \]
-\end{enumerate}
+and let \(g,z,\omega\in\mathbb R^2\).
 
-Then there are a polygonal arc \(B'\) and an ordinary polygonal drawing \(D'\)
-of \(G\) such that:
-\begin{enumerate}[label=\textup{(R\arabic*)}]
-  \item \(D'\) has the same vertex placement as \(D\), and every edge
-    \(e\neq\beta\) has the same edge arc in \(D'\) as in \(D\).
-  \item The carrier of \(B'\) is contained in the carrier of the \(\beta\)-edge
-    arc of \(D'\), and \(B'\) has source \(D(u)\) and target \(y\).
-  \item The carrier of \(B'\) satisfies
-    \[
-      |B'|\cap A=\{D(u)\},\qquad
-      |B'|\cap (B\cup B^+)=\{D(u),y\},\qquad
-      |B'|\cap R_\beta=\{y\}.
-    \]
-  \item For every vertex \(v\neq u\), the point \(D(v)\) is not in the carrier
-    of \(B'\).
-  \item The crossing counts satisfy
-    \[
-      |D'.\mathrm{crossingSet}|+|X_B|+1
-        \le |D.\mathrm{crossingSet}|+|X_A|.
-    \]
-\end{enumerate}
+Assume \(A\subseteq|\gamma_D(\alpha)|\) and
+\(B,B^+\subseteq|\gamma_D(\beta)|\), and define
+\[
+ R_\beta=|\gamma_D(\beta)|
+   \setminus\bigl((B\cup B^+)\setminus\{y\}\bigr).
+\]
+Define \(H\) edge by edge by retaining all of every edge other than
+\(\alpha,\beta\), retaining
+\[
+ |\gamma_D(\alpha)|\setminus(A\setminus\{D(u),x\})
+\]
+from \(\alpha\), retaining
+\[
+ |\gamma_D(\beta)|\setminus
+   \bigl((B\setminus\{D(u),x\})\cup(B^+\setminus\{x,y\})\bigr)
+\]
+from \(\beta\), and adjoining every vertex image \(D(v)\) with \(v\ne u\).
+Supply \(R_\beta\) with the actual ordered remaining \(\beta\)-tail data of
+\(\noderef{BigonRerouteOrderedBetaTailData}\).
+
+Let \(A_0\) be a polygonal arc from \(D(u)\) to \(x\) with carrier \(A\).
+Supply polygonal side strips for \(A_0\) and choose one strip \(\Sigma\), with
+\(D(u)\in\overline\Sigma\).  Assume the tail-free condition
+\[
+ A\cap R_\beta=\emptyset.
+\]
+Assume also that the chosen strip has a concrete empty initial sector: there
+is an open convex \(U_0\subseteq\Sigma\) such that
+\[
+ D(u)\in\overline{U_0}\setminus U_0,\qquad
+ U_0\cap(A\cup B\cup B^+\cup R_\beta\cup H\cup Z)=\emptyset.
+\]
+Assume that \(B\) and \(B^+\) are carriers of polygonal arcs from \(D(u)\)
+to \(x\) and from \(x\) to \(y\), respectively, and that
+\[
+ D(u),x\in A\cap B,\qquad x,y\in B^+,\qquad
+ A\cap B=\{D(u),x\},\qquad B\cap B^+=\{x\}.
+\]
+Assume
+\[
+ B^+\setminus\{x\}\subseteq\gamma_D(\beta)^\circ,
+\]
+that \(x\) is the only old crossing on \(B^+\), and that no vertex image lies
+on \(B^+\).
+
+Let \(Z\) be finite.  Assume \(H\) has a finite polygonal presentation, every
+non-\(u\) vertex image lies in \(H\), and let finite sets \(X_A,X_B\) satisfy
+\[
+ p\in X_A\Longleftrightarrow
+   p\in A\setminus\{D(u),x\}\ \hbox{and}\ p\in H,
+\]
+\[
+ p\in X_B\Longleftrightarrow
+   p\in B\setminus\{D(u),x\}\ \hbox{and}\ p\in H.
+\]
+The \(A\)-prefix is supplied cleanly: there is a finite polygonal
+presentation \(K\) of \(H\), with every listed point of \(K\) in \(Z\), such
+that the chosen clean arc is exactly \(A_0\), and every \(p\in X_A\) lies in
+an open listed segment of \(A_0\) and in a unique open listed segment of
+\(K\), with nonparallel directions.  Around every such \(p\) there is a
+positive-radius disk in which \(H\) is exactly that listed \(K\)-segment and
+which is disjoint from \(R_\beta\).
+Fix its radius as \(\rho_p>0\).  Assume the closed event balls are pairwise
+disjoint, each strip slice \(\Sigma\cap B(p,\rho_p)\) is convex, and
+\[
+ \Sigma\cap(B\cup B^+\cup R_\beta\cup Z)=\emptyset,
+\]
+\[
+ \Sigma\cap
+   (\overline{U_{\rm term}}\cup\overline{W_{\rm term}}\cup
+     \overline{Q_x})=\emptyset,\qquad
+ \Sigma\cap H\subseteq\bigcup_{p\in X_A}B(p,\rho_p).
+\]
+These are the global thin-collar conditions: outside the clean event disks,
+the selected strip contains no remaining drawing portion.
+
+The terminal disk data are concrete.  The set \(Q_x\) is a convex subset of
+\(\Delta_x\) with compact closure, and
+\[
+ x,y\in\Delta_x,\quad B^+\subseteq\Delta_x,\quad
+ x\in\overline{Q_x}\setminus Q_x,\quad y\in Q_x,
+\]
+\(Q_x\) contains a point other than \(y\), and
+\[
+ Q_x\cap(A\cup B\cup B^+\cup R_\beta\cup H)=\{y\}.
+\]
+The sets \(U_{\rm term},W_{\rm term}\subseteq\Delta_x\) are open and convex
+with compact closures.  They and the fixed gates satisfy
+\[
+ (U_{\rm term}\cup\{g,z\})\cap
+   (A\cup B\cup B^+\cup R_\beta\cup H\cup Z)=\emptyset,
+\]
+\[
+ g\in\Delta_x\cap\overline{U_{\rm term}},\quad
+ g\notin U_{\rm term}\cup Q_x,\quad
+ z\in\Delta_x\cap\overline{U_{\rm term}}\setminus U_{\rm term},\quad g\ne z,
+\]
+\[
+ [g,z]\subseteq U_{\rm term}\cup\{g,z\},\qquad
+ (g,z)\subseteq U_{\rm term}.
+\]
+For the bridge region,
+\[
+ (W_{\rm term}\cup\{z,\omega\})\cap
+   (A\cup B\cup B^+\cup R_\beta\cup H\cup Z)=\emptyset,
+\]
+\[
+ z,\omega\in\overline{W_{\rm term}}\setminus W_{\rm term},\quad z\ne\omega,
+\quad [z,\omega]\subseteq W_{\rm term}\cup\{z,\omega\},\quad
+ (z,\omega)\subseteq W_{\rm term}.
+\]
+The prescribed incidences are
+\[
+ [z,\omega]\cap Q_x=\{\omega\},\quad
+ \overline{U_{\rm term}}\cap\overline{W_{\rm term}}=\{z\},
+\]
+\[
+ \overline{U_{\rm term}}\cap\overline{Q_x}=\emptyset,\qquad
+ \overline{W_{\rm term}}\cap\overline{Q_x}=\{\omega\}.
+\]
+Finally
+\[
+ \omega\in Q_x,\quad \omega\ne y,\quad [\omega,y]\subseteq Q_x,\quad
+ (\omega,y)\cap
+   (A\cup B\cup B^+\cup R_\beta\cup H\cup Z)=\emptyset.
+\]
+
+The selected strip has one actual last approach to \(g\).  Namely, there are
+\(h,\ell\), an open convex \(V_{\rm in}\subseteq\Delta_x\), and polygonal arcs
+\(C_{\rm prev},P_{\rm in}\) such that
+\[
+ |C_{\rm prev}|,|P_{\rm in}|\subseteq\Sigma\cap V_{\rm in},\quad
+ t(C_{\rm prev})=\ell=s(P_{\rm in}),\quad
+ |C_{\rm prev}|\cap|P_{\rm in}|=\{\ell\},\quad t(P_{\rm in})=h,
+\]
+\[
+ |P_{\rm in}|\cap[h,g]=\{h\},\qquad
+ |C_{\rm prev}|\cap[h,g]=\emptyset.
+\]
+Moreover \(h\in V_{\rm in}\), \(h\ne g\), \(h\) and \(V_{\rm in}\) avoid the
+old set and \(Z\), \(V_{\rm in}\subseteq\Sigma\),
+\(x\in\overline{V_{\rm in}}\), \(V_{\rm in}\cap Q_x=\emptyset\), and for
+some \(\varepsilon>0\),
+\[
+ \Sigma\cap B(x,\varepsilon)\subseteq V_{\rm in}.
+\]
+In addition,
+\[
+ g\in\overline{V_{\rm in}}\setminus V_{\rm in},\quad
+ [h,g]\subseteq V_{\rm in}\cup\{g\},\quad (h,g)\subseteq V_{\rm in},
+\]
+\[
+ [h,g]\cap(U_{\rm term}\cup\{g\})=\{g\},\quad
+ \overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\},\quad
+ \overline{V_{\rm in}}\cap\overline{W_{\rm term}}=\emptyset.
+\]
+
+Then there are a polygonal arc \(B'\) and an ordinary drawing \(D'\) of \(G\)
+such that \(D'\) has the same vertex placement as \(D\), every edge other
+than \(\beta\) has its old arc, \(B'\) is a prefix of the new \(\beta\)-arc
+from \(D(u)\) to \(y\), and
+\[
+ |B'|\cap A=\{D(u)\},\quad
+ |B'|\cap(B\cup B^+)=\{D(u),y\},\quad
+ |B'|\cap R_\beta=\{y\}.
+\]
+No vertex image other than \(D(u)\) lies on \(B'\), and
+\[
+ |D'.\operatorname{crossingSet}|+|X_B|+1
+   \le |D.\operatorname{crossingSet}|+|X_A|.
+\]
 \end{lemma}
 \begin{proof}
-Let \(u_0=D(u)\).  Choose polygonal arc witnesses \(A_0\), \(B_0\), and
-\(B^+_0\) for the three carriers in (H3), so
+Write \(u_0=D(u)\).  The ordinary-drawing hypotheses and the clean short
+subarc \(B^+\) imply that \(u_0,x,y\) are distinct,
 \[
-  A_0:u_0\to x,\qquad B_0:u_0\to x,\qquad B^+_0:x\to y .
+ A\cap B^+=\{x\},\qquad B^+\cap H=\{x,y\}.
 \]
-Because \(x\) and \(y\) lie in the relative interior of the \(\beta\)-edge and
-\(\noderef{OrdinaryPolygonalDrawing}\) forbids vertex images in edge
-interiors, the points \(u_0,x,y\) are distinct.  The hypotheses give
-\(A\cap B=\{u_0,x\}\) and \(B\cap B^+=\{x\}\).  Since
-\(B^+\setminus\{x\}\) lies in the relative interior of the \(\beta\)-edge and
-contains no crossing of \(D\) except \(x\), it has no further intersection
-with the \(\alpha\)-arc.  Hence \(A\cap B^+=\{x\}\).  The same no-extra-
-crossing and no-vertex conditions on \(B^+\), together with the edge-indexed
-definition of \(H\), give \(B^+\cap H=\{x,y\}\).
+Indeed, another point of \(A\cap B^+\) would be another \(\alpha\)-\(\beta\)
+crossing on \(B^+\), and an additional point of \(B^+\cap H\) would be either
+another crossing, a forbidden vertex image, or a point of a removed
+\(\beta\)-portion.  From the definitions of \(R_\beta\) and \(H\),
+\[
+ y\in R_\beta,\qquad R_\beta\subseteq H,\qquad
+ R_\beta\cap(B\cup B^+)=\{y\},\qquad y\notin A.
+\]
+No nondegenerate segment lies in \(A\cap H\): the relative interior of the
+\(\alpha\)-copy was removed from its own summand, distinct old edge arcs have
+no common nondegenerate subarc by
+\(\noderef{OrdinaryPolygonalDrawing}\), and finitely many vertex images contain
+no segment.
 
-The formula for \(R_\beta\) gives \(y\in R_\beta\) and
-\[
-  R_\beta\cap(B\cup B^+)=\{y\}.
-\]
-It also gives \(R_\beta\subseteq H\): the \(\beta\)-summand of \(H\) removes
-only \(B\setminus\{u_0,x\}\) and \(B^+\setminus\{x,y\}\), so the unreplaced
-\(\beta\)-tail, with \(y\) retained, remains in \(H\).  Finally
-\(y\notin A\), for otherwise \(A\) would meet \(B^+\) away from \(x\), giving
-another crossing on \(B^+\).
+Choose the initial sector \(U_0\) supplied by the selected-side hypothesis.
+It is contained in \(\Sigma\), has \(u_0\) as an omitted closure point, and
+avoids the old set and \(Z\), exactly as required by the endpoint corridor.
 
-We next prepare the finite data for the support lemmas without extracting it
-from carrier equality alone.  By the strengthened clean-prefix hypothesis in
-(H5), choose the \(A\)-arc \(A_{\rm clean}\) and a finite polygonal set \(K\)
-with \(K.carrier=H\) such that every \(p\in X_A\) has the recorded open
-elementary \(A_{\rm clean}\)-segment, unique transverse listed \(K\)-segment,
-and clean local disk disjoint from \(R_\beta\).  These are data, not
-consequences of the set equality \(A_{\rm clean}.carrier=A\).  Let \(Z\) be
-the finite set consisting of all non-\(u\) vertex images, all old crossing
-points, and all listed points in the presentations of
-\(K,A_{\rm clean},B_0\), and \(B^+_0\).  Then \(Z\) is finite, contains every
-listed point of \(K\), and contains the old vertices and crossings needed
-later for the drawing splice.
-
-The carrier \(A\) has no nondegenerate segment in common with \(H\).  A common
-segment with the \(\alpha\)-summand was removed from the relative interior of
-\(A\); a common segment with a different edge arc would contradict the
-no-shared-nondegenerate-subarc condition in
-\(\noderef{OrdinaryPolygonalDrawing}\); and a finite set of vertex points has
-no nondegenerate segment.  Together with the clean-prefix package just chosen,
-this is exactly the local input required by
-\(\noderef{EndpointSidePrefixConstruction}\).  For
-every \(p\in X_A\), the local disk has no \(R_\beta\)-branch.  Indeed
-\(p\in A\) by (H6), while (H3) gives \(A\cap R_\beta=\varnothing\).
-The initial boundary sector and terminal free
-quadrant constructed below then put the endpoint side-prefix theorem in
-position to return the copied arc \(B'\), the finite set of its new contacts
-with \(H\), and the bound charging those contacts to \(X_A\).
-
-At the initial endpoint \(u_0\), the incident edge germs of the ordinary
-drawing are finitely many radial segments with distinct directions.  Choose
-the angular component adjacent to the germ of \(A_0\) on the side labelled by
-\(\Sigma\).  A sufficiently small open triangular sector \(S_0\) in that
-component is convex, has \(u_0\) as an omitted boundary point, and misses all
-nonincident old edge portions.  Shrink it further to miss the finite set
-\(Z\setminus\{u_0\}\).  Thus
+Apply \(\noderef{EndpointSidePrefixConstruction}\) with this initial sector,
+the clean presentation \(K\), the fixed regions
+\(U_{\rm term},W_{\rm term},Q_x\), the gates \(g,z,\omega\), and the supplied
+selected-side predecessor and approach, using the supplied radius function
+\(p\mapsto\rho_p\).  Every hypothesis is one of the
+displayed assumptions above, except the just-verified endpoint intersections
+and absence of a common segment.  It produces an attachment \(E\) with prefix
+pieces \(C_0,\ldots,C_r\), terminal side \(T^-\), terminal connector \(T^+\),
+and a finite new-contact set \(X_{\rm new}\).  Its last three carriers are
 \[
-  S_0\text{ is open and convex},\qquad
-  u_0\in\overline{S_0},\qquad u_0\notin S_0,
+ [g,z],\qquad [z,\omega],\qquad [\omega,y],
 \]
-and
+and its charge from \(X_{\rm new}\) into \(X_A\) is injective.  Hence
 \[
-  S_0\cap(A\cup B\cup B^+\cup R_\beta\cup H\cup Z)=\varnothing .
-\]
-This is the initial analogue of the terminal boundary-gate condition: the new
-arc is allowed to start at the boundary point \(u_0\), but the open sector
-itself contains no old drawing point and no bad point.  The first side-prefix
-piece will therefore have source \(u_0\), carrier in \(S_0\cup\{u_0\}\), and
-relative interior in \(S_0\); it no longer requires an impossible open
-neighbourhood of \(u_0\) whose intersection with the old arcs is only
-\(\{u_0\}\).
-At the terminal endpoint, (H7) supplies the convex free sector
-\(Q_x\subseteq\Delta_x\), with \(x\in\overline{Q_x}\), \(y\in Q_x\), with a
-point of \(Q_x\) other than \(y\), with \(x\notin Q_x\), and
-\[
-  Q_x\cap(A\cup B\cup B^+\cup R_\beta\cup H)=\{y\}.
-\]
-It also supplies the exposed terminal-sector access.  This access includes
-finite avoidance for terminal entry points, the boundary terminal side-region,
-and the compact-reserved terminal step.  The access datum does not provide the
-incoming side-collar approach.  The chosen strip \(\Sigma\) of the supplied
-side-strip data for \(A_0\) gives the separate compatibility input.  In the
-same terminal crossing disk, for each finite bad set and for the terminal
-side-region and gate chosen by the access datum, take a preceding side-collar
-arc \(C_{\rm prev}\), a last gate \(\ell\), and the explicit endpoint-fixed
-approach arc \(P_{\rm in}\) in \(\Sigma\), with final target \(h\).  Take also
-the adjacent open convex terminal endpoint sector \(V_{\rm in}\).  These arcs
-satisfy
-\[
-  |C_{\rm prev}|,|P_{\rm in}|\subseteq\Sigma\cap V_{\rm in},
-\]
-\[
-  t(C_{\rm prev})=\ell=s(P_{\rm in}),\qquad
-  |C_{\rm prev}|\cap|P_{\rm in}|=\{\ell\},\qquad t(P_{\rm in})=h.
-\]
-They also satisfy
-\[
-  |P_{\rm in}|\cap[h,g]=\{h\},\qquad
-  |C_{\rm prev}|\cap[h,g]=\emptyset .
-\]
-Thus \(\ell\) is the last preterminal gate and \(h\) is the source of the
-segment ending at the terminal gate \(g\).  The sector is outside
-\(Q_x\), outside the old set and the bad set, has \(g\) as its boundary gate,
-and is chosen so that the segment \([h,g]\) lies in
-\(V_{\rm in}\cup\{g\}\), its open part lies in \(V_{\rm in}\), and it meets
-the terminal wedge \(U_{\rm term}\cup\{g\}\) only at \(g\).  These displayed
-properties are precisely the incoming terminal compatibility hypothesis
-required by \(\noderef{EndpointSidePrefixConstruction}\).
-
-Now apply \(\noderef{EndpointSidePrefixConstruction}\) with the bad set equal
-to \(Z\), with the boundary initial sector \(S_0\) just constructed, with the
-terminal access datum, and with the local endpoint-sector compatibility on the
-selected side of \(A\).  The endpoint, disjointness, \(R_\beta\), \(H\),
-\(X_A\), common-segment, local-disk, initial-sector, and terminal-sector
-hypotheses required by that theorem have all been verified above.  It gives a
-polygonal arc \(B'\) from \(u_0\) to \(y\), together with a finite set
-\(X_{\rm new}\) of new contacts with \(H\), such that
-\[
-  |B'|\cap A=\{u_0\},\qquad
-  |B'|\cap(B\cup B^+)=\{u_0,y\},\qquad
-  |B'|\cap R_\beta=\{y\},
-\]
-the relative interior of \(B'\) avoids \(Z\), and the points where
-\((B')^\circ\) meets \(H\) are exactly \(X_{\rm new}\).  Moreover
-\[
-  |X_{\rm new}|\le |X_A|,
-\]
-and every point of \(X_{\rm new}\) is outside \(Z\), outside the listed point
-set of \(K\), and is a clean transverse contact between one elementary
-segment of \(B'\) and a unique listed segment of \(K\).  The construction
-therefore reaches \(y\) through the terminal sector, with the last connector
-contained in \(Q_x\) and \(x\notin Q_x\), and bypasses the old crossing \(x\).
-
-Now use the ordered beta-tail datum.  Let \(\tau\) be the tail arc supplied by
-\(\noderef{BigonRerouteOrderedBetaTailData}\).  Then
-\[
-  \tau.source=y,\qquad |\tau|=R_\beta,\qquad
-  \tau^\circ\subseteq\gamma_D(\beta)^\circ,
-\]
-and \(\tau\) ends at the old endpoint of the \(\beta\)-edge different from
-\(u\), with the recorded orientation compatibility.  Since
-\(B'.target=y=\tau.source\) and
-\[
-  |B'|\cap|\tau|=|B'|\cap R_\beta=\{y\},
-\]
-concatenate the ordered vertex list of \(B'\) with the ordered vertex list of
-\(\tau\), omitting the duplicated join vertex \(y\).  The endpoint-gluing
-certificates are exactly the following: each piece is a polygonal arc, the two
-pieces attach at \(y\), their carriers meet only at \(y\), and the relative
-interiors of the two pieces avoid the two final endpoints
-\(u_0\) and \(D(v_\beta)\).  The last avoidance holds because \(B'\) avoids all
-non-\(u\) vertex images, because \(\tau^\circ\) is contained in the old
-\(\beta\)-relative interior, and because \(y\) is not a vertex image.  Thus the
-endpoint-gluing theorem \(\noderef{PolygonalArcFromEndpointGluedPieces}\)
-gives a polygonal arc \(\beta'\) from \(u_0\) to \(D(v_\beta)\) with
-\[
-  |\beta'|=|B'|\cup|\tau|=|B'|\cup R_\beta,\qquad |B'|\subseteq|\beta'|.
+ |X_{\rm new}|\le |X_A|.
 \]
 
-Define an edge-arc assignment \(\Gamma'\) by setting
-\(\Gamma'(\beta)=\beta'\) and \(\Gamma'(e)=\gamma_D(e)\) for
-\(e\ne\beta\).  We record the ordinary-drawing certificates for this
-assignment.  The endpoint certificate holds for unchanged edges because it
-held in \(D\).  For \(\beta\), the source is \(D(u)\) and the target is
-\(D(v_\beta)\), with \(v_\beta\in\beta\) and \(v_\beta\ne u\), so the new arc
-has the graph endpoints of the old \(\beta\)-edge.  No vertex image lies in a
-new edge interior: unchanged edges inherit this from \(D\); points of
-\(\tau^\circ\) lie in the old \(\beta\)-relative interior; and points of
-\((B')^\circ\) avoid \(Z\), which contains every non-\(u\) vertex image, while
-\(u_0\) is the source endpoint of \(B'\).
-
-The no-triple, transversality, and no-shared-subarc certificates are checked
-by separating the cases.  Intersections between two unchanged edges are the
-old ones.  Intersections involving \(\tau^\circ\) are old intersections on the
-old \(\beta\)-edge, so their ordinaryness is inherited from \(D\).  The prefix
-\((B')^\circ\) avoids \(A\), \(B\), \(B^+\), \(R_\beta\), and \(Z\), and its
-only meetings with the remaining old drawing \(H\) are the points of
-\(X_{\rm new}\).  At each point of \(X_{\rm new}\),
-\(\noderef{EndpointSidePrefixConstruction}\) gives a clean transverse contact
-between one elementary segment of \(B'\) and a unique listed segment of \(K\),
-with the point outside \(Z\) and outside the listed point set of \(K\).  Since
-\(Z\) contains the old crossing points, vertex images, and listed endpoints
-and segment-intersection points of \(K\), such a contact cannot be a vertex
-contact, a triple edge-interior meeting, or part of a nondegenerate overlap.
-Thus every two-edge meeting for \(\Gamma'\) is transverse, no three edge
-interiors meet, and no two distinct edge arcs share a nondegenerate subarc.
-
-Let \(C_{\rm new}\) be the finite set of all pairwise edge-interior meetings
-for \(\Gamma'\).  The preceding ordinaryness certificates identify
-\(C_{\rm new}\) as the crossing set of the drawing built from \(\Gamma'\).  We
-also have the required crossing localization:
+Form the finite ordered list
 \[
-  C_{\rm new}\subseteq
-    \bigl((D.\mathrm{crossingSet}\setminus\{x\})\setminus X_B\bigr)
-      \cup X_{\rm new}.
+  P=(C_0,\ldots,C_r,T^-,T^+).
 \]
-Indeed, a crossing between two unchanged edge portions is an old crossing and
-is not affected unless it is on the removed \(\beta\)-subarc.  A crossing on
-the retained tail \(\tau\) is likewise an old crossing on the unreplaced
-\(\beta\)-tail.  The old point \(x\) is absent because \(B\cup B^+\) was
-removed and the terminal connector reaches \(y\) inside \(Q_x\), with
-\(x\notin Q_x\).  A point of \(X_B\) lies, by (H6), on
-\(B\setminus\{u_0,x\}\) and in \(H\), so it is an old crossing on the removed
-relative interior of \(B\) with a remaining edge portion; those crossings are
-absent after replacement.  Finally every crossing involving
-\((B')^\circ\) and a remaining edge portion is, by the definition returned by
-\(\noderef{EndpointSidePrefixConstruction}\), a point of \(X_{\rm new}\).
-Thus the displayed localization holds.  Also \(x\notin X_B\), because \(X_B\)
-is defined using \(B\setminus\{u_0,x\}\), and \(X_B\subseteq D.\mathrm{crossingSet}\)
-because each of its points is an old edge-interior meeting in the ordinary
-drawing \(D\).
+The attachment fields in \(\noderef{EndpointSidePrefixAttachment}\) say that
+successive members of \(P\) have matching endpoints and meet exactly at that
+endpoint, while nonconsecutive members are disjoint.  Inside each member the
+elementary-segment intersection law is the one in \(\noderef{PolygonalArc}\).
+It follows, by separating the cases of segments in the same piece, consecutive
+pieces, and nonconsecutive pieces, that the endpoint-glued vertex list of
+\(P\) has distinct consecutive endpoints, consecutive segments meeting only
+at their joint vertex, and disjoint nonconsecutive segments.  The attachment
+avoidance fields also put every piece relative interior outside
+\(\{u_0,y\}\).  Apply
+\(\noderef{PolygonalArcFromEndpointGluedPieces}\) to obtain a polygonal arc
+\(B'\) from \(u_0\) to \(y\) whose carrier is the union of all carriers in
+\(P\).
 
-Apply \(\noderef{BigonRerouteSpliceCount}\) to the old drawing \(D\), the
-copied prefix \(B'\), the concatenated arc \(\beta'\), the edge assignment
-\(\Gamma'\), the finite set \(C_{\rm new}\), and the ordered tail datum.  The
-hypotheses just verified are exactly the helper's splice, ordinaryness,
-crossing-set, and finite-count hypotheses, and the endpoint side-prefix
-construction supplied \(|X_{\rm new}|\le |X_A|\).  The helper returns an
-ordinary polygonal drawing \(D'\), with the same vertex placement as \(D\),
-with all non-\(\beta\) edge arcs unchanged, with
-\(|B'|\subseteq|\gamma_{D'}(\beta)|\), and with
+The attachment fields and that carrier-union equality give
 \[
-  |D'.\mathrm{crossingSet}|+|X_B|+1
-    \le |D.\mathrm{crossingSet}|+|X_A|.
+ |B'|\cap A=\{u_0\},\quad
+ |B'|\cap(B\cup B^+)=\{u_0,y\},\quad
+ |B'|\cap R_\beta=\{y\},
 \]
-This proves (R1), the containment part of (R2), and (R5).  The source and
-target of \(B'\), the three displayed intersection equalities, and the
-avoidance of non-\(u\) vertices are the direct outputs of
-\(\noderef{EndpointSidePrefixConstruction}\) together with the choice of
-\(Z\): every non-\(u\) vertex image lies in \(Z\), the relative interior of
-\(B'\) avoids \(Z\), the endpoint \(u_0\) is the only allowed source vertex,
-and \(y\) is not a vertex image because no vertex image lies on \(B^+\).
-Therefore (R2)--(R4) also hold.  The construction of \(B'\) and \(D'\) is
-complete.
+and show that all contacts of \((B')^\circ\) with \(H\) are exactly the clean
+transverse points in \(X_{\rm new}\).  Notice that the terminal pieces are
+not assumed: they are constructed only after the earlier prefix has reserved
+the compact closures of the two fixed terminal regions.
+
+Let \(\tau\) be the ordered retained tail from
+\(\noderef{BigonRerouteOrderedBetaTailData}\).  It starts at \(y\), has carrier
+\(R_\beta\), ends at the other endpoint of \(\beta\), and meets \(B'\) only at
+\(y\).  Concatenate the vertex lists of \(B'\) and \(\tau\), omitting the
+repeated join.  The one-point carrier intersection and endpoint avoidance
+allow \(\noderef{PolygonalArcFromEndpointGluedPieces}\) to produce a simple
+polygonal arc \(\beta'\) with
+\[
+ |\beta'|=|B'|\cup R_\beta.
+\]
+Replace only the \(\beta\)-arc of \(D\) by \(\beta'\).
+
+Intersections of two unchanged edges are unchanged.  Intersections on the
+retained tail are old intersections.  Every intersection on the new prefix is
+one of the clean contacts in \(X_{\rm new}\); its unique listed \(K\)-segment,
+nonparallel direction, and avoidance of listed points rule out tangency,
+overlap, and a triple meeting.  Thus the resulting edge assignment is an
+ordinary polygonal drawing \(D'\).
+
+Its crossing set is contained in
+\[
+ \bigl((D.\operatorname{crossingSet}\setminus\{x\})\setminus X_B\bigr)
+   \cup X_{\rm new}.
+\]
+The point \(x\) is absent because the old prefix was removed and the new
+terminal connector reaches \(y\) through \(Q_x\), which excludes \(x\).
+Every point of \(X_B\) was a crossing on the removed relative interior of
+\(B\), whereas every new crossing is charged to \(X_A\).  Applying
+\(\noderef{BigonRerouteSpliceCount}\) to this localization, the ordered tail,
+and the injective charge gives
+\[
+ |D'.\operatorname{crossingSet}|+|X_B|+1
+   \le |D.\operatorname{crossingSet}|+|X_A|.
+\]
+The same construction leaves all other edge arcs and all vertex placements
+unchanged, and the attachment avoids every non-\(u\) vertex image.  These are
+all the asserted conclusions.
 \end{proof}

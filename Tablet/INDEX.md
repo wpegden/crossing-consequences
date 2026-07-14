@@ -2,8 +2,7 @@
 
 | Name | Env | Kind | Status | Labels | Title | Imports |
 |------|-----|------|--------|--------|-------|---------|
-| AdjacentCrossingTailFreeReduction | lemma | proof | closed | - | Extracting a crossed adjacent pair | AdjacentEdgeTailFreeReroute, OrdinaryPolygonalDrawing |
-| AdjacentEdgeTailFreeReroute | lemma | proof | open | - | Tail-free reduction for a crossed adjacent pair | ArcCrossingOldPrefixDisjointTail, BigonReroute, OrdinaryPolygonalDrawing, PolygonalArcFiniteInteriorFirstPoint, PolygonalArcReverse |
+| AdjacentEdgeTailFreeReroute | lemma | proof | open | - | The tail-free strict-reduction primitive | ArcCrossingOldPrefixDisjointTail, BigonReroute, OrdinaryPolygonalDrawing, PolygonalArcCollar, PolygonalArcFiniteInteriorFirstPoint, PolygonalArcReverse |
 | AffineInterpolationInteriorZeroParity | helper | proof | closed | - | - | Preamble |
 | ArcCrossingAttachmentClearance | helper | proof | closed | - | Attachment clearance for finitely many pendant-arc crossings | PolygonalArcCarrierCompact, PolygonalPath |
 | ArcCrossingBypassRegionData | helper | proof | closed | - | Connected bypass region and occurrence cuts for a pendant arc | ArcCrossingAttachmentClearance, ArcCrossingCollarBridgeData, ArcCrossingFirstSegmentIndex, ArcCrossingFirstSegmentPrefixPoint, ArcCrossingOrderedTailArc, ArcCrossingOrientedCrossingData, ArcCrossingTailSourcePrefixData, ArcCrossingTerminalSlitDiskData, ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PlanarSlitDiskEndpointConesAvoidRay, PolygonalArc, PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow, PolygonalArcCollarControlRadiiExistsBelow, PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCollarOrientedSeparatedTubeData, PolygonalArcCollarSeparatedTubeData, PolygonalArcCollarVertexLocalPieceData, PolygonalArcEndpointIsolation, PolygonalArcEndpointIsolationExists, PolygonalArcInitialEndpointCone, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcSideStripAssembly, PolygonalArcTerminalEndpointLeftCone, PolygonalPathFiniteOccurrenceLocalCuts, PolygonalPathInGeneralPosition, PolygonalSideStrips, PolygonallyPathConnected, PositiveSeparation |
@@ -26,7 +25,7 @@
 | ArcCrossingSegmentParameterGapPiece | helper | proof | closed | - | Safe original gap between consecutive occurrence parameters | PolygonalArc, PolygonalPathOriginalSegmentGap |
 | ArcCrossingTailSourcePrefixData | helper | proof | closed | - | Source-prefix avoidance data for the ordered tail | ArcCrossingOldPrefixDisjointTail, PolygonalArcCarrierCompact, PolygonalArcEndpointIsolationExists, PositiveSeparation |
 | ArcCrossingTerminalSlitDiskData | helper | proof | closed | - | Terminal slit disk for a bypass tail | ArcCrossingEarlierPrefix, PlanarSlitDiskEndpointConesAvoidRay, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcTargetEndpointRayCover, PolygonalArcTerminalEndpointLeftCone |
-| BigonReroute | lemma | proof | open | - | Rerouting one side of a polygonal bigon | BigonRerouteSpliceCount, EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcFromEndpointGluedPieces, PolygonalSideStrips, TerminalSectorAccess |
+| BigonReroute | lemma | proof | open | - | Tail-free rerouting of one side of a polygonal bigon | BigonRerouteSpliceCount, EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcFromEndpointGluedPieces, PolygonalSideStrips |
 | BigonRerouteCrossingCountBound | helper | proof | closed | - | Finite crossing-count replacement bound | Preamble |
 | BigonRerouteOrderedBetaTailData | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | BigonRerouteSpliceCount | helper | proof | closed | - | Splicing a copied prefix to an ordered beta tail | BigonRerouteCrossingCountBound, BigonRerouteOrderedBetaTailData, OrdinaryPolygonalDrawing |
@@ -89,7 +88,7 @@
 | EndpointRectangularGoodHeights | helper | proof | closed | - | Generic middle heights for rectangular wires | PolygonalArc |
 | EndpointRectangularWireReplacement | lemma | proof | closed | - | Two-segment wires in a rectangle | EndpointRectangularGoodHeights, PolygonalArc, StraightSegmentPolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc |
-| EndpointSidePrefixConstruction | lemma | proof | open | - | Ordered endpoint side-prefix construction | EndpointSidePrefixAttachment, FinitePolygonalPerturbation, FinitePolygonalSet, IsolatedBranchComponentBypass, PolygonalArc, PolygonalArcCollar, PolygonalPathToPolygonalArc, PolygonalSideStrips, PositiveSeparation, TerminalSectorAccess |
+| EndpointSidePrefixConstruction | lemma | proof | open | - | Tail-free side-prefix corridor with fixed terminal geometry | EndpointSidePrefixAttachment, FinitePolygonalSet, PolygonalArc, PolygonalSideStrips |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
 | EndpointUnitDiskAlternatingVertexList | definition | definition | closed | - | - | Preamble |
 | EndpointUnitDiskAlternatingVertexListArc | helper | proof | closed | - | Alternating vertex list gives a polygonal arc | EndpointUnitDiskAlternatingVertexList, PolygonalArc |
@@ -182,14 +181,12 @@
 | FiniteStraightLineComplexCarrierCompact | lemma | proof | closed | - | - | Preamble |
 | FiniteStraightLineComplexComplementComponents | helper | proof | closed | - | - | FinitePointComplementBaseCase |
 | FiniteStraightLineComplexOneEdgeComplementComponents | helper | proof | closed | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ComplementComponentsFiniteHitFamily, ConnectedSubsetContainedInUniqueComplementComponent, FiniteConnectedIntersectionGrouping, FiniteStraightLineComplexCarrierCompact, OneEdgeEndpointNonincidentFeatureSeparation, OneEdgeEndpointRadiusRefinement, OneEdgeEndpointSectorComplementPackage, OneEdgeGroupedLocalPieceHit, OneEdgeMiddleOpenSegmentNeighborhood, OneEdgeMiddleParametersFromEndpointRadii, OneEdgeMiddleRectangleEndpointBallOverlaps, OneEdgeMiddleRectangleSidePieces, OneEdgeOldComponentBookkeeping, OneEdgeRawLocalFiniteCover, OpenConnectedComponentPolygonallyConnected, PolygonalPathOrderedFirstHitPrefix, PositiveSeparation |
-| FiniteWalkCycleErasure | helper | proof | closed | - | Cycle erasure for a finite graph walk | Preamble |
 | GeometricArcCarrierCompact | helper | proof | closed | - | Compact nonempty geometric edge carriers | GeometricArcDrawing |
 | GeometricArcCarrierEndpointOrInterior | helper | proof | closed | - | Carrier points are endpoints or relative-interior points | GeometricArcDrawing |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
 | GeometricArcDrawingEdgeParametrization | helper | proof | closed | - | Uniform edge parametrization | GeometricArcDrawing |
 | InducedSubdrawingBridge | lemma | proof | closed | - | Induced vertex subdrawings | OrdinaryPolygonalDrawing |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
-| IsolatedBranchComponentBypass | lemma | proof | closed | - | Same-component isolated-branch bypass | ComplementComponent, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalPath, PolygonalPathToPolygonalArc, PolygonallyPathConnected |
 | JordanComponentFrontiers | lemma | proof | open | - | - | ComplementComponent, JordanLocalSideData, SimpleClosedPolygonalCurveComplementOpen |
 | JordanExteriorLocalSideUnbounded | lemma | proof | open | - | - | JordanLocalSideData |
 | JordanGenericRayReachesLocalSide | lemma | proof | open | - | - | FinitePolygonalSet, JordanExteriorLocalSideUnbounded, JordanLocalSideData, PolygonalArc, PolygonalSideStrips, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
@@ -202,7 +199,7 @@
 | LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
 | LocalSubdivisionWindowControl | helper | proof | closed | - | - | PolygonalPath |
 | NatSInfRangeAttained | helper | proof | closed | - | Attainment of the infimum of a nonempty natural range | Preamble |
-| NoAdjacentMinimalDrawing | lemma | proof | closed | - | - | AdjacentCrossingTailFreeReduction, CrossingNumber, CrossingNumberAttained |
+| NoAdjacentMinimalDrawing | lemma | proof | closed | - | - | AdjacentEdgeTailFreeReroute, CrossingNumber, CrossingNumberAttained |
 | OneEdgeEndpointGermPositiveRayDistinct | helper | proof | closed | - | - | Preamble |
 | OneEdgeEndpointNonincidentFeatureSeparation | helper | proof | closed | - | - | PositiveSeparation |
 | OneEdgeEndpointRadiusRefinement | helper | proof | closed | - | - | Preamble |
@@ -387,20 +384,7 @@
 | PolygonalPathMultiplicityCyclicPresentation | lemma | proof | closed | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity |
 | PolygonalPathOrderedFirstHitPrefix | helper | proof | closed | - | - | PolygonalPath, StraightSegmentFirstHitPrefix |
 | PolygonalPathOriginalSegmentGap | lemma | proof | closed | - | Safe gap subpath on an original segment | PolygonalPathSegment |
-| PolygonalPathPairwiseCutVertexSetExists | helper | proof | closed | - | Finite pairwise cut vertices for a polygonal path | PolygonalPath |
-| PolygonalPathRawStraightLineComplex | definition | definition | closed | - | - | PolygonalPath |
-| PolygonalPathRawStraightLineComplexExists | helper | proof | closed | - | Raw refinement of a polygonal path | PolygonalPathPairwiseCutVertexSetExists, PolygonalPathRawStraightLineComplex, PolygonalPathRetainedElementaryEdgeNoCutOpen, PolygonalPathRetainedElementaryEdgesDistinctMeetAtCommonEndpoints, PolygonalPathRetainedElementaryEdgesExists, PolygonalPathRetainedElementaryRawWalkExists |
-| PolygonalPathRetainedElementaryEdgeNoCutOpen | helper | proof | closed | - | Retained elementary edges have no cut vertex in their interiors | PolygonalPathRetainedElementaryEdges |
-| PolygonalPathRetainedElementaryEdges | definition | definition | closed | - | - | PolygonalPath |
-| PolygonalPathRetainedElementaryEdgesDistinctMeetAtCommonEndpoints | helper | proof | closed | - | - | PolygonalPathPairwiseCutVertexSetExists, PolygonalPathRetainedElementaryEdgeNoCutOpen |
-| PolygonalPathRetainedElementaryEdgesExists | helper | proof | closed | - | Retained elementary edge representatives | PolygonalPathRetainedElementaryEdges, PolygonalPathSegmentSubdivisionDataExists |
-| PolygonalPathRetainedElementaryRawWalkExists | helper | proof | closed | - | Raw walk through retained elementary edges | FiniteSortedRealCutListEndpointEntries, PolygonalPathRetainedElementaryEdges |
 | PolygonalPathSegment | helper | proof | closed | - | - | PolygonalPath |
-| PolygonalPathSegmentSubdivisionDataExists | helper | proof | closed | - | One-segment subdivision by cut vertices | FiniteElementarySegmentCutParameterList, FiniteSortedRealCutListCoversUnitInterval, PolygonalPath |
-| PolygonalPathStraightLineComplex | definition | definition | closed | - | Straight-line complex carried by a polygonal path | PolygonalPath |
-| PolygonalPathStraightLineComplexOfRaw | helper | proof | closed | - | Cycle erasure packages a raw refinement | FiniteWalkCycleErasure, PolygonalPathRawStraightLineComplex, PolygonalPathStraightLineComplex |
-| PolygonalPathStraightLineComplexToArc | helper | proof | closed | - | A normalized path complex realizes a polygonal arc | PolygonalArc, PolygonalPathStraightLineComplex |
-| PolygonalPathToPolygonalArc | lemma | proof | closed | - | Simple subarc of a polygonal path | FiniteWalkCycleErasure, PolygonalArc, PolygonalPath, PolygonalPathRawStraightLineComplexExists, PolygonalPathStraightLineComplexOfRaw, PolygonalPathStraightLineComplexToArc |
 | PolygonalReplacementBoundaryPointData | definition | definition | closed | - | - | PolygonalReplacementControlDiskData |
 | PolygonalReplacementBoundaryPointDataExists | helper | proof | closed | - | Finite control-boundary points on the original arcs | PolygonalReplacementBoundaryPointData |
 | PolygonalReplacementBoundaryPointParametersExist | helper | proof | closed | - | Boundary points have unique owner-edge parameters | GeometricArcDrawingEdgeParametrization, PolygonalReplacementBoundaryPointData |
@@ -498,7 +482,6 @@
 | StraightSegmentPolygonalArc | lemma | proof | closed | - | A nondegenerate segment is a polygonal arc | PolygonalArc |
 | SumFaceDegrees | lemma | proof | closed | - | - | PlaneFaceData |
 | SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences, PolygonalReplacementForGeometricArcs |
-| TerminalSectorAccess | definition | definition | closed | - | - | PolygonalArc |
 | ThreeCoordinateInsideToOutsideSideCountOdd | helper | proof | closed | - | - | Preamble |
 | ThreeCoordinateOutsideToOutsideSideCountEven | helper | proof | closed | - | - | Preamble |
 | ThreeCoordinateSideEventNonconstantOfFinite | helper | proof | closed | - | - | Preamble |
@@ -538,4 +521,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 534 nodes | **Closed:** 519 | **Open:** 15
+**Total:** 517 nodes | **Closed:** 502 | **Open:** 15

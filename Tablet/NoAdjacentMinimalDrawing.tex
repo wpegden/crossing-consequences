@@ -13,9 +13,13 @@ such that every ordinary polygonal drawing \(E\) of \(G\) satisfies
 \[
   \operatorname{cr}(G)\le |E.\operatorname{crossingSet}|.
 \]
-If the adjacent-edge crossing count of \(D\) were nonzero, then
-\(\noderef{AdjacentCrossingTailFreeReduction}\) would give an ordinary
-polygonal drawing \(D'\) of \(G\) with
+If the adjacent-edge crossing count of \(D\) were nonzero, its definition in
+\(\noderef{OrdinaryPolygonalDrawing}\) would make the filtered crossing set
+nonempty.  Choose a point in that filter.  Its membership certificate supplies
+distinct edges \(\alpha,\beta\), a vertex \(u\) incident with both, and
+membership of the point in the relative interiors of both edge arcs.  Apply
+\(\noderef{AdjacentEdgeTailFreeReroute}\) to this crossed adjacent pair.  It
+gives an ordinary polygonal drawing \(D'\) of \(G\) with
 \[
   |D'.\operatorname{crossingSet}|<|D.\operatorname{crossingSet}|
     =\operatorname{cr}(G),

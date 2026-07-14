@@ -3,6 +3,7 @@ import Tablet.BigonReroute
 import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArcReverse
 import Tablet.PolygonalArcFiniteInteriorFirstPoint
+import Tablet.PolygonalArcCollar
 
 open Classical
 noncomputable section
