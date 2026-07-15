@@ -96,7 +96,7 @@
 | EndpointSidePrefixEventBridge | proof | Transverse three-segment bridge in an event slice | closed |
 | EndpointSidePrefixEventInjectiveCharge | proof | Finite injective charging from one contact per event | closed |
 | EndpointSidePrefixFiniteEventSplice | proof | Finite iteration of ordered endpoint-free event splices | open |
-| EndpointSidePrefixOneEventSplice | proof | One endpoint-free event-ball splice with retained-piece transfer | open |
+| EndpointSidePrefixOneEventSplice | proof | One endpoint-free event-ball splice with retained-piece transfer | closed |
 | EndpointSidePrefixTerminalAssembly | proof | First-contact truncation and explicit terminal attachment | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |
@@ -555,4 +555,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 533/550 closed
+**Summary:** 534/550 closed
