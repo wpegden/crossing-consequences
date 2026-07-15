@@ -83,11 +83,32 @@ first-contact formula gives \(|F|\cap|T|=\varnothing\); the remainder contains
 
 The point-cut carrier formulas and the first-segment containments already
 proved give \(|F|\subseteq[v_0,v_1]\) and
-\(F^\circ\subseteq(v_0,v_1)\).  The point-cut relative-interior fields
-directly give \(F^\circ,R^\circ\subseteq P_q^\circ\).  Finally apply the
-prefix- or suffix-segment-transfer field for the cut at \(a\) after the
-old-to-\(P_q\) transfer.  The hypotheses that the point differs from \(q\)
-and \(a\) are exactly the endpoint exclusions required by those two transfer
-fields.  The resulting direction multiplier is the product of two nonzero
-scalars and is nonzero, proving the last assertion.
+\(F^\circ\subseteq(v_0,v_1)\).  We now derive, rather than assume, the two
+relative-interior inclusions.  Since \(a\in P_q^\circ\), the relative-interior
+definition in \noderef{PolygonalArc} gives
+\(a\ne s(P_q)\) and \(a\ne t(P_q)=q\).  The endpoint and carrier facts for
+the cut give \(q=t(R)\in|R|\) and \(s(P_q)=s(F)\in|F|\).  If
+\(q\in|F|\), then
+\(q\in|F|\cap|R|=\{a\}\), forcing \(q=a\), contrary to
+\(a\ne q\).  Hence \(q\notin|F|\).  Symmetrically, if
+\(s(P_q)\in|R|\), then the same singleton-intersection formula forces
+\(s(P_q)=a\), contrary to \(a\ne s(P_q)\).  Thus
+\(s(P_q)\notin|R|\).
+
+Let \(z\in F^\circ\).  The prefix-carrier inclusion for the cut gives
+\(z\in|P_q|\).  Because \(s(F)=s(P_q)\), membership in \(F^\circ\)
+excludes \(s(P_q)\); and because \(z\in|F|\) while \(q\notin|F|\), it
+also excludes \(t(P_q)=q\).  Unfolding relative interior therefore gives
+\(z\in P_q^\circ\).  This proves \(F^\circ\subseteq P_q^\circ\).  If
+instead \(z\in R^\circ\), the suffix-carrier inclusion gives
+\(z\in|P_q|\); the equality \(t(R)=q=t(P_q)\) excludes \(t(P_q)\), and
+the fact \(s(P_q)\notin|R|\) excludes \(s(P_q)\).  Hence again the
+relative-interior definition gives \(z\in P_q^\circ\), proving
+\(R^\circ\subseteq P_q^\circ\).
+
+Finally apply the prefix- or suffix-segment-transfer field for the cut at
+\(a\) after the old-to-\(P_q\) transfer.  The hypotheses that the point
+differs from \(q\) and \(a\) are exactly the endpoint exclusions required
+by those two transfer fields.  The resulting direction multiplier is the
+product of two nonzero scalars and is nonzero, proving the last assertion.
 \end{proof}
