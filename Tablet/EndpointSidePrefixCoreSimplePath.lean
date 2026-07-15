@@ -8,7 +8,7 @@ import Tablet.StraightSegmentPolygonalArc
 import Tablet.FinitePolygonalSetUnionOfFiniteIntersection
 import Tablet.FinitePolygonalSetSegmentIntersectionOfEndpointOffLines
 import Tablet.FinitePolygonalPerturbation
-import Tablet.PolygonalPathToPolygonalArcWithProtectedFirstSegment
+import Tablet.PolygonalPathToPolygonalArc
 
 set_option maxHeartbeats 800000
 
@@ -618,14 +618,74 @@ lemma EndpointSidePrefixCoreSimplePath
   have hSourceNeTarget : Aarc.source ≠ predecessor.source := by
     intro heq
     exact hSourceNotSide (heq ▸ hPredecessorSourceSide)
-  obtain ⟨P, hPsource, hPtarget, hPwhole, hPcarrier, hPinterior,
-      hPfirst⟩ :=
-    PolygonalPathToPolygonalArcWithProtectedFirstSegment
-      whole SelectedSide StartSector Aarc.source a0
-      rfl (by simpa [hwholeSource, hwholeTarget] using hSourceNeTarget)
-      hwholeCarrier hSourceNotSide hwholeLength hwholeRest
-      hwholeZero hwholeOne hInitial hInitialOpen
-  rcases hPfirst with ⟨hfirst, hfirstCarrier, hfirstOpen⟩
+  obtain ⟨P, hPsourceWhole, hPtargetWhole, hPwhole, hPlocal⟩ :=
+    PolygonalPathToPolygonalArc whole
+      (by simpa [hwholeSource, hwholeTarget] using hSourceNeTarget)
+  have hPsource : P.source = Aarc.source :=
+    hPsourceWhole.trans hwholeSource
+  have hPtarget : P.target = predecessor.source :=
+    hPtargetWhole.trans hwholeTarget
+  have hfirst : 0 + 1 < P.vertices.length := P.length_ge_two
+  have hPzero : P.vertices[0] = Aarc.source := by
+    have hhead := P.source_eq_head
+    rw [List.head?_eq_getElem?] at hhead
+    rw [List.getElem?_eq_getElem (by omega)] at hhead
+    exact (Option.some.inj hhead).trans hPsource
+  have hfirst_ne : P.vertices[0] ≠ P.vertices[1] := by
+    intro heq
+    have hidx : (0 : ℕ) = 1 :=
+      (P.simple_vertices.getElem_inj_iff
+        (i := 0) (j := 1) (hi := by omega) (hj := by omega)).1 heq
+    omega
+  rcases hPlocal 0 hfirst with ⟨j, hj, hrefines⟩
+  have hjzero : j = 0 := by
+    by_contra hjne
+    have hsP :
+        Aarc.source ∈ segment ℝ P.vertices[0] P.vertices[1] := by
+      rw [← hPzero]
+      exact left_mem_segment ℝ P.vertices[0] P.vertices[1]
+    have hsWhole :
+        Aarc.source ∈ segment ℝ whole.vertices[j] whole.vertices[j + 1] :=
+      hrefines hsP
+    exact hSourceNotSide (hwholeRest j hj hjne hsWhole)
+  have hfirstCarrier :
+      segment ℝ P.vertices[0] P.vertices[1] ⊆
+        StartSector ∪ ({Aarc.source} : Set E) := by
+    intro p hp
+    apply hInitial
+    have hpWhole := hrefines hp
+    subst j
+    convert hpWhole using 1
+    congr 1
+    simpa using hwholeOne.symm
+  have hfirstOpen :
+      openSegment ℝ P.vertices[0] P.vertices[1] ⊆ StartSector := by
+    intro p hp
+    have hpProtected := hfirstCarrier
+      (openSegment_subset_segment ℝ P.vertices[0] P.vertices[1] hp)
+    rcases hpProtected with hpStart | hpSource
+    · exact hpStart
+    · have hpEq : p = Aarc.source := by simpa using hpSource
+      have hleft :
+          P.vertices[0] ∈ openSegment ℝ P.vertices[0] P.vertices[1] := by
+        simpa [hPzero, hpEq] using hp
+      exact False.elim
+        (hfirst_ne
+          ((left_mem_openSegment_iff (𝕜 := ℝ)
+            (x := P.vertices[0]) (y := P.vertices[1])).1 hleft))
+  have hPcarrier :
+      P.carrier ⊆ SelectedSide ∪ ({Aarc.source} : Set E) := by
+    intro p hp
+    exact hwholeCarrier (hPwhole hp)
+  have hPinterior : P.relativeInterior ⊆ SelectedSide := by
+    intro p hp
+    rw [P.relativeInterior_eq] at hp
+    have hpUnion := hwholeCarrier (hPwhole hp.1)
+    rcases hpUnion with hpSide | hpSource
+    · exact hpSide
+    · have hpEq : p = Aarc.source := by simpa using hpSource
+      exact False.elim
+        (hp.2 (Or.inl (hpEq.trans hPsource.symm)))
   refine ⟨P, hPsource, hPtarget, hPcarrier, hPinterior, ?_, ?_,
     P.simple_vertices, P.segment_intersections,
     P.vertices_avoid_nonincident_interiors, hfirst, hfirstCarrier,

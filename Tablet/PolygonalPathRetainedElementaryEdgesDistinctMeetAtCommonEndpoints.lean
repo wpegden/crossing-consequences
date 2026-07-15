@@ -1,5 +1,4 @@
-import Tablet.PolygonalPathPairwiseCutVertexSetExists
-import Tablet.PolygonalPathRetainedElementaryEdgeNoCutOpen
+import Tablet.PolygonalPathRetainedElementaryEdges
 import Mathlib.Tactic
 
 open Classical
@@ -37,7 +36,16 @@ lemma PolygonalPathRetainedElementaryEdgesDistinctMeetAtCommonEndpoints
         e ∈ retainedEdgesData.retainedEdges →
           ∀ v : EuclideanSpace ℝ (Fin 2),
             v ∈ cutVertices → v ∉ openSegment ℝ e.1 e.2 :=
-    PolygonalPathRetainedElementaryEdgeNoCutOpen γ cutVertices retainedEdgesData
+    by
+      intro e he v hv
+      rcases retainedEdgesData.retained_edge_data e he with
+        ⟨_hsrc, _htgt, _hne, i, hseg, k, hk, horient, _hsub, _hcarrier⟩
+      rcases horient with hdir | hrev
+      · subst e
+        exact retainedEdgesData.elementary_no_cut_open i hseg k hk v hv
+      · subst e
+        simpa [openSegment_symm] using
+          (retainedEdgesData.elementary_no_cut_open i hseg k hk v hv)
   have exact_of_open_disjoint :
       ∀ e f : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
         Disjoint (openSegment ℝ e.1 e.2) (openSegment ℝ f.1 f.2) →
@@ -411,4 +419,3 @@ lemma PolygonalPathRetainedElementaryEdgesDistinctMeetAtCommonEndpoints
     (retained_no_cut_open f hf e.2 hetgt)
     (retained_no_cut_open e he f.1 hfsrc)
     (retained_no_cut_open e he f.2 hftgt)
-

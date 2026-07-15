@@ -395,7 +395,6 @@
 | PolygonalPathPairwiseCutVertexSetExists | proof | Finite pairwise cut vertices for a polygonal path | closed |
 | PolygonalPathRawStraightLineComplex | definition | - | closed |
 | PolygonalPathRawStraightLineComplexExists | proof | Raw refinement of a polygonal path | closed |
-| PolygonalPathRetainedElementaryEdgeNoCutOpen | proof | Retained elementary edges have no cut vertex in their interiors | closed |
 | PolygonalPathRetainedElementaryEdges | definition | - | closed |
 | PolygonalPathRetainedElementaryEdgesDistinctMeetAtCommonEndpoints | proof | - | closed |
 | PolygonalPathRetainedElementaryEdgesExists | proof | Retained elementary edge representatives | closed |
@@ -406,7 +405,6 @@
 | PolygonalPathStraightLineComplexOfRaw | proof | Cycle erasure packages a raw refinement | closed |
 | PolygonalPathStraightLineComplexToArc | proof | A normalized path complex realizes a polygonal arc | closed |
 | PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | closed |
-| PolygonalPathToPolygonalArcWithProtectedFirstSegment | proof | Loop erasure retaining a protected first segment | closed |
 | PolygonalReplacementBoundaryPointData | definition | - | closed |
 | PolygonalReplacementBoundaryPointDataExists | proof | Finite control-boundary points on the original arcs | closed |
 | PolygonalReplacementBoundaryPointParametersExist | proof | Boundary points have unique owner-edge parameters | closed |
@@ -542,4 +540,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 521/537 closed
+**Summary:** 519/535 closed

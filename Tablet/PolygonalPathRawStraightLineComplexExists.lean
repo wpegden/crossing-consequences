@@ -1,6 +1,5 @@
 import Tablet.PolygonalPathPairwiseCutVertexSetExists
 import Tablet.PolygonalPathRawStraightLineComplex
-import Tablet.PolygonalPathRetainedElementaryEdgeNoCutOpen
 import Tablet.PolygonalPathRetainedElementaryEdgesExists
 import Tablet.PolygonalPathRetainedElementaryEdgesDistinctMeetAtCommonEndpoints
 import Tablet.PolygonalPathRetainedElementaryRawWalkExists
@@ -21,7 +20,16 @@ lemma PolygonalPathRawStraightLineComplexExists (γ : PolygonalPath) :
         e ∈ retainedEdgesData.retainedEdges →
           ∀ v : EuclideanSpace ℝ (Fin 2),
             v ∈ cutVertices → v ∉ openSegment ℝ e.1 e.2 :=
-    PolygonalPathRetainedElementaryEdgeNoCutOpen γ cutVertices retainedEdgesData
+    by
+      intro e he v hv
+      rcases retainedEdgesData.retained_edge_data e he with
+        ⟨_hsrc, _htgt, _hne, i, hseg, k, hk, horient, _hsub, _hcarrier⟩
+      rcases horient with hdir | hrev
+      · subst e
+        exact retainedEdgesData.elementary_no_cut_open i hseg k hk v hv
+      · subst e
+        simpa [openSegment_symm] using
+          (retainedEdgesData.elementary_no_cut_open i hseg k hk v hv)
   have retained_distinct_edges_meet_at_common_endpoints :
       ∀ e f : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
         e ∈ retainedEdgesData.retainedEdges →
@@ -82,4 +90,3 @@ lemma PolygonalPathRawStraightLineComplexExists (γ : PolygonalPath) :
     rcases (retainedEdgesData.retained_edge_data e he).2.2.2 with
       ⟨_i, _hseg, _k, _hk, _horient, _hsub, hcarrier⟩
     exact hcarrier
-

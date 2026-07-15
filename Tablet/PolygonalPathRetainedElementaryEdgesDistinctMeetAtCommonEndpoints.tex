@@ -9,12 +9,21 @@ retained edges of $D$ meet exactly in their common endpoint set:
 \]
 \end{helper}
 \begin{proof}
-We use the retained-edge data from \noderef{PolygonalPathRetainedElementaryEdges}
-and the no-cut-open consequence \noderef{PolygonalPathRetainedElementaryEdgeNoCutOpen}.
-First observe that no endpoint of one retained edge lies in the relative interior
-of another retained edge.  Indeed, every retained endpoint belongs to $V$ by the
-retained-edge data, and the no-cut-open lemma says that no point of $V$ lies in
+We use the retained-edge data from
+\noderef{PolygonalPathRetainedElementaryEdges}.  Its retained-edge provenance
+projection assigns to every retained oriented edge \(e\) a nondegenerate
+listed parent segment, two consecutive subdivision parameters, and an
+orientation: \(e\) is either the corresponding elementary edge \((a,b)\) or
+its reverse \((b,a)\).  Its elementary no-cut-open projection says directly
+that no point of \(V\) lies in the open segment \((a,b)\).  Reversing the
+orientation does not change this open segment, so no point of \(V\) lies in
 the relative interior of any retained edge.
+
+First observe that no endpoint of one retained edge lies in the relative
+interior of another retained edge.  Indeed, the endpoint projections of the
+same retained-edge datum put every retained endpoint in \(V\), while the
+preceding direct application of the elementary no-cut-open projection excludes
+every point of (V) from that relative interior.
 
 It remains to prove that the two open retained subsegments are disjoint.  Suppose
 for contradiction that a point $x$ lies in both relative interiors.  Recover from
@@ -24,10 +33,9 @@ edges.  Since the retained edges are contained in their parent listed segments,
 $x$ lies in
 \([A_i,B_i]\cap[A_j,B_j]\).
 
-If this parent intersection is finite, the cut-vertex hypothesis, which is the
-finite-intersection field supplied by
-\noderef{PolygonalPathPairwiseCutVertexSetExists}, puts $x$ in $V$.  This
-contradicts the no-cut-open property for the first retained edge.
+If this parent intersection is finite, the cut-vertex hypothesis puts $x$ in
+$V$.  This contradicts the elementary no-cut-open projection for the first
+retained edge, after accounting for its stored orientation as above.
 
 If the parent intersection is not finite, then it cannot be subsingleton: if every
 two points in it were equal, it would be finite.  Hence there are distinct
@@ -57,4 +65,3 @@ first edge, and the symmetric argument shows that it is an endpoint of the
 second.  The reverse inclusion is immediate because a common endpoint lies on
 both closed segments.
 \end{proof}
-
