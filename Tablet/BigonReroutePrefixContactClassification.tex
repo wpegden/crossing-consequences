@@ -1,0 +1,75 @@
+\begin{lemma}[Classification of contacts on the new bigon prefix]
+Let \(D\) be an ordinary polygonal drawing of a finite simple graph \(G\),
+let \(\alpha,\beta\) be edges, let \(u\) be a vertex, and let \(x,y\) be
+points.  Let \(A_0,B_0,B_0^+\) be polygonal arcs with respective carriers
+\(A,B,B^+\), assume \(D(u)\in A\), and put
+\[
+ R_\beta=|\gamma_D(\beta)|
+   \setminus\bigl((B\cup B^+)\setminus\{y\}\bigr).
+\]
+For an edge \(e\), define
+\[
+ H_e=
+ \begin{cases}
+ |\gamma_D(e)|\setminus(A\setminus\{D(u),x\}),&e=\alpha,\\
+ |\gamma_D(e)|\setminus
+   ((B\setminus\{D(u),x\})\cup(B^+\setminus\{x,y\})),
+     &e\ne\alpha\text{ and }e=\beta,\\
+ |\gamma_D(e)|,&e\ne\alpha\text{ and }e\ne\beta,
+ \end{cases}
+\]
+and set
+\[
+ H=\bigcup_e H_e\ \cup\ \{D(v):v\ne u\}.
+\]
+Let \(K\) be a finite polygonal presentation with \(|K|=H\), such that
+every \(D(v)\), \(v\ne u\), is a listed point of \(K\), and every listed
+point of \(K\) lies in a bad set \(Z\).
+
+Let \(X_A\) be a finite set and let \(E\) be an endpoint-side prefix
+attachment in the sense of \(\noderef{EndpointSidePrefixAttachment}\), for
+\(A_0,B_0,B_0^+,R_\beta,H,Z\), auxiliary regions \(\Delta_x,Q_x\), the
+presentation \(K\), and contact set \(X_A\).  Let \(B_{\rm pre}\) be a
+polygonal arc with source \(D(u)\).  Assume its relative interior avoids
+\(A\cup B\cup B^+\cup R_\beta\), and
+\[
+ B_{\rm pre}^\circ\cap H=E.X_{\rm new}.
+\]
+Then no graph vertex lies in the relative interior of \(B_{\rm pre}\).
+Moreover, if an unchanged edge \(e\ne\beta\) meets that relative interior at
+\(p\), then \(p\in E.X_{\rm new}\), and \(e\) is the unique old graph edge
+whose relative interior contains \(p\).
+\end{lemma}
+\begin{proof}
+First consider a graph vertex image in \(B_{\rm pre}^\circ\).  It cannot be
+\(D(u)\), because \(D(u)\) is the source.  If it is \(D(v)\) with
+\(v\ne u\), the definition of \(H\) puts it in \(H\), while the presentation
+hypothesis also puts it among the listed points of \(K\).  The displayed contact identity
+therefore puts it in \(E.X_{\rm new}\).  But the clean-contact field of
+\noderef{EndpointSidePrefixAttachment} says that every point of
+\(E.X_{\rm new}\) is not a listed point of \(K\), a contradiction.  This
+proves vertex avoidance.
+
+Let \(p\in B_{\rm pre}^\circ\cap\gamma_D(e)^\circ\), where
+\(e\ne\beta\).  If \(e=\alpha\), the prefix avoidance excludes \(p\in A\),
+so the retained \(\alpha\)-summand in the defining union for \(H\) contains
+\(p\).  If \(e\ne\alpha,\beta\), the whole old \(e\)-carrier is a summand of
+\(H\).  Thus in either case \(p\in H\), and the exact prefix-contact equation
+gives \(p\in E.X_{\rm new}\).
+
+The clean-contact field of
+\noderef{EndpointSidePrefixAttachment} now supplies a listed segment \(s\)
+of \(K\), with \(p\) in its open segment and with \(p\) not a listed point.
+By \noderef{BigonRerouteFinitePresentationLocalBranch}, some positive ball
+around \(p\) meets \(K\) exactly in \(s\).  Since \(|K|=H\), the same local
+identity holds for \(H\).  The three old sets \(A,B,B^+\) are closed because
+they are polygonal-arc carriers, by
+\noderef{PolygonalArcCarrierCompact}.  The prefix avoidance also gives
+\(p\notin A\cup B\cup B^+\).  Apply
+\noderef{BigonRerouteContactOldEdgeOwner} with these facts.  It produces a
+unique old edge owner of \(p\).  The given edge \(e\) already contains \(p\)
+in its old relative interior, so uniqueness identifies the owner with
+\(e\).  Any other old edge whose relative interior contains \(p\) is
+identified with the same owner, hence with \(e\).  This proves the claimed
+classification.
+\end{proof}

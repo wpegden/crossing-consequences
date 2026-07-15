@@ -1,0 +1,88 @@
+\begin{lemma}[Intersection classification after a bigon splice]
+Let \(D\) be an ordinary polygonal drawing, let \(\beta\) be an edge incident
+with \(u\), and let \(x\) be an old crossing in
+\(\gamma_D(\beta)^\circ\).  Let \(y\ne x\) also lie in
+\(\gamma_D(\beta)^\circ\).  Suppose \(B\subseteq|\gamma_D(\beta)|\),
+\(y\in B^+\), \(x\) is the only old crossing on \(B^+\), and no vertex image
+lies on \(B^+\).  Let
+\[
+ p\in X_B\quad\Longleftrightarrow\quad
+ p\in B\setminus\{D(u),x\}\ \hbox{ and }\ p\in H.
+\]
+
+Let \(\tau\) be the ordered retained \(\beta\)-tail of
+\noderef{BigonRerouteOrderedBetaTailData}, and assume \(x\notin|\tau|\).
+Let \(B_{\rm pre}\) be a polygonal arc from \(D(u)\) to \(y\) whose relative
+interior contains no graph vertex.  Assume that for every old edge
+\(e\ne\beta\) and every
+\(p\in B_{\rm pre}^\circ\cap\gamma_D(e)^\circ\), one has
+\(p\in X_{\rm new}\), and \(e\) is the unique old edge whose relative
+interior contains \(p\).
+
+Let \(\beta'\) be a polygonal arc satisfying
+\[
+ s(\beta')=D(u),\qquad t(\beta')=D(v_\beta),qquad
+ |\beta'|=|B_{\rm pre}|\cup|\tau|,
+\]
+\[
+ (\beta')^\circ=(|B_{\rm pre}|\cup|\tau|)
+   \setminus\{D(u),D(v_\beta)\},
+\]
+where \(v_\beta\) is the far endpoint stored by the tail datum.  Define the
+new edge assignment to use \(\beta'\) on \(\beta\) and the old arc on every
+other edge.
+
+Then the new edge assignment avoids all graph vertices and has no triple
+relative-interior intersection.  Every point common to two distinct new
+edge interiors lies in
+
+\[
+ ((X(D)\setminus\{x\})\setminus X_B)\cup X_{\rm new}.
+\]
+\end{lemma}
+\begin{proof}
+First, \(y\) lies in the old \(\beta\)-relative interior.  If an unchanged
+edge also contained \(y\) in its relative interior, the old crossing-set
+specification would make (y) an old crossing.  The clean-(B^+) hypothesis
+would then give (y=x), contrary to the choice of (y).  Thus no unchanged
+edge meets (y) in its relative interior.
+
+The relative interior of the concatenated \(\beta\)-arc splits into the new
+prefix relative interior, the join point (y), and the retained-tail
+relative interior.  This follows directly from its carrier and endpoint
+equations.  A vertex on the first part is excluded by the prefix
+classification; a vertex at (y) is excluded by the clean-(B^+) hypothesis;
+and a vertex on the last part is excluded by the old drawing's vertex law in
+\noderef{OrdinaryPolygonalDrawing},
+because the tail relative interior is contained in the old
+\(\beta\)-relative interior.  All unchanged edges retain the old vertex law.
+
+For a triple intersection involving no new \(\beta\)-arc, use the old
+no-three-edge law.  If the common point is on the new prefix, the two
+unchanged edges through it are equal by the assumed unique-old-owner
+condition, contradicting their assumed distinctness.  It cannot be the join
+(y) by the first paragraph.
+If it is on the retained tail, the tail-to-old-relative-interior inclusion
+turns it into a triple intersection of the old \(\beta\)-arc and the two
+unchanged arcs, again contradicting the old no-three-edge law.  These cases
+are symmetric in the position occupied by \(\beta\).
+
+It remains to localize a two-edge intersection (p).  If one edge is the
+new \(\beta\)-edge and (p) is on the new prefix, the prefix-contact
+classification puts (p) in (X_{\rm new}).  The join case is impossible.
+On the retained tail, (p) is an old \(\beta\)-intersection, so the old
+crossing-set specification puts it in (X(D)).  It is not (x), since
+(x) is excluded from the retained tail.  It is not in (X_B): membership
+in (X_B) would put it on (B), whereas the ordered tail meets
+(B\cup B^+) only at (y), already excluded.  Hence this case belongs to
+((X(D)\setminus\{x\})\setminus X_B).
+
+Finally suppose both edges are unchanged.  Their common point is an old
+crossing.  It is not (x), because adjoining the old \(\beta\)-interior at
+(x) would violate the old no-three-edge law.  If it belonged to (X_B),
+then it would lie on (B\subseteq|\beta|); since it is in an unchanged edge
+interior, it is not a graph vertex, so this carrier membership is old
+\(\beta\)-relative-interior membership.  The same no-three-edge law gives a
+contradiction.  Thus it too lies in the retained-old candidate set, proving
+the stated localization and all three conclusions.
+\end{proof}

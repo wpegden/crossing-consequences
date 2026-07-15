@@ -189,25 +189,44 @@ No vertex image other than \(D(u)\) lies on \(B'\), and
 \]
 \end{lemma}
 \begin{proof}
-SKETCH:
 Write \(u_0=D(u)\).  The ordinary-drawing hypotheses and the clean short
-subarc \(B^+\) imply that \(u_0,x,y\) are distinct,
+subarc \(B^+\) first give the following elementary consequences.  The
+points \(u_0,x,y\) are pairwise distinct: the first inequality follows from
+the distinct endpoints in \(\noderef{PolygonalArc}\), the second from the
+vertex-avoidance law in \(\noderef{OrdinaryPolygonalDrawing}\) on the old
+\(\beta\)-relative interior, and the third is assumed.  Moreover,
 \[
  A\cap B^+=\{x\},\qquad B^+\cap H=\{x,y\}.
 \]
-Indeed, another point of \(A\cap B^+\) would be another \(\alpha\)-\(\beta\)
-crossing on \(B^+\), and an additional point of \(B^+\cap H\) would be either
-another crossing, a forbidden vertex image, or a point of a removed
-\(\beta\)-portion.  From the definitions of \(R_\beta\) and \(H\),
+For the first identity, a point other than \(x\) belongs to the old relative
+interiors of both \(\alpha\) and \(\beta\): vertex avoidance on \(B^+\)
+turns its \(\alpha\)-carrier membership into relative-interior membership,
+and the clean-short-piece hypothesis does the same for \(\beta\).  The old
+crossing-set specification and the uniqueness of the crossing on \(B^+\)
+then force the point to be \(x\).  For the second identity, expand the
+definition of \(H\).  Its vertex summand is impossible on \(B^+\).  Its
+\(\alpha\)-summand or any third-edge summand would again produce an old
+crossing on \(B^+\), hence \(x\).  Its \(\beta\)-summand contains a point of
+\(B^+\) only when that point is \(x\) or \(y\).  The reverse inclusions follow
+from the defining equations and the displayed incidences.
+
+The definitions of \(R_\beta\) and \(H\) also give
 \[
  y\in R_\beta,\qquad R_\beta\subseteq H,\qquad
  R_\beta\cap(B\cup B^+)=\{y\},\qquad y\notin A.
 \]
-No nondegenerate segment lies in \(A\cap H\): the relative interior of the
-\(\alpha\)-copy was removed from its own summand, distinct old edge arcs have
-no common nondegenerate subarc by
-\(\noderef{OrdinaryPolygonalDrawing}\), and finitely many vertex images contain
-no segment.
+Here the first and third assertions are immediate from the set difference
+defining \(R_\beta\).  For its inclusion in \(H\), use the retained
+\(\beta\)-summand; a point excluded from that summand would lie in the
+removed part of \(B\cup B^+\), contrary to membership in \(R_\beta\), except
+possibly at \(y\), which the summand retains.  Finally, \(y\in A\) together
+with \(y\in B^+\) would contradict \(A\cap B^+=\{x\}\).
+
+No nondegenerate segment is contained in \(A_0\cap H\).  Indeed, if
+\([a,b]\) were such a segment with \(a\ne b\), its open part is infinite.
+Choose a point \(z\in(a,b)\) outside the finite set
+\(X_A\cup\{s(A_0),t(A_0)\}\).  The exact definition of \(X_A\), applied to
+\(z\in A\cap H\), puts \(z\) in \(X_A\), a contradiction.
 
 Choose the initial sector \(U_0\) supplied by the selected-side hypothesis.
 It is contained in \(\Sigma\), has \(u_0\) as an omitted closure point, and
@@ -220,98 +239,110 @@ selected-side predecessor and approach, using the supplied radius function
 \(p\mapsto\rho_p\).  The two closed-ball separation assumptions make the
 construction's endpoint-control set
 \(\overline{U_0}\cup\overline{V_{\rm in}}\) disjoint from every event ball;
-that set contains the protected source piece, both core endpoints, and the
-entire terminal approach.  Every remaining hypothesis is one of the
-displayed assumptions above, except the just-verified endpoint intersections
-and absence of a common segment.  It produces an attachment \(E\) with prefix
-pieces \(C_0,\ldots,C_r\), terminal side \(T^-\), terminal connector \(T^+\),
-and a finite new-contact set \(X_{\rm new}\).  Its last three carriers are
+all its other hypotheses are precisely the displayed convexity, closure,
+incidence, and avoidance assumptions together with the identities just
+proved.  The result is an attachment \(E\) with prefix pieces
+\(C_0,\ldots,C_r\), terminal side \(T^-\), terminal connector \(T^+\), and a
+finite contact set \(X_{\rm new}\).  Its last three carriers are
 \[
  [g,z],\qquad [z,\omega],\qquad [\omega,y],
 \]
-and its charge from \(X_{\rm new}\) into \(X_A\) is injective.  Hence
+and its charge map sends \(X_{\rm new}\) into \(X_A\) injectively.  Hence
 \[
  |X_{\rm new}|\le |X_A|.
 \]
 
-Form the finite ordered list
-\[
-  P=(C_0,\ldots,C_r,T^-,T^+).
-\]
-The attachment fields in \(\noderef{EndpointSidePrefixAttachment}\) say that
-successive members of \(P\) have matching endpoints and meet exactly at that
-endpoint, while nonconsecutive members are disjoint.  Inside each member the
-elementary-segment intersection law is the one in \(\noderef{PolygonalArc}\).
-It follows, by separating the cases of segments in the same piece, consecutive
-pieces, and nonconsecutive pieces, that the endpoint-glued vertex list of
-\(P\) has distinct consecutive endpoints, consecutive segments meeting only
-at their joint vertex, and disjoint nonconsecutive segments.  The attachment
-avoidance fields also put every piece relative interior outside
-\(\{u_0,y\}\).  Apply
-\(\noderef{PolygonalArcFromEndpointGluedPieces}\) to obtain a polygonal arc
-\(B'\) from \(u_0\) to \(y\) whose carrier is the union of all carriers in
-\(P\).
-
-The attachment fields and that carrier-union equality give
+Apply \(\noderef{BigonReroutePrefixAssembly}\) to \(E\).  Its source
+compatibility follows from the supplied arcs on \(A\) and \(B\); its target
+is not in \(A\) by \(y\notin A\), and it belongs to \(R_\beta\) by the
+preceding paragraph.  We obtain a polygonal arc \(B'\) from \(u_0\) to \(y\)
+whose carrier is exactly the union of the pieces and which satisfies
 \[
  |B'|\cap A=\{u_0\},\quad
  |B'|\cap(B\cup B^+)=\{u_0,y\},\quad
  |B'|\cap R_\beta=\{y\},
 \]
-and show that all contacts of \((B')^\circ\) with \(H\) are exactly the clean
-transverse points in \(X_{\rm new}\).  Notice that the terminal pieces are
-not assumed: they are constructed only after the earlier prefix has reserved
-the compact closures of the two fixed terminal regions.
+and
+\[
+ (B')^\circ\cap H=X_{\rm new}.
+\]
+The first three identities also show that \((B')^\circ\) is disjoint from
+\(A\cup B\cup B^+\cup R_\beta\): any point in one of those sets would be one
+of the two global endpoints, which relative interior excludes.
 
-Let \(\tau\) be the ordered retained tail from
-\(\noderef{BigonRerouteOrderedBetaTailData}\).  It starts at \(y\), has carrier
-\(R_\beta\), ends at the other endpoint of \(\beta\), and meets \(B'\) only at
-\(y\).  Concatenate the vertex lists of \(B'\) and \(\tau\), omitting the
-repeated join.  The one-point carrier intersection and endpoint avoidance
-allow \(\noderef{PolygonalArcFromEndpointGluedPieces}\) to produce a simple
-polygonal arc \(\beta'\) with
+Now apply \(\noderef{BigonReroutePrefixContactClassification}\).  The
+non-\(u\) vertex images are listed points of \(K\), hence lie in \(Z\), while
+the source \(u_0\) is not in \((B')^\circ\).  Thus no graph vertex lies in
+\((B')^\circ\).  If an unchanged edge meets \((B')^\circ\) at \(p\), the
+classification uses \(\noderef{BigonRerouteFinitePresentationLocalBranch}\)
+and \(\noderef{BigonRerouteContactOldEdgeOwner}\) to prove
+\(p\in X_{\rm new}\) and that this unchanged edge is the unique old edge
+whose relative interior contains \(p\).  In particular, no finite-presentation
+segment is being treated as an elementary segment of a graph edge.
+
+Let \(\tau\) be the tail arc in
+\(\noderef{BigonRerouteOrderedBetaTailData}\).  Since
+\(|\tau|=R_\beta\), the third carrier identity above gives
+\(|B'|\cap|\tau|=\{y\}\).  Applying
+\(\noderef{BigonRerouteBetaSpliceAssembly}\) produces a polygonal arc
+\(\beta'\) from \(u_0\) to the other endpoint of \(\beta\), with
 \[
  |\beta'|=|B'|\cup R_\beta.
 \]
-Replace only the \(\beta\)-arc of \(D\) by \(\beta'\).
+It also gives both segment-transfer directions and the edge assignment which
+uses \(\beta'\) on \(\beta\) and leaves every other arc unchanged.
 
-Intersections of two unchanged edges are unchanged.  Intersections on the
-retained tail are old intersections.  Every intersection on the new prefix is
-one of the clean contacts in \(X_{\rm new}\).  Such a contact avoids
-\(A\cup B\cup B^+\), the listed points of \(K\), and hence every non-\(u\)
-vertex image.  Since it lies in an open listed segment of \(K\),
-\(\noderef{BigonRerouteFinitePresentationLocalBranch}\) gives a fresh
-positive-radius ball centered at the contact in which \(K\), and hence
-\(H=|K|\), is exactly that one listed segment.  Apply
-\(\noderef{BigonRerouteContactOldEdgeOwner}\), using this contact-centered
-model and the displayed equations for \(H\) and \(R_\beta\): it identifies
-the unique
-surviving old graph edge through the contact, supplies an elementary segment
-of that actual old edge, and proves that this actual segment direction is a
-nonzero scalar multiple of the listed \(K\)-segment direction.  This transfer
-is essential: a segment listed by \(K\) is not itself an elementary segment
-of a graph edge and is not passed directly to the transversality field of
-\(\noderef{OrdinaryPolygonalDrawing}\).  Combining the transferred direction
-with the attachment's nonparallel new-prefix direction rules out tangency and
-overlap; uniqueness of the owner rules out a triple meeting.  Thus the
-resulting edge assignment is an ordinary polygonal drawing \(D'\).
-
-Its crossing set is contained in
+The point \(x\) is not on \(\tau\): otherwise it would belong to both
+\(A\) and \(R_\beta\), contrary to the tail-free assumption.  Therefore all
+hypotheses of \(\noderef{BigonRerouteNewEdgeClassification}\) hold.  That
+lemma separates intersections into unchanged/unchanged, prefix/unchanged,
+and tail/unchanged cases.  It proves vertex avoidance for the full new edge
+assignment, excludes triple relative-interior intersections, and localizes
+every two-edge intersection in the finite set
 \[
- \bigl((D.\operatorname{crossingSet}\setminus\{x\})\setminus X_B\bigr)
+ C=\bigl((D.\operatorname{crossingSet}\setminus\{x\})\setminus X_B\bigr)
    \cup X_{\rm new}.
 \]
-The point \(x\) is absent because the old prefix was removed and the new
-terminal connector reaches \(y\) through \(Q_x\), which excludes \(x\).
-Every point of \(X_B\) was a crossing on the removed relative interior of
-\(B\), whereas every new crossing is charged to \(X_A\).  Applying
-\(\noderef{BigonRerouteSpliceCount}\) to this localization, the ordered tail,
-and the injective charge gives
+Filter \(C\) by the predicate of lying in the relative interiors of two
+distinct newly assigned edge arcs.  By
+\(\noderef{FiniteLocalizedPolygonalEdgeAssignmentCertification}\), the
+resulting finite set \(X'\) has the exact crossing-set specification; distinct
+new arcs share no nondegenerate elementary subarc; and every intersection has
+elementary segments with nonparallel directions.  Together with the vertex
+and triple-intersection laws just proved, these are exactly the ordinary
+drawing laws required by \(\noderef{OrdinaryPolygonalDrawing}\).
+
+It remains to verify the two inputs used by the count.  First \(x\notin X_B\)
+directly from the definition of \(X_B\).  Second, \(X_B\) is a subset of the
+old crossing set.  Let \(p\in X_B\).  Then
+\(p\in B\setminus\{u_0,x\}\) and \(p\in H\).  The old \(\beta\)-edge has
+endpoints \(u\) and the far endpoint stored by the ordered tail.  Thus
+\(p\) is in its relative interior unless it is that far endpoint.  In the
+latter case the far endpoint belongs to \(\tau\), so
+\(|\tau|\cap(B\cup B^+)=\{y\}\) forces it to equal \(y\); then
+\(B\cap B^+=\{x\}\) forces \(p=x\), a contradiction.  Hence \(p\) is in the
+old \(\beta\)-relative interior and is not a vertex image.  Expand
+\(p\in H\).  The vertex summand is now impossible, and the retained
+\(\beta\)-summand is impossible because it deletes
+\(B\setminus\{u_0,x\}\).  Therefore an edge distinct from \(\beta\) contains
+\(p\); vertex avoidance turns this carrier membership into relative-interior
+membership.  The old crossing-set specification proves that \(p\) is an old
+crossing.
+
+Apply \(\noderef{BigonRerouteSpliceCount}\) with \(X'\), the preceding
+localization, \(X_B\subseteq D.\operatorname{crossingSet}\), and the injective
+charge \(X_{\rm new}\to X_A\).  It constructs an ordinary drawing \(D'\)
+with the new edge assignment and gives
 \[
  |D'.\operatorname{crossingSet}|+|X_B|+1
    \le |D.\operatorname{crossingSet}|+|X_A|.
 \]
-The same construction leaves all other edge arcs and all vertex placements
-unchanged, and the attachment avoids every non-\(u\) vertex image.  These are
-all the asserted conclusions.
+It leaves every vertex placement and every non-\(\beta\) edge arc unchanged,
+and \(B'\subseteq|\beta'|\).  The three required carrier intersections and
+the endpoints of \(B'\) were supplied by
+\(\noderef{BigonReroutePrefixAssembly}\).  Finally, a non-\(u\) vertex in
+\(|B'|\) cannot be in \((B')^\circ\) by the prefix classification, cannot be
+the source by injectivity of the vertex placement, and cannot be the target
+\(y\) because no vertex image lies on \(B^+\).  This proves every asserted
+property of \(B'\) and \(D'\).
 \end{proof}

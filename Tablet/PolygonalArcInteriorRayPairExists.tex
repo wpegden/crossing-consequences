@@ -1,0 +1,25 @@
+\begin{lemma}[Two outward rays at every interior point]
+Let \(\gamma\) be a polygonal arc and let (p\in|\gamma|^\circ).  Then
+there is a two-ray certificate at \(p\) in the sense of
+\noderef{PolygonalArcInteriorRayPair}.
+\end{lemma}
+\begin{proof}
+If \(p\) is a listed vertex, it is neither the first nor the last vertex,
+because it is in the relative interior.  Take the two elementary segments
+incident with that vertex and direct both rays outwards from \(p\).  Their
+vectors are respectively the forward elementary direction and the negative
+of the preceding elementary direction.  They are nonzero by simplicity of
+the vertex list.  The adjacent outward-direction result
+\noderef{PolygonalArcAdjacentOutwardDirectionsNotSameRay} says that the two
+outward vectors cannot be positive scalar multiples; its hypotheses hold
+because the listed vertex is strictly between the two endpoints.
+
+If \(p\) is not listed, the carrier equation places it in an elementary
+segment \([a,b]\), and it is in fact in \((a,b)\).  Write
+\(p=(1-t)a+tb\) with \(0<t<1\).  Use the two rays from \(p\) to \(b\) and
+to \(a\).  Their vectors are \((1-t)(b-a)\) and \(-t(b-a)\), respectively;
+both are nonzero, both ray segments are contained in \([a,b]\) by convexity,
+and their scalar coefficients have opposite signs.  Thus the second vector
+is not a positive multiple of the first.  These two cases give every field
+of the required certificate.
+\end{proof}

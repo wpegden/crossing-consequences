@@ -25,12 +25,16 @@
 | ArcCrossingSegmentParameterGapPiece | helper | proof | closed | - | Safe original gap between consecutive occurrence parameters | PolygonalArc, PolygonalPathOriginalSegmentGap |
 | ArcCrossingTailSourcePrefixData | helper | proof | closed | - | Source-prefix avoidance data for the ordered tail | ArcCrossingOldPrefixDisjointTail, PolygonalArcCarrierCompact, PolygonalArcEndpointIsolationExists, PositiveSeparation |
 | ArcCrossingTerminalSlitDiskData | helper | proof | closed | - | Terminal slit disk for a bypass tail | ArcCrossingEarlierPrefix, PlanarSlitDiskEndpointConesAvoidRay, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcTargetEndpointRayCover, PolygonalArcTerminalEndpointLeftCone |
-| BigonReroute | lemma | proof | open | - | Tail-free rerouting of one side of a polygonal bigon | BigonRerouteContactOldEdgeOwner, BigonRerouteFinitePresentationLocalBranch, BigonRerouteSpliceCount, EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcFromEndpointGluedPieces, PolygonalSideStrips |
+| BigonReroute | lemma | proof | closed | - | Tail-free rerouting of one side of a polygonal bigon | BigonRerouteBetaSpliceAssembly, BigonRerouteContactOldEdgeOwner, BigonRerouteFinitePresentationLocalBranch, BigonRerouteNewEdgeClassification, BigonReroutePrefixAssembly, BigonReroutePrefixContactClassification, BigonRerouteSpliceCount, EndpointSidePrefixConstruction, FiniteLocalizedPolygonalEdgeAssignmentCertification, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcFromEndpointGluedPieces, PolygonalSideStrips |
+| BigonRerouteBetaSpliceAssembly | helper | proof | closed | - | Assembly of the replacement beta edge | BigonRerouteOrderedBetaTailData, PolygonalArcEndpointGluedSegmentCertificates, PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcFromEndpointGluedPieces |
 | BigonRerouteContactOldEdgeOwner | helper | proof | closed | - | Graph-edge owner of a clean bigon contact | BigonRerouteLocalSegmentDirection, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc |
 | BigonRerouteCrossingCountBound | helper | proof | closed | - | Finite crossing-count replacement bound | Preamble |
 | BigonRerouteFinitePresentationLocalBranch | helper | proof | closed | - | Exact local branch of a finite polygonal presentation | FinitePolygonalSet |
 | BigonRerouteLocalSegmentDirection | helper | proof | closed | - | Direction forced by an exact local segment branch | Preamble |
+| BigonRerouteNewEdgeClassification | lemma | proof | closed | - | Intersection classification after a bigon splice | BigonRerouteOrderedBetaTailData, OrdinaryPolygonalDrawing |
 | BigonRerouteOrderedBetaTailData | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
+| BigonReroutePrefixAssembly | helper | proof | closed | - | Assembly and certification of the rerouted prefix | EndpointSidePrefixAttachment, PolygonalArcEndpointGluedSegmentCertificates, PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcFromEndpointGluedPieces |
+| BigonReroutePrefixContactClassification | lemma | proof | closed | - | Classification of contacts on the new bigon prefix | BigonRerouteContactOldEdgeOwner, BigonRerouteFinitePresentationLocalBranch, EndpointSidePrefixAttachment, PolygonalArcCarrierCompact |
 | BigonRerouteSpliceCount | helper | proof | closed | - | Splicing a copied prefix to an ordered beta tail | BigonRerouteCrossingCountBound, BigonRerouteOrderedBetaTailData, OrdinaryPolygonalDrawing |
 | CircleLineNoThreePoints | lemma | proof | closed | - | A line contains at most two points of one circle | Preamble |
 | CircularArcEndpointSphereBranch | helper | proof | closed | - | Endpoint sphere cuts of an injective circular arc | Preamble |
@@ -136,6 +140,7 @@
 | FiniteConnectedIntersectionGrouping | helper | proof | closed | - | - | Preamble |
 | FiniteCyclicAngleSuccessor | helper | proof | closed | - | - | Preamble |
 | FiniteElementarySegmentCutParameterList | helper | proof | closed | - | Finite cut parameters on one elementary segment | Preamble |
+| FiniteLocalizedPolygonalEdgeAssignmentCertification | lemma | proof | closed | - | Certification from a finite localized crossing set | OrdinaryPolygonalDrawing, PolygonalArcNoSharedSubarcTransverse |
 | FinitePlanarClockwiseSuccessorSectors | helper | proof | closed | - | - | FiniteCyclicAngleSuccessor, PlanarClockwiseSweptTwoRayEndpointConesInSector, PlanarNormalizedAngleRepresentation, PlanarRot90ClockwiseWedgeRayPartition, PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90Norm, PlanarRot90Orthogonal, PlanarSlitDiskEndpointConesAvoidRay |
 | FinitePointComplementBaseCase | helper | proof | closed | - | Finite point complement base case | ComplementComponent, FinitePointLineAvoidance, PolygonalPathCarrierConnected, PolygonalPathConstant, PolygonalPathExtendSegment, PolygonalPathSegment, PolygonallyPathConnected |
 | FinitePointLineAvoidance | helper | proof | closed | - | Finite point-line avoidance in an open set | Preamble |
@@ -369,12 +374,15 @@
 | PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting | helper | proof | closed | - | - | PolygonalArcInteriorIncomingFramePositiveHalfTubeSectorRouting, PolygonalArcInteriorTwoRaySectorChartTransport |
 | PolygonalArcInteriorOutgoingFrameSignedHalfTubeSectorRouting | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90LinearCombination, PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcInteriorTwoRaySectorChartTransport |
 | PolygonalArcInteriorPointCutDataExists | helper | proof | closed | - | Cutting inside an elementary segment | ArcCrossingOrderedTailArc, PolygonalArcCarrierCompact, PolygonalArcPointCutData, PolygonalArcReverse, PolygonalArcVertexMemCarrier, PolygonalPathConstant |
+| PolygonalArcInteriorRayPair | definition | definition | closed | - | Two polygonal ray data based at a point | PolygonalArc |
+| PolygonalArcInteriorRayPairExists | lemma | proof | closed | - | Two outward rays at every interior point | PolygonalArcAdjacentOutwardDirectionsNotSameRay, PolygonalArcInteriorRayPair |
 | PolygonalArcInteriorTwoRaySectorChartTransport | helper | proof | closed | - | Transported interior two-ray sector | PlanarRot90CoefficientUniqueness, PolygonalArcInteriorTwoRaySectorModel, PolygonalArcInteriorTwoRaySectorOrientationChoice |
 | PolygonalArcInteriorTwoRaySectorModel | helper | proof | closed | - | Coordinate two-ray sector model | Preamble |
 | PolygonalArcInteriorTwoRaySectorOrientationChoice | helper | proof | closed | - | Two-ray orientation choice | PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90Orthogonal |
 | PolygonalArcInteriorVertexMemRelativeInterior | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcMiddleTubeBasicTopology | helper | proof | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData |
 | PolygonalArcMiddleTubeWithoutRelativeInterior | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData, PolygonalArcOpenSegmentSubsetRelativeInterior |
+| PolygonalArcNoSharedSubarcTransverse | lemma | proof | closed | - | No shared subarc forces polygonal transversality | PolygonalArcInteriorRayPairExists, SegmentSameRayInitialSubsegment |
 | PolygonalArcOpenSegmentSubsetRelativeInterior | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcOrderedBallCutData | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcOrderedBallCutDataExists | helper | proof | closed | - | First and last ball traversal cuts of a polygonal arc | PolygonalArcFirstBallCutDataExists, PolygonalArcOrderedBallCutData, PolygonalArcVertexMemCarrier |
@@ -560,4 +568,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 556 nodes | **Closed:** 542 | **Open:** 14
+**Total:** 564 nodes | **Closed:** 551 | **Open:** 13

@@ -1,0 +1,33 @@
+\begin{lemma}[No shared subarc forces polygonal transversality]
+Let (Q) and (R) be polygonal arcs having no common nondegenerate
+subsegment contained in one elementary segment of each arc.  If
+(p\in |Q|^\circ\cap |R|^\circ), then there are elementary segments of
+(Q) and (R), both containing (p), whose direction vectors are not
+scalar multiples of one another.
+\end{lemma}
+\begin{proof}
+Choose the two-ray certificates at (p) for both arcs from
+\noderef{PolygonalArcInteriorRayPairExists}.  Fix the first outward ray of
+(Q), with nonzero vector (d).  If either outward ray of (R) belongs to
+an elementary segment whose direction is not a scalar multiple of the
+chosen elementary direction of (Q), those two elementary segments are the
+required witnesses.
+
+It remains to exclude the opposite case.  The certificate vectors are
+nonzero scalar multiples of the directions of their containing elementary
+segments.  Hence, if both selected (R)-segment directions are scalar
+multiples of the selected (Q)-segment direction, there are nonzero scalars
+(k_1,k_2) for which the two outward vectors of (R) are (k_1d) and
+(k_2d).  If either (k_i) is positive, the same-ray initial-subsegment
+lemma \noderef{SegmentSameRayInitialSubsegment} supplies a nondegenerate
+segment contained in both the (Q)-ray and that (R)-ray.  Their ray
+containments then put this segment in one elementary segment of each arc,
+contrary to the no-shared-subarc assumption.
+
+Thus both (k_1) and (k_2) would have to be negative.  But then
+(k_2/k_1>0) and the second outward vector of (R) is
+((k_2/k_1)) times the first.  This contradicts the defining
+non-positive-ray field of the two-ray certificate for (R).  Therefore one
+of the two earlier nonparallel alternatives must hold, proving the stated
+transversality witness even when (p) is a listed bend of either arc.
+\end{proof}

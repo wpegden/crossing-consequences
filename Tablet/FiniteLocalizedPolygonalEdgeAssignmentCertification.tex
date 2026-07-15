@@ -1,0 +1,30 @@
+\begin{lemma}[Certification from a finite localized crossing set]
+Let a finite simple graph have a polygonal arc assigned to every edge.  Let
+\(C\) be a finite set such that every point lying in the relative interiors
+of two distinct assigned arcs belongs to \(C\).  Then filtering \(C\) by
+that two-edge predicate gives a finite set \(X\) with the exact crossing-set
+specification and (X\subseteq C).  Moreover, distinct assigned arcs have
+no common nondegenerate elementary subsegment and every common
+relative-interior point has elementary segments with nonparallel directions.
+\end{lemma}
+\begin{proof}
+Define (X) by filtering (C) with the stated two-distinct-edge predicate.
+The forward implication in the exact specification is the filter predicate,
+and the reverse implication uses the assumed localization to put the point
+in (C), hence in the filter.
+
+Suppose elementary segments of two distinct arcs shared a nondegenerate
+segment ([a,b]).  The open segment ((a,b)) is infinite, whereas (X) is
+finite, so choose (z\in(a,b)\setminus X).  The point (z) is on both
+elementary segments.  If it were an endpoint of either whole polygonal arc,
+discard that endpoint as well; this removes only four additional points and
+the same infinite-set argument still supplies such a (z).  Thus (z) is
+in both relative interiors.  The exact filter specification then gives
+(z\in X), a contradiction.  Hence no two distinct assigned arcs share a
+nondegenerate elementary subsegment.
+
+At a common relative-interior point of two distinct assigned arcs, apply
+\noderef{PolygonalArcNoSharedSubarcTransverse} to this no-shared conclusion.
+It supplies elementary segments containing the point whose directions are
+not scalar multiples.  This proves the two remaining certification laws.
+\end{proof}

@@ -27,12 +27,16 @@
 | ArcCrossingSegmentParameterGapPiece | proof | Safe original gap between consecutive occurrence parameters | closed |
 | ArcCrossingTailSourcePrefixData | proof | Source-prefix avoidance data for the ordered tail | closed |
 | ArcCrossingTerminalSlitDiskData | proof | Terminal slit disk for a bypass tail | closed |
-| BigonReroute | proof | Tail-free rerouting of one side of a polygonal bigon | open |
+| BigonReroute | proof | Tail-free rerouting of one side of a polygonal bigon | closed |
+| BigonRerouteBetaSpliceAssembly | proof | Assembly of the replacement beta edge | closed |
 | BigonRerouteContactOldEdgeOwner | proof | Graph-edge owner of a clean bigon contact | closed |
 | BigonRerouteCrossingCountBound | proof | Finite crossing-count replacement bound | closed |
 | BigonRerouteFinitePresentationLocalBranch | proof | Exact local branch of a finite polygonal presentation | closed |
 | BigonRerouteLocalSegmentDirection | proof | Direction forced by an exact local segment branch | closed |
+| BigonRerouteNewEdgeClassification | proof | Intersection classification after a bigon splice | closed |
 | BigonRerouteOrderedBetaTailData | definition | - | closed |
+| BigonReroutePrefixAssembly | proof | Assembly and certification of the rerouted prefix | closed |
+| BigonReroutePrefixContactClassification | proof | Classification of contacts on the new bigon prefix | closed |
 | BigonRerouteSpliceCount | proof | Splicing a copied prefix to an ordered beta tail | closed |
 | CircleLineNoThreePoints | proof | A line contains at most two points of one circle | closed |
 | CircularArcEndpointSphereBranch | proof | Endpoint sphere cuts of an injective circular arc | closed |
@@ -138,6 +142,7 @@
 | FiniteConnectedIntersectionGrouping | proof | - | closed |
 | FiniteCyclicAngleSuccessor | proof | - | closed |
 | FiniteElementarySegmentCutParameterList | proof | Finite cut parameters on one elementary segment | closed |
+| FiniteLocalizedPolygonalEdgeAssignmentCertification | proof | Certification from a finite localized crossing set | closed |
 | FinitePlanarClockwiseSuccessorSectors | proof | - | closed |
 | FinitePointComplementBaseCase | proof | Finite point complement base case | closed |
 | FinitePointLineAvoidance | proof | Finite point-line avoidance in an open set | closed |
@@ -371,12 +376,15 @@
 | PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting | proof | - | closed |
 | PolygonalArcInteriorOutgoingFrameSignedHalfTubeSectorRouting | proof | - | closed |
 | PolygonalArcInteriorPointCutDataExists | proof | Cutting inside an elementary segment | closed |
+| PolygonalArcInteriorRayPair | definition | Two polygonal ray data based at a point | closed |
+| PolygonalArcInteriorRayPairExists | proof | Two outward rays at every interior point | closed |
 | PolygonalArcInteriorTwoRaySectorChartTransport | proof | Transported interior two-ray sector | closed |
 | PolygonalArcInteriorTwoRaySectorModel | proof | Coordinate two-ray sector model | closed |
 | PolygonalArcInteriorTwoRaySectorOrientationChoice | proof | Two-ray orientation choice | closed |
 | PolygonalArcInteriorVertexMemRelativeInterior | proof | - | closed |
 | PolygonalArcMiddleTubeBasicTopology | proof | - | closed |
 | PolygonalArcMiddleTubeWithoutRelativeInterior | proof | - | closed |
+| PolygonalArcNoSharedSubarcTransverse | proof | No shared subarc forces polygonal transversality | closed |
 | PolygonalArcOpenSegmentSubsetRelativeInterior | proof | - | closed |
 | PolygonalArcOrderedBallCutData | definition | - | closed |
 | PolygonalArcOrderedBallCutDataExists | proof | First and last ball traversal cuts of a polygonal arc | closed |
@@ -561,4 +569,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 542/556 closed
+**Summary:** 551/564 closed

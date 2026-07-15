@@ -1,0 +1,63 @@
+\begin{helper}[Assembly of the replacement beta edge]
+Let \(D\) be an ordinary polygonal drawing, let \(\beta\) be an edge with
+distinguished endpoint \(u\), and let the ordered retained-tail datum \(T\)
+of \(\noderef{BigonRerouteOrderedBetaTailData}\) have tail arc \(\tau\) from
+\(y\) to the other endpoint \(v_\beta\).  Suppose \(B_{\rm pre}\) is a
+polygonal arc from \(D(u)\) to \(y\) and
+\[
+ |B_{\rm pre}|\cap|\tau|=\{y\}.
+\]
+Then \(B_{\rm pre}\) and \(\tau\) endpoint-glue to a polygonal arc
+\(\beta'\) from \(D(u)\) to \(D(v_\beta)\) with
+\[
+ |\beta'|=|B_{\rm pre}|\cup|\tau|,
+ \qquad
+ (\beta')^\circ=(|B_{\rm pre}|\cup|\tau|)
+   \setminus\{D(u),D(v_\beta)\}.
+\]
+Both piece relative interiors lie in \((\beta')^\circ\), both piece
+carriers lie in \(|\beta'|\), every piece segment lifts to a segment of
+\(\beta'\) up to reversal, and every segment of \(\beta'\) is localized to
+one of the two pieces up to reversal.
+
+Define the new edge assignment to use \(\beta'\) on \(\beta\) and the old
+arc on every other edge.  This assignment has the correct graph endpoints
+for every edge.
+\end{helper}
+\begin{proof}
+Consider the ordered two-element list \((B_{\rm pre},\tau)\).  Its endpoints
+match at \(y\), and the assumed carrier intersection is the singleton of
+that common endpoint.  There are no nonconsecutive pairs.  Therefore
+\noderef{PolygonalArcEndpointGluedSegmentCertificates} supplies the
+adjacent and nonadjacent segment laws for the glued list, while
+\noderef{PolygonalArcEndpointGluedSegmentTransfer} shows that every glued
+segment is a segment of one of the two pieces up to orientation.  Since the
+elementary segments of each piece are nondegenerate, all glued elementary
+segments are nondegenerate as well.
+
+The relative interior of \(B_{\rm pre}\) avoids \(D(u)\) by its endpoint
+law.  If it contained \(D(v_\beta)=t(\tau)\), that point would lie in both
+carriers, hence equal \(y=s(\tau)\), contradicting the distinct endpoints of
+the polygonal arc \(\tau\).  Similarly, \(\tau^\circ\) avoids
+\(D(v_\beta)\); if it contained \(D(u)=s(B_{\rm pre})\), the singleton
+carrier intersection would force \(D(u)=y=t(B_{\rm pre})\), contradicting
+the distinct endpoints of \(B_{\rm pre}\).  Thus both piece interiors avoid
+the two global endpoints.
+
+All hypotheses of \noderef{PolygonalArcFromEndpointGluedPieces} now hold.
+It produces \(\beta'\) with the stated endpoints, exact carrier and
+relative-interior formulas, the two relative-interior and carrier
+inclusions, and both directions of segment transfer.
+
+It remains to verify graph endpoints.  The tail datum says that both \(u\)
+and \(v_\beta\) belong to the unordered pair \(\beta\), and that they are
+distinct.  The unordered-pair membership characterization therefore gives
+\[
+ \beta=\{u,v_\beta\}.
+\]
+Since \(\beta\) belongs to the edge finset, this equality implies
+\(u\sim_G v_\beta\).  Consequently the new arc on \(\beta\), whose endpoints
+are \(D(u)\) and \(D(v_\beta)\), has the required endpoint orientation.
+Every other edge keeps its old arc, so its endpoint witness is inherited
+from \noderef{OrdinaryPolygonalDrawing}.
+\end{proof}

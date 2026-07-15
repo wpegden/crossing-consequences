@@ -1,0 +1,96 @@
+\begin{helper}[Assembly and certification of the rerouted prefix]
+Let (E) be an endpoint-side prefix attachment for arcs (A_0,B_0,B_0^+),
+retained tail (R_\beta), old set (H), bad set (Z), and clean finite
+presentation (K).  Suppose (s(A_0)=s(B_0)), the target (t(B_0^+))
+does not lie on (A_0), and (t(B_0^+)\in R_\beta).
+
+Then the ordered family
+\[
+ E.C_0,E.C_1,\ldots,E.C_r,E.T^-,E.T^+
+\]
+endpoint-glues to a polygonal arc (B_{\rm pre}) from (s(A_0)) to
+(t(B_0^+)).  Its carrier is exactly
+\[
+ \left(\bigcup_{0\le i\le r}|E.C_i|\right)
+   \cup |E.T^-|\cup |E.T^+|,
+\]
+and its relative interior is this carrier with its two global endpoints
+removed.  Moreover
+\[
+ |B_{\rm pre}|\cap |A_0|=\{s(A_0)\},
+\]
+\[
+ |B_{\rm pre}|\cap (|B_0|\cup|B_0^+|)
+   =\{s(A_0),t(B_0^+)\},
+\qquad
+ |B_{\rm pre}|\cap R_\beta=\{t(B_0^+)\},
+\]
+and
+\[
+ B_{\rm pre}^{\circ}\cap H=E.X_{\rm pre}.
+\]
+The relative interior of every glued piece lies in
+(B_{\rm pre}^{\circ}).  Every elementary segment of every piece lifts to
+an elementary segment of (B_{\rm pre}), possibly with reversed
+orientation, and every elementary segment of (B_{\rm pre}) is localized
+to one of the displayed pieces, again up to orientation.
+\end{helper}
+\begin{proof}
+Put the prefix pieces, terminal-side arc, and terminal connector into the
+displayed finite ordered list.  Consecutive prefix pieces attach and meet
+only at their common gate by the fields of
+\noderef{EndpointSidePrefixAttachment}.  The last prefix piece has target
+the source of the terminal-side arc and has singleton carrier intersection
+with it.  The terminal-side target and terminal-connector source are the
+same point (omega).  Since the connector lies in (Q_x) and the
+terminal-side carrier meets (Q_x) only at (omega), these last two
+carriers also meet exactly at their common endpoint.
+
+Nonconsecutive prefix pieces are disjoint by the attachment fields.  Every
+earlier prefix piece is disjoint from the terminal-side carrier, and every
+prefix piece is disjoint from the terminal connector.  These exhaust all
+nonconsecutive pairs.  Hence
+\noderef{PolygonalArcEndpointGluedSegmentCertificates} supplies exact
+adjacent-segment intersections and disjointness of nonadjacent segments for
+the endpoint-glued vertex list.  By
+\noderef{PolygonalArcEndpointGluedSegmentTransfer}, every segment of that
+list is a segment of one of the pieces, up to reversal.  Its endpoints are
+therefore distinct because every piece is a polygonal arc.
+
+The relative interior of each prefix piece avoids \(A_0,B_0,B_0^+\),
+\(R_\beta\), and \(Z\); the two terminal relative interiors avoid those sets
+and \(H\) as well.  Since \(s(A_0)\in|A_0|\) and
+\(t(B_0^+)\in|B_0^+|\), every piece relative interior avoids the two global
+endpoints.  Thus
+\noderef{PolygonalArcFromEndpointGluedPieces} applies and produces
+(B_{\rm pre}) with the stated endpoints, exact union carrier, relative
+interior, and both segment-transfer assertions.
+
+It remains to compute intersections.  For a prefix piece, a carrier point
+is either in its relative interior or is one of its endpoints.  Relative
+interior points have the avoidance just stated.  The source of the first
+piece is (s(A_0)).  Every other prefix-piece source is the preceding
+internal gate, every nonfinal prefix-piece target is an internal gate, and
+the final prefix-piece target is the terminal-side source.  All these
+internal endpoints avoid the entire old set by the attachment fields.
+The two endpoints of the terminal-side arc and the connector source have
+the same avoidance; the connector target is (t(B_0^+)).  This exhaustive
+case split proves the three displayed carrier-intersection equalities:
+the exceptional connector target \(t(B_0^+)\) is not in \(|A_0|\) by
+hypothesis, and the exceptional first source \(s(A_0)\) is not in
+\(R_\beta\) by the copied-prefix/tail disjointness field of
+\noderef{EndpointSidePrefixAttachment}.  The reverse inclusions use the fact
+that the source and target of a polygonal arc belong to its carrier, together
+with \(s(A_0)=s(B_0)\) and \(t(B_0^+)\in R_\beta\).
+
+Finally take (z\in B_{\rm pre}^{\circ}\cap H).  The terminal relative
+interiors and all their nonglobal endpoints avoid (H).  The same is true
+of every internal prefix gate.  The two global endpoints are excluded from
+(B_{\rm pre}^{\circ}).  Hence (z) lies in the relative interior of a
+prefix piece and in (H), so the exact contact field of
+\noderef{EndpointSidePrefixAttachment} gives (z\in E.X_{\rm pre}).
+Conversely, that field puts every point of (E.X_{\rm pre}) in (H) and
+in a prefix-piece relative interior; the piece-to-global interior inclusion
+then puts it in (B_{\rm pre}^{\circ}).  This proves the exact contact
+identity.
+\end{proof}
