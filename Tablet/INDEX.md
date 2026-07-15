@@ -88,7 +88,10 @@
 | EndpointRectangularGoodHeights | helper | proof | closed | - | Generic middle heights for rectangular wires | PolygonalArc |
 | EndpointRectangularWireReplacement | lemma | proof | closed | - | Two-segment wires in a rectangle | EndpointRectangularGoodHeights, PolygonalArc, StraightSegmentPolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc |
-| EndpointSidePrefixConstruction | lemma | proof | open | - | Tail-free side-prefix corridor with fixed terminal geometry | EndpointSidePrefixAttachment, FinitePolygonalSet, PolygonalArc, PolygonalSideStrips |
+| EndpointSidePrefixConstruction | lemma | proof | closed | - | Tail-free side-prefix corridor with fixed terminal geometry | EndpointSidePrefixAttachment, EndpointSidePrefixCoreSimplePath, EndpointSidePrefixEventBallSurgery, EndpointSidePrefixTerminalAssembly, FinitePolygonalSet, PolygonalArc, PolygonalSideStrips |
+| EndpointSidePrefixCoreSimplePath | helper | proof | open | - | The globally simple source-to-predecessor chain | PolygonalArc, PolygonalSideStrips |
+| EndpointSidePrefixEventBallSurgery | helper | proof | open | - | Full-interval surgery in the clean event balls | FinitePolygonalSet, PolygonalArc |
+| EndpointSidePrefixTerminalAssembly | helper | proof | open | - | First-contact truncation and terminal attachment | EndpointSidePrefixAttachment, StraightSegmentPolygonalArc |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
 | EndpointUnitDiskAlternatingVertexList | definition | definition | closed | - | - | Preamble |
 | EndpointUnitDiskAlternatingVertexListArc | helper | proof | closed | - | Alternating vertex list gives a polygonal arc | EndpointUnitDiskAlternatingVertexList, PolygonalArc |
@@ -521,4 +524,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 517 nodes | **Closed:** 502 | **Open:** 15
+**Total:** 520 nodes | **Closed:** 503 | **Open:** 17

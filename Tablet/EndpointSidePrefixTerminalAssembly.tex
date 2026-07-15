@@ -1,0 +1,118 @@
+\begin{helper}[First-contact truncation and terminal attachment]
+Let \(P\) be a simple polygonal arc from \(s(A)\) to the source of a fixed
+selected-side predecessor \(C_{\rm prev}\).  Suppose its intersection with
+the ordered terminal chain
+\[
+ T=|C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g]
+\]
+is finite, its first elementary segment lies in the initial sector, and its
+relative interior avoids the old arcs, the retained tail, and the finite bad
+set.  Suppose the finite set \(X_P=P^\circ\cap H\) carries an injective map
+to \(X_A\), and each point of \(X_P\) is a clean transverse contact between
+an open elementary segment of \(P\) and a unique open listed segment of the
+finite presentation \(K\) of \(H\).  Assume \(s(A)\) and the terminal
+boundary gate \(g\) are outside the selected side.
+More explicitly, assume
+\[
+ |P|\subseteq\Sigma\cup\{s(A)\},\qquad
+ P^\circ\cap(|A|\cup|B|\cup|B^+|\cup R_\beta\cup Bad)=\varnothing,
+\]
+\[
+ X_P=P^\circ\cap H,\qquad K.carrier=H,\qquad |A|\cap R_\beta=\varnothing,
+\]
+and assume the charge \(X_P\to X_A\) is injective and has all the stated
+clean open-segment witnesses.
+
+Assume the predecessor, approach, and incoming segment form the simple
+ordered chain displayed above in a terminal region \(V_{\rm in}\), with
+their stated old-set avoidance.  Assume also the fixed terminal segments
+\([g,z]\), \([z,\omega]\), and \([\omega,t(B^+)]\) have the prescribed
+region containments and old-set avoidance.  In particular,
+\[
+ [h,g]\subseteq V_{\rm in}\cup\{g\},\quad
+ [g,z]\subseteq U_{\rm term}\cup\{g,z\},\quad
+ [z,\omega]\subseteq W_{\rm term}\cup\{z,\omega\},
+\]
+\[
+ [\omega,t(B^+)]\subseteq Q_x,
+\quad
+ \overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\},
+\quad
+ \overline{V_{\rm in}}\cap\overline{W_{\rm term}}=\varnothing,
+\]
+\[
+ \overline{U_{\rm term}}\cap\overline{W_{\rm term}}=\{z\},\quad
+ \overline{U_{\rm term}}\cap\overline{Q_x}=\varnothing,\quad
+ \overline{W_{\rm term}}\cap\overline{Q_x}=\{\omega\}.
+\]
+Assume \(V_{\rm in}\subseteq\Sigma\cap\Delta_x\), that it misses \(Q_x\)
+and the old and bad sets, and that the analogous displayed avoidance holds
+for the two terminal regions and for the open connector segment.  Then
+first-contact truncation of \(P\), followed by the selected-side suffix of
+\(T\) and those three fixed terminal segments, produces an endpoint
+side-prefix attachment in the sense of
+\(\noderef{EndpointSidePrefixAttachment}\).  Its first prefix piece is in the
+initial sector, its last four prefix pieces are a predecessor, an approach,
+\([h',g]\), and \([g,z]\), and its two terminal carriers are
+\([z,\omega]\) and \([\omega,t(B^+)]\).
+\end{helper}
+\begin{proof}
+The target of \(P\) lies on \(C_{\rm prev}\), so
+\(|P|\cap T\) is nonempty; it is finite by hypothesis.  Traverse \(P\) from
+its source and take the first point \(q\) in this finite intersection.
+Truncate \(P\) at \(q\).  By firstness, the open truncated prefix is disjoint
+from \(T\).  The point \(q\) is neither \(s(A)\) nor \(g\): the interior of
+the terminal chain is in the selected side, while both named boundary points
+are outside it.  Hence the ordered suffix of \(T\) from \(q\) to \(g\) is
+nondegenerate.
+
+The three pieces \(C_{\rm prev},P_{\rm in},[h,g]\) meet only consecutively.
+Consequently their concatenation is injectively ordered, and its suffix from
+\(q\) to \(g\) is again a simple polygonal arc.  Choose two distinct points
+in its relative interior, avoiding its finitely many vertices and contacts
+with \(H\), and split the suffix into three nondegenerate polygonal arcs
+\(C'_{\rm prev},P'_{\rm in},[h',g]\).  If \(q\) lies on the original last
+piece, take both new split points in the remaining open segment toward \(g\).
+Thus this split is available in every possible location of \(q\).  The three
+pieces lie in \(\Sigma\cap V_{\rm in}\), apart from the final point \(g\),
+meet exactly at their consecutive endpoints, and have no nonconsecutive
+contact.  The truncated prefix meets their union only at \(q\).
+
+Subdivide the truncated prefix at \(q\), at its clean \(H\)-contacts, and at
+the selected internal gates used for concatenation.  Choose the new gates
+outside the finite set \(X_P\).  Each resulting piece is a contiguous
+subarc of \(P\); the simplicity fields in \(\noderef{PolygonalArc}\) show
+that consecutive pieces meet only at their common endpoint and that
+nonconsecutive pieces are disjoint.  The first resulting piece is a subarc
+of the protected first elementary segment and hence has the asserted initial
+sector containment.  Append \(C'_{\rm prev},P'_{\rm in},[h',g]\).
+First-contact truncation supplies every incidence between the old prefix and
+these appended selected-side pieces.
+
+Use \(\noderef{StraightSegmentPolygonalArc}\) for the nondegenerate segments
+\([g,z]\), \([z,\omega]\), and \([\omega,t(B^+)]\).  Their open parts lie in
+the three prescribed open regions.  The hypotheses on the region closures
+give exactly
+\[
+ [g,z]\cap[z,\omega]=\{z\},\qquad
+ [g,z]\cap Q_x=\varnothing,\qquad
+ [z,\omega]\cap Q_x=\{\omega\}.
+\]
+They also make every earlier prefix piece disjoint from the terminal
+connector, and every prefix piece before \([g,z]\) disjoint from the terminal
+side.  This proves all consecutive, nonconsecutive, and terminal incidence
+fields, including the required last four prefix indices.
+
+It remains to transport the contact package.  Truncation and subdivision can
+only delete contacts of \(P^\circ\cap H\); none of the appended pieces has an
+interior \(H\)-contact by the \(V_{\rm in}\) and terminal-region avoidance
+hypotheses.  Restrict \(X_P\) and its charging map to the retained contacts.
+Restriction preserves injectivity and membership in \(X_A\).  A retained
+contact remains in the same open elementary segment after subdivision: the
+new gates were chosen away from all contacts.  Its unique listed
+\(K\)-segment and nonparallel direction are therefore unchanged.  Together
+with \(K.carrier=H\) and the supplied tail-disjointness, these facts fill the
+contact, presentation, and copied-prefix fields of
+\(\noderef{EndpointSidePrefixAttachment}\).  The preceding incidence and
+avoidance checks fill every remaining field and give the claimed attachment.
+\end{proof}

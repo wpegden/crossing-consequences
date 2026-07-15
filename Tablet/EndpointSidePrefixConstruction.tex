@@ -152,119 +152,70 @@ The terminal side and connector have carriers
 \]
 \end{lemma}
 \begin{proof}
-Put \(F=O\cup Z\).  The selected strip \(\Sigma\) is open and connected by
-\(\noderef{PolygonalSideStrips}\).  The three supplied pieces
+Let
 \[
- C_{\rm prev},\qquad P_{\rm in},\qquad [h,g]
+ R=(|A|\cup|B|\cup|B^+|\cup R_\beta\cup Z)
+   \cup(\overline{U_{\rm term}}\cup
+         \overline{W_{\rm term}}\cup\overline{Q_x})
 \]
-form one simple ordered polygonal chain \(T\) from
-\(s(C_{\rm prev})\) to \(g\): their only consecutive contacts are \(\ell\)
-and \(h\), and the stated disjointness removes every nonconsecutive contact.
-Except for its last point \(g\), this chain lies in
-\(\Sigma\cap V_{\rm in}\).  Choose \(a_0\in U_0\) off the finite polygonal
-chain \(T\), and choose the short source segment from \(s(A)\) to \(a_0\)
-off \(T\) as well.  This is possible inside the open convex set \(U_0\)
-because \(s(A)\notin T\) and a finite union of segments has empty planar
-interior.  The source of \(C_{\rm prev}\) belongs to its carrier, hence to
-\(\Sigma\cap V_{\rm in}\).
-
-We first join \(a_0\) to \(s(C_{\rm prev})\) by a polygonal path in
-\(\Sigma\).  For completeness, fix \(a_0\) and let \(R\) be the set of points
-of \(\Sigma\) reachable from \(a_0\) by a finite polygonal chain in
-\(\Sigma\).  The set \(R\) is nonempty.  It is relatively open in \(\Sigma\):
-from a reachable point, append a sufficiently short segment in an open ball
-contained in \(\Sigma\).  Its complement is relatively open by the same
-argument, because a short segment from an unreachable point to a reachable
-one would make the former reachable.  Connectedness of \(\Sigma\) therefore
-gives \(R=\Sigma\).  This supplies the required finite chain.
-
-Perturb its finitely many internal vertices inside \(\Sigma\) so that no
-vertex lies on \(K\), no segment overlaps a segment of \(T\), no two
-nonconsecutive segments overlap, and all segment intersections are isolated.
-Only finitely many supporting lines must be avoided.  Subdivide at those
-finitely many intersections
-and erase every closed subwalk between two repeated subdivision vertices.
-The remaining ordered chain is simple and has the same endpoints.  Prepend
-the segment from \(s(A)\) to \(a_0\).  Convexity of \(U_0\), with
-\(s(A)\in\overline{U_0}\) and \(a_0\in U_0\), puts its open part in \(U_0\).
-The global strip-avoidance hypotheses now show that this whole preliminary
-chain avoids \(A,B,B^+,R_\beta,Z\) and the three reserved terminal closures.
-
-Every meeting of the chain with \(H\) lies in one of the pairwise disjoint
-event balls.  Process those finitely many balls independently.  In a ball
-centered at \(p\), take points just after the first entry and just before the
-last exit, and replace the whole intervening portion by a connector in
-\(\Sigma\cap B(p,\rho_p)\).  This is possible because that open strip slice is
-convex.  There is only one old segment in the ball.  If the two gates are on
-the same side, perturb the straight connector within the convex open slice to
-remain in that half-ball and create no contact.  If they are on opposite
-sides, choose a bend on the same side as the first gate, then join that bend
-to the second gate.  The first segment stays in one open half-plane, while the
-second meets the old supporting line exactly once and nonparallelly; if that
-point belongs to the listed old segment it is the sole contact, and otherwise
-there is no contact.  Move the internal bend off the finite set of listed
-points and forbidden supporting lines.  Thus the modified path has at most
-one contact with \(H\) in this ball, and any such contact is transverse,
-lies on one open elementary segment of the new path, and lies on the unique
-listed \(K\)-segment through the ball.  Using the first and last visits removes
-every other visit to that ball.  Hence the replacement cannot meet the
-unchanged part of the simple path in the ball.  Pairwise disjoint closed balls
-preserve simplicity and make contacts in different balls distinct.
-
-The modified path ends on \(T\), and its intersection with \(T\) is finite by
-the generic choice above.  Traverse it from \(a_0\) and let \(q\) be its first
-point on \(T\); truncate the path at \(q\).  Its part before \(q\) is disjoint
-from \(T\).  The ordered suffix of \(T\) from \(q\) to \(g\) is nondegenerate,
-because \(g\notin\Sigma\) whereas \(q\in\Sigma\).  Split that suffix at two
-distinct points into three nondegenerate polygonal arcs.  Choose both split
-points on the final open segment toward \(g\) if \(q\) occurs after the
-original predecessor or approach.  Denote the three pieces by
-\(C_{\rm prev}',P_{\rm in}',[h',g]\).  They lie in
-\(\Sigma\cap V_{\rm in}\) except for the terminal point \(g\), meet only
-consecutively, and the truncated preliminary path meets their union only at
-\(q=s(C_{\rm prev}')\).
-
-Split the truncated simple path at all event-ball gates and at \(q\).  The
-resulting finite vertex lists are nodup; adjacent elementary segments meet
-only at their common vertex, nonadjacent elementary segments are disjoint,
-and no vertex lies in a nonincident open segment.  They therefore define
-polygonal arcs by \(\noderef{PolygonalArc}\).  Append
-\(C_{\rm prev}',P_{\rm in}'\), and \([h',g]\).  First-contact truncation and
-the simplicity of \(T\) give exactly their consecutive contacts and all
-required nonconsecutive disjointness.  The terminal-closure avoidance of
-\(\Sigma\) and the displayed closure intersections at \(g\) keep every
-earlier piece away from the fixed terminal regions.
-
-Only after the nonterminal prefix is fixed, append the straight pieces
+and let
 \[
- C_r=[g,z],\qquad T^-=[z,\omega],\qquad
- T^+=[\omega,t(B^+)].
+ T=|C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g].
 \]
-Their endpoints are distinct, so the two-vertex construction in
-\(\noderef{PolygonalArc}\) gives polygonal arcs with exactly these carriers.
-Their open parts lie respectively in \(U_{\rm term}\),
-\(W_{\rm term}\), and \(Q_x\), and hence avoid \(F\).  The three prescribed
-closure intersections give
-\[
- |C_r|\cap|T^-|=\{z\},\qquad |C_r|\cap Q_x=\emptyset,\qquad
- |T^-|\cap Q_x=\{\omega\}.
-\]
-Together with the reserved-set construction, they also show that every
-earlier prefix piece is disjoint from \(T^-\), and every prefix piece is
-disjoint from \(T^+\).  The first-contact split gives the required contacts at
-the two new internal gates and at \(h',g\), so the last four indexed pieces
-have exactly the asserted carriers and incidences (with the existential
-symbols \(h,\ell\) in the conclusion instantiated by \(h'\) and the second
-split point).
+The selected-side and reserved-closure hypotheses give
+\(\Sigma\cap R=\emptyset\).  The predecessor and approach hypotheses say
+that the three displayed pieces of \(T\) form an ordered simple terminal
+chain in \(\Sigma\cap V_{\rm in}\), apart from its final boundary point
+\(g\).
 
-Let \(X_{\rm pre}\) be the contacts of the prefix relative interiors with
-\(H\).  Ordinary and terminal controls avoid \(H\), while each event disk
-contributes at most one transverse contact.  Charge every contact to the
-corresponding \(p\in X_A\).  Pairwise disjoint event disks make this charge
-injective, and the clean-disk hypotheses give the unique listed \(K\)-segment
-and nonparallel open prefix segment required by
-\(\noderef{FinitePolygonalSet}\) and
-\(\noderef{EndpointSidePrefixAttachment}\).  The source, target, avoidance,
-consecutive-contact, nonconsecutive-disjointness, terminal, and charging
-fields verified above package into the required attachment \(E\).
+Apply \(\noderef{EndpointSidePrefixCoreSimplePath}\) with this reserved set.
+It gives a polygonal arc \(P_0\) from \(s(A)\) to
+\(s(C_{\rm prev})\).  Its complete vertex list, including the source segment,
+has already been globally subdivided and loop-erased.  Consequently the
+source segment cannot meet an unchecked later part of the chain.  The output
+also gives all three simplicity certificates from
+\(\noderef{PolygonalArc}\), finite intersection with \(T\), avoidance of
+\(R\), and the required initial-sector condition.
+
+Every point of \(P_0^\circ\cap H\) lies in the union of the clean event
+balls: \(P_0^\circ\subseteq\Sigma\) and the hypothesis
+\[
+ \Sigma\cap H\subseteq\bigcup_{p\in X_A}B(p,\rho_p)
+\]
+applies.  The event centers are in
+\(|A|\setminus\{s(A),t(A)\}\), whereas the target of \(P_0\) and its
+protected first segment lie in the \(H\)-free terminal and initial regions.
+Thus the centers avoid both endpoints and the protected first segment.
+Apply \(\noderef{EndpointSidePrefixEventBallSurgery}\).  It returns a simple
+polygonal arc \(P_{\rm cl}\) with the same endpoints and initial piece.  At
+each active event it cuts from the first boundary hit through the last
+boundary hit, so the retained part is outside the open ball and the new
+connector meets it only at the two gates.  Thus no old path tail remains
+inside a surgery ball.  Its finite contact set
+\[
+ X_{\rm cl}=P_{\rm cl}^\circ\cap H
+\]
+has an injective charge to \(X_A\), and every contact has the required open
+elementary-segment, unique listed-\(K\)-segment, and nonparallel-direction
+certificates.  The surgery output also preserves finite intersection with
+\(T\) and all reserved-set avoidance.
+
+The hypotheses of
+\(\noderef{EndpointSidePrefixTerminalAssembly}\) now hold for
+\(P_{\rm cl}\).  Indeed, the first two helper outputs supply its source,
+target, simplicity, first-piece, finite-contact, and clean-charge premises;
+the fixed predecessor/approach package supplies the ordered chain \(T\); and
+the displayed assumptions on
+\(V_{\rm in},U_{\rm term},W_{\rm term},Q_x\) supply all terminal
+containments and closure intersections.  That helper truncates at the first
+contact with \(T\), splits the selected-side suffix, and only then appends
+\[
+ [h',g],\qquad[g,z],\qquad[z,\omega],\qquad
+ [\omega,t(B^+)].
+\]
+It produces an \(\noderef{EndpointSidePrefixAttachment}\) whose last four
+prefix pieces and two terminal arcs have exactly the carriers and incidences
+claimed here.  Its restricted charge remains injective into \(X_A\), and its
+first prefix piece retains the initial-sector conclusion.  This is the
+required attachment \(E\).
 \end{proof}

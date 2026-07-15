@@ -1,4 +1,7 @@
 import Tablet.EndpointSidePrefixAttachment
+import Tablet.EndpointSidePrefixCoreSimplePath
+import Tablet.EndpointSidePrefixEventBallSurgery
+import Tablet.EndpointSidePrefixTerminalAssembly
 import Tablet.FinitePolygonalSet
 import Tablet.PolygonalArc
 import Tablet.PolygonalSideStrips
@@ -353,4 +356,264 @@ lemma EndpointSidePrefixConstruction
                                                                                                           E.terminalConnector.carrier =
                                                                                                             segment ℝ quadrantGate BplusArc.target := by
 -- BODY
-  sorry
+  intro hK hBadFinite hKpoints hSelectedSide hSourceClosure
+    hSourceEq hTargetEq hBplusSource hSourceNeTarget hTargetNeBplusTarget
+    hSourceNeBplusTarget hAB hABplus hBBplus hBplusH hRbetaH hATail
+    hBplusTargetTail hTailOld hBplusTargetNotA hXA hNoCommonSegment
+    hCleanEvent hEventBall hClosedBalls hSideAvoid hSideTerminalAvoid
+    hSideH hStartOpen hStartConvex hStartSubset hSourceClStart
+    hSourceNotStart hStartAvoid hAtargetDelta hBtargetDelta hBplusDelta
+    hQDelta hQConvex hQCompact hAtargetClQ hQNontrivial hBtargetQ
+    hAtargetNotQ hQOld hTerminalSideOpen hTerminalSideConvex
+    hTerminalSideCompact hTerminalSideDelta hTerminalSideAvoid hGateDelta
+    hGateClTerminalSide hGateNotTerminalSide hGateNotQ
+    hTerminalSideSourceCl hTerminalSideSourceDelta hTerminalSideSourceNot
+    hGateNeTerminalSideSource hTerminalSideSegment hTerminalSideOpenSegment
+    hTerminalBridgeOpen hTerminalBridgeConvex hTerminalBridgeCompact
+    hTerminalBridgeDelta hTerminalBridgeAvoid hTerminalSideSourceBridgeCl
+    hTerminalSideSourceNotBridge hQuadrantBridgeCl hQuadrantNotBridge
+    hTerminalSideSourceNeQuadrant hTerminalBridgeSegment
+    hTerminalBridgeOpenSegment hQuadrantQ hQuadrantNeTarget
+    hTerminalBridgeMeetsQ hTerminalClosuresMeet hTerminalSideClosureQ
+    hTerminalBridgeClosureQ hTerminalConnectorSegment
+    hTerminalConnectorOpenAvoid hTerminalApproach
+  rcases hTerminalApproach with
+    ⟨h, Vin, predecessor, approach, lastGate,
+      hPredecessorSubset, hApproachSubset, hPredecessorTarget,
+      hApproachSource, hPredecessorApproach, hApproachTarget,
+      hApproachIncoming, hPredecessorIncoming, hVinOpen, hVinConvex,
+      hhVin, hhNeGate, hhAvoid, hVinSide, hAtargetClVin, hVinNear,
+      hVinDelta, hVinQ, hVinAvoid, hGateClVin, hGateNotVin,
+      hIncomingSegment, hIncomingOpenSegment, hIncomingTerminal,
+      hVinTerminalClosure, hVinBridgeClosure, hVinTerminal⟩
+  have hSideA : Disjoint SelectedSide Aarc.carrier := by
+    rcases hSelectedSide with hleft | hright
+    · simpa [hleft] using S.left_disjoint_arc
+    · simpa [hright] using S.right_disjoint_arc
+  have hSideOpen : IsOpen SelectedSide := by
+    rcases hSelectedSide with hleft | hright
+    · simpa [hleft] using S.left_open
+    · simpa [hright] using S.right_open
+  let Forbidden : Set (EuclideanSpace ℝ (Fin 2)) :=
+    (Aarc.carrier ∪ Barc.carrier ∪ BplusArc.carrier ∪ Rbeta ∪ Bad) ∪
+      (closure TerminalSideRegion ∪ closure TerminalBridgeRegion ∪ closure Qx)
+  let TerminalChain : Set (EuclideanSpace ℝ (Fin 2)) :=
+    predecessor.carrier ∪ approach.carrier ∪ segment ℝ h terminalGate
+  have hSideForbidden : SelectedSide ∩ Forbidden =
+      (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+    ext x
+    constructor
+    · rintro ⟨hxSide, hxForbidden⟩
+      have hxA : x ∉ Aarc.carrier :=
+        Set.disjoint_left.1 hSideA hxSide
+      have hxOrdinary :
+          x ∉ Barc.carrier ∪ BplusArc.carrier ∪ Rbeta ∪ Bad := by
+        intro hx
+        have : x ∈ SelectedSide ∩
+            (Barc.carrier ∪ BplusArc.carrier ∪ Rbeta ∪ Bad) :=
+          ⟨hxSide, hx⟩
+        rw [hSideAvoid] at this
+        exact this
+      have hxTerminal :
+          x ∉ closure TerminalSideRegion ∪
+            closure TerminalBridgeRegion ∪ closure Qx := by
+        intro hx
+        have : x ∈ SelectedSide ∩
+            (closure TerminalSideRegion ∪
+              closure TerminalBridgeRegion ∪ closure Qx) := ⟨hxSide, hx⟩
+        rw [hSideTerminalAvoid] at this
+        exact this
+      rcases hxForbidden with hxOld | hxTerm
+      · rcases hxOld with hxThroughRbeta | hxBad'
+        · rcases hxThroughRbeta with hxThroughBplus | hxRbeta'
+          · rcases hxThroughBplus with hxAB | hxBplus'
+            · rcases hxAB with hxA' | hxB'
+              · exact (hxA hxA').elim
+              · exact (hxOrdinary (by simp [hxB'])).elim
+            · exact (hxOrdinary (by simp [hxBplus'])).elim
+          · exact (hxOrdinary (by simp [hxRbeta'])).elim
+        · exact (hxOrdinary (by simp [hxBad'])).elim
+      · exact (hxTerminal hxTerm).elim
+    · intro hx
+      exact hx.elim
+  have hPredecessorSide : predecessor.carrier ⊆ SelectedSide :=
+    fun _ hx => (hPredecessorSubset hx).1
+  have hApproachSide : approach.carrier ⊆ SelectedSide :=
+    fun _ hx => (hApproachSubset hx).1
+  have hIncomingSide : openSegment ℝ h terminalGate ⊆ SelectedSide :=
+    fun _ hx => hVinSide (hIncomingOpenSegment hx)
+  rcases EndpointSidePrefixCoreSimplePath
+      Aarc predecessor approach S SelectedSide StartSector Forbidden
+      h terminalGate lastGate hSelectedSide hStartOpen hStartConvex
+      hStartSubset hSourceClStart hSourceNotStart hPredecessorSide
+      hApproachSide hPredecessorTarget hApproachSource
+      hPredecessorApproach hApproachTarget hApproachIncoming
+      hPredecessorIncoming hhNeGate hIncomingSide hSideForbidden with
+    ⟨P0, hP0Source, hP0Target, hP0Carrier, hP0Interior,
+      hP0Forbidden, hP0FiniteTerminal, hP0Nodup, hP0Segments,
+      hP0VerticesAvoid, hP0First⟩
+  rcases hP0First with
+    ⟨hP0FirstBound, hP0FirstCarrier, hP0FirstOpen⟩
+  have hSideRbetaBad : SelectedSide ∩ (Rbeta ∪ Bad) =
+      (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+    ext x
+    constructor
+    · rintro ⟨hxSide, hx⟩
+      have hx' : x ∈ SelectedSide ∩
+          (Barc.carrier ∪ BplusArc.carrier ∪ Rbeta ∪ Bad) :=
+        ⟨hxSide, by rcases hx with hx | hx <;> simp [hx]⟩
+      rw [hSideAvoid] at hx'
+      exact hx'
+    · intro hx
+      exact hx.elim
+  have arcSourceMemCarrier : ∀ Γ : PolygonalArc, Γ.source ∈ Γ.carrier := by
+    intro Γ
+    rw [Γ.carrier_eq]
+    have hseg : 0 + 1 < Γ.vertices.length := by
+      have hlen := Γ.length_ge_two
+      omega
+    refine ⟨0, hseg, ?_⟩
+    have hzero : 0 < Γ.vertices.length := by omega
+    have hsource : Γ.vertices[0]'hzero = Γ.source := by
+      have hhead := Γ.source_eq_head
+      rw [List.head?_eq_getElem?] at hhead
+      rw [List.getElem?_eq_getElem hzero] at hhead
+      exact Option.some.inj hhead
+    rw [← hsource]
+    exact left_mem_segment ℝ (Γ.vertices[0]'hzero) (Γ.vertices[1]'hseg)
+  have hEventCentersProtected :
+      ∀ p : EuclideanSpace ℝ (Fin 2), p ∈ XA →
+        p ≠ P0.source ∧ p ≠ P0.target ∧
+          ∀ hfirst : 0 + 1 < P0.vertices.length,
+            p ∉ segment ℝ P0.vertices[0] P0.vertices[1] := by
+    intro p hp
+    have hpData := (hXA p).1 hp
+    have hpH : p ∈ H := hpData.2
+    have hpNotSource : p ≠ Aarc.source := by
+      intro hps
+      exact hpData.1.2 (by simp [hps])
+    have hpNotTarget : p ≠ predecessor.source := by
+      intro hpt
+      have hPredSourceVin : predecessor.source ∈ Vin :=
+        (hPredecessorSubset (arcSourceMemCarrier predecessor)).2
+      have hpVin : p ∈ Vin := by simpa [hpt] using hPredSourceVin
+      have hpOld : p ∈
+          Aarc.carrier ∪ Barc.carrier ∪ BplusArc.carrier ∪
+            Rbeta ∪ H ∪ Bad := by
+        simp [hpH]
+      have : p ∈ Vin ∩
+          ((Aarc.carrier ∪ Barc.carrier ∪ BplusArc.carrier ∪
+            Rbeta ∪ H) ∪ Bad) := ⟨hpVin, by simpa using hpOld⟩
+      rw [hVinAvoid] at this
+      exact this
+    refine ⟨by simpa [hP0Source] using hpNotSource,
+      by simpa [hP0Target] using hpNotTarget, ?_⟩
+    intro hfirst hpSegment
+    have hpFirst := hP0FirstCarrier hpSegment
+    rcases hpFirst with hpStart | hpSource
+    · have hpOld : p ∈
+          Aarc.carrier ∪ Barc.carrier ∪ BplusArc.carrier ∪
+            Rbeta ∪ H ∪ Bad := by
+        simp [hpH]
+      have : p ∈ StartSector ∩
+          (Aarc.carrier ∪ Barc.carrier ∪ BplusArc.carrier ∪
+            Rbeta ∪ H ∪ Bad) := ⟨hpStart, hpOld⟩
+      rw [hStartAvoid] at this
+      exact this
+    · exact hpNotSource (by simpa [hP0Source] using hpSource)
+  rcases EndpointSidePrefixEventBallSurgery
+      P0 SelectedSide H Rbeta Bad Forbidden TerminalChain StartSector
+      K XA eventRadius hSideOpen (by simpa [hP0Source] using hP0Carrier)
+      hP0Interior hP0Forbidden hSideForbidden hK
+      (by simpa [TerminalChain] using hP0FiniteTerminal)
+      ⟨hP0FirstBound, by simpa [hP0Source] using hP0FirstCarrier,
+        hP0FirstOpen⟩ hEventCentersProtected
+      hKpoints hSideRbetaBad hSideH (fun p hp => (hCleanEvent p hp).1)
+      hEventBall hClosedBalls with
+    ⟨Pclean, xClean, active, charge, entryGate, exitGate, surgeryRadius,
+      connector, retained, hPcleanSource, hPcleanTarget, hPcleanCarrier,
+      hPcleanInterior, hPcleanForbidden, hPcleanFiniteTerminal,
+      hPcleanFirst, hPcleanNodup, hPcleanSegments, hPcleanVerticesAvoid,
+      hxClean, hChargeMem, hChargeInjective, hxCleanLocal, hLocalSurgery,
+      hOutsideSurgery⟩
+  have hPcleanOldAvoid :
+      Pclean.relativeInterior ∩
+          (Aarc.carrier ∪ Barc.carrier ∪ BplusArc.carrier ∪
+            Rbeta ∪ Bad) =
+        (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+    ext x
+    constructor
+    · rintro ⟨hxInterior, hxOld⟩
+      have hxForbidden : x ∈ Pclean.relativeInterior ∩ Forbidden :=
+        ⟨hxInterior, Or.inl hxOld⟩
+      rw [hPcleanForbidden] at hxForbidden
+      exact hxForbidden
+    · intro hx
+      exact hx.elim
+  apply EndpointSidePrefixTerminalAssembly
+    Aarc Barc BplusArc Pclean predecessor approach SelectedSide Rbeta H Bad
+    StartSector DeltaX Qx TerminalSideRegion TerminalBridgeRegion Vin
+    terminalGate terminalSideSource quadrantGate h lastGate K XA xClean charge
+  · exact hK
+  · exact hATail
+  · intro hSourceSide
+    exact Set.disjoint_left.1 hSideA hSourceSide (arcSourceMemCarrier Aarc)
+  · intro hGateSide
+    have : terminalGate ∈ SelectedSide ∩
+        (closure TerminalSideRegion ∪
+          closure TerminalBridgeRegion ∪ closure Qx) :=
+      ⟨hGateSide, by simp [hGateClTerminalSide]⟩
+    rw [hSideTerminalAvoid] at this
+    exact this
+  · exact hPcleanSource.trans hP0Source
+  · exact hPcleanTarget.trans hP0Target
+  · simpa [hPcleanSource, hP0Source] using hPcleanCarrier
+  · exact hPcleanOldAvoid
+  · simpa [TerminalChain] using hPcleanFiniteTerminal
+  · simpa [hPcleanSource, hP0Source] using hPcleanFirst
+  · exact hxClean
+  · intro z hz
+    exact (hChargeMem z hz).2.1
+  · exact hChargeInjective
+  · exact hxCleanLocal
+  · exact hPredecessorSubset
+  · exact hApproachSubset
+  · exact hPredecessorTarget
+  · exact hApproachSource
+  · exact hPredecessorApproach
+  · exact hApproachTarget
+  · exact hApproachIncoming
+  · exact hPredecessorIncoming
+  · exact hhVin
+  · exact hhNeGate
+  · exact hhAvoid
+  · exact hVinSide
+  · exact hVinDelta
+  · exact hVinQ
+  · exact hVinAvoid
+  · exact hGateClVin
+  · exact hGateNotVin
+  · exact hIncomingSegment
+  · exact hIncomingOpenSegment
+  · exact hIncomingTerminal
+  · exact hVinTerminalClosure
+  · exact hVinBridgeClosure
+  · exact hGateDelta
+  · exact hGateNotQ
+  · exact hTerminalSideSourceDelta
+  · exact hGateNeTerminalSideSource
+  · exact hTerminalSideSegment
+  · exact hTerminalSideOpenSegment
+  · exact hTerminalSideAvoid
+  · exact hTerminalSideSourceNeQuadrant
+  · exact hTerminalBridgeSegment
+  · exact hTerminalBridgeOpenSegment
+  · exact hTerminalBridgeAvoid
+  · exact hQuadrantQ
+  · exact hQuadrantNeTarget
+  · exact hTerminalBridgeMeetsQ
+  · exact hTerminalClosuresMeet
+  · exact hTerminalSideClosureQ
+  · exact hTerminalBridgeClosureQ
+  · exact hTerminalConnectorSegment
+  · exact hTerminalConnectorOpenAvoid

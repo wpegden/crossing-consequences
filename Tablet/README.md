@@ -90,7 +90,10 @@
 | EndpointRectangularGoodHeights | proof | Generic middle heights for rectangular wires | closed |
 | EndpointRectangularWireReplacement | proof | Two-segment wires in a rectangle | closed |
 | EndpointSidePrefixAttachment | definition | - | closed |
-| EndpointSidePrefixConstruction | proof | Tail-free side-prefix corridor with fixed terminal geometry | open |
+| EndpointSidePrefixConstruction | proof | Tail-free side-prefix corridor with fixed terminal geometry | closed |
+| EndpointSidePrefixCoreSimplePath | proof | The globally simple source-to-predecessor chain | open |
+| EndpointSidePrefixEventBallSurgery | proof | Full-interval surgery in the clean event balls | open |
+| EndpointSidePrefixTerminalAssembly | proof | First-contact truncation and terminal attachment | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |
 | EndpointUnitDiskAlternatingVertexListArc | proof | Alternating vertex list gives a polygonal arc | closed |
@@ -522,4 +525,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 502/517 closed
+**Summary:** 503/520 closed

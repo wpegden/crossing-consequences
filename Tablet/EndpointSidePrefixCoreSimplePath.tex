@@ -1,0 +1,76 @@
+\begin{helper}[The globally simple source-to-predecessor chain]
+Let \(A\) be a polygonal arc with side strips \(S\), let \(\Sigma\) be one
+of those strips, and let \(U_0\subseteq\Sigma\) be an open convex initial
+sector with \(s(A)\in\overline{U_0}\setminus U_0\).  Let
+\(C_{\rm prev}\) and \(P_{\rm in}\) be polygonal arcs in \(\Sigma\) which
+meet exactly at a common endpoint \(\ell\), with \(P_{\rm in}\) ending at
+\(h\).  Suppose that \(P_{\rm in}\) meets the segment \([h,g]\) exactly at
+\(h\), that \(C_{\rm prev}\) is disjoint from \([h,g]\), that \(h\ne g\),
+and that \((h,g)\subseteq\Sigma\).  If a reserved set \(R\) is disjoint
+from \(\Sigma\), then there is a polygonal arc \(P\) from \(s(A)\) to
+\(s(C_{\rm prev})\) such that
+\[
+ |P|\subseteq\Sigma\cup\{s(A)\},\qquad P^\circ\subseteq\Sigma,
+ \qquad P^\circ\cap R=\varnothing.
+\]
+Its intersection with
+\(|C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g]\) is finite.  The complete vertex
+list of \(P\), including its initial segment from \(s(A)\), has no repeated
+vertices; adjacent elementary segments meet only at their common vertex;
+nonadjacent elementary segments are disjoint; and no listed vertex lies in
+the open part of a nonincident elementary segment.  The first elementary
+segment has carrier in \(U_0\cup\{s(A)\}\) and open part in \(U_0\).
+\end{helper}
+\begin{proof}
+By \(\noderef{PolygonalSideStrips}\), the selected set \(\Sigma\) is open
+and connected.  The source of \(C_{\rm prev}\) lies in its carrier and hence
+in \(\Sigma\).  Choose \(a_0\in U_0\).  Convexity and
+\(s(A)\in\overline{U_0}\) imply
+\([s(A),a_0]\subseteq U_0\cup\{s(A)\}\) and
+\((s(A),a_0)\subseteq U_0\).
+
+We next construct one finite polygonal chain from \(a_0\) to
+\(s(C_{\rm prev})\) in \(\Sigma\).  Let \(Y\) be the points of \(\Sigma\)
+reachable from \(a_0\) by such a chain.  If \(y\in Y\), an open ball about
+\(y\) contained in \(\Sigma\) shows that all sufficiently close points are
+also in \(Y\).  The same argument shows that \(\Sigma\setminus Y\) is open
+relative to \(\Sigma\): a short segment from an unreachable point to a
+reachable one would append to a chain and make the former reachable.
+Thus \(Y\) is a nonempty relatively clopen subset of the connected set
+\(\Sigma\), so \(Y=\Sigma\).
+
+Crucially, prepend \([s(A),a_0]\) to this chain before simplifying it.  Move
+the finitely many free internal vertices by sufficiently small amounts inside
+\(\Sigma\).  At each move avoid the finitely many existing vertices, the
+supporting lines through two existing vertices, the elementary segments of
+\(C_{\rm prev},P_{\rm in},[h,g]\), and the finitely many supporting lines
+which would create an overlap with one of those segments.  Induction over the
+finite vertex list gives a chain for which all intersections of distinct
+elementary segments, and all intersections with the three fixed terminal
+pieces, are isolated.  This perturbation does not move \(s(A)\), \(a_0\), or
+the final endpoint, and it leaves the first segment inside
+\(U_0\cup\{s(A)\}\).
+
+Subdivide every elementary segment at the finitely many isolated
+self-intersections and at the finitely many contacts with the three fixed
+terminal pieces.  Now traverse the entire subdivided list starting at
+\(s(A)\).  Whenever a subdivision vertex occurs twice, delete the closed
+subwalk between its first and last occurrence.  Each deletion shortens the
+finite list, so the process terminates.  Because the initial segment was
+already part of the list before this operation, a possible contact between
+that segment and the later chain is removed by the same deletion process;
+there is no separately prepended tail left unchecked.
+
+The remaining list starts at \(s(A)\), ends at
+\(s(C_{\rm prev})\), and has no repeated vertices.  Consecutive elementary
+segments meet at their shared subdivision vertex.  If two nonconsecutive
+segments met, their intersection point was a subdivision vertex and would
+occur twice, contrary to the completed loop erasure.  The same subdivision
+argument rules out a listed vertex in a nonincident open segment.  These are
+exactly the three simplicity fields in \(\noderef{PolygonalArc}\), so the
+list defines the asserted polygonal arc \(P\).  The finite subdivision also
+shows that its intersection with the three fixed terminal pieces is finite.
+All points of \(P^\circ\) lie in \(\Sigma\); consequently they avoid \(R\).
+The initial segment retained after loop erasure is an initial subsegment of
+\([s(A),a_0]\), and therefore has the required \(U_0\)-containment.
+\end{proof}
