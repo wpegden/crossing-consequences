@@ -1,15 +1,22 @@
 \begin{helper}[Contact reduction in the original clean event balls]
-Let \(P\) be a polygonal arc, let \(\Sigma,H,R_\beta,Z,F,T,U_0\)
-be subsets of the plane, let \(K\) be a finite polygonal set, let \(X_A\)
-be finite, and let \(\rho_p\) be a real number for every point \(p\).  Assume
-that \(\Sigma\) is open and
+Let \(P,C_{\rm prev},P_{\rm in}\) be polygonal arcs, let \(h,g\) be
+distinct points, and put
+\[
+ T=|C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g].
+\]
+Let \(\Sigma,H,R_\beta,Z,F,U_0\) be subsets of the plane, let \(K\) be a
+finite polygonal set, let \(X_A\) be finite, and let \(\rho_p\) be a real
+number for every point \(p\).  Assume that \(\Sigma\) is open and
 \[
  |P|\subseteq\Sigma\cup\{s(P)\},\qquad P^\circ\subseteq\Sigma,
  \qquad P^\circ\cap F=\Sigma\cap F=\varnothing.
 \]
-Assume \(K.carrier=H\), that \(|P|\cap T\) is finite, and that the first
-elementary segment of \(P\) has carrier in \(U_0\cup\{s(P)\}\) and open
-part in \(U_0\).  Also assume
+Assume \(K.carrier=H\), that
+\[
+ |P|\cap\bigl(|C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g]\bigr)
+\]
+is finite, and that the first elementary segment of \(P\) has carrier in
+\(U_0\cup\{s(P)\}\) and open part in \(U_0\).  Also assume
 \[
  U_0\cap H=\varnothing,\qquad K.points\subseteq Z,
  \qquad \Sigma\cap(R_\beta\cup Z)=\varnothing,
@@ -38,8 +45,12 @@ properties.  The new arc has the same source and target as \(P\),
  P_{\rm cl}^\circ\subseteq\Sigma,
  \qquad P_{\rm cl}^\circ\cap F=\varnothing,
 \]
-its intersection with \(T\) is finite, and its first elementary segment has
-the same \(U_0\)-containment as above.  Its vertex list is nodup, adjacent
+its intersection with the explicit terminal chain
+\[
+ |C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g]
+\]
+is finite, and its first elementary segment has the same
+\(U_0\)-containment as above.  Its vertex list is nodup, adjacent
 elementary segments meet exactly at their common endpoint, nonadjacent
 elementary segments are disjoint, and no vertex belongs to an open
 nonincident elementary segment.  Moreover
@@ -74,13 +85,27 @@ subdivision vertices within \(\Sigma\) by
 The source, target, and the first elementary segment are held fixed.  This is
 legitimate even when an endpoint belongs to an event ball: the fixed first
 segment is disjoint from \(H\) by \(U_0\cap H=\varnothing\), and all remaining
-vertices being moved lie in the open set \(\Sigma\).  At each choice avoid the
-listed points and supporting lines of \(K\), the already chosen vertices and
-segments, and the finitely many segments of \(T\).  After subdivision, all
-contacts with \(H\) and \(T\) are isolated, no free vertex is on \(H\), and a
-new segment which meets a listed \(K\)-segment does so in the open parts with
-nonparallel directions.  The perturbation is made only in the original
-event balls, so it adds no carrier point outside their union.
+vertices being moved lie in the open set \(\Sigma\).  By
+\(\noderef{PolygonalArc}\), each of \(C_{\rm prev}\) and \(P_{\rm in}\)
+has a finite vertex list and its carrier is the union of its finitely many
+elementary segments.  Together with the one nondegenerate segment \([h,g]\),
+these elementary segments form a finite family \(\mathcal T\) whose union is
+exactly \(T\).
+
+At each free-vertex choice avoid the listed points and supporting lines of
+\(K\), the already chosen vertices and segments, and the supporting line of
+every member of \(\mathcal T\).  If a fixed connector endpoint lies on one of
+these lines, insert a free intermediate point off that line.  Thus no new
+elementary segment is contained in a member of \(\mathcal T\), even when its
+endpoint belongs to that member.  Two straight segments on distinct
+supporting lines meet in at most one point, so each new elementary segment
+meets each member of \(\mathcal T\) finitely.  The retained parts meet \(T\)
+finitely because they are subsets of \(P\) and \(|P|\cap T\) is finite.
+After subdivision, all contacts with \(H\) and \(T\) are therefore isolated,
+no free vertex is on \(H\), and a new segment which meets a listed
+\(K\)-segment does so in the open parts with nonparallel directions.  The
+perturbation is made only in the original event balls, so it adds no carrier
+point outside their union.
 
 Fix \(p\in X_A\).  The contacts of the perturbed arc with \(H\cap D_p\) are
 finite and, by the local model, all lie on the single straight segment
@@ -120,9 +145,10 @@ gates fixed.  Since
 straight branch \(s_p\cap D_p\), erase successive pairs of crossings of this
 branch along the connector.  The resulting connector meets the branch zero
 or one time, according to which of its two sides contain the gates.  It avoids
-the retained prefix and suffix, has no self-intersection, meets \(T\) only
-finitely, and any remaining \(H\)-contact is transverse and lies in the open
-part of a connector segment.  This construction uses the original slice
+the retained prefix and suffix and has no self-intersection.  Its free
+vertices are again chosen off the finitely many terminal supporting lines,
+so it meets \(T\) only finitely.  Any remaining \(H\)-contact is transverse
+and lies in the open part of a connector segment.  This construction uses the original slice
 \(D_p\cap\Sigma\); it requires neither a smaller concentric ball nor two
 boundary gates.  In particular an endpoint contained in \(D_p\) remains in
 the retained part and the protected first segment is unchanged.
@@ -135,9 +161,16 @@ nodup; consecutive segments meet at their common gate, nonconsecutive
 segments are disjoint, and no vertex lies in a nonincident open segment.
 These are precisely the simplicity fields of \(\noderef{PolygonalArc}\), and
 therefore the list defines \(P_{\rm cl}\).  Every inserted relative interior
-is contained in \(\Sigma\), so forbidden-set avoidance is preserved.  The
-generic choices also preserve finite intersection with \(T\).  The fixed
-first segment gives the asserted initial-sector conclusion.  Deleting an
+is contained in \(\Sigma\), so forbidden-set avoidance is preserved.  Every
+retained portion has finite intersection with \(T\) by the hypothesis on
+\(P\), and every inserted connector has finite intersection with each member
+of \(\mathcal T\) by the construction above.  There are only finitely many
+retained portions, connectors, and terminal segments.  Hence
+\[
+ |P_{\rm cl}|\cap
+   \bigl(|C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g]\bigr)
+\]
+is finite.  The fixed first segment gives the asserted initial-sector conclusion.  Deleting an
 excursion may remove old points outside the event balls, but every point that
 is added lies in an original event ball, which proves the displayed carrier
 localization.

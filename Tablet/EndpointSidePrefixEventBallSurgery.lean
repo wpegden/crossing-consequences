@@ -7,9 +7,10 @@ noncomputable section
 
 -- [TABLET NODE: EndpointSidePrefixEventBallSurgery]
 lemma EndpointSidePrefixEventBallSurgery
-    (P : PolygonalArc)
-    (SelectedSide H Rbeta Bad Forbidden TerminalChain StartSector :
+    (P predecessor approach : PolygonalArc)
+    (SelectedSide H Rbeta Bad Forbidden StartSector :
       Set (EuclideanSpace ℝ (Fin 2)))
+    (h terminalGate : EuclideanSpace ℝ (Fin 2))
     (K : FinitePolygonalSet)
     (XA : Finset (EuclideanSpace ℝ (Fin 2)))
     (eventRadius : EuclideanSpace ℝ (Fin 2) → ℝ) :
@@ -22,7 +23,11 @@ lemma EndpointSidePrefixEventBallSurgery
         SelectedSide ∩ Forbidden =
           (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
         K.carrier = H →
-        Set.Finite (P.carrier ∩ TerminalChain) →
+        h ≠ terminalGate →
+        Set.Finite
+          (P.carrier ∩
+            (predecessor.carrier ∪ approach.carrier ∪
+              segment ℝ h terminalGate)) →
           (∃ hfirst : 0 + 1 < P.vertices.length,
             segment ℝ P.vertices[0] P.vertices[1] ⊆
                 StartSector ∪ ({P.source} : Set (EuclideanSpace ℝ (Fin 2))) ∧
@@ -67,7 +72,10 @@ lemma EndpointSidePrefixEventBallSurgery
             Pclean.relativeInterior ⊆ SelectedSide ∧
               Pclean.relativeInterior ∩ Forbidden =
                 (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
-              Set.Finite (Pclean.carrier ∩ TerminalChain) ∧
+              Set.Finite
+                (Pclean.carrier ∩
+                  (predecessor.carrier ∪ approach.carrier ∪
+                    segment ℝ h terminalGate)) ∧
                 (∃ hfirst : 0 + 1 < Pclean.vertices.length,
                   segment ℝ Pclean.vertices[0] Pclean.vertices[1] ⊆
                       StartSector ∪

@@ -498,9 +498,10 @@ lemma EndpointSidePrefixConstruction
     · intro hx
       exact hx.elim
   rcases EndpointSidePrefixEventBallSurgery
-      P0 SelectedSide H Rbeta Bad Forbidden TerminalChain StartSector
-      K XA eventRadius hSideOpen (by simpa [hP0Source] using hP0Carrier)
-      hP0Interior hP0Forbidden hSideForbidden hK
+      P0 predecessor approach SelectedSide H Rbeta Bad Forbidden StartSector
+      h terminalGate K XA eventRadius hSideOpen
+      (by simpa [hP0Source] using hP0Carrier)
+      hP0Interior hP0Forbidden hSideForbidden hK hhNeGate
       (by simpa [TerminalChain] using hP0FiniteTerminal)
       ⟨hP0FirstBound, by simpa [hP0Source] using hP0FirstCarrier,
         hP0FirstOpen⟩ hStartH hKpoints hSideRbetaBad hSideH
