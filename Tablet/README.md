@@ -97,7 +97,7 @@
 | EndpointSidePrefixEventInjectiveCharge | proof | Finite injective charging from one contact per event | closed |
 | EndpointSidePrefixFiniteEventSplice | proof | Finite iteration of ordered endpoint-free event splices | closed |
 | EndpointSidePrefixOneEventSplice | proof | One endpoint-free event-ball splice with retained-piece transfer | closed |
-| EndpointSidePrefixOrderedTerminalSuffix | proof | Three ordered pieces of the terminal-chain suffix | open |
+| EndpointSidePrefixOrderedTerminalSuffix | proof | Three ordered pieces of the terminal-chain suffix | closed |
 | EndpointSidePrefixTerminalAssembly | proof | First-contact truncation and explicit terminal attachment | closed |
 | EndpointSidePrefixTerminalChain | proof | The ordered terminal chain | closed |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
@@ -558,4 +558,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 538/553 closed
+**Summary:** 539/553 closed

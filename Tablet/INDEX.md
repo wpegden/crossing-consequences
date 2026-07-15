@@ -95,7 +95,7 @@
 | EndpointSidePrefixEventInjectiveCharge | helper | proof | closed | - | Finite injective charging from one contact per event | Preamble |
 | EndpointSidePrefixFiniteEventSplice | helper | proof | closed | - | Finite iteration of ordered endpoint-free event splices | EndpointSidePrefixOneEventSplice |
 | EndpointSidePrefixOneEventSplice | helper | proof | closed | - | One endpoint-free event-ball splice with retained-piece transfer | EndpointSidePrefixEventBridge, FinitePolygonalSet, PolygonalArcOrderedBallCutDataExists, PolygonalArcOrderedThreePieceSplice |
-| EndpointSidePrefixOrderedTerminalSuffix | helper | proof | open | - | Three ordered pieces of the terminal-chain suffix | PolygonalArcEndpointGluedVertices, PolygonalArcPointCutDataExists |
+| EndpointSidePrefixOrderedTerminalSuffix | helper | proof | closed | - | Three ordered pieces of the terminal-chain suffix | PolygonalArcEndpointGluedSegmentOccurrence, PolygonalArcEndpointGluedVertices, PolygonalArcOpenSegmentSubsetRelativeInterior, PolygonalArcPointCutDataExists |
 | EndpointSidePrefixTerminalAssembly | helper | proof | closed | - | First-contact truncation and explicit terminal attachment | EndpointSidePrefixAttachment, EndpointSidePrefixOrderedTerminalSuffix, EndpointSidePrefixTerminalChain, PolygonalArcFiniteFirstContactPrefix, StraightSegmentPolygonalArc |
 | EndpointSidePrefixTerminalChain | helper | proof | closed | - | The ordered terminal chain | PolygonalArcEndpointGluedSegmentCertificates, PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcFromEndpointGluedPieces, StraightSegmentPolygonalArc |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
@@ -557,4 +557,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 553 nodes | **Closed:** 538 | **Open:** 15
+**Total:** 553 nodes | **Closed:** 539 | **Open:** 14
