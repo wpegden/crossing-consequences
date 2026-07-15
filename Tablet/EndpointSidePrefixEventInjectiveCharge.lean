@@ -14,11 +14,12 @@ lemma EndpointSidePrefixEventInjectiveCharge
         (X ∩ Metric.ball p (radius p)).Subsingleton) →
       ∃ charge :
           EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2),
-        (∀ z, z ∈ X →
-          charge z ∈ XA ∧
-            z ∈ Metric.ball (charge z) (radius (charge z))) ∧
-        ∀ z w, z ∈ X → w ∈ X →
-          charge z = charge w → z = w := by
+        X.Finite ∧
+          (∀ z, z ∈ X →
+            charge z ∈ XA ∧
+              z ∈ Metric.ball (charge z) (radius (charge z))) ∧
+          ∀ z w, z ∈ X → w ∈ X →
+            charge z = charge w → z = w := by
 -- BODY
   intro hcover hone
   let charge :
@@ -31,10 +32,19 @@ lemma EndpointSidePrefixEventInjectiveCharge
     dsimp [charge]
     rw [dif_pos hz]
     exact Classical.choose_spec (hcover z hz)
-  refine ⟨charge, hcharge, ?_⟩
+  have hinjective : Set.InjOn charge X := by
+    intro z hz w hw heq
+    have hzdata := hcharge z hz
+    have hwdata := hcharge w hw
+    apply hone (charge z) hzdata.1
+    · exact ⟨hz, hzdata.2⟩
+    · exact ⟨hw, by simpa [heq] using hwdata.2⟩
+  have hfinite : X.Finite := by
+    apply Set.Finite.of_finite_image
+    · apply XA.finite_toSet.subset
+      rintro y ⟨z, hz, rfl⟩
+      exact (hcharge z hz).1
+    · exact hinjective
+  refine ⟨charge, hfinite, hcharge, ?_⟩
   intro z w hz hw heq
-  have hzdata := hcharge z hz
-  have hwdata := hcharge w hw
-  apply hone (charge z) hzdata.1
-  · exact ⟨hz, hzdata.2⟩
-  · exact ⟨hw, by simpa [heq] using hwdata.2⟩
+  exact hinjective hz hw heq

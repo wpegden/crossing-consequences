@@ -93,11 +93,10 @@
 | EndpointSidePrefixConstruction | proof | Tail-free side-prefix corridor with fixed terminal geometry | closed |
 | EndpointSidePrefixCoreSimplePath | proof | The globally simple source-to-predecessor chain | closed |
 | EndpointSidePrefixEventBallSurgery | proof | Contact reduction in endpoint-free clean event balls | closed |
-| EndpointSidePrefixEventContactsFinite | proof | Finiteness of event-ball contacts | closed |
-| EndpointSidePrefixEventInjectiveCharge | proof | Injective charging from one contact per event | closed |
-| EndpointSidePrefixEventUniqueListedSegment | proof | Unique listed segment at an unlisted event contact | closed |
-| EndpointSidePrefixFiniteEventSplice | proof | Finite iteration of endpoint-free event splices | open |
-| EndpointSidePrefixOneEventSplice | proof | One endpoint-free event-ball splice | open |
+| EndpointSidePrefixEventBridge | proof | Transverse three-segment bridge in an event slice | open |
+| EndpointSidePrefixEventInjectiveCharge | proof | Finite injective charging from one contact per event | closed |
+| EndpointSidePrefixFiniteEventSplice | proof | Finite iteration of ordered endpoint-free event splices | open |
+| EndpointSidePrefixOneEventSplice | proof | One endpoint-free event-ball splice with retained-piece transfer | open |
 | EndpointSidePrefixTerminalAssembly | proof | First-contact truncation and explicit terminal attachment | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |
@@ -368,6 +367,9 @@
 | PolygonalArcMiddleTubeBasicTopology | proof | - | closed |
 | PolygonalArcMiddleTubeWithoutRelativeInterior | proof | - | closed |
 | PolygonalArcOpenSegmentSubsetRelativeInterior | proof | - | closed |
+| PolygonalArcOrderedBallCutData | definition | - | closed |
+| PolygonalArcOrderedBallCutDataExists | proof | First and last ball traversal cuts of a polygonal arc | open |
+| PolygonalArcOrderedThreePieceSplice | proof | Exact ordered splice of retained polygonal subarcs | open |
 | PolygonalArcReverse | definition | - | closed |
 | PolygonalArcSideStripAssembly | proof | - | closed |
 | PolygonalArcSideStripRelativeInteriorCoverage | proof | - | closed |
@@ -545,4 +547,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 523/540 closed
+**Summary:** 522/542 closed

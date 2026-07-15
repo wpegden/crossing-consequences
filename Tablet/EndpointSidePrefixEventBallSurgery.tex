@@ -4,167 +4,130 @@ distinct points, and put
 \[
  T=|C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g].
 \]
-Let \(\Sigma,H,R_\beta,Z,F,U_0,E\) be subsets of the plane, let \(K\) be a
-finite polygonal set, let \(X_A\) be finite, and let \(\rho_p\) be a real
-number for every point \(p\).  Assume that \(\Sigma\) is open and
+Let \(\Sigma,H,R_\beta,Z,F,U_0,E\subseteq\mathbb R^2\), let \(K\) be a
+finite polygonal set, let \(X_A\) be finite, and assign a real radius
+\(\rho_p\) to every point \(p\).  Assume that \(\Sigma\) is open and
 \[
- |P|\subseteq\Sigma\cup\{s(P)\},\qquad P^\circ\subseteq\Sigma,
- \qquad P^\circ\cap F=\Sigma\cap F=\varnothing.
+ |P|\subseteq\Sigma\cup\{s(P)\},\qquad
+ P^\circ\subseteq\Sigma,\qquad
+ P^\circ\cap F=\Sigma\cap F=\varnothing.
 \]
-Assume \(K.carrier=H\), that \(|P|\cap T\) is finite, and that the first
-elementary segment \(e_0\) of \(P\) has carrier in
-\(U_0\cup\{s(P)\}\) and open part in \(U_0\).  The endpoint-control set
-\(E\) contains \(s(P),t(P),e_0\), and \(T\).  Also assume
+Assume \(K.carrier=H\), \(|P|\cap T\) is finite, and \(s(P),t(P)\in E\).
+Assume that the first elementary segment \(e_0\) exists and satisfies
 \[
- U_0\cap H=\varnothing,\qquad K.points\subseteq Z,
- \qquad \Sigma\cap(R_\beta\cup Z)=\varnothing,
+ e_0\subseteq U_0\cup\{s(P)\},\qquad
+ \operatorname{relint}(e_0)\subseteq U_0,\qquad e_0\subseteq E,
+\]
+and assume \(T\subseteq E\).  Also assume
+\[
+ U_0\cap H=\varnothing,\qquad K.points\subseteq Z,\qquad
+ \Sigma\cap(R_\beta\cup Z)=\varnothing,
 \]
 and
 \[
- \Sigma\cap H\subseteq
-   \bigcup_{p\in X_A}B(p,\rho_p).
+ \Sigma\cap H\subseteq\bigcup_{p\in X_A}B(p,\rho_p).
 \]
 For every \(p\in X_A\), assume \(\rho_p>0\), the slice
 \(\Sigma\cap B(p,\rho_p)\) is convex, and there is a listed segment
 \(s_p\in K.segments\) such that
 \[
  p\in\operatorname{relint}(s_p),\qquad
- B(p,\rho_p)\cap H=B(p,\rho_p)\cap s_p,
- \qquad B(p,\rho_p)\cap R_\beta=\varnothing.
+ B(p,\rho_p)\cap H=B(p,\rho_p)\cap s_p,\qquad
+ B(p,\rho_p)\cap R_\beta=\varnothing.
 \]
 Assume finally that the closed balls \(\overline B(p,\rho_p)\),
 \(p\in X_A\), are pairwise disjoint and each is disjoint from \(E\).
 
 Then there are a polygonal arc \(P_{\rm cl}\), a finite set
-\(X_{\rm cl}\), and a map \(\chi:X_{\rm cl}\to X_A\) with the following
-properties.  The new arc has the same source and target as \(P\),
+\(X_{\rm cl}\), and a map \(\chi\) on the plane such that
+\[
+ s(P_{\rm cl})=s(P),\qquad t(P_{\rm cl})=t(P),
+\]
 \[
  |P_{\rm cl}|\subseteq\Sigma\cup\{s(P_{\rm cl})\},\qquad
- P_{\rm cl}^\circ\subseteq\Sigma,
- \qquad P_{\rm cl}^\circ\cap F=\varnothing,
+ P_{\rm cl}^\circ\subseteq\Sigma,\qquad
+ P_{\rm cl}^\circ\cap F=\varnothing,
 \]
-its intersection with \(T\) is finite, and its first elementary segment has
-the same \(U_0\)-containment as above.  Its vertex list is nodup, adjacent
-elementary segments meet exactly at their common endpoint, nonadjacent
-elementary segments are disjoint, and no vertex belongs to an open
-nonincident elementary segment.  Moreover
+and \(|P_{\rm cl}|\cap T\) is finite.  The first elementary segment of
+\(P_{\rm cl}\) has carrier in \(U_0\cup\{s(P_{\rm cl})\}\) and open part
+in \(U_0\).  Its vertex list is nodup, adjacent elementary segments meet
+exactly at their common endpoint, nonadjacent elementary segments are
+disjoint, and no vertex belongs to an open nonincident elementary segment.
+Moreover
 \[
  X_{\rm cl}=P_{\rm cl}^\circ\cap H.
 \]
-For each \(z\in X_{\rm cl}\), the point \(\chi(z)\) lies in \(X_A\),
+For each \(z\in X_{\rm cl}\), the point \(\chi(z)\) lies in \(X_A\) and
 \[
- z\in B(\chi(z),\rho_{\chi(z)}),
+ z\in B(\chi(z),\rho_{\chi(z)}).
 \]
-and \(\chi\) is injective.  The point \(z\) lies outside \(Z\) and outside
-the listed point set of \(K\); it lies in an open elementary segment of
-\(P_{\rm cl}\) and in a unique open listed segment of \(K\), and the two
-segment directions are nonparallel.  Finally no new carrier point is added
-outside the original event balls:
+The restriction of \(\chi\) to \(X_{\rm cl}\) is injective.  Each such
+\(z\) lies outside \(Z\) and outside \(K.points\); it lies in an open
+elementary segment of \(P_{\rm cl}\) and in a unique open listed segment of
+\(K\), and the two segment directions are nonparallel.  Finally,
 \[
- |P_{\rm cl}|\setminus
-   \bigcup_{p\in X_A}B(p,\rho_p)
+ |P_{\rm cl}|\setminus\bigcup_{p\in X_A}B(p,\rho_p)
  \subseteq
- |P|\setminus
-   \bigcup_{p\in X_A}B(p,\rho_p).
+ |P|\setminus\bigcup_{p\in X_A}B(p,\rho_p).
 \]
 \end{helper}
 \begin{proof}
-Write \(D_p=B(p,\rho_p)\), \(\overline D_p=\overline B(p,\rho_p)\), and
-\(C_p=D_p\cap\Sigma\).  The set \(C_p\) is open and convex.  The
-endpoint-control hypothesis has four immediate consequences for every
-\(p\in X_A\): neither endpoint of \(P\) is in \(\overline D_p\), the
-protected first segment is disjoint from \(\overline D_p\), and the whole
-terminal chain \(T\) is disjoint from \(\overline D_p\).  These are the
-exclusions used below; in particular there is no endpoint case.
+First derive
+\(\Sigma\cap Z=\varnothing\) from
+\(\Sigma\cap(R_\beta\cup Z)=\varnothing\): a point in the former
+intersection would belong to the latter by the right inclusion
+\(Z\subseteq R_\beta\cup Z\).
 
-Use the ordered vertex-and-affine traversal of the simple arc supplied by
-\(\noderef{PolygonalArc}\).  Fix \(p\).  If the current carrier does not
-meet \(D_p\), leave it unchanged.  Otherwise the inverse image of \(D_p\)
-under the traversal is a nonempty open subset of \((0,1)\).  Let \(a_p\)
-be its infimum and \(b_p\) its supremum.  Continuity on each of the finitely
-many affine pieces gives
+For each event center discard only the additional local fact
+\(B(p,\rho_p)\cap R_\beta=\varnothing\), retaining positivity, convexity,
+the listed segment \(s_p\), and the exact local \(H\)-model.  All remaining
+hypotheses now match
+\(\noderef{EndpointSidePrefixFiniteEventSplice}\), with terminal set \(T\).
+Apply that node.  It gives a polygonal arc \(P_{\rm cl}\) with the original
+endpoints, the selected-side and forbidden-set properties, finite
+intersection with \(T\), all three protected-first-segment properties, a
+subsingleton contact set in every event ball, an open-segment nonparallel
+witness for every point of \(P_{\rm cl}^\circ\cap H\), and the asserted
+carrier localization outside the union of event balls.
+
+Put
 \[
- 0<a_p<b_p<1,
- \qquad q_p^-:=P(a_p),\ q_p^+:=P(b_p)\in\partial D_p.
+ X=P_{\rm cl}^\circ\cap H.
 \]
-The strict middle inequality follows because the inverse image is open and
-nonempty.  Simplicity gives \(q_p^-\ne q_p^+\).  By the definitions of
-infimum and supremum, the retained prefix through \(q_p^-\) and retained
-suffix from \(q_p^+\) are disjoint from \(D_p\).  Both gates are interior
-points of the full arc, hence belong to the open set \(\Sigma\), and both
-belong to \(\overline{C_p}\), approached by traversal points in \(C_p\).
-
-We next construct the replacement from \(q_p^-\) to \(q_p^+\).  Let
-\(J_p=D_p\cap s_p\), and let \(L_p\) be the supporting line of \(s_p\).
-Choose disjoint small gate balls about \(q_p^-\) and \(q_p^+\) contained in
-\(\Sigma\).  Their inward halves meet \(D_p\) in nonempty open sets.  Choose
-points \(r_p^-\) and \(r_p^+\) in those inward halves so that
+The selected-side containment gives
 \[
- (q_p^-,r_p^-)\cup(r_p^+,q_p^+)\subseteq C_p.
+ X\subseteq\Sigma\cap H
+   \subseteq\bigcup_{p\in X_A}B(p,\rho_p).
 \]
-The choices can be made on prescribed sides of \(L_p\): if a gate is not on
-\(L_p\), use its side; if it is on \(L_p\), use either side.  Choose the
-same side when the two gates lie on the same closed side of \(L_p\), and the
-forced respective sides when they lie in opposite open half-planes.  Since
-\(C_p\) is convex, \([r_p^-,r_p^+]\subseteq C_p\).  Thus the three-segment
-chain
-\[
- [q_p^-,r_p^-]\cup[r_p^-,r_p^+]\cup[r_p^+,q_p^+]
-\]
-meets \(L_p\) nowhere in its relative interior in the same-side case and
-exactly once in the opposite-side case.  In the latter case the middle
-segment is not parallel to \(L_p\), so the meeting is transverse.
+For each \(p\in X_A\), the set \(X\cap B(p,\rho_p)\) is a subsingleton by
+the per-ball conclusion of the finite splice theorem.  Apply
+\(\noderef{EndpointSidePrefixEventInjectiveCharge}\).  It supplies a map
+\(\chi\) whose restriction to \(X\) is injective, sends every \(z\in X\)
+to a center in \(X_A\) whose ball contains \(z\), and proves that \(X\) is
+finite.  Let \(X_{\rm cl}\) be the finite set whose underlying set is
+\(X\).  This gives the exact contact-set equality and every charging
+assertion in the statement.
 
-There are open choices for both inward points.  Apply
-\(\noderef{FinitePointLineAvoidance}\) within those choices, avoiding
-the line through the two gates; every line through a gate and a listed point
-of \(K\); every line through a previously selected inward point and a listed
-point; and the finitely many lines which would make the two gate segments
-overlap or make a nonincident gate lie on the middle segment.  Shrink the two
-gate balls first so they are disjoint.  The resulting three-segment list is nodup, its consecutive
-segments meet only at their displayed gate, and its two nonincident end
-segments are disjoint.  Hence it is a simple polygonal chain.  Its open part
-lies in \(C_p\), and it meets \(J_p\), hence \(H\cap D_p\), at most once,
-transversely and away from \(K.points\).  The boundary gates themselves do
-not lie in \(H\): if one did, the coverage
-\(\Sigma\cap H\subseteq\bigcup_{q\in X_A}D_q\) would put it in another
-open event ball, contradicting pairwise disjointness of the closed balls.
+The vertex-list assertions follow directly from the defining fields of the
+polygonal arc \(P_{\rm cl}\) in \(\noderef{PolygonalArc}\): its vertex list
+is nodup, its segment-intersection law gives the adjacent singleton and
+nonadjacent empty intersections, and its nonincident-vertex field is exactly
+the final structural assertion.
 
-Delete the entire old traversal interval from \(q_p^-\) to \(q_p^+\) and
-insert this chain.  The retained prefix and suffix are outside \(D_p\),
-whereas the open replacement is inside \(D_p\); therefore the replacement
-meets the retained arc only at its two gates.  It is itself simple, so the
-new full arc is simple.  It has the same endpoints as before.  The protected
-first segment and the terminal chain were disjoint from \(\overline D_p\),
-so the first segment is unchanged and no new point meets \(T\).  Every new
-relative-interior point lies in \(\Sigma\), hence avoids \(F\), \(R_\beta\),
-and \(Z\) by the global selected-side hypotheses.  Finally every new point
-lies in \(D_p\) except the two old boundary gates.  This proves the asserted
-one-sided carrier localization for this surgery.
+Fix \(z\in X_{\rm cl}\).  Since
+\(z\in P_{\rm cl}^\circ\subseteq\Sigma\), the equality
+\(\Sigma\cap Z=\varnothing\) gives \(z\notin Z\).  Because
+\(K.points\subseteq Z\), also \(z\notin K.points\).  The finite splice
+theorem supplies an index \(j\) of an open elementary segment of
+\(P_{\rm cl}\) containing \(z\), and a listed segment \(s\in K.segments\)
+whose open part contains \(z\), with nonparallel directions.
 
-Perform this operation for the finitely many \(p\in X_A\), in any order.
-A surgery in \(D_p\) cannot insert a point into another event ball because
-the closed balls are disjoint.  It may delete a portion passing through a
-later ball, but deletion preserves every required upper bound.  The
-endpoint-control set and the protected first segment are untouched at every
-stage.  Induction therefore gives a final simple polygonal arc
-\(P_{\rm cl}\) with the original endpoints, the original first segment,
-finite intersection with \(T\), the stated carrier and relative-interior
-containments, and no new carrier point outside the union of event balls.
-The simple vertex list gives precisely the nodup, adjacent-intersection,
-nonadjacent-disjointness, and nonincident-vertex fields asserted in the
-statement, by \(\noderef{PolygonalArc}\).
-
-Put \(X_{\rm cl}=P_{\rm cl}^\circ\cap H\).  Coverage places every member in
-an event ball, and disjointness of the closed balls makes its center unique;
-define \(\chi(z)\) to be that center.  The surgery left at most one contact
-with \(H\) in each ball, so equal centers force equal contacts and \(\chi\)
-is injective.  Each contact lies in \(\Sigma\), hence outside \(Z\) and
-outside \(K.points\subseteq Z\).  It was constructed in the open part of a
-replacement segment and is transverse to the local listed segment
-\(s_{\chi(z)}\).  If a second listed segment of \(K\) contained \(z\) in
-its open part, the distinct-segment incidence axiom of
-\(\noderef{FinitePolygonalSet}\) would put \(z\) in \(K.points\), a
-contradiction.  Thus the listed segment is unique, completing all the
-claimed certificates.
+It remains only to prove uniqueness of that listed segment.  Suppose another
+\(t\in K.segments\) contains \(z\) in its open part and has the required
+nonparallel direction.  If \(s\ne t\), then \(z\) belongs to the two closed
+listed segments \(s\) and \(t\).  The distinct-segment incidence field of
+\(\noderef{FinitePolygonalSet}\) would then put \(z\) in \(K.points\),
+contrary to the preceding paragraph.  Hence \(s=t\), so the listed segment
+is unique.  Together with the carrier localization already returned by the
+finite splice theorem, this proves every conclusion.
 \end{proof}

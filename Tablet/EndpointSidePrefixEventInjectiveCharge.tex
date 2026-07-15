@@ -1,16 +1,26 @@
-\begin{helper}[Injective charging from one contact per event]
-Let (X) be a set of points covered by open balls
-(B(p,\rho_p)), (p\in X_A), where (X_A) is finite.  Suppose that
-(X\cap B(p,\rho_p)) has at most one point for every (p\in X_A).  Then
-there is a map (chi) on the plane such that every (z\in X) satisfies
-(chi(z)\in X_A) and (z\in B(\chi(z),\rho_{\chi(z)})), and the
-restriction of (chi) to (X) is injective.
+\begin{helper}[Finite injective charging from one contact per event]
+Let \(X\subseteq\mathbb R^2\), let \(X_A\) be a finite set of points, and
+assign a real radius \(\rho_p\) to every point \(p\).  Suppose every
+\(z\in X\) lies in \(B(p,\rho_p)\) for at least one \(p\in X_A\), and
+suppose
+\[
+ X\cap B(p,\rho_p)
+\]
+is a subsingleton for every \(p\in X_A\).  Then there is a map
+\(\chi:\mathbb R^2\to\mathbb R^2\) such that, for every \(z\in X\),
+\[
+ \chi(z)\in X_A,\qquad z\in B(\chi(z),\rho_{\chi(z)}).
+\]
+The restriction of \(\chi\) to \(X\) is injective, and \(X\) is finite.
 \end{helper}
 \begin{proof}
-For each (z\in X), choose one center (p\in X_A) whose ball contains
-(z), using the covering hypothesis, and define (chi(z)=p).  Define
-(chi) arbitrarily away from (X).  If (z,w\in X) have the same image
-(p), then both belong to (X\cap B(p,\rho_p)).  This intersection is a
-subsingleton, so (z=w).  Thus the chosen map has all the asserted
-properties.
+For each \(z\in X\), choose one center \(p\in X_A\) whose ball contains
+\(z\), and set \(\chi(z)=p\).  Define \(\chi\) arbitrarily away from \(X\).
+If \(z,w\in X\) have the same image \(p\), then both belong to
+\(X\cap B(p,\rho_p)\).  That intersection is a subsingleton, so \(z=w\).
+Thus \(\chi|_X\) is injective.
+
+Its image \(\chi(X)\) is contained in the finite set \(X_A\), hence is
+finite.  An injection of \(X\) into a finite set forces \(X\) to be finite.
+This proves all three conclusions.
 \end{proof}

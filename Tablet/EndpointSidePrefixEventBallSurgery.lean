@@ -1,6 +1,4 @@
-import Tablet.EndpointSidePrefixEventContactsFinite
 import Tablet.EndpointSidePrefixEventInjectiveCharge
-import Tablet.EndpointSidePrefixEventUniqueListedSegment
 import Tablet.EndpointSidePrefixFiniteEventSplice
 
 open Classical
@@ -188,10 +186,6 @@ lemma EndpointSidePrefixEventBallSurgery
       (X ∩ Metric.ball p (eventRadius p)).Subsingleton := by
     intro p hp
     simpa [X] using hAtMostOne p hp
-  have hXFinite : X.Finite :=
-    EndpointSidePrefixEventContactsFinite X XA eventRadius
-      hContactCover hContactAtMost
-  let xClean : Finset (EuclideanSpace ℝ (Fin 2)) := hXFinite.toFinset
   have hContactCenter : ∀ z, z ∈ X →
       ∃ p, p ∈ XA ∧ z ∈ Metric.ball p (eventRadius p) := by
     intro z hz
@@ -201,7 +195,8 @@ lemma EndpointSidePrefixEventBallSurgery
     exact ⟨p, hpXA, hpball⟩
   rcases EndpointSidePrefixEventInjectiveCharge X XA eventRadius
       hContactCenter hContactAtMost with
-    ⟨charge, hCharge, hChargeInjective⟩
+    ⟨charge, hXFinite, hCharge, hChargeInjective⟩
+  let xClean : Finset (EuclideanSpace ℝ (Fin 2)) := hXFinite.toFinset
   have hxClean : ∀ z : EuclideanSpace ℝ (Fin 2),
       z ∈ xClean ↔ z ∈ Pclean.relativeInterior ∧ z ∈ H := by
     intro z
@@ -236,6 +231,11 @@ lemma EndpointSidePrefixEventBallSurgery
     rcases hContactSegment z hzX.1 hzX.2 with
       ⟨j, hj, hzPclean, s, hsK, hzs, hsDirection⟩
     refine ⟨hzNotBad, hzNotPoints, j, hj, hzPclean, ?_⟩
-    exact EndpointSidePrefixEventUniqueListedSegment K z
-      (Pclean.vertices[j + 1] - Pclean.vertices[j]) hzNotPoints
-      ⟨s, hsK, hzs, hsDirection⟩
+    refine ⟨s, ⟨hsK, hzs, hsDirection⟩, ?_⟩
+    intro t ht
+    by_contra hst
+    have hzlisted := K.segment_intersections_listed s t hsK ht.1
+        (Ne.symm hst) z
+        (openSegment_subset_segment ℝ s.1 s.2 hzs)
+        (openSegment_subset_segment ℝ t.1 t.2 ht.2.1)
+    exact hzNotPoints hzlisted

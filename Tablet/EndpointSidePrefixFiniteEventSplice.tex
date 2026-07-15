@@ -1,77 +1,127 @@
-\begin{helper}[Finite iteration of endpoint-free event splices]
-Let (P,C_{\rm prev},P_{\rm in}) be polygonal arcs and let
-(T=|C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g]).  Let (Sigma) be an open
-selected side, let (H) be the carrier of a finite polygonal set (K), and
-let (Z,F,U_0,E) be sets.  Assume
-[
- |P|\subseteq\Sigma\cup\{s(P)\},\quad P^\circ\subseteq\Sigma,
- \quad P^\circ\cap F=\Sigma\cap F=\varnothing,
-]
-(|P|\cap T) is finite, both endpoints of (P) belong to (E), the first
-segment has carrier in (U_0\cup\{s(P)\}), open part in (U_0), and whole
-carrier in (E), and (T\subseteq E).  Suppose (K.points\subseteq Z)
-and (Sigma\cap Z=\varnothing).
+\begin{helper}[Finite iteration of ordered endpoint-free event splices]
+Let \(P,C_{\rm prev},P_{\rm in}\) be polygonal arcs, let \(h,g\) be points,
+and put
+\[
+ T=|C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g].
+\]
+Let \(\Sigma,H,Z,F,U_0,E\subseteq\mathbb R^2\), let \(K\) be a finite
+polygonal set with \(K.carrier=H\), and assume that \(\Sigma\) is open and
+\[
+ |P|\subseteq\Sigma\cup\{s(P)\},\qquad
+ P^\circ\subseteq\Sigma,\qquad
+ P^\circ\cap F=\Sigma\cap F=\varnothing.
+\]
+Assume \(|P|\cap T\) is finite and \(s(P),t(P)\in E\).  Assume that the
+first elementary segment \(e_0\) exists and satisfies
+\[
+ e_0\subseteq U_0\cup\{s(P)\},\qquad
+ \operatorname{relint}(e_0)\subseteq U_0,\qquad e_0\subseteq E,
+\]
+and assume \(T\subseteq E\).  Suppose \(K.points\subseteq Z\) and
+\(\Sigma\cap Z=\varnothing\).
 
-Let (X_A) be finite.  For each (p\in X_A), let (ho_p>0), assume
-(Sigma\cap B(p,\rho_p)) is convex, and choose a listed segment (s_p)
-through (p) in its relative interior such that
-[
+Let \(X_A\) be finite and attach a radius \(\rho_p\) to each point \(p\).
+Assume
+\[
+ \Sigma\cap H\subseteq\bigcup_{p\in X_A}B(p,\rho_p).
+\]
+For every \(p\in X_A\), assume \(\rho_p>0\), the slice
+\(\Sigma\cap B(p,\rho_p)\) is convex, and there is
+\(s_p\in K.segments\) such that
+\[
+ p\in\operatorname{relint}(s_p),\qquad
  B(p,\rho_p)\cap H=B(p,\rho_p)\cap s_p.
-]
-Assume the closed event balls are pairwise disjoint and each is disjoint from
-(E), and assume
-(Sigma\cap H\subseteq\bigcup_{p\in X_A}B(p,\rho_p)).
+\]
+Assume each \(\overline B(p,\rho_p)\) is disjoint from \(E\), and distinct
+closed event balls are disjoint.
 
-Then there is a polygonal arc (P_{\rm cl}) with the same endpoints and all
-the displayed selected-side, forbidden-set, terminal-finiteness, and
-first-segment invariants.  Each set
-(P_{\rm cl}^\circ\cap H\cap B(p,\rho_p)) is a subsingleton.  Every point
-of (P_{\rm cl}^\circ\cap H) is in open elementary segments of
-(P_{\rm cl}) and a listed segment of (K), with nonparallel directions.
-Finally,
-[
+Then there is a polygonal arc \(P_{\rm cl}\) with the same source and target
+as \(P\), such that
+\[
+ |P_{\rm cl}|\subseteq\Sigma\cup\{s(P_{\rm cl})\},\qquad
+ P_{\rm cl}^\circ\subseteq\Sigma,\qquad
+ P_{\rm cl}^\circ\cap F=\varnothing.
+\]
+Its intersection with \(T\) is finite and its first segment satisfies the
+same three \(U_0\)- and \(E\)-containments.  For every \(p\in X_A\),
+\[
+ P_{\rm cl}^\circ\cap H\cap B(p,\rho_p)
+\]
+is a subsingleton.  Every \(z\in P_{\rm cl}^\circ\cap H\) lies in an open
+elementary segment of \(P_{\rm cl}\) and in an open listed segment of \(K\),
+with nonparallel directions.  Finally,
+\[
  |P_{\rm cl}|\setminus\bigcup_{p\in X_A}B(p,\rho_p)
  \subseteq
  |P|\setminus\bigcup_{p\in X_A}B(p,\rho_p).
-]
+\]
 \end{helper}
 \begin{proof}
-Enumerate the finite set (X_A).  Starting with (P), process its centers
-in that order.  At a center (p), use the listed segment (s_p) and apply
-(\noderef{EndpointSidePrefixOneEventSplice}\).  Its endpoint-control
-hypothesis holds because the closed event ball is disjoint from (E), which
-contains both endpoints, the protected first segment, and (T).  Its other
-hypotheses are exactly the selected-side containment, forbidden-set
-avoidance, convex local slice, and clean local segment model retained by the
-induction.
+Choose an enumeration \(p_0,\ldots,p_{m-1}\) of the finite set \(X_A\),
+without repetition, and choose once and for all a listed segment \(s_p\)
+from the local-model existential hypothesis for every \(p\in X_A\).
+Starting with \(P_0=P\), construct \(P_{k+1}\) from \(P_k\) by applying
+\(\noderef{EndpointSidePrefixOneEventSplice}\) at the ball of \(p_k\), using
+the listed segment \(s_{p_k}\).  The closed ball is disjoint from \(E\), so
+it misses both endpoints, the entire protected first segment, and \(T\).
+Thus every premise of the one-event theorem is available at the first stage.
 
-The one-event conclusion preserves endpoints, the first segment, selected
-side, forbidden-set avoidance, and finiteness of the intersection with
-(T).  Thus these properties are induction invariants.  It also makes the
-contact set in the current ball a subsingleton and supplies an open-segment
-nonparallel witness for its possible contact.
+We prove by induction on \(k\) the following invariant.  The arc \(P_k\) has
+the original endpoints, selected-side containment, forbidden-set avoidance,
+finite intersection with \(T\), and the three protected-first-segment
+properties.  For every already processed center \(p_i\), \(i<k\), its
+contact set
+\[
+ P_k^\circ\cap H\cap B(p_i,\rho_{p_i})
+\]
+is a subsingleton.  Moreover every point in that contact set has a witness
+consisting of an open elementary segment of \(P_k\) and the open listed
+segment \(s_{p_i}\), with nonparallel directions.  Finally, outside the
+union of the first \(k\) open event balls, the carrier of \(P_k\) is
+contained in the corresponding part of \(|P|\).
 
-Suppose that a later center is (q\ne p).  Pairwise disjointness of the
-closed balls implies that the splice at (q) inserts no point into
-(B(p,\rho_p)).  It may delete part of the current arc, including a former
-contact in the (p)-ball, but deletion preserves the subsingleton property.
-If the contact survives, it lies in the interior of the (p)-ball and hence
-away from both cut gates for the (q)-splice.  The retained-list part of the
-one-event construction leaves an elementary neighborhood of that point on
-the same straight segment, so its listed-segment and nonparallel witnesses
-remain valid.  Therefore induction preserves the local contact conclusions
-for all centers already processed.
+The invariant is immediate for \(k=0\); there are no processed centers and
+the carrier assertion is equality.  Assume it for \(k\).  The global
+geometric and first-segment conclusions of the one-event theorem give the
+corresponding conclusions for \(P_{k+1}\), and its local conclusion gives
+the required subsingleton and transverse witness in the newly processed
+ball.
 
-After the last center, call the resulting arc (P_{\rm cl}).  Its relative
-interior is contained in (Sigma), so every contact with (H) is in the
-union of the event balls by the covering assumption.  It therefore has the
-transverse witness supplied when its containing ball was processed.
+Fix an earlier center \(p_i\), \(i<k\).  The closed \(p_i\)-ball is disjoint
+from the closed \(p_k\)-ball.  Therefore a point \(z\) of the new carrier in
+\(B(p_i,\rho_{p_i})\) lies outside
+\(\overline B(p_k,\rho_{p_k})\).  The one-event outside-ball inclusion then
+puts \(z\) in \(|P_k|\).  Because all arcs have the same two endpoints and
+all event balls avoid those endpoints, membership in the new relative
+interior implies membership in \(P_k^\circ\).  Hence the new \(p_i\)-contact
+set is a subset of the old one and remains a subsingleton.
 
-It remains to verify the global carrier localization.  Let (z) be a point
-of the final carrier outside every event ball.  At the last splice, the
-one-event outside-ball inclusion says that (z) belonged to the preceding
-carrier.  Since (z) is outside every ball, the same argument applies
-backwards at every earlier splice.  Hence (z\in|P|), and it is still
-outside the union.  This is the asserted final inclusion and completes the
-finite induction.
+For the witness assertion, let such a \(z\) survive in
+\(P_{k+1}^\circ\).  By induction it lies in an open elementary segment of
+\(P_k\), with direction \(v\), and in the open listed segment \(s_{p_i}\),
+whose direction is not a scalar multiple of \(v\).  Since \(z\) survives and
+is outside the later closed ball, the retained-segment update law in
+\(\noderef{EndpointSidePrefixOneEventSplice}\) places it in an open
+elementary segment of \(P_{k+1}\) whose direction is \(c v\) for some
+\(c\ne0\).  If the direction of \(s_{p_i}\) were \(d(cv)\), it would be
+\((dc)v\), contradicting the induction witness.  Thus the nonparallel
+certificate is preserved exactly when the point survives.  If it does not
+survive, there is no assertion to prove.  This is the deletion-or-transfer
+dichotomy missing from a carrier-only induction.
+
+For carrier localization, take a point of \(|P_{k+1}|\) outside the first
+\(k+1\) open balls.  It is outside the current ball, so the one-event
+inclusion puts it in \(|P_k|\).  It is also outside every earlier ball, and
+the induction hypothesis therefore puts it in \(|P|\) outside their union.
+This proves the localization invariant at \(k+1\).
+
+After \(m\) steps set \(P_{\rm cl}=P_m\).  The induction supplies all
+displayed global conclusions and all per-ball subsingleton conclusions.
+Let \(z\in P_{\rm cl}^\circ\cap H\).  Its relative-interior membership and
+the selected-side invariant put it in \(\Sigma\cap H\); the covering
+hypothesis therefore places it in at least one event ball.  That center was
+processed, so the induction witness supplies an open elementary segment of
+\(P_{\rm cl}\), an open listed segment of \(K\), and nonparallel directions.
+The final carrier-localization invariant is exactly the asserted inclusion
+outside the union of all event balls.
 \end{proof}

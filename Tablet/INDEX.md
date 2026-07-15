@@ -90,12 +90,11 @@
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixConstruction | lemma | proof | closed | - | Tail-free side-prefix corridor with fixed terminal geometry | EndpointSidePrefixAttachment, EndpointSidePrefixCoreSimplePath, EndpointSidePrefixEventBallSurgery, EndpointSidePrefixTerminalAssembly, FinitePolygonalSet, PolygonalArc, PolygonalSideStrips |
 | EndpointSidePrefixCoreSimplePath | helper | proof | closed | - | The globally simple source-to-predecessor chain | ComplementComponent, FinitePointLineAvoidance, FinitePolygonalPerturbation, FinitePolygonalSetSegmentIntersectionOfEndpointOffLines, FinitePolygonalSetUnionOfFiniteIntersection, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalArcFinitePolygonalSet, PolygonalPathToPolygonalArc, PolygonalSideStrips, StraightSegmentPolygonalArc |
-| EndpointSidePrefixEventBallSurgery | helper | proof | closed | - | Contact reduction in endpoint-free clean event balls | EndpointSidePrefixEventContactsFinite, EndpointSidePrefixEventInjectiveCharge, EndpointSidePrefixEventUniqueListedSegment, EndpointSidePrefixFiniteEventSplice |
-| EndpointSidePrefixEventContactsFinite | helper | proof | closed | - | Finiteness of event-ball contacts | Preamble |
-| EndpointSidePrefixEventInjectiveCharge | helper | proof | closed | - | Injective charging from one contact per event | Preamble |
-| EndpointSidePrefixEventUniqueListedSegment | helper | proof | closed | - | Unique listed segment at an unlisted event contact | FinitePolygonalSet |
-| EndpointSidePrefixFiniteEventSplice | helper | proof | open | - | Finite iteration of endpoint-free event splices | EndpointSidePrefixOneEventSplice |
-| EndpointSidePrefixOneEventSplice | helper | proof | open | - | One endpoint-free event-ball splice | FinitePointLineAvoidance, FinitePolygonalSet, PolygonalArc |
+| EndpointSidePrefixEventBallSurgery | helper | proof | closed | - | Contact reduction in endpoint-free clean event balls | EndpointSidePrefixEventInjectiveCharge, EndpointSidePrefixFiniteEventSplice |
+| EndpointSidePrefixEventBridge | helper | proof | open | - | Transverse three-segment bridge in an event slice | FinitePointLineAvoidance, FinitePolygonalSet, PolygonalArcOrderedBallCutData |
+| EndpointSidePrefixEventInjectiveCharge | helper | proof | closed | - | Finite injective charging from one contact per event | Preamble |
+| EndpointSidePrefixFiniteEventSplice | helper | proof | open | - | Finite iteration of ordered endpoint-free event splices | EndpointSidePrefixOneEventSplice |
+| EndpointSidePrefixOneEventSplice | helper | proof | open | - | One endpoint-free event-ball splice with retained-piece transfer | EndpointSidePrefixEventBridge, FinitePolygonalSet, PolygonalArcOrderedBallCutDataExists, PolygonalArcOrderedThreePieceSplice |
 | EndpointSidePrefixTerminalAssembly | helper | proof | open | - | First-contact truncation and explicit terminal attachment | EndpointSidePrefixAttachment, StraightSegmentPolygonalArc |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
 | EndpointUnitDiskAlternatingVertexList | definition | definition | closed | - | - | Preamble |
@@ -366,6 +365,9 @@
 | PolygonalArcMiddleTubeBasicTopology | helper | proof | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData |
 | PolygonalArcMiddleTubeWithoutRelativeInterior | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData, PolygonalArcOpenSegmentSubsetRelativeInterior |
 | PolygonalArcOpenSegmentSubsetRelativeInterior | helper | proof | closed | - | - | PolygonalArc |
+| PolygonalArcOrderedBallCutData | definition | definition | closed | - | - | PolygonalArc |
+| PolygonalArcOrderedBallCutDataExists | helper | proof | open | - | First and last ball traversal cuts of a polygonal arc | PolygonalArcOrderedBallCutData |
+| PolygonalArcOrderedThreePieceSplice | helper | proof | open | - | Exact ordered splice of retained polygonal subarcs | PolygonalArcFromEndpointGluedPieces, PolygonalArcOrderedBallCutData |
 | PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcSideStripAssembly | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData, PolygonalArcMiddleTubeBasicTopology, PolygonalArcMiddleTubeWithoutRelativeInterior, PolygonalArcSideStripRelativeInteriorCoverage, PolygonalArcSideStripSetAlgebra, PolygonalSideStrips |
 | PolygonalArcSideStripRelativeInteriorCoverage | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData |
@@ -544,4 +546,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 540 nodes | **Closed:** 523 | **Open:** 17
+**Total:** 542 nodes | **Closed:** 522 | **Open:** 20

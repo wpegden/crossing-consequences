@@ -1,0 +1,35 @@
+\begin{definition}
+Let \(Q\) be an oriented polygonal arc, let \(p\in\mathbb R^2\), and let
+\(\rho\in\mathbb R\).  Ordered ball-cut data for \(Q\) at
+\(B(p,\rho)\) consist of distinct points \(q^-,q^+\in Q^\circ\), and
+polygonal arcs \(Q^-,Q^0,Q^+\), with the following properties.
+
+The points \(q^-\) and \(q^+\) lie on \(\partial B(p,\rho)\), and each is
+in the closure of \(|Q|\cap B(p,\rho)\); thus both are genuine traversal
+limits of points inside the ball, rather than tangencies unrelated to a ball
+visit.  The source and target of \(Q\) lie outside
+\(\overline B(p,\rho)\).  The three arcs occur in the displayed order:
+\[
+ s(Q^-)=s(Q),\quad t(Q^-)=s(Q^0)=q^-,\quad
+ t(Q^0)=s(Q^+)=q^+,\quad t(Q^+)=t(Q).
+\]
+Their carriers are contained in \(|Q|\) and give the exact decomposition
+\[
+ |Q|=|Q^-|\cup|Q^0|\cup|Q^+|.
+\]
+The consecutive intersections are exactly
+\(|Q^-|\cap|Q^0|=\{q^-\}\) and
+\(|Q^0|\cap|Q^+|=\{q^+\}\), and the prefix and suffix carriers are
+disjoint.  Both \(|Q^-|\) and \(|Q^+|\) avoid the open ball, every point
+of \(|Q|\cap B(p,\rho)\) lies in \((Q^0)^\circ\), and
+\((Q^0)^\circ\cap B(p,\rho)\ne\varnothing\).
+
+The retained pieces preserve elementary-segment occurrences away from the
+closed ball.  Precisely, if \(z\notin\overline B(p,\rho)\) lies in the open
+\(i\)-th elementary segment of \(Q\) and belongs to \(|Q^-|\), respectively
+\(|Q^+|\), then it lies in the open part of an elementary segment of that
+retained arc whose direction is a nonzero scalar multiple of the old
+\(i\)-th direction.  If the closed ball is disjoint from the first
+elementary segment of \(Q\), then the first two vertices of \(Q^-\) are
+exactly the first two vertices of \(Q\).
+\end{definition}

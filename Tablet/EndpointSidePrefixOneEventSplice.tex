@@ -1,87 +1,131 @@
-\begin{helper}[One endpoint-free event-ball splice]
-Let (Q) be a polygonal arc in an open selected side (Sigma), apart from
-its source, and suppose its relative interior avoids a forbidden set (F)
-which is disjoint from (Sigma).  Let (K) be a finite polygonal set with
-carrier (H), with (K.points\subseteq Z), and assume
-(Sigma\cap Z=\varnothing).  Let (U_0) contain the open first segment
-of (Q).  Let (E) contain both endpoints, the whole first segment, and a
-terminal set (T), and suppose (|Q|\cap T) is finite.
+\begin{helper}[One endpoint-free event-ball splice with retained-piece transfer]
+Let \(Q\) be a polygonal arc, let
+\(\Sigma,H,Z,F,U_0,E,T\subseteq\mathbb R^2\), and let \(K\) be a finite
+polygonal set.  Assume that \(\Sigma\) is open,
+\[
+ |Q|\subseteq\Sigma\cup\{s(Q)\},\qquad Q^\circ\subseteq\Sigma,
+ \qquad Q^\circ\cap F=\Sigma\cap F=\varnothing,
+\]
+that \(K.carrier=H\), \(K.points\subseteq Z\), and
+\(\Sigma\cap Z=\varnothing\).  Assume \(s(Q),t(Q)\in E\).  Assume that the
+first elementary segment \(e_0=[Q_0,Q_1]\) exists and satisfies all three
+conditions
+\[
+ e_0\subseteq U_0\cup\{s(Q)\},\qquad
+ \operatorname{relint}(e_0)\subseteq U_0,\qquad e_0\subseteq E.
+\]
+Assume \(T\subseteq E\) and \(|Q|\cap T\) is finite.
 
-Fix (p), (ho>0), and a listed segment (s\in K.segments), with
-(p\in\operatorname{relint}(s)).  Assume
-(C=\Sigma\cap B(p,\rho)) is convex,
-[
- B(p,\rho)\cap H=B(p,\rho)\cap s,
- \qquad \overline B(p,\rho)\cap E=\varnothing.
-]
-Then (Q) can be replaced by a polygonal arc (Q') with the same endpoints,
-the same selected-side and forbidden-set containments, finite intersection
-with (T), and the same first-segment controls.  The set
-(Q'{}^\circ\cap H\cap B(p,\rho)) has at most one point.  Any such point is
-in open elementary segments of (Q') and (s), and the two directions are
-nonparallel.  Moreover
-[
+Fix \(p\in\mathbb R^2\), \(\rho>0\), and \(s\in K.segments\), with
+\(p\in\operatorname{relint}(s)\).  Suppose
+\[
+ \overline B(p,\rho)\cap E=\varnothing,\qquad
+ \Sigma\cap B(p,\rho)\ \hbox{is convex},\qquad
+ B(p,\rho)\cap H=B(p,\rho)\cap s.
+\]
+Then there is a polygonal arc \(Q'\) with the same source and target as
+\(Q\), satisfying
+\[
+ |Q'|\subseteq\Sigma\cup\{s(Q')\},\quad
+ (Q')^\circ\subseteq\Sigma,\quad (Q')^\circ\cap F=\varnothing,
+\]
+such that \(|Q'|\cap T\) is finite and the first segment of \(Q'\) satisfies
+the same three \(U_0\)- and \(E\)-containments displayed above.  The set
+\[
+ (Q')^\circ\cap H\cap B(p,\rho)
+\]
+is a subsingleton.  Each of its points lies in open elementary segments of
+\(Q'\) and \(s\), with nonparallel directions.  No new carrier point is
+created outside the open ball:
+\[
  |Q'|\setminus B(p,\rho)\subseteq |Q|\setminus B(p,\rho).
-]
-If (Q) misses the ball, one may take (Q'=Q).  Otherwise there are
-distinct first and last traversal gates (q^-,q^+\in
-|Q|\cap\partial B(p,\rho)), and inward points (r^-,r^+\in C), such that
-the three-segment chain
-([q^-,r^-]\cup[r^-,r^+]\cup[r^+,q^+]) is contained in (Q'), and
-(Q') is contained in that chain together with the old carrier outside the
-open ball.
+\]
+
+The splice also preserves exact segment occurrences on every surviving
+retained piece.  If \(z\notin\overline B(p,\rho)\) lies in an open
+elementary segment of \(Q\) and \(z\in|Q'|\), then \(z\) lies in an open
+elementary segment of \(Q'\) whose direction is a nonzero scalar multiple
+of the old direction.
+
+If \(|Q|\cap B(p,\rho)=\varnothing\), one may take \(Q'=Q\).  Otherwise
+there are ordered ball-cut data \(D\) for \(Q\) at \(B(p,\rho)\), with
+actual retained prefix and suffix arcs \(Q^-,Q^+\) and distinct first and
+last traversal gates \(q^-,q^+\), together with inward points
+\(r^-,r^+\in\Sigma\cap B(p,\rho)\) and a bridge \(J\) whose vertex list is
+\((q^-,r^-,r^+,q^+)\).  Its carrier is exactly the corresponding
+three-segment chain, its relative interior lies in
+\(\Sigma\cap B(p,\rho)\), and
+\[
+ |Q^-|\cap|J|=\{q^-\},\qquad |J|\cap|Q^+|=\{q^+\}.
+\]
+The vertex list of \(Q'\) is the endpoint-glued list of \(Q^-,J,Q^+\), and
+\[
+ |Q'|=|Q^-|\cup|J|\cup|Q^+|.
+\]
+The set \(J^\circ\cap H\) is a subsingleton, and each possible contact has
+the same open-segment and nonparallel-direction certificate relative to
+\(J\) and \(s\).
 \end{helper}
 \begin{proof}
-Use the ordered piecewise-affine traversal determined by the vertex list of
-(Q), with its finitely many affine parameter intervals.  If its inverse
-image of (B(p,\rho)) is empty, take (Q'=Q).  Otherwise this inverse image
-is a nonempty open subset of the parameter interval.  Its infimum (a) and
-supremum (b) satisfy (0<a<b<1): the endpoint inequalities follow from
-the disjointness of the closed ball from (E), while (a<b) follows from
-openness and nonemptiness.  Put (q^-=Q(a)) and (q^+=Q(b)).  Continuity
-on the finite affine pieces puts both gates on the sphere.  They are distinct
-because the simple polygonal-arc traversal cannot take the same value at two
-distinct parameters.  By the definitions of (a,b), the retained prefix
-through (q^-) and retained suffix from (q^+) do not meet the open ball.
-Both gates are interior points of the full arc, hence lie in (Sigma).
+If \(|Q|\cap B(p,\rho)=\varnothing\), take \(Q'=Q\).  Every geometric,
+first-segment, terminal-finiteness, and carrier-localization conclusion is
+then immediate.  The local contact set is empty.  For segment transfer use
+the same elementary segment with scalar \(1\).
 
-Let (L) be the supporting line of (s).  Choose disjoint small gate
-neighborhoods in (Sigma).  Their inward parts in the ball are nonempty
-open sets.  If the gates are on the same closed side of (L), choose
-(r^-,r^+) in the corresponding open half-plane.  If they are on opposite
-open sides, choose each inward point on the side of its gate.  If a gate is
-on (L), choose the adjacent inward point on the side required by the other
-gate, or on either side when both gates are on (L).  Convexity of (C)
-keeps the open three-segment chain in (C).  These side choices make the
-chain disjoint from (L) in its relative interior in the same-side case,
-and make it cross (L) exactly once in the opposite-side case.
+Assume now that the carrier meets the open ball.  Since both endpoints and
+the entire first segment belong to \(E\), disjointness of
+\(\overline B(p,\rho)\) from \(E\) puts the endpoints and protected segment
+outside the closed ball.  Apply
+\(\noderef{PolygonalArcOrderedBallCutDataExists}\).  It produces ordered
+cut data \(D\) as defined in
+\(\noderef{PolygonalArcOrderedBallCutData}\): a prefix \(Q^-\), deleted
+middle \(Q^0\), suffix \(Q^+\), and distinct first and last sphere gates
+\(q^-,q^+\).  The gates lie in \(Q^\circ\), hence in \(\Sigma\).  The
+protected-first-vertices field applies because the first segment is disjoint
+from the closed ball; therefore \(Q^-\) starts with exactly the first two
+vertices of \(Q\).
 
-The admissible choices of (r^-) and (r^+) are open.  Apply
-(\noderef{FinitePointLineAvoidance}\) successively in those open sets,
-avoiding (K.points), the finitely many lines through a gate and a listed
-point, and the finitely many lines that would make two nonconsecutive new
-segments meet or make a new segment overlap a retained elementary segment.
-The side condition remains valid because it was imposed by open
-half-planes.  The resulting chain is simple, meets the supporting line at
-most once, and any meeting is transverse and is not in (K.points).
+Apply \(\noderef{EndpointSidePrefixEventBridge}\) to \(D\), the convex
+slice, and the listed segment \(s\).  This gives inward points \(r^-,r^+\)
+and a bridge \(J\) with the asserted four-vertex list, exact three-segment
+carrier, relative interior in \(\Sigma\cap B(p,\rho)\), exact one-point
+intersections with \(Q^-\) and \(Q^+\), and at most one transverse contact
+with \(H\).  Apply
+\(\noderef{PolygonalArcOrderedThreePieceSplice}\) to the three ordered
+pieces \(Q^-,J,Q^+\).  It produces \(Q'\), with the asserted endpoint-glued
+vertex list, original endpoints, exact carrier union, and both required
+segment-transfer laws.
 
-Subdivide the two old elementary segments containing the gates, delete the
-whole traversal interval from (q^-) to (q^+), and insert the three new
-segments.  The open new chain is in the open ball, whereas the retained
-prefix and suffix avoid that ball; strict convexity of a Euclidean ball also
-puts the open gate-to-inward segments in the ball.  Thus the inserted chain
-meets the retained carrier only at its displayed endpoints.  Directly
-checking the resulting finite vertex list gives nodup vertices, the required
-adjacent intersections, disjoint nonadjacent segments, and avoidance of open
-nonincident segments.  Hence it defines a polygonal arc (Q').
+We verify the remaining global conclusions.  Every retained carrier point
+belongs to \(|Q|\).  Its relative interior is therefore in \(Q^\circ\),
+except possibly at an endpoint of \(Q\); the exact relative-interior formula
+for the glued arc removes those global endpoints.  Hence retained
+relative-interior points lie in \(\Sigma\).  Bridge relative-interior points
+lie in \(\Sigma\) by construction, and its two endpoints are the gates,
+which also lie in \(\Sigma\).  Thus
+\(|Q'|\subseteq\Sigma\cup\{s(Q')\}\) and
+\((Q')^\circ\subseteq\Sigma\).  Since \(\Sigma\cap F=\varnothing\), the new
+relative interior avoids \(F\).
 
-Every new interior point lies in (Sigma), so it avoids (F) and (Z).
-The closed event ball misses the first segment and (T), because both lie in
-(E).  Consequently the splice preserves the first segment, adds no point
-of (T), and leaves (|Q'|\cap T) finite.  Outside the open ball it only
-retains old points, proving the carrier inclusion.  Finally, inside the ball
-the equality with (H) reduces contacts to the one listed segment (s).
-The side-monotone chain meets its supporting line at most once, and a meeting
-is in open, nonparallel elementary segments.  This proves the subsingleton
-and transverse-contact assertions.
+The terminal set \(T\) is contained in \(E\), so it is disjoint from the
+closed event ball.  The bridge is contained in that closed ball.  Any point
+of \(|Q'|\cap T\) must consequently lie in a retained piece, hence in
+\(|Q|\cap T\), which is finite.  The endpoint-glued list begins with the
+unchanged first two vertices of \(Q^-\), so the three first-segment
+containments transfer verbatim to \(Q'\).
+
+Inside the open ball the retained prefix and suffix are absent.  Hence every
+point of \((Q')^\circ\cap H\cap B(p,\rho)\) belongs to \(J^\circ\cap H\).
+The bridge theorem makes this set a subsingleton and supplies an open bridge
+segment with direction nonparallel to \(s\).  The bridge-to-output segment
+map supplied by the splice theorem places that point in an open elementary
+segment of \(Q'\).  Its new direction is a nonzero multiple of the bridge
+direction, so it remains nonparallel to the direction of \(s\).
+
+Finally, the exact carrier formula says that every point of \(Q'\) is in a
+retained piece or in the bridge.  A bridge point outside the open ball is one
+of its sphere endpoints, and both endpoints are old carrier points.  Thus
+\(|Q'|\setminus B(p,\rho)\subseteq|Q|\setminus B(p,\rho)\).  The
+old-to-output transfer conclusion is exactly the retained-segment transfer
+of the ordered splice theorem.  This proves all assertions in both branches.
 \end{proof}

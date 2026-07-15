@@ -1,6 +1,7 @@
-import Tablet.FinitePointLineAvoidance
+import Tablet.EndpointSidePrefixEventBridge
 import Tablet.FinitePolygonalSet
-import Tablet.PolygonalArc
+import Tablet.PolygonalArcOrderedBallCutDataExists
+import Tablet.PolygonalArcOrderedThreePieceSplice
 
 open Classical
 noncomputable section
@@ -69,21 +70,47 @@ lemma EndpointSidePrefixOneEventSplice
                       c • (Q'.vertices[j + 1] - Q'.vertices[j])) ∧
           Q'.carrier \ Metric.ball p radius ⊆
             Q.carrier \ Metric.ball p radius ∧
+          (∀ z i (hi : i + 1 < Q.vertices.length),
+            z ∈ openSegment ℝ Q.vertices[i] Q.vertices[i + 1] →
+            z ∈ Q'.carrier →
+            z ∉ Metric.closedBall p radius →
+            ∃ j : ℕ, ∃ hj : j + 1 < Q'.vertices.length,
+              z ∈ openSegment ℝ Q'.vertices[j] Q'.vertices[j + 1] ∧
+                ∃ c : ℝ, c ≠ 0 ∧
+                  Q'.vertices[j + 1] - Q'.vertices[j] =
+                    c • (Q.vertices[i + 1] - Q.vertices[i])) ∧
           ((Q.carrier ∩ Metric.ball p radius = ∅ ∧ Q' = Q) ∨
-            ∃ qminus qplus rminus rplus :
-                EuclideanSpace ℝ (Fin 2),
-              qminus ≠ qplus ∧
-                qminus ∈ Q.carrier ∩ Metric.sphere p radius ∧
-                qplus ∈ Q.carrier ∩ Metric.sphere p radius ∧
+            ∃ (D : PolygonalArcOrderedBallCutData Q p radius)
+                (bridge : PolygonalArc)
+                (rminus rplus : EuclideanSpace ℝ (Fin 2)),
+              bridge.vertices = [D.qminus, rminus, rplus, D.qplus] ∧
+                bridge.source = D.qminus ∧
+                bridge.target = D.qplus ∧
                 rminus ∈ SelectedSide ∩ Metric.ball p radius ∧
                 rplus ∈ SelectedSide ∩ Metric.ball p radius ∧
-                (segment ℝ qminus rminus ∪
+                bridge.carrier =
+                  segment ℝ D.qminus rminus ∪
                     segment ℝ rminus rplus ∪
-                    segment ℝ rplus qplus) ⊆ Q'.carrier ∧
-                Q'.carrier ⊆
-                  (Q.carrier \ Metric.ball p radius) ∪
-                    (segment ℝ qminus rminus ∪
-                      segment ℝ rminus rplus ∪
-                      segment ℝ rplus qplus)) := by
+                    segment ℝ rplus D.qplus ∧
+                bridge.relativeInterior ⊆
+                  SelectedSide ∩ Metric.ball p radius ∧
+                D.prefixArc.carrier ∩ bridge.carrier = {D.qminus} ∧
+                bridge.carrier ∩ D.suffixArc.carrier = {D.qplus} ∧
+                Q'.vertices =
+                  PolygonalArcEndpointGluedVertices
+                    [D.prefixArc, bridge, D.suffixArc] ∧
+                Q'.carrier =
+                  D.prefixArc.carrier ∪ bridge.carrier ∪
+                    D.suffixArc.carrier ∧
+                (bridge.relativeInterior ∩ H).Subsingleton ∧
+                ∀ z, z ∈ bridge.relativeInterior → z ∈ H →
+                  ∃ j : ℕ, ∃ hj : j + 1 < bridge.vertices.length,
+                    z ∈ openSegment ℝ
+                        bridge.vertices[j] bridge.vertices[j + 1] ∧
+                      z ∈ openSegment ℝ s.1 s.2 ∧
+                      ¬ ∃ c : ℝ,
+                        s.2 - s.1 =
+                          c • (bridge.vertices[j + 1] -
+                            bridge.vertices[j])) := by
 -- BODY
   sorry

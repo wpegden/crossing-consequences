@@ -1,0 +1,80 @@
+\begin{helper}[Exact ordered splice of retained polygonal subarcs]
+Let \(Q\) have ordered ball-cut data \(D\) at \(B(p,\rho)\), with retained
+prefix \(Q^-\), retained suffix \(Q^+\), and gates \(q^-,q^+\).  Let \(J\)
+be a polygonal arc from \(q^-\) to \(q^+\) whose relative interior lies in
+\(B(p,\rho)\).  Assume
+\[
+ |Q^-|\cap|J|=\{q^-\},\qquad
+ |J|\cap|Q^+|=\{q^+\}.
+\]
+Then the ordered endpoint gluing of \(Q^-,J,Q^+\) is a polygonal arc
+\(Q'\) from \(s(Q)\) to \(t(Q)\), with vertex list the endpoint-glued list,
+and
+\[
+ |Q'|=|Q^-|\cup|J|\cup|Q^+|,\qquad
+ (Q')^\circ=(|Q^-|\cup|J|\cup|Q^+|)\setminus\{s(Q),t(Q)\}.
+\]
+The relative interiors of all three pieces are contained in \((Q')^\circ\).
+Every open elementary-segment occurrence in \(J\) transfers to an open
+elementary segment of \(Q'\) with nonzero-proportional direction.  Moreover,
+if a point of an open elementary segment of \(Q\) survives in \(|Q'|\) and
+lies outside \(\overline B(p,\rho)\), then it lies in an open elementary
+segment of \(Q'\) whose direction is a nonzero scalar multiple of its old
+direction.
+\end{helper}
+\begin{proof}
+Consider the ordered list of pieces \(Q^-,J,Q^+\).  Their endpoints match
+by the cut-data endpoint fields and the hypotheses on \(J\), and every
+elementary segment has distinct endpoints because each piece has a nodup
+vertex list by \noderef{PolygonalArc}.  Within one piece, the required
+adjacent and nonadjacent segment intersections are its polygonal-arc
+intersection laws.
+
+We use the following endpoint consequence of the same laws.  In any
+polygonal arc, the target belongs only to the last elementary segment and
+the source belongs only to the first.  For the target, intersect any alleged
+earlier segment containing it with the last segment.  In the nonadjacent
+case their intersection is empty.  In the adjacent case their intersection
+is the shared penultimate vertex, which is different from the target by
+nodup.  Both cases are contradictions; the source argument is symmetric.
+
+Now take one segment of \(Q^-\) and one segment of \(J\).  Their intersection
+is contained in \(|Q^-|\cap|J|=\{q^-\}\).  If they are respectively the
+last and first segments, both contain \(q^-\), so the intersection is
+exactly that singleton.  If either segment is not the indicated incident
+segment, the endpoint consequence says it does not contain \(q^-\), so the
+intersection is empty.  This proves both the adjacent join law and every
+nonadjacent cross-join disjointness assertion at \(q^-\).  The identical
+argument at \(q^+\) treats \(J\) against \(Q^+\).  Every segment of \(Q^-\)
+is disjoint from every segment of \(Q^+\) because the ordered-cut field says
+their entire carriers are disjoint.  These cases exhaust all cross-piece
+segment pairs.
+
+The relative interior of each piece avoids the two global endpoints.
+The prefix relative interior excludes \(s(Q)\), its own source, and cannot
+contain \(t(Q)\), because \(t(Q)\in|Q^+|\) while
+\(|Q^-|\) and \(|Q^+|\) are disjoint.  The suffix argument is symmetric.
+The bridge relative interior lies in the open ball, whereas both global
+endpoints lie outside the closed ball.  Thus the required endpoint avoidance
+holds for all three pieces.
+
+Thus all hypotheses of \noderef{PolygonalArcFromEndpointGluedPieces} hold.
+That node constructs \(Q'\) with the endpoint-glued vertex list, the stated
+endpoints, exact union carrier, relative-interior formula, and containment of
+all piece relative interiors.  Its piece-to-global segment-transfer law sends
+each elementary segment of \(J\) to the identical segment in \(Q'\), up to
+orientation; the corresponding direction multiplier is \(1\) or \(-1\),
+and in particular is nonzero.
+
+For the final retained-segment assertion, let \(z\) satisfy its hypotheses.
+The bridge carrier is its relative interior together with its two endpoints.
+The relative interior is in the open ball and the endpoints lie on the
+sphere, so \(z\notin\overline B(p,\rho)\) implies \(z\notin|J|\).  The exact
+carrier formula for \(Q'\) therefore puts \(z\) in \(|Q^-|\) or \(|Q^+|\).
+The corresponding segment-transfer field of
+\noderef{PolygonalArcOrderedBallCutData} places \(z\) in an open elementary
+segment of that retained piece with direction a nonzero multiple of the old
+direction.  Applying the piece-to-global transfer once more places the same
+point in an open segment of \(Q'\).  Multiplying the two nonzero scalars gives
+the asserted nonzero proportionality to the original direction.
+\end{proof}

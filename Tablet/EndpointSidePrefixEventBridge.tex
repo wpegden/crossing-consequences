@@ -1,0 +1,110 @@
+\begin{helper}[Transverse three-segment bridge in an event slice]
+Let \(Q\) be a polygonal arc with ordered ball-cut data \(D\) at
+\(B(p,\rho)\), with gates \(q^-,q^+\) and retained arcs \(Q^-,Q^+\).
+Let \(\Sigma\) be an open set containing both gates, and suppose
+\(\Sigma\cap B(p,\rho)\) is convex.  Let \(K\) be a finite polygonal set
+with carrier \(H\), let \(K.points\subseteq Z\), and suppose
+\(\Sigma\cap Z=\varnothing\).  Fix a listed segment
+\(s\in K.segments\), with \(p\in\operatorname{relint}(s)\), such that
+\[
+ B(p,\rho)\cap H=B(p,\rho)\cap s.
+\]
+Then there are inward points \(r^-,r^+\in\Sigma\cap B(p,\rho)\) and a
+polygonal arc \(J\), with vertex list \((q^-,r^-,r^+,q^+)\), such that
+\[
+ |J|=[q^-,r^-]\cup[r^-,r^+]\cup[r^+,q^+],\qquad
+ J^\circ\subseteq\Sigma\cap B(p,\rho).
+\]
+Moreover
+\[
+ |Q^-|\cap|J|=\{q^-\},\qquad |J|\cap|Q^+|=\{q^+\}.
+\]
+The set \(J^\circ\cap H\) is a subsingleton.  If it contains \(z\), then
+\(z\) is in the open part of an elementary segment of \(J\) and in the open
+segment \(s\), and their directions are nonparallel.
+\end{helper}
+\begin{proof}
+Let \(L\) be the affine supporting line of \(s\).  It is a genuine line
+because listed segments are nondegenerate by
+\(\noderef{FinitePolygonalSet}\), and \(p\in L\) because
+\(p\in\operatorname{relint}(s)\).  Since \(q^-\ne q^+\) and \(\Sigma\) is
+open, choose open metric balls \(N^-\) and \(N^+\), centered at the two
+gates, whose closures are disjoint and which are both contained in
+\(\Sigma\).  These gate balls are convex.
+
+Choose half-planes relative to \(L\) as follows.  If the gates lie in the
+same closed half-plane, use that open half-plane for both.  If they lie in
+opposite open half-planes, use the half-plane of each gate.  If one gate lies
+on \(L\), use at that gate the side required by the other gate; if both lie
+on \(L\), choose either common side.  Let \(W^-\), respectively \(W^+\), be
+the intersection of \(N^-\), respectively \(N^+\), with the open event ball
+and its chosen open half-plane.
+
+Both \(W^-\) and \(W^+\) are nonempty open sets.  For a gate off \(L\), move
+a small positive distance toward \(p\); this enters the event ball, remains
+in its gate ball, and remains on the gate's side of \(L\).  For a gate on
+\(L\), first move toward \(p\) and then by a still smaller normal displacement
+to the chosen side.  Because \(p\in L\), the first displacement gives a
+strict inward margin, so the second can be chosen small enough to stay in
+the event ball and the gate ball.
+
+The point set \(K.points\) is finite by
+\(\noderef{FinitePolygonalSet}\).  Apply
+\(\noderef{FinitePointLineAvoidance}\) in \(W^-\), avoiding \(K.points\)
+and the line through \(q^-\) and \(q^+\); call the result \(r^-\).
+The points \(q^-,r^-,q^+\) are pairwise distinct, so the lines
+\(\overleftrightarrow{q^-r^-}\) and
+\(\overleftrightarrow{r^-q^+}\) are genuine.  Apply the same avoidance
+theorem in \(W^+\), avoiding \(K.points\) and these two lines; call the
+result \(r^+\).  This is the entire finite forbidden family used in the
+construction.
+
+Convexity of each \(N^\pm\) puts the complete end segment
+\([q^\pm,r^\pm]\) inside its gate ball.  Since the two gate-ball closures
+are disjoint, the two nonconsecutive end segments are disjoint.  The open
+part of each end segment lies in the open event ball: one endpoint is on
+the sphere and the other is strictly inside.  Convexity of
+\(\Sigma\cap B(p,\rho)\) puts the complete middle segment
+\([r^-,r^+]\) in that slice.  Consequently the relative interior of the
+three-segment chain lies in \(\Sigma\cap B(p,\rho)\).
+
+The side choices imply that the chain meets \(L\) at most once in its
+relative interior.  In the same-side case every open segment stays in one
+open half-plane.  In the opposite-side case the two gate segments stay in
+their respective half-planes and only the middle segment meets \(L\); it
+does so once and transversely.  A gate on \(L\) contributes only an endpoint
+meeting and does not belong to \(J^\circ\cap L\).
+
+We now check the polygonal-arc axioms explicitly.  A gate is on the sphere
+and its adjacent inward point is in the open ball, so they are distinct.
+The two inward points, and each inward point from the opposite gate, are
+distinct because \(N^-\) and \(N^+\) are disjoint.  Thus the four vertices
+are nodup.  The choice of \(r^+\) off
+\(\overleftrightarrow{q^-r^-}\) makes the first and middle segments
+noncollinear, so they meet only at \(r^-\).  Its choice off
+\(\overleftrightarrow{r^-q^+}\) makes the middle and last segments
+noncollinear, so they meet only at \(r^+\).  The end segments are disjoint
+by the gate-ball argument.  These intersection facts also exclude every
+nonincident vertex from an open segment.  By the constructor fields in
+\(\noderef{PolygonalArc}\), the four-vertex list therefore defines a
+polygonal arc \(J\), and its carrier is exactly the union of its three
+listed segments.
+
+By \noderef{PolygonalArcOrderedBallCutData}, the retained prefix and suffix
+avoid the open ball, whereas \(J^\circ\) lies in it.  Thus a retained piece
+can meet \(J\) only at one of its two sphere endpoints.  The ordered-cut
+one-point intersection fields exclude the wrong endpoint, giving exactly
+\(|Q^-|\cap|J|=\{q^-\}\) and
+\(|J|\cap|Q^+|=\{q^+\}\).
+
+Finally every point of \(J^\circ\cap H\) lies in the open ball, where the
+local model identifies \(H\) with the segment \(s\subset L\).  The side
+argument shows that there is at most one such point.  The avoidance choices
+keep the internal bridge vertices off \(L\), so a contact lies in the open
+part of one bridge segment.  It also lies in the open part of \(s\): its
+only possible endpoints belong to \(K.points\) by the listed-segment
+endpoint field of \(\noderef{FinitePolygonalSet}\), hence belong to \(Z\),
+while the contact lies in \(\Sigma\) and
+\(\Sigma\cap Z=\varnothing\).  The unique meeting segment crosses \(L\)
+transversely, so its direction is not parallel to the direction of \(s\).
+\end{proof}

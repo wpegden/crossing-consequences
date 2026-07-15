@@ -1,0 +1,87 @@
+\begin{helper}[First and last ball traversal cuts of a polygonal arc]
+Let \(Q\) be an oriented polygonal arc whose source and target lie outside
+the closed ball \(\overline B(p,\rho)\).  If \(|Q|\) meets the open ball
+\(B(p,\rho)\), then there exist ordered ball-cut data for \(Q\) at this
+ball in the sense of \noderef{PolygonalArcOrderedBallCutData}.
+\end{helper}
+\begin{proof}
+Write the vertices of \(Q\) as \(v_0,\ldots,v_n\).  Give the \(i\)-th
+elementary segment the parameter interval
+\([i/n,(i+1)/n]\), traversed affinely from \(v_i\) to \(v_{i+1}\).
+The endpoint agreements make these affine maps a continuous map
+\(\gamma:[0,1]\to |Q|\).  The segment-intersection and nodup fields in
+\noderef{PolygonalArc} show that \(\gamma\) is injective: two different
+elementary parameter intervals can have the same image point only at their
+common listed endpoint, which represents the same parameter value.
+
+The inverse image \(U=\gamma^{-1}(B(p,\rho))\) is a nonempty open subset of
+\([0,1]\).  Put \(a=\inf U\) and \(b=\sup U\).  Since the two endpoint
+images lie outside the closed ball, continuity gives neighborhoods of \(0\)
+and \(1\) which miss the open ball.  Hence \(0<a\le b<1\).  Since \(U\) is
+nonempty and open, it contains a nondegenerate interval about one of its
+points, so \(a<b\).  Choose sequences in \(U\) converging down to \(a\) and
+up to \(b\).  Continuity puts \(\gamma(a)\) and \(\gamma(b)\) in the closed
+ball.  Neither is in the open ball by extremality; consequently both lie on
+the sphere.  Set \(q^-=\gamma(a)\) and \(q^+=\gamma(b)\).  Injectivity and
+\(a<b\) give \(q^-\ne q^+\), and \(0<a<b<1\) puts both gates in
+\(Q^\circ\).  The chosen sequences in \(U\) have images in
+\(|Q|\cap B(p,\rho)\) converging respectively to \(q^-\) and \(q^+\).
+Hence both gates lie in the closure of that set.  Together with prefix and
+suffix ball avoidance below, these are precisely the first and last
+traversal extremality fields required by
+\(\noderef{PolygonalArcOrderedBallCutData}\).
+
+Insert \(q^-\) in the vertex list at its unique traversal occurrence unless
+it is already a listed vertex, and then insert \(q^+\) in the same way.
+Uniqueness follows from injectivity of \(\gamma\).  If the gates lie on
+different old elementary segments, their parameter order \(a<b\) orders the
+two insertions.  If they lie on the same old segment, affine injectivity on
+that segment gives the order
+\[
+ v_i,\ldots,q^-,q^+,\ldots,v_{i+1}.
+\]
+Thus no duplicate is inserted, and the resulting subdivided list is nodup.
+
+Each new elementary segment is either an unchanged old segment or a closed
+subsegment of the unique old segment in which a gate was inserted.  Two
+successive subsegments of one old segment meet exactly at the inserted gate.
+If both gates subdivide that same old segment, its affine order displayed
+above shows that the first and third new subsegments are disjoint: every
+point of the first occurs at or before \(q^-\), while every point of the
+third occurs at or after \(q^+\), and \(q^-\ne q^+\).  The same strict
+order shows that neither inserted gate lies in the open part of a
+nonincident one of these three subsegments.
+The intersection of a shortened segment with any segment coming from a
+different old elementary segment is contained in the corresponding old
+intersection.  Hence it is the required common endpoint in the adjacent
+case and empty in the nonadjacent case, by
+\(\noderef{PolygonalArc}\).  The same containment argument shows that an
+old or inserted vertex cannot enter the open part of a nonincident new
+segment.  Therefore the subdivided list retains every polygonal-arc axiom.
+
+Take the initial sublist ending at \(q^-\), the middle sublist from \(q^-\)
+to \(q^+\), and the final sublist beginning at \(q^+\).  Each has two
+distinct endpoints: the outer two use \(0<a<b<1\), and the middle uses
+\(q^-\ne q^+\).  Restricting the verified subdivided-list laws to each
+sublist therefore defines polygonal arcs \(Q^-,Q^0,Q^+\).
+
+Their order in the subdivided list gives their stated endpoints, carrier
+containment in \(|Q|\), exact carrier decomposition, two one-point
+consecutive intersections, and disjoint prefix and suffix.  The definitions
+of \(a\) and \(b\) say that the prefix and suffix avoid the open ball and
+that every ball point of \(|Q|\) occurs in the middle arc.  Since
+\(U\ne\varnothing\), the middle relative interior meets the ball.
+
+For segment transfer, let \(z\) lie outside the closed ball in an open old
+elementary segment and suppose it is retained in the prefix.  It cannot equal
+the cut gate.  If the gate does not subdivide that old segment, the same
+elementary segment occurs in the prefix.  If it does, the retained portion is
+the segment from the old endpoint to the gate; \(z\) lies in its open part,
+and its direction is a nonzero scalar multiple of the old direction.  The
+identical argument at the last gate proves the suffix transfer assertion.
+
+Finally, if the first elementary segment is disjoint from the closed ball,
+then \(a\) occurs strictly after that whole segment.  The initial sublist
+therefore begins with the unchanged vertices \(v_0,v_1\).  These
+constructions supply every field of the ordered ball-cut data.
+\end{proof}
