@@ -99,7 +99,7 @@
 | EndpointSidePrefixOneEventSplice | proof | One endpoint-free event-ball splice with retained-piece transfer | closed |
 | EndpointSidePrefixOrderedTerminalSuffix | proof | Three ordered pieces of the terminal-chain suffix | open |
 | EndpointSidePrefixTerminalAssembly | proof | First-contact truncation and explicit terminal attachment | closed |
-| EndpointSidePrefixTerminalChain | proof | The ordered terminal chain | open |
+| EndpointSidePrefixTerminalChain | proof | The ordered terminal chain | closed |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |
 | EndpointUnitDiskAlternatingVertexListArc | proof | Alternating vertex list gives a polygonal arc | closed |
@@ -558,4 +558,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 537/553 closed
+**Summary:** 538/553 closed

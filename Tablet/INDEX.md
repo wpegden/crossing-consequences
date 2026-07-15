@@ -97,7 +97,7 @@
 | EndpointSidePrefixOneEventSplice | helper | proof | closed | - | One endpoint-free event-ball splice with retained-piece transfer | EndpointSidePrefixEventBridge, FinitePolygonalSet, PolygonalArcOrderedBallCutDataExists, PolygonalArcOrderedThreePieceSplice |
 | EndpointSidePrefixOrderedTerminalSuffix | helper | proof | open | - | Three ordered pieces of the terminal-chain suffix | PolygonalArcEndpointGluedVertices, PolygonalArcPointCutDataExists |
 | EndpointSidePrefixTerminalAssembly | helper | proof | closed | - | First-contact truncation and explicit terminal attachment | EndpointSidePrefixAttachment, EndpointSidePrefixOrderedTerminalSuffix, EndpointSidePrefixTerminalChain, PolygonalArcFiniteFirstContactPrefix, StraightSegmentPolygonalArc |
-| EndpointSidePrefixTerminalChain | helper | proof | open | - | The ordered terminal chain | PolygonalArcEndpointGluedSegmentCertificates, PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcFromEndpointGluedPieces, StraightSegmentPolygonalArc |
+| EndpointSidePrefixTerminalChain | helper | proof | closed | - | The ordered terminal chain | PolygonalArcEndpointGluedSegmentCertificates, PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcFromEndpointGluedPieces, StraightSegmentPolygonalArc |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
 | EndpointUnitDiskAlternatingVertexList | definition | definition | closed | - | - | Preamble |
 | EndpointUnitDiskAlternatingVertexListArc | helper | proof | closed | - | Alternating vertex list gives a polygonal arc | EndpointUnitDiskAlternatingVertexList, PolygonalArc |
@@ -557,4 +557,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 553 nodes | **Closed:** 537 | **Open:** 16
+**Total:** 553 nodes | **Closed:** 538 | **Open:** 15
