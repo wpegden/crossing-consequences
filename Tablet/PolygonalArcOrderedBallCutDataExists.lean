@@ -1,6 +1,5 @@
 import Tablet.PolygonalArcOrderedBallCutData
 import Tablet.PolygonalArcFirstBallCutDataExists
-import Tablet.PolygonalArcReverseOpenSegmentTransfer
 import Tablet.PolygonalArcVertexMemCarrier
 import Mathlib.Tactic
 
@@ -269,8 +268,45 @@ lemma PolygonalArcOrderedBallCutDataExists
       exact hzOutside hAgateClosed
     obtain ⟨j, hj, hzS1Open, c₁, hc₁, hdir₁⟩ :=
       A.cut.suffix_segment_transfer z i hi hzOpen hzS1 hzAgate
-    obtain ⟨rj, hrj, hzROpen, hRdir⟩ :=
-      PolygonalArcReverseOpenSegmentTransfer A.cut.suffixArc z j hj hzS1Open
+    let rj := A.cut.suffixArc.vertices.length - 2 - j
+    have hrj : rj + 1 <
+        (PolygonalArcReverse A.cut.suffixArc).vertices.length := by
+      dsimp [rj, PolygonalArcReverse]
+      simp
+      omega
+    have hrjLeft :
+        (PolygonalArcReverse A.cut.suffixArc).vertices[rj] =
+          A.cut.suffixArc.vertices[j + 1] := by
+      dsimp [PolygonalArcReverse, rj]
+      have hidx : A.cut.suffixArc.vertices.length - 1 -
+          (A.cut.suffixArc.vertices.length - 2 - j) = j + 1 := by
+        omega
+      simpa [hidx] using
+        (List.getElem_reverse (l := A.cut.suffixArc.vertices)
+          (i := A.cut.suffixArc.vertices.length - 2 - j)
+          (h := by simp; omega))
+    have hrjRight :
+        (PolygonalArcReverse A.cut.suffixArc).vertices[rj + 1] =
+          A.cut.suffixArc.vertices[j] := by
+      dsimp [PolygonalArcReverse, rj]
+      have hidx : A.cut.suffixArc.vertices.length - 1 -
+          (A.cut.suffixArc.vertices.length - 2 - j + 1) = j := by
+        omega
+      simpa [hidx] using
+        (List.getElem_reverse (l := A.cut.suffixArc.vertices)
+          (i := A.cut.suffixArc.vertices.length - 2 - j + 1)
+          (h := by simp; omega))
+    have hzROpen : z ∈ openSegment ℝ
+        (PolygonalArcReverse A.cut.suffixArc).vertices[rj]
+        (PolygonalArcReverse A.cut.suffixArc).vertices[rj + 1] := by
+      simpa [hrjLeft, hrjRight, openSegment_symm ℝ] using hzS1Open
+    have hRdir :
+        (PolygonalArcReverse A.cut.suffixArc).vertices[rj + 1] -
+            (PolygonalArcReverse A.cut.suffixArc).vertices[rj] =
+          -(A.cut.suffixArc.vertices[j + 1] -
+            A.cut.suffixArc.vertices[j]) := by
+      rw [hrjLeft, hrjRight]
+      module
     have hzROpen' : z ∈ openSegment ℝ R.vertices[rj] R.vertices[rj + 1] := by
       simpa [R] using hzROpen
     have hBgateClosed : B.gate ∈ Metric.closedBall p radius := by
@@ -284,8 +320,45 @@ lemma PolygonalArcOrderedBallCutDataExists
       exact hzOutside hBgateClosed
     obtain ⟨k, hk, hzBOpen, c₂, hc₂, hdir₂⟩ :=
       B.cut.prefix_segment_transfer z rj hrj hzROpen' hzBPrefix hzBgate
-    obtain ⟨rk, hrk, hzFinalOpen, hFinalDir⟩ :=
-      PolygonalArcReverseOpenSegmentTransfer B.cut.prefixArc z k hk hzBOpen
+    let rk := B.cut.prefixArc.vertices.length - 2 - k
+    have hrk : rk + 1 <
+        (PolygonalArcReverse B.cut.prefixArc).vertices.length := by
+      dsimp [rk, PolygonalArcReverse]
+      simp
+      omega
+    have hrkLeft :
+        (PolygonalArcReverse B.cut.prefixArc).vertices[rk] =
+          B.cut.prefixArc.vertices[k + 1] := by
+      dsimp [PolygonalArcReverse, rk]
+      have hidx : B.cut.prefixArc.vertices.length - 1 -
+          (B.cut.prefixArc.vertices.length - 2 - k) = k + 1 := by
+        omega
+      simpa [hidx] using
+        (List.getElem_reverse (l := B.cut.prefixArc.vertices)
+          (i := B.cut.prefixArc.vertices.length - 2 - k)
+          (h := by simp; omega))
+    have hrkRight :
+        (PolygonalArcReverse B.cut.prefixArc).vertices[rk + 1] =
+          B.cut.prefixArc.vertices[k] := by
+      dsimp [PolygonalArcReverse, rk]
+      have hidx : B.cut.prefixArc.vertices.length - 1 -
+          (B.cut.prefixArc.vertices.length - 2 - k + 1) = k := by
+        omega
+      simpa [hidx] using
+        (List.getElem_reverse (l := B.cut.prefixArc.vertices)
+          (i := B.cut.prefixArc.vertices.length - 2 - k + 1)
+          (h := by simp; omega))
+    have hzFinalOpen : z ∈ openSegment ℝ
+        (PolygonalArcReverse B.cut.prefixArc).vertices[rk]
+        (PolygonalArcReverse B.cut.prefixArc).vertices[rk + 1] := by
+      simpa [hrkLeft, hrkRight, openSegment_symm ℝ] using hzBOpen
+    have hFinalDir :
+        (PolygonalArcReverse B.cut.prefixArc).vertices[rk + 1] -
+            (PolygonalArcReverse B.cut.prefixArc).vertices[rk] =
+          -(B.cut.prefixArc.vertices[k + 1] -
+            B.cut.prefixArc.vertices[k]) := by
+      rw [hrkLeft, hrkRight]
+      module
     refine ⟨rk, ?_, ?_, c₂ * c₁, mul_ne_zero hc₂ hc₁, ?_⟩
     · simpa [S] using hrk
     · simpa [S] using hzFinalOpen

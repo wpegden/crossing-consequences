@@ -377,7 +377,6 @@
 | PolygonalArcPointCutData | definition | Exact one-point cut data for a polygonal arc | closed |
 | PolygonalArcPointCutDataExists | proof | Exact ordered cut of a polygonal arc at an interior point | closed |
 | PolygonalArcReverse | definition | - | closed |
-| PolygonalArcReverseOpenSegmentTransfer | proof | Open-segment transfer under reversal | closed |
 | PolygonalArcSideStripAssembly | proof | - | closed |
 | PolygonalArcSideStripRelativeInteriorCoverage | proof | - | closed |
 | PolygonalArcSideStripSetAlgebra | proof | - | closed |
@@ -555,4 +554,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 531/550 closed
+**Summary:** 530/549 closed
