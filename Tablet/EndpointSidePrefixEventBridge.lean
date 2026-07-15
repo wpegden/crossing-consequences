@@ -1,6 +1,5 @@
 import Tablet.FinitePointLineAvoidance
 import Tablet.FinitePolygonalSet
-import Tablet.FourVertexPolygonalArc
 import Tablet.PlanarRot90
 import Tablet.PlanarSphereGateInwardPointAvoidance
 import Tablet.PolygonalArcOrderedBallCutData
@@ -318,10 +317,138 @@ lemma EndpointSidePrefixEventBridge
         (Metric.mem_ball_self hgateRadius) hrminusGate.1
     · exact (convex_ball D.qplus gateRadius).segment_subset
         hrplusGate.1 (Metric.mem_ball_self hgateRadius)
-  obtain ⟨bridge, hbridgeVertices, hbridgeSource, hbridgeTarget, hbridgeCarrier⟩ :=
-    FourVertexPolygonalArc D.qminus rminus rplus D.qplus
-      hqminus_ne_rminus hrminus_ne_rplus hrplus_ne_qplus
-      hfirstMiddle hmiddleLast hfirstLast
+  have hqminus_ne_rplus : D.qminus ≠ rplus := by
+    intro h
+    exact Set.disjoint_left.mp hfirstLast (left_mem_segment ℝ D.qminus rminus)
+      (by simpa [h] using left_mem_segment ℝ rplus D.qplus)
+  have hrminus_ne_qplus : rminus ≠ D.qplus := by
+    intro h
+    exact Set.disjoint_left.mp hfirstLast (right_mem_segment ℝ D.qminus rminus)
+      (by simpa [h] using right_mem_segment ℝ rplus D.qplus)
+  have hqminus_ne_qplus : D.qminus ≠ D.qplus := by
+    intro h
+    exact Set.disjoint_left.mp hfirstLast (left_mem_segment ℝ D.qminus rminus)
+      (by simpa [h] using right_mem_segment ℝ rplus D.qplus)
+  have hqplus_not_open_first :
+      D.qplus ∉ openSegment ℝ D.qminus rminus := by
+    intro h
+    exact Set.disjoint_left.mp hfirstLast
+      (openSegment_subset_segment ℝ D.qminus rminus h)
+      (right_mem_segment ℝ rplus D.qplus)
+  have hrplus_not_open_first : rplus ∉ openSegment ℝ D.qminus rminus := by
+    intro h
+    exact Set.disjoint_left.mp hfirstLast
+      (openSegment_subset_segment ℝ D.qminus rminus h)
+      (left_mem_segment ℝ rplus D.qplus)
+  have hqminus_not_open_middle :
+      D.qminus ∉ openSegment ℝ rminus rplus := by
+    intro h
+    have hinter : D.qminus ∈
+        segment ℝ D.qminus rminus ∩ segment ℝ rminus rplus :=
+      ⟨left_mem_segment ℝ D.qminus rminus,
+        openSegment_subset_segment ℝ rminus rplus h⟩
+    rw [hfirstMiddle] at hinter
+    exact hqminus_ne_rminus (by simpa using hinter)
+  have hqplus_not_open_middle :
+      D.qplus ∉ openSegment ℝ rminus rplus := by
+    intro h
+    have hinter : D.qplus ∈
+        segment ℝ rminus rplus ∩ segment ℝ rplus D.qplus :=
+      ⟨openSegment_subset_segment ℝ rminus rplus h,
+        right_mem_segment ℝ rplus D.qplus⟩
+    rw [hmiddleLast] at hinter
+    have heq : D.qplus = rplus := by simpa using hinter
+    exact hrplus_ne_qplus heq.symm
+  have hqminus_not_open_last :
+      D.qminus ∉ openSegment ℝ rplus D.qplus := by
+    intro h
+    exact Set.disjoint_left.mp hfirstLast
+      (left_mem_segment ℝ D.qminus rminus)
+      (openSegment_subset_segment ℝ rplus D.qplus h)
+  have hrminus_not_open_last : rminus ∉ openSegment ℝ rplus D.qplus := by
+    intro h
+    exact Set.disjoint_left.mp hfirstLast
+      (right_mem_segment ℝ D.qminus rminus)
+      (openSegment_subset_segment ℝ rplus D.qplus h)
+  let bridge : PolygonalArc :=
+    { vertices := [D.qminus, rminus, rplus, D.qplus]
+      length_ge_two := by norm_num
+      source := D.qminus
+      target := D.qplus
+      source_eq_head := by simp
+      target_eq_last := by simp
+      carrier :=
+        segment ℝ D.qminus rminus ∪
+          segment ℝ rminus rplus ∪ segment ℝ rplus D.qplus
+      relativeInterior :=
+        (segment ℝ D.qminus rminus ∪
+            segment ℝ rminus rplus ∪ segment ℝ rplus D.qplus) \
+          ({D.qminus, D.qplus} : Set E)
+      carrier_eq := by
+        ext z
+        constructor
+        · intro hz
+          rcases hz with (hz | hz) | hz
+          · exact ⟨0, by norm_num, by simpa using hz⟩
+          · exact ⟨1, by norm_num, by simpa using hz⟩
+          · exact ⟨2, by norm_num, by simpa using hz⟩
+        · rintro ⟨i, hi, hz⟩
+          have hi' : i + 1 < 4 := by simpa using hi
+          have hi_cases : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+          rcases hi_cases with rfl | rfl | rfl
+          · exact Or.inl (Or.inl (by simpa using hz))
+          · exact Or.inl (Or.inr (by simpa using hz))
+          · exact Or.inr (by simpa using hz)
+      relativeInterior_eq := rfl
+      simple_vertices := by
+        simp [hqminus_ne_rminus, hrminus_ne_rplus, hrplus_ne_qplus,
+          hqminus_ne_rplus, hqminus_ne_qplus, hrminus_ne_qplus]
+      segment_intersections := by
+        intro i j hi hj hij
+        have hi' : i + 1 < 4 := by simpa using hi
+        have hj' : j + 1 < 4 := by simpa using hj
+        have hi_cases : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+        have hj_cases : j = 0 ∨ j = 1 ∨ j = 2 := by omega
+        rcases hi_cases with rfl | rfl | rfl <;>
+            rcases hj_cases with rfl | rfl | rfl
+        · omega
+        · simpa using hfirstMiddle
+        · simpa [show (2 : ℕ) ≠ 0 + 1 by omega] using hfirstLast.inter_eq
+        · omega
+        · omega
+        · simpa using hmiddleLast
+        · omega
+        · omega
+        · omega
+      vertices_avoid_nonincident_interiors := by
+        intro i k hi hk hki hkine
+        have hi' : i + 1 < 4 := by simpa using hi
+        have hk' : k < 4 := by simpa using hk
+        have hi_cases : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+        have hk_cases : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := by omega
+        rcases hi_cases with rfl | rfl | rfl
+        · rcases hk_cases with rfl | rfl | rfl | rfl
+          · exact (hki rfl).elim
+          · exact (hkine rfl).elim
+          · simpa using hrplus_not_open_first
+          · simpa using hqplus_not_open_first
+        · rcases hk_cases with rfl | rfl | rfl | rfl
+          · simpa using hqminus_not_open_middle
+          · exact (hki rfl).elim
+          · exact (hkine rfl).elim
+          · simpa using hqplus_not_open_middle
+        · rcases hk_cases with rfl | rfl | rfl | rfl
+          · simpa using hqminus_not_open_last
+          · simpa using hrminus_not_open_last
+          · exact (hki rfl).elim
+          · exact (hkine rfl).elim }
+  have hbridgeVertices : bridge.vertices =
+      [D.qminus, rminus, rplus, D.qplus] := rfl
+  have hbridgeSource : bridge.source = D.qminus := rfl
+  have hbridgeTarget : bridge.target = D.qplus := rfl
+  have hbridgeCarrier : bridge.carrier =
+      segment ℝ D.qminus rminus ∪
+        segment ℝ rminus rplus ∪ segment ℝ rplus D.qplus := rfl
   have open_of_segment_ne_endpoints :
       ∀ (a b z : E), a ≠ b → z ∈ segment ℝ a b →
         z ≠ a → z ≠ b → z ∈ openSegment ℝ a b := by

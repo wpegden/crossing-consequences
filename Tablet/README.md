@@ -193,7 +193,6 @@
 | FiniteStraightLineComplexComplementComponents | proof | - | closed |
 | FiniteStraightLineComplexOneEdgeComplementComponents | proof | - | closed |
 | FiniteWalkCycleErasure | proof | Cycle erasure for a finite graph walk | closed |
-| FourVertexPolygonalArc | proof | Four-vertex polygonal-arc constructor | closed |
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
 | GeometricArcDrawing | definition | - | closed |
@@ -556,4 +555,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 534/551 closed
+**Summary:** 533/550 closed
