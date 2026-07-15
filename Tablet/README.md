@@ -97,7 +97,9 @@
 | EndpointSidePrefixEventInjectiveCharge | proof | Finite injective charging from one contact per event | closed |
 | EndpointSidePrefixFiniteEventSplice | proof | Finite iteration of ordered endpoint-free event splices | closed |
 | EndpointSidePrefixOneEventSplice | proof | One endpoint-free event-ball splice with retained-piece transfer | closed |
-| EndpointSidePrefixTerminalAssembly | proof | First-contact truncation and explicit terminal attachment | open |
+| EndpointSidePrefixOrderedTerminalSuffix | proof | Three ordered pieces of the terminal-chain suffix | open |
+| EndpointSidePrefixTerminalAssembly | proof | First-contact truncation and explicit terminal attachment | closed |
+| EndpointSidePrefixTerminalChain | proof | The ordered terminal chain | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |
 | EndpointUnitDiskAlternatingVertexListArc | proof | Alternating vertex list gives a polygonal arc | closed |
@@ -348,6 +350,7 @@
 | PolygonalArcEndpointIsolationExists | proof | - | closed |
 | PolygonalArcEndpointLeftHalfTubeSubsetLeftCones | proof | - | closed |
 | PolygonalArcEndpointTaperedWedgeModel | proof | - | closed |
+| PolygonalArcFiniteFirstContactPrefix | proof | Finite first contact and protected initial piece | open |
 | PolygonalArcFiniteInteriorFirstPoint | proof | First point of a finite interior set on a polygonal arc | closed |
 | PolygonalArcFinitePolygonalSet | proof | - | closed |
 | PolygonalArcFinitePolygonalSetWithVertices | proof | - | closed |
@@ -555,4 +558,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 535/550 closed
+**Summary:** 536/553 closed

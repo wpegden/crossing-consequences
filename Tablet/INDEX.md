@@ -95,7 +95,9 @@
 | EndpointSidePrefixEventInjectiveCharge | helper | proof | closed | - | Finite injective charging from one contact per event | Preamble |
 | EndpointSidePrefixFiniteEventSplice | helper | proof | closed | - | Finite iteration of ordered endpoint-free event splices | EndpointSidePrefixOneEventSplice |
 | EndpointSidePrefixOneEventSplice | helper | proof | closed | - | One endpoint-free event-ball splice with retained-piece transfer | EndpointSidePrefixEventBridge, FinitePolygonalSet, PolygonalArcOrderedBallCutDataExists, PolygonalArcOrderedThreePieceSplice |
-| EndpointSidePrefixTerminalAssembly | helper | proof | open | - | First-contact truncation and explicit terminal attachment | EndpointSidePrefixAttachment, StraightSegmentPolygonalArc |
+| EndpointSidePrefixOrderedTerminalSuffix | helper | proof | open | - | Three ordered pieces of the terminal-chain suffix | PolygonalArcEndpointGluedVertices, PolygonalArcPointCutDataExists |
+| EndpointSidePrefixTerminalAssembly | helper | proof | closed | - | First-contact truncation and explicit terminal attachment | EndpointSidePrefixAttachment, EndpointSidePrefixOrderedTerminalSuffix, EndpointSidePrefixTerminalChain, PolygonalArcFiniteFirstContactPrefix, StraightSegmentPolygonalArc |
+| EndpointSidePrefixTerminalChain | helper | proof | open | - | The ordered terminal chain | PolygonalArcEndpointGluedSegmentCertificates, PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcFromEndpointGluedPieces, StraightSegmentPolygonalArc |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
 | EndpointUnitDiskAlternatingVertexList | definition | definition | closed | - | - | Preamble |
 | EndpointUnitDiskAlternatingVertexListArc | helper | proof | closed | - | Alternating vertex list gives a polygonal arc | EndpointUnitDiskAlternatingVertexList, PolygonalArc |
@@ -346,6 +348,7 @@
 | PolygonalArcEndpointIsolationExists | helper | proof | closed | - | - | PolygonalArcCarrierCompact, PolygonalArcCollarControlRadiiExists, PolygonalArcEndpointIsolation, PositiveSeparation |
 | PolygonalArcEndpointLeftHalfTubeSubsetLeftCones | helper | proof | closed | - | - | PlanarRot90, PlanarRot90Norm, PlanarRot90Orthogonal, PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointLeftCone, PolygonalArcInitialEndpointSegmentLength, PolygonalArcReverse, PolygonalArcTerminalEndpointLeftCone, PolygonalArcTerminalEndpointSegmentLength |
 | PolygonalArcEndpointTaperedWedgeModel | helper | proof | closed | - | - | Preamble |
+| PolygonalArcFiniteFirstContactPrefix | helper | proof | open | - | Finite first contact and protected initial piece | PolygonalArcPointCutDataExists |
 | PolygonalArcFiniteInteriorFirstPoint | lemma | proof | closed | - | First point of a finite interior set on a polygonal arc | ArcCrossingEarlierPrefix, PolygonalArc |
 | PolygonalArcFinitePolygonalSet | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArc |
 | PolygonalArcFinitePolygonalSetWithVertices | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArcFinitePolygonalSet, PolygonalArcVertexMemCarrier |
@@ -554,4 +557,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 550 nodes | **Closed:** 535 | **Open:** 15
+**Total:** 553 nodes | **Closed:** 536 | **Open:** 17

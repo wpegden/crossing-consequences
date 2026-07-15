@@ -1,0 +1,81 @@
+\begin{helper}[The ordered terminal chain]
+Let \(C_{\rm prev}\) and \(P_{\rm in}\) be polygonal arcs, and let
+\(\ell,h,g\) be points.  Suppose
+\[
+ t(C_{\rm prev})=\ell=s(P_{\rm in}),\qquad
+ |C_{\rm prev}|\cap|P_{\rm in}|=\{\ell\},
+\]
+\[
+ t(P_{\rm in})=h,\qquad
+ |P_{\rm in}|\cap[h,g]=\{h\},\qquad
+ |C_{\rm prev}|\cap[h,g]=\varnothing,\qquad h\ne g.
+\]
+Then there are a straight polygonal arc \(J\) from \(h\) to \(g\) and a
+polygonal arc \(T\) obtained by endpoint-gluing
+\(C_{\rm prev},P_{\rm in},J\), in that order.  They satisfy
+\[
+ \operatorname{vertices}(T)=
+ \operatorname{PolygonalArcEndpointGluedVertices}
+   [C_{\rm prev},P_{\rm in},J],
+\]
+\[
+ |J|=[h,g],\quad J^\circ=(h,g),\quad
+ |P_{\rm in}|\cap|J|=\{h\},\quad
+ |C_{\rm prev}|\cap|J|=\varnothing,
+\]
+\[
+ s(T)=s(C_{\rm prev}),\quad t(T)=g,\quad
+ |T|=|C_{\rm prev}|\cup|P_{\rm in}|\cup|J|,
+\]
+and \(T^\circ\) is this union with its two global endpoints removed.  The
+relative interior of each piece is contained in \(T^\circ\).  Every open
+elementary segment of any piece occurs as an open elementary segment of
+\(T\), possibly with reversed orientation; its new direction is therefore a
+nonzero scalar multiple of its old direction.
+\end{helper}
+\begin{proof}
+By \noderef{StraightSegmentPolygonalArc}, the inequality \(h\ne g\) gives a
+polygonal arc \(J\) with source \(h\), target \(g\), carrier \([h,g]\), and
+relative interior \((h,g)\).  Substitution into the given intersection
+assumptions gives
+\[
+ |P_{\rm in}|\cap|J|=\{h\},\qquad
+ |C_{\rm prev}|\cap|J|=\varnothing.
+\]
+Thus the three arcs have matching consecutive endpoints, consecutive
+carriers meet only at those endpoints, and the only nonconsecutive pair has
+disjoint carriers.
+
+Apply \noderef{PolygonalArcEndpointGluedSegmentCertificates} to the ordered
+list \(C_{\rm prev},P_{\rm in},J\).  The two consecutive-intersection
+equalities supply its successive-carrier hypotheses, and the disjointness of
+\(C_{\rm prev}\) from \(J\) supplies its non-successive hypothesis.  Hence
+the endpoint-glued vertex list has exact adjacent-segment singleton
+intersections and all required nonadjacent-segment disjointness.
+
+It also has no degenerate elementary segment.  Indeed,
+\noderef{PolygonalArcEndpointGluedSegmentTransfer} localizes every elementary
+segment of the glued list to an elementary segment of one of
+\(C_{\rm prev},P_{\rm in},J\), with the same two endpoints in one of the two
+orders.  The vertex list of that piece is nodup by
+\noderef{PolygonalArc}, so the two consecutive endpoints are distinct.
+
+We check the global endpoint condition for the gluing theorem.  The relative
+interior of \(C_{\rm prev}\) omits its own source and cannot contain \(g\),
+because \(g\in|J|\) and \(|C_{\rm prev}|\cap|J|=\varnothing\).
+Similarly, \(J^\circ\) omits \(g\) and cannot contain
+\(s(C_{\rm prev})\).  The relative interior of \(P_{\rm in}\) omits its own
+endpoints.  If it contained \(s(C_{\rm prev})\), that point would lie in
+\(|C_{\rm prev}|\cap|P_{\rm in}|=\{\ell\}\), forcing the distinct source and
+target vertices of \(C_{\rm prev}\) to coincide.  If it contained \(g\), the
+equality \(|P_{\rm in}|\cap|J|=\{h\}\) would force \(g=h\).  Both are
+contradictions.
+
+All hypotheses of \noderef{PolygonalArcFromEndpointGluedPieces} now hold.
+That node produces \(T\) with the endpoint-glued vertex list, asserted
+endpoints, exact union carrier, displayed relative-interior formula, and
+containment of every piece relative interior.  Its segment-transfer field
+sends a segment of a piece to a segment of \(T\) with the same endpoints in
+one of the two orientations.  The direction scalar is \(1\) in the forward
+case and \(-1\) in the reverse case, hence is nonzero.
+\end{proof}

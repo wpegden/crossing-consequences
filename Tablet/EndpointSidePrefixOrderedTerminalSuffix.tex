@@ -1,0 +1,155 @@
+\begin{helper}[Three ordered pieces of the terminal-chain suffix]
+Let (C_{\rm prev}), (P_{\rm in}), and (J) be polygonal arcs with
+successive endpoints
+\[
+ t(C_{\rm prev})=s(P_{\rm in})=\ell,
+ \qquad t(P_{\rm in})=s(J)=h,
+ \qquad t(J)=g,
+\]
+where (|J|=[h,g]).  Let (T) be the polygonal arc whose vertex list is
+the endpoint-deleting concatenation
+\[
+ \operatorname{PolygonalArcEndpointGluedVertices}
+   [C_{\rm prev},P_{\rm in},J].
+\]
+Assume that (s(T)=s(C_{\rm prev})), (t(T)=g), and
+\[
+ |T|=|C_{\rm prev}|\cup|P_{\rm in}|\cup|J|,
+\]
+with the exact incidence laws
+\[
+ |C_{\rm prev}|\cap|P_{\rm in}|=\{\ell\},\qquad
+ |P_{\rm in}|\cap|J|=\{h\},\qquad
+ |C_{\rm prev}|\cap|J|=\varnothing.
+\]
+Let (P_q) be a polygonal arc ending at
+(q\in|T|\setminus\{g\}), and suppose
+\[
+ |P_q|\cap|T|=\{q\}.
+\]
+Assume
+(|C_{\rm prev}|,|P_{\rm in}|\subseteq\Sigma\cap V),
+([h,g]\subseteq V\cup\{g\}), ((h,g)\subseteq V),
+(V\subseteq\Sigma), and (g\notin\Sigma).
+
+For every finite set (X), there are points
+(\ell',h'\notin X), a suffix (S:q\longrightarrow g), and three
+nondegenerate polygonal arcs
+\[
+ C':q\longrightarrow\ell',\qquad
+ P':\ell'\longrightarrow h',\qquad
+ J':h'\longrightarrow g
+\]
+such that
+\[
+ |S|=|C'|\cup|P'|\cup|J'|.
+\]
+If (q=s(T)), then (S=T); otherwise (S) is the suffix arc in
+point-cut data for (T) at (q).  The three piece carriers lie in
+(|T|), and
+\[
+ |C'|,|P'|\subseteq\Sigma\cap V,qquad
+ |J'|=[h',g]\subseteq V\cup\{g\},qquad (J')^\circ\subseteq V.
+\]
+Moreover,
+\[
+ |P_q|\cap|C'|=\{q\},\qquad
+ |P_q|\cap|P'|=|P_q|\cap|J'|=\varnothing,
+\]
+and
+\[
+ |C'|\cap|P'|=\{\ell'\},\qquad
+ |P'|\cap|J'|=\{h'\},\qquad
+ |C'|\cap|J'|=\varnothing.
+\]
+Finally, let (L) be any one of (C',P',J').  If (z) belongs both to
+(|L|) and to an open elementary segment of (T), and
+(z\notin\{q,\ell',h',g\}), then (z) belongs to an open elementary
+segment of (L), whose directed segment vector is a nonzero scalar
+multiple of the original directed segment vector of (T).
+\end{helper}
+\begin{proof}
+By the definition
+\noderef{PolygonalArcEndpointGluedVertices}, the displayed vertex-list
+identity records the traversal order
+(C_{\rm prev}), then (P_{\rm in}), then (J); it is not merely a
+carrier identity.  The three exact incidence hypotheses ensure that the
+only transitions are at (\ell) and (h), and that the traversal cannot
+return from (J) to (C_{\rm prev}).  Since the two first carriers lie in
+(V), while ([h,g]\setminus\{g\}\subseteq V), this also gives
+\[
+ |T|\setminus\{g\}\subseteq V\subseteq\Sigma. \tag{1}
+\]
+
+Because (q\in|T|) and (q\ne g=t(T)), either (q=s(T)) or (q) is in
+the relative interior of (T), using the carrier-minus-endpoints
+description in \noderef{PolygonalArc}.  In the first case put (S=T).
+In the second case, apply
+\noderef{PolygonalArcPointCutDataExists} at (q) and let (S) be the
+resulting suffix arc.  The endpoint, containment, and carrier fields in
+\noderef{PolygonalArcPointCutData} give
+\[
+ s(S)=q,qquad t(S)=g,qquad |S|\subseteq|T|. \tag{2}
+\]
+
+The final arc (J) is traversed from (h) to (g) and has carrier exactly
+([h,g]).  Its polygonal-arc intersection axioms force its listed vertices
+to occur in strict affine order along that segment: otherwise two
+successive or two nonconsecutive elementary segments would overlap in more
+than their permitted common endpoint.  Thus, if (q) occurs before (J),
+every point of ((h,g)) occurs after (q); if (q\in[h,g]\setminus\{g\}),
+the points whose affine parameter is strictly between that of (q) and
+(1) occur after (q).  In either case these later points contain a
+nonempty open subsegment.  Delete the finite set (X) and choose (h')
+there.  Hence (h'\in(h,g)\setminus X), and (h') occurs strictly after
+(q) in (S).
+
+Apply \noderef{PolygonalArcPointCutDataExists} to (S) at (h'), and
+write (R) for its prefix and (J') for its suffix.  The ordered part of
+(R) from (q) to (h') is nondegenerate, so one of its open elementary
+segments is nonempty.  Delete (X) and choose
+(\ell') in such a segment, strictly between the endpoints of (R).
+Apply the same point-cut theorem to (R) at (\ell'), writing (C') for
+the prefix and (P') for the suffix.  Both chosen points avoid (X), and
+the point-cut endpoint fields give exactly the six asserted endpoints.
+
+The carrier-decomposition fields of the two cuts give
+\[
+ |S|=|R|\cup|J'|
+     =|C'|\cup|P'|\cup|J'|. \tag{3}
+\]
+They also put all three pieces in (|S|\), hence in (|T|) by (2).  Since
+(h') lies strictly inside the final straight part and that part is
+traversed in affine order, the suffix-carrier formula in
+\noderef{PolygonalArcPointCutData} reduces to
+(|J'|=[h',g]).  All points of (C') and (P') occur before (h'), and
+none is (g); (1) therefore puts their carriers in
+(V\subseteq\Sigma).  The hypotheses on ([h,g]) give
+(|J'|\subseteq V\cup\{g\}) and
+((J')^\circ=(h',g)\subseteq V).
+
+The second cut gives
+(|C'|\cap|P'|=\{\ell'\}), and the first gives
+(|R|\cap|J'|=\{h'\}).  As (P'\subseteq R) and contains (h'), this
+proves (|P'|\cap|J'|=\{h'\}).  Also (h'\notin|C'|): otherwise, since
+(h'\in|P'|), the second cut would force (h'=\ell'), contrary to the
+strict choice of (\ell').  Because (C'\subseteq R), the first cut now
+implies (|C'|\cap|J'|=\varnothing).
+
+Every new piece lies in (|T|), while
+(|P_q|\cap|T|=\{q\}).  The point (q) is the common source of (P_q)
+and (C'), so (|P_q|\cap|C'|=\{q\}).  The strict cut order and the
+just-proved consecutive intersection laws show that (q) belongs to
+neither (P') nor (J').  Thus the other two intersections with
+(|P_q|) are empty.
+
+Finally, if (q\ne s(T)), first use the suffix-segment-transfer field of
+the cut of (T) at (q); if (q=s(T)), this first transfer is the
+identity.  Next use the appropriate prefix or suffix transfer field for
+the cut at (h'), and then for the cut at (\ell').  The assumption that
+(z) avoids (q,\ell',h'), and (g) supplies every required non-cut
+condition.  Each field is part of
+\noderef{PolygonalArcPointCutData} and multiplies the directed segment
+vector by a nonzero scalar.  The product of the finitely many nonzero
+scalars is nonzero, which proves the final segment-transfer assertion.
+\end{proof}

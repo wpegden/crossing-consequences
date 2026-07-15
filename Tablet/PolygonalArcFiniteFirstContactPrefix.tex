@@ -1,0 +1,97 @@
+\begin{helper}[Finite first contact and protected initial piece]
+Let \(P,T\) be polygonal arcs, and let \(X\) be a finite set of points.
+Assume that \(|P|\cap|T|\) is finite, \(t(P)\in|T|\), and
+\(s(P)\notin|T|\).  Then there are a point
+\(q\in|P|\cap|T|\) and a polygonal prefix \(P_q\) from \(s(P)\) to \(q\)
+such that
+\[
+ |P_q|\subseteq|P|,\qquad P_q^\circ\subseteq P^\circ,\qquad
+ |P_q|\cap|T|=\{q\},\qquad P_q^\circ\cap|T|=\varnothing.
+\]
+If \(q=t(P)\), then \(P_q=P\).  Otherwise there is point-cut data for \(P\)
+at \(q\), in the sense of \noderef{PolygonalArcPointCutData}, whose prefix is
+\(P_q\).  The first segment of \(P_q\) is either the first segment of \(P\)
+or a nondegenerate initial subsegment of it.  Its closed and open carriers
+are respectively contained in those of the first segment of \(P\).  Every
+point other than \(q\) which lies in an old open elementary segment and in
+\(|P_q|\) lies in an open elementary segment of \(P_q\) with
+nonzero-proportional direction.
+
+Moreover, one may choose \(a\in P_q^\circ\setminus X\) in the first
+elementary segment and split
+\[
+ P_q=F\mathbin{\raisebox{0.15ex}{\(\smallfrown\)}}R
+\]
+at \(a\).  Here \(F\) runs from \(s(P)\) to \(a\), \(R\) runs from \(a\)
+to \(q\),
+\[
+ |P_q|=|F|\cup|R|,\qquad |F|\cap|R|=\{a\},
+\]
+\[
+ |F|\cap|T|=\varnothing,\qquad |R|\cap|T|=\{q\},
+\]
+and
+\[
+ |F|\subseteq[v_0,v_1],\qquad F^\circ\subseteq(v_0,v_1),\qquad
+ F^\circ,R^\circ\subseteq P_q^\circ.
+\]
+For either \(F\) or \(R\), every retained point away from both \(a\) and
+\(q\) has an open elementary-segment witness whose direction is a nonzero
+scalar multiple of the corresponding old direction in \(P\).
+\end{helper}
+\begin{proof}
+Write the elementary segments of \(P\) in list order.  For a point of
+\(|P|\), choose its earliest containing segment.  On that segment write the
+point uniquely as \((1-t)v_i+t v_{i+1}\), with \(0\le t\le1\), assigning a
+shared listed vertex to its earlier occurrence.  The simplicity laws in
+\noderef{PolygonalArc} make this traversal position unambiguous:
+nonadjacent segments are disjoint and adjacent segments meet only at their
+common vertex.
+
+The finite set \(|P|\cap|T|\) is nonempty because it contains \(t(P)\).
+Order it lexicographically by segment index and affine parameter and let
+\(q\) be its least element.  Since \(s(P)\notin|T|\), \(q\ne s(P)\).
+
+If \(q=t(P)\), take \(P_q=P\).  Minimality says that no earlier point lies
+on \(T\), so the two asserted intersection formulas hold.  The first-segment
+containments are equalities and segment transfer uses scalar \(1\).
+
+Suppose \(q\ne t(P)\).  Then \(q\in P^\circ\), so
+\noderef{PolygonalArcPointCutDataExists} gives point-cut data \(D\) at \(q\).
+Take \(P_q=D.prefixArc\).  The source, target, carrier inclusion, exact
+carrier formula, and segment transfer are fields of
+\noderef{PolygonalArcPointCutData}.  Its exact prefix formula consists
+precisely of traversal positions up to \(q\); minimality therefore gives
+\(|P_q|\cap|T|=\{q\}\), and deleting \(q\) gives
+\(P_q^\circ\cap|T|=\varnothing\).  The other endpoint is \(s(P)\), so the
+same formula gives \(P_q^\circ\subseteq P^\circ\).
+
+If the cut occurs after the first old segment, the protected-first-vertices
+field says the first two vertices are unchanged.  If it occurs on the first
+segment, the prefix begins with \(v_0,q\); affine parameter order gives
+\([v_0,q]\subseteq[v_0,v_1]\) and
+\((v_0,q)\subseteq(v_0,v_1)\).  The segment-transfer field of the same cut
+data proves the asserted old-to-\(P_q\) direction statement.
+
+It remains to produce the protected split.  The first elementary segment of
+\(P_q\) is nondegenerate.  Its open segment is infinite, whereas \(X\) is
+finite, so choose \(a\) in that open segment outside \(X\).  In particular,
+\(a\in P_q^\circ\).  Apply
+\noderef{PolygonalArcPointCutDataExists} to \(P_q\) at \(a\), and take its
+prefix and suffix as \(F\) and \(R\).  The point-cut endpoint, decomposition,
+and intersection fields give their endpoints,
+\(|P_q|=|F|\cup|R|\), and \(|F|\cap|R|=\{a\}\).
+Because \(a\) lies strictly before the first contact \(q\), the exact
+first-contact formula gives \(|F|\cap|T|=\varnothing\); the remainder contains
+\(q\) and no other point of \(T\), so \(|R|\cap|T|=\{q\}\).
+
+The exact point-cut carrier formulas and the first-segment containments
+already proved give \(|F|\subseteq[v_0,v_1]\) and
+\(F^\circ\subseteq(v_0,v_1)\).  Restricting a simple arc at an interior
+point gives \(F^\circ,R^\circ\subseteq P_q^\circ\).  Finally apply the
+prefix- or suffix-segment-transfer field for the cut at \(a\) after the
+old-to-\(P_q\) transfer.  The hypotheses that the point differs from \(q\)
+and \(a\) are exactly the endpoint exclusions required by those two transfer
+fields.  The resulting direction multiplier is the product of two nonzero
+scalars and is nonzero, proving the last assertion.
+\end{proof}
