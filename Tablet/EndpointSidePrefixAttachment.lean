@@ -19,6 +19,7 @@ structure EndpointSidePrefixAttachment
   omega : EuclideanSpace ℝ (Fin 2)
   terminalSide : PolygonalArc
   terminalConnector : PolygonalArc
+  presentation_carrier : K.carrier = H
   copied_prefix_disjoint_tail : Disjoint Aarc.carrier Rbeta
   prefix_source : (prefixPiece 0).source = Aarc.source
   prefix_target : (prefixPiece r).target = terminalSide.source
