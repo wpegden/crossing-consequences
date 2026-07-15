@@ -14,8 +14,9 @@ H={}&\bigcup_{e\in E(G)}
 \begin{cases}
  |\gamma_D(e)|\setminus(A\setminus\{D(u),x\}),&e=\alpha,\\
  |\gamma_D(e)|\setminus
-  \bigl((B\setminus\{D(u),x\})\cup(B^+\setminus\{x,y\})\bigr),&e=\beta,\\
- |\gamma_D(e)|,&e\notin\{\alpha,\beta\},
+  \bigl((B\setminus\{D(u),x\})\cup(B^+\setminus\{x,y\})\bigr),
+    &e\ne\alpha\text{ and }e=\beta,\\
+ |\gamma_D(e)|,&e\ne\alpha\text{ and }e\ne\beta,
 \end{cases}\\
 &\quad\cup\{D(v):v\ne u\}.
 \end{split}
@@ -39,7 +40,8 @@ contains \(z\) equals \(e\);
 \item if \(e=\alpha\), then \(z\) belongs to the retained
 \(\alpha\)-summand
 \( |\gamma_D(\alpha)|\setminus(A\setminus\{D(u),x\})\), and if
-\(e=\beta\), then \(z\in R_\beta\);
+\(e=\beta\), then \(z\in R_\beta\).  These are independent implications:
+if \(e=\alpha=\beta\), both conclusions are asserted;
 \item for some elementary segment
 \([a_i,a_{i+1}]\) of \(\gamma_D(e)\) containing \(z\), there is a nonzero
 real number \(c\) such that
@@ -64,9 +66,12 @@ every edge \(f\) and every elementary segment \([a,b]\) of
 \(\gamma_D(f)\) that contains \(z\).  Every
 \(w\in B(z,r_0)\cap[a,b]\) belongs to \(H\).  Indeed, if \(f=\alpha\), then
 \(w\notin A\), so \(w\) lies in the retained \(\alpha\)-summand in the
-displayed definition of \(H\).  If \(f=\beta\), then \(w\notin B\cup B^+\),
-so it lies in the retained \(\beta\)-summand.  For every other edge, its
-whole carrier is a summand of \(H\).  The exact local model then gives
+displayed definition of \(H\).  Otherwise \(f\ne\alpha\); if then
+\(f=\beta\), the facts \(w\notin B\cup B^+\) put \(w\) in the retained
+\(\beta\)-summand.  In the remaining case \(f\ne\alpha\) and
+\(f\ne\beta\), the whole carrier of \(f\) is a summand of \(H\).  Thus this
+is the same ordered case split as the displayed definition.  The exact local
+model then gives
 \[
  B(z,r_0)\cap[a,b]\subseteq[s_1,s_2].
 \]
@@ -92,6 +97,10 @@ equation in \(\noderef{PolygonalArc}\) therefore gives
 stated conclusion when \(e=\alpha\).  When \(e=\beta\), the facts
 \(z\in|\gamma_D(\beta)|\) and \(z\notin B\cup B^+\), together with the
 defining equation for \(R_\beta\), give \(z\in R_\beta\).
+These two arguments prove independent implications; in particular, if
+\(e=\alpha=\beta\), the first uses the prioritized \(\alpha\)-summand and
+the second separately uses carrier membership and avoidance, so both
+conclusions hold.
 
 It remains to prove uniqueness.  Suppose a second edge \(f\ne e\) also has
 \(z\in\gamma_D(f)^\circ\).  The transversality field of
