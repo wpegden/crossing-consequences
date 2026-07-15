@@ -93,7 +93,7 @@
 | EndpointSidePrefixEventBallSurgery | helper | proof | closed | - | Contact reduction in endpoint-free clean event balls | EndpointSidePrefixEventInjectiveCharge, EndpointSidePrefixFiniteEventSplice |
 | EndpointSidePrefixEventBridge | helper | proof | closed | - | Transverse three-segment bridge in an event slice | FinitePointLineAvoidance, FinitePolygonalSet, PlanarRot90, PlanarSphereGateInwardPointAvoidance, PolygonalArcOrderedBallCutData |
 | EndpointSidePrefixEventInjectiveCharge | helper | proof | closed | - | Finite injective charging from one contact per event | Preamble |
-| EndpointSidePrefixFiniteEventSplice | helper | proof | open | - | Finite iteration of ordered endpoint-free event splices | EndpointSidePrefixOneEventSplice |
+| EndpointSidePrefixFiniteEventSplice | helper | proof | closed | - | Finite iteration of ordered endpoint-free event splices | EndpointSidePrefixOneEventSplice |
 | EndpointSidePrefixOneEventSplice | helper | proof | closed | - | One endpoint-free event-ball splice with retained-piece transfer | EndpointSidePrefixEventBridge, FinitePolygonalSet, PolygonalArcOrderedBallCutDataExists, PolygonalArcOrderedThreePieceSplice |
 | EndpointSidePrefixTerminalAssembly | helper | proof | open | - | First-contact truncation and explicit terminal attachment | EndpointSidePrefixAttachment, StraightSegmentPolygonalArc |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
@@ -554,4 +554,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 550 nodes | **Closed:** 534 | **Open:** 16
+**Total:** 550 nodes | **Closed:** 535 | **Open:** 15
