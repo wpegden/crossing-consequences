@@ -93,7 +93,7 @@
 | EndpointSidePrefixConstruction | proof | Tail-free side-prefix corridor with fixed terminal geometry | closed |
 | EndpointSidePrefixCoreSimplePath | proof | The globally simple source-to-predecessor chain | closed |
 | EndpointSidePrefixEventBallSurgery | proof | Contact reduction in endpoint-free clean event balls | closed |
-| EndpointSidePrefixEventBridge | proof | Transverse three-segment bridge in an event slice | open |
+| EndpointSidePrefixEventBridge | proof | Transverse three-segment bridge in an event slice | closed |
 | EndpointSidePrefixEventInjectiveCharge | proof | Finite injective charging from one contact per event | closed |
 | EndpointSidePrefixFiniteEventSplice | proof | Finite iteration of ordered endpoint-free event splices | open |
 | EndpointSidePrefixOneEventSplice | proof | One endpoint-free event-ball splice with retained-piece transfer | open |
@@ -193,6 +193,7 @@
 | FiniteStraightLineComplexComplementComponents | proof | - | closed |
 | FiniteStraightLineComplexOneEdgeComplementComponents | proof | - | closed |
 | FiniteWalkCycleErasure | proof | Cycle erasure for a finite graph walk | closed |
+| FourVertexPolygonalArc | proof | Four-vertex polygonal-arc constructor | closed |
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
 | GeometricArcDrawing | definition | - | closed |
@@ -262,6 +263,7 @@
 | PlanarRot90SameSideConesDisjoint | proof | - | closed |
 | PlanarRot90ScalarSameSideConesDisjoint | proof | - | closed |
 | PlanarSlitDiskEndpointConesAvoidRay | proof | - | closed |
+| PlanarSphereGateInwardPointAvoidance | proof | Finite avoidance in a signed inward gate region | closed |
 | PlaneDartArcLocalGeometry | proof | - | closed |
 | PlaneDrawingDartArcData | definition | - | closed |
 | PlaneDrawingDartArcDataExists | proof | - | closed |
@@ -554,4 +556,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 531/549 closed
+**Summary:** 534/551 closed

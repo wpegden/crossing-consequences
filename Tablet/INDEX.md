@@ -91,7 +91,7 @@
 | EndpointSidePrefixConstruction | lemma | proof | closed | - | Tail-free side-prefix corridor with fixed terminal geometry | EndpointSidePrefixAttachment, EndpointSidePrefixCoreSimplePath, EndpointSidePrefixEventBallSurgery, EndpointSidePrefixTerminalAssembly, FinitePolygonalSet, PolygonalArc, PolygonalSideStrips |
 | EndpointSidePrefixCoreSimplePath | helper | proof | closed | - | The globally simple source-to-predecessor chain | ComplementComponent, FinitePointLineAvoidance, FinitePolygonalPerturbation, FinitePolygonalSetSegmentIntersectionOfEndpointOffLines, FinitePolygonalSetUnionOfFiniteIntersection, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalArcFinitePolygonalSet, PolygonalPathToPolygonalArc, PolygonalSideStrips, StraightSegmentPolygonalArc |
 | EndpointSidePrefixEventBallSurgery | helper | proof | closed | - | Contact reduction in endpoint-free clean event balls | EndpointSidePrefixEventInjectiveCharge, EndpointSidePrefixFiniteEventSplice |
-| EndpointSidePrefixEventBridge | helper | proof | open | - | Transverse three-segment bridge in an event slice | FinitePointLineAvoidance, FinitePolygonalSet, PolygonalArcOrderedBallCutData |
+| EndpointSidePrefixEventBridge | helper | proof | closed | - | Transverse three-segment bridge in an event slice | FinitePointLineAvoidance, FinitePolygonalSet, FourVertexPolygonalArc, PlanarRot90, PlanarSphereGateInwardPointAvoidance, PolygonalArcOrderedBallCutData |
 | EndpointSidePrefixEventInjectiveCharge | helper | proof | closed | - | Finite injective charging from one contact per event | Preamble |
 | EndpointSidePrefixFiniteEventSplice | helper | proof | open | - | Finite iteration of ordered endpoint-free event splices | EndpointSidePrefixOneEventSplice |
 | EndpointSidePrefixOneEventSplice | helper | proof | open | - | One endpoint-free event-ball splice with retained-piece transfer | EndpointSidePrefixEventBridge, FinitePolygonalSet, PolygonalArcOrderedBallCutDataExists, PolygonalArcOrderedThreePieceSplice |
@@ -191,6 +191,7 @@
 | FiniteStraightLineComplexComplementComponents | helper | proof | closed | - | - | FinitePointComplementBaseCase |
 | FiniteStraightLineComplexOneEdgeComplementComponents | helper | proof | closed | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ComplementComponentsFiniteHitFamily, ConnectedSubsetContainedInUniqueComplementComponent, FiniteConnectedIntersectionGrouping, FiniteStraightLineComplexCarrierCompact, OneEdgeEndpointNonincidentFeatureSeparation, OneEdgeEndpointRadiusRefinement, OneEdgeEndpointSectorComplementPackage, OneEdgeGroupedLocalPieceHit, OneEdgeMiddleOpenSegmentNeighborhood, OneEdgeMiddleParametersFromEndpointRadii, OneEdgeMiddleRectangleEndpointBallOverlaps, OneEdgeMiddleRectangleSidePieces, OneEdgeOldComponentBookkeeping, OneEdgeRawLocalFiniteCover, OpenConnectedComponentPolygonallyConnected, PolygonalPathOrderedFirstHitPrefix, PositiveSeparation |
 | FiniteWalkCycleErasure | helper | proof | closed | - | Cycle erasure for a finite graph walk | Preamble |
+| FourVertexPolygonalArc | helper | proof | closed | - | Four-vertex polygonal-arc constructor | PolygonalArc |
 | GeometricArcCarrierCompact | helper | proof | closed | - | Compact nonempty geometric edge carriers | GeometricArcDrawing |
 | GeometricArcCarrierEndpointOrInterior | helper | proof | closed | - | Carrier points are endpoints or relative-interior points | GeometricArcDrawing |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
@@ -260,6 +261,7 @@
 | PlanarRot90SameSideConesDisjoint | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90ScalarSameSideConesDisjoint |
 | PlanarRot90ScalarSameSideConesDisjoint | helper | proof | closed | - | - | Preamble |
 | PlanarSlitDiskEndpointConesAvoidRay | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90Norm, PlanarRot90Orthogonal |
+| PlanarSphereGateInwardPointAvoidance | helper | proof | closed | - | Finite avoidance in a signed inward gate region | FinitePointLineAvoidance |
 | PlaneDartArcLocalGeometry | helper | proof | closed | - | - | CrossingFreeEdgeInteriorDisjoint, PlaneFaceData, PolygonalArcVertexMemCarrier |
 | PlaneDrawingDartArcData | definition | definition | closed | - | - | OrdinaryPolygonalDrawing, PolygonalArcReverse |
 | PlaneDrawingDartArcDataExists | lemma | proof | closed | - | - | OrdinaryPolygonalDrawing, PlaneDrawingDartArcData, PolygonalArc, PolygonalArcReverse |
@@ -553,4 +555,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 549 nodes | **Closed:** 531 | **Open:** 18
+**Total:** 551 nodes | **Closed:** 534 | **Open:** 17

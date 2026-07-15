@@ -1,0 +1,45 @@
+\begin{helper}[Finite avoidance in a signed inward gate region]
+Let (p,q\in\mathbb R^2), let (\rho>0), and suppose
+(q\in\partial B(p,\rho)).  Let (U) be an open neighborhood of (q).
+Let (f:\mathbb R^2\to\mathbb R) be a continuous linear functional and
+let (n\in\mathbb R^2) satisfy
+\[
+  f(q-p)\geq 0,\qquad f(n)>0.
+\]
+Given a finite set of points and a finite set of genuine affine lines, there
+is a point (x\in U\cap B(p,\rho)) such that (f(x-p)>0), (x) is not one
+of the forbidden points, and (x) lies on none of the forbidden lines.
+\end{helper}
+\begin{proof}
+Since (f(n)>0), the vector (n) is nonzero.  Put
+\[
+ \delta=\frac{\rho}{2\lVert n\rVert},\qquad x_0=p+\delta n.
+\]
+Then (\delta>0), (d(x_0,p)=\rho/2<\rho), and
+(f(x_0-p)=\delta f(n)>0).  In particular (x_0) is in the open event
+ball, whereas (q) is in its closed ball.  The two points are distinct,
+because their distances from (p) are respectively (\rho/2) and
+(\rho).
+
+Choose (\varepsilon>0) with (B(q,\varepsilon)\subseteq U).  For a
+sufficiently small (t\in(0,1)), the point
+\(x_t=(1-t)q+t x_0\) lies in (B(q,\varepsilon)).  More explicitly, one
+may take
+\[
+ t=\min\left\{\frac12,
+       \frac{\varepsilon}{2d(q,x_0)}\right\};
+\]
+then (0<t<1) and (d(x_t,q)=t,d(q,x_0)<\varepsilon).  The open segment
+between two distinct points of a closed Euclidean ball lies in the open
+ball, so (x_t\in B(p,\rho)).  Linearity gives
+\[
+ f(x_t-p)=(1-t)f(q-p)+t f(x_0-p)>0.
+\]
+Thus
+\[
+ W=U\cap B(p,\rho)\cap\{x:f(x-p)>0\}
+\]
+is a nonempty open set.  Apply
+\noderef{FinitePointLineAvoidance} to (W) and the prescribed finite point
+and genuine-line families.  Its output has all the asserted properties.
+\end{proof}
