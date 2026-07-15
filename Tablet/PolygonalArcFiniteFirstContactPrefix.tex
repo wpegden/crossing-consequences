@@ -17,13 +17,9 @@ point other than \(q\) which lies in an old open elementary segment and in
 \(|P_q|\) lies in an open elementary segment of \(P_q\) with
 nonzero-proportional direction.
 
-Moreover, one may choose \(a\in P_q^\circ\setminus X\) in the first
-elementary segment and split
-\[
- P_q=F\mathbin{\raisebox{0.15ex}{\(\smallfrown\)}}R
-\]
-at \(a\).  Here \(F\) runs from \(s(P)\) to \(a\), \(R\) runs from \(a\)
-to \(q\),
+Moreover, one may choose \(a\in P_q^\circ\setminus X\) and polygonal arcs
+\(F\) and \(R\), where \(F\) runs from \(s(P)\) to \(a\) and \(R\) runs
+from \(a\) to \(q\), such that
 \[
  |P_q|=|F|\cup|R|,\qquad |F|\cap|R|=\{a\},
 \]
@@ -78,17 +74,17 @@ It remains to produce the protected split.  The first elementary segment of
 finite, so choose \(a\) in that open segment outside \(X\).  In particular,
 \(a\in P_q^\circ\).  Apply
 \noderef{PolygonalArcPointCutDataExists} to \(P_q\) at \(a\), and take its
-prefix and suffix as \(F\) and \(R\).  The point-cut endpoint, decomposition,
-and intersection fields give their endpoints,
+prefix and suffix as \(F\) and \(R\).  The point-cut endpoint, carrier-union,
+and singleton-intersection fields directly give their endpoints,
 \(|P_q|=|F|\cup|R|\), and \(|F|\cap|R|=\{a\}\).
 Because \(a\) lies strictly before the first contact \(q\), the exact
 first-contact formula gives \(|F|\cap|T|=\varnothing\); the remainder contains
 \(q\) and no other point of \(T\), so \(|R|\cap|T|=\{q\}\).
 
-The exact point-cut carrier formulas and the first-segment containments
-already proved give \(|F|\subseteq[v_0,v_1]\) and
-\(F^\circ\subseteq(v_0,v_1)\).  Restricting a simple arc at an interior
-point gives \(F^\circ,R^\circ\subseteq P_q^\circ\).  Finally apply the
+The point-cut carrier formulas and the first-segment containments already
+proved give \(|F|\subseteq[v_0,v_1]\) and
+\(F^\circ\subseteq(v_0,v_1)\).  The point-cut relative-interior fields
+directly give \(F^\circ,R^\circ\subseteq P_q^\circ\).  Finally apply the
 prefix- or suffix-segment-transfer field for the cut at \(a\) after the
 old-to-\(P_q\) transfer.  The hypotheses that the point differs from \(q\)
 and \(a\) are exactly the endpoint exclusions required by those two transfer
