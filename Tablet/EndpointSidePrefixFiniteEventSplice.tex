@@ -1,0 +1,77 @@
+\begin{helper}[Finite iteration of endpoint-free event splices]
+Let (P,C_{\rm prev},P_{\rm in}) be polygonal arcs and let
+(T=|C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g]).  Let (Sigma) be an open
+selected side, let (H) be the carrier of a finite polygonal set (K), and
+let (Z,F,U_0,E) be sets.  Assume
+[
+ |P|\subseteq\Sigma\cup\{s(P)\},\quad P^\circ\subseteq\Sigma,
+ \quad P^\circ\cap F=\Sigma\cap F=\varnothing,
+]
+(|P|\cap T) is finite, both endpoints of (P) belong to (E), the first
+segment has carrier in (U_0\cup\{s(P)\}), open part in (U_0), and whole
+carrier in (E), and (T\subseteq E).  Suppose (K.points\subseteq Z)
+and (Sigma\cap Z=\varnothing).
+
+Let (X_A) be finite.  For each (p\in X_A), let (ho_p>0), assume
+(Sigma\cap B(p,\rho_p)) is convex, and choose a listed segment (s_p)
+through (p) in its relative interior such that
+[
+ B(p,\rho_p)\cap H=B(p,\rho_p)\cap s_p.
+]
+Assume the closed event balls are pairwise disjoint and each is disjoint from
+(E), and assume
+(Sigma\cap H\subseteq\bigcup_{p\in X_A}B(p,\rho_p)).
+
+Then there is a polygonal arc (P_{\rm cl}) with the same endpoints and all
+the displayed selected-side, forbidden-set, terminal-finiteness, and
+first-segment invariants.  Each set
+(P_{\rm cl}^\circ\cap H\cap B(p,\rho_p)) is a subsingleton.  Every point
+of (P_{\rm cl}^\circ\cap H) is in open elementary segments of
+(P_{\rm cl}) and a listed segment of (K), with nonparallel directions.
+Finally,
+[
+ |P_{\rm cl}|\setminus\bigcup_{p\in X_A}B(p,\rho_p)
+ \subseteq
+ |P|\setminus\bigcup_{p\in X_A}B(p,\rho_p).
+]
+\end{helper}
+\begin{proof}
+Enumerate the finite set (X_A).  Starting with (P), process its centers
+in that order.  At a center (p), use the listed segment (s_p) and apply
+(\noderef{EndpointSidePrefixOneEventSplice}\).  Its endpoint-control
+hypothesis holds because the closed event ball is disjoint from (E), which
+contains both endpoints, the protected first segment, and (T).  Its other
+hypotheses are exactly the selected-side containment, forbidden-set
+avoidance, convex local slice, and clean local segment model retained by the
+induction.
+
+The one-event conclusion preserves endpoints, the first segment, selected
+side, forbidden-set avoidance, and finiteness of the intersection with
+(T).  Thus these properties are induction invariants.  It also makes the
+contact set in the current ball a subsingleton and supplies an open-segment
+nonparallel witness for its possible contact.
+
+Suppose that a later center is (q\ne p).  Pairwise disjointness of the
+closed balls implies that the splice at (q) inserts no point into
+(B(p,\rho_p)).  It may delete part of the current arc, including a former
+contact in the (p)-ball, but deletion preserves the subsingleton property.
+If the contact survives, it lies in the interior of the (p)-ball and hence
+away from both cut gates for the (q)-splice.  The retained-list part of the
+one-event construction leaves an elementary neighborhood of that point on
+the same straight segment, so its listed-segment and nonparallel witnesses
+remain valid.  Therefore induction preserves the local contact conclusions
+for all centers already processed.
+
+After the last center, call the resulting arc (P_{\rm cl}).  Its relative
+interior is contained in (Sigma), so every contact with (H) is in the
+union of the event balls by the covering assumption.  It therefore has the
+transverse witness supplied when its containing ball was processed.
+
+It remains to verify the global carrier localization.  Let (z) be a point
+of the final carrier outside every event ball.  At the last splice, the
+one-event outside-ball inclusion says that (z) belonged to the preceding
+carrier.  Since (z) is outside every ball, the same argument applies
+backwards at every earlier splice.  Hence (z\in|P|), and it is still
+outside the union.  This is the asserted final inclusion and completes the
+finite induction.
+\end{proof}

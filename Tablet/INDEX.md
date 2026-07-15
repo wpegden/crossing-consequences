@@ -90,7 +90,12 @@
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixConstruction | lemma | proof | closed | - | Tail-free side-prefix corridor with fixed terminal geometry | EndpointSidePrefixAttachment, EndpointSidePrefixCoreSimplePath, EndpointSidePrefixEventBallSurgery, EndpointSidePrefixTerminalAssembly, FinitePolygonalSet, PolygonalArc, PolygonalSideStrips |
 | EndpointSidePrefixCoreSimplePath | helper | proof | closed | - | The globally simple source-to-predecessor chain | ComplementComponent, FinitePointLineAvoidance, FinitePolygonalPerturbation, FinitePolygonalSetSegmentIntersectionOfEndpointOffLines, FinitePolygonalSetUnionOfFiniteIntersection, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalArcFinitePolygonalSet, PolygonalPathToPolygonalArc, PolygonalSideStrips, StraightSegmentPolygonalArc |
-| EndpointSidePrefixEventBallSurgery | helper | proof | open | - | Contact reduction in endpoint-free clean event balls | FinitePointLineAvoidance, FinitePolygonalSet, PolygonalArc |
+| EndpointSidePrefixEventBallSurgery | helper | proof | closed | - | Contact reduction in endpoint-free clean event balls | EndpointSidePrefixEventContactsFinite, EndpointSidePrefixEventInjectiveCharge, EndpointSidePrefixEventUniqueListedSegment, EndpointSidePrefixFiniteEventSplice |
+| EndpointSidePrefixEventContactsFinite | helper | proof | closed | - | Finiteness of event-ball contacts | Preamble |
+| EndpointSidePrefixEventInjectiveCharge | helper | proof | closed | - | Injective charging from one contact per event | Preamble |
+| EndpointSidePrefixEventUniqueListedSegment | helper | proof | closed | - | Unique listed segment at an unlisted event contact | FinitePolygonalSet |
+| EndpointSidePrefixFiniteEventSplice | helper | proof | open | - | Finite iteration of endpoint-free event splices | EndpointSidePrefixOneEventSplice |
+| EndpointSidePrefixOneEventSplice | helper | proof | open | - | One endpoint-free event-ball splice | FinitePointLineAvoidance, FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixTerminalAssembly | helper | proof | open | - | First-contact truncation and explicit terminal attachment | EndpointSidePrefixAttachment, StraightSegmentPolygonalArc |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
 | EndpointUnitDiskAlternatingVertexList | definition | definition | closed | - | - | Preamble |
@@ -539,4 +544,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 535 nodes | **Closed:** 519 | **Open:** 16
+**Total:** 540 nodes | **Closed:** 523 | **Open:** 17

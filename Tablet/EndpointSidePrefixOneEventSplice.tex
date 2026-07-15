@@ -1,0 +1,87 @@
+\begin{helper}[One endpoint-free event-ball splice]
+Let (Q) be a polygonal arc in an open selected side (Sigma), apart from
+its source, and suppose its relative interior avoids a forbidden set (F)
+which is disjoint from (Sigma).  Let (K) be a finite polygonal set with
+carrier (H), with (K.points\subseteq Z), and assume
+(Sigma\cap Z=\varnothing).  Let (U_0) contain the open first segment
+of (Q).  Let (E) contain both endpoints, the whole first segment, and a
+terminal set (T), and suppose (|Q|\cap T) is finite.
+
+Fix (p), (ho>0), and a listed segment (s\in K.segments), with
+(p\in\operatorname{relint}(s)).  Assume
+(C=\Sigma\cap B(p,\rho)) is convex,
+[
+ B(p,\rho)\cap H=B(p,\rho)\cap s,
+ \qquad \overline B(p,\rho)\cap E=\varnothing.
+]
+Then (Q) can be replaced by a polygonal arc (Q') with the same endpoints,
+the same selected-side and forbidden-set containments, finite intersection
+with (T), and the same first-segment controls.  The set
+(Q'{}^\circ\cap H\cap B(p,\rho)) has at most one point.  Any such point is
+in open elementary segments of (Q') and (s), and the two directions are
+nonparallel.  Moreover
+[
+ |Q'|\setminus B(p,\rho)\subseteq |Q|\setminus B(p,\rho).
+]
+If (Q) misses the ball, one may take (Q'=Q).  Otherwise there are
+distinct first and last traversal gates (q^-,q^+\in
+|Q|\cap\partial B(p,\rho)), and inward points (r^-,r^+\in C), such that
+the three-segment chain
+([q^-,r^-]\cup[r^-,r^+]\cup[r^+,q^+]) is contained in (Q'), and
+(Q') is contained in that chain together with the old carrier outside the
+open ball.
+\end{helper}
+\begin{proof}
+Use the ordered piecewise-affine traversal determined by the vertex list of
+(Q), with its finitely many affine parameter intervals.  If its inverse
+image of (B(p,\rho)) is empty, take (Q'=Q).  Otherwise this inverse image
+is a nonempty open subset of the parameter interval.  Its infimum (a) and
+supremum (b) satisfy (0<a<b<1): the endpoint inequalities follow from
+the disjointness of the closed ball from (E), while (a<b) follows from
+openness and nonemptiness.  Put (q^-=Q(a)) and (q^+=Q(b)).  Continuity
+on the finite affine pieces puts both gates on the sphere.  They are distinct
+because the simple polygonal-arc traversal cannot take the same value at two
+distinct parameters.  By the definitions of (a,b), the retained prefix
+through (q^-) and retained suffix from (q^+) do not meet the open ball.
+Both gates are interior points of the full arc, hence lie in (Sigma).
+
+Let (L) be the supporting line of (s).  Choose disjoint small gate
+neighborhoods in (Sigma).  Their inward parts in the ball are nonempty
+open sets.  If the gates are on the same closed side of (L), choose
+(r^-,r^+) in the corresponding open half-plane.  If they are on opposite
+open sides, choose each inward point on the side of its gate.  If a gate is
+on (L), choose the adjacent inward point on the side required by the other
+gate, or on either side when both gates are on (L).  Convexity of (C)
+keeps the open three-segment chain in (C).  These side choices make the
+chain disjoint from (L) in its relative interior in the same-side case,
+and make it cross (L) exactly once in the opposite-side case.
+
+The admissible choices of (r^-) and (r^+) are open.  Apply
+(\noderef{FinitePointLineAvoidance}\) successively in those open sets,
+avoiding (K.points), the finitely many lines through a gate and a listed
+point, and the finitely many lines that would make two nonconsecutive new
+segments meet or make a new segment overlap a retained elementary segment.
+The side condition remains valid because it was imposed by open
+half-planes.  The resulting chain is simple, meets the supporting line at
+most once, and any meeting is transverse and is not in (K.points).
+
+Subdivide the two old elementary segments containing the gates, delete the
+whole traversal interval from (q^-) to (q^+), and insert the three new
+segments.  The open new chain is in the open ball, whereas the retained
+prefix and suffix avoid that ball; strict convexity of a Euclidean ball also
+puts the open gate-to-inward segments in the ball.  Thus the inserted chain
+meets the retained carrier only at its displayed endpoints.  Directly
+checking the resulting finite vertex list gives nodup vertices, the required
+adjacent intersections, disjoint nonadjacent segments, and avoidance of open
+nonincident segments.  Hence it defines a polygonal arc (Q').
+
+Every new interior point lies in (Sigma), so it avoids (F) and (Z).
+The closed event ball misses the first segment and (T), because both lie in
+(E).  Consequently the splice preserves the first segment, adds no point
+of (T), and leaves (|Q'|\cap T) finite.  Outside the open ball it only
+retains old points, proving the carrier inclusion.  Finally, inside the ball
+the equality with (H) reduces contacts to the one listed segment (s).
+The side-monotone chain meets its supporting line at most once, and a meeting
+is in open, nonparallel elementary segments.  This proves the subsingleton
+and transverse-contact assertions.
+\end{proof}

@@ -1,6 +1,7 @@
-import Tablet.FinitePolygonalSet
-import Tablet.FinitePointLineAvoidance
-import Tablet.PolygonalArc
+import Tablet.EndpointSidePrefixEventContactsFinite
+import Tablet.EndpointSidePrefixEventInjectiveCharge
+import Tablet.EndpointSidePrefixEventUniqueListedSegment
+import Tablet.EndpointSidePrefixFiniteEventSplice
 
 open Classical
 noncomputable section
@@ -140,4 +141,101 @@ lemma EndpointSidePrefixEventBallSurgery
                       (⋃ p ∈ (XA : Set (EuclideanSpace ℝ (Fin 2))),
                         Metric.ball p (eventRadius p)) := by
 -- BODY
-  sorry
+  intro hSideOpen hPCarrier hPInterior hPForbidden hSideForbidden hK
+    _hGateNe hFiniteTerminal hSourceControl hTargetControl hFirst
+    hTerminalControl _hStartH hKpoints hSideRbetaBad hSideH hEvent
+    hEventControl hClosedBalls
+  have hSideBad : SelectedSide ∩ Bad =
+      (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+    ext z
+    constructor
+    · rintro ⟨hzSide, hzBad⟩
+      have hz : z ∈ SelectedSide ∩ (Rbeta ∪ Bad) :=
+        ⟨hzSide, Or.inr hzBad⟩
+      rw [hSideRbetaBad] at hz
+      exact hz.elim
+    · intro hz
+      exact hz.elim
+  have hLocalEvent : ∀ p : EuclideanSpace ℝ (Fin 2),
+      p ∈ XA →
+        0 < eventRadius p ∧
+          Convex ℝ (SelectedSide ∩ Metric.ball p (eventRadius p)) ∧
+          ∃ s : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
+            s ∈ K.segments ∧
+              p ∈ openSegment ℝ s.1 s.2 ∧
+              Metric.ball p (eventRadius p) ∩ H =
+                Metric.ball p (eventRadius p) ∩ segment ℝ s.1 s.2 := by
+    intro p hp
+    rcases hEvent p hp with ⟨hradius, hconvex, s, hsK, hps, hlocal, _⟩
+    exact ⟨hradius, hconvex, s, hsK, hps, hlocal⟩
+  rcases EndpointSidePrefixFiniteEventSplice
+      P predecessor approach SelectedSide H Bad Forbidden StartSector
+      EndpointControl h terminalGate K XA eventRadius hSideOpen hPCarrier
+      hPInterior hPForbidden hSideForbidden hK hFiniteTerminal hSourceControl
+      hTargetControl hFirst hTerminalControl hKpoints hSideBad hSideH
+      hLocalEvent hEventControl hClosedBalls with
+    ⟨Pclean, hPcleanSource, hPcleanTarget, hPcleanCarrier,
+      hPcleanInterior, hPcleanForbidden, hPcleanFiniteTerminal,
+      hPcleanFirst, hAtMostOne, hContactSegment, hOutside⟩
+  let X : Set (EuclideanSpace ℝ (Fin 2)) :=
+    Pclean.relativeInterior ∩ H
+  have hContactCover : X ⊆
+      ⋃ p ∈ (XA : Set (EuclideanSpace ℝ (Fin 2))),
+        Metric.ball p (eventRadius p) := by
+    intro z hz
+    exact hSideH ⟨hPcleanInterior hz.1, hz.2⟩
+  have hContactAtMost : ∀ p, p ∈ XA →
+      (X ∩ Metric.ball p (eventRadius p)).Subsingleton := by
+    intro p hp
+    simpa [X] using hAtMostOne p hp
+  have hXFinite : X.Finite :=
+    EndpointSidePrefixEventContactsFinite X XA eventRadius
+      hContactCover hContactAtMost
+  let xClean : Finset (EuclideanSpace ℝ (Fin 2)) := hXFinite.toFinset
+  have hContactCenter : ∀ z, z ∈ X →
+      ∃ p, p ∈ XA ∧ z ∈ Metric.ball p (eventRadius p) := by
+    intro z hz
+    have hzcover := hContactCover hz
+    simp only [Set.mem_iUnion] at hzcover
+    rcases hzcover with ⟨p, hpXA, hpball⟩
+    exact ⟨p, hpXA, hpball⟩
+  rcases EndpointSidePrefixEventInjectiveCharge X XA eventRadius
+      hContactCenter hContactAtMost with
+    ⟨charge, hCharge, hChargeInjective⟩
+  have hxClean : ∀ z : EuclideanSpace ℝ (Fin 2),
+      z ∈ xClean ↔ z ∈ Pclean.relativeInterior ∧ z ∈ H := by
+    intro z
+    change z ∈ hXFinite.toFinset ↔ _
+    rw [Set.Finite.mem_toFinset]
+    rfl
+  refine
+    ⟨Pclean, xClean, charge, hPcleanSource, hPcleanTarget,
+      hPcleanCarrier, hPcleanInterior, hPcleanForbidden,
+      hPcleanFiniteTerminal, ?_, Pclean.simple_vertices,
+      Pclean.segment_intersections, Pclean.vertices_avoid_nonincident_interiors,
+      hxClean, ?_, ?_, ?_, hOutside⟩
+  · rcases hPcleanFirst with ⟨hfirst, hcarrier, hopen, _⟩
+    exact ⟨hfirst, hcarrier, hopen⟩
+  · intro z hz
+    have hzX : z ∈ X := (hxClean z).mp hz
+    exact hCharge z hzX
+  · intro z w hz hw heq
+    exact hChargeInjective z w ((hxClean z).mp hz) ((hxClean w).mp hw) heq
+  · intro z hz
+    have hzX : z ∈ X := (hxClean z).mp hz
+    have hzSide : z ∈ SelectedSide := hPcleanInterior hzX.1
+    have hzNotBad : z ∉ Bad := by
+      intro hzBad
+      have hzEmpty : z ∈ SelectedSide ∩ Bad := ⟨hzSide, hzBad⟩
+      rw [hSideBad] at hzEmpty
+      exact hzEmpty.elim
+    have hzNotPoints :
+        z ∉ (K.points : Set (EuclideanSpace ℝ (Fin 2))) := by
+      intro hzPoints
+      exact hzNotBad (hKpoints hzPoints)
+    rcases hContactSegment z hzX.1 hzX.2 with
+      ⟨j, hj, hzPclean, s, hsK, hzs, hsDirection⟩
+    refine ⟨hzNotBad, hzNotPoints, j, hj, hzPclean, ?_⟩
+    exact EndpointSidePrefixEventUniqueListedSegment K z
+      (Pclean.vertices[j + 1] - Pclean.vertices[j]) hzNotPoints
+      ⟨s, hsK, hzs, hsDirection⟩

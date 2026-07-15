@@ -92,7 +92,12 @@
 | EndpointSidePrefixAttachment | definition | - | closed |
 | EndpointSidePrefixConstruction | proof | Tail-free side-prefix corridor with fixed terminal geometry | closed |
 | EndpointSidePrefixCoreSimplePath | proof | The globally simple source-to-predecessor chain | closed |
-| EndpointSidePrefixEventBallSurgery | proof | Contact reduction in endpoint-free clean event balls | open |
+| EndpointSidePrefixEventBallSurgery | proof | Contact reduction in endpoint-free clean event balls | closed |
+| EndpointSidePrefixEventContactsFinite | proof | Finiteness of event-ball contacts | closed |
+| EndpointSidePrefixEventInjectiveCharge | proof | Injective charging from one contact per event | closed |
+| EndpointSidePrefixEventUniqueListedSegment | proof | Unique listed segment at an unlisted event contact | closed |
+| EndpointSidePrefixFiniteEventSplice | proof | Finite iteration of endpoint-free event splices | open |
+| EndpointSidePrefixOneEventSplice | proof | One endpoint-free event-ball splice | open |
 | EndpointSidePrefixTerminalAssembly | proof | First-contact truncation and explicit terminal attachment | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |
@@ -540,4 +545,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 519/535 closed
+**Summary:** 523/540 closed
