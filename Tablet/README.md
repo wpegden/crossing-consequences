@@ -92,8 +92,8 @@
 | EndpointSidePrefixAttachment | definition | - | closed |
 | EndpointSidePrefixConstruction | proof | Tail-free side-prefix corridor with fixed terminal geometry | closed |
 | EndpointSidePrefixCoreSimplePath | proof | The globally simple source-to-predecessor chain | open |
-| EndpointSidePrefixEventBallSurgery | proof | Full-interval surgery in the clean event balls | open |
-| EndpointSidePrefixTerminalAssembly | proof | First-contact truncation and terminal attachment | open |
+| EndpointSidePrefixEventBallSurgery | proof | Contact reduction in the original clean event balls | open |
+| EndpointSidePrefixTerminalAssembly | proof | First-contact truncation and explicit terminal attachment | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |
 | EndpointUnitDiskAlternatingVertexListArc | proof | Alternating vertex list gives a polygonal arc | closed |

@@ -1,121 +1,158 @@
-\begin{helper}[Full-interval surgery in the clean event balls]
-Let \(P\) be a simple polygonal arc in an open selected set \(\Sigma\), let
-\(K\) be a finite polygonal presentation of \(H\), and let the finite set
-\(X_A\) index pairwise disjoint clean event balls.  Suppose every meeting of
-\(\Sigma\) with \(H\) occurs in their union.  Assume \(\Sigma\) is open,
+\begin{helper}[Contact reduction in the original clean event balls]
+Let \(P\) be a polygonal arc, let \(\Sigma,H,R_\beta,Z,F,T,U_0\)
+be subsets of the plane, let \(K\) be a finite polygonal set, let \(X_A\)
+be finite, and let \(\rho_p\) be a real number for every point \(p\).  Assume
+that \(\Sigma\) is open and
 \[
  |P|\subseteq\Sigma\cup\{s(P)\},\qquad P^\circ\subseteq\Sigma,
+ \qquad P^\circ\cap F=\Sigma\cap F=\varnothing.
 \]
-and assume both \(P^\circ\) and \(\Sigma\) are disjoint from the fixed
-forbidden set.  In the ball indexed by \(p\),
-\(H\) is one listed segment of \(K\), the ball misses \(R_\beta\), and the
-slice of \(\Sigma\) is convex.  Suppose also that the relative interior of
-\(P\) avoids a fixed forbidden set, that its intersection with a fixed
-terminal chain is finite, and that its first elementary segment lies in the
-specified initial sector.  Assume every event center is different from both
-endpoints of \(P\) and is off that protected first segment.  Assume the
-listed points of \(K\) lie in the bad set and
-\(\Sigma\cap(R_\beta\cup Bad)=\varnothing\).
-
-Then one can replace finitely many complete ball intervals and obtain a
-polygonal arc \(P_{\rm cl}\) with the same endpoints, the same forbidden-set
-avoidance, the same initial-sector condition, and finite intersection with
-the terminal chain.  More precisely, there is a finite active subset of
-\(X_A\), a smaller positive radius \(r_p<\rho_p\), boundary gates
-\(e_p,f_p\in\partial B(p,r_p)\), a connector \(L_p\), and a retained set
-\(R_p\) for every active event such that
+Assume \(K.carrier=H\), that \(|P|\cap T\) is finite, and that the first
+elementary segment of \(P\) has carrier in \(U_0\cup\{s(P)\}\) and open
+part in \(U_0\).  Also assume
 \[
- |P_{\rm cl}|=R_p\cup|L_p|,\qquad R_p\cap B(p,r_p)=\varnothing,
- \qquad L_p^\circ\subseteq\Sigma\cap B(p,r_p),
+ U_0\cap H=\varnothing,\qquad K.points\subseteq Z,
+ \qquad \Sigma\cap(R_\beta\cup Z)=\varnothing,
 \]
 and
 \[
- |L_p|\cap R_p=\{e_p,f_p\}.
+ \Sigma\cap H\subseteq
+   \bigcup_{p\in X_A}B(p,\rho_p).
 \]
-The gates are distinct points of \(\partial B(p,r_p)\), the connector starts
-at \(e_p\) and ends at \(f_p\), and
+For every \(p\in X_A\), assume \(\rho_p>0\), the slice
+\(\Sigma\cap B(p,\rho_p)\) is convex, and there is a listed segment
+\(s_p\in K.segments\) such that
 \[
- P_{\rm cl}^\circ\cap H\cap B(p,r_p)
+ p\in\operatorname{relint}(s_p),\qquad
+ B(p,\rho_p)\cap H=B(p,\rho_p)\cap s_p,
+ \qquad B(p,\rho_p)\cap R_\beta=\varnothing.
 \]
-contains at most one point.  The new carrier outside all active open balls
-is contained in the corresponding part of the old carrier.
-Thus no uncut path tail remains inside an event ball.  Outside the union of
-the smaller active balls, every retained point of the new carrier belongs to
-the old carrier; excursions between the first and last visits may have been
-deleted.
+Assume finally that the closed balls
+\(\overline B(p,\rho_p)\), \(p\in X_A\), are pairwise disjoint.
 
-The new vertex list is globally simple: it is nodup, adjacent elementary
-segments meet exactly at their common endpoint, nonadjacent elementary
-segments are disjoint, and no vertex lies in a nonincident open elementary
-segment.  Let \(X_{\rm cl}=P_{\rm cl}^\circ\cap H\).  This set is finite.
-Each active ball contains at most one point of \(X_{\rm cl}\); every such
-point lies in an open elementary segment of \(P_{\rm cl}\) and in a unique
-open listed segment of \(K\), with nonparallel directions.  Charging it to
-the center of its ball gives an injective map \(X_{\rm cl}\to X_A\).
+Then there are a polygonal arc \(P_{\rm cl}\), a finite set
+\(X_{\rm cl}\), and a map \(\chi:X_{\rm cl}\to X_A\) with the following
+properties.  The new arc has the same source and target as \(P\),
+\[
+ |P_{\rm cl}|\subseteq\Sigma\cup\{s(P_{\rm cl})\},\qquad
+ P_{\rm cl}^\circ\subseteq\Sigma,
+ \qquad P_{\rm cl}^\circ\cap F=\varnothing,
+\]
+its intersection with \(T\) is finite, and its first elementary segment has
+the same \(U_0\)-containment as above.  Its vertex list is nodup, adjacent
+elementary segments meet exactly at their common endpoint, nonadjacent
+elementary segments are disjoint, and no vertex belongs to an open
+nonincident elementary segment.  Moreover
+\[
+ X_{\rm cl}=P_{\rm cl}^\circ\cap H.
+\]
+For each \(z\in X_{\rm cl}\), the point \(\chi(z)\) lies in \(X_A\),
+\[
+ z\in B(\chi(z),\rho_{\chi(z)}),
+\]
+and \(\chi\) is injective.  The point \(z\) lies outside \(Z\) and outside
+the listed point set of \(K\); it lies in an open elementary segment of
+\(P_{\rm cl}\) and in a unique open listed segment of \(K\), and the two
+segment directions are nonparallel.  Finally no new carrier point is added
+outside the original event balls:
+\[
+ |P_{\rm cl}|\setminus
+   \bigcup_{p\in X_A}B(p,\rho_p)
+ \subseteq
+ |P|\setminus
+   \bigcup_{p\in X_A}B(p,\rho_p).
+\]
+No smaller radii or boundary-gate data are asserted.  In particular, the
+original event balls are allowed to contain either endpoint of \(P\), while
+the displayed initial-sector conclusion is preserved.
 \end{helper}
 \begin{proof}
-First shrink every event radius.  Since \(X_A\) is finite and each center is
-different from the two endpoints and from the compact first elementary
-segment, choose \(0<r_p<\rho_p\) so that the new closed balls are still
-pairwise disjoint, miss both endpoints and the protected initial subsegment,
-and introduce no new terminal-chain intersection.  The local \(H\)-model and
-\(R_\beta\)-avoidance persist under shrinking.  Moreover
-\(\Sigma\cap B(p,r_p)\) is convex: it is the intersection of the convex set
-\(\Sigma\cap B(p,\rho_p)\) with the smaller convex ball.
+Write \(D_p=B(p,\rho_p)\).  First subdivide \(P\) at its finitely many
+intersections with the boundary circles of the \(D_p\), and perturb the free
+subdivision vertices within \(\Sigma\) by
+\(\noderef{FinitePointLineAvoidance}\).
+The source, target, and the first elementary segment are held fixed.  This is
+legitimate even when an endpoint belongs to an event ball: the fixed first
+segment is disjoint from \(H\) by \(U_0\cap H=\varnothing\), and all remaining
+vertices being moved lie in the open set \(\Sigma\).  At each choice avoid the
+listed points and supporting lines of \(K\), the already chosen vertices and
+segments, and the finitely many segments of \(T\).  After subdivision, all
+contacts with \(H\) and \(T\) are isolated, no free vertex is on \(H\), and a
+new segment which meets a listed \(K\)-segment does so in the open parts with
+nonparallel directions.  The perturbation is made only in the original
+event balls, so it adds no carrier point outside their union.
 
-Subdivide \(P\) at every intersection with every boundary circle.  A line
-segment meets a circle in at most two points unless it lies in the circle;
-the latter is impossible for a nondegenerate straight segment.  Hence only
-finitely many subdivision points are introduced.  For an active ball, take
-\(e_p\) at the first boundary hit and \(f_p\) at the last boundary hit along
-the oriented arc, and delete the entire open interval between them.  The
-retained prefix and suffix are outside the open ball by the definitions of
-first entry and last exit.  This is the essential full-interval cut: keeping
-only points just after entry and just before exit would leave earlier or
-later path tails in the ball and would not prove simplicity.
+Fix \(p\in X_A\).  The contacts of the perturbed arc with \(H\cap D_p\) are
+finite and, by the local model, all lie on the single straight segment
+\(s_p\cap D_p\).  If there are zero or one, make no contact-reduction surgery.
+If there are at least two, orient the arc.  When neither endpoint lies in
+\(D_p\), take the first entry gate before the first visit to \(D_p\) and the
+last exit gate after the last visit.  Delete the entire intervening oriented
+subarc, including every excursion which leaves and later re-enters \(D_p\).
+The retained prefix and suffix are then disjoint from the open ball.
 
-Join \(e_p\) to \(f_p\) inside the convex open slice.  The ball contains only
-one old \(H\)-segment.  If the gates lie in the same open half-plane bounded
-by its supporting line, use a two-segment connector with its bend in that
-half-plane, avoiding the old segment.  If they lie on opposite sides, choose
-a bend generically on the side of \(e_p\); the first connector segment stays
-on that side and the second crosses the supporting line exactly once.  Move
-the bend off the finite set consisting of listed points of \(K\), existing
-vertices, terminal-chain supporting lines, and the finitely many other
-forbidden supporting lines.  The resulting contact, when it lies on the old
-listed segment, is in the open part of both participating segments and their
-directions are nonparallel.
+If an endpoint lies in \(D_p\), use the analogous one-sided cut.  At the
+source, retain the protected first segment and take the first movable gate
+after that segment but before the first \(H\)-contact; at the target, take the
+last movable gate after the last \(H\)-contact.  The endpoint tail retained in
+the ball is a finite simple polygonal slit with one end at the gate and the
+other end either outside the open slice or at the original endpoint.  To see
+that this slit creates no missing access hypothesis, start with the straight
+segment between two proposed interior gate-neighborhood points and put it in
+general position with the finitely many slit segments.  Around each isolated
+intersection choose a disk meeting only the participating slit segment.
+Replace the portion of the proposed segment in that disk by a two-segment
+detour on the side leading around the free end of the slit.  Process the slit
+segments from its gate toward its endpoint.  Each replacement removes the
+last remaining intersection with that slit and creates none with an already
+processed segment; a sufficiently small disk also misses every other retained
+piece.  The finite induction ends with a polygonal route in the convex slice
+which avoids the retained tail except at its prescribed gate.  For two
+endpoint tails, perform the same induction first for one and then for the
+other; the tails are disjoint by simplicity of the original arc.
 
-The connector relative interior is in the open ball, whereas the retained
-set is outside it.  The boundary circle meets the connector only at its two
-gates after the same generic choice.  Consequently their intersection is
-exactly \(\{e_p,f_p\}\).  This proves the asserted local carrier decomposition
-and rules out every connector contact with an unchanged path tail.  Distinct
-surgeries occur in disjoint closed balls, so their connectors cannot meet one
-another and a connector cannot affect the decomposition at another event.
+Thus in every endpoint case the two gates are joined in
+\((D_p\cap\Sigma)\) minus the retained endpoint tails.  Replace the deleted
+interval by a simple polygonal connector along this route.  Apply
+\(\noderef{FinitePointLineAvoidance}\) to its free vertices, keeping its two
+gates fixed.  Since
+\(H\cap D_p\) is the one
+straight branch \(s_p\cap D_p\), erase successive pairs of crossings of this
+branch along the connector.  The resulting connector meets the branch zero
+or one time, according to which of its two sides contain the gates.  It avoids
+the retained prefix and suffix, has no self-intersection, meets \(T\) only
+finitely, and any remaining \(H\)-contact is transverse and lies in the open
+part of a connector segment.  This construction uses the original slice
+\(D_p\cap\Sigma\); it requires neither a smaller concentric ball nor two
+boundary gates.  In particular an endpoint contained in \(D_p\) remains in
+the retained part and the protected first segment is unchanged.
 
-Subdivide the resulting finite chain at its gates and at its possible
-contacts with \(H\).  The old retained pieces inherit simplicity from \(P\);
-the preceding local argument gives simplicity across each new connector;
-and disjointness of the closed balls gives it across different connectors.
-Thus the full list satisfies all three fields of
-\(\noderef{PolygonalArc}\), and it defines \(P_{\rm cl}\).  The protected
-first subsegment is unchanged.  Outside the active balls, any new retained
-point is an old point; portions lying on an excursion between the first and
-last visit may have been removed by the full-interval cut.  The forbidden-set
-and terminal-chain conclusions follow respectively from containment of every
-connector in \(\Sigma\) and the generic avoidance of terminal-chain
-supporting lines.
+Perform these surgeries successively for the finitely many \(p\in X_A\).
+The closed balls are pairwise disjoint, so a connector inserted for one event
+cannot meet a connector or retained portion altered at another event.  After
+subdivision at all gates and remaining contacts, the resulting vertex list is
+nodup; consecutive segments meet at their common gate, nonconsecutive
+segments are disjoint, and no vertex lies in a nonincident open segment.
+These are precisely the simplicity fields of \(\noderef{PolygonalArc}\), and
+therefore the list defines \(P_{\rm cl}\).  Every inserted relative interior
+is contained in \(\Sigma\), so forbidden-set avoidance is preserved.  The
+generic choices also preserve finite intersection with \(T\).  The fixed
+first segment gives the asserted initial-sector conclusion.  Deleting an
+excursion may remove old points outside the event balls, but every point that
+is added lies in an original event ball, which proves the displayed carrier
+localization.
 
-Every point of \(P_{\rm cl}^\circ\cap H\) lies in an active ball because all
-selected-side meetings with \(H\) are covered by the event balls and the
-inactive balls contain no such meeting.  The connector construction gives at
-most one such point per active ball.  Inside that ball the local model says
-that \(H\) is the one listed \(K\)-segment.  A second listed segment through
-the contact would, by the listed-segment intersection property in
-\(\noderef{FinitePolygonalSet}\), force the contact to be a listed point;
-the generic bend choice and the hypothesis \(K.points\subseteq Bad\) exclude
-this.  Hence the listed segment is unique.  Charge a contact to its event
-center.  Pairwise disjoint balls make equal charges imply equal contacts, so
-the charge is injective and takes values in \(X_A\), as required.
+Let \(X_{\rm cl}=P_{\rm cl}^\circ\cap H\).  It is finite by the finite
+subdivision and local surgeries.  The coverage hypothesis places each of its
+points in an event ball.  Pairwise disjointness makes that event center unique;
+define \(\chi(z)\) to be this center.  Each event surgery left at most one
+contact, so equal centers force equal contacts and \(\chi\) is injective.
+Because \(\Sigma\cap Z=\varnothing\), a contact lies outside \(Z\), and hence
+outside \(K.points\subseteq Z\).  The construction already gives an open
+elementary segment of \(P_{\rm cl}\) and the local model gives the listed
+segment \(s_{\chi(z)}\).  If another listed segment of \(K\) contained \(z\)
+in its open part, the finite-polygonal-set intersection axiom in
+\(\noderef{FinitePolygonalSet}\) would put \(z\) in \(K.points\), a
+contradiction.  Thus the listed segment is unique, and the generic avoidance
+step gives nonparallel directions.  This proves every asserted property.
 \end{proof}

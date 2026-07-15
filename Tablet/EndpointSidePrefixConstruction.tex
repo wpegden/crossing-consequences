@@ -183,22 +183,24 @@ balls: \(P_0^\circ\subseteq\Sigma\) and the hypothesis
  \Sigma\cap H\subseteq\bigcup_{p\in X_A}B(p,\rho_p)
 \]
 applies.  The event centers are in
-\(|A|\setminus\{s(A),t(A)\}\), whereas the target of \(P_0\) and its
-protected first segment lie in the \(H\)-free terminal and initial regions.
-Thus the centers avoid both endpoints and the protected first segment.
-Apply \(\noderef{EndpointSidePrefixEventBallSurgery}\).  It returns a simple
-polygonal arc \(P_{\rm cl}\) with the same endpoints and initial piece.  At
-each active event it cuts from the first boundary hit through the last
-boundary hit, so the retained part is outside the open ball and the new
-connector meets it only at the two gates.  Thus no old path tail remains
-inside a surgery ball.  Its finite contact set
+\(|A|\setminus\{s(A),t(A)\}\), and the protected first segment lies in the
+\(H\)-free initial sector.  Apply
+\(\noderef{EndpointSidePrefixEventBallSurgery}\) directly to the original
+controlled event balls.  That helper does not shrink a ball after the path
+has been chosen.  It preserves the protected first segment and handles an
+event ball containing either endpoint by retaining the corresponding
+one-sided endpoint tail.  It deletes the complete interval between the
+relevant first and last visits and inserts its contact-reduced connector in
+the original convex slice.  It returns a simple polygonal arc
+\(P_{\rm cl}\) with the same endpoints and initial piece.  Its finite contact set
 \[
  X_{\rm cl}=P_{\rm cl}^\circ\cap H
 \]
 has an injective charge to \(X_A\), and every contact has the required open
 elementary-segment, unique listed-\(K\)-segment, and nonparallel-direction
-certificates.  The surgery output also preserves finite intersection with
-\(T\) and all reserved-set avoidance.
+certificates.  No new carrier point occurs outside the original event balls.
+The surgery output also preserves finite intersection with \(T\) and all
+reserved-set avoidance.
 
 The hypotheses of
 \(\noderef{EndpointSidePrefixTerminalAssembly}\) now hold for

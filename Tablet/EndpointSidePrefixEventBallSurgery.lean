@@ -1,4 +1,5 @@
 import Tablet.FinitePolygonalSet
+import Tablet.FinitePointLineAvoidance
 import Tablet.PolygonalArc
 
 open Classical
@@ -26,11 +27,8 @@ lemma EndpointSidePrefixEventBallSurgery
             segment ℝ P.vertices[0] P.vertices[1] ⊆
                 StartSector ∪ ({P.source} : Set (EuclideanSpace ℝ (Fin 2))) ∧
               openSegment ℝ P.vertices[0] P.vertices[1] ⊆ StartSector) →
-          (∀ p : EuclideanSpace ℝ (Fin 2),
-            p ∈ XA →
-              p ≠ P.source ∧ p ≠ P.target ∧
-                ∀ hfirst : 0 + 1 < P.vertices.length,
-                  p ∉ segment ℝ P.vertices[0] P.vertices[1]) →
+          StartSector ∩ H =
+            (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
           (K.points : Set (EuclideanSpace ℝ (Fin 2))) ⊆ Bad →
             SelectedSide ∩ (Rbeta ∪ Bad) =
               (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
@@ -38,9 +36,6 @@ lemma EndpointSidePrefixEventBallSurgery
                 ⋃ p ∈ (XA : Set (EuclideanSpace ℝ (Fin 2))),
                   Metric.ball p (eventRadius p) →
                 (∀ p : EuclideanSpace ℝ (Fin 2),
-                  p ∈ XA →
-                    p ∉ (K.points : Set (EuclideanSpace ℝ (Fin 2)))) →
-                  (∀ p : EuclideanSpace ℝ (Fin 2),
                     p ∈ XA →
                       0 < eventRadius p ∧
                         Convex ℝ
@@ -61,13 +56,9 @@ lemma EndpointSidePrefixEventBallSurgery
                           (Metric.closedBall p (eventRadius p))
                           (Metric.closedBall q (eventRadius q))) →
       ∃ (Pclean : PolygonalArc)
-          (xClean active : Finset (EuclideanSpace ℝ (Fin 2)))
-          (charge entryGate exitGate :
-            EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
-          (surgeryRadius : EuclideanSpace ℝ (Fin 2) → ℝ)
-          (connector : EuclideanSpace ℝ (Fin 2) → PolygonalArc)
-          (retained : EuclideanSpace ℝ (Fin 2) →
-            Set (EuclideanSpace ℝ (Fin 2))),
+          (xClean : Finset (EuclideanSpace ℝ (Fin 2)))
+          (charge :
+            EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)),
         Pclean.source = P.source ∧
           Pclean.target = P.target ∧
             Pclean.carrier ⊆
@@ -102,8 +93,8 @@ lemma EndpointSidePrefixEventBallSurgery
                     z ∈ xClean ↔ z ∈ Pclean.relativeInterior ∧ z ∈ H) ∧
                   (∀ z : EuclideanSpace ℝ (Fin 2),
                     z ∈ xClean →
-                      charge z ∈ active ∧ charge z ∈ XA ∧
-                        z ∈ Metric.ball (charge z) (surgeryRadius (charge z))) ∧
+                      charge z ∈ XA ∧
+                        z ∈ Metric.ball (charge z) (eventRadius (charge z))) ∧
                   (∀ z w : EuclideanSpace ℝ (Fin 2),
                     z ∈ xClean → w ∈ xClean →
                       charge z = charge w → z = w) ∧
@@ -124,35 +115,11 @@ lemma EndpointSidePrefixEventBallSurgery
                                         s.2 - s.1 =
                                           c • (Pclean.vertices[j + 1] -
                                             Pclean.vertices[j])) ∧
-                  (∀ p : EuclideanSpace ℝ (Fin 2),
-                    p ∈ active →
-                      p ∈ XA ∧
-                        0 < surgeryRadius p ∧
-                          surgeryRadius p < eventRadius p ∧
-                            entryGate p ∈ Metric.sphere p (surgeryRadius p) ∧
-                              exitGate p ∈ Metric.sphere p (surgeryRadius p) ∧
-                                entryGate p ≠ exitGate p ∧
-                                  (connector p).source = entryGate p ∧
-                                    (connector p).target = exitGate p ∧
-                                      (connector p).relativeInterior ⊆
-                                        SelectedSide ∩
-                                          Metric.ball p (surgeryRadius p) ∧
-                                      Pclean.carrier =
-                                        retained p ∪ (connector p).carrier ∧
-                                        retained p ∩
-                                            Metric.ball p (surgeryRadius p) =
-                                          (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
-                                          (connector p).carrier ∩ retained p =
-                                            ({entryGate p, exitGate p} :
-                                              Set (EuclideanSpace ℝ (Fin 2))) ∧
-                                            Set.Subsingleton
-                                              (Pclean.relativeInterior ∩ H ∩
-                                                Metric.ball p (surgeryRadius p))) ∧
                   Pclean.carrier \
-                      (⋃ p ∈ (active : Set (EuclideanSpace ℝ (Fin 2))),
-                        Metric.ball p (surgeryRadius p)) ⊆
+                      (⋃ p ∈ (XA : Set (EuclideanSpace ℝ (Fin 2))),
+                        Metric.ball p (eventRadius p)) ⊆
                     P.carrier \
-                      (⋃ p ∈ (active : Set (EuclideanSpace ℝ (Fin 2))),
-                        Metric.ball p (surgeryRadius p)) := by
+                      (⋃ p ∈ (XA : Set (EuclideanSpace ℝ (Fin 2))),
+                        Metric.ball p (eventRadius p)) := by
 -- BODY
   sorry

@@ -481,61 +481,35 @@ lemma EndpointSidePrefixConstruction
       exact Option.some.inj hhead
     rw [← hsource]
     exact left_mem_segment ℝ (Γ.vertices[0]'hzero) (Γ.vertices[1]'hseg)
-  have hEventCentersProtected :
-      ∀ p : EuclideanSpace ℝ (Fin 2), p ∈ XA →
-        p ≠ P0.source ∧ p ≠ P0.target ∧
-          ∀ hfirst : 0 + 1 < P0.vertices.length,
-            p ∉ segment ℝ P0.vertices[0] P0.vertices[1] := by
-    intro p hp
-    have hpData := (hXA p).1 hp
-    have hpH : p ∈ H := hpData.2
-    have hpNotSource : p ≠ Aarc.source := by
-      intro hps
-      exact hpData.1.2 (by simp [hps])
-    have hpNotTarget : p ≠ predecessor.source := by
-      intro hpt
-      have hPredSourceVin : predecessor.source ∈ Vin :=
-        (hPredecessorSubset (arcSourceMemCarrier predecessor)).2
-      have hpVin : p ∈ Vin := by simpa [hpt] using hPredSourceVin
-      have hpOld : p ∈
+  have hStartH : StartSector ∩ H =
+      (∅ : Set (EuclideanSpace ℝ (Fin 2))) := by
+    ext x
+    constructor
+    · rintro ⟨hxStart, hxH⟩
+      have hxOld : x ∈
           Aarc.carrier ∪ Barc.carrier ∪ BplusArc.carrier ∪
             Rbeta ∪ H ∪ Bad := by
-        simp [hpH]
-      have : p ∈ Vin ∩
-          ((Aarc.carrier ∪ Barc.carrier ∪ BplusArc.carrier ∪
-            Rbeta ∪ H) ∪ Bad) := ⟨hpVin, by simpa using hpOld⟩
-      rw [hVinAvoid] at this
-      exact this
-    refine ⟨by simpa [hP0Source] using hpNotSource,
-      by simpa [hP0Target] using hpNotTarget, ?_⟩
-    intro hfirst hpSegment
-    have hpFirst := hP0FirstCarrier hpSegment
-    rcases hpFirst with hpStart | hpSource
-    · have hpOld : p ∈
-          Aarc.carrier ∪ Barc.carrier ∪ BplusArc.carrier ∪
-            Rbeta ∪ H ∪ Bad := by
-        simp [hpH]
-      have : p ∈ StartSector ∩
+        simp [hxH]
+      have hx : x ∈ StartSector ∩
           (Aarc.carrier ∪ Barc.carrier ∪ BplusArc.carrier ∪
-            Rbeta ∪ H ∪ Bad) := ⟨hpStart, hpOld⟩
-      rw [hStartAvoid] at this
-      exact this
-    · exact hpNotSource (by simpa [hP0Source] using hpSource)
+            Rbeta ∪ H ∪ Bad) := ⟨hxStart, hxOld⟩
+      rw [hStartAvoid] at hx
+      exact hx
+    · intro hx
+      exact hx.elim
   rcases EndpointSidePrefixEventBallSurgery
       P0 SelectedSide H Rbeta Bad Forbidden TerminalChain StartSector
       K XA eventRadius hSideOpen (by simpa [hP0Source] using hP0Carrier)
       hP0Interior hP0Forbidden hSideForbidden hK
       (by simpa [TerminalChain] using hP0FiniteTerminal)
       ⟨hP0FirstBound, by simpa [hP0Source] using hP0FirstCarrier,
-        hP0FirstOpen⟩ hEventCentersProtected
-      hKpoints hSideRbetaBad hSideH (fun p hp => (hCleanEvent p hp).1)
+        hP0FirstOpen⟩ hStartH hKpoints hSideRbetaBad hSideH
       hEventBall hClosedBalls with
-    ⟨Pclean, xClean, active, charge, entryGate, exitGate, surgeryRadius,
-      connector, retained, hPcleanSource, hPcleanTarget, hPcleanCarrier,
+    ⟨Pclean, xClean, charge, hPcleanSource, hPcleanTarget, hPcleanCarrier,
       hPcleanInterior, hPcleanForbidden, hPcleanFiniteTerminal,
       hPcleanFirst, hPcleanNodup, hPcleanSegments, hPcleanVerticesAvoid,
-      hxClean, hChargeMem, hChargeInjective, hxCleanLocal, hLocalSurgery,
-      hOutsideSurgery⟩
+      hxClean, hChargeMem, hChargeInjective, hxCleanLocal,
+      hOutsideEventBalls⟩
   have hPcleanOldAvoid :
       Pclean.relativeInterior ∩
           (Aarc.carrier ∪ Barc.carrier ∪ BplusArc.carrier ∪
@@ -573,7 +547,7 @@ lemma EndpointSidePrefixConstruction
   · simpa [hPcleanSource, hP0Source] using hPcleanFirst
   · exact hxClean
   · intro z hz
-    exact (hChargeMem z hz).2.1
+    exact (hChargeMem z hz).1
   · exact hChargeInjective
   · exact hxCleanLocal
   · exact hPredecessorSubset
