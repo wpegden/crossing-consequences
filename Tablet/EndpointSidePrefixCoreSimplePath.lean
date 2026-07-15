@@ -1,5 +1,6 @@
 import Tablet.PolygonalArc
 import Tablet.PolygonalSideStrips
+import Tablet.FinitePointLineAvoidance
 
 open Classical
 noncomputable section

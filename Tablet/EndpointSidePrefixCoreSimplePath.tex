@@ -24,32 +24,70 @@ segment has carrier in \(U_0\cup\{s(A)\}\) and open part in \(U_0\).
 \begin{proof}
 By \(\noderef{PolygonalSideStrips}\), the selected set \(\Sigma\) is open
 and connected.  The source of \(C_{\rm prev}\) lies in its carrier and hence
-in \(\Sigma\).  Choose \(a_0\in U_0\).  Convexity and
-\(s(A)\in\overline{U_0}\) imply
+in \(\Sigma\).  List all elementary segments of
+\(C_{\rm prev},P_{\rm in}\), and \([h,g]\); call their finitely many
+supporting lines \(L_1,\ldots,L_m\).  Since \(U_0\) is a nonempty open set,
+\(\noderef{FinitePointLineAvoidance}\) supplies a point
+\(a_0\in U_0\) outside every \(L_i\) and distinct from \(s(A)\).  Convexity
+and \(s(A)\in\overline{U_0}\) imply
 \([s(A),a_0]\subseteq U_0\cup\{s(A)\}\) and
 \((s(A),a_0)\subseteq U_0\).
+In particular, the fixed initial segment is not contained in any \(L_i\):
+even if its source lies on \(L_i\), its other endpoint does not.
 
-We next construct one finite polygonal chain from \(a_0\) to
-\(s(C_{\rm prev})\) in \(\Sigma\).  Let \(Y\) be the points of \(\Sigma\)
-reachable from \(a_0\) by such a chain.  If \(y\in Y\), an open ball about
-\(y\) contained in \(\Sigma\) shows that all sufficiently close points are
-also in \(Y\).  The same argument shows that \(\Sigma\setminus Y\) is open
-relative to \(\Sigma\): a short segment from an unreachable point to a
-reachable one would append to a chain and make the former reachable.
-Thus \(Y\) is a nonempty relatively clopen subset of the connected set
-\(\Sigma\), so \(Y=\Sigma\).
+Put \(b=s(C_{\rm prev})\).  Choose an open ball
+\(B(b,\delta)\subseteq\Sigma\).  Again by
+\(\noderef{FinitePointLineAvoidance}\), choose a point
+\(b_0\in B(b,\delta)\) which is distinct from \(b\) and \(a_0\), lies on
+none of the lines \(L_i\), and, whenever the two defining points are distinct,
+lies on neither the line through \(b,s(A)\) nor the line through \(b,a_0\).
+After decreasing \(\delta\) if necessary, the whole segment \([b_0,b]\)
+lies in \(\Sigma\).  Thus this fixed final segment has only isolated
+intersections with every terminal elementary segment; it cannot overlap one,
+because \(b_0\notin L_i\).
+
+We next construct one finite polygonal chain from \(a_0\) to \(b_0\) in
+\(\Sigma\).  Let \(Y\) be the points of \(\Sigma\) reachable from \(a_0\)
+by such a chain.  If \(y\in Y\), an open ball about \(y\) contained in
+\(\Sigma\) shows that all sufficiently close points are also in \(Y\).
+Conversely, if \(y\notin Y\), a ball about \(y\) contained in \(\Sigma\)
+cannot contain a point of \(Y\), since the segment from that point to \(y\)
+would append to a chain.  Hence both \(Y\) and its relative complement are
+open in the connected set \(\Sigma\).  Since \(a_0\in Y\), we have
+\(Y=\Sigma\), and in particular \(b_0\in Y\).  Append \([b_0,b]\) to the
+resulting chain.
 
 Crucially, prepend \([s(A),a_0]\) to this chain before simplifying it.  Move
 the finitely many free internal vertices by sufficiently small amounts inside
-\(\Sigma\).  At each move avoid the finitely many existing vertices, the
-supporting lines through two existing vertices, the elementary segments of
-\(C_{\rm prev},P_{\rm in},[h,g]\), and the finitely many supporting lines
-which would create an overlap with one of those segments.  Induction over the
-finite vertex list gives a chain for which all intersections of distinct
-elementary segments, and all intersections with the three fixed terminal
-pieces, are isolated.  This perturbation does not move \(s(A)\), \(a_0\), or
-the final endpoint, and it leaves the first segment inside
-\(U_0\cup\{s(A)\}\).
+\(\Sigma\), holding \(s(A),a_0,b_0,b\) fixed.  For each movable elementary
+segment (thus excluding the protected initial segment) choose in advance a
+positive tolerance: compactness of that segment inside the open set
+\(\Sigma\) gives a tolerance for which moving its
+endpoints by less than that amount keeps the moved segment in \(\Sigma\).
+At a free-vertex move, apply \(\noderef{FinitePointLineAvoidance}\) inside the
+corresponding tolerance ball.  Avoid the already fixed vertices; every line
+through two already fixed vertices; every \(L_i\); every supporting line of
+an already finalized chain segment; and, for each earlier nonincident vertex,
+the line through that vertex and the fixed initial endpoint of the segment now
+being finalized.  Choose the vertices in chain order, so after choosing a
+vertex the segment from the preceding vertex is finalized and is never moved
+again; at the last move impose the same conditions also on the segment to the
+already fixed point \(b_0\).  The first group of avoided lines prevents
+overlaps, and the last group prevents an earlier nonincident vertex from
+lying on a later segment.  A later vertex is kept off every earlier segment by
+the supporting-line condition.  Induction over the finite list therefore
+shows that no two distinct, nonconsecutive chain segments have a common
+nondegenerate subsegment, no chain segment is contained in a terminal
+supporting line, and no vertex lies on a nonincident segment unless it is one
+of the isolated intersections that will be subdivided.  The four fixed
+vertices already have the same nonoverlap properties by their choices.
+Consequently two
+nonidentical chain segments, or a chain segment and a terminal elementary
+segment, meet in at most one point unless they are consecutive chain
+segments, which meet at their common endpoint.  All self-intersections and
+all intersections with the three terminal pieces are therefore finite and
+isolated.  The perturbation leaves the protected first and last segments
+unchanged.
 
 Subdivide every elementary segment at the finitely many isolated
 self-intersections and at the finitely many contacts with the three fixed
@@ -61,16 +99,20 @@ already part of the list before this operation, a possible contact between
 that segment and the later chain is removed by the same deletion process;
 there is no separately prepended tail left unchecked.
 
-The remaining list starts at \(s(A)\), ends at
-\(s(C_{\rm prev})\), and has no repeated vertices.  Consecutive elementary
-segments meet at their shared subdivision vertex.  If two nonconsecutive
-segments met, their intersection point was a subdivision vertex and would
-occur twice, contrary to the completed loop erasure.  The same subdivision
-argument rules out a listed vertex in a nonincident open segment.  These are
-exactly the three simplicity fields in \(\noderef{PolygonalArc}\), so the
-list defines the asserted polygonal arc \(P\).  The finite subdivision also
-shows that its intersection with the three fixed terminal pieces is finite.
-All points of \(P^\circ\) lie in \(\Sigma\); consequently they avoid \(R\).
-The initial segment retained after loop erasure is an initial subsegment of
-\([s(A),a_0]\), and therefore has the required \(U_0\)-containment.
+The remaining list starts at \(s(A)\), ends at \(b=s(C_{\rm prev})\), and
+has no repeated vertices.  Consecutive elementary segments meet at their
+shared subdivision vertex.  If two nonconsecutive segments met, their
+intersection point was inserted as a subdivision vertex and would occur
+twice, contrary to the completed loop erasure.  If a listed vertex lay in a
+nonincident open segment, that contact too was inserted as a subdivision
+vertex before loop erasure and would occur twice.  These are exactly the
+three simplicity fields in \(\noderef{PolygonalArc}\), so the list defines
+the asserted polygonal arc \(P\).  Loop erasure only deletes pieces of the
+finite subdivided list, hence the intersection with the three fixed terminal
+pieces remains finite.  Every point other than the fixed source lies in
+\(\Sigma\); therefore \(|P|\subseteq\Sigma\cup\{s(A)\}\) and
+\(P^\circ\subseteq\Sigma\).  Since \(\Sigma\cap R=\varnothing\), the
+relative interior avoids \(R\).  Finally, the first segment retained after
+loop erasure is an initial subsegment of \([s(A),a_0]\), so its carrier is in
+\(U_0\cup\{s(A)\}\) and its open part is in \(U_0\), as required.
 \end{proof}

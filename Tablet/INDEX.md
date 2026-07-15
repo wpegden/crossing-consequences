@@ -89,7 +89,7 @@
 | EndpointRectangularWireReplacement | lemma | proof | closed | - | Two-segment wires in a rectangle | EndpointRectangularGoodHeights, PolygonalArc, StraightSegmentPolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixConstruction | lemma | proof | closed | - | Tail-free side-prefix corridor with fixed terminal geometry | EndpointSidePrefixAttachment, EndpointSidePrefixCoreSimplePath, EndpointSidePrefixEventBallSurgery, EndpointSidePrefixTerminalAssembly, FinitePolygonalSet, PolygonalArc, PolygonalSideStrips |
-| EndpointSidePrefixCoreSimplePath | helper | proof | open | - | The globally simple source-to-predecessor chain | PolygonalArc, PolygonalSideStrips |
+| EndpointSidePrefixCoreSimplePath | helper | proof | open | - | The globally simple source-to-predecessor chain | FinitePointLineAvoidance, PolygonalArc, PolygonalSideStrips |
 | EndpointSidePrefixEventBallSurgery | helper | proof | open | - | Contact reduction in the original clean event balls | FinitePointLineAvoidance, FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixTerminalAssembly | helper | proof | open | - | First-contact truncation and explicit terminal attachment | EndpointSidePrefixAttachment, StraightSegmentPolygonalArc |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |

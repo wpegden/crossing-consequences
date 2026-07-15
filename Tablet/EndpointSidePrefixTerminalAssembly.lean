@@ -18,7 +18,15 @@ lemma EndpointSidePrefixTerminalAssembly
     K.carrier = H →
       Disjoint Aarc.carrier Rbeta →
         Aarc.source ∉ SelectedSide →
-          terminalGate ∉ SelectedSide →
+          Aarc.source ≠ BplusArc.target →
+            terminalGate ∉ SelectedSide →
+            SelectedSide ∩
+                (closure TerminalSideRegion ∪
+                  closure TerminalBridgeRegion ∪ closure Qx) =
+              (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
+              TerminalSideRegion ⊆ DeltaX →
+                TerminalBridgeRegion ⊆ DeltaX →
+                  Qx ⊆ DeltaX →
             P.source = Aarc.source →
           P.target = predecessor.source →
             P.carrier ⊆

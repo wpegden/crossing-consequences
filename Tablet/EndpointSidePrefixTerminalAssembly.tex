@@ -10,7 +10,17 @@ points.  Put
 Assume
 \[
  K.carrier=H,\qquad |A|\cap R_\beta=\varnothing,\qquad
- s(A)\notin\Sigma,\qquad g\notin\Sigma.
+ s(A)\notin\Sigma,\qquad s(A)\ne t(B^+),\qquad g\notin\Sigma.
+\]
+Assume in addition that the selected side is separated from all reserved
+terminal closures and that the three terminal regions lie in the terminal
+disk:
+\[
+ \Sigma\cap
+   (\overline{U_{\rm term}}\cup\overline{W_{\rm term}}\cup
+      \overline{Q_x})=\varnothing,
+\qquad
+ U_{\rm term},W_{\rm term},Q_x\subseteq\Delta_x.
 \]
 The arc \(P\) satisfies
 \[
@@ -137,67 +147,121 @@ Let
  T=|C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g].
 \]
 The point \(t(P)=s(C_{\rm prev})\) belongs to \(T\), so \(|P|\cap T\) is a
-nonempty finite set.  Traverse \(P\) from its source and let \(q\) be the first
-point of this intersection.  The point \(q\) is not \(s(A)\): if \(s(A)\)
-belonged to \(T\), then either it would belong to one of the two arcs contained
-in \(\Sigma\), contradicting \(s(A)\notin\Sigma\), or it would equal \(g\).
-The latter is impossible because \(g\in U_{\rm term}\cup\{g,z\}\), while the
-displayed avoidance of that set excludes every point of \(|A|\), including
-\(s(A)\).  The same containment
-\(|P|\subseteq\Sigma\cup\{s(A)\}\), together with \(g\notin\Sigma\), shows
-that \(q\ne g\).  Truncate \(P\) at \(q\).  By firstness, the relative
-interior of the truncated prefix is disjoint from \(T\).
+nonempty finite set.  Parametrize the finitely many elementary segments of
+\(P\) consecutively on \([0,1]\).  The preimage of this finite intersection
+is finite because \(P\) is simple, so it has a least parameter; let \(q\) be
+the corresponding first point.
 
-The three pieces \(C_{\rm prev},P_{\rm in},[h,g]\) form a simple ordered
-chain: their consecutive intersections are exactly the displayed endpoints,
-and the predecessor is disjoint from the final segment.  Hence the suffix of
-this chain from \(q\) to \(g\) is a nondegenerate simple polygonal arc.  Choose
-two distinct points in its relative interior, away from its finitely many
-vertices and \(H\)-contacts, and split the suffix at those points into three
-nondegenerate arcs \(C'_{\rm prev},P'_{\rm in},[h',g]\).  If \(q\) lies on
-the original last segment, choose both split points strictly between \(q\)
-and \(g\).  Thus the construction works in every location of \(q\).  All
-three pieces lie in \(\Sigma\cap V_{\rm in}\), apart from their final boundary
-point \(g\), have exactly the asserted consecutive contacts, and have no
-nonconsecutive intersection.  The truncated old prefix meets their union only
-at \(q\).
+We first check that \(q\) is an interior point of the required
+source-to-terminal route.  Every point of
+\(|C_{\rm prev}|\cup|P_{\rm in}|\) lies in \(\Sigma\).  Every point of
+\([h,g]\setminus\{g\}\) lies in \(V_{\rm in}\subseteq\Sigma\).  Hence if
+\(s(A)\in T\), then \(s(A)=g\), because \(s(A)\notin\Sigma\).  But
+\(s(A)\in|A|\subseteq O\), whereas
+\(g\in U_{\rm term}\cup\{g,z\}\) and this latter set is disjoint from
+\(O\cup Z\), a contradiction.  Thus \(q\ne s(A)\).  Also \(q\ne g\): from
+\(|P|\subseteq\Sigma\cup\{s(A)\}\) and \(g\notin\Sigma\), equality would
+force \(g=s(A)\), which was just excluded.
 
-Subdivide the truncated prefix at \(q\), at its retained \(H\)-contacts, and
-at the internal gates needed for concatenation.  Choose each new gate away
-from the finite set \(X_P\).  Every resulting piece is a contiguous subarc of
-\(P\).  The simplicity fields in \(\noderef{PolygonalArc}\) imply that
-consecutive pieces meet only in their common endpoint and nonconsecutive
-pieces are disjoint.  The first piece is a subarc of the protected first
-elementary segment, so it has the required \(U_0\)-containment.  Append
-\(C'_{\rm prev},P'_{\rm in},[h',g]\), and then use
-\(\noderef{StraightSegmentPolygonalArc}\) for the three nondegenerate
-segments \([g,z]\), \([z,\omega]\), and \([\omega,t(B^+)]\).
-
-The explicit region containments and closure intersections give every
-remaining incidence.  In particular,
+Insert \(q\), if necessary, as a new vertex in the unique elementary segment
+of \(P\) containing it, and take the initial vertex sublist.  It defines a
+nondegenerate polygonal arc \(P_q\) from \(s(A)\) to \(q\).  All simplicity
+fields follow by restriction from \(\noderef{PolygonalArc}\); splitting one
+straight segment preserves its direction and introduces only the new terminal
+vertex \(q\).  By firstness,
 \[
- [g,z]\cap[z,\omega]=\{z\},\qquad [g,z]\cap Q_x=\varnothing,\qquad
- [z,\omega]\cap Q_x=\{\omega\}.
+ P_q^\circ\cap T=\varnothing.                                      \tag{1}
 \]
-The two \(V_{\rm in}\)-closure conditions separate all pieces before
-\([g,z]\) from the terminal regions except at \(g\); the three terminal
-closure conditions separate the fixed terminal pieces except at \(z\) and
-\(\omega\).  The displayed old-set and bad-set avoidances put every internal
-gate outside the forbidden union, show that every relative interior has the
-required avoidance, and make every earlier prefix piece disjoint from the
-terminal connector.  Thus all consecutive, nonconsecutive, and terminal
-incidence fields of \(\noderef{EndpointSidePrefixAttachment}\) hold.
+The first elementary segment of \(P_q\) is either the protected first segment
+of \(P\) or an initial subsegment of it, so its carrier and open part retain
+the stated \(U_0\)-containments.
 
-Truncation and subdivision can only delete points of \(P^\circ\cap H\).
-None of the appended pieces has an interior \(H\)-contact, by the explicit
-\(V_{\rm in}\), \(U_{\rm term}\), \(W_{\rm term}\), and open-connector
-avoidance assumptions.  Restrict \(X_P\) and \(\chi\) to the retained
-contacts.  Restriction preserves membership in \(X_A\) and injectivity.  Since
-the new gates were chosen outside \(X_P\), a retained contact remains in the
-open part of the same elementary segment; its unique listed \(K\)-segment and
-nonparallel-direction certificate are unchanged.  Together with
-\(K.carrier=H\) and \(|A|\cap R_\beta=\varnothing\), these data fill the
-presentation, tail-disjointness, exact-contact, charging, and clean-contact
-fields.  The preceding construction fills every other field and gives the
-claimed attachment and its stated last pieces.
+The exact consecutive intersections of
+\(C_{\rm prev},P_{\rm in},[h,g]\), together with the disjointness of
+\(C_{\rm prev}\) from \([h,g]\), make \(T\) one ordered simple polygonal
+chain from \(s(C_{\rm prev})\) to \(g\).  Since \(q\in T\setminus\{g\}\),
+its suffix from \(q\) to \(g\) is nondegenerate.  Choose
+\(h'\in(h,g)\) strictly after \(q\) in this suffix; if \(q\in[h,g]\), choose
+\(h'\) strictly between \(q\) and \(g\).  Then choose a point \(\ell'\)
+strictly between \(q\) and \(h'\) along the same suffix.  Avoid its finite
+vertex set and the finite set \(X_P\) when making this choice.  Splitting only
+at \(\ell'\) and \(h'\) gives nondegenerate polygonal arcs
+\[
+ C'_{\rm prev}:q\longrightarrow\ell',\qquad
+ P'_{\rm in}:\ell'\longrightarrow h',
+\]
+followed by the straight segment \([h',g]\).  All their points except \(g\)
+belong to \(V_{\rm in}\subseteq\Sigma\), and their consecutive intersections
+are exactly \(\ell'\) and \(h'\); nonconsecutive pieces are disjoint because
+they are consecutive subarcs of one simple chain.  Equation (1) says that
+\(P_q\) meets this suffix only at \(q\).
+
+Use \(\noderef{StraightSegmentPolygonalArc}\) for the nondegenerate segments
+\([h',g]\), \([g,z]\), \([z,\omega]\), and
+\([\omega,t(B^+)]\).  Define the prefix family by
+\[
+ C_0=P_q,\quad C_1=C'_{\rm prev},\quad C_2=P'_{\rm in},\quad
+ C_3=[h',g],\quad C_4=[g,z],\qquad r=4.                \tag{2}
+\]
+No retained \(H\)-contact is used as a subdivision gate: the only new gate on
+\(P\) is \(q\), which ceases to be a relative-interior contact, and
+\(\ell',h'\) were chosen outside \(X_P\).  Consequently every retained
+contact stays in the open part of the same straight segment, or of the
+corresponding straight subsegment, with the same direction.
+
+We verify the attachment incidences explicitly.  Equation (1), simplicity of
+the suffix chain, and (2) give all consecutive one-point intersections and all
+nonconsecutive disjointness through \(C_3\).  The containment
+\([h,g]\subseteq V_{\rm in}\cup\{g\}\), the equality
+\(\overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\}\), and
+\([g,z]\subseteq U_{\rm term}\cup\{g,z\}\) give
+\(|C_3|\cap|C_4|=\{g\}\) and separate \(C_4\) from every earlier suffix
+piece.  The selected-side separation from
+\(\overline{U_{\rm term}}\cup\overline{W_{\rm term}}\cup\overline{Q_x}\)
+separates the relative interior of \(P_q\) from every fixed terminal piece.
+Its source lies on \(A\), while
+\(U_{\rm term}\cup\{g,z\}\) and
+\(W_{\rm term}\cup\{z,\omega\}\) avoid \(O\); hence that source cannot
+create an omitted terminal intersection.
+
+The three prescribed closure equations now yield
+\[
+ [g,z]\cap[z,\omega]=\{z\},\qquad
+ [g,z]\cap Q_x=\varnothing,
+ \qquad [z,\omega]\cap Q_x=\{\omega\}.                \tag{3}
+\]
+They also separate every earlier prefix piece from \([z,\omega]\), and every
+prefix piece other than possibly its source from
+\([\omega,t(B^+)]\subseteq Q_x\).  The source cannot lie on the connector:
+its open part avoids \(O\), its endpoint \(\omega\) avoids \(O\), and its
+other endpoint is \(t(B^+)\ne s(A)\).  This proves the two terminal
+disjointness fields in \(\noderef{EndpointSidePrefixAttachment}\).
+
+All internal prefix gates lie either in \(V_{\rm in}\) or in
+\(U_{\rm term}\cup\{g,z\}\), and the corresponding hypotheses make them
+disjoint from \(O\cup Z\).  The same avoidances, together with the given
+avoidance for \(P^\circ\), prove every prefix and terminal
+relative-interior-avoidance field.  The carrier \([z,\omega]\) lies in
+\(W_{\rm term}\cup\{z,\omega\}\); here
+\(W_{\rm term}\subseteq\Delta_x\), \(z\in\Delta_x\), and
+\(\omega\in Q_x\subseteq\Delta_x\), so it is contained in \(\Delta_x\).
+Equation (3) proves its exact meeting with \(Q_x\).  The connector is contained
+in \(Q_x\) by hypothesis.  Thus every terminal location and avoidance field
+holds.
+
+Finally let
+\[
+ X_{\rm pre}=X_P\cap P_q^\circ
+\]
+and restrict \(\chi\) to this set.  All later pieces in (2) have relative
+interior in the explicitly \(H\)-free regions, so the displayed set is
+exactly the set of prefix relative-interior contacts with \(H\).  Restriction
+preserves membership in \(X_A\) and injectivity.  By the no-contact
+subdivision observation above, every retained point keeps its open
+prefix-segment witness, unique listed \(K\)-segment, and nonparallel direction.
+Together with \(K.carrier=H\) and \(|A|\cap R_\beta=\varnothing\), these data
+fill the presentation, tail-disjointness, exact-contact, charging, and clean
+fields.  Taking \(V'_{\rm in}=V_{\rm in}\), equations (2) and (3) give the
+asserted final four prefix pieces and the two terminal carriers, completing
+the construction of \(E\).
 \end{proof}

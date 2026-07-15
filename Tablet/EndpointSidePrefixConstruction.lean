@@ -533,6 +533,7 @@ lemma EndpointSidePrefixConstruction
   · exact hATail
   · intro hSourceSide
     exact Set.disjoint_left.1 hSideA hSourceSide (arcSourceMemCarrier Aarc)
+  · exact hSourceNeBplusTarget
   · intro hGateSide
     have : terminalGate ∈ SelectedSide ∩
         (closure TerminalSideRegion ∪
@@ -540,6 +541,10 @@ lemma EndpointSidePrefixConstruction
       ⟨hGateSide, by simp [hGateClTerminalSide]⟩
     rw [hSideTerminalAvoid] at this
     exact this
+  · exact hSideTerminalAvoid
+  · exact hTerminalSideDelta
+  · exact hTerminalBridgeDelta
+  · exact hQDelta
   · exact hPcleanSource.trans hP0Source
   · exact hPcleanTarget.trans hP0Target
   · simpa [hPcleanSource, hP0Source] using hPcleanCarrier
