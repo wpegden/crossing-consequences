@@ -1,0 +1,22 @@
+\begin{definition}
+Let \(\gamma\) be a polygonal path in the sense of
+\(\noderef{PolygonalPath}\).  A raw straight-line refinement of \(\gamma\)
+consists of a finite vertex set \(V\), a finite set \(E\) of oriented
+nondegenerate straight-line edges, and a finite walk \(W\), with the following
+properties.
+
+First, every original vertex of \(\gamma\) belongs to \(V\), and in particular
+the source and target of \(\gamma\) belong to \(V\).  Every edge
+\((a,b)\in E\) has both endpoints in \(V\), has \(a\ne b\), is a subsegment of
+one of the original listed segments of \(\gamma\), and its closed segment is
+contained in \(|\gamma|\).  No vertex of \(V\) lies in the relative interior of
+any edge segment.  If two distinct oriented edges of \(E\) are compared, their
+closed segments meet exactly in the intersection of their endpoint sets.
+
+Second, \(W\) is a finite, possibly non-simple, walk from \(s(\gamma)\) to
+\(t(\gamma)\).  All vertices of \(W\) lie in \(V\).  If the endpoints of
+\(\gamma\) are distinct, then \(W\) has length at least two.  Each consecutive
+pair of vertices of \(W\) traverses one of the edges of \(E\), in either the
+stored orientation or the reverse orientation.
+\end{definition}
+

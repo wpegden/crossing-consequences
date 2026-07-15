@@ -91,7 +91,7 @@
 | EndpointRectangularWireReplacement | proof | Two-segment wires in a rectangle | closed |
 | EndpointSidePrefixAttachment | definition | - | closed |
 | EndpointSidePrefixConstruction | proof | Tail-free side-prefix corridor with fixed terminal geometry | closed |
-| EndpointSidePrefixCoreSimplePath | proof | The globally simple source-to-predecessor chain | open |
+| EndpointSidePrefixCoreSimplePath | proof | The globally simple source-to-predecessor chain | closed |
 | EndpointSidePrefixEventBallSurgery | proof | Contact reduction in endpoint-free clean event balls | open |
 | EndpointSidePrefixTerminalAssembly | proof | First-contact truncation and explicit terminal attachment | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
@@ -181,11 +181,14 @@
 | FinitePolygonalSetElementaryComplexExists | proof | - | closed |
 | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | proof | - | closed |
 | FinitePolygonalSetOpenIntersectionPartition | proof | - | closed |
+| FinitePolygonalSetSegmentIntersectionOfEndpointOffLines | proof | A segment with a generic endpoint meets a polygonal set finitely | closed |
+| FinitePolygonalSetUnionOfFiniteIntersection | proof | Finite-intersection union of polygonal sets | closed |
 | FiniteSortedRealCutListCoversUnitInterval | proof | - | closed |
 | FiniteSortedRealCutListEndpointEntries | proof | Endpoint entries of a sorted cut list | closed |
 | FiniteStraightLineComplexCarrierCompact | proof | - | closed |
 | FiniteStraightLineComplexComplementComponents | proof | - | closed |
 | FiniteStraightLineComplexOneEdgeComplementComponents | proof | - | closed |
+| FiniteWalkCycleErasure | proof | Cycle erasure for a finite graph walk | closed |
 | GeometricArcCarrierCompact | proof | Compact nonempty geometric edge carriers | closed |
 | GeometricArcCarrierEndpointOrInterior | proof | Carrier points are endpoints or relative-interior points | closed |
 | GeometricArcDrawing | definition | - | closed |
@@ -389,7 +392,21 @@
 | PolygonalPathMultiplicityCyclicPresentation | proof | - | closed |
 | PolygonalPathOrderedFirstHitPrefix | proof | - | closed |
 | PolygonalPathOriginalSegmentGap | proof | Safe gap subpath on an original segment | closed |
+| PolygonalPathPairwiseCutVertexSetExists | proof | Finite pairwise cut vertices for a polygonal path | closed |
+| PolygonalPathRawStraightLineComplex | definition | - | closed |
+| PolygonalPathRawStraightLineComplexExists | proof | Raw refinement of a polygonal path | closed |
+| PolygonalPathRetainedElementaryEdgeNoCutOpen | proof | Retained elementary edges have no cut vertex in their interiors | closed |
+| PolygonalPathRetainedElementaryEdges | definition | - | closed |
+| PolygonalPathRetainedElementaryEdgesDistinctMeetAtCommonEndpoints | proof | - | closed |
+| PolygonalPathRetainedElementaryEdgesExists | proof | Retained elementary edge representatives | closed |
+| PolygonalPathRetainedElementaryRawWalkExists | proof | Raw walk through retained elementary edges | closed |
 | PolygonalPathSegment | proof | - | closed |
+| PolygonalPathSegmentSubdivisionDataExists | proof | One-segment subdivision by cut vertices | closed |
+| PolygonalPathStraightLineComplex | definition | Straight-line complex carried by a polygonal path | closed |
+| PolygonalPathStraightLineComplexOfRaw | proof | Cycle erasure packages a raw refinement | closed |
+| PolygonalPathStraightLineComplexToArc | proof | A normalized path complex realizes a polygonal arc | closed |
+| PolygonalPathToPolygonalArc | proof | Simple subarc of a polygonal path | closed |
+| PolygonalPathToPolygonalArcWithProtectedFirstSegment | proof | Loop erasure retaining a protected first segment | closed |
 | PolygonalReplacementBoundaryPointData | definition | - | closed |
 | PolygonalReplacementBoundaryPointDataExists | proof | Finite control-boundary points on the original arcs | closed |
 | PolygonalReplacementBoundaryPointParametersExist | proof | Boundary points have unique owner-edge parameters | closed |
@@ -525,4 +542,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 503/520 closed
+**Summary:** 521/537 closed

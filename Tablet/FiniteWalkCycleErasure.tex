@@ -1,0 +1,26 @@
+\begin{helper}[Cycle erasure for a finite graph walk]
+Let \(G\) be a simple graph, and let \(p\) be a finite walk in \(G\) from a
+vertex \(u\) to a distinct vertex \(v\).  Then there is a finite walk \(q\) in
+\(G\) from \(u\) to \(v\) which is vertex-simple.  Its ordered support list has
+no repeated vertices, begins with \(u\), ends with \(v\), and has length at
+least \(2\).  Moreover every vertex and every edge used by \(q\) already occurs
+in the original walk \(p\).
+\end{helper}
+\begin{proof}
+Erase closed detours from \(p\) as follows.  If the current walk visits a
+vertex \(x\) twice, replace the portion from the first visit to \(x\) through
+the later visit to \(x\) by the single vertex \(x\), and keep the rest of the
+walk unchanged.  The endpoints \(u\) and \(v\) are not changed.  The resulting
+sequence is still a walk: the edge immediately after the deleted detour, if
+there is one, originally started at the later occurrence of \(x\), and after
+deletion it starts at the retained occurrence of the same vertex \(x\).  Each
+deletion strictly shortens the finite walk, so the process terminates.
+
+At termination no vertex is repeated, so the final walk \(q\) is
+vertex-simple.  Since only closed detours were deleted, every remaining vertex
+and every remaining edge is one that occurred in \(p\).  The first and last
+vertices remain \(u\) and \(v\).  Because \(u\ne v\), the support of \(q\)
+contains at least these two distinct endpoint vertices, so its support list has
+length at least \(2\).  This proves all the asserted properties.
+\end{proof}
+

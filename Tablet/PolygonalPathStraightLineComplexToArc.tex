@@ -1,0 +1,62 @@
+\begin{helper}[A normalized path complex realizes a polygonal arc]
+Let \(\gamma\) be a polygonal path, and suppose
+\(C\) is a \(\mathrm{PolygonalPathStraightLineComplex}(\gamma)\) in the sense
+of \(\noderef{PolygonalPathStraightLineComplex}\).  Then there is a polygonal
+arc \(\Gamma\), in the sense of \(\noderef{PolygonalArc}\), such that
+\[
+  s(\Gamma)=s(\gamma),\qquad
+  t(\Gamma)=t(\gamma),\qquad
+  |\Gamma|\subseteq |\gamma|.
+\]
+Moreover, every consecutive segment of the stored vertex list of \(\Gamma\)
+is contained in a consecutive segment of the stored vertex list of
+\(\gamma\).
+\end{helper}
+\begin{proof}
+Let the cycle-erased walk supplied by \(C\) be
+\[
+  z_0,z_1,\ldots,z_m .
+\]
+By the definition of \(\noderef{PolygonalPathStraightLineComplex}\), this list
+has no repeated vertices, begins at \(s(\gamma)\), ends at \(t(\gamma)\), and
+has length at least two.  For every \(i<m\), the directed edge
+\((z_i,z_{i+1})\) belongs to the finite edge set of \(C\).  Define
+\(\Gamma\) to be the broken line with vertex list
+\[
+  z_0,z_1,\ldots,z_m
+\]
+and carrier
+\[
+  \bigcup_{i<m} [z_i,z_{i+1}].
+\]
+
+The source and target identities are immediate from the first and last entries
+of the walk.  The carrier of \(\Gamma\) is contained in \(|\gamma|\) because
+each edge segment of \(C\) is contained in \(|\gamma|\).  More precisely, the
+original-segment-refinement field of
+\(\noderef{PolygonalPathStraightLineComplex}\) assigns to every edge
+\([z_i,z_{i+1}]\) an index \(j\) for which it is contained in the original
+segment \([v_j,v_{j+1}]\) of \(\gamma\).  This is exactly the additional
+segmentwise conclusion.
+
+It remains to check the simplicity conditions in \(\noderef{PolygonalArc}\).
+The vertex list is nodup by the cycle-erased-walk field of \(C\).  Consider
+two segment indices \(i<j\).  Since the listed vertices are all distinct, the
+directed edges \((z_i,z_{i+1})\) and \((z_j,z_{j+1})\) are distinct.  The
+complex incidence field therefore gives
+\[
+  [z_i,z_{i+1}]\cap [z_j,z_{j+1}]
+    =\{z_i,z_{i+1}\}\cap\{z_j,z_{j+1}\}.
+\]
+If \(j=i+1\), the right-hand side is exactly the singleton
+\(\{z_{i+1}\}\), again because the walk has no repeated vertices.  If
+\(i+1<j\), then the two endpoint pairs are disjoint, so the intersection is
+empty.  Finally, the no-vertex-in-edge-interior field of \(C\) says that no
+vertex of the complex, and hence no listed walk vertex, lies in the relative
+interior of any edge segment.  This gives the nonincident-vertex avoidance
+condition for \(\Gamma\).
+
+Thus the broken line satisfies all fields of \(\noderef{PolygonalArc}\), and
+the already-proved source, target, and carrier-containment properties give the
+claim.
+\end{proof}

@@ -89,7 +89,7 @@
 | EndpointRectangularWireReplacement | lemma | proof | closed | - | Two-segment wires in a rectangle | EndpointRectangularGoodHeights, PolygonalArc, StraightSegmentPolygonalArc |
 | EndpointSidePrefixAttachment | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixConstruction | lemma | proof | closed | - | Tail-free side-prefix corridor with fixed terminal geometry | EndpointSidePrefixAttachment, EndpointSidePrefixCoreSimplePath, EndpointSidePrefixEventBallSurgery, EndpointSidePrefixTerminalAssembly, FinitePolygonalSet, PolygonalArc, PolygonalSideStrips |
-| EndpointSidePrefixCoreSimplePath | helper | proof | open | - | The globally simple source-to-predecessor chain | FinitePointLineAvoidance, PolygonalArc, PolygonalSideStrips |
+| EndpointSidePrefixCoreSimplePath | helper | proof | closed | - | The globally simple source-to-predecessor chain | ComplementComponent, FinitePointLineAvoidance, FinitePolygonalPerturbation, FinitePolygonalSetSegmentIntersectionOfEndpointOffLines, FinitePolygonalSetUnionOfFiniteIntersection, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalArcFinitePolygonalSet, PolygonalPathToPolygonalArcWithProtectedFirstSegment, PolygonalSideStrips, StraightSegmentPolygonalArc |
 | EndpointSidePrefixEventBallSurgery | helper | proof | open | - | Contact reduction in endpoint-free clean event balls | FinitePointLineAvoidance, FinitePolygonalSet, PolygonalArc |
 | EndpointSidePrefixTerminalAssembly | helper | proof | open | - | First-contact truncation and explicit terminal attachment | EndpointSidePrefixAttachment, StraightSegmentPolygonalArc |
 | EndpointUnitChordMultiplePointControl | lemma | proof | closed | - | Initial chord family in the unit disk | StraightSegmentPolygonalArc |
@@ -179,11 +179,14 @@
 | FinitePolygonalSetElementaryComplexExists | helper | proof | closed | - | - | CollinearAdjacentSubsegmentsMeetAtEndpoint, FiniteElementarySegmentCutParameterList, FinitePolygonalSetElementaryComplex, FiniteSortedRealCutListCoversUnitInterval |
 | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces | helper | proof | closed | - | - | FinitePolygonalSetCyclicSuccessorPiecesContained, SegmentFiniteSetComplementDense |
 | FinitePolygonalSetOpenIntersectionPartition | helper | proof | closed | - | - | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces |
+| FinitePolygonalSetSegmentIntersectionOfEndpointOffLines | helper | proof | closed | - | A segment with a generic endpoint meets a polygonal set finitely | FinitePolygonalSet |
+| FinitePolygonalSetUnionOfFiniteIntersection | helper | proof | closed | - | Finite-intersection union of polygonal sets | FinitePolygonalSet |
 | FiniteSortedRealCutListCoversUnitInterval | helper | proof | closed | - | - | FiniteSortedRealCutListEndpointEntries |
 | FiniteSortedRealCutListEndpointEntries | helper | proof | closed | - | Endpoint entries of a sorted cut list | Preamble |
 | FiniteStraightLineComplexCarrierCompact | lemma | proof | closed | - | - | Preamble |
 | FiniteStraightLineComplexComplementComponents | helper | proof | closed | - | - | FinitePointComplementBaseCase |
 | FiniteStraightLineComplexOneEdgeComplementComponents | helper | proof | closed | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ComplementComponentsFiniteHitFamily, ConnectedSubsetContainedInUniqueComplementComponent, FiniteConnectedIntersectionGrouping, FiniteStraightLineComplexCarrierCompact, OneEdgeEndpointNonincidentFeatureSeparation, OneEdgeEndpointRadiusRefinement, OneEdgeEndpointSectorComplementPackage, OneEdgeGroupedLocalPieceHit, OneEdgeMiddleOpenSegmentNeighborhood, OneEdgeMiddleParametersFromEndpointRadii, OneEdgeMiddleRectangleEndpointBallOverlaps, OneEdgeMiddleRectangleSidePieces, OneEdgeOldComponentBookkeeping, OneEdgeRawLocalFiniteCover, OpenConnectedComponentPolygonallyConnected, PolygonalPathOrderedFirstHitPrefix, PositiveSeparation |
+| FiniteWalkCycleErasure | helper | proof | closed | - | Cycle erasure for a finite graph walk | Preamble |
 | GeometricArcCarrierCompact | helper | proof | closed | - | Compact nonempty geometric edge carriers | GeometricArcDrawing |
 | GeometricArcCarrierEndpointOrInterior | helper | proof | closed | - | Carrier points are endpoints or relative-interior points | GeometricArcDrawing |
 | GeometricArcDrawing | definition | definition | closed | - | - | Preamble |
@@ -387,7 +390,21 @@
 | PolygonalPathMultiplicityCyclicPresentation | lemma | proof | closed | - | - | CyclicCurvePresentation, CyclicCurvePresentationIntersectionMultiplicity, FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity |
 | PolygonalPathOrderedFirstHitPrefix | helper | proof | closed | - | - | PolygonalPath, StraightSegmentFirstHitPrefix |
 | PolygonalPathOriginalSegmentGap | lemma | proof | closed | - | Safe gap subpath on an original segment | PolygonalPathSegment |
+| PolygonalPathPairwiseCutVertexSetExists | helper | proof | closed | - | Finite pairwise cut vertices for a polygonal path | PolygonalPath |
+| PolygonalPathRawStraightLineComplex | definition | definition | closed | - | - | PolygonalPath |
+| PolygonalPathRawStraightLineComplexExists | helper | proof | closed | - | Raw refinement of a polygonal path | PolygonalPathPairwiseCutVertexSetExists, PolygonalPathRawStraightLineComplex, PolygonalPathRetainedElementaryEdgeNoCutOpen, PolygonalPathRetainedElementaryEdgesDistinctMeetAtCommonEndpoints, PolygonalPathRetainedElementaryEdgesExists, PolygonalPathRetainedElementaryRawWalkExists |
+| PolygonalPathRetainedElementaryEdgeNoCutOpen | helper | proof | closed | - | Retained elementary edges have no cut vertex in their interiors | PolygonalPathRetainedElementaryEdges |
+| PolygonalPathRetainedElementaryEdges | definition | definition | closed | - | - | PolygonalPath |
+| PolygonalPathRetainedElementaryEdgesDistinctMeetAtCommonEndpoints | helper | proof | closed | - | - | PolygonalPathPairwiseCutVertexSetExists, PolygonalPathRetainedElementaryEdgeNoCutOpen |
+| PolygonalPathRetainedElementaryEdgesExists | helper | proof | closed | - | Retained elementary edge representatives | PolygonalPathRetainedElementaryEdges, PolygonalPathSegmentSubdivisionDataExists |
+| PolygonalPathRetainedElementaryRawWalkExists | helper | proof | closed | - | Raw walk through retained elementary edges | FiniteSortedRealCutListEndpointEntries, PolygonalPathRetainedElementaryEdges |
 | PolygonalPathSegment | helper | proof | closed | - | - | PolygonalPath |
+| PolygonalPathSegmentSubdivisionDataExists | helper | proof | closed | - | One-segment subdivision by cut vertices | FiniteElementarySegmentCutParameterList, FiniteSortedRealCutListCoversUnitInterval, PolygonalPath |
+| PolygonalPathStraightLineComplex | definition | definition | closed | - | Straight-line complex carried by a polygonal path | PolygonalPath |
+| PolygonalPathStraightLineComplexOfRaw | helper | proof | closed | - | Cycle erasure packages a raw refinement | FiniteWalkCycleErasure, PolygonalPathRawStraightLineComplex, PolygonalPathStraightLineComplex |
+| PolygonalPathStraightLineComplexToArc | helper | proof | closed | - | A normalized path complex realizes a polygonal arc | PolygonalArc, PolygonalPathStraightLineComplex |
+| PolygonalPathToPolygonalArc | lemma | proof | closed | - | Simple subarc of a polygonal path | FiniteWalkCycleErasure, PolygonalArc, PolygonalPath, PolygonalPathRawStraightLineComplexExists, PolygonalPathStraightLineComplexOfRaw, PolygonalPathStraightLineComplexToArc |
+| PolygonalPathToPolygonalArcWithProtectedFirstSegment | helper | proof | closed | - | Loop erasure retaining a protected first segment | PolygonalPathToPolygonalArc |
 | PolygonalReplacementBoundaryPointData | definition | definition | closed | - | - | PolygonalReplacementControlDiskData |
 | PolygonalReplacementBoundaryPointDataExists | helper | proof | closed | - | Finite control-boundary points on the original arcs | PolygonalReplacementBoundaryPointData |
 | PolygonalReplacementBoundaryPointParametersExist | helper | proof | closed | - | Boundary points have unique owner-edge parameters | GeometricArcDrawingEdgeParametrization, PolygonalReplacementBoundaryPointData |
@@ -524,4 +541,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 520 nodes | **Closed:** 503 | **Open:** 17
+**Total:** 537 nodes | **Closed:** 521 | **Open:** 16

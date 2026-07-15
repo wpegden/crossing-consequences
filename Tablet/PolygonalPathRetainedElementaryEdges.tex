@@ -1,0 +1,40 @@
+\begin{definition}
+Let \(\gamma\) be a polygonal path and let \(V\) be a finite set of points in
+\(\mathbb R^2\).  A retained elementary edge datum for \((\gamma,V)\) consists
+of:
+\begin{itemize}
+  \item for each listed segment of \(\gamma\), a finite real list \(L_i\);
+  \item a finite set \(E\subset \mathbb R^2\times\mathbb R^2\) of oriented
+  retained edges.
+\end{itemize}
+For every nondegenerate listed segment
+\([v_i,v_{i+1}]\), the list \(L_i\) is nodup and strictly increasing, contains
+exactly the parameters \(0\), \(1\), and the parameters \(t\in[0,1]\) for
+which \(\operatorname{lineMap}(v_i,v_{i+1};t)\in V\).  In particular
+\(0,1\in L_i\), every listed parameter lies in \([0,1]\), consecutive entries
+are strictly ordered, and no parameter corresponding to a point of \(V\) lies
+strictly between two consecutive entries.
+
+For each consecutive pair \(L_{i,k},L_{i,k+1}\), the elementary subsegment
+\[
+  [\operatorname{lineMap}(v_i,v_{i+1};L_{i,k}),
+    \operatorname{lineMap}(v_i,v_{i+1};L_{i,k+1})]
+\]
+has both endpoints in \(V\), is nondegenerate, is contained in
+\([v_i,v_{i+1}]\) and in \(|\gamma|\), and has no point of \(V\) in its
+relative interior.  These elementary subsegments cover the original segment
+\([v_i,v_{i+1}]\).
+
+The retained set \(E\) contains exactly one orientation of every such
+elementary geometric subsegment: for each consecutive elementary subsegment
+with endpoints \(a,b\), exactly one of \((a,b)\) and \((b,a)\) lies in \(E\).
+Conversely, every edge in \(E\) is one of these elementary subsegments, in one
+orientation, so its endpoints lie in \(V\), it is nondegenerate, and it is
+contained in an original listed segment and in \(|\gamma|\).  Finally, the
+unordered-endpoint map
+\[
+  e\longmapsto \{e_1,e_2\}\in\operatorname{Sym}^2(\mathbb R^2)
+\]
+is injective on \(E\).
+\end{definition}
+

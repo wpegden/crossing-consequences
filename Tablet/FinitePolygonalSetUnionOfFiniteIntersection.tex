@@ -1,0 +1,28 @@
+\begin{helper}[Finite-intersection union of polygonal sets]
+Let \(K\) and \(L\) be finite polygonal sets in the sense of
+\(\noderef{FinitePolygonalSet}\).  If \(K\cap L\) is finite, then
+\(K\cup L\) is the carrier of a finite polygonal set.
+\end{helper}
+\begin{proof}
+Use all listed segments of \(K\) and \(L\), identifying a segment if it
+occurs in both finite lists.  As listed points take all listed points of
+\(K\), all listed points of \(L\), and every point of the finite set
+\(K\cap L\).  These point and segment sets are finite.
+
+Every retained segment is nondegenerate because it came from one of the two
+given finite polygonal sets, and both of its endpoints occur among the
+retained listed points.  Consider two distinct retained segments.  If both
+come from \(K\), their intersection points are listed points of \(K\) by
+\(\noderef{FinitePolygonalSet}\); the same argument applies if both come from
+\(L\).  In the remaining case one segment comes from \(K\) and the other
+from \(L\).  Every common point of those two segments belongs to
+\(K\cap L\), so it was explicitly added to the new listed point set.
+Thus the segment-incidence axiom for a finite polygonal set holds.
+
+Finally, the union of the new listed points and retained closed segments is
+exactly \(K\cup L\).  Inclusion from right to left follows from the carrier
+descriptions of \(K\) and \(L\).  Conversely, an old listed point or old
+segment belongs to its original carrier, while each newly added crossing
+point lies in both carriers.  Hence the constructed finite polygonal set has
+carrier \(K\cup L\), as claimed.
+\end{proof}

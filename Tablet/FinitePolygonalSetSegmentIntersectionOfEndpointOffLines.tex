@@ -1,0 +1,21 @@
+\begin{helper}[A segment with a generic endpoint meets a polygonal set finitely]
+Let \(K\) be a finite polygonal set and let \(u,v\in\mathbb R^2\).  If
+\(v\) lies on the supporting line of no listed segment of \(K\), then
+\([u,v]\cap K\) is finite.  The fixed endpoint \(u\) is allowed to belong
+to \(K\).
+\end{helper}
+\begin{proof}
+Fix a listed segment \(S=[a,b]\) of \(K\).  If
+\([u,v]\cap S\) contained two distinct points \(p,q\), then the affine line
+through \(p,q\) would be both the supporting line of \([u,v]\) and the
+supporting line of \(S\).  In particular \(v\) would lie on the supporting
+line of \(S\), contrary to the hypothesis.  Hence
+\([u,v]\cap S\) is a subsingleton and therefore finite.
+
+There are finitely many listed segments, so the union of these finite
+intersections is finite.  The listed point set of \(K\) is finite as well.
+By the carrier description in \(\noderef{FinitePolygonalSet}\), every point
+of \([u,v]\cap K\) is either a listed point or belongs to one of the
+segment intersections just considered.  Thus \([u,v]\cap K\) is contained
+in a finite set and is itself finite.
+\end{proof}

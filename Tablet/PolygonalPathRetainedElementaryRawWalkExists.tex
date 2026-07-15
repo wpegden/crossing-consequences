@@ -1,0 +1,55 @@
+\begin{helper}[Raw walk through retained elementary edges]
+Let \(\gamma\) be a polygonal path in the sense of \(\noderef{PolygonalPath}\),
+let \(V\) be a finite cut-vertex set containing every listed vertex of
+\(\gamma\), and let \(E\) be retained elementary edge data in the sense of
+\(\noderef{PolygonalPathRetainedElementaryEdges}\).  Then there is a finite
+walk list \(W\) from the source of \(\gamma\) to the target of \(\gamma\)
+such that every entry of \(W\) lies in \(V\), \(W\) has length at least two
+when the source and target are distinct, and each consecutive pair of entries
+is a retained edge in one of the two orientations.
+\end{helper}
+\begin{proof}
+Form an undirected graph whose vertices are points of the plane and where two
+points \(a,b\) are adjacent exactly when \(a\ne b\) and either \((a,b)\in E\)
+or \((b,a)\in E\).  This is loopless by the condition \(a\ne b\), and it is
+symmetric by exchanging the two orientations.
+
+Consider a nondegenerate listed segment
+\([v_i,v_{i+1}]\) of \(\gamma\).  The retained-edge data gives a sorted
+subdivision parameter list \(L_i\) containing \(0\) and \(1\), with every
+parameter in \([0,1]\).  By
+\(\noderef{FiniteSortedRealCutListEndpointEntries}\), the first entry of
+\(L_i\) is \(0\) and the last entry is \(1\).  Map this list by the affine
+parameterization
+\[
+  t\mapsto (1-t)v_i+tv_{i+1}.
+\]
+The mapped list therefore begins at \(v_i\) and ends at \(v_{i+1}\).  For
+each consecutive pair in the list, the exact-representation field of
+\(\noderef{PolygonalPathRetainedElementaryEdges}\) says that exactly one of
+the two orientations of that elementary subsegment is in \(E\), while the
+nondegeneracy field says the two endpoints are distinct.  Hence the mapped
+subdivision list is a graph chain from \(v_i\) to \(v_{i+1}\).  If the listed
+segment is degenerate, then \(v_i=v_{i+1}\), so the reflexive chain suffices.
+
+By \(\noderef{PolygonalPath}\), the original vertex list of \(\gamma\) is
+nonempty.  Applying the preceding
+paragraph to each consecutive pair in that list gives a chain in the
+reflexive-transitive closure of the graph adjacency relation from the head of
+the list to its last element.  Again by \(\noderef{PolygonalPath}\), the head
+is the source of \(\gamma\) and the last element is the target of \(\gamma\).
+Thus this gives a graph chain from the source to the target.  Choose a concrete
+list \(W\) realizing this chain.
+Then \(W\) begins at the source and ends at the target, and every consecutive
+pair of entries of \(W\) is adjacent in the graph, which is precisely the
+asserted retained-edge-or-reverse condition.
+
+It remains to check vertex membership and length.  The source lies in \(V\)
+because it is the first listed vertex of \(\gamma\).  Along an adjacent pair
+of \(W\), one orientation is a retained edge; the retained-edge data says both
+endpoints of every retained edge lie in \(V\).  Induction along the chain
+therefore puts every entry of \(W\) in \(V\).  Finally, if the source and
+target are distinct, a list beginning at the source and ending at the target
+cannot be a singleton, so it has length at least two.
+\end{proof}
+

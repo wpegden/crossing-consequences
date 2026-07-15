@@ -1,0 +1,60 @@
+\begin{helper}
+Let $\gamma$ be a polygonal path, let $V$ be a finite set of cut vertices, and
+let $D$ be retained elementary edge data for $\gamma$ and $V$.  Assume that for
+every pair of listed original segments of $\gamma$ whose closed intersection is
+finite, every point of that intersection belongs to $V$.  Then any two distinct
+retained edges of $D$ meet exactly in their common endpoint set:
+\[
+  [e_1,e_2]\cap[f_1,f_2]=\{e_1,e_2\}\cap\{f_1,f_2\}.
+\]
+\end{helper}
+\begin{proof}
+We use the retained-edge data from \noderef{PolygonalPathRetainedElementaryEdges}
+and the no-cut-open consequence \noderef{PolygonalPathRetainedElementaryEdgeNoCutOpen}.
+First observe that no endpoint of one retained edge lies in the relative interior
+of another retained edge.  Indeed, every retained endpoint belongs to $V$ by the
+retained-edge data, and the no-cut-open lemma says that no point of $V$ lies in
+the relative interior of any retained edge.
+
+It remains to prove that the two open retained subsegments are disjoint.  Suppose
+for contradiction that a point $x$ lies in both relative interiors.  Recover from
+the retained-edge data parent listed segments
+\([A_i,B_i]\) and \([A_j,B_j]\) whose elementary subsegments contain the retained
+edges.  Since the retained edges are contained in their parent listed segments,
+$x$ lies in
+\([A_i,B_i]\cap[A_j,B_j]\).
+
+If this parent intersection is finite, the cut-vertex hypothesis, which is the
+finite-intersection field supplied by
+\noderef{PolygonalPathPairwiseCutVertexSetExists}, puts $x$ in $V$.  This
+contradicts the no-cut-open property for the first retained edge.
+
+If the parent intersection is not finite, then it cannot be subsingleton: if every
+two points in it were equal, it would be finite.  Hence there are distinct
+points $p,q$ in the parent intersection; since the parent intersection is an
+intersection of two convex segments, the whole segment $[p,q]$ is contained in
+the parent intersection.  Therefore the affine line through $A_i,B_i$ equals the
+affine line through $A_j,B_j$, because both contain the two distinct points $p,q$.
+Parameterize this common affine line by the injective affine map
+$t\mapsto (1-t)A_i+tB_i$.  The two retained edges become two nondegenerate real
+intervals.  Their open intervals contain the same parameter corresponding to
+$x$, while no endpoint of either interval lies in the other open interval by the
+endpoint observation above.  For real intervals, two open intervals with a common
+point and with no endpoint of either in the other must have the same unordered
+pair of endpoints: otherwise one minimum or maximum endpoint would lie strictly
+between the other interval's endpoints.  Thus the two retained edges have the
+same unordered endpoint pair.  The retained representative injectivity field of
+$D$ then forces the oriented retained edges to be equal, contradicting their
+assumed distinctness.
+
+So the open retained subsegments are disjoint.  Now let $y$ lie in the closed
+intersection of two distinct retained edges.  If $y$ were not an endpoint of the
+first edge, then $y$ would be in its relative interior unless it is an endpoint of
+the second edge; in that endpoint case the first paragraph again forbids it.
+If it is also not an endpoint of the second edge, then $y$ lies in both relative
+interiors, contradicting open disjointness.  Hence $y$ is an endpoint of the
+first edge, and the symmetric argument shows that it is an endpoint of the
+second.  The reverse inclusion is immediate because a common endpoint lies on
+both closed segments.
+\end{proof}
+
