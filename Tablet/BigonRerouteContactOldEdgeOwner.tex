@@ -1,0 +1,108 @@
+\begin{helper}[Graph-edge owner of a clean bigon contact]
+Let \(D\) be an ordinary polygonal drawing of a finite simple graph \(G\),
+let \(\alpha,\beta\) be edges, let \(u\) be a vertex, and let
+\(x,y,z\in\mathbb R^2\).  Let \(A,B,B^+,R_\beta,H\subseteq\mathbb R^2\),
+where \(D(u)\in A\), the sets \(A,B,B^+\) are closed, and
+\[
+ R_\beta=|\gamma_D(\beta)|\setminus
+   \bigl((B\cup B^+)\setminus\{y\}\bigr).
+\]
+Assume that
+\[
+\begin{split}
+H={}&\bigcup_{e\in E(G)}
+\begin{cases}
+ |\gamma_D(e)|\setminus(A\setminus\{D(u),x\}),&e=\alpha,\\
+ |\gamma_D(e)|\setminus
+  \bigl((B\setminus\{D(u),x\})\cup(B^+\setminus\{x,y\})\bigr),&e=\beta,\\
+ |\gamma_D(e)|,&e\notin\{\alpha,\beta\},
+\end{cases}\\
+&\quad\cup\{D(v):v\ne u\}.
+\end{split}
+\]
+Let \(K\) be a finite polygonal presentation with \(|K|=H\), such that
+every \(D(v)\), \(v\ne u\), is a listed point of \(K\).  Suppose \(z\) is
+not a listed point of \(K\), \(z\notin A\cup B\cup B^+\), and for some listed
+segment \(s=(s_1,s_2)\) of \(K\),
+\[
+ z\in(s_1,s_2).
+\]
+Finally, suppose \(r>0\) and the presentation is an exact one-branch model at
+\(z\):
+\[
+ B(z,r)\cap H=B(z,r)\cap[s_1,s_2].
+\]
+Then there is an edge \(e\) such that
+\begin{enumerate}
+\item \(z\in\gamma_D(e)^\circ\), and every edge whose relative interior
+contains \(z\) equals \(e\);
+\item if \(e=\alpha\), then \(z\) belongs to the retained
+\(\alpha\)-summand
+\( |\gamma_D(\alpha)|\setminus(A\setminus\{D(u),x\})\), and if
+\(e=\beta\), then \(z\in R_\beta\);
+\item for some elementary segment
+\([a_i,a_{i+1}]\) of \(\gamma_D(e)\) containing \(z\), there is a nonzero
+real number \(c\) such that
+\[
+ a_{i+1}-a_i=c(s_2-s_1).
+\]
+\end{enumerate}
+\end{helper}
+\begin{proof}
+First, \(z\ne D(u)\), since \(D(u)\in A\) whereas
+\(z\notin A\cup B\cup B^+\).  If \(v\ne u\), then \(D(v)\) is a listed
+point of \(K\); hence the assumption that \(z\) is not listed gives
+\(z\ne D(v)\).  Thus \(z\) is not any graph-vertex image.
+
+Because \(A\cup B\cup B^+\) is closed and does not contain \(z\), choose
+\(\varepsilon>0\) such that
+\[
+ B(z,\varepsilon)\cap(A\cup B\cup B^+)=\emptyset.
+\]
+Put \(r_0=\min(r,\varepsilon)>0\).  We record the following consequence for
+every edge \(f\) and every elementary segment \([a,b]\) of
+\(\gamma_D(f)\) that contains \(z\).  Every
+\(w\in B(z,r_0)\cap[a,b]\) belongs to \(H\).  Indeed, if \(f=\alpha\), then
+\(w\notin A\), so \(w\) lies in the retained \(\alpha\)-summand in the
+displayed definition of \(H\).  If \(f=\beta\), then \(w\notin B\cup B^+\),
+so it lies in the retained \(\beta\)-summand.  For every other edge, its
+whole carrier is a summand of \(H\).  The exact local model then gives
+\[
+ B(z,r_0)\cap[a,b]\subseteq[s_1,s_2].
+\]
+The segment \([a,b]\) is nondegenerate because the vertex list of a
+polygonal arc has no repetitions by \(\noderef{PolygonalArc}\).  Apply
+\(\noderef{BigonRerouteLocalSegmentDirection}\) to conclude that
+\[
+ b-a=c_f(s_2-s_1)
+\]
+for some \(c_f\ne0\).  This proves the direction-transfer assertion for
+every possible old elementary segment through \(z\), without identifying a
+listed presentation segment with an elementary segment of a graph edge.
+
+Since \(z\in(s_1,s_2)\) and \(s\) is listed, the carrier equation in
+\(\noderef{FinitePolygonalSet}\) gives \(z\in|K|=H\).  Expand the displayed
+definition of \(H\).  The isolated-vertex alternative is impossible by the
+first paragraph.  Therefore \(z\) lies in the retained summand of some edge
+\(e\), and in particular \(z\in|\gamma_D(e)|\).  The two endpoints of this
+arc are graph-vertex images by \(\noderef{OrdinaryPolygonalDrawing}\), while
+\(z\) is no graph-vertex image.  The relative-interior carrier-minus-endpoints
+equation in \(\noderef{PolygonalArc}\) therefore gives
+\(z\in\gamma_D(e)^\circ\).  The same retained-summand membership proves the
+stated conclusion when \(e=\alpha\).  When \(e=\beta\), the facts
+\(z\in|\gamma_D(\beta)|\) and \(z\notin B\cup B^+\), together with the
+defining equation for \(R_\beta\), give \(z\in R_\beta\).
+
+It remains to prove uniqueness.  Suppose a second edge \(f\ne e\) also has
+\(z\in\gamma_D(f)^\circ\).  The transversality field of
+\(\noderef{OrdinaryPolygonalDrawing}\) supplies elementary segments of
+\(\gamma_D(e)\) and \(\gamma_D(f)\) through \(z\) whose direction vectors are
+not scalar multiples.  The direction-transfer conclusion proved in the
+second paragraph applies separately to those two segments.  Both direction
+vectors are nonzero scalar multiples of \(s_2-s_1\), so one is a scalar
+multiple of the other, a contradiction.  Thus \(e\) is the unique edge
+whose relative interior contains \(z\).  Finally, the carrier equation in
+\(\noderef{PolygonalArc}\), applied to \(\gamma_D(e)\), supplies an elementary
+segment containing \(z\), and the already proved direction transfer supplies
+its required nonzero scalar.
+\end{proof}

@@ -28,7 +28,10 @@
 | ArcCrossingTailSourcePrefixData | proof | Source-prefix avoidance data for the ordered tail | closed |
 | ArcCrossingTerminalSlitDiskData | proof | Terminal slit disk for a bypass tail | closed |
 | BigonReroute | proof | Tail-free rerouting of one side of a polygonal bigon | open |
+| BigonRerouteContactOldEdgeOwner | proof | Graph-edge owner of a clean bigon contact | closed |
 | BigonRerouteCrossingCountBound | proof | Finite crossing-count replacement bound | closed |
+| BigonRerouteFinitePresentationLocalBranch | proof | Exact local branch of a finite polygonal presentation | closed |
+| BigonRerouteLocalSegmentDirection | proof | Direction forced by an exact local segment branch | closed |
 | BigonRerouteOrderedBetaTailData | definition | - | closed |
 | BigonRerouteSpliceCount | proof | Splicing a copied prefix to an ordered beta tail | closed |
 | CircleLineNoThreePoints | proof | A line contains at most two points of one circle | closed |
@@ -558,4 +561,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 539/553 closed
+**Summary:** 542/556 closed

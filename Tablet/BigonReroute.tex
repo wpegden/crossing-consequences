@@ -65,7 +65,12 @@ non-\(u\) vertex image lies in \(H\), and let finite sets \(X_A,X_B\) satisfy
    p\in B\setminus\{D(u),x\}\ \hbox{and}\ p\in H.
 \]
 The \(A\)-prefix is supplied cleanly: there is a finite polygonal
-presentation \(K\) of \(H\), with every listed point of \(K\) in \(Z\), such
+presentation \(K\) of \(H\) such that
+\[
+ v\ne u\Longrightarrow D(v)\in\operatorname{points}(K),\qquad
+ \operatorname{points}(K)\subseteq Z,
+\]
+and such
 that the chosen clean arc is exactly \(A_0\), and every \(p\in X_A\) lies in
 an open listed segment of \(A_0\) and in a unique open listed segment of
 \(K\), with nonparallel directions.  Around every such \(p\) there is a
@@ -272,10 +277,24 @@ Replace only the \(\beta\)-arc of \(D\) by \(\beta'\).
 
 Intersections of two unchanged edges are unchanged.  Intersections on the
 retained tail are old intersections.  Every intersection on the new prefix is
-one of the clean contacts in \(X_{\rm new}\); its unique listed \(K\)-segment,
-nonparallel direction, and avoidance of listed points rule out tangency,
-overlap, and a triple meeting.  Thus the resulting edge assignment is an
-ordinary polygonal drawing \(D'\).
+one of the clean contacts in \(X_{\rm new}\).  Such a contact avoids
+\(A\cup B\cup B^+\), the listed points of \(K\), and hence every non-\(u\)
+vertex image.  Since it lies in an open listed segment of \(K\),
+\(\noderef{BigonRerouteFinitePresentationLocalBranch}\) gives a fresh
+positive-radius ball centered at the contact in which \(K\), and hence
+\(H=|K|\), is exactly that one listed segment.  Apply
+\(\noderef{BigonRerouteContactOldEdgeOwner}\), using this contact-centered
+model and the displayed equations for \(H\) and \(R_\beta\): it identifies
+the unique
+surviving old graph edge through the contact, supplies an elementary segment
+of that actual old edge, and proves that this actual segment direction is a
+nonzero scalar multiple of the listed \(K\)-segment direction.  This transfer
+is essential: a segment listed by \(K\) is not itself an elementary segment
+of a graph edge and is not passed directly to the transversality field of
+\(\noderef{OrdinaryPolygonalDrawing}\).  Combining the transferred direction
+with the attachment's nonparallel new-prefix direction rules out tangency and
+overlap; uniqueness of the owner rules out a triple meeting.  Thus the
+resulting edge assignment is an ordinary polygonal drawing \(D'\).
 
 Its crossing set is contained in
 \[

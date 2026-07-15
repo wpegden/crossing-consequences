@@ -1,0 +1,35 @@
+\begin{helper}[Direction forced by an exact local segment branch]
+Let \(a,b,c,d,z\in\mathbb R^2\), with \(a\ne b\).  Suppose
+\(z\in[a,b]\cap[c,d]\).  If \(r>0\) and
+\[
+ B(z,r)\cap[a,b]\subseteq[c,d],
+\]
+then there is a nonzero real number \(\lambda\) such that
+\[
+ b-a=\lambda(d-c).
+\]
+\end{helper}
+\begin{proof}
+Write \(z=\operatorname{lineMap}(a,b;u)\) with \(u\in[0,1]\).  The inverse
+image of \(B(z,r)\) under the continuous affine map
+\(t\mapsto\operatorname{lineMap}(a,b;t)\) is an open neighborhood of \(u\).
+Choose \(v\in[0,1]\), distinct from \(u\), in this neighborhood.  Concretely,
+if \(u<1\), add the smaller of half the neighborhood radius and
+\((1-u)/2\); if \(u=1\), subtract the smaller of half the neighborhood radius
+and \(1/2\).  Thus
+\(w=\operatorname{lineMap}(a,b;v)\) lies in \(B(z,r)\cap[a,b]\) and
+\(w\ne z\).  The local containment puts \(w\) in \([c,d]\).
+
+Choose \(s,q\in[0,1]\) with
+\(z=\operatorname{lineMap}(c,d;s)\) and
+\(w=\operatorname{lineMap}(c,d;q)\).  Since \(w\ne z\), both \(v-u\) and
+\(q-s\) are nonzero.  Subtracting the two affine parameterizations gives
+\[
+ w-z=(v-u)(b-a)=(q-s)(d-c).
+\]
+Multiplication by \((v-u)^{-1}\) yields
+\[
+ b-a=((v-u)^{-1}(q-s))(d-c),
+\]
+and the displayed scalar is nonzero.
+\end{proof}

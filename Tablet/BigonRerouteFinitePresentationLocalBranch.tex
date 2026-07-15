@@ -1,0 +1,29 @@
+\begin{helper}[Exact local branch of a finite polygonal presentation]
+Let \(K\) be a finite polygonal set, let \(s=(s_1,s_2)\) be one of its
+listed segments, and let \(z\notin\operatorname{points}(K)\) satisfy
+\(z\in(s_1,s_2)\).  Then there is \(r>0\) such that
+\[
+ B(z,r)\cap |K|=B(z,r)\cap[s_1,s_2].
+\]
+\end{helper}
+\begin{proof}
+Let \(F\) be the union of the finite set \(\operatorname{points}(K)\) and
+all listed segments of \(K\) other than \(s\).  This is a finite union of
+closed sets, hence is closed.  We claim that \(z\notin F\).  It is not a
+listed point by hypothesis.  If it belonged to a listed segment \(t\ne s\),
+then it would belong to both \([s_1,s_2]\) and \(t\).  The
+segment-intersection field of \(\noderef{FinitePolygonalSet}\) would make
+\(z\) a listed point, again a contradiction.
+
+The complement of \(F\) is therefore an open neighborhood of \(z\).  Choose
+\(r>0\) with \(B(z,r)\subseteq F^c\).  By the carrier equation in
+\(\noderef{FinitePolygonalSet}\), every point of \(|K|\) is either a listed
+point or belongs to a listed segment.  Inside \(B(z,r)\), the listed-point
+alternative and every segment other than \(s\) are excluded by the choice of
+\(F\).  Hence
+\[
+ B(z,r)\cap|K|\subseteq B(z,r)\cap[s_1,s_2].
+\]
+Conversely, \([s_1,s_2]\subseteq|K|\) by the same carrier equation, so the
+reverse inclusion holds as well.
+\end{proof}

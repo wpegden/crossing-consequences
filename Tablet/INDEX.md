@@ -25,8 +25,11 @@
 | ArcCrossingSegmentParameterGapPiece | helper | proof | closed | - | Safe original gap between consecutive occurrence parameters | PolygonalArc, PolygonalPathOriginalSegmentGap |
 | ArcCrossingTailSourcePrefixData | helper | proof | closed | - | Source-prefix avoidance data for the ordered tail | ArcCrossingOldPrefixDisjointTail, PolygonalArcCarrierCompact, PolygonalArcEndpointIsolationExists, PositiveSeparation |
 | ArcCrossingTerminalSlitDiskData | helper | proof | closed | - | Terminal slit disk for a bypass tail | ArcCrossingEarlierPrefix, PlanarSlitDiskEndpointConesAvoidRay, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcTargetEndpointRayCover, PolygonalArcTerminalEndpointLeftCone |
-| BigonReroute | lemma | proof | open | - | Tail-free rerouting of one side of a polygonal bigon | BigonRerouteSpliceCount, EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcFromEndpointGluedPieces, PolygonalSideStrips |
+| BigonReroute | lemma | proof | open | - | Tail-free rerouting of one side of a polygonal bigon | BigonRerouteContactOldEdgeOwner, BigonRerouteFinitePresentationLocalBranch, BigonRerouteSpliceCount, EndpointSidePrefixConstruction, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc, PolygonalArcFromEndpointGluedPieces, PolygonalSideStrips |
+| BigonRerouteContactOldEdgeOwner | helper | proof | closed | - | Graph-edge owner of a clean bigon contact | BigonRerouteLocalSegmentDirection, FinitePolygonalSet, OrdinaryPolygonalDrawing, PolygonalArc |
 | BigonRerouteCrossingCountBound | helper | proof | closed | - | Finite crossing-count replacement bound | Preamble |
+| BigonRerouteFinitePresentationLocalBranch | helper | proof | closed | - | Exact local branch of a finite polygonal presentation | FinitePolygonalSet |
+| BigonRerouteLocalSegmentDirection | helper | proof | closed | - | Direction forced by an exact local segment branch | Preamble |
 | BigonRerouteOrderedBetaTailData | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | BigonRerouteSpliceCount | helper | proof | closed | - | Splicing a copied prefix to an ordered beta tail | BigonRerouteCrossingCountBound, BigonRerouteOrderedBetaTailData, OrdinaryPolygonalDrawing |
 | CircleLineNoThreePoints | lemma | proof | closed | - | A line contains at most two points of one circle | Preamble |
@@ -557,4 +560,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 553 nodes | **Closed:** 539 | **Open:** 14
+**Total:** 556 nodes | **Closed:** 542 | **Open:** 14

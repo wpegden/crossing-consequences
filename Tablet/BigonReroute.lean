@@ -1,4 +1,6 @@
 import Tablet.BigonRerouteSpliceCount
+import Tablet.BigonRerouteContactOldEdgeOwner
+import Tablet.BigonRerouteFinitePresentationLocalBranch
 import Tablet.EndpointSidePrefixConstruction
 import Tablet.FinitePolygonalSet
 import Tablet.OrdinaryPolygonalDrawing
@@ -122,6 +124,13 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                                                     Aclean.source = D.vertexPlacement u ∧
                                                                       Aclean.target = x ∧
                                                                         Kclean.carrier = H ∧
+                                                                          (∀ v : V,
+                                                                            v ≠ u →
+                                                                              D.vertexPlacement v ∈
+                                                                                (Kclean.points :
+                                                                                  Set
+                                                                                    (EuclideanSpace ℝ
+                                                                                      (Fin 2)))) ∧
                                                                           (Kclean.points :
                                                                               Set (EuclideanSpace ℝ (Fin 2))) ⊆ Bad ∧
                                                                           (∀ p : EuclideanSpace ℝ (Fin 2),
