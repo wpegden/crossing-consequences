@@ -3,8 +3,8 @@ Let \(D\) be an ordinary polygonal drawing, let \(\beta\) be an edge incident
 with \(u\), and let \(x\) be an old crossing in
 \(\gamma_D(\beta)^\circ\).  Let \(y\ne x\) also lie in
 \(\gamma_D(\beta)^\circ\).  Suppose \(B\subseteq|\gamma_D(\beta)|\),
-\(y\in B^+\), \(x\) is the only old crossing on \(B^+\), and no vertex image
-lies on \(B^+\).  Let
+\(y\in B^+\), every point of \(B^+\) that is an old crossing equals \(x\),
+and no vertex image lies on \(B^+\).  Let
 \[
  p\in X_B\quad\Longleftrightarrow\quad
  p\in B\setminus\{D(u),x\}\ \hbox{ and }\ p\in H.
@@ -43,16 +43,16 @@ edge interiors lies in
 \begin{proof}
 First, \(y\) lies in the old \(\beta\)-relative interior.  If an unchanged
 edge also contained \(y\) in its relative interior, the old crossing-set
-specification would make (y) an old crossing.  The clean-(B^+) hypothesis
-would then give (y=x), contrary to the choice of (y).  Thus no unchanged
-edge meets (y) in its relative interior.
+specification would make (y) an old crossing.  The hypothesis that every point
+of \(B^+\) that is an old crossing equals \(x\) would then give (y=x), contrary
+to the choice of (y).  Thus no unchanged edge meets (y) in its relative interior.
 
 The relative interior of the concatenated \(\beta\)-arc splits into the new
 prefix relative interior, the join point (y), and the retained-tail
 relative interior.  This follows directly from its carrier and endpoint
 equations.  A vertex on the first part is excluded by the prefix
-classification; a vertex at (y) is excluded by the clean-(B^+) hypothesis;
-and a vertex on the last part is excluded by the old drawing's vertex law in
+classification; a vertex at (y) is excluded by the no-vertex-on-\(B^+\)
+hypothesis; and a vertex on the last part is excluded by the old drawing's vertex law in
 \noderef{OrdinaryPolygonalDrawing},
 because the tail relative interior is contained in the old
 \(\beta\)-relative interior.  All unchanged edges retain the old vertex law.
