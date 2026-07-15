@@ -8,7 +8,7 @@ noncomputable section
 -- [TABLET NODE: EndpointSidePrefixEventBallSurgery]
 lemma EndpointSidePrefixEventBallSurgery
     (P predecessor approach : PolygonalArc)
-    (SelectedSide H Rbeta Bad Forbidden StartSector :
+    (SelectedSide H Rbeta Bad Forbidden StartSector EndpointControl :
       Set (EuclideanSpace ℝ (Fin 2)))
     (h terminalGate : EuclideanSpace ℝ (Fin 2))
     (K : FinitePolygonalSet)
@@ -28,10 +28,15 @@ lemma EndpointSidePrefixEventBallSurgery
           (P.carrier ∩
             (predecessor.carrier ∪ approach.carrier ∪
               segment ℝ h terminalGate)) →
+          P.source ∈ EndpointControl →
+          P.target ∈ EndpointControl →
           (∃ hfirst : 0 + 1 < P.vertices.length,
             segment ℝ P.vertices[0] P.vertices[1] ⊆
                 StartSector ∪ ({P.source} : Set (EuclideanSpace ℝ (Fin 2))) ∧
-              openSegment ℝ P.vertices[0] P.vertices[1] ⊆ StartSector) →
+              openSegment ℝ P.vertices[0] P.vertices[1] ⊆ StartSector ∧
+              segment ℝ P.vertices[0] P.vertices[1] ⊆ EndpointControl) →
+          predecessor.carrier ∪ approach.carrier ∪
+              segment ℝ h terminalGate ⊆ EndpointControl →
           StartSector ∩ H =
             (∅ : Set (EuclideanSpace ℝ (Fin 2))) →
           (K.points : Set (EuclideanSpace ℝ (Fin 2))) ⊆ Bad →
@@ -55,6 +60,11 @@ lemma EndpointSidePrefixEventBallSurgery
                                   segment ℝ s.1 s.2 ∧
                               Metric.ball p (eventRadius p) ∩ Rbeta =
                                 (∅ : Set (EuclideanSpace ℝ (Fin 2)))) →
+                    (∀ p : EuclideanSpace ℝ (Fin 2),
+                      p ∈ XA →
+                        Disjoint
+                          (Metric.closedBall p (eventRadius p))
+                          EndpointControl) →
                     (∀ p q : EuclideanSpace ℝ (Fin 2),
                       p ∈ XA → q ∈ XA → p ≠ q →
                         Disjoint

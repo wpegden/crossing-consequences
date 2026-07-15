@@ -24,25 +24,27 @@ segment has carrier in \(U_0\cup\{s(A)\}\) and open part in \(U_0\).
 \begin{proof}
 By \(\noderef{PolygonalSideStrips}\), the selected set \(\Sigma\) is open
 and connected.  The source of \(C_{\rm prev}\) lies in its carrier and hence
-in \(\Sigma\).  List all elementary segments of
+in \(\Sigma\).  Put \(b=s(C_{\rm prev})\).  List all elementary segments of
 \(C_{\rm prev},P_{\rm in}\), and \([h,g]\); call their finitely many
 supporting lines \(L_1,\ldots,L_m\).  Since \(U_0\) is a nonempty open set,
 \(\noderef{FinitePointLineAvoidance}\) supplies a point
-\(a_0\in U_0\) outside every \(L_i\) and distinct from \(s(A)\).  Convexity
+\(a_0\in U_0\) outside every \(L_i\) and distinct from both \(s(A)\) and
+\(b\).  Convexity
 and \(s(A)\in\overline{U_0}\) imply
 \([s(A),a_0]\subseteq U_0\cup\{s(A)\}\) and
 \((s(A),a_0)\subseteq U_0\).
 In particular, the fixed initial segment is not contained in any \(L_i\):
 even if its source lies on \(L_i\), its other endpoint does not.
 
-Put \(b=s(C_{\rm prev})\).  Choose an open ball
+Choose an open ball
 \(B(b,\delta)\subseteq\Sigma\).  Again by
 \(\noderef{FinitePointLineAvoidance}\), choose a point
 \(b_0\in B(b,\delta)\) which is distinct from \(b\) and \(a_0\), lies on
-none of the lines \(L_i\), and, whenever the two defining points are distinct,
+none of the lines \(L_i\), lies off the supporting line of the protected
+segment \([s(A),a_0]\), and, whenever the two defining points are distinct,
 lies on neither the line through \(b,s(A)\) nor the line through \(b,a_0\).
-After decreasing \(\delta\) if necessary, the whole segment \([b_0,b]\)
-lies in \(\Sigma\).  Thus this fixed final segment has only isolated
+The ball is convex, so the whole segment \([b_0,b]\) lies in \(\Sigma\).
+Thus this fixed final segment has only isolated
 intersections with every terminal elementary segment; it cannot overlap one,
 because \(b_0\notin L_i\).
 
@@ -54,8 +56,19 @@ Conversely, if \(y\notin Y\), a ball about \(y\) contained in \(\Sigma\)
 cannot contain a point of \(Y\), since the segment from that point to \(y\)
 would append to a chain.  Hence both \(Y\) and its relative complement are
 open in the connected set \(\Sigma\).  Since \(a_0\in Y\), we have
-\(Y=\Sigma\), and in particular \(b_0\in Y\).  Append \([b_0,b]\) to the
-resulting chain.
+\(Y=\Sigma\), and in particular \(b_0\in Y\).
+
+Write the resulting chain as
+\(a_0=v_0,v_1,\ldots,v_n=b_0\).  If it has no free internal vertex, then
+\(n=1\) and \([a_0,b_0]\subseteq\Sigma\).  Compactness of this segment and
+openness of \(\Sigma\) give a positive tolerance within which its midpoint
+may be moved while both new segments remain in \(\Sigma\).  Insert a point
+\(w\) in that tolerance ball, chosen off the finitely many lines already
+listed, off the line through \(a_0,b_0\), and off every line through two of
+the four fixed vertices \(s(A),a_0,b_0,b\).  Replace \([a_0,b_0]\) by
+\([a_0,w]\cup[w,b_0]\).  Thus in every case the middle chain has at least
+one genuinely movable internal vertex.  Append \([b_0,b]\) only after this
+insertion.
 
 Crucially, prepend \([s(A),a_0]\) to this chain before simplifying it.  Move
 the finitely many free internal vertices by sufficiently small amounts inside
@@ -80,7 +93,13 @@ shows that no two distinct, nonconsecutive chain segments have a common
 nondegenerate subsegment, no chain segment is contained in a terminal
 supporting line, and no vertex lies on a nonincident segment unless it is one
 of the isolated intersections that will be subdivided.  The four fixed
-vertices already have the same nonoverlap properties by their choices.
+vertices already have the same nonoverlap properties by their choices:
+\([s(A),a_0]\) and the first middle segment have only the common endpoint
+\(a_0\), the last middle segment and \([b_0,b]\) have only the common endpoint
+\(b_0\), and the two nonincident fixed end segments cannot have a
+nondegenerate overlap because \(b_0\) is off the supporting line of
+\([s(A),a_0]\).  The inserted waypoint handles exactly the former
+zero-free-vertex case, so the induction above applies to every middle chain.
 Consequently two
 nonidentical chain segments, or a chain segment and a terminal elementary
 segment, meet in at most one point unless they are consecutive chain

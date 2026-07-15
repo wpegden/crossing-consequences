@@ -5,6 +5,7 @@ suppose that their relative interiors meet.  Then there is an ordinary
 polygonal drawing \(D'\) of \(G\) with strictly fewer crossings than \(D\).
 \end{lemma}
 \begin{proof}
+SKETCH:
 First clean the finitely many old crossing points that occur at a listed bend
 of one of their two edge arcs.  Choose pairwise disjoint closed disks around
 those points, containing no graph vertex, no other old crossing, and no edge
@@ -114,10 +115,16 @@ straight transverse diameters and no other old edge portion appears.  The
 firstness argument supplies copied-prefix/retained-tail disjointness.  The
 preliminary disk replacements put every remaining contact in open elementary
 segments; shrinking pairwise disjoint control disks around those contacts
-supplies the non-tail clean disk models.  In the explicit signed-rectangle
-collar construction below, shrink each control disk once more so that its
+supplies the non-tail clean disk models.  Choose the source sector, the
+terminal control cells described below, and these finitely many disks as one
+family of compactly separated pieces.  Every event center is an interior
+contact of the copied prefix, hence differs from the source and terminal
+crossing.  After reserving the source and terminal neighborhoods, shrink each
+control disk once more so that its closed ball avoids both closures and its
 intersection with the chosen strip is the convex side rectangle cut out by
-the local straight branch.  The closed disks remain pairwise disjoint.
+the local straight branch.  Finiteness and the stated distinctness give
+positive radii satisfying all these inequalities simultaneously.  The closed
+disks remain pairwise disjoint.
 
 Construct the collar with its source sector as one coherent object.  List the
 segments and bends of the copied prefix.  Choose disjoint vertex disks and
@@ -150,6 +157,9 @@ segment, while outside the event disks the selected strip is disjoint from
 the remaining drawing.  Consequently the constructed strip satisfies the
 global avoidance and event-ball coverage hypotheses of
 \(\noderef{BigonReroute}\), including convexity of every event-ball slice.
+The simultaneous shrinking also makes every closed event ball disjoint from
+\(\overline{U_0}\) and from the closure of the reserved terminal incoming
+cell \(V_{\rm in}\).
 
 It remains to construct, rather than assume, the fixed terminal geometry
 required by \(\noderef{BigonReroute}\).  In affine coordinates on

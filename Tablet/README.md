@@ -92,7 +92,7 @@
 | EndpointSidePrefixAttachment | definition | - | closed |
 | EndpointSidePrefixConstruction | proof | Tail-free side-prefix corridor with fixed terminal geometry | closed |
 | EndpointSidePrefixCoreSimplePath | proof | The globally simple source-to-predecessor chain | open |
-| EndpointSidePrefixEventBallSurgery | proof | Contact reduction in the original clean event balls | open |
+| EndpointSidePrefixEventBallSurgery | proof | Contact reduction in endpoint-free clean event balls | open |
 | EndpointSidePrefixTerminalAssembly | proof | First-contact truncation and explicit terminal attachment | open |
 | EndpointUnitChordMultiplePointControl | proof | Initial chord family in the unit disk | closed |
 | EndpointUnitDiskAlternatingVertexList | definition | - | closed |

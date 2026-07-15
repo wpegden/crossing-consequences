@@ -72,7 +72,8 @@ an open listed segment of \(A_0\) and in a unique open listed segment of
 positive-radius disk in which \(H\) is exactly that listed \(K\)-segment and
 which is disjoint from \(R_\beta\).
 Fix its radius as \(\rho_p>0\).  Assume the closed event balls are pairwise
-disjoint, each strip slice \(\Sigma\cap B(p,\rho_p)\) is convex, and
+disjoint, each strip slice \(\Sigma\cap B(p,\rho_p)\) is convex, and each
+closed event ball is disjoint from \(\overline{U_0}\).  Assume also
 \[
  \Sigma\cap(B\cup B^+\cup R_\beta\cup Z)=\emptyset,
 \]
@@ -165,6 +166,7 @@ In addition,
  \overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\},\quad
  \overline{V_{\rm in}}\cap\overline{W_{\rm term}}=\emptyset.
 \]
+Every closed event ball is disjoint from \(\overline{V_{\rm in}}\).
 
 Then there are a polygonal arc \(B'\) and an ordinary drawing \(D'\) of \(G\)
 such that \(D'\) has the same vertex placement as \(D\), every edge other
@@ -182,6 +184,7 @@ No vertex image other than \(D(u)\) lies on \(B'\), and
 \]
 \end{lemma}
 \begin{proof}
+SKETCH:
 Write \(u_0=D(u)\).  The ordinary-drawing hypotheses and the clean short
 subarc \(B^+\) imply that \(u_0,x,y\) are distinct,
 \[
@@ -209,7 +212,11 @@ Apply \(\noderef{EndpointSidePrefixConstruction}\) with this initial sector,
 the clean presentation \(K\), the fixed regions
 \(U_{\rm term},W_{\rm term},Q_x\), the gates \(g,z,\omega\), and the supplied
 selected-side predecessor and approach, using the supplied radius function
-\(p\mapsto\rho_p\).  Every hypothesis is one of the
+\(p\mapsto\rho_p\).  The two closed-ball separation assumptions make the
+construction's endpoint-control set
+\(\overline{U_0}\cup\overline{V_{\rm in}}\) disjoint from every event ball;
+that set contains the protected source piece, both core endpoints, and the
+entire terminal approach.  Every remaining hypothesis is one of the
 displayed assumptions above, except the just-verified endpoint intersections
 and absence of a common segment.  It produces an attachment \(E\) with prefix
 pieces \(C_0,\ldots,C_r\), terminal side \(T^-\), terminal connector \(T^+\),

@@ -100,6 +100,11 @@ lemma EndpointSidePrefixConstruction
                                                             Set
                                                               (EuclideanSpace ℝ
                                                                 (Fin 2)))) →
+                                          (∀ p : EuclideanSpace ℝ (Fin 2),
+                                            p ∈ XA →
+                                              Disjoint
+                                                (Metric.closedBall p (eventRadius p))
+                                                (closure StartSector)) →
                                           (∀ p q : EuclideanSpace ℝ (Fin 2),
                                             p ∈ XA → q ∈ XA → p ≠ q →
                                               Disjoint
@@ -294,7 +299,13 @@ lemma EndpointSidePrefixConstruction
                                                                                                         (∅ :
                                                                                                           Set
                                                                                                             (EuclideanSpace ℝ
-                                                                                                              (Fin 2)))) →
+                                                                                                              (Fin 2))) ∧
+                                                                                                        (∀ p : EuclideanSpace ℝ (Fin 2),
+                                                                                                          p ∈ XA →
+                                                                                                            Disjoint
+                                                                                                              (Metric.closedBall p
+                                                                                                                (eventRadius p))
+                                                                                                              (closure Vin))) →
                                                                 ∃ E :
                                                                   EndpointSidePrefixAttachment
                                                                     Aarc Barc BplusArc
@@ -360,7 +371,7 @@ lemma EndpointSidePrefixConstruction
     hSourceEq hTargetEq hBplusSource hSourceNeTarget hTargetNeBplusTarget
     hSourceNeBplusTarget hAB hABplus hBBplus hBplusH hRbetaH hATail
     hBplusTargetTail hTailOld hBplusTargetNotA hXA hNoCommonSegment
-    hCleanEvent hEventBall hClosedBalls hSideAvoid hSideTerminalAvoid
+    hCleanEvent hEventBall hSourceEventSeparation hClosedBalls hSideAvoid hSideTerminalAvoid
     hSideH hStartOpen hStartConvex hStartSubset hSourceClStart
     hSourceNotStart hStartAvoid hAtargetDelta hBtargetDelta hBplusDelta
     hQDelta hQConvex hQCompact hAtargetClQ hQNontrivial hBtargetQ
@@ -385,7 +396,8 @@ lemma EndpointSidePrefixConstruction
       hhVin, hhNeGate, hhAvoid, hVinSide, hAtargetClVin, hVinNear,
       hVinDelta, hVinQ, hVinAvoid, hGateClVin, hGateNotVin,
       hIncomingSegment, hIncomingOpenSegment, hIncomingTerminal,
-      hVinTerminalClosure, hVinBridgeClosure, hVinTerminal⟩
+      hVinTerminalClosure, hVinBridgeClosure, hVinTerminal,
+      hVinEventSeparation⟩
   have hSideA : Disjoint SelectedSide Aarc.carrier := by
     rcases hSelectedSide with hleft | hright
     · simpa [hleft] using S.left_disjoint_arc
@@ -497,15 +509,56 @@ lemma EndpointSidePrefixConstruction
       exact hx
     · intro hx
       exact hx.elim
+  let EndpointControl : Set (EuclideanSpace ℝ (Fin 2)) :=
+    closure StartSector ∪ closure Vin
+  have hP0SourceControl : P0.source ∈ EndpointControl := by
+    rw [hP0Source]
+    exact Or.inl hSourceClStart
+  have hP0TargetControl : P0.target ∈ EndpointControl := by
+    rw [hP0Target]
+    exact Or.inr (subset_closure ((hPredecessorSubset
+      (arcSourceMemCarrier predecessor)).2))
+  have hP0FirstControl :
+      segment ℝ P0.vertices[0] P0.vertices[1] ⊆ EndpointControl := by
+    intro z hz
+    rcases hP0FirstCarrier hz with hzStart | hzSource
+    · exact Or.inl (subset_closure hzStart)
+    · have hzEqA : z = Aarc.source := by simpa using hzSource
+      have hzEq : z = P0.source := hzEqA.trans hP0Source.symm
+      simpa [hzEq] using hP0SourceControl
+  have hTerminalChainControl :
+      predecessor.carrier ∪ approach.carrier ∪ segment ℝ h terminalGate ⊆
+        EndpointControl := by
+    intro z hz
+    rcases hz with hz | hz
+    · rcases hz with hzPredecessor | hzApproach
+      · exact Or.inr (subset_closure ((hPredecessorSubset hzPredecessor).2))
+      · exact Or.inr (subset_closure ((hApproachSubset hzApproach).2))
+    · rcases hIncomingSegment hz with hzVin | hzGate
+      · exact Or.inr (subset_closure hzVin)
+      · have hzEq : z = terminalGate := by simpa using hzGate
+        simpa [hzEq] using (Or.inr hGateClVin : terminalGate ∈ EndpointControl)
+  have hEventControlSeparation :
+      ∀ p : EuclideanSpace ℝ (Fin 2),
+        p ∈ XA →
+          Disjoint (Metric.closedBall p (eventRadius p)) EndpointControl := by
+    intro p hp
+    rw [Set.disjoint_left]
+    intro z hzBall hzControl
+    rcases hzControl with hzStart | hzVin
+    · exact (Set.disjoint_left.1 (hSourceEventSeparation p hp) hzBall hzStart)
+    · exact (Set.disjoint_left.1 (hVinEventSeparation p hp) hzBall hzVin)
   rcases EndpointSidePrefixEventBallSurgery
       P0 predecessor approach SelectedSide H Rbeta Bad Forbidden StartSector
+      EndpointControl
       h terminalGate K XA eventRadius hSideOpen
       (by simpa [hP0Source] using hP0Carrier)
       hP0Interior hP0Forbidden hSideForbidden hK hhNeGate
       (by simpa [TerminalChain] using hP0FiniteTerminal)
+      hP0SourceControl hP0TargetControl
       ⟨hP0FirstBound, by simpa [hP0Source] using hP0FirstCarrier,
-        hP0FirstOpen⟩ hStartH hKpoints hSideRbetaBad hSideH
-      hEventBall hClosedBalls with
+        hP0FirstOpen, hP0FirstControl⟩ hTerminalChainControl hStartH hKpoints
+      hSideRbetaBad hSideH hEventBall hEventControlSeparation hClosedBalls with
     ⟨Pclean, xClean, charge, hPcleanSource, hPcleanTarget, hPcleanCarrier,
       hPcleanInterior, hPcleanForbidden, hPcleanFiniteTerminal,
       hPcleanFirst, hPcleanNodup, hPcleanSegments, hPcleanVerticesAvoid,

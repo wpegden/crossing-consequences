@@ -1,22 +1,20 @@
-\begin{helper}[Contact reduction in the original clean event balls]
+\begin{helper}[Contact reduction in endpoint-free clean event balls]
 Let \(P,C_{\rm prev},P_{\rm in}\) be polygonal arcs, let \(h,g\) be
 distinct points, and put
 \[
  T=|C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g].
 \]
-Let \(\Sigma,H,R_\beta,Z,F,U_0\) be subsets of the plane, let \(K\) be a
+Let \(\Sigma,H,R_\beta,Z,F,U_0,E\) be subsets of the plane, let \(K\) be a
 finite polygonal set, let \(X_A\) be finite, and let \(\rho_p\) be a real
 number for every point \(p\).  Assume that \(\Sigma\) is open and
 \[
  |P|\subseteq\Sigma\cup\{s(P)\},\qquad P^\circ\subseteq\Sigma,
  \qquad P^\circ\cap F=\Sigma\cap F=\varnothing.
 \]
-Assume \(K.carrier=H\), that
-\[
- |P|\cap\bigl(|C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g]\bigr)
-\]
-is finite, and that the first elementary segment of \(P\) has carrier in
-\(U_0\cup\{s(P)\}\) and open part in \(U_0\).  Also assume
+Assume \(K.carrier=H\), that \(|P|\cap T\) is finite, and that the first
+elementary segment \(e_0\) of \(P\) has carrier in
+\(U_0\cup\{s(P)\}\) and open part in \(U_0\).  The endpoint-control set
+\(E\) contains \(s(P),t(P),e_0\), and \(T\).  Also assume
 \[
  U_0\cap H=\varnothing,\qquad K.points\subseteq Z,
  \qquad \Sigma\cap(R_\beta\cup Z)=\varnothing,
@@ -34,8 +32,8 @@ For every \(p\in X_A\), assume \(\rho_p>0\), the slice
  B(p,\rho_p)\cap H=B(p,\rho_p)\cap s_p,
  \qquad B(p,\rho_p)\cap R_\beta=\varnothing.
 \]
-Assume finally that the closed balls
-\(\overline B(p,\rho_p)\), \(p\in X_A\), are pairwise disjoint.
+Assume finally that the closed balls \(\overline B(p,\rho_p)\),
+\(p\in X_A\), are pairwise disjoint and each is disjoint from \(E\).
 
 Then there are a polygonal arc \(P_{\rm cl}\), a finite set
 \(X_{\rm cl}\), and a map \(\chi:X_{\rm cl}\to X_A\) with the following
@@ -45,12 +43,8 @@ properties.  The new arc has the same source and target as \(P\),
  P_{\rm cl}^\circ\subseteq\Sigma,
  \qquad P_{\rm cl}^\circ\cap F=\varnothing,
 \]
-its intersection with the explicit terminal chain
-\[
- |C_{\rm prev}|\cup|P_{\rm in}|\cup[h,g]
-\]
-is finite, and its first elementary segment has the same
-\(U_0\)-containment as above.  Its vertex list is nodup, adjacent
+its intersection with \(T\) is finite, and its first elementary segment has
+the same \(U_0\)-containment as above.  Its vertex list is nodup, adjacent
 elementary segments meet exactly at their common endpoint, nonadjacent
 elementary segments are disjoint, and no vertex belongs to an open
 nonincident elementary segment.  Moreover
@@ -73,242 +67,104 @@ outside the original event balls:
  |P|\setminus
    \bigcup_{p\in X_A}B(p,\rho_p).
 \]
-No smaller radii or boundary-gate data are asserted.  In particular, the
-original event balls are allowed to contain either endpoint of \(P\), while
-the displayed initial-sector conclusion is preserved.
 \end{helper}
 \begin{proof}
-Write \(D_p=B(p,\rho_p)\) and \(C_p=D_p\cap\Sigma\).  By hypothesis each
-\(C_p\) is open and convex.  By \(\noderef{PolygonalArc}\), the two terminal
-arcs have finite elementary-segment lists; adjoining the nondegenerate segment
-\([h,g]\) gives a finite family \(\mathcal T\) of straight segments whose
-union is exactly \(T\).
+Write \(D_p=B(p,\rho_p)\), \(\overline D_p=\overline B(p,\rho_p)\), and
+\(C_p=D_p\cap\Sigma\).  The set \(C_p\) is open and convex.  The
+endpoint-control hypothesis has four immediate consequences for every
+\(p\in X_A\): neither endpoint of \(P\) is in \(\overline D_p\), the
+protected first segment is disjoint from \(\overline D_p\), and the whole
+terminal chain \(T\) is disjoint from \(\overline D_p\).  These are the
+exclusions used below; in particular there is no endpoint case.
 
-We first put the portions of \(P\) in the event balls in polygonal general
-position, without changing its endpoints or its protected first segment.
-Each elementary segment of \(P\) meets each boundary circle
-\(\partial D_p\) in at most two points, so inserting all boundary gates is a
-finite subdivision.  Inside every resulting portion contained in some
-\(C_p\), insert a free vertex when both endpoints are fixed, and choose all
-free vertices successively by \(\noderef{FinitePointLineAvoidance}\).  At
-each choice avoid the listed points and supporting lines of \(K\), the
-supporting lines of \(\mathcal T\), the previously chosen vertices, and the
-finitely many lines which would make a new segment overlap a retained or
-previously chosen segment.  Choose the displacement smaller than half the
-positive distance between every pair of compact nonincident pieces of the
-original simple arc.  This distance exists because there are only finitely
-many pieces and the nonincident pieces are disjoint by
-\(\noderef{PolygonalArc}\).  Thus the perturbed list is still simple and all
-new relative interiors remain in the same open convex slice.  If a fixed gate
-lies on a forbidden supporting line, the inserted free vertex is chosen off
-that line, so neither adjacent new segment is contained in it.
-
-The result of this finite perturbation is therefore a simple polygonal arc
-with the same endpoints and protected first segment as \(P\).  It adds points
-only in the original event balls.  Its relative-interior contacts with \(H\)
-are finite: the coverage hypothesis puts every such contact in some \(D_p\),
-and there the
-local equation
+Use the ordered vertex-and-affine traversal of the simple arc supplied by
+\(\noderef{PolygonalArc}\).  Fix \(p\).  If the current carrier does not
+meet \(D_p\), leave it unchanged.  Otherwise the inverse image of \(D_p\)
+under the traversal is a nonempty open subset of \((0,1)\).  Let \(a_p\)
+be its infimum and \(b_p\) its supremum.  Continuity on each of the finitely
+many affine pieces gives
 \[
- D_p\cap H=D_p\cap s_p
+ 0<a_p<b_p<1,
+ \qquad q_p^-:=P(a_p),\ q_p^+:=P(b_p)\in\partial D_p.
 \]
-reduces the intersection to that with one straight segment.  Every
-relative-interior contact lies in the open part of a path segment, away from
-\(K.points\), and has nonparallel directions.  Its intersection with \(T\)
-is also finite.  Indeed, retained pieces have finite intersection with \(T\)
-by hypothesis, while no new elementary segment is contained in a member of
-\(\mathcal T\), so it meets each member in at most one point.
+The strict middle inequality follows because the inverse image is open and
+nonempty.  Simplicity gives \(q_p^-\ne q_p^+\).  By the definitions of
+infimum and supremum, the retained prefix through \(q_p^-\) and retained
+suffix from \(q_p^+\) are disjoint from \(D_p\).  Both gates are interior
+points of the full arc, hence belong to the open set \(\Sigma\), and both
+belong to \(\overline{C_p}\), approached by traversal points in \(C_p\).
 
-We now reduce the contacts in one fixed event ball.  Put
-\(J_p=D_p\cap s_p\) and let
+We next construct the replacement from \(q_p^-\) to \(q_p^+\).  Let
+\(J_p=D_p\cap s_p\), and let \(L_p\) be the supporting line of \(s_p\).
+Choose disjoint small gate balls about \(q_p^-\) and \(q_p^+\) contained in
+\(\Sigma\).  Their inward halves meet \(D_p\) in nonempty open sets.  Choose
+points \(r_p^-\) and \(r_p^+\) in those inward halves so that
 \[
- I_p=P^\circ\cap J_p.
+ (q_p^-,r_p^-)\cup(r_p^+,q_p^+)\subseteq C_p.
 \]
-Only \(I_p\) is counted.  A fixed source or target which happens to lie on
-\(J_p\) is a boundary mark, not a member of \(I_p\), and is never moved.
-After the perturbation, \(I_p\) is a finite set of transverse contacts in the
-open convex set \(C_p\).
-
-We use the relative polygonal bigon operation.  Orient the path, subdivide it
-at \(I_p\), and adjoin the straight branch \(J_p\).  For two successive
-contacts along the path, their path interval together with the straight
-interval between them is a polygonal Jordan curve unless the latter interval
-contains another path contact.  Recursively cut at every such additional
-contact.  Since the contact set is finite, this produces a finite family of
-polygonal lenses.  Choose a lens minimal under inclusion of its bounded
-region.  Its two open sides contain no path contact: any such contact would
-cut off a strictly smaller lens.
-
-There is one relative-endpoint qualification.  If every minimal lens has a
-fixed endpoint as one corner, we use one global regular-neighborhood move,
-not a local detour across the interior slit.  Choose a gate immediately before
-the first member of \(I_p\) and a gate immediately after the last; if the
-source is involved, the first gate is chosen after a nondegenerate initial
-subsegment of the protected first segment.  If the target itself is the
-blocking boundary mark, take the second gate to be the target, so no target
-tail is retained inside the slice.  Retain the oriented prefix and suffix
-outside these gates.  By firstness and lastness their only meetings with
-\(J_p\) are possible fixed endpoint marks; a retained source tail is just the
-chosen straight initial subsegment, and there is no retained target tail in
-the blocking-target case.
-
-Let \(J_0\) be the closed subsegment of \(J_p\) from the leftmost to the
-rightmost point of \(I_p\).  It is compactly contained in \(C_p\), because
-its endpoints lie in the convex open set \(C_p\).  Join the two chosen gates
-to the first and last contacts by the corresponding short germs of the
-deleted path; choose the gates close enough that these two germs are compactly
-contained in \(C_p\).  At every fixed endpoint mark lying on \(J_0\), adjoin
-the component of the retained endpoint tail from that mark up to its first
-exit from \(C_p\), or up to its gate when it does not exit.  Begin with the
-connected embedded graph consisting of \(J_0\), the two gate germs, and these
-endpoint-tail branches.  When a branch reaching a gate creates an endpoint
-lens, delete the open \(J_0\)-side of that lens.  The retained branch and the
-gate germ give the other path between the same two lens corners, so this
-deletion preserves connectivity and removes exactly that cycle.  Process
-nested endpoint lenses from innermost to outermost.  The resulting set \(L\)
-is a finite connected embedded polygonal tree containing both gate germs and
-the necessary detour branch at every fixed endpoint mark.  Simplicity of the
-original path prevents any further meeting of nonincident branches.  Retained
-components which later re-enter \(C_p\) are
-disjoint from \(L\); there are finitely many of them and they are treated as
-additional obstacles.  The deleted open \(J_0\)-sides are also retained as
-obstacles: they are still part of \(H\), although they are no longer edges of
-the neighborhood spine.
-
-Record explicit sectors at the two corners of every deleted \(J_0\)-side.  At
-an interior transverse corner, the detour germ and the surviving
-\(J_0\)-germ determine an open angular sector which excludes the opposite,
-deleted \(J_0\)-ray.  Choose a small triangular sector there which meets no
-other path piece.  At a fixed endpoint corner use the same angular choice
-inside a tapered wedge: take the convex hull of the corner and two sufficiently
-close base points on the chosen side in an interior ball.  The open triangle
-lies in \(C_p\), contains the two incident spine germs, and excludes the
-deleted ray.  Thus every zero-distance meeting of a deleted obstacle with the
-spine has a prescribed one-sided local model before any widths are chosen.
-
-Construct a relative polygonal regular neighborhood of this explicit tree.
-Give every compact open edge of \(L\) a thin rectangle, every interior bend a
-disjoint convex disk, and each free gate a disk meeting the old path only in
-its incident deleted and retained radial germs.  Choose their widths
-successively below the positive distances to \(C_p^c\), to every nonincident
-retained or re-entering path component, to every nonincident part of a deleted
-\(J_0\)-side, and to all previously chosen nonincident rectangles and disks.
-At a cut-lens corner require the adjacent rectangle and bend piece to lie in
-the prescribed sector just constructed.  At a branch endpoint
-\(e\in\partial C_p\)
-there is no positive boundary distance, so use a taper rather than a
-half-disk.  Choose a point \(c\) on the incident branch with \((e,c]\subset
-C_p\) and a ball \(B(c,r)\subset C_p\).  Since \(C_p\) is convex and
-\(e\in\overline{C_p}\),
+The choices can be made on prescribed sides of \(L_p\): if a gate is not on
+\(L_p\), use its side; if it is on \(L_p\), use either side.  Choose the
+same side when the two gates lie on the same closed side of \(L_p\), and the
+forced respective sides when they lie in opposite open half-planes.  Since
+\(C_p\) is convex, \([r_p^-,r_p^+]\subseteq C_p\).  Thus the three-segment
+chain
 \[
- \operatorname{conv}(\{e\}\cup B(c,r))\setminus\{e\}\subset C_p.
+ [q_p^-,r_p^-]\cup[r_p^-,r_p^+]\cup[r_p^+,q_p^+]
 \]
-Two base points in that ball therefore give a triangular polygonal wedge
-tapering to \(e\), entirely in \(C_p\) away from its tip.  Choose it below
-the finitely many nonincident-piece separations.  This supplies the missing
-relative endpoint piece without asserting any uniform half-ball.
+meets \(L_p\) nowhere in its relative interior in the same-side case and
+exactly once in the opposite-side case.  In the latter case the middle
+segment is not parallel to \(L_p\), so the meeting is transverse.
 
-The rectangles, bend disks, gate caps, and tapered boundary wedges meet only
-according to the incidence tree \(L\).  Induction from the \(J_0\)-edge out
-through the finitely many branches shows that their union is a connected
-regular neighborhood of a tree.  Away from the two gate disks its boundary
-consists of two rails along every surviving \(J_0\)-edge.  At a deleted
-endpoint-lens interval the same boundary instead follows the two sides of the
-detour branch, so it avoids the deleted interval of \(J_0\); the rails are
-joined around every bend and boundary taper and through the sector at each
-free gate opposite the retained radial germ.  Join
-the first gate radially to the corresponding rail inside that sector, follow
-the boundary network, and join the rail radially to the second gate in its
-corresponding sector.  Attached endpoint-tail branches merely
-insert a trip down one side of a tapered branch and back along the other, so
-they cannot disconnect the route.  The separation bounds show throughout
-that this route lies in \(C_p\), meets the retained path only at its two gates,
-and is globally simple.  This is the required free-gate-end bypass: the route
-goes around the cap at the free end of each retained tail, never across an
-interior slit segment.
+There are open choices for both inward points.  Apply
+\(\noderef{FinitePointLineAvoidance}\) within those choices, avoiding
+the line through the two gates; every line through a gate and a listed point
+of \(K\); every line through a previously selected inward point and a listed
+point; and the finitely many lines which would make the two gate segments
+overlap or make a nonincident gate lie on the middle segment.  Shrink the two
+gate balls first so they are disjoint.  The resulting three-segment list is nodup, its consecutive
+segments meet only at their displayed gate, and its two nonincident end
+segments are disjoint.  Hence it is a simple polygonal chain.  Its open part
+lies in \(C_p\), and it meets \(J_p\), hence \(H\cap D_p\), at most once,
+transversely and away from \(K.points\).  The boundary gates themselves do
+not lie in \(H\): if one did, the coverage
+\(\Sigma\cap H\subseteq\bigcup_{q\in X_A}D_q\) would put it in another
+open event ball, contradicting pairwise disjointness of the closed balls.
 
-The boundary route has two rails parallel to \(J_p\).  If the two gate germs
-lie on the same side, use one rail and create no contact with \(J_p\).  If
-they lie on opposite sides, join the rails once in a convex disk disjoint from
-all retained pieces, producing exactly one transverse contact.  Choose all
-free boundary vertices by \(\noderef{FinitePointLineAvoidance}\), also off the
-supporting lines of \(\mathcal T\).  Replacing the entire interval between the
-two gates by this route therefore leaves at most one member of \(I_p\), adds
-points only in \(D_p\), preserves the fixed endpoints and a protected initial
-subsegment, avoids every retained piece, and preserves simplicity.  This
-settles the endpoint-blocked alternative.  Otherwise a minimal lens has two
-corners \(x,y\in I_p\), and we perform the following ordinary bigon move.
+Delete the entire old traversal interval from \(q_p^-\) to \(q_p^+\) and
+insert this chain.  The retained prefix and suffix are outside \(D_p\),
+whereas the open replacement is inside \(D_p\); therefore the replacement
+meets the retained arc only at its two gates.  It is itself simple, so the
+new full arc is simple.  It has the same endpoints as before.  The protected
+first segment and the terminal chain were disjoint from \(\overline D_p\),
+so the first segment is unchanged and no new point meets \(T\).  Every new
+relative-interior point lies in \(\Sigma\), hence avoids \(F\), \(R_\beta\),
+and \(Z\) by the global selected-side hypotheses.  Finally every new point
+lies in \(D_p\) except the two old boundary gates.  This proves the asserted
+one-sided carrier localization for this surgery.
 
-Let \(x,y\) be the two corners of that ordinary bigon.  They and the compact segment
-\([x,y]\) lie in \(C_p\) by convexity.  Since \(C_p\) is open, a sufficiently
-thin closed polygonal collar of \([x,y]\), with small corner sectors at
-\(x,y\), is contained in \(C_p\).  Minimality of the bigon and finiteness of
-the path list allow the collar to be chosen so that its interior is disjoint
-from every retained path piece; away from the two corner sectors this follows
-from positive distance between disjoint compact polygonal sets, and at the
-corners it follows from transversality of the two incident path germs.  Choose
-two cut gates on the two retained path germs inside the corner sectors,
-distinct from all \(H\)-contacts.  The path side of the bigon lies locally on
-one side of \(J_p\) at both corners, while both retained germs lie on the
-opposite side.  Use the half of the thin collar on this opposite side.  Its
-middle is disjoint from the retained path because the relative interior of
-the \(J_p\)-side contains no other path point, and its corner sectors meet the
-retained path only in the two short incident germs.  Delete the bigon path
-side together with the two tiny crossing pieces up to the gates, and replace
-it by a polygonal line in this opposite half-collar, parallel and arbitrarily
-close to \([x,y]\), joined to the two gates inside the corner sectors.  Use
-\(\noderef{FinitePointLineAvoidance}\) for its free vertices, also avoiding
-the supporting lines of \(\mathcal T\).
+Perform this operation for the finitely many \(p\in X_A\), in any order.
+A surgery in \(D_p\) cannot insert a point into another event ball because
+the closed balls are disjoint.  It may delete a portion passing through a
+later ball, but deletion preserves every required upper bound.  The
+endpoint-control set and the protected first segment are untouched at every
+stage.  Induction therefore gives a final simple polygonal arc
+\(P_{\rm cl}\) with the original endpoints, the original first segment,
+finite intersection with \(T\), the stated carrier and relative-interior
+containments, and no new carrier point outside the union of event balls.
+The simple vertex list gives precisely the nodup, adjacent-intersection,
+nonadjacent-disjointness, and nonincident-vertex fields asserted in the
+statement, by \(\noderef{PolygonalArc}\).
 
-The collar invariant gives four facts explicitly: the replacement lies in
-\(C_p\); it is disjoint from \(J_p\); it meets the retained path only at its
-two gates; and it has no self-intersection.  Hence the replacement preserves
-global simplicity and removes exactly the two contacts \(x,y\), introducing
-no new contact with \(H\) because \(D_p\cap H=J_p\).  Notice that the deleted
-path side may leave and re-enter \(D_p\), but every newly added point is still
-inside \(D_p\); this is precisely the one-sided carrier localization claimed
-in the statement.  Also, the path side is bounded by two interior contacts,
-so it contains neither endpoint of the full arc nor its protected first
-segment.  Thus this operation is unchanged when an event ball contains the
-source, the target, or both.  No assertion about locally bypassing a retained
-interior slit is needed.
-
-Repeat the innermost-bigon operation.  The cardinality of \(I_p\) decreases by
-two at each step, so the finite process ends with zero or one
-relative-interior contact in \(D_p\).  Any fixed endpoint contact remains in
-place and is not part of this count.
-Perform the process for every \(p\in X_A\).  The closed event balls are
-pairwise disjoint, so a later replacement cannot add a contact in an already
-processed ball.  It may delete an earlier piece, which preserves all stated
-upper bounds.  Call the final arc \(P_{\rm cl}\).  The construction inserted
-vertices only at boundary and bigon gates, all chosen outside the contact set;
-it never subdivided at a retained \(H\)-contact.  Consequently every retained
-contact remains in the open part of its transverse elementary segment.  The
-collar invariant at every replacement and the initial small-perturbation
-invariant give a nodup vertex list, exact consecutive intersections,
-nonconsecutive disjointness, and nonincident-vertex avoidance.  These are the
-simplicity fields of \(\noderef{PolygonalArc}\).
-
-Every inserted relative interior lies in \(\Sigma\), so the carrier and
-relative-interior containments hold, and \(\Sigma\cap F=\varnothing\) gives
-the required avoidance of \(F\).  Retained pieces continue to meet \(T\)
-finitely.  Each inserted piece has no segment contained in a member of
-\(\mathcal T\), hence also meets \(T\) finitely; there are only finitely many
-pieces.  The first segment was never changed.  Finally, every newly added
-point lies in an event ball, proving the displayed carrier localization.
-
-Let \(X_{\rm cl}=P_{\rm cl}^\circ\cap H\).  The preceding construction makes
-this set finite.  Coverage places each of its points in an event ball, and
-disjointness of the closed balls makes the center unique; define \(\chi(z)\)
-to be that center.  There is at most one retained relative-interior contact in
-each ball, so
-equal centers force equal contacts and \(\chi\) is injective.  Since a contact
-lies in \(\Sigma\) and \(\Sigma\cap Z=\varnothing\), it lies outside \(Z\)
-and therefore outside \(K.points\subseteq Z\).  It remains in an open
-elementary segment of \(P_{\rm cl}\), and the local model supplies the listed
-segment \(s_{\chi(z)}\).  If another listed segment of \(K\) contained \(z\)
-in its open part, the distinct-segment intersection axiom in
+Put \(X_{\rm cl}=P_{\rm cl}^\circ\cap H\).  Coverage places every member in
+an event ball, and disjointness of the closed balls makes its center unique;
+define \(\chi(z)\) to be that center.  The surgery left at most one contact
+with \(H\) in each ball, so equal centers force equal contacts and \(\chi\)
+is injective.  Each contact lies in \(\Sigma\), hence outside \(Z\) and
+outside \(K.points\subseteq Z\).  It was constructed in the open part of a
+replacement segment and is transverse to the local listed segment
+\(s_{\chi(z)}\).  If a second listed segment of \(K\) contained \(z\) in
+its open part, the distinct-segment incidence axiom of
 \(\noderef{FinitePolygonalSet}\) would put \(z\) in \(K.points\), a
-contradiction.  Thus that segment is unique; the general-position choice gives
-nonparallel directions.  This proves all the asserted properties.
+contradiction.  Thus the listed segment is unique, completing all the
+claimed certificates.
 \end{proof}

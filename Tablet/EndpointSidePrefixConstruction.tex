@@ -53,6 +53,7 @@ There is an open convex initial sector \(U_0\) with
  U_0\subseteq\Sigma,\qquad
  s(A)\in\overline{U_0}\setminus U_0,\qquad U_0\cap(O\cup Z)=\emptyset.
 \]
+Every closed event ball is disjoint from \(\overline{U_0}\).
 Let \(\Delta_x\) be the terminal disk and let \(Q_x\subseteq\Delta_x\) be
 convex with compact closure.  Assume
 \[
@@ -133,6 +134,7 @@ The terminal controls are separated by
  \overline{V_{\rm in}}\cap\overline{U_{\rm term}}=\{g\},\quad
  \overline{V_{\rm in}}\cap\overline{W_{\rm term}}=\emptyset.
 \]
+Every closed event ball is disjoint from \(\overline{V_{\rm in}}\).
 
 Then there is an endpoint side-prefix attachment \(E\), in the sense of
 \(\noderef{EndpointSidePrefixAttachment}\), with the following additional
@@ -182,16 +184,25 @@ balls: \(P_0^\circ\subseteq\Sigma\) and the hypothesis
 \[
  \Sigma\cap H\subseteq\bigcup_{p\in X_A}B(p,\rho_p)
 \]
-applies.  The event centers are in
-\(|A|\setminus\{s(A),t(A)\}\), and the protected first segment lies in the
-\(H\)-free initial sector.  Apply
-\(\noderef{EndpointSidePrefixEventBallSurgery}\) directly to the original
-controlled event balls.  That helper does not shrink a ball after the path
-has been chosen.  It preserves the protected first segment and handles an
-event ball containing either endpoint by retaining the corresponding
-one-sided endpoint tail.  It deletes the complete interval between the
-relevant first and last visits and inserts its contact-reduced connector in
-the original convex slice.  It returns a simple polygonal arc
+applies.  Put
+\[
+ E_0=\overline{U_0}\cup\overline{V_{\rm in}}.
+\]
+The source and protected first segment of \(P_0\) lie in
+\(\overline{U_0}\).  Its target is \(s(C_{\rm prev})\), hence lies in
+\(V_{\rm in}\).  Both terminal arcs lie in \(V_{\rm in}\), and
+\([h,g]\subseteq V_{\rm in}\cup\{g\}\subseteq\overline{V_{\rm in}}\).
+Thus \(E_0\) contains both endpoints, the protected first segment, and the
+whole terminal chain \(T\).  The two event-ball separation hypotheses say
+that every closed event ball is disjoint from \(E_0\).
+
+Apply \(\noderef{EndpointSidePrefixEventBallSurgery}\) with this explicit
+endpoint-control set.  For each ball, that helper cuts at the first entry and
+last exit, deletes the entire intervening interval, and inserts a generic
+simple chain in the original convex slice.  The retained prefix and suffix
+stay outside the open ball, and the endpoint-control disjointness ensures
+there is no source, target, protected-first-segment, or terminal-chain case.
+It returns a simple polygonal arc
 \(P_{\rm cl}\) with the same endpoints and initial piece.  Its finite contact set
 \[
  X_{\rm cl}=P_{\rm cl}^\circ\cap H

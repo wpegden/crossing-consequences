@@ -75,7 +75,12 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                         D.vertexPlacement u ∉ StartSector ∧
                                           StartSector ∩
                                               ((A ∪ B ∪ Bplus ∪ Rbeta ∪ H) ∪ Bad) =
-                                            (∅ : Set (EuclideanSpace ℝ (Fin 2)))) →
+                                            (∅ : Set (EuclideanSpace ℝ (Fin 2))) ∧
+                                          (∀ p : EuclideanSpace ℝ (Fin 2),
+                                            p ∈ XA →
+                                              Disjoint
+                                                (Metric.closedBall p (eventRadius p))
+                                                (closure StartSector))) →
                               (∃ Barc : PolygonalArc,
                                 Barc.carrier = B ∧
                                   Barc.source = D.vertexPlacement u ∧ Barc.target = x) →
@@ -327,7 +332,13 @@ lemma BigonReroute {V : Type*} [Fintype V] (G : SimpleGraph V)
                                                                                                                           (∅ :
                                                                                                                             Set
                                                                                                                               (EuclideanSpace ℝ
-                                                                                                                                (Fin 2)))) →
+                                                                                                                                (Fin 2))) ∧
+                                                                                                                          (∀ p : EuclideanSpace ℝ (Fin 2),
+                                                                                                                            p ∈ XA →
+                                                                                                                              Disjoint
+                                                                                                                                (Metric.closedBall p
+                                                                                                                                  (eventRadius p))
+                                                                                                                                (closure Vin))) →
                                                               (∀ p : EuclideanSpace ℝ (Fin 2),
                                                                 p ∈ XB ↔
                                                                   p ∈ B \
