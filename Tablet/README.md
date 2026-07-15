@@ -373,7 +373,7 @@
 | PolygonalArcOpenSegmentSubsetRelativeInterior | proof | - | closed |
 | PolygonalArcOrderedBallCutData | definition | - | closed |
 | PolygonalArcOrderedBallCutDataExists | proof | First and last ball traversal cuts of a polygonal arc | closed |
-| PolygonalArcOrderedThreePieceSplice | proof | Exact ordered splice of retained polygonal subarcs | open |
+| PolygonalArcOrderedThreePieceSplice | proof | Exact ordered splice of retained polygonal subarcs | closed |
 | PolygonalArcPointCutData | definition | Exact one-point cut data for a polygonal arc | closed |
 | PolygonalArcPointCutDataExists | proof | Exact ordered cut of a polygonal arc at an interior point | closed |
 | PolygonalArcReverse | definition | - | closed |
@@ -554,4 +554,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 530/549 closed
+**Summary:** 531/549 closed

@@ -371,7 +371,7 @@
 | PolygonalArcOpenSegmentSubsetRelativeInterior | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcOrderedBallCutData | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcOrderedBallCutDataExists | helper | proof | closed | - | First and last ball traversal cuts of a polygonal arc | PolygonalArcFirstBallCutDataExists, PolygonalArcOrderedBallCutData, PolygonalArcVertexMemCarrier |
-| PolygonalArcOrderedThreePieceSplice | helper | proof | open | - | Exact ordered splice of retained polygonal subarcs | PolygonalArcFromEndpointGluedPieces, PolygonalArcOrderedBallCutData |
+| PolygonalArcOrderedThreePieceSplice | helper | proof | closed | - | Exact ordered splice of retained polygonal subarcs | PolygonalArcEndpointGluedSegmentCertificates, PolygonalArcFromEndpointGluedPieces, PolygonalArcOrderedBallCutData |
 | PolygonalArcPointCutData | definition | definition | closed | - | Exact one-point cut data for a polygonal arc | PolygonalArc |
 | PolygonalArcPointCutDataExists | lemma | proof | closed | - | Exact ordered cut of a polygonal arc at an interior point | PolygonalArcInteriorPointCutDataExists, PolygonalArcVertexPointCutDataExists |
 | PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
@@ -553,4 +553,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 549 nodes | **Closed:** 530 | **Open:** 19
+**Total:** 549 nodes | **Closed:** 531 | **Open:** 18
