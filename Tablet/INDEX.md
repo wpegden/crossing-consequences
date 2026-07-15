@@ -332,6 +332,7 @@
 | PolygonalArcCollarVertexLocalPieceData | definition | definition | closed | - | - | PolygonalArcCollarSeparatedTubeData |
 | PolygonalArcCollarVertexLocalPieceDataExists | lemma | proof | closed | - | - | PolygonalArcCollarVertexLocalPieceData, PolygonalArcVertexMemCarrier |
 | PolygonalArcCompactAvoidanceScale | lemma | proof | closed | - | Compact avoidance scale for polygonal arc carriers | PolygonalArcCarrierCompact, PositiveSeparation |
+| PolygonalArcContiguousVertexSubarc | helper | proof | closed | - | Contiguous vertex subarcs | PolygonalArc |
 | PolygonalArcEndpointDiskCappedTaperChartTransport | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PolygonalArcEndpointDiskCappedTaperModel |
 | PolygonalArcEndpointDiskCappedTaperModel | helper | proof | closed | - | - | Preamble |
 | PolygonalArcEndpointGluedSegmentCertificates | helper | proof | closed | - | Segment certificates for endpoint-glued polygonal arcs | PolygonalArcEndpointGluedSegmentOccurrence |
@@ -347,6 +348,8 @@
 | PolygonalArcFiniteInteriorFirstPoint | lemma | proof | closed | - | First point of a finite interior set on a polygonal arc | ArcCrossingEarlierPrefix, PolygonalArc |
 | PolygonalArcFinitePolygonalSet | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArc |
 | PolygonalArcFinitePolygonalSetWithVertices | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArcFinitePolygonalSet, PolygonalArcVertexMemCarrier |
+| PolygonalArcFirstBallCutData | definition | definition | closed | - | First open-ball traversal cut | PolygonalArcPointCutData |
+| PolygonalArcFirstBallCutDataExists | lemma | proof | closed | - | Existence of the first open-ball traversal cut | PolygonalArcFirstBallCutData, PolygonalArcPointCutDataExists |
 | PolygonalArcFromCircularOrderedSamples | definition | definition | closed | - | - | CircularOrderedSamplesBasicChordControls, CircularOrderedSamplesNonadjacentChordInteriors |
 | PolygonalArcFromConcatenatedPieces | helper | proof | closed | - | Concatenating checked polygonal pieces | PolygonalArc |
 | PolygonalArcFromEndpointGluedPieces | helper | proof | closed | - | Endpoint-glued polygonal arc from certified pieces | PolygonalArcEndpointGluedSegmentTransfer, PolygonalArcEndpointGluedVerticesBasic, PolygonalArcFromConcatenatedPieces |
@@ -358,6 +361,7 @@
 | PolygonalArcInteriorIncomingFramePositiveHalfTubeSectorRouting | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90LinearCombination, PolygonalArcCollarCompatibleOrientedTubeData |
 | PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting | helper | proof | closed | - | - | PolygonalArcInteriorIncomingFramePositiveHalfTubeSectorRouting, PolygonalArcInteriorTwoRaySectorChartTransport |
 | PolygonalArcInteriorOutgoingFrameSignedHalfTubeSectorRouting | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90LinearCombination, PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcInteriorTwoRaySectorChartTransport |
+| PolygonalArcInteriorPointCutDataExists | helper | proof | closed | - | Cutting inside an elementary segment | ArcCrossingOrderedTailArc, PolygonalArcCarrierCompact, PolygonalArcPointCutData, PolygonalArcReverse, PolygonalArcVertexMemCarrier, PolygonalPathConstant |
 | PolygonalArcInteriorTwoRaySectorChartTransport | helper | proof | closed | - | Transported interior two-ray sector | PlanarRot90CoefficientUniqueness, PolygonalArcInteriorTwoRaySectorModel, PolygonalArcInteriorTwoRaySectorOrientationChoice |
 | PolygonalArcInteriorTwoRaySectorModel | helper | proof | closed | - | Coordinate two-ray sector model | Preamble |
 | PolygonalArcInteriorTwoRaySectorOrientationChoice | helper | proof | closed | - | Two-ray orientation choice | PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90Orthogonal |
@@ -366,9 +370,12 @@
 | PolygonalArcMiddleTubeWithoutRelativeInterior | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData, PolygonalArcOpenSegmentSubsetRelativeInterior |
 | PolygonalArcOpenSegmentSubsetRelativeInterior | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcOrderedBallCutData | definition | definition | closed | - | - | PolygonalArc |
-| PolygonalArcOrderedBallCutDataExists | helper | proof | open | - | First and last ball traversal cuts of a polygonal arc | PolygonalArcOrderedBallCutData |
+| PolygonalArcOrderedBallCutDataExists | helper | proof | closed | - | First and last ball traversal cuts of a polygonal arc | PolygonalArcFirstBallCutDataExists, PolygonalArcOrderedBallCutData, PolygonalArcReverseOpenSegmentTransfer, PolygonalArcVertexMemCarrier |
 | PolygonalArcOrderedThreePieceSplice | helper | proof | open | - | Exact ordered splice of retained polygonal subarcs | PolygonalArcFromEndpointGluedPieces, PolygonalArcOrderedBallCutData |
+| PolygonalArcPointCutData | definition | definition | closed | - | Exact one-point cut data for a polygonal arc | PolygonalArc |
+| PolygonalArcPointCutDataExists | lemma | proof | closed | - | Exact ordered cut of a polygonal arc at an interior point | PolygonalArcInteriorPointCutDataExists, PolygonalArcVertexPointCutDataExists |
 | PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
+| PolygonalArcReverseOpenSegmentTransfer | lemma | proof | closed | - | Open-segment transfer under reversal | PolygonalArcReverse |
 | PolygonalArcSideStripAssembly | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData, PolygonalArcMiddleTubeBasicTopology, PolygonalArcMiddleTubeWithoutRelativeInterior, PolygonalArcSideStripRelativeInteriorCoverage, PolygonalArcSideStripSetAlgebra, PolygonalSideStrips |
 | PolygonalArcSideStripRelativeInteriorCoverage | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData |
 | PolygonalArcSideStripSetAlgebra | helper | proof | closed | - | - | PolygonalArcMiddleTubeWithoutRelativeInterior |
@@ -384,6 +391,7 @@
 | PolygonalArcVertexAvoidsNonincidentSegment | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcVertexMemCarrier | lemma | proof | closed | - | Vertices lie in the carrier of a polygonal arc | PolygonalArc |
 | PolygonalArcVertexNonincidentSegmentSeparation | helper | proof | closed | - | - | PolygonalArcVertexAvoidsNonincidentSegment, PositiveSeparation |
+| PolygonalArcVertexPointCutDataExists | helper | proof | closed | - | Cutting a polygonal arc at an interior listed vertex | PolygonalArcContiguousVertexSubarc, PolygonalArcPointCutData |
 | PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
 | PolygonalPath | definition | definition | closed | - | - | Preamble |
 | PolygonalPathCarrierConnected | helper | proof | closed | - | - | PolygonalPath |
@@ -546,4 +554,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 542 nodes | **Closed:** 522 | **Open:** 20
+**Total:** 550 nodes | **Closed:** 531 | **Open:** 19

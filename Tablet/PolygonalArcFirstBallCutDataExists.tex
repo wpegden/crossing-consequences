@@ -1,0 +1,38 @@
+\begin{lemma}[Existence of the first open-ball traversal cut]
+Let \(Q\) be an oriented polygonal arc.  Suppose its source is outside
+\(\overline B(p,\rho)\), its target is outside \(B(p,\rho)\), and its
+relative interior meets \(B(p,\rho)\).  Then first ball-cut data in the
+sense of \noderef{PolygonalArcFirstBallCutData} exist.
+\end{lemma}
+\begin{proof}
+Order the elementary segments by the vertex-list traversal.  Among the
+segments meeting the open ball, choose the first.  On its affine parameter
+interval \([0,1]\), let \(a\) be the infimum of the nonempty set of
+parameters whose images lie in the open ball.  This set is bounded and its
+closure lies in \([0,1]\), so \(a\in[0,1]\).  Continuity of the affine
+segment map puts its image \(q\) in the closed ball and in the closure of
+\(|Q|\cap B(p,\rho)\).
+
+The point \(q\) is not in the open ball.  Indeed, if \(a>0\), openness and
+continuity would give a smaller nearby parameter in the defining set,
+contradicting the infimum property.  If \(a=0\), either the selected segment
+is first, contradicting that the source is outside the closed ball, or the
+same openness argument on the preceding segment near its terminal
+parameter produces an earlier segment meeting the ball.  Hence \(q\) lies
+on the sphere.  Openness also gives a parameter of the selected segment
+strictly after \(a\).  The simplicity axioms of
+\noderef{PolygonalArc} then show that \(q\) is neither endpoint: it is not
+the source because the source is outside the closed ball, and if it were
+the target, the selected occurrence would be the final parameter, contrary
+to the strictly later ball parameter.  Thus \(q\in Q^\circ\).
+
+Apply \noderef{PolygonalArcPointCutDataExists} at \(q\).  Its exact
+ordered carrier formula, together with minimality of the selected segment
+and of \(a\) on that segment, shows that its prefix contains no open-ball
+point.  Every point of \(|Q|\cap B(p,\rho)\) therefore belongs to the
+suffix by exact carrier decomposition.  It differs from both suffix
+endpoints: it differs from \(q\), which is on the sphere, and from the old
+target by hypothesis.  The suffix relative-interior formula consequently
+places it in the suffix relative interior.  These are all fields of the
+required first ball-cut data.
+\end{proof}

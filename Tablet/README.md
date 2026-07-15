@@ -334,6 +334,7 @@
 | PolygonalArcCollarVertexLocalPieceData | definition | - | closed |
 | PolygonalArcCollarVertexLocalPieceDataExists | proof | - | closed |
 | PolygonalArcCompactAvoidanceScale | proof | Compact avoidance scale for polygonal arc carriers | closed |
+| PolygonalArcContiguousVertexSubarc | proof | Contiguous vertex subarcs | closed |
 | PolygonalArcEndpointDiskCappedTaperChartTransport | proof | - | closed |
 | PolygonalArcEndpointDiskCappedTaperModel | proof | - | closed |
 | PolygonalArcEndpointGluedSegmentCertificates | proof | Segment certificates for endpoint-glued polygonal arcs | closed |
@@ -349,6 +350,8 @@
 | PolygonalArcFiniteInteriorFirstPoint | proof | First point of a finite interior set on a polygonal arc | closed |
 | PolygonalArcFinitePolygonalSet | proof | - | closed |
 | PolygonalArcFinitePolygonalSetWithVertices | proof | - | closed |
+| PolygonalArcFirstBallCutData | definition | First open-ball traversal cut | closed |
+| PolygonalArcFirstBallCutDataExists | proof | Existence of the first open-ball traversal cut | closed |
 | PolygonalArcFromCircularOrderedSamples | definition | - | closed |
 | PolygonalArcFromConcatenatedPieces | proof | Concatenating checked polygonal pieces | closed |
 | PolygonalArcFromEndpointGluedPieces | proof | Endpoint-glued polygonal arc from certified pieces | closed |
@@ -360,6 +363,7 @@
 | PolygonalArcInteriorIncomingFramePositiveHalfTubeSectorRouting | proof | - | closed |
 | PolygonalArcInteriorIncomingFrameSignedHalfTubeSectorRouting | proof | - | closed |
 | PolygonalArcInteriorOutgoingFrameSignedHalfTubeSectorRouting | proof | - | closed |
+| PolygonalArcInteriorPointCutDataExists | proof | Cutting inside an elementary segment | closed |
 | PolygonalArcInteriorTwoRaySectorChartTransport | proof | Transported interior two-ray sector | closed |
 | PolygonalArcInteriorTwoRaySectorModel | proof | Coordinate two-ray sector model | closed |
 | PolygonalArcInteriorTwoRaySectorOrientationChoice | proof | Two-ray orientation choice | closed |
@@ -368,9 +372,12 @@
 | PolygonalArcMiddleTubeWithoutRelativeInterior | proof | - | closed |
 | PolygonalArcOpenSegmentSubsetRelativeInterior | proof | - | closed |
 | PolygonalArcOrderedBallCutData | definition | - | closed |
-| PolygonalArcOrderedBallCutDataExists | proof | First and last ball traversal cuts of a polygonal arc | open |
+| PolygonalArcOrderedBallCutDataExists | proof | First and last ball traversal cuts of a polygonal arc | closed |
 | PolygonalArcOrderedThreePieceSplice | proof | Exact ordered splice of retained polygonal subarcs | open |
+| PolygonalArcPointCutData | definition | Exact one-point cut data for a polygonal arc | closed |
+| PolygonalArcPointCutDataExists | proof | Exact ordered cut of a polygonal arc at an interior point | closed |
 | PolygonalArcReverse | definition | - | closed |
+| PolygonalArcReverseOpenSegmentTransfer | proof | Open-segment transfer under reversal | closed |
 | PolygonalArcSideStripAssembly | proof | - | closed |
 | PolygonalArcSideStripRelativeInteriorCoverage | proof | - | closed |
 | PolygonalArcSideStripSetAlgebra | proof | - | closed |
@@ -386,6 +393,7 @@
 | PolygonalArcVertexAvoidsNonincidentSegment | proof | - | closed |
 | PolygonalArcVertexMemCarrier | proof | Vertices lie in the carrier of a polygonal arc | closed |
 | PolygonalArcVertexNonincidentSegmentSeparation | proof | - | closed |
+| PolygonalArcVertexPointCutDataExists | proof | Cutting a polygonal arc at an interior listed vertex | closed |
 | PolygonalJordanSeparation | proof | - | open |
 | PolygonalPath | definition | - | closed |
 | PolygonalPathCarrierConnected | proof | - | closed |
@@ -547,4 +555,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 522/542 closed
+**Summary:** 531/550 closed

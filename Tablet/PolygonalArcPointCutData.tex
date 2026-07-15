@@ -1,0 +1,27 @@
+\begin{definition}[Exact one-point cut data for a polygonal arc]
+For an oriented polygonal arc \(Q\) and a point \(c\), one-point cut data
+consist of a prefix arc from the source of
+\(Q\) to \(c\) and a suffix arc from \(c\) to the target of \(Q\).  Their
+carriers are contained in \(|Q|\), their union is exactly \(|Q|\), and
+their intersection is exactly \(\{c\}\).
+The data also specify a valid elementary-segment index whose closed segment
+contains the cut.  The
+prefix carrier is exactly the union of all earlier elementary segments
+with the subsegment from the left endpoint of the cut segment to \(c\);
+the suffix carrier is exactly the subsegment from \(c\) to the right
+endpoint together with all later elementary segments.
+Equivalently at the list level, the prefix is obtained by taking the old
+vertices through the left endpoint of the cut segment and appending \(c\),
+while the suffix begins with \(c\).  If \(c\) differs from the listed right
+endpoint, the suffix then retains the old vertices starting with that right
+endpoint; its drop index is one more than the cut index.  If \(c\) equals
+that right endpoint, the repeated copy is suppressed and the drop index is
+two more than the cut index.
+
+If a point in an open elementary segment of \(Q\), other than \(c\), is
+retained in either cut arc, it remains in an open elementary segment of
+that arc whose oriented direction is a nonzero scalar multiple of the
+original direction.  Moreover, when \(c\) does not lie on the first closed
+elementary segment of \(Q\), the first two vertices of the prefix are the
+first two vertices of \(Q\).
+\end{definition}

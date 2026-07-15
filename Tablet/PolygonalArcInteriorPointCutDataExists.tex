@@ -1,0 +1,38 @@
+\begin{helper}[Cutting inside an elementary segment]
+Let \(c\) lie in the open elementary segment \((v_i,v_{i+1})\) of a
+polygonal arc \(Q\).  Then \(Q\) has exact one-point cut data at \(c\) in
+the sense of \noderef{PolygonalArcPointCutData}.
+\end{helper}
+\begin{proof}
+Use \noderef{PolygonalArcCarrierCompact} to choose a point outside \(|Q|\),
+and \noderef{PolygonalPathConstant} to form a constant dummy path there.
+Apply \noderef{ArcCrossingOrderedTailArc} with this dummy path and with the
+forbidden set \(\{Q.\mathrm{source}\}\).  All of its auxiliary disjointness
+hypotheses follow because the dummy point is outside \(|Q|\); the result is
+the suffix with vertex list
+\((c,v_{i+1},\ldots,v_n)\).  Apply the same theorem to
+\noderef{PolygonalArcReverse} at the reversed index and reverse its output.
+This gives the prefix with vertex list \((v_0,\ldots,v_i,c)\).  Both
+carriers are contained in \(|Q|\).
+
+Write \(c=(1-t)v_i+t v_{i+1}\), where \(0<t<1\).  The prefix carrier is
+the union of all old segments of index below \(i\) and \([v_i,c]\); the
+suffix carrier is \([c,v_{i+1}]\) together with all old segments of index
+above \(i\).  The parameter intervals \([0,t]\) and \([t,1]\) cover
+\([0,1]\) and meet only at \(t\).  Hence the two shortened segments cover
+\([v_i,v_{i+1}]\) and intersect only at \(c\).  Old segments on opposite
+sides are disjoint by the segment-intersection axiom in
+\noderef{PolygonalArc}; the two potentially adjacent cases would force the
+point to be (v_i) or (v_{i+1}), neither of which lies on the opposite
+shortened segment.  Thus the cut carriers cover \(|Q|\) and meet exactly at
+\(c\).
+
+For direction transfer, an open point of an old segment cannot also lie on
+a different old closed segment: adjacent segments meet only at the excluded
+endpoint and nonadjacent ones are disjoint.  Unchanged retained segments
+therefore transfer with scalar (1).  The shortened prefix segment has
+direction (c-v_i=t(v_{i+1}-v_i)), and the shortened suffix segment has
+direction (v_{i+1}-c=(1-t)(v_{i+1}-v_i)); both scalars are nonzero.
+Finally, if the cut is not on the first closed segment, then (i>0), so the
+prefix list retains (v_0,v_1).
+\end{proof}

@@ -1,0 +1,20 @@
+\begin{lemma}[Exact ordered cut of a polygonal arc at an interior point]
+Let \(Q\) be an oriented polygonal arc and let \(c\) belong to its
+relative interior.  Then exact one-point cut data for \(Q\) at \(c\), in
+the sense of \noderef{PolygonalArcPointCutData}, exist.
+\end{lemma}
+\begin{proof}
+Write the vertices of \(Q\) in their traversal order.  If \(c\) is a
+listed vertex, it is neither the first nor the last vertex because it lies
+in the relative interior.  Apply
+\noderef{PolygonalArcVertexPointCutDataExists} at its unique list index;
+uniqueness follows from the nodup-vertex axiom of
+\noderef{PolygonalArc}.
+
+Otherwise the carrier formula in \noderef{PolygonalArc} places \(c\) on
+some elementary closed segment.  Neither endpoint of that segment equals
+\(c\), since both endpoints are listed vertices.  Hence \(c\) lies in the
+open segment between them.  Applying
+\noderef{PolygonalArcInteriorPointCutDataExists} to this segment supplies
+the required cut data.  The two cases exhaust all possibilities.
+\end{proof}

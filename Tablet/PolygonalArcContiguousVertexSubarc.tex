@@ -1,0 +1,35 @@
+\begin{helper}[Contiguous vertex subarcs]
+Let \(Q\) be a polygonal arc with ordered vertex list \(v_0,\ldots,v_n\),
+and let \(0\leq a<b\leq n\).  There is a polygonal arc whose vertex list is
+the contiguous block \(v_a,\ldots,v_b\), whose source and target are
+\(v_a\) and \(v_b\), and whose carrier is exactly
+\[
+  \bigcup_{a\leq i<b}[v_i,v_{i+1}].
+\]
+Every retained point in an open elementary segment of \(Q\) lies in the
+corresponding open elementary segment of the subarc, with the same oriented
+direction vector.
+\end{helper}
+\begin{proof}
+Put \(V=(v_a,\ldots,v_b)\).  The index assumptions give
+\(|V|=b-a+1\geq2\), and the first and last entries of \(V\) are \(v_a\)
+and \(v_b\).  Since \(V\) is a sublist of the vertex list of \(Q\), it is
+nodup by the nodup axiom in \noderef{PolygonalArc}.
+
+For \(0\leq r<b-a\), the \(r\)-th elementary segment of the new list is
+exactly \([v_{a+r},v_{a+r+1}]\).  Thus two such segments with indices
+\(r<s\) have the intersection prescribed by the segment-intersection axiom
+of \noderef{PolygonalArc}: it is their common listed endpoint when
+\(s=r+1\), and is empty otherwise.  The same index translation carries the
+nonincident-vertex avoidance axiom of \(Q\) to \(V\).  Hence \(V\), with
+carrier equal to the union of its elementary segments and relative interior
+obtained by deleting its two endpoints, satisfies every polygonal-arc axiom.
+Translating the elementary-segment index \(r\) to \(a+r\) proves the stated
+carrier formula in both directions.  If a point of an open old elementary
+segment belongs to this carrier, it also lies in one of the displayed
+closed segments.  The original intersection law forces the two old indices
+to agree: adjacent distinct segments meet only at an endpoint, excluded by
+openness, and nonadjacent segments are disjoint.  The corresponding subarc
+segment therefore contains the point openly and has the identical direction
+vector.
+\end{proof}
