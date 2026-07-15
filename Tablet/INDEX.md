@@ -348,7 +348,7 @@
 | PolygonalArcEndpointIsolationExists | helper | proof | closed | - | - | PolygonalArcCarrierCompact, PolygonalArcCollarControlRadiiExists, PolygonalArcEndpointIsolation, PositiveSeparation |
 | PolygonalArcEndpointLeftHalfTubeSubsetLeftCones | helper | proof | closed | - | - | PlanarRot90, PlanarRot90Norm, PlanarRot90Orthogonal, PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointLeftCone, PolygonalArcInitialEndpointSegmentLength, PolygonalArcReverse, PolygonalArcTerminalEndpointLeftCone, PolygonalArcTerminalEndpointSegmentLength |
 | PolygonalArcEndpointTaperedWedgeModel | helper | proof | closed | - | - | Preamble |
-| PolygonalArcFiniteFirstContactPrefix | helper | proof | open | - | Finite first contact and protected initial piece | PolygonalArcPointCutDataExists |
+| PolygonalArcFiniteFirstContactPrefix | helper | proof | closed | - | Finite first contact and protected initial piece | PolygonalArcFiniteInteriorFirstPoint, PolygonalArcOpenSegmentSubsetRelativeInterior, PolygonalArcPointCutDataExists |
 | PolygonalArcFiniteInteriorFirstPoint | lemma | proof | closed | - | First point of a finite interior set on a polygonal arc | ArcCrossingEarlierPrefix, PolygonalArc |
 | PolygonalArcFinitePolygonalSet | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArc |
 | PolygonalArcFinitePolygonalSetWithVertices | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalArcFinitePolygonalSet, PolygonalArcVertexMemCarrier |
@@ -557,4 +557,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 553 nodes | **Closed:** 536 | **Open:** 17
+**Total:** 553 nodes | **Closed:** 537 | **Open:** 16

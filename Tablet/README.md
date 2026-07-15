@@ -350,7 +350,7 @@
 | PolygonalArcEndpointIsolationExists | proof | - | closed |
 | PolygonalArcEndpointLeftHalfTubeSubsetLeftCones | proof | - | closed |
 | PolygonalArcEndpointTaperedWedgeModel | proof | - | closed |
-| PolygonalArcFiniteFirstContactPrefix | proof | Finite first contact and protected initial piece | open |
+| PolygonalArcFiniteFirstContactPrefix | proof | Finite first contact and protected initial piece | closed |
 | PolygonalArcFiniteInteriorFirstPoint | proof | First point of a finite interior set on a polygonal arc | closed |
 | PolygonalArcFinitePolygonalSet | proof | - | closed |
 | PolygonalArcFinitePolygonalSetWithVertices | proof | - | closed |
@@ -558,4 +558,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 536/553 closed
+**Summary:** 537/553 closed
