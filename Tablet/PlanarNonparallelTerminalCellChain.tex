@@ -35,10 +35,36 @@ Finally,
 Here \(S\) is the terminal-side cell, \(T\) is the bridge cell, and
 \(g,h,q\) are respectively the terminal gate, side source, and quadrant
 gate.
+
+The terminal region retains its full coefficient-sector description.  Every
+\(z\in Q\setminus\{y\}\) can be written
+\(z=x+a d_A+b d_B\), where
+\[
+ 0<a,\qquad 0<b,\qquad ka\le b,\qquad a+b<t,
+\]
+and, for the two complete branch lines
+\[
+ L_A=\{x+a d_A:a\in\mathbb R\},\qquad
+ L_B=\{x+b d_B:b\in\mathbb R\},
+\]
+one has \(Q\cap(L_A\cup L_B)=\{y\}\).
+
+The two closed cells lie quantitatively in the opposite positive coefficient
+sector.  For every \(z\in\overline S\), there are \(a,b\in\mathbb R\) such
+that
+\[
+ 0<a,\qquad 0<b,\qquad a+b<t,\qquad b<ka,\qquad
+ z=x+a d_A+b d_B.
+\]
+For every \(z\in\overline T\), there are \(a,b\in\mathbb R\) such that
+\[
+ 0<a,\qquad 0<b,\qquad a+b<t,\qquad b\le ka,\qquad
+ z=x+a d_A+b d_B.
+\]
 Moreover, the construction retains positive coefficients \(s,r,\delta\)
 with
 \[
- r=ks,\qquad s+r<t,\qquad \delta=r/100,
+ r=ks,\qquad s+r=\frac t2<t,\qquad \delta=r/100,
 \]
 for which
 \[
@@ -54,8 +80,11 @@ Use \noderef{PlanarNonparallelHalfOpenTerminalTriangle}.  Besides its
 half-open convex terminal region \(Q\), that result supplies a point
 \[
  q=x+s d_A+r d_B\in Q,\qquad
- 0<s,\quad 0<r,\quad r=ks,\quad s+r<t,\quad q\ne y.
+ 0<s,\quad 0<r,\quad r=ks,\quad s+r=t/2<t,\quad q\ne y.
 \]
+It also supplies, without any loss in passing to the present construction,
+the asserted coefficient-sector description of \(Q\setminus\{y\}\) and the
+exact equality \(Q\cap(L_A\cup L_B)=\{y\}\).
 Linear independence makes
 \[
  \Phi(a,b)=x+a d_A+b d_B
@@ -89,6 +118,41 @@ than \(\delta\) from the relevant centre.  Applying \(\Phi\) proves all
 gate membership and nonmembership assertions, both closed-link
 inclusions, both open-link inclusions, the two gate inequalities, and
 \(\overline S\cap\overline T=\{h\}\).
+
+We record the quantitative consequences of these same interval estimates.
+If \(z=\Phi(a,b)\in\overline S\), then
+\[
+ s+2\delta\le a\le s+4\delta,
+ \qquad r-4\delta\le b\le r-2\delta.
+\]
+Thus \(a>0\).  Also
+\(b\ge r-4\delta=96r/100>0\).  Since
+\(2\delta=r/50<s+r=t/2\),
+\[
+ a+b\le s+r+2\delta<t.
+\]
+Finally, using \(r=ks\) and \(k,\delta>0\),
+\[
+ b\le r-2\delta
+   <r+2k\delta=k(s+2\delta)\le ka.
+\]
+This gives all the asserted coefficients for points of \(\overline S\).
+If \(z=\Phi(a,b)\in\overline T\), the corresponding bounds are
+\[
+ s\le a\le s+2\delta,
+ \qquad r-2\delta\le b\le r.
+\]
+They give \(a>0\),
+\(b\ge r-2\delta=98r/100>0\), and again
+\(a+b\le s+r+2\delta<t\).  Moreover
+\[
+ b\le r=ks\le ka.
+\]
+Because \(\Phi(a,b)=x+a d_A+b d_B\), these are precisely the two claimed
+closed-cell coefficient representations.  In particular, strict positivity
+makes both closed cells disjoint from both complete branch lines, and the
+strict angular inequality separates \(\overline S\) from the boundary
+\(b=ka\).
 
 It remains to compare the cells with \(Q\).  The terminal-triangle
 construction places \(Q\) in the coefficient half-space \(ka\leq b\);

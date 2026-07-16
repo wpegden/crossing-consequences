@@ -19,6 +19,7 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
      (∃ q ∈ Q, q ≠ x + t • dB) ∧
       (∃ q ∈ Q, q ≠ x + t • dB ∧
         ∃ s r : ℝ, 0 < s ∧ 0 < r ∧ r = k * s ∧ s + r < t ∧
+          s + r = t / 2 ∧
           q = x + s • dA + r • dB) ∧
      Q \ ({x + t • dB} : Set (EuclideanSpace ℝ (Fin 2))) ⊆
         {q | ∃ s r : ℝ, 0 < s ∧ 0 < r ∧ k * s ≤ r ∧ s + r < t ∧
@@ -307,6 +308,7 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
       linarith
   have hboundary : ∃ q ∈ Q, q ≠ x + t • dB ∧
       ∃ s r : ℝ, 0 < s ∧ 0 < r ∧ r = k * s ∧ s + r < t ∧
+        s + r = t / 2 ∧
         q = x + s • dA + r • dB := by
     let K : ℝ := k + 1
     have hK : 0 < K := by dsimp [K]; linarith
@@ -314,14 +316,16 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
     let r : ℝ := k * s
     have hs : 0 < s := div_pos ht (by positivity)
     have hr : 0 < r := by dsimp [r]; positivity
-    have hsum : s + r < t := by
+    have hsum_eq : s + r = t / 2 := by
       have hKs : K * s = t / 2 := by
         dsimp [s]
         field_simp
       dsimp [K, r] at hKs ⊢
       nlinarith
+    have hsum : s + r < t := by
+      nlinarith
     let z : C := ![s, r]
-    refine ⟨chart z, ?_, ?_, s, r, hs, hr, by simp [r], hsum, ?_⟩
+    refine ⟨chart z, ?_, ?_, s, r, hs, hr, by simp [r], hsum, hsum_eq, ?_⟩
     · refine ⟨z, ?_, rfl⟩
       left
       exact ⟨by simpa [z] using hs, by simpa [z] using hr,

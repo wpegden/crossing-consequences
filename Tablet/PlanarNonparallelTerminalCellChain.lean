@@ -36,8 +36,22 @@ lemma PlanarNonparallelTerminalCellChain
         closure Side ∩ closure Q = ∅ ∧
         closure Bridge ∩ closure Q = ({quadrantGate} : Set _) ∧
         segment ℝ quadrantGate (x + t • dB) ⊆ Q ∧
+        Q \ ({x + t • dB} : Set _) ⊆
+          {q | ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ k * a ≤ b ∧ a + b < t ∧
+            q = x + a • dA + b • dB} ∧
+        Q ∩
+            ({q | ∃ a : ℝ, q = x + a • dA} ∪
+              {q | ∃ b : ℝ, q = x + b • dB}) =
+          ({x + t • dB} : Set _) ∧
+        (∀ z ∈ closure Side, ∃ a b : ℝ,
+          0 < a ∧ 0 < b ∧ a + b < t ∧ b < k * a ∧
+            z = x + a • dA + b • dB) ∧
+        (∀ z ∈ closure Bridge, ∃ a b : ℝ,
+          0 < a ∧ 0 < b ∧ a + b < t ∧ b ≤ k * a ∧
+            z = x + a • dA + b • dB) ∧
         ∃ s r delta : ℝ,
           0 < s ∧ 0 < r ∧ 0 < delta ∧ r = k * s ∧ s + r < t ∧
+          s + r = t / 2 ∧
           delta = r / 100 ∧
           quadrantGate = x + s • dA + r • dB ∧
           sideSource = x + (s + 2 * delta) • dA +
@@ -66,7 +80,7 @@ lemma PlanarNonparallelTerminalCellChain
       hboundary, hQsector, hQbranches⟩ :=
     PlanarNonparallelHalfOpenTerminalTriangle x dA dB t k ht hk hli
   rcases hboundary with
-    ⟨q, hqQ, hqne, s, r, hs, hr, hkr, hsum, hq⟩
+    ⟨q, hqQ, hqne, s, r, hs, hr, hkr, hsum, hsum_eq, hq⟩
   let q0 : C := ![s, r]
   have hchartq : chart q0 = q := by
     rw [hchart_apply, hL_apply]
@@ -532,6 +546,52 @@ lemma PlanarNonparallelTerminalCellChain
     rw [show terminalGate = chart gateC by rfl, hchart_apply, hL_apply,
       hgateC0, hgateC1]
     simp only [add_assoc]
+  have hSideCoefficients :
+      ∀ z ∈ closure Side, ∃ a b : ℝ,
+        0 < a ∧ 0 < b ∧ a + b < t ∧ b < k * a ∧
+          z = x + a • dA + b • dB := by
+    intro z hz
+    rw [hclosureSide] at hz
+    rcases hz with ⟨zS, hzS, rfl⟩
+    have hS0 := coord_bounds cS zS hzS 0
+    have hS1 := coord_bounds cS zS hzS 1
+    rw [hcS0] at hS0
+    rw [hcS1] at hS1
+    have hdelta_eq : delta = r / 100 := rfl
+    have hkdelta : 0 < k * delta := mul_pos hk hdelta
+    have hka : k * (s + 3 * delta - delta) ≤ k * zS 0 :=
+      mul_le_mul_of_nonneg_left hS0.1 (le_of_lt hk)
+    refine ⟨zS 0, zS 1, ?_, ?_, ?_, ?_, ?_⟩
+    · nlinarith
+    · nlinarith
+    · nlinarith
+    · rw [hkr] at hS1
+      nlinarith
+    · rw [hchart_apply, hL_apply]
+      simp only [add_assoc]
+  have hBridgeCoefficients :
+      ∀ z ∈ closure Bridge, ∃ a b : ℝ,
+        0 < a ∧ 0 < b ∧ a + b < t ∧ b ≤ k * a ∧
+          z = x + a • dA + b • dB := by
+    intro z hz
+    rw [hclosureBridge] at hz
+    rcases hz with ⟨zB, hzB, rfl⟩
+    have hB0 := coord_bounds cB zB hzB 0
+    have hB1 := coord_bounds cB zB hzB 1
+    rw [hcB0] at hB0
+    rw [hcB1] at hB1
+    have hdelta_eq : delta = r / 100 := rfl
+    refine ⟨zB 0, zB 1, ?_, ?_, ?_, ?_, ?_⟩
+    · nlinarith
+    · nlinarith
+    · nlinarith
+    · calc
+        zB 1 ≤ r := by linarith
+        _ = k * s := hkr
+        _ ≤ k * zB 0 :=
+          mul_le_mul_of_nonneg_left (by linarith) (le_of_lt hk)
+    · rw [hchart_apply, hL_apply]
+      simp only [add_assoc]
   refine ⟨Q, Side, Bridge, terminalGate, sideSource, quadrantGate,
     hQconvex, hQcompact, hxQ, hxnotQ, hyQ,
     hSideOpen, hSideConvex, hSideCompact,
@@ -540,5 +600,6 @@ lemma PlanarNonparallelTerminalCellChain
     hside_notBridge, hqBridgeClosure, hq_notBridge, hgate_ne_side,
     hside_ne_q, hGateSide, hOpenGateSide, hSideQ, hOpenSideQ, hqGate,
     hqGateNe, hSideQInter, hsideBridgeIntersection, hSideQIntersection,
-    hBridgeQIntersection, hQsegment, s, r, delta, hs, hr, hdelta, hkr,
-    hsum, rfl, hq_repr, hside_repr, hgate_repr⟩
+    hBridgeQIntersection, hQsegment, hQsector, hQbranches,
+    hSideCoefficients, hBridgeCoefficients, s, r, delta, hs, hr, hdelta, hkr,
+    hsum, hsum_eq, rfl, hq_repr, hside_repr, hgate_repr⟩
