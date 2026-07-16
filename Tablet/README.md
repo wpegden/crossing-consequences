@@ -242,6 +242,8 @@
 | OrdinaryCleanLocalCrossingOfOpenSegments | proof | Finite-family separation at two open elementary segments | closed |
 | OrdinaryCrossingLocalBranchData | definition | - | closed |
 | OrdinaryCrossingLocalBranchDataExistsBelow | proof | Uniform local branch data below a positive radius | closed |
+| OrdinaryCrossingLocalBranchDataThreePiecePrefixLift | proof | Local branch data survives in the prefix of a three-piece splice | closed |
+| OrdinaryCrossingLocalBranchDataThreePieceSuffixLift | proof | Local branch data survives in the suffix of a three-piece splice | closed |
 | OrdinaryCrossingLocalBranchSubstitution | proof | Aligned substitution in one ordinary crossing disk | closed |
 | OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability | proof | One substitution preserves the geometry in every disjoint branch disk | closed |
 | OrdinaryDrawingAuxiliaryBendPointAvoidance | proof | Auxiliary bend point avoiding finite forbidden lines | closed |
@@ -586,4 +588,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 568/581 closed
+**Summary:** 570/583 closed

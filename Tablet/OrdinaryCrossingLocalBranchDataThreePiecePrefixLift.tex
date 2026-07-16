@@ -1,0 +1,36 @@
+\begin{lemma}[Local branch data survives in the prefix of a three-piece splice]
+Let $P,C,S,R$ be polygonal arcs, and suppose that the vertex list of $R$ is
+the endpoint-glued vertex list of $P,C,S$, in that order.  Let
+$\mathcal B$ be ordinary local branch data for $P$ at $p$ with radius $r$.
+Assume that the intersections of the carrier of $R$ with the closed ball
+$\overline B(p,r)$ and with its boundary sphere agree, respectively, with
+the corresponding intersections for $P$.  Then $R$ has ordinary local
+branch data at $p$ with the same radius and the same named before and after
+gates as $\mathcal B$.
+\end{lemma}
+\begin{proof}
+By the definition of the endpoint-glued vertex list
+\noderef{PolygonalArcEndpointGluedVertices}, the complete vertex list of
+$P$ is the initial sublist of the vertex list of $R$.  Consequently every
+valid index of $P$ is valid for $R$, and the vertices of the two lists at
+that index are equal.  In particular, retain the before and after indices
+of $\mathcal B$ as the indices for the new record.
+
+The center alternative in the definition of ordinary local branch data
+\noderef{OrdinaryCrossingLocalBranchData} is now unchanged: if the two old
+indices coincide, $p$ is in the same open elementary segment of $R$; if
+they are consecutive, their common listed vertex in $R$ is still $p$.
+The same initial-list identities transfer the before-gate and after-gate
+open-segment conditions.  Positivity of the radius, membership of both
+gates in the sphere, and distinctness of the gates are copied directly
+from $\mathcal B$.
+
+It remains to check the two carrier fields.  By hypothesis the closed-ball
+carrier of $R$ equals that of $P$.  Substitute the closed-ball carrier
+formula from $\mathcal B$ and then replace the four displayed vertices of
+$P$ by their equal vertices in $R$; this is precisely the required
+two-segment formula.  Similarly, the assumed equality on the boundary
+sphere followed by the sphere formula from $\mathcal B$ gives exactly the
+same two named gates for $R$.  These fields constitute the required local
+branch data.
+\end{proof}

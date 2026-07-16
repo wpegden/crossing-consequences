@@ -1,0 +1,45 @@
+\begin{lemma}[Local branch data survives in the suffix of a three-piece splice]
+Let $P,C,S,R$ be polygonal arcs, and suppose that the vertex list of $R$ is
+the endpoint-glued vertex list of $P,C,S$, in that order, with the target of
+$C$ equal to the source of $S$.  Let $\mathcal B$ be ordinary local branch
+data for $S$ at $p$ with radius $r$.  Assume that the intersections of the
+carrier of $R$ with the closed ball $\overline B(p,r)$ and with its boundary
+sphere agree, respectively, with the corresponding intersections for $S$.
+Then $R$ has ordinary local branch data at $p$ with the same radius and the
+same named before and after gates as $\mathcal B$.
+\end{lemma}
+\begin{proof}
+Put
+\[
+  o=|P.\mathrm{vertices}|+|C.\mathrm{vertices}|-2.
+\]
+The definition of the endpoint-glued vertex list
+\noderef{PolygonalArcEndpointGluedVertices} removes the source vertex from
+each piece after the first.  Thus the target of $C$, which equals the source
+of $S$, occurs at index $o$ in the glued list.  For every valid elementary
+segment index $m$ of $S$, direct evaluation of the two list appends gives
+\[
+ R.\mathrm{vertices}[o+m]=S.\mathrm{vertices}[m],\qquad
+ R.\mathrm{vertices}[o+m+1]=S.\mathrm{vertices}[m+1].
+\]
+For $m=0$, the first identity uses that the last listed vertex of $C$ is its
+target and the first listed vertex of $S$ is its source.  For $m>0$, both
+identities are immediate from the tail of the list of $S$.  The length
+formula for the glued list also proves that every shifted index $o+m$ is
+valid.
+
+Shift the before and after indices of $\mathcal B$ by $o$.  The displayed
+vertex identities preserve both alternatives in the center condition of
+ordinary local branch data \noderef{OrdinaryCrossingLocalBranchData}: equal
+old indices remain equal shifted indices, while consecutive old indices
+remain consecutive and retain their common vertex $p$.  They also preserve
+the two oriented open-segment gate conditions.  Radius positivity, the two
+sphere memberships, and gate distinctness are copied from $\mathcal B$.
+
+Finally, use the assumed equality of closed-ball carriers and substitute the
+two-segment closed-ball formula from $\mathcal B$.  Replacing each endpoint
+of those segments by its equal shifted vertex in $R$ yields the required
+closed-ball formula.  The assumed sphere equality and the sphere formula
+from $\mathcal B$ likewise give exactly the same two gates.  All fields of
+ordinary local branch data for $R$ are therefore satisfied.
+\end{proof}
