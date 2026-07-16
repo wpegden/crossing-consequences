@@ -14,8 +14,7 @@ noncomputable section
 -- [TABLET NODE: PlaneDrawingEndpointLocalGermCover]
 lemma PlaneDrawingEndpointLocalGermCover {V : Type*} [Fintype V]
     (G : SimpleGraph V) [Fintype G.edgeSet] [DecidableRel G.Adj]
-    (D : OrdinaryPolygonalDrawing G) (hD : D.crossingSet.card = 0)
-    (e : G.edgeFinset) (γ : PolygonalArc) :
+    (D : OrdinaryPolygonalDrawing G) (e : G.edgeFinset) (γ : PolygonalArc) :
     D.edgeArc e = γ →
       let hfirst : 1 < γ.vertices.length := Nat.lt_of_succ_le γ.length_ge_two
       let d₀ : EuclideanSpace ℝ (Fin 2) := γ.vertices[1]'hfirst - γ.source
@@ -39,7 +38,6 @@ lemma PlaneDrawingEndpointLocalGermCover {V : Type*} [Fintype V]
 -- BODY
   intro hγ
   classical
-  have _hD : D.crossingSet.card = 0 := hD
   dsimp
   have hsource_vertex : ∃ u : V, γ.source = D.vertexPlacement u := by
     rcases D.edgeArc_endpoints e with ⟨u, v, _hadj, _hedge, hend | hend⟩

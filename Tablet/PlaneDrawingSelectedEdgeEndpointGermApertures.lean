@@ -32,7 +32,7 @@ lemma PlaneDrawingSelectedEdgeEndpointGermApertures {V : Type*} [Fintype V]
   classical
   obtain ⟨ρ₀, ρ₁, hρ₀_pos, hρ₁_pos, initialDirections, terminalDirections,
     hinitial_no_pos, hterminal_no_pos, hinitial_cover, hterminal_cover⟩ :=
-    PlaneDrawingEndpointLocalGermCover G D hD e γ hγ
+    PlaneDrawingEndpointLocalGermCover G D e γ hγ
   obtain ⟨R₀, R₁, hIsoR⟩ := PolygonalArcEndpointIsolationExists γ
   let hfirst : 1 < γ.vertices.length := Nat.lt_of_succ_le γ.length_ge_two
   let hprev : γ.vertices.length - 2 < γ.vertices.length := by

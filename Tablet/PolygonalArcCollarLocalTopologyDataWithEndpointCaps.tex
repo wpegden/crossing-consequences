@@ -23,6 +23,52 @@ and the target right side piece lies in
   \operatorname{PolygonalArcInitialEndpointLeftCone}
     (\operatorname{PolygonalArcReverse}(\gamma),r_1,K_1).
 \]
+These endpoint pieces are the explicit capped chart pieces used in the
+construction.  Write \(p_i=\gamma.vertices_i\),
+\(m=\gamma.vertices.length-1\),
+\(\rho_i=controlRadii.radius(i)\), and put
+\[
+ a_0=\frac{\rho_0}{\operatorname{dist}(p_0,p_1)},\qquad
+ \kappa_0=compatibleTubes.initialConeBound(0),
+\]
+\[
+ \Phi_0(z)=p_0+z_0(p_1-p_0)+z_1\operatorname{PlanarRot90}(p_1-p_0).
+\]
+For \(E=\mathbb R^2\), define
+\[
+ C_0=\{z\in E:0<z_0,\ z_0^2+z_1^2<a_0^2,
+          -\kappa_0z_0<z_1<\kappa_0z_0\},
+\]
+\[
+ L_0=\{z\in E:0<z_0,\ z_0^2+z_1^2<a_0^2,
+          0<z_1<\kappa_0z_0\},
+\quad
+ R_0=\{z\in E:0<z_0,\ z_0^2+z_1^2<a_0^2,
+          -\kappa_0z_0<z_1<0\}.
+\]
+Then, exactly,
+\[
+ vertexCollar(0)=\Phi_0(C_0),\qquad
+ leftSidePiece(0)=\Phi_0(L_0),\qquad
+ rightSidePiece(0)=\Phi_0(R_0).
+\]
+At the target put \(j=m-1\),
+\[
+ a_T=\frac{\rho_m}{\operatorname{dist}(p_m,p_j)},\qquad
+ \kappa_T=compatibleTubes.terminalConeBound(j),
+\]
+and
+\[
+ \Phi_T(z)=p_m+z_0(p_j-p_m)+z_1\operatorname{PlanarRot90}(p_j-p_m).
+\]
+Define \(C_T,L_T,R_T\) by the same three displayed inequalities as
+\(C_0,L_0,R_0\), with \(a_0,\kappa_0\) replaced by \(a_T,\kappa_T\).
+With the terminal orientation swap, the exact identities are
+\[
+ vertexCollar(m)=\Phi_T(C_T),\qquad
+ leftSidePiece(m)=\Phi_T(R_T),\qquad
+ rightSidePiece(m)=\Phi_T(L_T).
+\]
 \end{helper}
 \begin{proof}
 Choose vertex-local pieces by
@@ -69,6 +115,12 @@ by the identified germ gives
   =
   \operatorname{leftSidePiece}_0\cup\operatorname{rightSidePiece}_0 .
 \]
+These are precisely the three witnesses inserted into the source component of
+the assembled local-topology datum.  Consequently the construction also gives
+the exact identities
+\(vertexCollar(0)=\Phi_0(C_0)\),
+\(leftSidePiece(0)=\Phi_0(L_0)\), and
+\(rightSidePiece(0)=\Phi_0(R_0)\).
 The same model gives the source outgoing-germ closure
 fields: for a point \((t,0)\) of the source germ, the points
 \((t,\varepsilon)\) and \((t,-\varepsilon)\) lie in the chosen left and right
@@ -131,6 +183,11 @@ left/right labels swapped, proves the target instance of
   =
   \operatorname{leftSidePiece}_i\cup\operatorname{rightSidePiece}_i .
 \]
+The witnesses inserted at the target are therefore exactly
+\(vertexCollar(m)=\Phi_T(C_T)\),
+\(leftSidePiece(m)=\Phi_T(R_T)\), and
+\(rightSidePiece(m)=\Phi_T(L_T)\).  The order of (R_T,L_T) is the same
+terminal label swap just used for the attachment conclusions.
 Its product-coordinate model also gives the target incoming-germ closure
 fields, by approaching a point of the terminal germ with small positive and
 negative transverse coordinates inside the two chosen wedges.  The inequalities

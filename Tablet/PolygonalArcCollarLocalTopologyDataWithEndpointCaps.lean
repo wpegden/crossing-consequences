@@ -71,7 +71,63 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
                                       localTopology.rightSidePiece
                                           ⟨itarget, htarget⟩ ⊆
                                         PolygonalArcInitialEndpointLeftCone
-                                          (PolygonalArcReverse γ) r₁ K₁ := by
+                                          (PolygonalArcReverse γ) r₁ K₁ ∧
+                                        (let E := EuclideanSpace ℝ (Fin 2)
+                                         let d0 : E := γ.vertices[1] - γ.vertices[0]
+                                         let chart0 : E → E := fun z =>
+                                           γ.vertices[0] + z 0 • d0 +
+                                             z 1 • PlanarRot90 d0
+                                         let a0 : ℝ :=
+                                           controlRadii.radius ⟨0, hsource⟩ /
+                                             dist γ.vertices[0] γ.vertices[1]
+                                         let κ0 : ℝ :=
+                                           compatibleTubes.initialConeBound 0 hfirst
+                                         let C0 : Set E :=
+                                           {z | 0 < z 0 ∧
+                                             z 0 ^ 2 + z 1 ^ 2 < a0 ^ 2 ∧
+                                             -κ0 * z 0 < z 1 ∧ z 1 < κ0 * z 0}
+                                         let L0 : Set E :=
+                                           {z | 0 < z 0 ∧
+                                             z 0 ^ 2 + z 1 ^ 2 < a0 ^ 2 ∧
+                                             0 < z 1 ∧ z 1 < κ0 * z 0}
+                                         let R0 : Set E :=
+                                           {z | 0 < z 0 ∧
+                                             z 0 ^ 2 + z 1 ^ 2 < a0 ^ 2 ∧
+                                             -κ0 * z 0 < z 1 ∧ z 1 < 0}
+                                         let dT : E :=
+                                           γ.vertices[jlast] - γ.vertices[itarget]
+                                         let chartT : E → E := fun z =>
+                                           γ.vertices[itarget] + z 0 • dT +
+                                             z 1 • PlanarRot90 dT
+                                         let aT : ℝ :=
+                                           controlRadii.radius ⟨itarget, htarget⟩ /
+                                             dist γ.vertices[itarget] γ.vertices[jlast]
+                                         let κT : ℝ :=
+                                           compatibleTubes.terminalConeBound jlast hlast
+                                         let CT : Set E :=
+                                           {z | 0 < z 0 ∧
+                                             z 0 ^ 2 + z 1 ^ 2 < aT ^ 2 ∧
+                                             -κT * z 0 < z 1 ∧ z 1 < κT * z 0}
+                                         let LT : Set E :=
+                                           {z | 0 < z 0 ∧
+                                             z 0 ^ 2 + z 1 ^ 2 < aT ^ 2 ∧
+                                             0 < z 1 ∧ z 1 < κT * z 0}
+                                         let RT : Set E :=
+                                           {z | 0 < z 0 ∧
+                                             z 0 ^ 2 + z 1 ^ 2 < aT ^ 2 ∧
+                                             -κT * z 0 < z 1 ∧ z 1 < 0}
+                                         localTopology.vertexCollar ⟨0, hsource⟩ =
+                                             chart0 '' C0 ∧
+                                           localTopology.leftSidePiece ⟨0, hsource⟩ =
+                                             chart0 '' L0 ∧
+                                           localTopology.rightSidePiece ⟨0, hsource⟩ =
+                                             chart0 '' R0 ∧
+                                           localTopology.vertexCollar
+                                               ⟨itarget, htarget⟩ = chartT '' CT ∧
+                                           localTopology.leftSidePiece
+                                               ⟨itarget, htarget⟩ = chartT '' RT ∧
+                                           localTopology.rightSidePiece
+                                               ⟨itarget, htarget⟩ = chartT '' LT) := by
 -- BODY
   intro hr₀ hr₁ hK₀pos hK₁pos
   dsimp
@@ -86,6 +142,7 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
   let sep :=
     compatibleTubes.orientedTubes.toPolygonalArcCollarSeparatedTubeData
   let E := EuclideanSpace ℝ (Fin 2)
+  -- Keep the endpoint chart witnesses explicit through the topology assembly.
   have chart_image_open (p d : E) (hd : d ≠ 0) (S : Set E) (hS : IsOpen S) :
       IsOpen ((fun z : E => p + z 0 • d + z 1 • PlanarRot90 d) '' S) := by
     let chart : E → E := fun z => p + z 0 • d + z 1 • PlanarRot90 d
@@ -417,11 +474,50 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
   have hlen_two : 2 ≤ γ.vertices.length := γ.length_ge_two
   have hlen_pos : 0 < γ.vertices.length := by omega
   have hj0 : 0 + 1 < γ.vertices.length := by omega
+  let lastJ : ℕ := γ.vertices.length - 2
+  have hlastJ : lastJ + 1 < γ.vertices.length := by
+    dsimp [lastJ]
+    omega
+  have hlastJ_succ : lastJ + 2 = γ.vertices.length := by
+    dsimp [lastJ]
+    omega
   have hsource_vertex : γ.vertices[0] = γ.source := by
     have hget : γ.vertices[0]? = some γ.vertices[0] :=
       List.getElem?_eq_getElem hlen_pos
     rw [← List.head?_eq_getElem?, γ.source_eq_head] at hget
     exact Option.some.inj hget.symm
+  let d0 : E := γ.vertices[0 + 1] - γ.vertices[0]
+  let K0 : ℝ := compatibleTubes.initialConeBound 0 hj0
+  let chart0 : E → E :=
+    fun z => γ.vertices[0] + z 0 • d0 + z 1 • PlanarRot90 d0
+  let a0 : ℝ :=
+    controlRadii.radius ⟨0, Nat.lt_of_succ_lt hj0⟩ /
+      dist γ.vertices[0] γ.vertices[0 + 1]
+  let C0 : Set E :=
+    {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < a0 ^ 2 ∧ -K0 * z 0 < z 1 ∧
+      z 1 < K0 * z 0}
+  let L0 : Set E :=
+    {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < a0 ^ 2 ∧ 0 < z 1 ∧
+      z 1 < K0 * z 0}
+  let R0 : Set E :=
+    {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < a0 ^ 2 ∧ -K0 * z 0 < z 1 ∧
+      z 1 < 0}
+  let dT : E := γ.vertices[lastJ] - γ.vertices[lastJ + 1]
+  let KT : ℝ := compatibleTubes.terminalConeBound lastJ hlastJ
+  let chartT : E → E :=
+    fun z => γ.vertices[lastJ + 1] + z 0 • dT + z 1 • PlanarRot90 dT
+  let aT : ℝ :=
+    controlRadii.radius ⟨lastJ + 1, hlastJ⟩ /
+      dist γ.vertices[lastJ + 1] γ.vertices[lastJ]
+  let CT : Set E :=
+    {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < aT ^ 2 ∧ -KT * z 0 < z 1 ∧
+      z 1 < KT * z 0}
+  let LT : Set E :=
+    {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < aT ^ 2 ∧ 0 < z 1 ∧
+      z 1 < KT * z 0}
+  let RT : Set E :=
+    {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < aT ^ 2 ∧ -KT * z 0 < z 1 ∧
+      z 1 < 0}
   have hGoodInitial :
       ∃ C L R : Set E,
         GoodCore ⟨0, hlen_pos⟩ C L R ∧
@@ -436,23 +532,13 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
           ((0 : ℕ) = 0 →
             R ⊆ PolygonalArcTerminalEndpointLeftCone (PolygonalArcReverse γ) r₀ K₀) ∧
           ((0 : ℕ) + 1 = γ.vertices.length →
-            R ⊆ PolygonalArcInitialEndpointLeftCone (PolygonalArcReverse γ) r₁ K₁) := by
-    let d0 : E := γ.vertices[0 + 1] - γ.vertices[0]
-    let K0 : ℝ := compatibleTubes.initialConeBound 0 hj0
-    let chart0 : E → E :=
-      fun z => γ.vertices[0] + z 0 • d0 + z 1 • PlanarRot90 d0
-    let a0 : ℝ :=
-      controlRadii.radius ⟨0, Nat.lt_of_succ_lt hj0⟩ /
-        dist γ.vertices[0] γ.vertices[0 + 1]
-    let C0 : Set E :=
-      {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < a0 ^ 2 ∧ -K0 * z 0 < z 1 ∧
-        z 1 < K0 * z 0}
-    let L0 : Set E :=
-      {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < a0 ^ 2 ∧ 0 < z 1 ∧
-        z 1 < K0 * z 0}
-    let R0 : Set E :=
-      {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < a0 ^ 2 ∧ -K0 * z 0 < z 1 ∧
-        z 1 < 0}
+            R ⊆ PolygonalArcInitialEndpointLeftCone (PolygonalArcReverse γ) r₁ K₁) ∧
+          ((0 : ℕ) = 0 → C = chart0 '' C0) ∧
+          ((0 : ℕ) = 0 → L = chart0 '' L0) ∧
+          ((0 : ℕ) = 0 → R = chart0 '' R0) ∧
+          ((0 : ℕ) + 1 = γ.vertices.length → C = chartT '' CT) ∧
+          ((0 : ℕ) + 1 = γ.vertices.length → L = chartT '' RT) ∧
+          ((0 : ℕ) + 1 = γ.vertices.length → R = chartT '' LT) := by
     let G0 : Set E :=
       {z | 0 < z 0 ∧ z 0 < a0 ∧ z 1 = 0}
     have hside :=
@@ -757,7 +843,8 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
         have hidx : γ.vertices.length - 1 - (γ.vertices.length - 2) = 1 := by
           omega
         simp [PolygonalArcReverse, List.length_reverse, hidx, hsource_vertex]
-    refine ⟨chart0 '' C0, chart0 '' L0, chart0 '' R0, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨chart0 '' C0, chart0 '' L0, chart0 '' R0,
+      ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     refine ⟨?_, ?_, ?_, hCsub_disk, ?_, ?_, hLsubC, hRsubC,
       hchartL0conn, hchartR0conn, ?_, ?_, hchartLR0disj, ?_, ?_, ?_,
       ?_, ?_, ?_, ?_, ?_, ?_,
@@ -887,13 +974,21 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
     · intro hlast
       change (0 : ℕ) + 1 = γ.vertices.length at hlast
       omega
-  let lastJ : ℕ := γ.vertices.length - 2
-  have hlastJ : lastJ + 1 < γ.vertices.length := by
-    dsimp [lastJ]
-    omega
-  have hlastJ_succ : lastJ + 2 = γ.vertices.length := by
-    dsimp [lastJ]
-    omega
+    · intro _
+      rfl
+    · intro _
+      rfl
+    · intro _
+      rfl
+    · intro hlast
+      change (0 : ℕ) + 1 = γ.vertices.length at hlast
+      omega
+    · intro hlast
+      change (0 : ℕ) + 1 = γ.vertices.length at hlast
+      omega
+    · intro hlast
+      change (0 : ℕ) + 1 = γ.vertices.length at hlast
+      omega
   have htarget_vertex : γ.vertices[γ.vertices.length - 1] = γ.target := by
     have htargetIdx : γ.vertices.length - 1 < γ.vertices.length := by omega
     have hget :
@@ -921,23 +1016,13 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
           (lastJ + 1 = 0 →
             R ⊆ PolygonalArcTerminalEndpointLeftCone (PolygonalArcReverse γ) r₀ K₀) ∧
           (lastJ + 1 + 1 = γ.vertices.length →
-            R ⊆ PolygonalArcInitialEndpointLeftCone (PolygonalArcReverse γ) r₁ K₁) := by
-    let dT : E := γ.vertices[lastJ] - γ.vertices[lastJ + 1]
-    let KT : ℝ := compatibleTubes.terminalConeBound lastJ hlastJ
-    let chartT : E → E :=
-      fun z => γ.vertices[lastJ + 1] + z 0 • dT + z 1 • PlanarRot90 dT
-    let aT : ℝ :=
-      controlRadii.radius ⟨lastJ + 1, hlastJ⟩ /
-        dist γ.vertices[lastJ + 1] γ.vertices[lastJ]
-    let CT : Set E :=
-      {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < aT ^ 2 ∧ -KT * z 0 < z 1 ∧
-        z 1 < KT * z 0}
-    let LT : Set E :=
-      {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < aT ^ 2 ∧ 0 < z 1 ∧
-        z 1 < KT * z 0}
-    let RT : Set E :=
-      {z | 0 < z 0 ∧ z 0 ^ 2 + z 1 ^ 2 < aT ^ 2 ∧ -KT * z 0 < z 1 ∧
-        z 1 < 0}
+            R ⊆ PolygonalArcInitialEndpointLeftCone (PolygonalArcReverse γ) r₁ K₁) ∧
+          (lastJ + 1 = 0 → C = chart0 '' C0) ∧
+          (lastJ + 1 = 0 → L = chart0 '' L0) ∧
+          (lastJ + 1 = 0 → R = chart0 '' R0) ∧
+          (lastJ + 1 + 1 = γ.vertices.length → C = chartT '' CT) ∧
+          (lastJ + 1 + 1 = γ.vertices.length → L = chartT '' RT) ∧
+          (lastJ + 1 + 1 = γ.vertices.length → R = chartT '' LT) := by
     let GT : Set E :=
       {z | 0 < z 0 ∧ z 0 < aT ∧ z 1 = 0}
     have hside :=
@@ -1293,7 +1378,8 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
         have hidx : γ.vertices.length - 1 - 1 = lastJ := by
           omega
         simp [PolygonalArcReverse, List.length_reverse, hidx, htarget_chart]
-    refine ⟨chartT '' CT, chartT '' RT, chartT '' LT, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨chartT '' CT, chartT '' RT, chartT '' LT,
+      ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     refine ⟨?_, ?_, ?_, hCsub_disk, ?_, ?_, hRmodel_subC, hLmodel_subC,
       hchartRTconn, hchartLTconn, ?_, ?_, hchartLRTdisj.symm, ?_, ?_, ?_,
       ?_, ?_, ?_, ?_, ?_, ?_,
@@ -1439,6 +1525,21 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
       omega
     · intro _
       exact hchartLT_subset_reverseInitialLeftCone
+    · intro hzero
+      change lastJ + 1 = 0 at hzero
+      omega
+    · intro hzero
+      change lastJ + 1 = 0 at hzero
+      omega
+    · intro hzero
+      change lastJ + 1 = 0 at hzero
+      omega
+    · intro _
+      rfl
+    · intro _
+      rfl
+    · intro _
+      rfl
 
   have hGood : ∀ i : Fin γ.vertices.length,
       ∃ C L R : Set E,
@@ -1454,7 +1555,13 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
           (i.1 = 0 → R ⊆
             PolygonalArcTerminalEndpointLeftCone (PolygonalArcReverse γ) r₀ K₀) ∧
           (i.1 + 1 = γ.vertices.length → R ⊆
-            PolygonalArcInitialEndpointLeftCone (PolygonalArcReverse γ) r₁ K₁) := by
+            PolygonalArcInitialEndpointLeftCone (PolygonalArcReverse γ) r₁ K₁) ∧
+          (i.1 = 0 → C = chart0 '' C0) ∧
+          (i.1 = 0 → L = chart0 '' L0) ∧
+          (i.1 = 0 → R = chart0 '' R0) ∧
+          (i.1 + 1 = γ.vertices.length → C = chartT '' CT) ∧
+          (i.1 + 1 = γ.vertices.length → L = chartT '' RT) ∧
+          (i.1 + 1 = γ.vertices.length → R = chartT '' LT) := by
     intro i
     by_cases hi0 : i.1 = 0
     · have hi_eq : i = ⟨0, hlen_pos⟩ := by
@@ -1468,7 +1575,8 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
           omega
         simpa [hi_eq] using hGoodTerminal
       · refine ⟨baseTopology.vertexCollar i, baseTopology.leftSidePiece i,
-          baseTopology.rightSidePiece i, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+          baseTopology.rightSidePiece i,
+          ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
         · refine ⟨baseTopology.vertexCollar_open i,
             baseTopology.leftSidePiece_open i,
             baseTopology.rightSidePiece_open i,
@@ -1531,6 +1639,18 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
           exact (hi0 h0).elim
         · intro hlast
           exact (hiterm hlast).elim
+        · intro h0
+          exact (hi0 h0).elim
+        · intro h0
+          exact (hi0 h0).elim
+        · intro h0
+          exact (hi0 h0).elim
+        · intro hlast
+          exact (hiterm hlast).elim
+        · intro hlast
+          exact (hiterm hlast).elim
+        · intro hlast
+          exact (hiterm hlast).elim
 
   let vertexCollar : Fin γ.vertices.length → Set E :=
     fun i => Classical.choose (hGood i)
@@ -1554,7 +1674,13 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
           (i.1 = 0 → rightSidePiece i ⊆
             PolygonalArcTerminalEndpointLeftCone (PolygonalArcReverse γ) r₀ K₀) ∧
           (i.1 + 1 = γ.vertices.length → rightSidePiece i ⊆
-            PolygonalArcInitialEndpointLeftCone (PolygonalArcReverse γ) r₁ K₁) := by
+            PolygonalArcInitialEndpointLeftCone (PolygonalArcReverse γ) r₁ K₁) ∧
+          (i.1 = 0 → vertexCollar i = chart0 '' C0) ∧
+          (i.1 = 0 → leftSidePiece i = chart0 '' L0) ∧
+          (i.1 = 0 → rightSidePiece i = chart0 '' R0) ∧
+          (i.1 + 1 = γ.vertices.length → vertexCollar i = chartT '' CT) ∧
+          (i.1 + 1 = γ.vertices.length → leftSidePiece i = chartT '' RT) ∧
+          (i.1 + 1 = γ.vertices.length → rightSidePiece i = chartT '' LT) := by
     intro i
     dsimp [vertexCollar, leftSidePiece, rightSidePiece]
     exact Classical.choose_spec
@@ -1715,7 +1841,8 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
         ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hinRight, _⟩
       exact hinRight j hj rfl
 
-  refine ⟨vertexLocalPieces, localTopology, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨vertexLocalPieces, localTopology,
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have h := localTopology.endpoint_vertexCollar_omits_vertex ⟨0, hlen_pos⟩ (Or.inl rfl)
     simpa [hsource_vertex] using h
   · have htargetIdx : γ.vertices.length - 1 < γ.vertices.length := by omega
@@ -1755,6 +1882,48 @@ lemma PolygonalArcCollarLocalTopologyDataWithEndpointCaps (γ : PolygonalArc) {�
       apply Fin.ext
       dsimp [lastJ]
       omega
-    have hright := (hGoodSpec ⟨lastJ + 1, hlastJ⟩).2.2.2.2.2.2
+    have hright := (hGoodSpec ⟨lastJ + 1, hlastJ⟩).2.2.2.2.2.2.1
       (by dsimp [lastJ]; omega)
     simpa [htarget_eq_fin] using hright
+  · rcases hGoodSpec ⟨0, hlen_pos⟩ with
+      ⟨_, _, _, _, _, _, _, hsourceCore, _, _, _, _, _⟩
+    simpa [localTopology, vertexCollar, d0, chart0, a0, K0, C0] using
+      hsourceCore rfl
+  · rcases hGoodSpec ⟨0, hlen_pos⟩ with
+      ⟨_, _, _, _, _, _, _, _, hsourceLeft, _, _, _, _⟩
+    simpa [localTopology, leftSidePiece, d0, chart0, a0, K0, L0] using
+      hsourceLeft rfl
+  · rcases hGoodSpec ⟨0, hlen_pos⟩ with
+      ⟨_, _, _, _, _, _, _, _, _, hsourceRight, _, _, _⟩
+    simpa [localTopology, rightSidePiece, d0, chart0, a0, K0, R0] using
+      hsourceRight rfl
+  · have hterminal : lastJ + 1 + 1 = γ.vertices.length := by
+      dsimp [lastJ]
+      omega
+    have hidx : lastJ + 1 = γ.vertices.length - 1 := by
+      dsimp [lastJ]
+      omega
+    rcases hGoodSpec ⟨lastJ + 1, hlastJ⟩ with
+      ⟨_, _, _, _, _, _, _, _, _, _, htargetCore, _, _⟩
+    simpa [localTopology, vertexCollar, hidx, dT, chartT, aT, KT, CT] using
+      htargetCore hterminal
+  · have hterminal : lastJ + 1 + 1 = γ.vertices.length := by
+      dsimp [lastJ]
+      omega
+    have hidx : lastJ + 1 = γ.vertices.length - 1 := by
+      dsimp [lastJ]
+      omega
+    rcases hGoodSpec ⟨lastJ + 1, hlastJ⟩ with
+      ⟨_, _, _, _, _, _, _, _, _, _, _, htargetLeft, _⟩
+    simpa [localTopology, leftSidePiece, hidx, dT, chartT, aT, KT, RT] using
+      htargetLeft hterminal
+  · have hterminal : lastJ + 1 + 1 = γ.vertices.length := by
+      dsimp [lastJ]
+      omega
+    have hidx : lastJ + 1 = γ.vertices.length - 1 := by
+      dsimp [lastJ]
+      omega
+    rcases hGoodSpec ⟨lastJ + 1, hlastJ⟩ with
+      ⟨_, _, _, _, _, _, _, _, _, _, _, _, htargetRight⟩
+    simpa [localTopology, rightSidePiece, hidx, dT, chartT, aT, KT, LT] using
+      htargetRight hterminal

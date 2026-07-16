@@ -99,7 +99,7 @@ lemma PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones (γ : Polygonal
       hr₀ hr₁ hK₀ hK₁ hρ0_lt hρT_lt hKinit_lt hKterm_lt with
     ⟨vertexLocalPieces, localTopology, hsource_omit, htarget_omit,
       hsource_cone, htarget_cone, hsource_left, htarget_left,
-      hsource_right, htarget_right⟩
+      hsource_right, htarget_right, _, _, _, _, _, _⟩
   rcases PolygonalArcCollarLocalSideDataOfLocalTopologyData γ controlRadii
       middleSegments forbiddenMargins compatibleTubes vertexLocalPieces
       localTopology with

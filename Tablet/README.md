@@ -237,6 +237,7 @@
 | OneEdgeOldComponentBookkeeping | proof | - | closed |
 | OneEdgeRawLocalFiniteCover | proof | - | closed |
 | OpenConnectedComponentPolygonallyConnected | proof | - | closed |
+| OrdinaryAdjacentEdgesConcreteCollarGeometry | proof | Concrete signed collar data for the copied side | closed |
 | OrdinaryAdjacentEdgesFavorableTailFreeCandidate | proof | A favorable tail-free adjacent-edge candidate | closed |
 | OrdinaryAdjacentEdgesFavorableTailFreeTerminalRefinement | proof | Terminal refinement of a favorable tail-free candidate | closed |
 | OrdinaryAdjacentEdgesProtectedTrimmedPresentation | proof | Protected trimmed presentation of the favorable bigon data | closed |
@@ -282,6 +283,7 @@
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | proof | - | closed |
 | PlanarClockwiseTwoRayEndpointConesInSector | proof | - | closed |
 | PlanarEdgeBound | proof | - | closed |
+| PlanarFiniteRayCappedSideSectors | proof | Empty capped sectors beside a selected germ | closed |
 | PlanarNormalizedAngleRepresentation | proof | - | closed |
 | PlanarRot90 | definition | - | closed |
 | PlanarRot90AngleCoordinateDecomposition | proof | - | closed |
@@ -328,6 +330,7 @@
 | PlaneDrawingEndpointLocalGermCover | proof | - | closed |
 | PlaneDrawingSelectedEdgeAwayFromEndpointCompact | proof | - | closed |
 | PlaneDrawingSelectedEdgeEndpointGermApertures | proof | - | closed |
+| PlaneDrawingSelectedEdgeSourceCappedSectors | proof | Empty capped source sectors in an ordinary drawing | closed |
 | PlaneFaceData | definition | - | closed |
 | PlaneFaceDataEdgeInteriorLocalSideIncidentFace | proof | - | closed |
 | PlaneFaceDataExists | proof | - | closed |
@@ -599,4 +602,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 581/594 closed
+**Summary:** 584/597 closed

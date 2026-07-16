@@ -1,0 +1,53 @@
+\begin{helper}[Empty capped source sectors in an ordinary drawing]
+Let \(D\) be an ordinary polygonal drawing of a finite graph, let \(e\) be
+an edge, and suppose that \(D.edgeArc(e)=\gamma\).  Write
+\(d_0=\gamma.vertices[1]-\gamma.source\) for the first listed direction of
+\(\gamma\).  There are \(r_{\max}>0\) and \(\kappa_{\max}>0\) such that,
+for every \(0<r\leq r_{\max}\) and
+\(0<\kappa\leq\kappa_{\max}\), with
+\[
+ \Phi(t,s)=\gamma.source+t d_0+s\operatorname{PlanarRot90}(d_0),
+ \qquad a=r/\lVert d_0\rVert,
+\]
+the two sets
+\[
+ L=\Phi\{(t,s):0<t,\ t^2+s^2<a^2,\ 0<s<\kappa t\},
+\]
+\[
+ R=\Phi\{(t,s):0<t,\ t^2+s^2<a^2,\ -\kappa t<s<0\}
+\]
+are open and convex, lie in \(B(\gamma.source,r)\), omit
+\(\gamma.source\), and have \(\gamma.source\) in their closures.  Moreover,
+both \(L\) and \(R\) are disjoint from the drawing image with the selected
+edge \(e\) removed.
+\end{helper}
+\begin{proof}
+Apply \noderef{PlaneDrawingEndpointLocalGermCover} at the source of
+\(\gamma\).  It supplies a positive radius \(r_{\max}\), a finite direction set
+\(Q\), and the inclusion
+\[
+ B(\gamma.source,r_{\max})\cap
+ \operatorname{OrdinaryDrawingImageWithoutEdge}(G,D,e)
+ \subseteq \{\gamma.source\}\cup
+ \bigcup_{v\in Q}\{\gamma.source+cv:c\geq0\}.
+\]
+The same result says that no \(v\in Q\) is a positive scalar multiple of
+\(d_0\).  The vector \(d_0\) is nonzero: the source and the second listed
+vertex have distinct indices in the nodup vertex list of the polygonal arc.
+
+Now apply \noderef{PlanarFiniteRayCappedSideSectors} to the point
+\(\gamma.source\), direction \(d_0\), radius \(r_{\max}\), and finite set
+\(Q\).  It produces \(\kappa_{\max}>0\).  For every smaller positive
+\(r\) and \(\kappa\), it gives exactly the two displayed chart images,
+together with their openness, convexity, containment in
+\(B(\gamma.source,r)\), omission of the source, and source-closure
+properties.
+
+It remains only to transfer ray avoidance to the drawing.  If a point of
+\(L\), or respectively of \(R\), belonged to the drawing image without
+\(e\), its containment in \(B(\gamma.source,r)\subseteq
+B(\gamma.source,r_{\max})\) and the germ-cover inclusion would put it in
+\(\{\gamma.source\}\) or on one of the closed rays with direction in \(Q\).
+The finite-ray sector result excludes both possibilities.  Hence each
+sector is disjoint from the drawing image without \(e\), as claimed.
+\end{proof}

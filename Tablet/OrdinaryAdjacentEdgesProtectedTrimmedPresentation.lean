@@ -1,7 +1,9 @@
 import Tablet.BigonRerouteFinitePresentationLocalBranch
-import Tablet.OrdinaryAdjacentEdgesFavorableTailFreeTerminalRefinement
+import Tablet.BigonRerouteOrderedBetaTailData
+import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArcCarrierCompact
 import Tablet.PolygonalArcOpenSegmentSubsetRelativeInterior
+import Tablet.PolygonalArcPointCutData
 import Mathlib.Tactic
 
 open Classical
@@ -14,7 +16,14 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
     {V : Type*} [Fintype V]
     (G : SimpleGraph V) [Fintype G.edgeSet]
     (D : OrdinaryPolygonalDrawing G)
-    (alpha beta : G.edgeFinset) (u : V)
+    (u : V) (firstEdge secondEdge : G.edgeFinset)
+    (firstArc : PolygonalArc) (x y' : EuclideanSpace ℝ (Fin 2))
+    (FirstCut : PolygonalArcPointCutData firstArc x)
+    (A B Bplus Rbeta H : Set (EuclideanSpace ℝ (Fin 2)))
+    (Tail : BigonRerouteOrderedBetaTailData
+      G D secondEdge u y' B Bplus Rbeta H)
+    (retainedArc : G.edgeFinset → PolygonalArc)
+    (XA : Finset (EuclideanSpace ℝ (Fin 2)))
     (hclean : forall (e f : G.edgeFinset)
       (p : EuclideanSpace ℝ (Fin 2)),
       e ≠ f ->
@@ -31,95 +40,50 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
                       (D.edgeArc f).vertices[j + 1] -
                           (D.edgeArc f).vertices[j] =
                         c • ((D.edgeArc e).vertices[i + 1] -
-                          (D.edgeArc e).vertices[i])) :
-    alpha ≠ beta ->
-      u ∈ alpha.1 ->
-        u ∈ beta.1 ->
-          (exists p : EuclideanSpace ℝ (Fin 2),
-            p ∈ D.crossingSet ∧
-              p ∈ (D.edgeArc alpha).relativeInterior ∧
-                p ∈ (D.edgeArc beta).relativeInterior) ->
-            exists firstEdge secondEdge : G.edgeFinset,
-              firstEdge ≠ secondEdge ∧
-              (firstEdge = alpha ∧ secondEdge = beta ∨
-                firstEdge = beta ∧ secondEdge = alpha) ∧
-              exists firstArc : PolygonalArc,
-                firstArc.carrier = (D.edgeArc firstEdge).carrier ∧
-                firstArc.relativeInterior =
-                  (D.edgeArc firstEdge).relativeInterior ∧
-                firstArc.source = D.vertexPlacement u ∧
-                exists x y' : EuclideanSpace ℝ (Fin 2),
-                  exists FirstCut : PolygonalArcPointCutData firstArc x,
-                    exists A B Bplus Rbeta H :
-                        Set (EuclideanSpace ℝ (Fin 2)),
-                      A = FirstCut.prefixArc.carrier ∧
-                      FirstCut.prefixArc.source = D.vertexPlacement u ∧
-                      FirstCut.prefixArc.target = x ∧
-                      x ∈ D.crossingSet ∧
-                      x ∈ (D.edgeArc firstEdge).relativeInterior ∧
-                      x ∈ (D.edgeArc secondEdge).relativeInterior ∧
-                      Bplus = segment ℝ x y' ∧
-                      (exists hxDisk : x ∈ D.crossingSet,
-                        exists Disk : OrdinaryLabeledCrossingDiskData
-                            G D ⟨x, hxDisk⟩,
-                          ((Disk.firstEdge = firstEdge ∧
-                              Disk.secondEdge = secondEdge) ∨
-                            (Disk.firstEdge = secondEdge ∧
-                              Disk.secondEdge = firstEdge)) ∧
-                          segment ℝ x y' ⊆ Metric.ball x Disk.radius ∧
-                          exists i j : ℕ,
-                            exists (hi : i + 1 <
-                                (D.edgeArc firstEdge).vertices.length)
-                              (hj : j + 1 <
-                                (D.edgeArc secondEdge).vertices.length),
-                              x ∈ openSegment ℝ
-                                  (D.edgeArc firstEdge).vertices[i]
-                                  (D.edgeArc firstEdge).vertices[i + 1] ∧
-                              x ∈ openSegment ℝ
-                                  (D.edgeArc secondEdge).vertices[j]
-                                  (D.edgeArc secondEdge).vertices[j + 1] ∧
-                              ¬ exists c : ℝ,
-                                (D.edgeArc secondEdge).vertices[j + 1] -
-                                    (D.edgeArc secondEdge).vertices[j] =
-                                  c •
-                                    ((D.edgeArc firstEdge).vertices[i + 1] -
-                                      (D.edgeArc firstEdge).vertices[i])) ∧
-                      Rbeta =
-                        (D.edgeArc secondEdge).carrier \
-                          ((B ∪ Bplus) \ ({y'} : Set _)) ∧
-                      H =
-                        (⋃ edge : G.edgeFinset,
-                          if edge = firstEdge then
-                            (D.edgeArc edge).carrier \
-                              (A \ ({D.vertexPlacement u, x} : Set _))
-                          else if edge = secondEdge then
-                            (D.edgeArc edge).carrier \
-                              ((B \ ({D.vertexPlacement u, x} : Set _)) ∪
-                                (Bplus \ ({x, y'} : Set _)))
-                          else (D.edgeArc edge).carrier) ∪
-                        {p | exists v : V,
-                          v ≠ u ∧ p = D.vertexPlacement v} ∧
-                      exists Tail : BigonRerouteOrderedBetaTailData
-                          G D secondEdge u y' B Bplus Rbeta H,
-                        Disjoint A Tail.tailArc.carrier ∧
-                        exists retainedArc : G.edgeFinset → PolygonalArc,
-                          retainedArc firstEdge = FirstCut.suffixArc ∧
-                          retainedArc secondEdge = Tail.tailArc ∧
-                          (forall e : G.edgeFinset,
-                            e ≠ firstEdge -> e ≠ secondEdge ->
-                              retainedArc e = D.edgeArc e) ∧
-                        exists XA XB :
-                            Finset (EuclideanSpace ℝ (Fin 2)),
-                          (forall p, p ∈ XA ↔
-                            p ∈ A \
-                                ({D.vertexPlacement u, x} : Set _) ∧
-                              p ∈ H) ∧
-                          (forall p, p ∈ XB ↔
-                            p ∈ B \
-                                ({D.vertexPlacement u, x} : Set _) ∧
-                              p ∈ H) ∧
-                          XA.card ≤ XB.card ∧
-                          exists Kclean : FinitePolygonalSet,
+                          (D.edgeArc e).vertices[i]))
+    (hedges : firstEdge ≠ secondEdge)
+    (hfirstCarrier : firstArc.carrier = (D.edgeArc firstEdge).carrier)
+    (hfirstRelative : firstArc.relativeInterior =
+      (D.edgeArc firstEdge).relativeInterior)
+    (hfirstSource : firstArc.source = D.vertexPlacement u)
+    (hxFirst : x ∈ (D.edgeArc firstEdge).relativeInterior)
+    (hA : A = FirstCut.prefixArc.carrier)
+    (hRbeta : Rbeta =
+      (D.edgeArc secondEdge).carrier \ ((B ∪ Bplus) \ ({y'} : Set _)))
+    (hH : H =
+      (⋃ edge : G.edgeFinset,
+        if edge = firstEdge then
+          (D.edgeArc edge).carrier \
+            (A \ ({D.vertexPlacement u, x} : Set _))
+        else if edge = secondEdge then
+          (D.edgeArc edge).carrier \
+            ((B \ ({D.vertexPlacement u, x} : Set _)) ∪
+              (Bplus \ ({x, y'} : Set _)))
+        else (D.edgeArc edge).carrier) ∪
+      {p | exists v : V, v ≠ u ∧ p = D.vertexPlacement v})
+    (hATail : Disjoint A Tail.tailArc.carrier)
+    (hretained : retainedArc = fun e =>
+      if e = firstEdge then FirstCut.suffixArc
+      else if e = secondEdge then Tail.tailArc
+      else D.edgeArc e)
+    (hXASpec : forall p, p ∈ XA ↔
+      p ∈ A \ ({D.vertexPlacement u, x} : Set _) ∧ p ∈ H)
+    (hFirstPrefixTransfer : forall p i
+        (hi : i + 1 < (D.edgeArc firstEdge).vertices.length),
+      p ∈ openSegment ℝ (D.edgeArc firstEdge).vertices[i]
+          (D.edgeArc firstEdge).vertices[i + 1] ->
+      p ∈ FirstCut.prefixArc.carrier ->
+      p ≠ x ->
+      exists j : ℕ,
+        exists hj : j + 1 < FirstCut.prefixArc.vertices.length,
+          p ∈ openSegment ℝ FirstCut.prefixArc.vertices[j]
+              FirstCut.prefixArc.vertices[j + 1] ∧
+          exists scale : ℝ, scale ≠ 0 ∧
+            FirstCut.prefixArc.vertices[j + 1] -
+                FirstCut.prefixArc.vertices[j] =
+              scale • ((D.edgeArc firstEdge).vertices[i + 1] -
+                (D.edgeArc firstEdge).vertices[i])) :
+    exists Kclean : FinitePolygonalSet,
                             Kclean.carrier = H ∧
                             (forall s :
                                 EuclideanSpace ℝ (Fin 2) ×
@@ -174,48 +138,7 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
                                           Metric.ball p r ∩ segment ℝ s.1 s.2 ∧
                                         Metric.ball p r ∩ Rbeta = ∅ := by
 -- BODY
-  intro hab huAlpha huBeta hcross
-  have hopen : forall p : EuclideanSpace ℝ (Fin 2),
-      p ∈ D.crossingSet ->
-        p ∈ (D.edgeArc alpha).relativeInterior ->
-          p ∈ (D.edgeArc beta).relativeInterior ->
-            exists i j : ℕ,
-              exists (hi : i + 1 < (D.edgeArc alpha).vertices.length)
-                (hj : j + 1 < (D.edgeArc beta).vertices.length),
-                p ∈ openSegment ℝ (D.edgeArc alpha).vertices[i]
-                    (D.edgeArc alpha).vertices[i + 1] ∧
-                  p ∈ openSegment ℝ (D.edgeArc beta).vertices[j]
-                    (D.edgeArc beta).vertices[j + 1] := by
-    intro p _hp hpa hpb
-    rcases hclean alpha beta p hab hpa hpb with
-      ⟨i, j, hi, hj, hpi, hpj, _⟩
-    exact ⟨i, j, hi, hj, hpi, hpj⟩
-  rcases OrdinaryAdjacentEdgesFavorableTailFreeTerminalRefinement
-      G D alpha beta u hopen hab huAlpha huBeta hcross with
-    ⟨firstEdge, secondEdge, hpair, firstArc, secondArc,
-      hfirstCarrier, hfirstRelative, hfirstSource,
-      hsecondCarrier, hsecondRelative, hsecondSource,
-      x, y, y', FirstCut, SecondCut, OutCut,
-      hxCross, hxFirst, hxSecond, hySecond, hyx,
-      hOutCarrier, hFirstSecond, hSecondOut, hFirstTail,
-      A, B, BplusOld, RbetaOld, HOld,
-      hA, hB, hBplusOld, hRbetaOld, hHOld,
-      TailOld, hBplusOldCross, hBplusOldVertex,
-      XA, XB, hXASpecOld, hXBSpecOld, hcard,
-      _hxDisk, Disk, hDiskOwners, iTerminal, jTerminal,
-      hiTerminal, hjTerminal, hxOpenFirst, hxOpenSecond,
-      hterminalNonparallel, hy'Open, hterminalSegment,
-      Bplus, Rbeta, H, hBplus, hRbetaUnion, hRbeta,
-      hH, Tail, hTailCarrier, hATail, hBplusCross,
-      hBplusVertex, hXASpec, hXBSpec, hcard', hFirstPrefixTransfer⟩
-  have hedges : firstEdge ≠ secondEdge := by
-    rcases hpair with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    · exact hab
-    · exact hab.symm
-  let retainedArc : G.edgeFinset → PolygonalArc := fun e =>
-    if e = firstEdge then FirstCut.suffixArc
-    else if e = secondEdge then Tail.tailArc
-    else D.edgeArc e
+  classical
   let arcSegments : PolygonalArc →
       Finset (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)) :=
     fun Q =>
@@ -345,16 +268,16 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
       (retainedArc e).carrier ⊆ H := by
     by_cases heFirst : e = firstEdge
     · subst e
-      simpa [retainedArc] using first_special_subset
+      simpa [hretained] using first_special_subset
     · by_cases heSecond : e = secondEdge
       · subst e
-        simpa [retainedArc, hedges.symm] using Tail.carrier_subset_H
+        simpa [hretained, hedges.symm] using Tail.carrier_subset_H
       · intro p hp
         rw [hH]
         left
         apply Set.mem_iUnion.mpr
         refine ⟨e, ?_⟩
-        simpa [retainedArc, heFirst, heSecond] using hp
+        simpa [hretained, heFirst, heSecond] using hp
   have H_subset_pieces : H ⊆
       (vertexPts : Set (EuclideanSpace ℝ (Fin 2))) ∪ ({x} : Set _) ∪
         ⋃ e : G.edgeFinset, (retainedArc e).carrier := by
@@ -377,14 +300,14 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
             · exfalso
               exact hpRetained.2 ⟨hA ▸ hpPrefix, by simp [hpDu, hpx]⟩
         · exact Or.inr
-            (Set.mem_iUnion.mpr ⟨firstEdge, by simpa [retainedArc] using hpSuffix⟩)
+            (Set.mem_iUnion.mpr ⟨firstEdge, by simpa [hretained] using hpSuffix⟩)
       · rw [if_neg heFirst] at hpRetained
         by_cases heSecond : e = secondEdge
         · subst e
           rw [if_pos rfl] at hpRetained
           by_cases hpTail : p ∈ Rbeta
           · exact Or.inr (Set.mem_iUnion.mpr
-              ⟨secondEdge, by simpa [retainedArc, hedges.symm, Tail.carrier_eq]
+              ⟨secondEdge, by simpa [hretained, hedges.symm, Tail.carrier_eq]
                 using hpTail⟩)
           · have hpRemoved : p ∈ (B ∪ Bplus) \ ({y'} : Set _) := by
               by_contra hnot
@@ -411,7 +334,7 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
                 rintro ⟨_hp, hpNe⟩
                 exact hpNe (by simpa [hpy'])
         · exact Or.inr (Set.mem_iUnion.mpr
-            ⟨e, by simpa [retainedArc, heFirst, heSecond] using hpRetained⟩)
+            ⟨e, by simpa [hretained, heFirst, heSecond] using hpRetained⟩)
     · rcases hpVertex with ⟨v, _hv, rfl⟩
       left
       simp [vertexPts]
@@ -652,13 +575,13 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
     by_cases heFirst : e = firstEdge
     · subst e
       have hpFirst := FirstCut.suffix_carrier_subset
-        (by simpa [retainedArc] using hpPiece)
+        (by simpa [hretained] using hpPiece)
       simpa [hfirstCarrier] using hpFirst
     · by_cases heSecond : e = secondEdge
       · subst e
         exact Tail.carrier_subset_old_beta
-          (by simpa [retainedArc, hedges.symm] using hpPiece)
-      · simpa [retainedArc, heFirst, heSecond] using hpPiece
+          (by simpa [hretained, hedges.symm] using hpPiece)
+      · simpa [hretained, heFirst, heSecond] using hpPiece
   have segment_intersections_listed :
       ∀ s t : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
         s ∈ segs -> t ∈ segs -> s ≠ t ->
@@ -956,7 +879,7 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
         (D.edgeArc owner).vertices[iOwner + 1])
     have hsArc : s ∈ arcSegments (retainedArc owner) := by
       have hRetainedOwner : retainedArc owner = D.edgeArc owner := by
-        simp [retainedArc, hownerFirst, hownerSecond]
+        simp [hretained, hownerFirst, hownerSecond]
       dsimp [arcSegments]
       let k : Fin ((retainedArc owner).vertices.length - 1) :=
         ⟨iOwner, by
@@ -986,7 +909,7 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
       by_cases heFirst : e = firstEdge
       · subst e
         have hpSuffix : p ∈ FirstCut.suffixArc.carrier := by
-          simpa [retainedArc] using hpPieceCarrier
+          simpa [hretained] using hpPieceCarrier
         have hpBoth : p ∈ FirstCut.prefixArc.carrier ∩
             FirstCut.suffixArc.carrier := ⟨hA ▸ hpA, hpSuffix⟩
         have hpx : p = x := by
@@ -996,16 +919,16 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
       · by_cases heSecond : e = secondEdge
         · subst e
           have hpTail : p ∈ Tail.tailArc.carrier := by
-            simpa [retainedArc, hedges.symm] using hpPieceCarrier
+            simpa [hretained, hedges.symm] using hpPieceCarrier
           exact (Set.disjoint_left.mp hATail hpA) hpTail
         · have hpOldCarrier : p ∈ (D.edgeArc e).carrier := by
-            simpa [retainedArc, heFirst, heSecond] using hpPieceCarrier
+            simpa [hretained, heFirst, heSecond] using hpPieceCarrier
           have hpERel := old_relative_of_carrier p hpNotVertex e hpOldCarrier
           by_cases heOwner : e = owner
           · subst e
             exact open_not_vertices (D.edgeArc owner) p iOwner hiOwner
               hpOwnerOpen (by
-                simpa [retainedArc, hownerFirst, hownerSecond] using hpVertices)
+                simpa [hretained, hownerFirst, hownerSecond] using hpVertices)
           · exact D.no_three_edge_interiors_meet
               (Ne.symm hownerFirst) (Ne.symm heFirst) (Ne.symm heOwner)
               hpFirstRel hpOwnerRel hpERel
@@ -1079,7 +1002,7 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
               (openSegment_subset_segment ℝ _ _ hps₁Open)
           have hpBoth : p ∈ FirstCut.prefixArc.carrier ∩
               FirstCut.suffixArc.carrier :=
-            ⟨hA ▸ hpA, by simpa [retainedArc] using hpSuffix⟩
+            ⟨hA ▸ hpA, by simpa [hretained] using hpSuffix⟩
           have hpx : p = x := by
             have : p ∈ ({x} : Set _) :=
               FirstCut.carrier_intersection ▸ hpBoth
@@ -1091,7 +1014,7 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
               (retainedArc secondEdge) hs₁Arc
                 (openSegment_subset_segment ℝ _ _ hps₁Open)
             exact (Set.disjoint_left.mp hATail hpA)
-              (by simpa [retainedArc, hedges.symm] using hpTail)
+              (by simpa [hretained, hedges.symm] using hpTail)
           · by_cases hfFirst : f = firstEdge
             · subst f
               have hpSuffix := arc_segment_mem_carrier
@@ -1099,7 +1022,7 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
                   (openSegment_subset_segment ℝ _ _ hpt₁Open)
               have hpBoth : p ∈ FirstCut.prefixArc.carrier ∩
                   FirstCut.suffixArc.carrier :=
-                ⟨hA ▸ hpA, by simpa [retainedArc] using hpSuffix⟩
+                ⟨hA ▸ hpA, by simpa [hretained] using hpSuffix⟩
               have hpx : p = x := by
                 have : p ∈ ({x} : Set _) :=
                   FirstCut.carrier_intersection ▸ hpBoth
@@ -1111,7 +1034,7 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
                   (retainedArc secondEdge) ht₁Arc
                     (openSegment_subset_segment ℝ _ _ hpt₁Open)
                 exact (Set.disjoint_left.mp hATail hpA)
-                  (by simpa [retainedArc, hedges.symm] using hpTail)
+                  (by simpa [hretained, hedges.symm] using hpTail)
               · exact D.no_three_edge_interiors_meet
                   (Ne.symm heFirst) (Ne.symm hfFirst) hef
                   hpFirstRel hpERel hpFRel
@@ -1140,7 +1063,7 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
               (openSegment_subset_segment ℝ _ _ hpTOpen)
           have hpBoth : p ∈ FirstCut.prefixArc.carrier ∩
               FirstCut.suffixArc.carrier :=
-            ⟨hA ▸ hpA, by simpa [retainedArc] using hpSuffix⟩
+            ⟨hA ▸ hpA, by simpa [hretained] using hpSuffix⟩
           have hpx : p = x := by
             have : p ∈ ({x} : Set _) := FirstCut.carrier_intersection ▸ hpBoth
             simpa using this
@@ -1152,7 +1075,7 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
       dsimp [arcSegments] at htArc
       rcases Finset.mem_image.mp htArc with ⟨k, _hk, htk⟩
       have hRetainedOwner : retainedArc owner = D.edgeArc owner := by
-        simp [retainedArc, hownerFirst, hownerSecond]
+        simp [hretained, hownerFirst, hownerSecond]
       have hkSeg : k.1 + 1 < (retainedArc owner).vertices.length := by
         have hklt := k.isLt
         omega
@@ -1220,16 +1143,4 @@ lemma OrdinaryAdjacentEdgesProtectedTrimmedPresentation
         exact hfalse.elim
       · intro hq
         simpa using hq
-  refine ⟨firstEdge, secondEdge, hedges, hpair, firstArc,
-    hfirstCarrier, hfirstRelative, hfirstSource, x, y', FirstCut,
-    A, B, Bplus, Rbeta, H, hA,
-    FirstCut.prefix_source.trans hfirstSource,
-    FirstCut.prefix_target, hxCross, hxFirst, hxSecond, hBplus,
-    ⟨hxCross, Disk, hDiskOwners, hterminalSegment,
-      iTerminal, jTerminal, hiTerminal, hjTerminal,
-      hxOpenFirst, hxOpenSecond, hterminalNonparallel⟩,
-    hRbeta, hH, Tail, hATail, retainedArc, by simp [retainedArc],
-    by simp [retainedArc, hedges.symm],
-    (by intro e heFirst heSecond; simp [retainedArc, heFirst, heSecond]),
-    XA, XB, hXASpec, hXBSpec, hcard', Kclean, hKcarrier,
-    hsegmentsSpec, hpointsSpec, hvertices, hEvent⟩
+  exact ⟨Kclean, hKcarrier, hsegmentsSpec, hpointsSpec, hvertices, hEvent⟩

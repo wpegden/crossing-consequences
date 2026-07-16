@@ -1,0 +1,72 @@
+\begin{helper}[Empty capped sectors beside a selected germ]
+Let \(p\in\mathbb R^2\), let \(d\ne0\), let \(R>0\), and let
+\(\mathcal D\) be a finite set of direction vectors, none a positive scalar
+multiple of \(d\).  There is \(\kappa>0\) such that, for the affine chart
+\[
+ \Phi(t,s)=p+td+s\operatorname{PlanarRot90}(d)
+\]
+and for every \(0<R'\leq R\) and \(0<\kappa'\leq\kappa\), put
+\(a=R'/\lVert d\rVert\) and form the two capped side sectors
+\[
+ L=\Phi\{(t,s):0<t,\ t^2+s^2<a^2,\ 0<s<\kappa' t\},
+\]
+\[
+ R_{\mathrm{side}}=\Phi\{(t,s):0<t,\ t^2+s^2<a^2,\ -\kappa' t<s<0\}.
+\]
+They are open and convex, are contained in \(B(p,R')\), omit \(p\), and have
+\(p\) in their closures.  Both are disjoint from \(p\) together with every
+closed ray \(\{p+cv:c\ge0\}\) for \(v\in\mathcal D\).
+\end{helper}
+\begin{proof}
+Apply \noderef{PlanarRot90ConeAvoidsFiniteRays} to \(d\) and the finite set
+\(\mathcal D\).  It gives \(\kappa>0\) such that no vector \(cv\), with
+\(v\in\mathcal D\) and \(c\ge0\), has coordinates
+\(td+s\operatorname{PlanarRot90}(d)\) with \(t>0\) and
+\(|s|<\kappa t\).
+
+Fix \(R'\) and \(\kappa'\) with the displayed positive upper bounds.  All
+remaining constructions use these smaller values.  In particular,
+\(|s|<\kappa't\) and \(t>0\) imply \(|s|<\kappa t\), so the ray-avoidance
+conclusion just obtained still applies.
+
+Apply \noderef{PolygonalArcEndpointDiskCappedTaperChartTransport} to the
+ordered points \(p,p+d\), radius \(R'\), and aperture \(\kappa'\).  Since
+\(d\ne0\), these points are distinct.  Its coordinate models are open,
+its capped core is carried into \(B(p,R')\), and the chart image omits \(p\).
+The vectors \(d\) and \(\operatorname{PlanarRot90}(d)\) are a basis of the
+plane: \noderef{PlanarRot90Decomposition} gives the inverse coordinates,
+and \noderef{PlanarRot90CoefficientUniqueness} shows that they are unique.
+Both the chart and this inverse are continuous, so the chart is a
+homeomorphism and carries the two open coordinate models to open sets.
+
+We verify convexity.  In the \((t,s)\)-plane the upper model is the
+intersection of the open ball \(B(0,a)\) with the three open half-planes
+\(t>0\), \(s>0\), and \(s-\kappa't<0\).  The lower model is the intersection
+of the same ball with \(t>0\), \(-\kappa't-s<0\), and \(s<0\).  Balls and
+half-planes are convex, so both coordinate models are convex.  The map
+\(\Phi\) is affine; hence its image of either model is convex.
+
+For the closure assertion, first consider the positive-axis germ
+\(G=\{(t,0):0<t<a\}\).  Given \((t,0)\in G\) and \(\varepsilon>0\),
+choose a positive \(\delta\) smaller than
+\[
+ \varepsilon/2,\quad \kappa' t/2,\quad 1/2,\quad
+ (a^2-t^2)/2.
+\]
+Then \((t,\delta)\) belongs to the upper model,
+\((t,-\delta)\) belongs to the lower model, and each is within
+\(\varepsilon\) of \((t,0)\).  Thus \(G\) lies in the closure of each model.
+The origin lies in the closure of \(G\), since for every
+\(\varepsilon>0\) the point
+\((\min(a/2,\varepsilon/2),0)\) belongs to \(G\) and is within
+\(\varepsilon\) of the origin.  Continuity of the affine chart now puts
+\(p=\Phi(0)\) in the closure of each displayed sector.
+
+Finally suppose a point of either sector lay on one of the listed closed
+rays.  Its model coordinates satisfy \(t>0\) and
+\(|s|<\kappa't\leq\kappa t\), while its ray representation gives
+\(cv=td+s\operatorname{PlanarRot90}(d)\) with \(c\ge0\).  This contradicts
+the choice of \(\kappa\).  The remaining point \(p\) is absent by the
+chart-transport conclusion.  Hence both sectors have all the asserted
+properties.
+\end{proof}

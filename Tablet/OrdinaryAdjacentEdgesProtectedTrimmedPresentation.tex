@@ -1,26 +1,15 @@
 \begin{lemma}[Protected trimmed presentation of the favorable bigon data]
 Let \(D\) be an ordinary polygonal drawing of a finite simple graph \(G\).
-Let distinct edges \(\alpha,\beta\) contain a common vertex \(u\), and suppose
-their relative interiors have a common crossing.  Assume the following
-all-pairs clean-segment condition: whenever distinct stored edges \(e,f\)
-have a common relative-interior point \(p\), there are listed elementary
-segments of the two stored arcs which contain \(p\) in their open segments,
-and the direction of the \(f\)-segment is not a scalar multiple of the
-direction of the \(e\)-segment.
-
-Then the terminal refinement of the favorable candidate may be chosen with
-ordered distinct edges \(e_A,e_B\), equal to \((\alpha,\beta)\) or
-\((\beta,\alpha)\), an orientation \(P_A\) of the stored \(e_A\)-arc from
-\(D(u)\), a crossing \(x\), an outgoing point \(y'\), and a cut \(C_A\) of
-\(P_A\) at \(x\).  Put \(A=|C_A.\operatorname{prefix}|\).  There are sets
-\(B,B^+,R_\beta,H\), labeled terminal-disk data \(\Delta_x\), ordered-tail
-data \(T\), and finite exact contact sets \(X_A,X_B\), with the following
-properties.
-
-The prefix starts at \(D(u)\), ends at \(x\), and \(x\) belongs to the
-crossing set and to both selected edge interiors.  Moreover
+Fix a vertex \(u\), distinct ordered edges \(e_A,e_B\), points \(x,y'\),
+an orientation \(P_A\) of the stored \(e_A\)-arc with source \(D(u)\), and
+a cut \(C_A\) of \(P_A\) at \(x\).  Assume that \(P_A\) has the same carrier
+and relative interior as the stored \(e_A\)-arc, that
+\(x\in\gamma_D(e_A)^\circ\), and put
+\(A=|C_A.\operatorname{prefix}|\).  Fix sets
+\(B,B^+,R_\beta,H\), ordered-tail data \(T\) for
+\((e_B,u,y',B,B^+,R_\beta,H)\), a retained-arc family \(Q_e\), and a finite
+set \(X_A\).  Assume
 \[
- B^+=[x,y'],\qquad
  R_\beta=|\gamma_D(e_B)|\setminus
    ((B\cup B^+)\setminus\{y'\}),
 \]
@@ -38,25 +27,28 @@ where
  |\gamma_D(e)|,&e\notin\{e_A,e_B\}.
  \end{cases}
 \]
-The two labels of \(\Delta_x\) are \(e_A,e_B\), in either order;
-\([x,y']\) lies in its open ball; and \(x\) lies in open listed segments
-of the two stored arcs whose directions are nonparallel.  The tail satisfies
-\(|T.\operatorname{tailArc}|=R_\beta\), and \(A\) is disjoint from that
-tail.  Finally
-\[
- p\in X_A\iff p\in A\setminus\{D(u),x\}\text{ and }p\in H,
-\quad
- p\in X_B\iff p\in B\setminus\{D(u),x\}\text{ and }p\in H,
-\quad |X_A|\le |X_B|.
-\]
-
-Define a retained arc \(Q_e\) for every edge by
+Assume that \(A\) is disjoint from \(|T.\operatorname{tailArc}|\), and that
+the retained arcs are prescribed exactly by
 \[
  Q_{e_A}=C_A.\operatorname{suffix},\qquad
  Q_{e_B}=T.\operatorname{tailArc},\qquad
  Q_e=\gamma_D(e)\quad(e\notin\{e_A,e_B\}).
 \]
-There is a finite polygonal set \(K_{\rm clean}\) with carrier exactly
+Assume the exact contact-set formula
+\[
+ p\in X_A\iff p\in A\setminus\{D(u),x\}\text{ and }p\in H.
+\]
+Assume also the following two clean-segment conditions.  First, whenever
+distinct stored edges \(e,f\) have a common relative-interior point \(p\),
+there are listed elementary segments of the two stored arcs which contain
+\(p\) in their open segments, and the direction of the \(f\)-segment is not
+a scalar multiple of the direction of the \(e\)-segment.  Second, if a point
+\(p\ne x\) lies both in an open listed segment of the stored \(e_A\)-arc and
+in \(|C_A.\operatorname{prefix}|\), then \(p\) lies in an open listed segment
+of \(C_A.\operatorname{prefix}\), whose direction is a nonzero scalar
+multiple of the stored-segment direction.
+
+Then there is a finite polygonal set \(K_{\rm clean}\) with carrier exactly
 \(H\).  Its listed segments are exactly the consecutive-vertex segments of
 the arcs \(Q_e\).  Its listed points are exactly:
 \begin{enumerate}
@@ -66,8 +58,7 @@ the arcs \(Q_e\).  Its listed points are exactly:
 \item those points of the old crossing set which lie on two distinct listed
 retained segments.
 \end{enumerate}
-In particular every \(D(v)\), hence every \(D(v)\) with \(v\ne u\), is
-listed.
+In particular every \(D(v)\) with \(v\ne u\) is listed.
 
 For every \(p\in X_A\), the point \(p\) is not listed in
 \(K_{\rm clean}\).  It lies in an open listed segment of the actual arc
@@ -81,18 +72,6 @@ are nonparallel.  Furthermore, for every \(\varepsilon>0\), there is
 \]
 \end{lemma}
 \begin{proof}
-Apply
-\noderef{OrdinaryAdjacentEdgesFavorableTailFreeTerminalRefinement}.  Its
-hypothesis concerning \(\alpha,\beta\) follows by specializing the assumed
-all-pairs condition and forgetting the nonparallel conclusion.  Retain all
-of the resulting data.  This gives the displayed formulas for
-\(A,B^+,R_\beta,H\), the labeled terminal disk, the ordered tail, the
-disjointness \(A\cap|T.\operatorname{tailArc}|=\varnothing\), and the exact
-contact-set specifications and cardinality inequality.  It also gives the
-stated carrier, source, target, open-segment, and terminal-ball facts.  The
-selected edges are distinct because they are \(\alpha,\beta\) in one of the
-two possible orders.
-
 We first verify that the retained arcs really present the displayed set
 \(H\).  For the first selected edge, the carrier decomposition in
 \noderef{PolygonalArcPointCutData} gives
@@ -200,9 +179,8 @@ endpoints are graph-vertex images.  Therefore
 
 Apply the all-pairs clean-segment hypothesis to (4).  It supplies open
 listed old segments through \(p\) on \(e_A\) and \(e\), with nonparallel
-directions.  The stored-to-prefix segment conclusion of
-\noderef{OrdinaryAdjacentEdgesFavorableTailFreeTerminalRefinement} transfers
-the first of these to an open listed segment of the actual prefix arc; its
+directions.  The assumed stored-to-prefix segment condition transfers the
+first of these to an open listed segment of the actual prefix arc; its
 direction is a nonzero scalar multiple of the old direction.  The
 \(e\)-segment itself is a member
 \(s\in\mathcal S\).  Multiplication by the nonzero transfer scalar preserves

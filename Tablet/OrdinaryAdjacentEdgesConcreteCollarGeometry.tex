@@ -1,0 +1,91 @@
+\begin{lemma}[Concrete signed collar data for the copied side]
+Let \(A_0\) be a polygonal arc, let \(\eta,r_0,r_1,K_0,K_1>0\), and assume
+that \((r_0,r_1)\) are endpoint-isolating radii for \(A_0\).  There are,
+with one coherent choice, collar control radii, middle-segment data,
+forbidden margins, compatible positively oriented signed tubes, vertex-local
+pieces, local left and right side pieces, and polygonal side strips \(S\) for
+\(A_0\) with the following properties.
+
+The source and target control radii are respectively smaller than \(r_0\)
+and \(r_1\).  Every non-source control ball is disjoint from
+\(B(A_0.source,r_0)\), and every non-target control ball is disjoint from
+\(B(A_0.target,r_1)\).  The initial and terminal cone bounds of the signed
+tubes are respectively smaller than \(K_0\) and \(K_1\).  The endpoint
+vertex collars omit their endpoints; after deleting the relative interior of
+the arc, the source and target vertex collars lie respectively in the
+prescribed initial and terminal endpoint cones.
+
+Moreover, the collar, left strip, and right strip are exactly the concrete
+unions used in the assembly: the collar is the union of all middle tubes and
+all vertex collars, the left strip is the union of all positive signed
+half-tubes and all left vertex pieces, and the right strip is the analogous
+union of all negative signed half-tubes and right vertex pieces.  Every point
+of the collar is at distance less than \(\eta\) from the carrier of \(A_0\).
+
+The endpoint pieces retain their exact affine chart models.  At the source,
+put \(d_0=p_1-p_0\),
+\(a_0=\rho_0/\operatorname{dist}(p_0,p_1)\), and let
+\(\kappa_0\) be the initial cone bound.  Let
+\(\Phi_0(z)=p_0+z_0d_0+z_1\operatorname{PlanarRot90}(d_0)\), and define
+\(C_0,L_0,R_0\) by
+\[
+ C_0:\ 0<z_0,\ z_0^2+z_1^2<a_0^2,\ -\kappa_0z_0<z_1<\kappa_0z_0,
+\]
+\[
+ L_0:\ 0<z_0,\ z_0^2+z_1^2<a_0^2,\ 0<z_1<\kappa_0z_0,
+\quad
+ R_0:\ 0<z_0,\ z_0^2+z_1^2<a_0^2,\ -\kappa_0z_0<z_1<0.
+\]
+Then the source vertex collar, left piece, and right piece are exactly
+\(\Phi_0(C_0),\Phi_0(L_0),\Phi_0(R_0)\).  At the target \(p_m\), use the
+direction \(d_T=p_{m-1}-p_m\), the target control-radius ratio
+\(a_T=\rho_m/\operatorname{dist}(p_m,p_{m-1})\), and
+the terminal cone bound \(\kappa_T\) to define
+\(\Phi_T,C_T,L_T,R_T\) by the same formulas.  The target vertex collar is
+\(\Phi_T(C_T)\), while the target left and right pieces are respectively
+\(\Phi_T(R_T)\) and \(\Phi_T(L_T)\).
+\end{lemma}
+\begin{proof}
+Apply \noderef{PolygonalArcCollarControlRadiiExistsBelow} with the requested
+endpoint bounds \(r_0,r_1\).  Its conclusion gives one control-radius family
+whose source and target radii have the asserted strict bounds and whose other
+control balls are disjoint from the two endpoint balls.
+
+For this fixed family, apply
+\noderef{PolygonalArcCollarMiddleSegmentDataExists}, and then apply
+\noderef{PolygonalArcCollarMiddleForbiddenMarginsExists}.  These two steps
+produce the middle portions of the original listed segments and the positive
+finite separation margins required for all later tube choices.
+
+Apply \noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow} to
+these same witnesses, the endpoint isolation data, and the positive cone
+bounds \(K_0,K_1\).  It returns a single compatible oriented-tube family.
+By its conclusion, its initial and terminal cone bounds are strictly below
+\(K_0,K_1\), and its signed middle tubes have the endpoint-ball separation
+required by the capped construction.
+
+Now apply
+\noderef{PolygonalArcCollarLocalTopologyDataWithEndpointCaps} to the control
+radii, middle segments, forbidden margins, and the just-selected oriented
+tubes.  Its numerical hypotheses are precisely the strict endpoint-radius
+and cone-bound inequalities already obtained.  It supplies coherent
+vertex-local pieces and a local-topology datum.  Its endpoint conclusions
+give the endpoint omissions, the two endpoint-cone containments, and the six
+exact chart identities stated above.  Convert this same topology datum to
+local side data by
+\noderef{PolygonalArcCollarLocalSideDataOfLocalTopologyData}.  That bridge
+preserves the vertex-collar, left-piece, and right-piece functions pointwise,
+so all endpoint conclusions and all six chart identities transfer verbatim.
+The non-source and non-target control-ball disjointness remains part of the
+already fixed control-radius family.
+
+Finally apply \noderef{PolygonalArcSideStripAssembly} to these very same
+witnesses.  The resulting \(S\) has collar equal to the union of the concrete
+middle tubes and vertex collars.  The two displayed side equalities in that
+node identify its left strip with the positive half-tubes plus the left
+vertex pieces, and its right strip with the negative half-tubes plus the
+right vertex pieces.  Its final proximity clause gives, for every collar
+point, a carrier point at distance less than \(\eta\).  Collecting the
+witnesses and the conclusions from the four applications proves every
+asserted property simultaneously.
+\end{proof}
