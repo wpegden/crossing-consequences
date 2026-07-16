@@ -1,0 +1,352 @@
+\begin{lemma}[Terminal refinement of a favorable tail-free candidate]
+Let (D) be an ordinary polygonal drawing of a finite simple graph (G),
+let distinct edges (alpha,beta) contain a common vertex (u), and suppose
+that their relative interiors meet at a point of the crossing set.  Assume
+that every crossing point in both relative interiors lies in an open listed
+segment of each of the stored (alpha)- and (beta)-arcs.
+
+Then one may choose an ordered pair ((e_A,e_B)), equal to either
+((alpha,beta)) or ((beta,alpha)), and orientations (P_A,P_B) of
+the corresponding stored arcs, both starting at (D(u)), such that
+
+\[
+ |P_A|=|\gamma_D(e_A)|,\quad P_A^\circ=\gamma_D(e_A)^\circ,
+ \qquad
+ |P_B|=|\gamma_D(e_B)|,\quad P_B^\circ=\gamma_D(e_B)^\circ.
+\]
+
+There are points (x,y,y'), cuts (C_A,C_B) of (P_A,P_B) at (x),
+and a cut (C_+) of the suffix of (C_B) at (y), for which
+
+\[
+ x\in\operatorname{Cross}(D)\cap\gamma_D(e_A)^\circ
+      \cap\gamma_D(e_B)^\circ,
+ \qquad y\in\gamma_D(e_B)^\circ,\qquad y\ne x,
+\]
+\[
+ |C_+.\operatorname{prefix}|=[x,y],
+\]
+\[
+ |C_A.\operatorname{prefix}|\cap|C_B.\operatorname{prefix}|
+   =\{D(u),x\},
+ \qquad
+ |C_B.\operatorname{prefix}|\cap|C_+.\operatorname{prefix}|=\{x\},
+\]
+and ( |C_A.\operatorname{prefix}|) is disjoint from
+(|C_+.\operatorname{suffix}|).
+
+Put
+\[
+ A=|C_A.\operatorname{prefix}|,
+ B=|C_B.\operatorname{prefix}|,
+ B^+_{\rm old}=|C_+.\operatorname{prefix}|,
+\]
+\[
+ R^{\rm old}_\beta
+ =|\gamma_D(e_B)|\setminus
+   ((B\cup B^+_{\rm old})\setminus\{y\}),
+\]
+and
+\[
+ H_{\rm old}=\left(\bigcup_e H^{\rm old}_e\right)
+   \cup\{D(v):v\ne u\},
+\]
+where
+\[
+ H^{\rm old}_e=
+ \begin{cases}
+ |\gamma_D(e)|\setminus(A\setminus\{D(u),x\}),&e=e_A,\\
+ |\gamma_D(e)|\setminus\bigl((B\setminus\{D(u),x\})
+   \cup(B^+_{\rm old}\setminus\{x,y\})\bigr),&e=e_B,\\
+ |\gamma_D(e)|,&e\notin\{e_A,e_B\}.
+ \end{cases}
+\]
+There is old ordered-tail data (T_{\rm old}) of type
+
+\[
+ \noderef{BigonRerouteOrderedBetaTailData}
+ (D,e_B,u,y,B,B^+_{\rm old},R^{\rm old}_\beta,H_{\rm old}).
+\]
+The only old crossing on (B^+_{\rm old}) is (x), and
+(B^+_{\rm old}) contains no vertex image.  There are finite sets
+(X_A,X_B) such that
+\[
+ p\in X_A\iff p\in A\setminus\{D(u),x\}\text{ and }p\in H_{\rm old},
+\]
+\[
+ p\in X_B\iff p\in B\setminus\{D(u),x\}\text{ and }p\in H_{\rm old},
+ \qquad |X_A|\le |X_B|.
+\]
+
+Moreover there is labeled crossing-disk data (Delta_x) at (x) whose
+two owner labels are (e_A,e_B), in one of the two possible orders.
+There are listed-segment indices (i,j) through (x) on the stored
+(e_A)- and (e_B)-arcs, respectively, such that (x) lies in both
+open segments and the two direction vectors are not scalar multiples.
+The point (y') can be chosen so that
+\[
+ y'\in(x,y),\qquad [x,y']\subset B(x,r_{\Delta_x}).
+\]
+
+Define
+\[
+ B^+=[x,y'],\qquad
+ R_\beta=[y',y]\cup R^{\rm old}_\beta
+\]
+and
+\[
+ H=\left(\bigcup_e H_e\right)\cup\{D(v):v\ne u\},
+\]
+where
+\[
+ H_e=
+ \begin{cases}
+ |\gamma_D(e)|\setminus(A\setminus\{D(u),x\}),&e=e_A,\\
+ |\gamma_D(e)|\setminus\bigl((B\setminus\{D(u),x\})
+   \cup(B^+\setminus\{x,y'\})\bigr),&e=e_B,\\
+ |\gamma_D(e)|,&e\notin\{e_A,e_B\}.
+ \end{cases}
+\]
+Then
+\[
+ R_\beta=|\gamma_D(e_B)|\setminus
+   ((B\cup B^+)\setminus\{y'\}).
+\]
+There is new ordered-tail data (T) of type
+\[
+ \noderef{BigonRerouteOrderedBetaTailData}
+ (D,e_B,u,y',B,B^+,R_\beta,H)
+\]
+whose tail carrier is
+\[
+ |T.\operatorname{tailArc}|=[y',y]\cup
+   |T_{\rm old}.\operatorname{tailArc}|.
+\]
+This carrier is disjoint from (A).  The only old crossing on (B^+)
+is (x), and (B^+) contains no vertex image.  Finally the same finite
+sets (X_A,X_B) satisfy
+\[
+ p\in X_A\iff p\in A\setminus\{D(u),x\}\text{ and }p\in H,
+\]
+\[
+ p\in X_B\iff p\in B\setminus\{D(u),x\}\text{ and }p\in H,
+ \qquad |X_A|\le |X_B|.
+\]
+\end{lemma}
+\begin{proof}
+Apply \noderef{OrdinaryAdjacentEdgesFavorableTailFreeCandidate} to the
+given drawing, edges, common vertex, common crossing, and open-listed-segment
+hypothesis.  Retain all of its output, with the notation in the statement.
+In particular, (e_A\ne e_B), the old tail has carrier
+(R^{\rm old}_\beta), the displayed old set formulas hold, and the old
+exact contact sets satisfy (|X_A|\le |X_B|).
+
+Apply \noderef{OrdinaryLabeledCrossingDiskDataExistsBelow} at the selected
+crossing (x), with any positive upper bound.  This gives labeled disk data
+(Delta_x).  By \noderef{OrdinaryLabeledCrossingDiskData}, its owner-label
+field says that every edge whose relative interior contains (x) is one of its
+two labels.  Both (e_A) and (e_B)
+contain (x) in their relative interiors.  Since they are distinct and the
+two stored labels are distinct, the labels are exactly (e_A,e_B), in one
+of the two possible orders.
+
+The assumed open-segment witness at (x), after exchanging the two indices
+when the favorable ordering exchanges (alpha,beta), gives indices
+(i,j) for (e_A,e_B).  The transversality field of the ordinary drawing
+also gives a pair of segment indices through (x) with nonparallel direction
+vectors.  An open point of one elementary segment of a polygonal arc cannot
+belong to another elementary segment: nonadjacent segments are disjoint,
+whereas adjacent segments meet only at their common endpoint.  Thus the
+transverse indices equal (i,j), and the direction vectors at the displayed
+open segments are not scalar multiples.  This uses the segment-intersection
+clauses of \noderef{PolygonalArc} and the drawing transversality clause of
+\noderef{OrdinaryPolygonalDrawing}.
+
+Write (r>0) for the radius of (Delta_x), put (d=\operatorname{dist}(x,y)>0),
+and set
+\[
+ t=\min\left\{\frac12,\frac{r}{2d}\right\},
+ \qquad y'=(1-t)x+ty.
+\]
+Both entries in the minimum are positive, so (0<t<1), whence
+(y'\in(x,y)).  Also
+\[
+ \operatorname{dist}(x,y')=t d\le r/2<r.
+\]
+Thus (y') belongs to (B(x,r)).  The ball is convex and contains both (x) and
+(y'), so ([x,y']\subset B(x,r)).  In particular this is a strict
+shortening along the same outgoing straight branch ([x,y]) supplied by
+the favorable candidate.
+
+The affine parameter order (0<t<1) and
+\noderef{CollinearAdjacentSubsegmentsMeetAtEndpoint} give
+\[
+ [x,y']\cap[y',y]=\{y'\}.
+\]
+Moreover
+\[
+ [x,y]=[x,y']\cup[y',y].                                      \tag{1}
+\]
+For completeness, the inclusion from right to left follows from convexity
+of ([x,y]).  Conversely, a point of ([x,y]) is either an endpoint or an
+open-segment point; the affine parameter is then at most (t), equal to
+(t), or at least (t), placing it in the first subsegment, at (y'), or
+in the second subsegment.  Since (B^+_{\rm old}=[x,y]), both subsegments
+are contained in (B^+_{\rm old}).
+
+The old tail meets (B\cup B^+_{\rm old}) exactly at (y).  Hence
+\[
+ [y',y]\cap |T_{\rm old}.\operatorname{tailArc}|=\{y\}.       \tag{2}
+\]
+Indeed, a point of the left-hand intersection lies in
+(B^+_{\rm old}), so the old tail condition forces it to be (y); the
+reverse inclusion follows from the two source/endpoint conditions.
+By \noderef{StraightSegmentPolygonalArc}, represent ([y',y]) by a
+polygonal arc (S) directed from (y') to (y).
+
+We now concatenate (S) and the old tail.  Their endpoints agree by the
+old tail source field, and (2) is their exact carrier intersection.  Apply
+\noderef{PolygonalArcEndpointGluedSegmentCertificates} to these two pieces.
+There are no non-successive pairs, so it supplies all adjacent and
+nonadjacent segment-intersection certificates.  The localization direction
+of \noderef{PolygonalArcEndpointGluedSegmentTransfer} says that every
+segment in the glued vertex list comes from one of the two pieces.  Since
+each piece has distinct consecutive vertices, every consecutive pair in the
+glued list is distinct.
+
+Each piece's relative interior avoids the two proposed outer endpoints
+(y') and (D(T_{\rm old}.\operatorname{farEndpoint})).  For (S), its
+source is excluded by open-segment membership.  If its interior contained
+the far endpoint, that point would also be the endpoint of the old tail, so
+(2) would make it (y), contradicting the fact that the old tail is a
+nondegenerate polygonal arc.  For the old tail, its far endpoint is excluded
+by its own relative-interior formula.  If it contained (y'), then (2)
+would give (y'=y), contrary to (0<t<1).  Therefore
+\noderef{PolygonalArcFromEndpointGluedPieces} produces a polygonal arc
+(T_{\rm arc}) from (y') to the old far endpoint, with
+\[
+ |T_{\rm arc}|=[y',y]\cup
+ |T_{\rm old}.\operatorname{tailArc}|.                        \tag{3}
+\]
+
+We next prove the refined retained-tail formula.  A point of the right-hand
+side of (3) lies on the old (e_B)-carrier.  A point on ([y',y]) cannot
+belong to (B), because (B\cap B^+_{\rm old}=\{x\}) and
+(x\notin[y',y]).  Its intersection with ([x,y']) is only (y').
+A point on the old tail meets (B\cup B^+_{\rm old}) only at (y), while
+(y\notin B\cup[x,y']).  Thus every point of (3) survives
+\((B\cup[x,y'])\setminus\{y'\}).
+
+Conversely, let a point of the old (e_B)-carrier survive this new removed
+set.  If it belongs to (R^{\rm old}_\beta), it belongs to (3).  Otherwise
+the old exact formula puts it in
+((B\cup B^+_{\rm old})\setminus\{y\}).  It cannot lie in (B), since
+that would put it in the new removed set (and (y'\notin B)).  By (1), a
+point of (B^+_{\rm old}) lies in ([x,y']) or ([y',y]).  In the first
+case it is either (y'), which also lies in the second segment, or it is
+newly removed.  Hence every surviving point lies in (3).  We have proved
+\[
+ |T_{\rm arc}|=[y',y]\cup R^{\rm old}_\beta
+ =|\gamma_D(e_B)|\setminus
+   ((B\cup[x,y'])\setminus\{y'\}).                            \tag{4}
+\]
+
+The relative interior of (T_{\rm arc}) is contained in the old
+(e_B)-relative interior.  On the residual segment this follows because
+the old candidate says (B^+_{\rm old}) contains no vertex image: a point
+of an edge carrier which is not a graph vertex is not an endpoint and hence
+is in the relative interior.  On the old tail it follows from the old
+ordered-tail field, except possibly at its source (y); that point is in
+the old (e_B)-relative interior by the favorable candidate.  The far
+endpoint is excluded from the new relative interior.  The intersection
+calculations above also show
+\[
+ |T_{\rm arc}|\cap(B\cup[x,y'])=\{y'\}.                       \tag{5}
+\]
+
+We next identify the cached old tail with the actual suffix left by the old
+cut.  Write (Z=|C_+.\operatorname{suffix}|).  The carrier and intersection
+fields of the two cuts, supplied by
+\noderef{PolygonalArcPointCutData}, say
+\[
+ |P_B|=B\cup|C_B.\operatorname{suffix}|,\qquad
+ B\cap|C_B.\operatorname{suffix}|=\{x\},
+\]
+and
+\[
+ |C_B.\operatorname{suffix}|=B^+_{\rm old}\cup Z,\qquad
+ B^+_{\rm old}\cap Z=\{y\}.                                  \tag{6}
+\]
+We claim that (Z=R^{\rm old}_\beta).  If (z\in Z), then (z\in|P_B|).
+If (z) also belonged to
+((B\cup B^+_{\rm old})\setminus\{y\}), then membership in (B) would force
+(z=x) by the first intersection in (6), and the second intersection would
+then force (x=y), while membership in (B^+_{\rm old}) would directly force
+(z=y).  Both conclusions contradict the removed-set membership.  Hence
+(Z\subseteq R^{\rm old}_\beta).
+
+Conversely, let (z\in R^{\rm old}_\beta).  The first carrier decomposition in
+(6) puts (z) in (B) or in (|C_B.\operatorname{suffix}|).  The first case is
+impossible: membership in the defining set difference excludes every point
+of (B) except possibly (y), while (y\in B^+_{\rm old}) and
+(B\cap B^+_{\rm old}=\{x\}) with (y\ne x) show that (y\notin B).
+Thus (z\in|C_B.\operatorname{suffix}|).  The second decomposition in (6)
+puts (z) in (B^+_{\rm old}) or in (Z).  In the former case the same defining
+set difference forces (z=y), and the cut endpoint fields place (y) in (Z).
+Therefore (z\in Z), proving the reverse inclusion and hence the claim.
+Since the old ordered-tail carrier is (R^{\rm old}_\beta), it follows that
+\[
+ |T_{\rm old}.\operatorname{tailArc}|=Z.
+\]
+The favorable-candidate disjointness of (A) from (Z) is consequently exactly
+the required disjointness of (A) from the cached old tail.
+
+It remains to compare (H) and (H_{\rm old}).  The retained sets for
+all edges other than (e_B), and the retained vertex images, are identical.
+For (e_B), equation (1), together with
+(B\cap B^+_{\rm old}=\{x\}) and
+([x,y']\cap[y',y]=\{y'\}), gives the exact identity
+\[
+ |\gamma_D(e_B)|\setminus
+  \bigl((B\setminus\{D(u),x\})\cup
+        ([x,y']\setminus\{x,y'\})\bigr)
+ =H^{\rm old}_{e_B}\cup[y',y].                               \tag{7}
+\]
+In detail, a point retained on the left but not in the old retained set
+must lie in the old removed portion of ([x,y]); (1) then puts it in
+([y',y]), unless it lies in the new removed portion.  Conversely, every
+old-retained point avoids the smaller new removed prefix, and every point
+of ([y',y]) avoids (B) and meets the new prefix only at the retained
+point (y').  Taking the finite union over edge labels in (7) yields
+\[
+ H=H_{\rm old}\cup[y',y].                                    \tag{8}
+\]
+The old tail lies in (H_{\rm old}), and the residual lies in the second
+term of (8), so (3) is contained in (H).  Together with (3)--(5), the
+unchanged far-endpoint and orientation fields of the old tail assemble all
+fields of the claimed new
+\noderef{BigonRerouteOrderedBetaTailData} object.
+
+The copied prefix (A) is disjoint from the new tail.  Its disjointness from
+the old tail was established by the suffix identification above.  If a point
+lay in (A\cap B^+_{\rm old}),
+the absence of vertex images on (B^+_{\rm old}) would put it in the
+relative interiors of both (e_A) and (e_B), hence in the crossing set.
+The old-candidate property that the only crossing on (B^+_{\rm old}) is
+(x) would force the point to be (x), which is not in ([y',y]).
+Thus (A) also avoids the residual.  The same argument using
+(B\cap B^+_{\rm old}=\{x\}) shows that (B) avoids the residual.
+
+Since (B^+=[x,y']\subseteq B^+_{\rm old}), its only old crossing is
+(x) and it contains no vertex image.  Finally (8), together with the
+disjointness of both (A\setminus\{D(u),x\}) and
+(B\setminus\{D(u),x\}) from ([y',y]), proves
+\[
+ p\in A\setminus\{D(u),x\}:\quad
+   p\in H\iff p\in H_{\rm old},
+\]
+and the analogous equivalence on (B\setminus\{D(u),x\}).  Therefore the
+same finsets (X_A,X_B) have the two claimed exact contact descriptions.
+Their cardinalities have not changed, so the old inequality
+(|X_A|\le |X_B|) completes the proof.
+\end{proof}
