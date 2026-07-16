@@ -12,10 +12,20 @@ two labels.  The closed disk contains no graph vertex and no crossing center
 other than \(x\).  Within the disk, the carrier of the entire drawing is
 exactly the union of the incoming and outgoing listed segments recorded by
 the two local branch data.  The two labeled relative interiors meet in the
-disk only at \(x\).  Some one of the two recorded germs of the first edge and
-some one of the two recorded germs of the second edge have nonparallel
-direction vectors, while no pair of recorded germs shares a nondegenerate
-subsegment.
+disk only at \(x\).  In addition to the branch indices and boundary gates
+already recorded by the two local branch data, the datum records a valid
+elementary-segment index \(i_x^-\) for the first labeled edge and a valid
+elementary-segment index \(i_x^+\) for the second labeled edge.  The selected
+index \(i_x^-\) is equal to either the before-index or the after-index of the
+first local branch datum, and \(i_x^+\) is equal to either the before-index or
+the after-index of the second local branch datum.  Thus these extra indices
+select one local germ from each branch; the selections need not be unique and
+are separate data from the branch indices and gates themselves.  With each
+selected elementary segment directed from its vertex at index \(i\) to its
+vertex at index \(i+1\), the direction vector selected on the second edge is
+not a real scalar multiple of the direction vector selected on the first
+edge.  Separately, no pair among all recorded local germs, one from each
+branch, shares a nondegenerate subsegment.
 
 Finally, the two gates on the first labeled arc and the two gates on the
 second labeled arc are pairwise distinct across the two labels.  Together
