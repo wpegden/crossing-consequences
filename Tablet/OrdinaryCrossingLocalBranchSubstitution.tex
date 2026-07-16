@@ -18,6 +18,23 @@ Moreover, every point on every open elementary segment of \(L\) lies on an
 open elementary segment of \(Q'\) whose direction is the old direction
 multiplied by a nonzero real scalar.  The same holds for every point on every
 open elementary segment of \(Q\) that lies outside the closed disk.
+
+The construction also retains explicit prefix and suffix arcs \(P\) and
+\(S\).  If \(i_-\) and \(i_+\) are the stored before- and after-indices and
+\(g_-\), \(g_+\) are the stored gates, then their vertex lists are
+\[
+ \operatorname{vertices}(P)
+   =\operatorname{take}_{i_-+1}(\operatorname{vertices}(Q))\mathbin{+\!+}[g_-],
+ \qquad
+ \operatorname{vertices}(S)
+   =g_+::\operatorname{drop}_{i_++1}(\operatorname{vertices}(Q)).
+\]
+The vertex list of \(Q'\) is exactly the endpoint-glued list of \(P,L,S\),
+the target of \(L\) is the source of \(S\), both retained carriers are
+subsets of \(|Q|\), and
+\[
+ |P|\cup |S|=|Q|\setminus B(p,r),\qquad |P|\cap |S|=\varnothing.
+\]
 \end{lemma}
 \begin{proof}
 Write \(g_-\) and \(g_+\) for the stored before- and after-gates.  The
@@ -132,7 +149,27 @@ Apply \noderef{PolygonalArcOrderedThreePieceSplice} to \(P,L,S\).  It
 produces a simple polygonal arc \(Q'\) with the old source and target,
 carrier \(|P|\cup|L|\cup|S|\), containing the
 relative interior of \(L\), and with the asserted nonzero-scalar transfers
-from both \(L\) and every retained old open segment.
+from both \(L\) and every retained old open segment.  The same splice theorem
+gives the exact endpoint-glued vertex list of \(Q'\).  The first point cut
+gives
+\[
+ \operatorname{vertices}(P)
+ =\operatorname{take}_{i_-+1}(\operatorname{vertices}(Q))\mathbin{+\!+}[g_-]
+\]
+because its cut index and gate were identified with \(i_-\) and \(g_-\).
+For the second cut, its suffix drop index cannot be the cut index: that
+alternative would identify the open-segment point \(g_+\) with the right
+endpoint of its elementary segment.  Hence the suffix drop index is one more
+than the cut index.  Substituting the two possible center cases into the
+first-suffix vertex list then gives
+\[
+ \operatorname{vertices}(S)
+ =g_+::\operatorname{drop}_{i_++1}(\operatorname{vertices}(Q)).
+\]
+The cut endpoint identities also give that the target of \(L\) is the source
+of \(S\).  Both cut theorems put the retained carriers inside \(|Q|\), and
+the already proved disjointness of the two retained pieces gives
+\(|P|\cap|S|=\varnothing\).
 
 Finally, the preceding disk analysis strengthens that carrier union to the
 claimed exact formula.  Namely,
@@ -152,5 +189,7 @@ Taking the difference from, and the intersection with, \(B(p,r)\) gives
 the two exact agreement identities in the statement.  The splice transfer
 for an old open-segment point outside the closed disk applies because the
 displayed formula places that point in \(|Q'|\), completing every claimed
-property.
+property.  The intermediate equality
+\(|Q|\setminus B(p,r)=|P|\cup|S|\) is also precisely the retained-carrier
+identity asserted in the statement.
 \end{proof}

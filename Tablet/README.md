@@ -242,8 +242,11 @@
 | OrdinaryCleanLocalCrossingOfOpenSegments | proof | Finite-family separation at two open elementary segments | closed |
 | OrdinaryCrossingLocalBranchData | definition | - | closed |
 | OrdinaryCrossingLocalBranchDataExistsBelow | proof | Uniform local branch data below a positive radius | closed |
+| OrdinaryCrossingLocalBranchDataPrefixTruncation | proof | An uncut local branch survives in an exact retained prefix | closed |
+| OrdinaryCrossingLocalBranchDataSuffixTruncation | proof | An uncut local branch survives in an exact retained suffix | closed |
 | OrdinaryCrossingLocalBranchDataThreePiecePrefixLift | proof | Local branch data survives in the prefix of a three-piece splice | closed |
 | OrdinaryCrossingLocalBranchDataThreePieceSuffixLift | proof | Local branch data survives in the suffix of a three-piece splice | closed |
+| OrdinaryCrossingLocalBranchGateCarrier | proof | Exact gate-to-center carrier in an ordinary crossing disk | closed |
 | OrdinaryCrossingLocalBranchSubstitution | proof | Aligned substitution in one ordinary crossing disk | closed |
 | OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability | proof | One substitution preserves the geometry in every disjoint branch disk | closed |
 | OrdinaryDrawingAuxiliaryBendPointAvoidance | proof | Auxiliary bend point avoiding finite forbidden lines | closed |
@@ -543,10 +546,12 @@
 | SimpleGraphComponentEdgeSumBound | proof | - | closed |
 | SingleVertexPolygonalScreening | proof | Single moving-vertex screening | closed |
 | SingletonPathInGeneralPosition | proof | - | closed |
+| StraightSegmentClosedBallGateCut | proof | A sphere gate cuts off exactly the closed radial subsegment | closed |
 | StraightSegmentEndpointSphereBranch | proof | Endpoint sphere cut of a straight segment | closed |
 | StraightSegmentFirstHitPrefix | proof | - | closed |
 | StraightSegmentInteriorSphereBranch | proof | Interior sphere cut of a straight segment | closed |
 | StraightSegmentPolygonalArc | proof | A nondegenerate segment is a polygonal arc | closed |
+| StraightSegmentRetainedOrder | proof | Affine order retained by a one-sided cut | closed |
 | SumFaceDegrees | proof | - | closed |
 | SzemerediTrotter | proof | - | open |
 | ThreeCoordinateInsideToOutsideSideCountOdd | proof | - | closed |
@@ -588,4 +593,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 570/583 closed
+**Summary:** 575/588 closed

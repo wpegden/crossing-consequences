@@ -1,0 +1,25 @@
+\begin{lemma}[A sphere gate cuts off exactly the closed radial subsegment]
+Let \(p,g,v\in\mathbb R^2\), let \(r>0\), suppose that
+\(g\in(p,v)\), and suppose that \(g\in S(p,r)\).  Then
+\[
+ \overline B(p,r)\cap[p,v]=[p,g].
+\]
+\end{lemma}
+\begin{proof}
+Write \(g=(1-t)p+tv\) with \(0<t<1\).  Since \(r>0\) and
+\(d(p,g)=r\), the endpoints \(p\) and \(v\) are distinct.  The affine
+distance formula on the segment gives
+\[
+ r=d(p,g)=t\,d(p,v).
+\]
+If \(z=(1-s)p+sv\) belongs to \([p,v]\), where \(0\leq s\leq1\), then
+\(d(p,z)=s\,d(p,v)\).  Thus \(z\in\overline B(p,r)\) implies
+\(s\leq t\), and
+\[
+ z=(1-s/t)p+(s/t)g\in[p,g].
+\]
+This proves the forward inclusion.  Conversely, both \(p\) and \(g\)
+belong to the convex closed ball, so \([p,g]\) lies in that ball.  Both
+also lie in the convex segment \([p,v]\), so \([p,g]\subseteq[p,v]\).
+The reverse inclusion follows.
+\end{proof}

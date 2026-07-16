@@ -240,10 +240,13 @@
 | OrdinaryCleanLocalCrossingOfOpenSegments | lemma | proof | closed | - | Finite-family separation at two open elementary segments | OrdinaryCleanLocalCrossing |
 | OrdinaryCrossingLocalBranchData | definition | definition | closed | - | - | PolygonalArc |
 | OrdinaryCrossingLocalBranchDataExistsBelow | lemma | proof | closed | - | Uniform local branch data below a positive radius | OrdinaryCrossingLocalBranchData, PolygonalArcVertexAvoidsNonincidentSegment, StraightSegmentEndpointSphereBranch, StraightSegmentInteriorSphereBranch |
+| OrdinaryCrossingLocalBranchDataPrefixTruncation | lemma | proof | closed | - | An uncut local branch survives in an exact retained prefix | OrdinaryCrossingLocalBranchGateCarrier, StraightSegmentRetainedOrder |
+| OrdinaryCrossingLocalBranchDataSuffixTruncation | lemma | proof | closed | - | An uncut local branch survives in an exact retained suffix | OrdinaryCrossingLocalBranchGateCarrier, StraightSegmentRetainedOrder |
 | OrdinaryCrossingLocalBranchDataThreePiecePrefixLift | lemma | proof | closed | - | Local branch data survives in the prefix of a three-piece splice | OrdinaryCrossingLocalBranchData, PolygonalArcEndpointGluedVertices |
 | OrdinaryCrossingLocalBranchDataThreePieceSuffixLift | lemma | proof | closed | - | Local branch data survives in the suffix of a three-piece splice | OrdinaryCrossingLocalBranchData, PolygonalArcEndpointGluedVertices |
+| OrdinaryCrossingLocalBranchGateCarrier | lemma | proof | closed | - | Exact gate-to-center carrier in an ordinary crossing disk | OrdinaryCrossingLocalBranchData, StraightSegmentClosedBallGateCut |
 | OrdinaryCrossingLocalBranchSubstitution | lemma | proof | closed | - | Aligned substitution in one ordinary crossing disk | OrdinaryCrossingLocalBranchData, PolygonalArcFirstBallCutDataExists, PolygonalArcInteriorPointCutDataExists, PolygonalArcOrderedThreePieceSplice |
-| OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability | helper | proof | closed | - | One substitution preserves the geometry in every disjoint branch disk | OrdinaryCrossingLocalBranchSubstitution, PolygonalArcRetainedOpenSubsegmentSingleLift |
+| OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability | helper | proof | closed | - | One substitution preserves the geometry in every disjoint branch disk | OrdinaryCrossingLocalBranchDataPrefixTruncation, OrdinaryCrossingLocalBranchDataSuffixTruncation, OrdinaryCrossingLocalBranchDataThreePiecePrefixLift, OrdinaryCrossingLocalBranchDataThreePieceSuffixLift, OrdinaryCrossingLocalBranchGateCarrier, OrdinaryCrossingLocalBranchSubstitution, PolygonalArcCarrierCompact, PolygonalArcRetainedOpenSubsegmentSingleLift |
 | OrdinaryDrawingAuxiliaryBendPointAvoidance | helper | proof | closed | - | Auxiliary bend point avoiding finite forbidden lines | FinitePointLineAvoidance |
 | OrdinaryDrawingEmptyPartialData | lemma | proof | closed | - | Empty partial ordinary drawing | OrdinaryDrawingPartialData, OrdinaryDrawingVertexPlacementExists |
 | OrdinaryDrawingFiniteEdgeOrder | lemma | proof | closed | - | Finite edge order | Preamble |
@@ -542,10 +545,12 @@
 | SimpleGraphComponentEdgeSumBound | helper | proof | closed | - | - | Preamble |
 | SingleVertexPolygonalScreening | helper | proof | closed | - | Single moving-vertex screening | FinitePointLineAvoidance, FinitePolygonalSet |
 | SingletonPathInGeneralPosition | lemma | proof | closed | - | - | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
+| StraightSegmentClosedBallGateCut | lemma | proof | closed | - | A sphere gate cuts off exactly the closed radial subsegment | Preamble |
 | StraightSegmentEndpointSphereBranch | helper | proof | closed | - | Endpoint sphere cut of a straight segment | Preamble |
 | StraightSegmentFirstHitPrefix | helper | proof | closed | - | - | Preamble |
 | StraightSegmentInteriorSphereBranch | helper | proof | closed | - | Interior sphere cut of a straight segment | Preamble |
 | StraightSegmentPolygonalArc | lemma | proof | closed | - | A nondegenerate segment is a polygonal arc | PolygonalArc |
+| StraightSegmentRetainedOrder | lemma | proof | closed | - | Affine order retained by a one-sided cut | Preamble |
 | SumFaceDegrees | lemma | proof | closed | - | - | PlaneFaceData |
 | SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences, PolygonalReplacementForGeometricArcs |
 | ThreeCoordinateInsideToOutsideSideCountOdd | helper | proof | closed | - | - | Preamble |
@@ -587,4 +592,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 583 nodes | **Closed:** 570 | **Open:** 13
+**Total:** 588 nodes | **Closed:** 575 | **Open:** 13

@@ -1,0 +1,76 @@
+\begin{lemma}[An uncut local branch survives in an exact retained suffix]
+Let \(Q\) and \(S\) be simple polygonal arcs, let \(c\) lie in the open
+elementary segment of \(Q\) with index \(k\), and suppose
+\[
+ \operatorname{vertices}(S)
+ =c::\operatorname{drop}_{k+1}(\operatorname{vertices}(Q)).
+\]
+Let \(L\) be ordinary local branch data for \(Q\) at \((p,r)\). Assume that
+\(c\notin\overline B(p,r)\), that
+\[
+ [g_-,p]\cup[p,g_+]\subseteq |S|,
+\]
+where \(g_-,g_+\) are the gates of \(L\), and that \(S\) and \(Q\) have the
+same carrier intersections with both \(\overline B(p,r)\) and \(S(p,r)\).
+Then \(S\) has ordinary local branch data at \((p,r)\) whose before- and
+after-gates are exactly \(g_-\) and \(g_+\).
+\end{lemma}
+\begin{proof}
+The suffix vertex formula gives
+\[
+ |\operatorname{vertices}(S)|=|\operatorname{vertices}(Q)|-k,
+\]
+its vertex zero is \(c\), and for \(n>0\) its \(n\)-th vertex is the old
+vertex \(Q_{k+n}\). The center alternatives in
+\noderef{OrdinaryCrossingLocalBranchData} imply that \(g_-\) is in the open
+full elementary segment with the old before-index. Because
+\(g_-\in[g_-,p]\subseteq|S|\), that before-index cannot be below \(k\).
+Otherwise an elementary segment of the suffix, all of whose old indices are
+at least \(k\), would meet the earlier before-segment at its open point
+\(g_-\). The simple-arc segment intersection law makes this impossible,
+including the adjacent case because the only possible meeting there is a
+listed endpoint.
+
+If the before-index is strictly greater than \(k\), put
+\[
+ i'_- = i_- - k,\qquad i'_+ = i_+ - k.
+\]
+Both indices are positive, and the explicit suffix list identifies the two
+endpoints of each new indexed segment with the corresponding old endpoints.
+The old same-segment center alternative becomes \(i'_-=i'_+\); the old
+listed-center alternative becomes \(i'_+=i'_-+1\). The gate-open fields
+therefore transport verbatim. The assumed closed-ball and sphere equalities
+transport the two carrier identities, producing ordinary local branch data
+on \(S\) with the old gates.
+
+Suppose now that the before-index is \(k\). Every open point of the old
+\(k\)-th segment that belongs to \(|S|\) lies on the first retained segment
+\([c,Q_{k+1}]\). For if it belonged to a later suffix segment, the simple
+arc intersection law would force it to be the common endpoint rather than
+an open point. In particular \(g_-\in[c,Q_{k+1}]\).
+
+In the one-segment center case, both \(p\) and \(g_-\) lie on that first
+retained segment. Reverse the orientation of the old segment and apply
+\noderef{StraightSegmentRetainedOrder}: the hypotheses say that the reversed
+points \(p,g_-\) lie between \(Q_{k+1}\) and \(c\), while \(c\) lies outside
+the local closed ball. The conclusion, reversed back, is
+\[
+ p\in(c,Q_{k+1}),\qquad g_-\in(c,p).
+\]
+The old after-gate remains in \((p,Q_{k+1})\). Thus the first elementary
+segment of \(S\) supports one-segment branch data with both indices zero.
+
+In the listed-center case, the center is \(Q_{k+1}=S_1\), the incoming
+gate is strictly between \(c=S_0\) and \(p=S_1\), and the old outgoing
+segment becomes the unchanged suffix segment from \(S_1\) to \(S_2\).
+Indices \(0,1\) therefore satisfy the listed-center alternative with the
+old named gates.
+
+Finally, \noderef{OrdinaryCrossingLocalBranchGateCarrier} identifies the
+common closed-ball carrier with \([g_-,p]\cup[p,g_+]\). In each boundary
+case the order just proved places these halves inside the displayed first
+one or two elementary segments of \(S\); the reverse inclusion inside the
+closed ball follows because those segments are carrier pieces of \(S\).
+The assumed sphere equality transports the old two-gate sphere identity.
+This verifies the remaining carrier fields and completes the construction.
+\end{proof}

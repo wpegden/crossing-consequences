@@ -1,0 +1,30 @@
+\begin{lemma}[Exact gate-to-center carrier in an ordinary crossing disk]
+Let \(Q\) be an oriented simple polygonal arc and let \(L\) be ordinary
+local branch data for \(Q\) in the closed disk \(\overline B(p,r)\).
+Writing \(g_-\) and \(g_+\) for its before- and after-gates, one has
+\[
+ \overline B(p,r)\cap |Q|=[g_-,p]\cup[p,g_+].
+\]
+\end{lemma}
+\begin{proof}
+By \noderef{OrdinaryCrossingLocalBranchData}, the part of (|Q|) in the
+closed ball is the part of the one stored elementary segment through \(p\),
+or of the two consecutive stored elementary segments meeting at \(p\), in
+that ball.  Reverse the incoming segment.  Its before-gate then lies in the
+open radial segment from \(p\) to the preceding vertex and lies on
+\(S(p,r)\).  Hence
+\noderef{StraightSegmentClosedBallGateCut} identifies its closed-ball part
+with \([p,g_-]=[g_-,p]\).  The same lemma applied in the forward orientation
+identifies the outgoing closed-ball part with \([p,g_+]\).
+
+In the listed-center case the two stored elementary segments meet at their
+common endpoint \(p\), so distributing intersection over their union gives
+the displayed equality immediately.  In the one-segment case, \(p\) lies
+in the open segment between its two listed endpoints.  That full segment is
+the union of the subsegment from the preceding endpoint to \(p\) and the
+subsegment from \(p\) to the following endpoint: any nonendpoint point is
+classified relative to the affine parameter of \(p\), and the endpoints
+belong to the corresponding closed subsegments.  Distributing the
+closed-ball intersection over this union and applying the two radial cut
+equalities again gives \([g_-,p]\cup[p,g_+]\).
+\end{proof}

@@ -1,0 +1,73 @@
+\begin{lemma}[An uncut local branch survives in an exact retained prefix]
+Let \(Q\) and \(P\) be simple polygonal arcs, let \(c\) lie in the open
+elementary segment of \(Q\) with index \(k\), and suppose
+\[
+ \operatorname{vertices}(P)
+ =\operatorname{take}_{k+1}(\operatorname{vertices}(Q))\mathbin{+\!+}[c].
+\]
+Let \(L\) be ordinary local branch data for \(Q\) at \((p,r)\). Assume that
+\(c\notin\overline B(p,r)\), that
+\[
+ [g_-,p]\cup[p,g_+]\subseteq |P|,
+\]
+where \(g_-,g_+\) are the gates of \(L\), and that \(P\) and \(Q\) have the
+same carrier intersections with both \(\overline B(p,r)\) and \(S(p,r)\).
+Then \(P\) has ordinary local branch data at \((p,r)\) whose before- and
+after-gates are exactly \(g_-\) and \(g_+\).
+\end{lemma}
+\begin{proof}
+The displayed vertex formula says that \(P\) has length \(k+2\), that its
+vertices through index \(k\) are exactly the corresponding vertices of
+\(Q\), and that its last vertex is \(c\). We first locate the old after
+segment. The center alternatives in
+\noderef{OrdinaryCrossingLocalBranchData} imply that \(g_+\) is in the open
+full elementary segment with the old after-index. Since
+\(g_+\in[p,g_+]\subseteq|P|\), the after-index cannot exceed \(k\): otherwise
+an elementary segment of \(P\), whose index is at most \(k\), would meet the
+later old after-segment at the open point \(g_+\). Simplicity of \(Q\) says
+that nonadjacent segments are disjoint and adjacent segments meet only at
+their common listed vertex, while an open-segment point is not that vertex.
+This is a contradiction.
+
+If the after-index is strictly smaller than \(k\), then both old local
+indices and all four relevant listed endpoints occur unchanged in \(P\).
+Copy the radius, indices, center alternative, gates, and open-gate facts.
+The assumed closed-ball equality followed by the old closed-ball carrier
+identity gives the new carrier identity, and the assumed sphere equality
+followed by the old sphere identity gives the new two-gate sphere identity.
+Thus the copied fields form the required branch data.
+
+It remains to treat the boundary case in which the after-index is \(k\).
+Every open point of the old \(k\)-th elementary segment that belongs to
+\(|P|\) lies on the last retained segment from the old \(k\)-th vertex to
+\(c\). Indeed, membership in any earlier elementary segment of \(P\) would
+again violate the elementary-segment intersection law of the simple arc
+\(Q\). Consequently \(g_+\) lies on that last retained segment. In the
+one-old-segment center case, \(p\) lies there as well. The cut point \(c\)
+is different from both points because it is outside the closed ball whereas
+\(p\) is its center and \(g_+\) is on its sphere. Applying
+\noderef{StraightSegmentRetainedOrder} on the old \(k\)-th segment gives
+\[
+ p\in(Q_k,c),\qquad g_+\in(p,c).
+\]
+The old before-gate is still in \((Q_k,p)\). Hence the last segment of
+\(P\) carries one-segment branch data with both new indices equal to \(k\).
+
+In the listed-center case the old before-index is \(k-1\), the center is
+the unchanged vertex \(Q_k=P_k\), and only the outgoing \(k\)-th segment is
+truncated. The containment \(g_+\in[Q_k,c]\), together with
+\(g_+\ne Q_k,c\), gives \(g_+\in(Q_k,c)\). Thus indices \(k-1,k\) give the
+listed-center alternative on \(P\), with the old incoming gate and the
+newly verified outgoing gate positions.
+
+For completeness, the closed-ball carrier field in both boundary cases is
+exact. By \noderef{OrdinaryCrossingLocalBranchGateCarrier}, the common
+closed-ball part of \(P\) and \(Q\) is
+\([g_-,p]\cup[p,g_+]\). The gate and center order just proved places these
+two subsegments in the selected last one or two elementary segments of
+\(P\). Conversely those selected elementary segments are part of
+\(|P|\), so their points that lie in the closed ball lie in the same common
+closed-ball carrier. The assumed sphere equality again transports the old
+identity \(S(p,r)\cap|Q|=\{g_-,g_+\}\). All fields of ordinary local branch
+data therefore hold, with the named gates unchanged.
+\end{proof}

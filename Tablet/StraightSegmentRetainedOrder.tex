@@ -1,0 +1,25 @@
+\begin{lemma}[Affine order retained by a one-sided cut]
+Let \(A\ne B\), let \(p,c\in(A,B)\), and let \(g\) be a point. Suppose that
+\(g\in(p,B)\), that \(p,g\in[A,c]\), and that neither \(p\) nor \(g\)
+equals \(c\).  Then
+\[
+ p\in(A,c),\qquad g\in(p,c).
+\]
+\end{lemma}
+\begin{proof}
+Choose affine parameters \(t,s\in(0,1)\) for \(p,c\) on \([A,B]\).
+Write \(p=(1-u)A+uc\) with \(u\in[0,1]\).  Injectivity of the affine
+parametrization of the nondegenerate segment gives \(t=us\).  Since
+\(p\ne c\), one has \(u<1\), and hence \(0<t<s\).  Thus \(p\in(A,c)\).
+
+Next write \(g=(1-v)p+vB\), with \(v\in(0,1)\), and give \(g\) its
+parameter
+\[
+ w=1-(1-v)(1-t)
+\]
+on \([A,B]\).  Then \(t<w\).  Since \(g\in[A,c]\), also write
+\(g=(1-q)A+qc\) with \(q\in[0,1]\).  Injectivity gives \(w=qs\).
+The inequality \(g\ne c\) implies \(q<1\), so \(w<s\).  Consequently
+\((w-t)/(s-t)\in(0,1)); direct substitution shows that this is the affine
+parameter of \(g\) on \([p,c]\).  Therefore \(g\in(p,c)\), as claimed.
+\end{proof}

@@ -49,6 +49,8 @@ segment of \(Q\). There is also one elementary segment of \(Q'\) containing
 the whole open subsegment from \(p_a\) to the after gate of \(L_a\), and its
 directed vector is a nonzero multiple of the directed vector of the
 after-index segment of \(Q\).
+Finally, \(Q'\) has ordinary local branch data at \((p_a,r_a)\) whose
+before and after gates are exactly those of \(L_a\).
 \end{helper}
 \begin{proof}
 Apply \noderef{OrdinaryCrossingLocalBranchSubstitution} to \(Q,F,p,r,L\)
@@ -120,8 +122,65 @@ old-segment transfer, followed by
 elementary segment of \(Q'\) containing the whole after half with the stated
 nonzero direction multiple.
 
+It remains to construct the asserted local branch data on \(Q'\).  Retain
+from \noderef{OrdinaryCrossingLocalBranchSubstitution} the concrete prefix
+arc \(P\) and suffix arc \(S\).  Their vertex lists are the old list cut at
+the two gates of \(L\), their carriers are contained in \(|Q|\), they are
+disjoint, and
+\[
+ |P|\cup |S|=|Q|\setminus B(p,r).
+\]
+The same theorem also identifies the vertex list of \(Q'\) with the
+endpoint-gluing of \(P,F,S\).
+
+For the fixed index \(a\), put
+\[
+ K_a=[g_{a,-},p_a]\cup[p_a,g_{a,+}],
+\]
+where \(g_{a,-}\) and \(g_{a,+}\) are the two gates of \(L_a\).
+By \noderef{OrdinaryCrossingLocalBranchGateCarrier},
+\[
+ K_a=\overline B(p_a,r_a)\cap |Q|.                       \tag{5}
+\]
+The set \(K_a\) is connected: its two closed segments are connected and
+meet at \(p_a\).  The disjointness of the two closed balls puts (5) outside
+\(B(p,r)\), so \(K_a\subseteq |P|\cup |S|\).  The two carriers on the
+right are disjoint compact, hence closed, sets.  A connected subset of
+their union is contained wholly in one of them.  Thus either
+\(K_a\subseteq |P|\) or \(K_a\subseteq |S|\).
+
+Suppose first that \(K_a\subseteq |P|\).  The prefix is a carrier subset of
+\(Q\), and (5) gives the reverse inclusion inside the unprocessed closed
+ball, so
+\[
+ \overline B(p_a,r_a)\cap |P|
+   =\overline B(p_a,r_a)\cap |Q|.
+\]
+Intersecting with the sphere gives the analogous sphere equality.  The
+processed before gate is outside the unprocessed closed ball, by closed-ball
+disjointness.  Apply
+\noderef{OrdinaryCrossingLocalBranchDataPrefixTruncation} to the exact
+prefix vertex list, these local equalities, and \(K_a\subseteq |P|\).  It
+constructs ordinary local branch data on \(P\) with radius \(r_a\) and the
+same two gates as \(L_a\).  The prefix is the first piece in the exact
+endpoint-glued vertex list of \(Q'\); hence
+\noderef{OrdinaryCrossingLocalBranchDataThreePiecePrefixLift}, using the
+same closed-ball and sphere equalities already proved in (1), lifts this
+record to ordinary local branch data on \(Q'\), without changing either
+gate.
+
+If instead \(K_a\subseteq |S|\), the identical argument with the suffix
+carrier gives its local closed-ball and sphere equalities.  The processed
+after gate is outside the unprocessed closed ball.  Apply
+\noderef{OrdinaryCrossingLocalBranchDataSuffixTruncation} to obtain the
+same-gate local branch record on \(S\), and then apply
+\noderef{OrdinaryCrossingLocalBranchDataThreePieceSuffixLift} through the
+exact endpoint-glued vertex list.  This again yields ordinary local branch
+data on \(Q'\) with radius \(r_a\) and gates \(g_{a,-},g_{a,+}\).
+
 The argument was uniform in \(a\), while the single application of the
 one-disk substitution fixed the same arc \(Q'\) for all indices. Hence all
-equalities and both coherent segment lifts hold simultaneously for every
-unprocessed branch disk, completing the proof.
+equalities, both coherent segment lifts, and the fresh local branch records
+hold simultaneously for every unprocessed branch disk, completing the
+proof.
 \end{proof}

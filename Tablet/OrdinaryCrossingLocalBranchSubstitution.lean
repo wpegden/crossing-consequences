@@ -41,7 +41,7 @@ lemma OrdinaryCrossingLocalBranchSubstitution
                                       Q'.vertices[j + 1] - Q'.vertices[j] =
                                         c • (bridge.vertices[m + 1] -
                                           bridge.vertices[m])) ∧
-                              ∀ z i (hi : i + 1 < Q.vertices.length),
+                              (∀ z i (hi : i + 1 < Q.vertices.length),
                                 z ∈ openSegment ℝ Q.vertices[i]
                                     Q.vertices[i + 1] →
                                   z ∉ Metric.closedBall p radius →
@@ -51,7 +51,23 @@ lemma OrdinaryCrossingLocalBranchSubstitution
                                         ∃ c : ℝ, c ≠ 0 ∧
                                           Q'.vertices[j + 1] - Q'.vertices[j] =
                                             c • (Q.vertices[i + 1] -
-                                              Q.vertices[i]) := by
+                                              Q.vertices[i])) ∧
+                              ∃ prefixArc suffixArc : PolygonalArc,
+                                prefixArc.vertices =
+                                    Q.vertices.take (branch.beforeIndex + 1) ++
+                                      [branch.beforeGate] ∧
+                                  suffixArc.vertices =
+                                    branch.afterGate ::
+                                      Q.vertices.drop (branch.afterIndex + 1) ∧
+                                  Q'.vertices =
+                                    PolygonalArcEndpointGluedVertices
+                                      [prefixArc, bridge, suffixArc] ∧
+                                  bridge.target = suffixArc.source ∧
+                                  prefixArc.carrier ⊆ Q.carrier ∧
+                                  suffixArc.carrier ⊆ Q.carrier ∧
+                                  prefixArc.carrier ∪ suffixArc.carrier =
+                                    Q.carrier \ Metric.ball p radius ∧
+                                  Disjoint prefixArc.carrier suffixArc.carrier := by
 -- BODY
   intro hsource htarget hbridgeSource hbridgeTarget hbridgeClosed hbridgeOpen
   have open_left_trans :
@@ -341,6 +357,30 @@ lemma OrdinaryCrossingLocalBranchSubstitution
   have hBcutIndex : B.cutIndex = k :=
     (open_index_unique T branch.afterGate k B.cutIndex hk B.cutIndex_valid
       hafterT B.cut_mem_segment).symm
+  have hBdrop : B.suffixDropIndex = k + 1 := by
+    rcases B.suffix_drop_index_spec with hdrop | hdrop
+    · omega
+    · have hdropGate : branch.afterGate = T.vertices[k + 1] := by
+        simpa only [hBcutIndex] using hdrop.2
+      have hright : T.vertices[k + 1] ∈
+          openSegment ℝ T.vertices[k] T.vertices[k + 1] := by
+        simpa only [hdropGate] using hafterT
+      have hend_ne : T.vertices[k] ≠ T.vertices[k + 1] := by
+        have hrel := T.simple_vertices.rel_get_of_lt
+          (a := ⟨k, Nat.lt_of_succ_lt hk⟩) (b := ⟨k + 1, hk⟩) (by simp)
+        simpa [List.get_eq_getElem] using hrel
+      exact False.elim (hend_ne (right_mem_openSegment_iff.mp hright))
+  have hprefixVertices : A.cut.prefixArc.vertices =
+      Q.vertices.take (branch.beforeIndex + 1) ++ [branch.beforeGate] := by
+    rw [A.cut.prefix_vertices_exact, hAcutIndex, hAgate]
+  have hsuffixVertices : B.suffixArc.vertices =
+      branch.afterGate :: Q.vertices.drop (branch.afterIndex + 1) := by
+    rw [B.suffix_vertices_exact, hBdrop]
+    rcases hkCase with hsame | hvertex
+    · rw [hsame.1, hsame.2]
+      simp [hTvertices]
+    · rw [hvertex.1, hvertex.2]
+      simp [hTvertices, List.drop_drop]
   have hbeforeClosed : branch.beforeGate ∈ Metric.closedBall p radius :=
     Metric.sphere_subset_closedBall branch.beforeGate_on_sphere
   have hafterClosed : branch.afterGate ∈ Metric.closedBall p radius :=
@@ -976,7 +1016,7 @@ lemma OrdinaryCrossingLocalBranchSubstitution
       hbridgeSource hbridgeTarget hbridgeOpen
       (by simpa only [D] using hprefixBridge0)
       (by simpa only [D] using hbridgeSuffix0) with
-    ⟨Q', _hvertices, hQsource, hQtarget, hQcarrier,
+    ⟨Q', hQvertices, hQsource, hQtarget, hQcarrier,
       _hQinterior, _hprefixInterior, hbridgeInterior,
       _hsuffixInterior, hbridgeTransfer, holdTransfer⟩
   have hcarrierExact : Q'.carrier =
@@ -1015,14 +1055,21 @@ lemma OrdinaryCrossingLocalBranchSubstitution
       rw [hcarrierExact]
       exact Or.inr hz.1
   refine ⟨Q', hQsource, hQtarget, hcarrierExact, houtsideExact,
-    hinsideExact, hbridgeInterior, hbridgeTransfer, ?_⟩
-  intro z i hi hzOpen hzOutside
-  apply holdTransfer z i hi hzOpen
-  · rw [hcarrierExact]
-    apply Or.inl
-    refine ⟨?_, ?_⟩
-    · rw [Q.carrier_eq]
-      exact ⟨i, hi, openSegment_subset_segment ℝ _ _ hzOpen⟩
-    · intro hzBall
-      exact hzOutside (Metric.ball_subset_closedBall hzBall)
-  · exact hzOutside
+    hinsideExact, hbridgeInterior, hbridgeTransfer, ?_, ?_⟩
+  · intro z i hi hzOpen hzOutside
+    apply holdTransfer z i hi hzOpen
+    · rw [hcarrierExact]
+      apply Or.inl
+      refine ⟨?_, ?_⟩
+      · rw [Q.carrier_eq]
+        exact ⟨i, hi, openSegment_subset_segment ℝ _ _ hzOpen⟩
+      · intro hzBall
+        exact hzOutside (Metric.ball_subset_closedBall hzBall)
+    · exact hzOutside
+  · refine ⟨A.cut.prefixArc, B.suffixArc, hprefixVertices,
+      hsuffixVertices, ?_, ?_, A.cut.prefix_carrier_subset, ?_, ?_, hprefixSuffix⟩
+    · simpa only [D] using hQvertices
+    · exact hbridgeTarget.trans B.suffix_source.symm
+    · exact fun z hz => A.cut.suffix_carrier_subset
+        (by simpa only [T] using B.suffix_carrier_subset hz)
+    · exact holdOutsidePieces.symm

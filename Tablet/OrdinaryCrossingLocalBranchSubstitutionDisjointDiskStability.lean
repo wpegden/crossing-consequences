@@ -1,5 +1,11 @@
 import Mathlib.Tactic
+import Tablet.OrdinaryCrossingLocalBranchGateCarrier
+import Tablet.OrdinaryCrossingLocalBranchDataPrefixTruncation
+import Tablet.OrdinaryCrossingLocalBranchDataSuffixTruncation
+import Tablet.OrdinaryCrossingLocalBranchDataThreePiecePrefixLift
+import Tablet.OrdinaryCrossingLocalBranchDataThreePieceSuffixLift
 import Tablet.OrdinaryCrossingLocalBranchSubstitution
+import Tablet.PolygonalArcCarrierCompact
 import Tablet.PolygonalArcRetainedOpenSubsegmentSingleLift
 
 open Classical
@@ -66,7 +72,7 @@ lemma OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability {ι : Type*}
                                     ⟨(otherBranch a).beforeIndex,
                                       Nat.lt_of_succ_lt
                                         (otherBranch a).beforeIndex_valid⟩)) ∧
-                      ∃ j : ℕ, ∃ hj : j + 1 < Q'.vertices.length,
+                      (∃ j : ℕ, ∃ hj : j + 1 < Q'.vertices.length,
                         openSegment ℝ (center a) (otherBranch a).afterGate ⊆
                             openSegment ℝ Q'.vertices[j] Q'.vertices[j + 1] ∧
                           ∃ c : ℝ, c ≠ 0 ∧
@@ -78,13 +84,19 @@ lemma OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability {ι : Type*}
                                   Q.vertices.get
                                     ⟨(otherBranch a).afterIndex,
                                       Nat.lt_of_succ_lt
-                                        (otherBranch a).afterIndex_valid⟩) := by
+                                        (otherBranch a).afterIndex_valid⟩)) ∧
+                      ∃ branch' : OrdinaryCrossingLocalBranchData Q'
+                          (center a) (otherRadius a),
+                        branch'.beforeGate = (otherBranch a).beforeGate ∧
+                          branch'.afterGate = (otherBranch a).afterGate := by
 -- BODY
   intro hsource htarget hbridgeSource hbridgeTarget hbridgeClosed hbridgeOpen hdisjoint
   rcases OrdinaryCrossingLocalBranchSubstitution Q bridge p radius branch
       hsource htarget hbridgeSource hbridgeTarget hbridgeClosed hbridgeOpen with
     ⟨Q', hQsource, hQtarget, hcarrier, houtside, hinside, hbridgeInterior,
-      hbridgeTransfer, holdTransfer⟩
+      hbridgeTransfer, holdTransfer, prefixArc, suffixArc, hprefixVertices,
+      hsuffixVertices, hQvertices, hattach, hprefixSubset, hsuffixSubset,
+      houtsidePieces, hpiecesDisjoint⟩
   have open_left_trans :
       ∀ {a b c x : EuclideanSpace ℝ (Fin 2)},
         b ∈ openSegment ℝ a c → x ∈ openSegment ℝ a b →
@@ -114,6 +126,27 @@ lemma OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability {ι : Type*}
     · nlinarith [mul_pos (sub_pos.mpr hs.2) (sub_pos.mpr ht.2)]
     · rw [← hxs, ← hbt]
       exact (AffineMap.lineMap_lineMap_left a c t s).symm
+  have hprocessedBefore0 : branch.beforeIndex < Q.vertices.length :=
+    Nat.lt_of_succ_lt branch.beforeIndex_valid
+  have processed_before_open_full : branch.beforeGate ∈ openSegment ℝ
+      (Q.vertices.get ⟨branch.beforeIndex, hprocessedBefore0⟩)
+        (Q.vertices.get ⟨branch.beforeIndex + 1, branch.beforeIndex_valid⟩) := by
+    rcases branch.center_case with hcenter | hcenter
+    · simpa only [List.get_eq_getElem] using
+        open_left_trans hcenter.2 branch.beforeGate_open
+    · simpa only [List.get_eq_getElem, hcenter.1, hcenter.2] using
+        branch.beforeGate_open
+  have hprocessedAfter0 : branch.afterIndex < Q.vertices.length :=
+    Nat.lt_of_succ_lt branch.afterIndex_valid
+  have processed_after_open_full : branch.afterGate ∈ openSegment ℝ
+      (Q.vertices.get ⟨branch.afterIndex, hprocessedAfter0⟩)
+        (Q.vertices.get ⟨branch.afterIndex + 1, branch.afterIndex_valid⟩) := by
+    rcases branch.center_case with hcenter | hcenter
+    · have hfull := open_right_trans hcenter.2 (by
+        simpa only [hcenter.1] using branch.afterGate_open)
+      simpa only [List.get_eq_getElem, hcenter.1] using hfull
+    · simpa only [List.get_eq_getElem, hcenter.1, hcenter.2] using
+        branch.afterGate_open
   have before_open_full : ∀ a z,
       z ∈ openSegment ℝ (otherBranch a).beforeGate (center a) →
         z ∈ openSegment ℝ
@@ -321,10 +354,125 @@ lemma OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability {ι : Type*}
       (otherBranch a).afterIndex_valid (after_open_full a z hz)
       (subsegment_outside a z (Or.inr
         (openSegment_subset_segment ℝ _ _ hz)))
-  exact ⟨hlocal, hsphere,
-    PolygonalArcRetainedOpenSubsegmentSingleLift Q Q'
-      (otherBranch a).beforeGate (center a) (otherBranch a).beforeIndex
-      (otherBranch a).beforeIndex_valid (before_direction a) hbeforeTransfer,
-    PolygonalArcRetainedOpenSubsegmentSingleLift Q Q'
-      (center a) (otherBranch a).afterGate (otherBranch a).afterIndex
-      (otherBranch a).afterIndex_valid (after_direction a) hafterTransfer⟩
+  have hbeforeLift := PolygonalArcRetainedOpenSubsegmentSingleLift Q Q'
+    (otherBranch a).beforeGate (center a) (otherBranch a).beforeIndex
+    (otherBranch a).beforeIndex_valid (before_direction a) hbeforeTransfer
+  have hafterLift := PolygonalArcRetainedOpenSubsegmentSingleLift Q Q'
+    (center a) (otherBranch a).afterGate (otherBranch a).afterIndex
+    (otherBranch a).afterIndex_valid (after_direction a) hafterTransfer
+  let K : Set (EuclideanSpace ℝ (Fin 2)) :=
+    segment ℝ (otherBranch a).beforeGate (center a) ∪
+      segment ℝ (center a) (otherBranch a).afterGate
+  have hKexact : Metric.closedBall (center a) (otherRadius a) ∩ Q.carrier = K := by
+    simpa only [K] using OrdinaryCrossingLocalBranchGateCarrier Q (center a)
+      (otherRadius a) (otherBranch a)
+  have hKpre : IsPreconnected K := by
+    dsimp only [K]
+    exact (convex_segment (otherBranch a).beforeGate (center a)).isPreconnected.union
+      (center a) (right_mem_segment ℝ _ _) (left_mem_segment ℝ _ _)
+      (convex_segment (center a) (otherBranch a).afterGate).isPreconnected
+  have hKsubset : K ⊆ prefixArc.carrier ∪ suffixArc.carrier := by
+    intro z hz
+    have hzBoth : z ∈ Metric.closedBall (center a) (otherRadius a) ∩ Q.carrier := by
+      rw [hKexact]
+      exact hz
+    have hzOut : z ∉ Metric.ball p radius := by
+      intro hzBall
+      exact (Set.disjoint_left.mp (hdisjoint a)
+        (Metric.ball_subset_closedBall hzBall)) hzBoth.1
+    rw [houtsidePieces]
+    exact ⟨hzBoth.2, hzOut⟩
+  have hKpiecesEmpty :
+      K ∩ (prefixArc.carrier ∩ suffixArc.carrier) = ∅ := by
+    ext z
+    constructor
+    · intro hz
+      exact False.elim ((Set.disjoint_left.mp hpiecesDisjoint hz.2.1) hz.2.2)
+    · intro hz
+      exact hz.elim
+  have hKpiece : K ⊆ prefixArc.carrier ∨ K ⊆ suffixArc.carrier :=
+    (isPreconnected_iff_subset_of_disjoint_closed.mp hKpre)
+      prefixArc.carrier suffixArc.carrier
+      (PolygonalArcCarrierCompact prefixArc).isClosed
+      (PolygonalArcCarrierCompact suffixArc).isClosed
+      hKsubset hKpiecesEmpty
+  have hbranch' : ∃ branch' : OrdinaryCrossingLocalBranchData Q'
+      (center a) (otherRadius a),
+      branch'.beforeGate = (otherBranch a).beforeGate ∧
+        branch'.afterGate = (otherBranch a).afterGate := by
+    rcases hKpiece with hKprefix | hKsuffix
+    · have hprefixClosed : Metric.closedBall (center a) (otherRadius a) ∩
+          prefixArc.carrier =
+            Metric.closedBall (center a) (otherRadius a) ∩ Q.carrier := by
+        apply Set.Subset.antisymm
+        · rintro z ⟨hzBall, hzPrefix⟩
+          exact ⟨hzBall, hprefixSubset hzPrefix⟩
+        · intro z hz
+          refine ⟨hz.1, hKprefix ?_⟩
+          rw [← hKexact]
+          exact hz
+      have hprefixSphere : Metric.sphere (center a) (otherRadius a) ∩
+          prefixArc.carrier =
+            Metric.sphere (center a) (otherRadius a) ∩ Q.carrier := by
+        apply Set.Subset.antisymm
+        · rintro z ⟨hzSphere, hzPrefix⟩
+          exact ⟨hzSphere, hprefixSubset hzPrefix⟩
+        · intro z hz
+          refine ⟨hz.1, hKprefix ?_⟩
+          rw [← hKexact]
+          exact ⟨Metric.sphere_subset_closedBall hz.1, hz.2⟩
+      have hcutOutside : branch.beforeGate ∉
+          Metric.closedBall (center a) (otherRadius a) := by
+        intro hcutOther
+        exact (Set.disjoint_left.mp (hdisjoint a)
+          (Metric.sphere_subset_closedBall branch.beforeGate_on_sphere)) hcutOther
+      obtain ⟨branchPrefix, hbeforePrefix, hafterPrefix⟩ :=
+        OrdinaryCrossingLocalBranchDataPrefixTruncation Q prefixArc
+          branch.beforeGate (center a) (otherRadius a) branch.beforeIndex
+          branch.beforeIndex_valid processed_before_open_full hprefixVertices
+          (otherBranch a) hcutOutside hKprefix hprefixClosed hprefixSphere
+      obtain ⟨branchFinal, hbeforeFinal, hafterFinal⟩ :=
+        OrdinaryCrossingLocalBranchDataThreePiecePrefixLift
+          prefixArc bridge suffixArc Q' (center a) (otherRadius a) branchPrefix
+          hQvertices (hlocal.trans hprefixClosed.symm)
+          (hsphere.trans hprefixSphere.symm)
+      exact ⟨branchFinal, hbeforeFinal.trans hbeforePrefix,
+        hafterFinal.trans hafterPrefix⟩
+    · have hsuffixClosed : Metric.closedBall (center a) (otherRadius a) ∩
+          suffixArc.carrier =
+            Metric.closedBall (center a) (otherRadius a) ∩ Q.carrier := by
+        apply Set.Subset.antisymm
+        · rintro z ⟨hzBall, hzSuffix⟩
+          exact ⟨hzBall, hsuffixSubset hzSuffix⟩
+        · intro z hz
+          refine ⟨hz.1, hKsuffix ?_⟩
+          rw [← hKexact]
+          exact hz
+      have hsuffixSphere : Metric.sphere (center a) (otherRadius a) ∩
+          suffixArc.carrier =
+            Metric.sphere (center a) (otherRadius a) ∩ Q.carrier := by
+        apply Set.Subset.antisymm
+        · rintro z ⟨hzSphere, hzSuffix⟩
+          exact ⟨hzSphere, hsuffixSubset hzSuffix⟩
+        · intro z hz
+          refine ⟨hz.1, hKsuffix ?_⟩
+          rw [← hKexact]
+          exact ⟨Metric.sphere_subset_closedBall hz.1, hz.2⟩
+      have hcutOutside : branch.afterGate ∉
+          Metric.closedBall (center a) (otherRadius a) := by
+        intro hcutOther
+        exact (Set.disjoint_left.mp (hdisjoint a)
+          (Metric.sphere_subset_closedBall branch.afterGate_on_sphere)) hcutOther
+      obtain ⟨branchSuffix, hbeforeSuffix, hafterSuffix⟩ :=
+        OrdinaryCrossingLocalBranchDataSuffixTruncation Q suffixArc
+          branch.afterGate (center a) (otherRadius a) branch.afterIndex
+          branch.afterIndex_valid processed_after_open_full hsuffixVertices
+          (otherBranch a) hcutOutside hKsuffix hsuffixClosed hsuffixSphere
+      obtain ⟨branchFinal, hbeforeFinal, hafterFinal⟩ :=
+        OrdinaryCrossingLocalBranchDataThreePieceSuffixLift
+          prefixArc bridge suffixArc Q' (center a) (otherRadius a) branchSuffix
+          hQvertices hattach (hlocal.trans hsuffixClosed.symm)
+          (hsphere.trans hsuffixSphere.symm)
+      exact ⟨branchFinal, hbeforeFinal.trans hbeforeSuffix,
+        hafterFinal.trans hafterSuffix⟩
+  exact ⟨hlocal, hsphere, hbeforeLift, hafterLift, hbranch'⟩
