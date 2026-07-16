@@ -16,7 +16,6 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
       x ∈ closure Q ∧
      (x + t • dB) ∈ Q ∧
      x ∉ Q ∧
-     (∃ q ∈ Q, q ≠ x + t • dB) ∧
       (∃ q ∈ Q, q ≠ x + t • dB ∧
         ∃ s r : ℝ, 0 < s ∧ 0 < r ∧ r = k * s ∧ s + r < t ∧
           s + r = t / 2 ∧
@@ -277,35 +276,6 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
         have hfun := congrFun (hzZero.symm.trans hzy) 1
         simpa [y0] using hfun
       linarith
-  have hnontrivial : ∃ q ∈ Q, q ≠ x + t • dB := by
-    let K : ℝ := k + 2
-    have hK : 0 < K := by dsimp [K]; linarith
-    let s : ℝ := t / (2 * K)
-    have hs : 0 < s := div_pos ht (by positivity)
-    let z : C := ![s, (k + 1) * s]
-    refine ⟨chart z, ?_, ?_⟩
-    · refine ⟨z, ?_, rfl⟩
-      left
-      dsimp [O, z]
-      constructor
-      · simpa using hs
-      constructor
-      · have hk1 : 0 < k + 1 := by linarith
-        change 0 < (k + 1) * s
-        positivity
-      constructor
-      · nlinarith
-      · have heq : K * s = t / 2 := by
-          dsimp [s]
-          field_simp
-        dsimp [K] at heq
-        change s + (k + 1) * s < t
-        nlinarith
-    · intro heq
-      have hzEq : z = y0 := hchart_inj (heq.trans hychart.symm)
-      have hz0 := congrFun hzEq 0
-      dsimp [z, y0] at hz0
-      linarith
   have hboundary : ∃ q ∈ Q, q ≠ x + t • dB ∧
       ∃ s r : ℝ, 0 < s ∧ 0 < r ∧ r = k * s ∧ s + r < t ∧
         s + r = t / 2 ∧
@@ -382,4 +352,4 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
       right
       exact ⟨t, rfl⟩
   exact ⟨Q, hQconvex, hQcompact, hxclosure, hyQ, hxnotQ,
-    hnontrivial, hboundary, hsector, hbranch⟩
+    hboundary, hsector, hbranch⟩

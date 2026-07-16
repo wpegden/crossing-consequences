@@ -1,4 +1,4 @@
-import Tablet.PlanarNonparallelHalfOpenTerminalTriangle
+import Tablet.Preamble
 import Mathlib.Tactic
 
 set_option maxHeartbeats 1200000
@@ -9,14 +9,21 @@ noncomputable section
 -- [TABLET NODE: PlanarNonparallelTerminalCellChain]
 lemma PlanarNonparallelTerminalCellChain
     (x dA dB : EuclideanSpace ℝ (Fin 2)) (t k : ℝ)
+    (Q : Set (EuclideanSpace ℝ (Fin 2)))
+    (quadrantGate : EuclideanSpace ℝ (Fin 2)) (s r : ℝ)
     (ht : 0 < t) (hk : 0 < k)
-    (hli : LinearIndependent ℝ ![dA, dB]) :
-    ∃ Q Side Bridge : Set (EuclideanSpace ℝ (Fin 2)),
-      ∃ terminalGate sideSource quadrantGate :
-          EuclideanSpace ℝ (Fin 2),
-        Convex ℝ Q ∧ IsCompact (closure Q) ∧
-        x ∈ closure Q ∧ x ∉ Q ∧
-        (x + t • dB) ∈ Q ∧
+    (hli : LinearIndependent ℝ ![dA, dB])
+    (hs : 0 < s) (hr : 0 < r)
+    (hkr : r = k * s) (hsum_eq : s + r = t / 2)
+    (hquadrantGate : quadrantGate = x + s • dA + r • dB)
+    (hQconvex : Convex ℝ Q)
+    (hquadrantGateQ : quadrantGate ∈ Q)
+    (hyQ : (x + t • dB) ∈ Q)
+    (hQsector : Q \ ({x + t • dB} : Set _) ⊆
+      {q | ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ k * a ≤ b ∧ a + b < t ∧
+        q = x + a • dA + b • dB}) :
+    ∃ Side Bridge : Set (EuclideanSpace ℝ (Fin 2)),
+      ∃ terminalGate sideSource : EuclideanSpace ℝ (Fin 2),
         IsOpen Side ∧ Convex ℝ Side ∧ IsCompact (closure Side) ∧
         IsOpen Bridge ∧ Convex ℝ Bridge ∧ IsCompact (closure Bridge) ∧
         terminalGate ∈ closure Side ∧ terminalGate ∉ Side ∧
@@ -30,30 +37,18 @@ lemma PlanarNonparallelTerminalCellChain
         segment ℝ sideSource quadrantGate ⊆
           Bridge ∪ ({sideSource, quadrantGate} : Set _) ∧
         openSegment ℝ sideSource quadrantGate ⊆ Bridge ∧
-        quadrantGate ∈ Q ∧ quadrantGate ≠ x + t • dB ∧
         segment ℝ sideSource quadrantGate ∩ Q = ({quadrantGate} : Set _) ∧
         closure Side ∩ closure Bridge = ({sideSource} : Set _) ∧
         closure Side ∩ closure Q = ∅ ∧
         closure Bridge ∩ closure Q = ({quadrantGate} : Set _) ∧
         segment ℝ quadrantGate (x + t • dB) ⊆ Q ∧
-        Q \ ({x + t • dB} : Set _) ⊆
-          {q | ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ k * a ≤ b ∧ a + b < t ∧
-            q = x + a • dA + b • dB} ∧
-        Q ∩
-            ({q | ∃ a : ℝ, q = x + a • dA} ∪
-              {q | ∃ b : ℝ, q = x + b • dB}) =
-          ({x + t • dB} : Set _) ∧
         (∀ z ∈ closure Side, ∃ a b : ℝ,
           0 < a ∧ 0 < b ∧ a + b < t ∧ b < k * a ∧
             z = x + a • dA + b • dB) ∧
         (∀ z ∈ closure Bridge, ∃ a b : ℝ,
           0 < a ∧ 0 < b ∧ a + b < t ∧ b ≤ k * a ∧
             z = x + a • dA + b • dB) ∧
-        ∃ s r delta : ℝ,
-          0 < s ∧ 0 < r ∧ 0 < delta ∧ r = k * s ∧ s + r < t ∧
-          s + r = t / 2 ∧
-          delta = r / 100 ∧
-          quadrantGate = x + s • dA + r • dB ∧
+        ∃ delta : ℝ, 0 < delta ∧ delta = r / 100 ∧
           sideSource = x + (s + 2 * delta) • dA +
             (r - 2 * delta) • dB ∧
           terminalGate = x + (s + 4 * delta) • dA +
@@ -76,15 +71,14 @@ lemma PlanarNonparallelTerminalCellChain
   let chart : C ≃ₜ E := eL.toHomeomorph.trans (Homeomorph.addLeft x)
   have hchart_apply (z : C) : chart z = x + L z := by
     rfl
-  obtain ⟨Q, hQconvex, hQcompact, hxQ, hyQ, hxnotQ, hQnontrivial,
-      hboundary, hQsector, hQbranches⟩ :=
-    PlanarNonparallelHalfOpenTerminalTriangle x dA dB t k ht hk hli
-  rcases hboundary with
-    ⟨q, hqQ, hqne, s, r, hs, hr, hkr, hsum, hsum_eq, hq⟩
+  have hsum : s + r < t := by
+    rw [hsum_eq]
+    linarith
   let q0 : C := ![s, r]
-  have hchartq : chart q0 = q := by
+  have hchartq : chart q0 = quadrantGate := by
     rw [hchart_apply, hL_apply]
-    simpa [q0, add_assoc] using hq.symm
+    simpa [q0, add_assoc] using hquadrantGate.symm
+  subst quadrantGate
   let delta : ℝ := r / 100
   have hdelta : 0 < delta := by dsimp [delta]; positivity
   let one : C := ![1, -1]
@@ -140,8 +134,11 @@ lemma PlanarNonparallelTerminalCellChain
     change q0 1 + (4 * delta) * one 1 = r - 4 * delta
     rw [hq01, hone1]
     ring
-  have hquadrant_q : quadrantGate = q := by
-    simpa [quadrantGate, qC] using hchartq
+  have hquadrant_q : quadrantGate = chart q0 := by
+    rfl
+  have hquadrant_formula :
+      quadrantGate = x + s • dA + r • dB :=
+    hquadrant_q.trans hchartq
   have hone_norm : ‖one‖ = 1 := by
     apply le_antisymm
     · rw [pi_norm_le_iff_of_nonempty]
@@ -403,8 +400,8 @@ lemma PlanarNonparallelTerminalCellChain
       have hz' : z = quadrantGate := by simpa using hz
       subst z
       have hqGate0 : quadrantGate ∈ Q := by
-        rw [hquadrant_q]
-        exact hqQ
+        rw [hquadrant_formula]
+        exact hquadrantGateQ
       exact ⟨hqBridgeClosure, subset_closure hqGate0⟩
   have hchart_affine (a b : C) (theta : ℝ) :
       (1 - theta) • chart a + theta • chart b =
@@ -509,8 +506,8 @@ lemma PlanarNonparallelTerminalCellChain
       subst z
       constructor
       · exact right_mem_segment ℝ sideSource quadrantGate
-      · rw [hquadrant_q]
-        exact hqQ
+      · rw [hquadrant_formula]
+        exact hquadrantGateQ
   have hgate_ne_side : terminalGate ≠ sideSource := by
     intro hEq
     have hC : gateC = sideC := chart.injective hEq
@@ -524,16 +521,11 @@ lemma PlanarNonparallelTerminalCellChain
     rw [hsideC0, hqC0] at hfun
     nlinarith
   have hqGate : quadrantGate ∈ Q := by
-    rw [hquadrant_q]
-    exact hqQ
-  have hqGateNe : quadrantGate ≠ x + t • dB := by
-    rw [hquadrant_q]
-    exact hqne
+    rw [hquadrant_formula]
+    exact hquadrantGateQ
   have hQsegment :
       segment ℝ quadrantGate (x + t • dB) ⊆ Q :=
     hQconvex.segment_subset hqGate hyQ
-  have hq_repr : quadrantGate = x + s • dA + r • dB := by
-    exact hquadrant_q.trans hq
   have hside_repr :
       sideSource = x + (s + 2 * delta) • dA +
         (r - 2 * delta) • dB := by
@@ -592,14 +584,13 @@ lemma PlanarNonparallelTerminalCellChain
           mul_le_mul_of_nonneg_left (by linarith) (le_of_lt hk)
     · rw [hchart_apply, hL_apply]
       simp only [add_assoc]
-  refine ⟨Q, Side, Bridge, terminalGate, sideSource, quadrantGate,
-    hQconvex, hQcompact, hxQ, hxnotQ, hyQ,
+  rw [← hquadrant_formula]
+  refine ⟨Side, Bridge, terminalGate, sideSource,
     hSideOpen, hSideConvex, hSideCompact,
     hBridgeOpen, hBridgeConvex, hBridgeCompact, hgateSideClosure,
     hgate_notSide, hsideSideClosure, hside_notSide, hsideBridgeClosure,
     hside_notBridge, hqBridgeClosure, hq_notBridge, hgate_ne_side,
-    hside_ne_q, hGateSide, hOpenGateSide, hSideQ, hOpenSideQ, hqGate,
-    hqGateNe, hSideQInter, hsideBridgeIntersection, hSideQIntersection,
-    hBridgeQIntersection, hQsegment, hQsector, hQbranches,
-    hSideCoefficients, hBridgeCoefficients, s, r, delta, hs, hr, hdelta, hkr,
-    hsum, hsum_eq, rfl, hq_repr, hside_repr, hgate_repr⟩
+    hside_ne_q, hGateSide, hOpenGateSide, hSideQ, hOpenSideQ,
+    hSideQInter, hsideBridgeIntersection, hSideQIntersection,
+    hBridgeQIntersection, hQsegment, hSideCoefficients, hBridgeCoefficients,
+    delta, hdelta, rfl, hside_repr, hgate_repr⟩

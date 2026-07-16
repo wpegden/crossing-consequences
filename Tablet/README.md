@@ -285,7 +285,7 @@
 | PlanarEdgeBound | proof | - | closed |
 | PlanarFiniteRayCappedSideSectors | proof | Empty capped sectors beside a selected germ | closed |
 | PlanarNonparallelHalfOpenTerminalTriangle | proof | Half-open terminal triangle between two straight branches | closed |
-| PlanarNonparallelTerminalCellChain | proof | Two-cell terminal chain tangent to a half-open quadrant | closed |
+| PlanarNonparallelTerminalCellChain | proof | Two-cell extension of a chosen half-open terminal quadrant | closed |
 | PlanarNormalizedAngleRepresentation | proof | - | closed |
 | PlanarRot90 | definition | - | closed |
 | PlanarRot90AngleCoordinateDecomposition | proof | - | closed |

@@ -1,15 +1,19 @@
-\begin{helper}[Two-cell terminal chain tangent to a half-open quadrant]
-Let \(x,d_A,d_B\in\mathbb R^2\), let \(t>0\) and \(k>0\), and suppose
-that \((d_A,d_B)\) is linearly independent.  Put \(y=x+t d_B\).  There
-are sets \(Q,S,T\subseteq\mathbb R^2\) and points
-\(g,h,q\in\mathbb R^2\) with the following properties.  The set \(Q\)
-is convex, its closure is compact, and
+\begin{helper}[Two-cell extension of a chosen half-open terminal quadrant]
+Let \(x,d_A,d_B\in\mathbb R^2\), let \(t,k,s,r>0\), and suppose that
+\((d_A,d_B)\) is linearly independent.  Put \(y=x+t d_B\).  Let
+\(Q\subseteq\mathbb R^2\) and \(q\in\mathbb R^2\) satisfy
 \[
- x\in\overline Q,\qquad x\notin Q,\qquad y\in Q,\qquad
- q\in Q,\qquad q\ne y,\qquad [q,y]\subseteq Q.
+ r=ks,\qquad s+r=\frac t2,\qquad
+ q=x+s d_A+r d_B,
 \]
-The sets \(S\) and \(T\) are open and convex and have compact closures.
-Their three successive gates satisfy
+and suppose that \(Q\) is convex, that \(q,y\in Q\), and that every
+\(z\in Q\setminus\{y\}\) can be written
+\(z=x+a d_A+b d_B\), where
+\[
+ 0<a,\qquad 0<b,\qquad ka\le b,\qquad a+b<t.
+\]
+Then there are open convex sets \(S,T\subseteq\mathbb R^2\) with compact
+closures and points \(g,h\in\mathbb R^2\) such that
 \[
  \begin{aligned}
  &g,h\in\overline S, &&g,h\notin S,\\
@@ -17,158 +21,153 @@ Their three successive gates satisfy
  &g\ne h, &&h\ne q,
  \end{aligned}
 \]
-and the two links obey
+and
 \[
  [g,h]\subseteq S\cup\{g,h\},\quad (g,h)\subseteq S,
  \qquad
  [h,q]\subseteq T\cup\{h,q\},\quad (h,q)\subseteq T.
 \]
-Finally,
+Their contacts with each other and with the chosen terminal region are
+exactly
 \[
  \begin{aligned}
  [h,q]\cap Q&=\{q\},&
  \overline S\cap\overline T&=\{h\},\\
  \overline S\cap\overline Q&=\varnothing,&
- \overline T\cap\overline Q&=\{q\}.
+ \overline T\cap\overline Q&=\{q\},
  \end{aligned}
+ \qquad [q,y]\subseteq Q.
 \]
-Here \(S\) is the terminal-side cell, \(T\) is the bridge cell, and
-\(g,h,q\) are respectively the terminal gate, side source, and quadrant
-gate.
-
-The terminal region retains its full coefficient-sector description.  Every
-\(z\in Q\setminus\{y\}\) can be written
-\(z=x+a d_A+b d_B\), where
+Every \(z\in\overline S\) has coefficients \(a,b\) with
 \[
- 0<a,\qquad 0<b,\qquad ka\le b,\qquad a+b<t,
+ 0<a,\qquad 0<b,\qquad a+b<t,\qquad b<ka,
+ \qquad z=x+a d_A+b d_B,
 \]
-and, for the two complete branch lines
+and every \(z\in\overline T\) has such coefficients with \(b\le ka\)
+in place of \(b<ka\).  Finally, for
+\(\delta=r/100>0\), the two new gates are
 \[
- L_A=\{x+a d_A:a\in\mathbb R\},\qquad
- L_B=\{x+b d_B:b\in\mathbb R\},
+ h=x+(s+2\delta)d_A+(r-2\delta)d_B,
+ \qquad
+ g=x+(s+4\delta)d_A+(r-4\delta)d_B.
 \]
-one has \(Q\cap(L_A\cup L_B)=\{y\}\).
-
-The two closed cells lie quantitatively in the opposite positive coefficient
-sector.  For every \(z\in\overline S\), there are \(a,b\in\mathbb R\) such
-that
-\[
- 0<a,\qquad 0<b,\qquad a+b<t,\qquad b<ka,\qquad
- z=x+a d_A+b d_B.
-\]
-For every \(z\in\overline T\), there are \(a,b\in\mathbb R\) such that
-\[
- 0<a,\qquad 0<b,\qquad a+b<t,\qquad b\le ka,\qquad
- z=x+a d_A+b d_B.
-\]
-Moreover, the construction retains positive coefficients \(s,r,\delta\)
-with
-\[
- r=ks,\qquad s+r=\frac t2<t,\qquad \delta=r/100,
-\]
-for which
-\[
- \begin{aligned}
- q&=x+s d_A+r d_B,\\
- h&=x+(s+2\delta)d_A+(r-2\delta)d_B,\\
- g&=x+(s+4\delta)d_A+(r-4\delta)d_B.
- \end{aligned}
-\]
+Here \(S\) is the terminal-side cell, \(T\) is the bridge cell, \(g\) is
+the terminal gate, and \(h\) is the side source.
 \end{helper}
 \begin{proof}
-Use \noderef{PlanarNonparallelHalfOpenTerminalTriangle}.  Besides its
-half-open convex terminal region \(Q\), that result supplies a point
+Define the affine coordinate map
 \[
- q=x+s d_A+r d_B\in Q,\qquad
- 0<s,\quad 0<r,\quad r=ks,\quad s+r=t/2<t,\quad q\ne y.
+ \Phi(a,b)=x+a d_A+b d_B.
 \]
-It also supplies, without any loss in passing to the present construction,
-the asserted coefficient-sector description of \(Q\setminus\{y\}\) and the
-exact equality \(Q\cap(L_A\cup L_B)=\{y\}\).
-Linear independence makes
+Linear independence of \(d_A,d_B\) makes its linear part injective; since
+both its domain and codomain have dimension two, \(\Phi\) is an affine
+homeomorphism.  Put
 \[
- \Phi(a,b)=x+a d_A+b d_B
+ q_0=(s,r),\qquad \delta=\frac r{100},\qquad v=(1,-1).
 \]
-an affine homeomorphism from the coefficient plane to the original plane.
-In the coefficient plane put \(q_0=(s,r)\), \(\delta=r/100>0\), and
-\(v=(1,-1)\).  With balls taken in the coordinate supremum norm, define
+The positivity of \(r\) gives \(\delta>0\).  With balls taken in the
+coordinate supremum norm, define
 \[
  T=\Phi\bigl(B(q_0+\delta v,\delta)\bigr),\qquad
  S=\Phi\bigl(B(q_0+3\delta v,\delta)\bigr),
 \]
-and define the gates
+and set
 \[
  q=\Phi(q_0),\qquad
  h=\Phi(q_0+2\delta v),\qquad
  g=\Phi(q_0+4\delta v).
 \]
-Open norm balls are open and convex.  Their closed balls are compact in
-the finite-dimensional coefficient plane, and a homeomorphism carries
-their closures to the closures of their images.  Consequently \(S,T\)
-are open and convex and \(\overline S,\overline T\) are compact.
+The first equality is the assumed coordinate formula for \(q\).  Open norm
+balls are open and convex.  Their closed balls are compact, and the affine
+homeomorphism carries each ball and its closure to its image.  Hence \(S\)
+and \(T\) are open and convex and have compact closures.
 
-The closed coefficient ball for \(T\) has coordinate intervals
-\([s,s+2\delta]\) and \([r-2\delta,r]\), while the closed coefficient
-ball for \(S\) has intervals \([s+2\delta,s+4\delta]\) and
-\([r-4\delta,r-2\delta]\).  Thus their intersection consists exactly of
-\(q_0+2\delta v\).  Their indicated diagonal endpoints lie on the
-boundaries and not in the corresponding open balls.  Every proper convex
-combination of the endpoints lies at supremum-norm distance strictly less
-than \(\delta\) from the relevant centre.  Applying \(\Phi\) proves all
-gate membership and nonmembership assertions, both closed-link
-inclusions, both open-link inclusions, the two gate inequalities, and
-\(\overline S\cap\overline T=\{h\}\).
+The closed coordinate ball defining \(T\) has coordinate intervals
+\[
+ [s,s+2\delta]\quad\hbox{and}\quad[r-2\delta,r],
+\]
+whereas the closed coordinate ball defining \(S\) has intervals
+\[
+ [s+2\delta,s+4\delta]\quad\hbox{and}\quad
+ [r-4\delta,r-2\delta].
+\]
+Thus the two closed balls meet only at \(q_0+2\delta v\), proving
+\(\overline S\cap\overline T=\{h\}\).  The points \(q_0\) and
+\(q_0+2\delta v\) lie at distance exactly \(\delta\) from the centre of
+the first ball, and \(q_0+2\delta v\) and \(q_0+4\delta v\) lie at
+distance exactly \(\delta\) from the centre of the second.  This proves
+all four closure memberships and all four nonmemberships in the open
+cells.  The first coordinates of \(g,h,q\) are respectively
+\(s+4\delta,s+2\delta,s\); since \(\delta>0\), one has \(g\ne h\) and
+\(h\ne q\).
 
-We record the quantitative consequences of these same interval estimates.
-If \(z=\Phi(a,b)\in\overline S\), then
+Every proper convex combination of either consecutive pair of gates is at
+supremum-norm distance strictly less than \(\delta\) from the appropriate
+centre.  The endpoints themselves are on the corresponding closed ball.
+After applying \(\Phi\), this gives
+\[
+ [g,h]\subseteq S\cup\{g,h\},\quad (g,h)\subseteq S,
+ \qquad
+ [h,q]\subseteq T\cup\{h,q\},\quad (h,q)\subseteq T.
+\]
+
+We next extract all quantitative bounds furnished by the same coordinate
+intervals.  If \(z=\Phi(a,b)\in\overline S\), then
 \[
  s+2\delta\le a\le s+4\delta,
  \qquad r-4\delta\le b\le r-2\delta.
 \]
-Thus \(a>0\).  Also
+Hence \(a>0\), while
 \(b\ge r-4\delta=96r/100>0\).  Since
 \(2\delta=r/50<s+r=t/2\),
 \[
  a+b\le s+r+2\delta<t.
 \]
-Finally, using \(r=ks\) and \(k,\delta>0\),
+Moreover, using \(r=ks\) and \(k,\delta>0\),
 \[
- b\le r-2\delta
-   <r+2k\delta=k(s+2\delta)\le ka.
+ b\le r-2\delta<r+2k\delta=k(s+2\delta)\le ka.
 \]
-This gives all the asserted coefficients for points of \(\overline S\).
-If \(z=\Phi(a,b)\in\overline T\), the corresponding bounds are
+This proves the asserted coefficient description of \(\overline S\).
+If \(z=\Phi(a,b)\in\overline T\), then instead
 \[
  s\le a\le s+2\delta,
  \qquad r-2\delta\le b\le r.
 \]
-They give \(a>0\),
-\(b\ge r-2\delta=98r/100>0\), and again
-\(a+b\le s+r+2\delta<t\).  Moreover
+Thus \(a>0\), \(b\ge98r/100>0\), and again
+\(a+b\le s+r+2\delta<t\).  Finally,
 \[
- b\le r=ks\le ka.
+ b\le r=ks\le ka,
 \]
-Because \(\Phi(a,b)=x+a d_A+b d_B\), these are precisely the two claimed
-closed-cell coefficient representations.  In particular, strict positivity
-makes both closed cells disjoint from both complete branch lines, and the
-strict angular inequality separates \(\overline S\) from the boundary
-\(b=ka\).
+which proves the required coefficient description of \(\overline T\).
 
-It remains to compare the cells with \(Q\).  The terminal-triangle
-construction places \(Q\) in the coefficient half-space \(ka\leq b\);
-since that half-space is closed, it also contains \(\overline Q\).  Every
-point of the closed coefficient ball for \(S\) has first coordinate at
-least \(s+2\delta\) and second coordinate at most
-\(r-2\delta=ks-2\delta\).  Since \(k,\delta>0\), such a point satisfies
-\(b<ka\).  Hence \(\overline S\cap\overline Q=\varnothing\).
-Every point of the closed coefficient ball for \(T\) has first coordinate
-at least \(s\) and second coordinate at most \(r=ks\).  If it also
-satisfies \(ka\leq b\), then
-\(ks\leq ka\leq b\leq ks\); positivity of \(k\) forces both coordinate
-inequalities to be equalities.  Therefore its only possible point in
-\(\overline Q\) is \(q_0\), and \(q\in Q\) shows that
-\(\overline T\cap\overline Q=\{q\}\).  Since \([h,q]\) lies in
-\(\overline T\), this also gives \([h,q]\cap Q=\{q\}\).  Finally,
-\(q,y\in Q\), so convexity of \(Q\) gives \([q,y]\subseteq Q\),
-completing every asserted property.
+It remains to identify the contacts with \(Q\).  Let
+\[
+ H=\{\Phi(a,b):ka\le b\}.
+\]
+This is a closed affine half-space: equivalently, its inverse image under
+the affine homeomorphism \(\Phi\) is the closed coefficient half-space
+\(ka\le b\).  We claim that \(Q\subseteq H\).  The point
+\(y=\Phi(0,t)\) belongs to \(H\) because \(t>0\).  Every other point of
+\(Q\) belongs to \(H\) by the assumed coefficient-sector containment.
+Since \(H\) is closed, it follows that \(\overline Q\subseteq H\).
+
+Every point of \(\overline S\) satisfies \(b<ka\), so
+\(\overline S\cap\overline Q=\varnothing\).  For a point of
+\(\overline T\cap\overline Q\), the interval bounds and membership in
+\(H\) give
+\[
+ s\le a,\qquad b\le r=ks,\qquad ka\le b.
+\]
+Thus \(ks\le ka\le b\le ks\).  Because \(k>0\), equality holds
+throughout, so \(a=s\) and \(b=r\).  The intersection is therefore at
+most \(\{q\}\); conversely \(q\in Q\) by hypothesis and is on the closed
+bridge ball, so
+\(\overline T\cap\overline Q=\{q\}\).  Since
+\([h,q]\subseteq\overline T\), this equality and \(q\in Q\) yield
+\([h,q]\cap Q=\{q\}\).  Finally \(q,y\in Q\), and convexity of \(Q\)
+gives \([q,y]\subseteq Q\).
+
+The definitions of \(h\) and \(g\), together with
+\(\delta=r/100>0\), are exactly the two displayed gate formulas, so every
+claimed property has now been established.
 \end{proof}

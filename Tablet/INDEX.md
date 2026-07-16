@@ -283,7 +283,7 @@
 | PlanarEdgeBound | lemma | proof | closed | - | - | ConnectedPlanarEdgeBound, InducedSubdrawingBridge, OrdinaryPolygonalDrawing, SimpleGraphComponentEdgeSumBound |
 | PlanarFiniteRayCappedSideSectors | helper | proof | closed | - | Empty capped sectors beside a selected germ | PlanarRot90ConeAvoidsFiniteRays, PlanarRot90Decomposition, PolygonalArcEndpointDiskCappedTaperChartTransport |
 | PlanarNonparallelHalfOpenTerminalTriangle | helper | proof | closed | - | Half-open terminal triangle between two straight branches | Preamble |
-| PlanarNonparallelTerminalCellChain | helper | proof | closed | - | Two-cell terminal chain tangent to a half-open quadrant | PlanarNonparallelHalfOpenTerminalTriangle |
+| PlanarNonparallelTerminalCellChain | helper | proof | closed | - | Two-cell extension of a chosen half-open terminal quadrant | Preamble |
 | PlanarNormalizedAngleRepresentation | helper | proof | closed | - | - | Preamble |
 | PlanarRot90 | definition | definition | closed | - | - | Preamble |
 | PlanarRot90AngleCoordinateDecomposition | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness |
