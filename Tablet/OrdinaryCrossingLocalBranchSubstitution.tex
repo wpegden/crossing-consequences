@@ -1,0 +1,156 @@
+\begin{lemma}[Aligned substitution in one ordinary crossing disk]
+Let \(Q\) be an oriented simple polygonal arc, let \(p\) and \(r\) be the
+center and radius of ordinary local branch data for \(Q\), and suppose that
+the two endpoints of \(Q\) lie outside the closed disk
+\(\overline B(p,r)\).  Let \(L\) be a simple polygonal filling arc from the
+stored before-gate to the stored after-gate, with carrier in
+\(\overline B(p,r)\) and relative interior in \(B(p,r)\).  Then there is a
+simple polygonal arc \(Q'\), with the same source and target as \(Q\), such
+that
+\[
+ |Q'|=(|Q|\setminus B(p,r))\cup |L|.
+\]
+Consequently \(Q'\) agrees exactly with \(Q\) outside \(B(p,r)\), and its
+carrier inside \(B(p,r)\) agrees exactly with that of \(L\).  The relative
+interior of \(L\) is contained in the relative interior of \(Q'\).
+
+Moreover, every point on every open elementary segment of \(L\) lies on an
+open elementary segment of \(Q'\) whose direction is the old direction
+multiplied by a nonzero real scalar.  The same holds for every point on every
+open elementary segment of \(Q\) that lies outside the closed disk.
+\end{lemma}
+\begin{proof}
+Write \(g_-\) and \(g_+\) for the stored before- and after-gates.  The
+local branch record \noderef{OrdinaryCrossingLocalBranchData} has two
+possible forms.  Either the center \(p\) is in the open elementary segment
+with the stored before-index and the after-index is the same index, or \(p\)
+is the next listed vertex and the after-index is that next index.  In both
+cases, elementary affine-parameter calculations show that \(g_-\) is in the
+open full elementary segment at the before-index and \(g_+\) is in the open
+full elementary segment at the after-index.  In particular, both gates are
+relative-interior points of \(Q\): they are carrier points, and neither can
+be an endpoint because each is in the closed disk whereas both endpoints of
+\(Q\) are outside it.  We use throughout the carrier, endpoint,
+relative-interior, and elementary-segment intersection laws in
+\noderef{PolygonalArc}.
+
+Since \(r>0\), the center \(p\) is in \(B(p,r)\).  The center-case also puts
+\(p\) in \(|Q|\), and the endpoint hypothesis puts it in the relative
+interior of \(Q\).  Apply
+\noderef{PolygonalArcFirstBallCutDataExists}.  Its first gate belongs both
+to the sphere and to \(|Q|\), so the local identity
+\[
+  |Q|\cap \partial B(p,r)={g_-,g_+}
+\]
+from \noderef{OrdinaryCrossingLocalBranchData} says that this gate is
+one of \(g_-\) and \(g_+\).  It cannot be \(g_+\).  Indeed, a point in the
+open part of one elementary segment of a simple polygonal arc belongs to no
+other elementary segment except that same segment.  Thus, if the first gate
+were \(g_+\), the cut index would be the after-index.  In the same-index
+case the order \(g_-<p<g_+\) along that segment puts \(p\) in the cut prefix;
+in the listed-center case the entire preceding segment, and hence its
+endpoint \(p\), is in the prefix.  Both conclusions contradict the fact
+that the first-cut prefix avoids \(B(p,r)\).  Hence the first gate is
+oriented correctly:
+\[
+  q_-=g_-.
+\]
+The same elementary-segment uniqueness shows that its cut index is the
+before-index.  Because \(g_-\) is an open, rather than terminal, point of
+that elementary segment, the retained suffix has vertex list consisting of
+\(g_-\) followed by the old vertices beginning at the vertex after the
+before-index.
+
+In that suffix, \(g_+\) is an open point of its first elementary segment in
+the same-index case and of its second elementary segment in the
+listed-center case.  Apply
+\noderef{PolygonalArcInteriorPointCutDataExists} there and cut at \(g_+\).
+Call the resulting prefix \(M\) and suffix \(S\).  Segment-index uniqueness
+again identifies the second cut index with the just described index, so its
+orientation is
+\[
+  q_+=g_+.
+\]
+
+We next record the geometric facts needed for splicing.  The carrier of
+\(M\) is contained in \(\overline B(p,r)\).  In the same-index case it
+is the segment from \(g_-\) to \(g_+\); in the listed-center case it is the
+union of the segment from \(g_-\) to \(p\) and the segment from \(p\) to
+\(g_+\).  All endpoints of these segments are in the closed disk, which is
+convex.  Conversely, every point of \(|Q|\) in the open disk belongs to
+the first-cut suffix and cannot belong to \(S\), as we now prove, so it lies
+in the relative interior of \(M\).
+
+For that claim about \(S\), the first segment of \(S\) starts at \(g_+\)
+and runs farther along the ray from \(p\) through \(g_+\).  The distance to
+\(p\) along that segment is therefore at least \(r\).  If a later retained
+old segment had a point in \(B(p,r)\), the exact closed-disk carrier identity
+in \noderef{OrdinaryCrossingLocalBranchData} would put that point on one
+of the one or two stored local branch segments.  The elementary segments of
+a simple polygonal arc are disjoint when nonadjacent and meet only at their
+shared listed vertex when adjacent.  Thus the alleged point would have to be
+the outgoing endpoint already shown to lie on or beyond the sphere, again a
+contradiction.  Hence both the first-cut prefix and \(S\) are disjoint from
+\(B(p,r)\).
+
+The exit gate \(g_+\) is in the closure of
+\(|Q|\cap B(p,r)\): the open segment from \(p\) to \(g_+\) lies
+in the open disk by strict convexity, lies on the stored outgoing elementary
+segment, and has \(g_+\) in its closure.  The first-cut theorem gives the
+corresponding closure fact for \(g_-\).  The two consecutive point cuts give
+\[
+  |Q|=|P|\cup|M|\cup|S|,\qquad
+  |P|\cap|M|={g_-},\qquad
+  |M|\cap|S|={g_+},
+\]
+where \(P\) is the first prefix.  Moreover \(P\) and \(S\) are disjoint:
+an intersection point would first have to equal \(g_-\), by the first cut,
+and then \(g_+\), by the second cut, contrary to the distinctness of the
+stored gates.  These facts, the preceding disk facts, and the endpoint
+equalities form exactly the ordered ball-cut decomposition of
+\noderef{PolygonalArcOrderedBallCutData}.
+
+The point-cut segment-transfer statements also give all required retained
+segment transfers for this decomposition.  For \(P\) this is the transfer
+from the first cut.  For \(S\), first transfer from \(Q\) to the first
+suffix and then through the second cut.  A point outside the closed disk is
+neither gate, so both transfers apply; multiplying their two nonzero scale
+factors gives a nonzero scale factor from the old elementary segment to the
+elementary segment of \(S\).
+
+It remains to verify that the inserted filling attaches cleanly.  A point
+of \(|L|\) other than its two endpoints is in the relative interior of
+\(L\), hence in \(B(p,r)\).  It therefore cannot lie in \(P\) or \(S\).
+At the endpoints, \(g_-\) belongs to \(P\), \(g_+\) belongs to \(S\), and
+the disjointness of \(P\) and \(S\) excludes the opposite incidences.
+Consequently
+\[
+  |P|\cap|L|={g_-},\qquad
+  |L|\cap|S|={g_+}.
+\]
+Apply \noderef{PolygonalArcOrderedThreePieceSplice} to \(P,L,S\).  It
+produces a simple polygonal arc \(Q'\) with the old source and target,
+carrier \(|P|\cup|L|\cup|S|\), containing the
+relative interior of \(L\), and with the asserted nonzero-scalar transfers
+from both \(L\) and every retained old open segment.
+
+Finally, the preceding disk analysis strengthens that carrier union to the
+claimed exact formula.  Namely,
+\[
+  |Q|\setminus B(p,r)=|P|\cup|S|.
+\]
+For the nontrivial inclusion, any point of \(M\) outside the open disk is
+on the sphere; the sphere-carrier identity makes it \(g_-\) or \(g_+\),
+which belongs to \(P\) or \(S\), respectively.  Conversely \(P\) and \(S\)
+are old carrier pieces disjoint from the open disk.  Also, a point of
+\(|L|\) outside the open disk must be an endpoint, because the relative
+interior of \(L\) is inside; both endpoints are old gate points.  Therefore
+\[
+  |Q'|=(|Q|\setminus B(p,r))\cup|L|.
+\]
+Taking the difference from, and the intersection with, \(B(p,r)\) gives
+the two exact agreement identities in the statement.  The splice transfer
+for an old open-segment point outside the closed disk applies because the
+displayed formula places that point in \(|Q'|\), completing every claimed
+property.
+\end{proof}

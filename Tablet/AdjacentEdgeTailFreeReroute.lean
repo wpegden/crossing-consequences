@@ -6,6 +6,7 @@ import Tablet.PolygonalArcFiniteInteriorFirstPoint
 import Tablet.PolygonalArcCollar
 import Tablet.OrdinaryLabeledCrossingDiskFamilyExists
 import Tablet.OrdinaryLabeledCrossingDiskFillingFamilyExists
+import Tablet.OrdinaryCrossingLocalBranchSubstitution
 
 open Classical
 noncomputable section
