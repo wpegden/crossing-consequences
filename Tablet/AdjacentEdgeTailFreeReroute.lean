@@ -19,6 +19,7 @@ import Tablet.OrdinaryAdjacentEdgesFavorableTailFreeTerminalRefinement
 import Tablet.OrdinaryAdjacentEdgesProtectedTrimmedPresentation
 import Tablet.OrdinaryAdjacentEdgesConcreteCollarGeometry
 import Tablet.PlaneDrawingSelectedEdgeSourceCappedSectors
+import Tablet.PlanarNonparallelHalfOpenTerminalTriangle
 
 open Classical
 noncomputable section

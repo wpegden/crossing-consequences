@@ -1,0 +1,95 @@
+\begin{helper}[Half-open terminal triangle between two straight branches]
+Let \(x,d_A,d_B\in\mathbb R^2\), let \(t>0\), let \(k\geq0\), and suppose
+that \((d_A,d_B)\) is a linearly independent ordered pair.  Put
+\(y=x+t d_B\).  There is a set \(Q\subseteq\mathbb R^2\) such that
+\[
+ \operatorname{Convex}(Q),\qquad
+ \overline Q\text{ is compact},\qquad
+ x\in\overline Q,\qquad y\in Q,\qquad x\notin Q,
+\]
+and \(Q\) contains a point different from \(y\).  Every point of
+\(Q\setminus\{y\}\) has an expression \(x+s d_A+r d_B\) satisfying
+\[
+ 0<s,\qquad ks<r,\qquad s+r<t.
+\]
+Moreover, if
+\[
+ L_A=\{x+s d_A:s\in\mathbb R\},\qquad
+ L_B=\{x+r d_B:r\in\mathbb R\},
+\]
+then
+\[
+ Q\cap(L_A\cup L_B)=\{y\}.
+\]
+\end{helper}
+\begin{proof}
+Write
+\[
+ \Phi(s,r)=x+s d_A+r d_B.
+\]
+Linear independence makes \(\Phi\) injective: equality of two values of
+\(\Phi\) gives a linear relation between \(d_A\) and \(d_B\), so both
+coefficient differences vanish.  Define
+\[
+ T^\circ=\{(s,r):0<s,\ 0<r,\ ks<r,\ s+r<t\},\qquad
+ T=T^\circ\cup\{(0,t)\},
+\]
+and take \(Q=\Phi(T)\).
+
+We first check convexity at the exceptional vertex.  A convex combination
+of two points of \(T^\circ\) again has positive coordinates, satisfies
+\(ks<r\), and has coordinate sum strictly less than \(t\).  For a convex
+combination of \(z\in T^\circ\) and \((0,t)\), if the coefficient of \(z\)
+is zero the result is \((0,t)\).  If it is positive, the first and second
+coordinates are positive.  Multiplying the strict inequality for \(z\) by
+that positive coefficient, and using \(k\geq0\) on the zero first
+coordinate of \((0,t)\), gives the required strict angular inequality.
+The coordinate sum is strictly below the same convex combination of
+\(t\) and \(t\), namely \(t\).  The reversed case is identical, and a
+combination of \((0,t)\) with itself is that same point.  Thus \(T\) is
+convex.  Since \(\Phi\) is affine, \(Q\) is convex.
+
+The set \(Q\) is bounded.  For \((s,r)\in T^\circ\), positivity and
+\(s+r<t\) imply \(s<t\) and \(r<t\), so
+\[
+ \|\Phi(s,r)-x\|
+ \le s\|d_A\|+r\|d_B\|
+ \le t(\|d_A\|+\|d_B\|).
+\]
+The same bound holds at \((0,t)\).  Thus \(\overline Q\) is closed and
+bounded, hence compact in the Euclidean plane.
+
+To see that \(x\in\overline Q\), let \(\varepsilon>0\), put
+\[
+ K=k+2,\qquad M=\|d_A\|+(k+1)\|d_B\|+1,
+\]
+and choose
+\[
+ 0<\delta\le
+ \min\left\{\frac {t}{2K},\frac{\varepsilon}{2M}\right\}.
+\]
+The coefficient pair \((\delta,(k+1)\delta)\) belongs to \(T^\circ\):
+the angular inequality is strict because \(\delta>0\), and its coordinate
+sum is at most \(t/2<t\).  Moreover,
+\[
+ \|\Phi(\delta,(k+1)\delta)-x\|
+ \le\delta(\|d_A\|+(k+1)\|d_B\|)
+ <\delta M\le\varepsilon/2<\varepsilon.
+\]
+Hence points of \(Q\) approach \(x\).  By construction
+\(\Phi(0,t)=y\), so \(y\in Q\).  Injectivity shows that \(x\) is not the
+image of a point of \(T^\circ\) or of \((0,t)\), since those coefficient
+pairs are nonzero.  Thus \(x\notin Q\).  If
+\(s=t/(2(k+2))\), then \((s,(k+1)s)\in T^\circ\), and injectivity
+distinguishes its image from \(y\); this proves nontriviality.
+
+The definition of \(T^\circ\) immediately supplies the asserted
+coefficient inequalities for every point other than \(y\).  Finally, a
+point of \(\Phi(T^\circ)\) has a unique coefficient pair with both
+coordinates strictly positive.  It therefore lies neither on
+\(L_A=\Phi(\mathbb R\times\{0\})\) nor on
+\(L_B=\Phi(\{0\}\times\mathbb R)\).  The added point
+\(\Phi(0,t)=y\) lies on \(L_B\) and is the only remaining point of \(Q\).
+Consequently \(Q\cap(L_A\cup L_B)=\{y\}\).
+\end{proof}
+

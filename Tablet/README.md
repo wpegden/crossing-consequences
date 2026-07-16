@@ -284,6 +284,7 @@
 | PlanarClockwiseTwoRayEndpointConesInSector | proof | - | closed |
 | PlanarEdgeBound | proof | - | closed |
 | PlanarFiniteRayCappedSideSectors | proof | Empty capped sectors beside a selected germ | closed |
+| PlanarNonparallelHalfOpenTerminalTriangle | proof | Half-open terminal triangle between two straight branches | closed |
 | PlanarNormalizedAngleRepresentation | proof | - | closed |
 | PlanarRot90 | definition | - | closed |
 | PlanarRot90AngleCoordinateDecomposition | proof | - | closed |
@@ -602,4 +603,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 584/597 closed
+**Summary:** 585/598 closed
