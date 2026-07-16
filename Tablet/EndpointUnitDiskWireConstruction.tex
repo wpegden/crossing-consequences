@@ -7,7 +7,9 @@ Then there are polygonal arcs \(\Gamma_i\), in the sense of
 nondegenerate polygonal subarc between distinct branches, no triple
 relative-interior point, transverse pairwise relative-interior intersections,
 and at most one relative-interior intersection for each pair of distinct
-branches.
+branches.  At every common relative-interior point of two distinct branches
+there is an \(\noderef{OrdinaryCleanLocalCrossing}\) datum for the whole
+family \((\Gamma_i)_{i\in I}\).
 \end{lemma}
 \begin{proof}
 Start with the straight chords \(C_i=[a_i,b_i]\).  By
@@ -89,6 +91,11 @@ unit circle are the original endpoints \(a_i,b_i\), because chord interiors
 and all replacement disks lie in \(B(0,1)\).  Therefore
 \(\Gamma_i^\circ\subset B(0,1)\).  The previous paragraphs prove the
 remaining pairwise and triple-intersection conclusions for the family
-\((\Gamma_i)_{i\in I}\).
+\((\Gamma_i)_{i\in I}\).  More precisely,
+\(\noderef{EndpointUnitDiskLocalReplacement}\) supplies the clean datum at
+every meeting inside a replacement disk, and
+\(\noderef{EndpointUnitDiskAssemblyFromLocalReplacements}\) both retains that
+datum through the splice and constructs it at every unchanged outside-chord
+meeting.  Hence every meeting of the final family has the asserted
+\(\noderef{OrdinaryCleanLocalCrossing}\) certificate.
 \end{proof}
-

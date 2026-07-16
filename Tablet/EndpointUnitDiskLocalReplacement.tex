@@ -15,7 +15,10 @@ the arc \(\Xi_i\) has source \(u_i\), target \(v_i\), carrier in
 indices in \(K_z\), the arcs \(\Xi_i\) share no nondegenerate polygonal
 segment, have no triple relative-interior point, every pairwise
 relative-interior intersection is transverse, and each pair has at most one
-relative-interior intersection.
+relative-interior intersection.  Moreover, every common relative-interior
+point \(p\) of two distinct arcs carries an
+\(\noderef{OrdinaryCleanLocalCrossing}\) datum for the whole family
+\((\Xi_i)_{i\in K_z}\).
 \end{helper}
 \begin{proof}
 For each \(i\in K_z\), the point \(z\) lies in the open segment
@@ -136,4 +139,24 @@ segments, relative interiors, incidences, nondegenerate overlaps, and the
 non-scalar-multiple transversality condition, since the linear part is
 invertible.  Transporting the constructed arcs back to the original disk gives
 the required family \(\Xi_i\).
+
+It remains to record the stronger local certificate at a meeting \(p\) of
+two distinct final wires.  By
+\(\noderef{EndpointRectangularWireCrossingsOpen}\), the corresponding
+rectangular-wire meeting lies in open elementary segments of both wires.
+The segment-lift statement
+\(\noderef{EndpointUnitDiskLocalSpliceCrossingsOpen}\) transports these
+open memberships through the two chord connectors and through any reversal
+of the middle wire.  Thus \(p\) lies in open elementary segments of
+\(\Xi_i\) and \(\Xi_j\); in particular it is not a listed vertex of either
+arc.  The transversality just proved supplies nonparallel directions for
+these segments.  The at-most-one conclusion supplies pairwise uniqueness,
+and the no-triple conclusion says that no third member of the family contains
+\(p\) in its relative interior.  If a closed elementary segment witness uses
+a different index, \(\noderef{PolygonalArcOpenSegmentIndexUnique}\) identifies
+it with the open-segment index.  Therefore
+\(\noderef{OrdinaryCleanLocalCrossingOfOpenSegments}\) gives a positive
+radius on which the carrier of the whole finite family is exactly the union
+of those two selected straight segments.  These fields are precisely the
+required \(\noderef{OrdinaryCleanLocalCrossing}\) datum.
 \end{proof}

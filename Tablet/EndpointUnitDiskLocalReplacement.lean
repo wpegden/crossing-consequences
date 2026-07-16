@@ -7,11 +7,15 @@ import Tablet.EndpointUnitDiskLocalSpliceNoShared
 import Tablet.EndpointUnitDiskLocalSpliceNoTripleUnique
 import Tablet.EndpointUnitDiskLocalSpliceTransverse
 import Tablet.EndpointUnitDiskLocalTransportWireFamily
+import Tablet.EndpointRectangularWireCrossingsOpen
+import Tablet.EndpointUnitDiskLocalSpliceCrossingsOpen
+import Tablet.OrdinaryCleanLocalCrossingOfOpenSegments
+import Tablet.PolygonalArcOpenSegmentIndexUnique
 
 open Classical
 noncomputable section
 
-set_option maxHeartbeats 5000000
+set_option maxHeartbeats 10000000
 
 -- [TABLET NODE: EndpointUnitDiskLocalReplacement]
 lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
@@ -72,7 +76,12 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
                         p ∈ (Ξ j).relativeInterior →
                           q ∈ (Ξ i).relativeInterior →
                             q ∈ (Ξ j).relativeInterior →
-                              p = q) := by
+                              p = q) ∧
+                  (∀ ⦃i j : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                    i ≠ j →
+                      p ∈ (Ξ i).relativeInterior →
+                        p ∈ (Ξ j).relativeInterior →
+                          Nonempty (OrdinaryCleanLocalCrossing Ξ i j p)) := by
 -- BODY
   let κ := {i : ι // z ∈ openSegment ℝ (a i) (b i)}
   change
@@ -123,7 +132,12 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
                         p ∈ (Ξ j).relativeInterior →
                           q ∈ (Ξ i).relativeInterior →
                             q ∈ (Ξ j).relativeInterior →
-                              p = q)
+                              p = q) ∧
+                  (∀ ⦃i j : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                    i ≠ j →
+                      p ∈ (Ξ i).relativeInterior →
+                        p ∈ (Ξ j).relativeInterior →
+                          Nonempty (OrdinaryCleanLocalCrossing Ξ i j p))
   have hendpoint_ne : ∀ i, a i ≠ b i := by
     intro i h
     have hsum : (Sum.inl i : ι ⊕ ι) = Sum.inr i := by
@@ -433,7 +447,7 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
       intro i
       exact StraightSegmentPolygonalArc (u i) (v i) (huv_ne i)
     choose Ξ hΞ using hstraight
-    refine ⟨Ξ, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨Ξ, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · exact huv_boundary
     · intro i
       rcases hΞ i with ⟨hsource, htarget, hcarrier, hinterior⟩
@@ -456,6 +470,8 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
     · intro i j p hij _ _
       exact (hij (Subsingleton.elim i j)).elim
     · intro i j p q hij _ _ _ _
+      exact (hij (Subsingleton.elim i j)).elim
+    · intro i j p hij _ _
       exact (hij (Subsingleton.elim i j)).elim
   ·
     -- Non-small families require the paper's geometric rectangle: choose a
@@ -843,6 +859,16 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
       hΓ_noTriple, hΓ_transverse, hΓ_unique⟩ :=
         EndpointRectangularWireReplacement ε H L R hε hH hLx hRx hLy hRy
           hLinj hRinj horder
+    have hΓ_open :
+        ∀ ⦃i j : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+          i ≠ j →
+            p ∈ (Γ i).relativeInterior →
+              p ∈ (Γ j).relativeInterior →
+                p ∈ openSegment ℝ (M i) (R i) ∧
+                  p ∈ openSegment ℝ (M j) (R j) := by
+      exact EndpointRectangularWireCrossingsOpen ε L M R Γ hε hLx hRx
+        hLinj hM_inj (fun i => (hM_coord i).1) hM_order
+        (fun i => (hΓ_basic i).1) (fun i => (hΓ_basic i).2.2.1)
     have hM_rect :
         ∀ i : κ,
           M i ∈
@@ -891,6 +917,30 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
           hframe_closedBall hframe_ball hframe_segment hframe_openSegment
           hframe_reflect hΓ_basic_ball hΓ_noShared hΓ_noTriple hΓ_transverse
           hΓ_unique
+    have hΩ_open :
+        ∀ ⦃i j : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+          i ≠ j →
+            p ∈ (Ω i).relativeInterior →
+              p ∈ (Ω j).relativeInterior →
+                p ∈ openSegment ℝ (toWorld (M i)) (toWorld (R i)) ∧
+                  p ∈ openSegment ℝ (toWorld (M j)) (toWorld (R j)) := by
+      intro i j p hij hpi hpj
+      rw [(hΩ_transported i).2.2.2.2.1] at hpi
+      rw [(hΩ_transported j).2.2.2.2.1] at hpj
+      rcases hpi with ⟨pi, hpi, rfl⟩
+      rcases hpj with ⟨pj, hpj, hpj_eq⟩
+      have hpij : pj = pi := htoWorld_inj hpj_eq
+      subst pj
+      have hopen := hΓ_open hij hpi hpj
+      constructor
+      · have himage :
+            toWorld pi ∈ toWorld '' openSegment ℝ (M i) (R i) :=
+          ⟨pi, hopen.1, rfl⟩
+        rwa [hframe_openSegment] at himage
+      · have himage :
+            toWorld pi ∈ toWorld '' openSegment ℝ (M j) (R j) :=
+          ⟨pi, hopen.2, rfl⟩
+        rwa [hframe_openSegment] at himage
     have hΩ_vertices :
         ∀ i : κ,
           (Ω i).vertices = [toWorld (L i), toWorld (M i), toWorld (R i)] := by
@@ -1768,6 +1818,28 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
           (fun i : κ => (hΩ_transported i).2.2.1)
           hsep_LL hsep_LR hsep_RR hsep_L_LM hsep_L_MR hsep_R_LM hsep_R_MR
           hΩ_transverse
+    have hΞopen :
+        ∀ ⦃i j : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+          i ≠ j →
+            p ∈ (Ξ i).relativeInterior →
+              p ∈ (Ξ j).relativeInterior →
+                ∃ mi mj : ℕ,
+                  ∃ (hmi : mi + 1 < (Ξ i).vertices.length)
+                    (hmj : mj + 1 < (Ξ j).vertices.length),
+                    p ∈ openSegment ℝ (Ξ i).vertices[mi] (Ξ i).vertices[mi + 1] ∧
+                      p ∈ openSegment ℝ (Ξ j).vertices[mj]
+                        (Ξ j).vertices[mj + 1] := by
+      exact EndpointUnitDiskLocalSpliceCrossingsOpen
+        (fun i : κ => toWorld (point (-(α i)) (-(m i * α i))))
+        (fun i : κ => toWorld (L i))
+        (fun i : κ => toWorld (M i))
+        (fun i : κ => toWorld (R i))
+        (fun i : κ => toWorld (point (β i) (m i * β i)))
+        u v Ω Ξ hΞ_orient hΩ_vertices
+        (fun i : κ => (hΩ_transported i).2.1)
+        (fun i : κ => (hΩ_transported i).2.2.1)
+        hsep_LL hsep_LR hsep_RR hsep_L_LM hsep_L_MR hsep_R_LM hsep_R_MR
+        hΩ_open
     have hΞunique :
         ∀ ⦃i j : κ⦄ ⦃p q : EuclideanSpace ℝ (Fin 2)⦄,
           i ≠ j →
@@ -1777,4 +1849,44 @@ lemma EndpointUnitDiskLocalReplacement {ι : Type*} [Fintype ι]
                   q ∈ (Ξ j).relativeInterior →
                     p = q := by
       exact hΞ_noTriple_unique.2
-    exact ⟨Ξ, huv_boundary, hΞbasic, hΞnoShared, hΞnoTriple, hΞtransverse, hΞunique⟩
+    have hΞclean :
+        ∀ ⦃i j : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+          i ≠ j →
+            p ∈ (Ξ i).relativeInterior →
+              p ∈ (Ξ j).relativeInterior →
+                Nonempty (OrdinaryCleanLocalCrossing Ξ i j p) := by
+      intro i j p hij hpi hpj
+      rcases hΞopen hij hpi hpj with ⟨mi, mj, hmi, hmj, hpmi, hpmj⟩
+      rcases hΞtransverse hij hpi hpj with
+        ⟨mi', mj', hmi', hmj', hpmi', hpmj', hnonparallel⟩
+      have hmi_eq : mi = mi' :=
+        PolygonalArcOpenSegmentIndexUnique (Ξ i) p mi mi' hmi hmi' hpmi hpmi'
+      have hmj_eq : mj = mj' :=
+        PolygonalArcOpenSegmentIndexUnique (Ξ j) p mj mj' hmj hmj' hpmj hpmj'
+      subst mi'
+      subst mj'
+      have hendpoint_free :
+          ∀ k : κ, p ≠ (Ξ k).source ∧ p ≠ (Ξ k).target := by
+        intro k
+        have hpball : p ∈ Metric.ball z r := (hΞbasic i).2.2.2 hpi
+        have hpdist : dist p z < r := by
+          simpa [Metric.mem_ball] using hpball
+        constructor
+        · intro hpsource
+          have hdist : dist p z = r := by
+            rw [hpsource, (hΞbasic k).1]
+            simpa [Metric.mem_sphere] using huv_u_sphere k
+          linarith
+        · intro hptarget
+          have hdist : dist p z = r := by
+            rw [hptarget, (hΞbasic k).2.1]
+            simpa [Metric.mem_sphere] using huv_v_sphere k
+          linarith
+      obtain ⟨C, _hfirst, _hsecond⟩ :=
+        OrdinaryCleanLocalCrossingOfOpenSegments Ξ i j p hij hpi hpj
+          hΞnoTriple hendpoint_free
+          (fun q hqi hqj => hΞunique hij hqi hqj hpi hpj)
+          mi mj hmi hmj hpmi hpmj hnonparallel
+      exact ⟨C⟩
+    exact ⟨Ξ, huv_boundary, hΞbasic, hΞnoShared, hΞnoTriple, hΞtransverse,
+      hΞunique, hΞclean⟩

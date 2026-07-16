@@ -1,0 +1,31 @@
+\begin{lemma}[Rectangular wire crossings occur on open right-hand segments]
+Let \(L_i,M_i,R_i\) be planar points with respective first coordinates
+\(-\epsilon,0,\epsilon\), where \(\epsilon>0\).  Suppose that the \(L_i\)'s
+and the \(M_i\)'s are injectively labelled and have the same strict vertical
+order.  Let \(\Gamma_i\) be the polygonal arc with vertex list
+\([L_i,M_i,R_i]\) and target \(R_i\).  If \(i\ne j\), every point of
+\(\Gamma_i^\circ\cap\Gamma_j^\circ\) lies in both open segments
+\((M_i,R_i)\) and \((M_j,R_j)\).
+\end{lemma}
+\begin{proof}
+Every left segment \([L_i,M_i]\) lies in the closed left half-plane and every
+right segment \([M_i,R_i]\) lies in the closed right half-plane.  A point of
+a left segment whose first coordinate is zero must equal its endpoint
+\(M_i\); the same assertion holds for a right segment.
+
+Two distinct left segments are disjoint.  Indeed, write a common point using
+the same affine parameter on both segments; equality of first coordinates
+forces the parameters to agree.  Both the left endpoints and the middle
+points have the same strict vertical order, so the two resulting convex
+combinations have different second coordinates.  A left segment of one wire
+and a right segment of another could meet only on the middle line, hence only
+at both middle endpoints; injectivity of the \(M_i\)'s excludes this.  The
+same argument with the labels exchanged excludes a right-left meeting.
+
+Consequently a common point of two relative interiors must lie on both closed
+right segments.  It is not either right endpoint because relative interior
+excludes the global target.  It is not either middle endpoint, since a middle
+endpoint common to the two right segments would contradict injectivity of the
+middle points.  The point therefore lies in both open right segments, as
+claimed.
+\end{proof}

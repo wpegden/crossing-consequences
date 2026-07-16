@@ -51,7 +51,12 @@ lemma EndpointUnitDiskWireConstruction {ι : Type*} [Fintype ι]
             p ∈ (Γ j).relativeInterior →
               q ∈ (Γ i).relativeInterior →
                 q ∈ (Γ j).relativeInterior →
-                  p = q) := by
+                  p = q) ∧
+      (∀ ⦃i j : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        i ≠ j →
+          p ∈ (Γ i).relativeInterior →
+            p ∈ (Γ j).relativeInterior →
+              Nonempty (OrdinaryCleanLocalCrossing Γ i j p)) := by
 -- BODY
   have hChord := EndpointUnitChordMultiplePointControl a b ha hb hdistinct
   have hDisks := EndpointUnitMultiplePointDisks a b ha hb hdistinct
@@ -107,7 +112,12 @@ lemma EndpointUnitDiskWireConstruction {ι : Type*} [Fintype ι]
                           p ∈ (Ξ j).relativeInterior →
                             q ∈ (Ξ i).relativeInterior →
                               q ∈ (Ξ j).relativeInterior →
-                                p = q) := by
+                                p = q) ∧
+                    (∀ ⦃i j : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                      i ≠ j →
+                        p ∈ (Ξ i).relativeInterior →
+                          p ∈ (Ξ j).relativeInterior →
+                            Nonempty (OrdinaryCleanLocalCrossing Ξ i j p)) := by
     intro z hzT
     exact EndpointUnitDiskLocalReplacement a b ha hb hdistinct z (r z)
       ((hT z).mp hzT).1 (hrpos z hzT) (hclosed z hzT)

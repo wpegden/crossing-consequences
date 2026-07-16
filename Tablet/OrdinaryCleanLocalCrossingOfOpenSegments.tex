@@ -1,0 +1,42 @@
+\begin{lemma}[Finite-family separation at two open elementary segments]
+Let \(\{\Gamma_k:k\in I\}\) be a finite family of simple polygonal arcs
+with no common relative-interior point on three distinct arcs.  Suppose that
+\(i\ne j\), that \(p\in\Gamma_i^\circ\cap\Gamma_j^\circ\), and that
+\(p\) lies in specified open elementary segments of \(\Gamma_i\) and
+\(\Gamma_j\) having nonparallel directions.  If \(p\) is the unique common
+relative-interior point of this pair and is not a global endpoint of any arc
+in the family, then these data determine an ordinary
+clean local crossing in the sense of
+\(\noderef{OrdinaryCleanLocalCrossing}\).
+\end{lemma}
+\begin{proof}
+An open elementary-segment point is not a listed vertex of its arc.  Indeed,
+it differs from the two incident vertices by openness; every other listed
+vertex is excluded from that open segment by the nonincident-vertex axiom in
+\(\noderef{PolygonalArc}\).  This proves the two required nonlisted-point
+statements.
+
+Index all elementary segments of the finite family by pairs consisting of an
+arc label and a valid segment index.  There are finitely many such pairs.
+Delete the two specified pairs and let \(F\) be the union of all remaining
+closed segments.  We claim that \(p\notin F\).  On \(\Gamma_i\), a different
+elementary segment is either adjacent to the selected segment, in which case
+their intersection is their listed common endpoint, or nonadjacent, in which
+case their intersection is empty; both alternatives exclude the open point
+\(p\).  The same argument applies on \(\Gamma_j\).  If a remaining segment
+belongs to a third arc \(\Gamma_k\), membership of \(p\) in that segment puts
+\(p\) in the carrier of \(\Gamma_k\).  The endpoint-free hypothesis makes
+this relative-interior membership, contradicting the no-triple hypothesis.
+Thus the claim holds.
+
+Every segment is closed, and \(F\) is a finite union, so \(F\) is closed.
+Its complement is an open neighborhood of \(p\); choose
+\(\epsilon>0\) with \(B(p,\epsilon)\cap F=\varnothing\).  Each point of the
+whole family carrier in this ball belongs to some elementary segment.  Since
+all segments other than the two selected ones lie in \(F\), it lies on one of
+those two selected segments.  The reverse inclusion holds because each
+selected segment is part of its arc carrier.  This gives the exact
+two-branch neighborhood equation.  Combining it with the assumed open
+membership, nonparallelity, and pairwise uniqueness supplies every field of
+\(\noderef{OrdinaryCleanLocalCrossing}\).
+\end{proof}

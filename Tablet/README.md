@@ -93,8 +93,10 @@
 | DrawingFaceComponent | definition | - | closed |
 | EndpointDiskAffineReduction | proof | Affine reduction from a disk to the unit disk | closed |
 | EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | closed |
+| EndpointFixedPolygonalDiskFillingClean | proof | Clean endpoint-fixed polygonal filling of a disk | closed |
 | EndpointPairMultiplicitySimpleGraph | proof | - | closed |
 | EndpointRectangularGoodHeights | proof | Generic middle heights for rectangular wires | closed |
+| EndpointRectangularWireCrossingsOpen | proof | Rectangular wire crossings occur on open right-hand segments | closed |
 | EndpointRectangularWireReplacement | proof | Two-segment wires in a rectangle | closed |
 | EndpointSidePrefixAttachment | definition | - | closed |
 | EndpointSidePrefixConstruction | proof | Tail-free side-prefix corridor with fixed terminal geometry | closed |
@@ -124,6 +126,7 @@
 | EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord | proof | A local replacement piece meets only incident chords | closed |
 | EndpointUnitDiskLocalPiecesSameCenter | proof | Intersecting local pieces come from the same disk | closed |
 | EndpointUnitDiskLocalReplacement | proof | Local replacement inside one multiple-point disk | closed |
+| EndpointUnitDiskLocalSpliceCrossingsOpen | proof | Open-segment ownership through a local disk splice | closed |
 | EndpointUnitDiskLocalSpliceNoShared | proof | No shared segment after adjoining separated connectors | closed |
 | EndpointUnitDiskLocalSpliceNoTripleUnique | proof | No triple points and unique pair intersections after adjoining separated connectors | closed |
 | EndpointUnitDiskLocalSpliceTransverse | proof | Transversality after adjoining separated connectors | closed |
@@ -234,6 +237,9 @@
 | OneEdgeOldComponentBookkeeping | proof | - | closed |
 | OneEdgeRawLocalFiniteCover | proof | - | closed |
 | OpenConnectedComponentPolygonallyConnected | proof | - | closed |
+| OrdinaryCleanLocalCrossing | definition | - | closed |
+| OrdinaryCleanLocalCrossingAffineTransport | proof | Affine transport of a clean local crossing | closed |
+| OrdinaryCleanLocalCrossingOfOpenSegments | proof | Finite-family separation at two open elementary segments | closed |
 | OrdinaryDrawingAuxiliaryBendPointAvoidance | proof | Auxiliary bend point avoiding finite forbidden lines | closed |
 | OrdinaryDrawingEmptyPartialData | proof | Empty partial ordinary drawing | closed |
 | OrdinaryDrawingFiniteEdgeOrder | proof | Finite edge order | closed |
@@ -385,6 +391,7 @@
 | PolygonalArcMiddleTubeBasicTopology | proof | - | closed |
 | PolygonalArcMiddleTubeWithoutRelativeInterior | proof | - | closed |
 | PolygonalArcNoSharedSubarcTransverse | proof | No shared subarc forces polygonal transversality | closed |
+| PolygonalArcOpenSegmentIndexUnique | proof | Uniqueness of an elementary segment through an open point | closed |
 | PolygonalArcOpenSegmentSubsetRelativeInterior | proof | - | closed |
 | PolygonalArcOrderedBallCutData | definition | - | closed |
 | PolygonalArcOrderedBallCutDataExists | proof | First and last ball traversal cuts of a polygonal arc | closed |
@@ -569,4 +576,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 551/564 closed
+**Summary:** 558/571 closed

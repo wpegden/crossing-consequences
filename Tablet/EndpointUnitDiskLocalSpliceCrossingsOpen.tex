@@ -1,0 +1,33 @@
+\begin{lemma}[Open-segment ownership through a local disk splice]
+Let each local arc \(\Xi_i\) be formed from a three-vertex middle wire
+\(L_i,M_i,R_i\) by adjoining the two outer connector segments, possibly
+reversing the middle wire.  Suppose that connector segments belonging to
+distinct labels are disjoint in the left--left and right--right combinations;
+every left connector is disjoint from every right connector; left connectors
+are disjoint from other labels' \([L,M]\) segments and from every \([M,R]\)
+segment; and right connectors are disjoint from every \([L,M]\) segment and
+from other labels' \([M,R]\) segments.  If every meeting of two middle wires
+lies in their open \((M_i,R_i)\) segments, then every meeting of two distinct
+spliced arcs lies in open elementary segments of both spliced arcs.
+\end{lemma}
+\begin{proof}
+The carrier of a spliced arc is the union of its left connector, its two
+middle-wire segments, and its right connector; this remains true when the
+listed order is reversed.  The connector-separation hypotheses show that a
+point on either connector of one label cannot lie on the carrier of a
+different spliced arc.  Hence a common relative-interior point of two spliced
+arcs lies on the middle wire of each.
+
+Such a point is also in the relative interior of each middle wire.  It lies
+in the middle carrier by the preceding paragraph.  If it were the endpoint
+\(L_i\) or \(R_i\), that endpoint also belongs to the corresponding closed
+connector, contradicting connector separation from the other spliced arc.
+Thus it is not a middle-wire endpoint.  The assumed middle-wire result now
+puts the point in both open segments \((M_i,R_i)\).
+
+In the forward orientation, \((M_i,R_i)\) is elementary segment number two
+of \(\Xi_i\).  In the reversed orientation it is the reverse of elementary
+segment number one.  Open segments are unchanged by reversing their
+endpoints, so in either case the point has a valid open elementary-segment
+witness in each spliced arc.
+\end{proof}

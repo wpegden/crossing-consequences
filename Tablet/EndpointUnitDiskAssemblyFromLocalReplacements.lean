@@ -14,8 +14,10 @@ import Tablet.EndpointUnitDiskAlternatingVertexListEdgeEndpointRoles
 import Tablet.EndpointUnitDiskAlternatingVertexListNodup
 import Tablet.EndpointUnitDiskOrderedGapDiskIntersections
 import Tablet.EndpointUnitDiskChordGapCutDiskIntersections
+import Tablet.OrdinaryCleanLocalCrossingOfOpenSegments
+import Tablet.PolygonalArcOpenSegmentIndexUnique
 
-set_option maxHeartbeats 8000000
+set_option maxHeartbeats 16000000
 
 open Classical
 noncomputable section
@@ -104,7 +106,12 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
                           p ∈ (Ξ j).relativeInterior →
                             q ∈ (Ξ i).relativeInterior →
                               q ∈ (Ξ j).relativeInterior →
-                                p = q)) :
+                                p = q) ∧
+                    (∀ ⦃i j : κ⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                      i ≠ j →
+                        p ∈ (Ξ i).relativeInterior →
+                          p ∈ (Ξ j).relativeInterior →
+                            Nonempty (OrdinaryCleanLocalCrossing Ξ i j p))) :
     ∃ Γ : ι → PolygonalArc,
       (∀ i,
         (Γ i).source = a i ∧
@@ -144,7 +151,12 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
             p ∈ (Γ j).relativeInterior →
               q ∈ (Γ i).relativeInterior →
                 q ∈ (Γ j).relativeInterior →
-                  p = q) := by
+                  p = q) ∧
+      (∀ ⦃i j : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        i ≠ j →
+          p ∈ (Γ i).relativeInterior →
+            p ∈ (Γ j).relativeInterior →
+              Nonempty (OrdinaryCleanLocalCrossing Γ i j p)) := by
 -- BODY
   have hchordControl :=
     @EndpointUnitChordMultiplePointControl ι _ a b ha hb hdistinct
@@ -258,7 +270,13 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
                             p ∈ (Ξ k).relativeInterior →
                               q ∈ (Ξ j).relativeInterior →
                                 q ∈ (Ξ k).relativeInterior →
-                                  p = q) := by
+                                  p = q) ∧
+                      (∀ ⦃j k : Incident z.1⦄
+                          ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                        j ≠ k →
+                          p ∈ (Ξ j).relativeInterior →
+                            p ∈ (Ξ k).relativeInterior →
+                              Nonempty (OrdinaryCleanLocalCrossing Ξ j k p)) := by
     intro z
     simpa [Center, Incident] using hlocal z.1 z.2
   choose localU localV localXi hlocalAtCenter_spec using hlocalAtCenter
@@ -331,7 +349,16 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
                 q ∈ (localXi z k).relativeInterior →
                   p = q := by
     intro z j k p q hjk hpj hpk hqj hqk
-    exact (hlocalAtCenter_spec z).2.2.2.2.2 hjk hpj hpk hqj hqk
+    exact (hlocalAtCenter_spec z).2.2.2.2.2.1 hjk hpj hpk hqj hqk
+  have hlocalCleanAtCenter :
+      ∀ (z : Center) ⦃j k : Incident z.1⦄
+          ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        j ≠ k →
+          p ∈ (localXi z j).relativeInterior →
+            p ∈ (localXi z k).relativeInterior →
+              Nonempty (OrdinaryCleanLocalCrossing (localXi z) j k p) := by
+    intro z j k p hjk hpj hpk
+    exact (hlocalAtCenter_spec z).2.2.2.2.2.2 hjk hpj hpk
   have hentry_exit_local :
       ∀ i (t : {t : ℝ // t ∈ centerParams i}),
         entryPoint i t ∈ Metric.sphere (centerOfParam i t) (r (centerOfParam i t)) ∧
@@ -4297,6 +4324,131 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
           simpa [(hGamma_spec i).1, (hGamma_spec j).1] using ht
         simpa [hm_left, hm_right, hn_left, hn_right, hlocalArc_i, hlocalArc_j]
           using ht_assembled
+  have hsharedPointOpen :
+      ∀ ⦃i j : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        i ≠ j →
+          p ∈ (Gamma i).relativeInterior →
+            p ∈ (Gamma j).relativeInterior →
+              ∃ m n : ℕ,
+                ∃ (hm : m + 1 < (Gamma i).vertices.length)
+                  (hn : n + 1 < (Gamma j).vertices.length),
+                  p ∈ openSegment ℝ (Gamma i).vertices[m] (Gamma i).vertices[m + 1] ∧
+                    p ∈ openSegment ℝ (Gamma j).vertices[n]
+                      (Gamma j).vertices[n + 1] := by
+    intro i j p hij hpi hpj
+    rcases hsharedPointRoles hij hpi hpj with houtside | hlocal
+    · have outside_open_index :
+          ∀ (k : ι),
+            p ∈ (Gamma k).relativeInterior →
+              (p ∈ openSegment ℝ (a k) (b k) ∧
+                ∀ z : EuclideanSpace ℝ (Fin 2),
+                  z ∈ T → p ∉ Metric.closedBall z (r z)) →
+                ∃ s : ℕ, ∃ hs : s + 1 < (Gamma k).vertices.length,
+                  p ∈ openSegment ℝ (Gamma k).vertices[s]
+                    (Gamma k).vertices[s + 1] := by
+        intro k hpk hpout
+        have hp_ne_a : p ≠ a k := by
+          intro hpa
+          have : a k ∈ openSegment ℝ (a k) (b k) := by simpa [hpa] using hpout.1
+          exact (hendpoint_ne k) (left_mem_openSegment_iff.mp this)
+        have hp_ne_b : p ≠ b k := by
+          intro hpb
+          have : b k ∈ openSegment ℝ (a k) (b k) := by simpa [hpb] using hpout.1
+          exact (hendpoint_ne k) (right_mem_openSegment_iff.mp this)
+        have hp_rel := hpk
+        rw [(hGamma_spec k).2.2.2.2.1] at hp_rel
+        rcases hp_rel.1 with ⟨s, hs, hpseg⟩
+        have hp_not_vertices : p ∉ assembledVertices k := by
+          intro hpmem
+          simp [assembledVertices, EndpointUnitDiskAlternatingVertexList] at hpmem
+          rcases hpmem with hpA | hpflat | hpB
+          · exact hp_ne_a hpA
+          · rcases hpflat with ⟨V, hV, hpV⟩
+            rcases List.mem_map.mp hV with ⟨t, _ht, htV⟩
+            rw [← htV] at hpV
+            have hp_local_carrier : p ∈ (localArcAtParam k t).carrier :=
+              PolygonalArcVertexMemCarrier (localArcAtParam k t) hpV
+            have hp_closed :
+                p ∈ Metric.closedBall (centerOfParam k t)
+                  (r (centerOfParam k t)) :=
+              (hlocalArcAtParam_props k t).2.2.1 hp_local_carrier
+            exact hpout.2 (centerOfParam k t) (hcenterOfParam_T k t) hp_closed
+          · exact hp_ne_b hpB
+        have hp_ne_left : (assembledVertices k)[s] ≠ p := by
+          intro heq
+          apply hp_not_vertices
+          rw [← heq]
+          exact List.getElem_mem _
+        have hp_ne_right : (assembledVertices k)[s + 1] ≠ p := by
+          intro heq
+          apply hp_not_vertices
+          rw [← heq]
+          exact List.getElem_mem _
+        refine ⟨s, by simpa [(hGamma_spec k).1] using hs, ?_⟩
+        have hpopen :
+            p ∈ openSegment ℝ (assembledVertices k)[s]
+              (assembledVertices k)[s + 1] :=
+          mem_openSegment_of_ne_left_right hp_ne_left hp_ne_right hpseg
+        simpa [(hGamma_spec k).1] using hpopen
+      rcases outside_open_index i hpi houtside.1 with ⟨mi, hmi, hpmi⟩
+      rcases outside_open_index j hpj houtside.2 with ⟨mj, hmj, hpmj⟩
+      exact ⟨mi, mj, hmi, hmj, hpmi, hpmj⟩
+    · rcases hlocal with ⟨z, ii, jj, hii, hjj, hpii, hpjj⟩
+      have hij_inc : ii ≠ jj := by
+        intro hijj
+        apply hij
+        have hval : ii.1 = jj.1 := congrArg Subtype.val hijj
+        rwa [hii, hjj] at hval
+      let C : OrdinaryCleanLocalCrossing (localXi z) ii jj p :=
+        Classical.choice (hlocalCleanAtCenter z hij_inc hpii hpjj)
+      have hz_i_open : z.1 ∈ openSegment ℝ (a i) (b i) := by
+        simpa [hii] using ii.2
+      have hz_j_open : z.1 ∈ openSegment ℝ (a j) (b j) := by
+        simpa [hjj] using jj.2
+      rcases hchosenCenterOnChord_param i z.2
+          (openSegment_subset_segment ℝ (a i) (b i) hz_i_open) with
+        ⟨ti, hti_center⟩
+      rcases hchosenCenterOnChord_param j z.2
+          (openSegment_subset_segment ℝ (a j) (b j) hz_j_open) with
+        ⟨tj, htj_center⟩
+      have hlocalArc_i : localArcAtParam i ti = localXi z ii := by
+        rcases z with ⟨z0, hz0T⟩
+        rcases ii with ⟨ii0, hii0⟩
+        dsimp at hti_center hii hii0 ⊢
+        subst ii0
+        subst z0
+        simp [localArcAtParam, centerAtParam, incidentAtParam]
+      have hlocalArc_j : localArcAtParam j tj = localXi z jj := by
+        rcases z with ⟨z0, hz0T⟩
+        rcases jj with ⟨jj0, hjj0⟩
+        dsimp at htj_center hjj hjj0 ⊢
+        subst jj0
+        subst z0
+        simp [localArcAtParam, centerAtParam, incidentAtParam]
+      have hmi' : C.firstIndex + 1 < (localArcAtParam i ti).vertices.length := by
+        simpa [hlocalArc_i] using C.firstIndex_valid
+      have hmj' : C.secondIndex + 1 < (localArcAtParam j tj).vertices.length := by
+        simpa [hlocalArc_j] using C.secondIndex_valid
+      have hti_attach : ti ∈ (centerParams i).attach := by simp
+      have htj_attach : tj ∈ (centerParams j).attach := by simp
+      rcases List.mem_iff_append.mp hti_attach with ⟨pre_i, post_i, hitems_i⟩
+      rcases List.mem_iff_append.mp htj_attach with ⟨pre_j, post_j, hitems_j⟩
+      rcases hlocalEdgeInAssembled i pre_i ti post_i C.firstIndex hitems_i hmi' with
+        ⟨mi, hmi, hmi_left, hmi_right⟩
+      rcases hlocalEdgeInAssembled j pre_j tj post_j C.secondIndex hitems_j hmj' with
+        ⟨mj, hmj, hmj_left, hmj_right⟩
+      refine ⟨mi, mj, by simpa [(hGamma_spec i).1] using hmi,
+        by simpa [(hGamma_spec j).1] using hmj, ?_, ?_⟩
+      · have hopen :
+            p ∈ openSegment ℝ (assembledVertices i)[mi]
+              (assembledVertices i)[mi + 1] := by
+          simpa [hmi_left, hmi_right, hlocalArc_i] using C.first_open
+        simpa [(hGamma_spec i).1] using hopen
+      · have hopen :
+            p ∈ openSegment ℝ (assembledVertices j)[mj]
+              (assembledVertices j)[mj + 1] := by
+          simpa [hmj_left, hmj_right, hlocalArc_j] using C.second_open
+        simpa [(hGamma_spec j).1] using hopen
   have hnoTriple :
       ∀ ⦃i j k : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
         i ≠ j → i ≠ k → j ≠ k →
@@ -4356,7 +4508,47 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
           have hval : jj.1 = kk.1 := congrArg Subtype.val h
           rwa [hjj, hkk] at hval
         exact hlocalNoTripleAtCenter z hii_ne_jj hii_ne_kk hjj_ne_kk hpii hpjj hpkk
-  refine ⟨Gamma, ?_, ?_, ?_, ?_, ?_⟩
+  have hclean :
+      ∀ ⦃i j : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        i ≠ j →
+          p ∈ (Gamma i).relativeInterior →
+            p ∈ (Gamma j).relativeInterior →
+              Nonempty (OrdinaryCleanLocalCrossing Gamma i j p) := by
+    intro i j p hij hpi hpj
+    rcases hsharedPointOpen hij hpi hpj with ⟨mi, mj, hmi, hmj, hpmi, hpmj⟩
+    rcases hsharedPointTransverse hij hpi hpj with
+      ⟨mi', mj', hmi', hmj', hpmi', hpmj', hnonparallel⟩
+    have hmi_eq : mi = mi' :=
+      PolygonalArcOpenSegmentIndexUnique (Gamma i) p mi mi' hmi hmi' hpmi hpmi'
+    have hmj_eq : mj = mj' :=
+      PolygonalArcOpenSegmentIndexUnique (Gamma j) p mj mj' hmj hmj' hpmj hpmj'
+    subst mi'
+    subst mj'
+    have hp_unit : p ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
+      (hGamma_spec i).2.2.2.2.2.2 hpi
+    have hpdist : dist p (0 : EuclideanSpace ℝ (Fin 2)) < 1 := by
+      simpa [Metric.mem_ball] using hp_unit
+    have hendpoint_free :
+        ∀ k : ι, p ≠ (Gamma k).source ∧ p ≠ (Gamma k).target := by
+      intro k
+      constructor
+      · intro hpsource
+        have hdist : dist p (0 : EuclideanSpace ℝ (Fin 2)) = 1 := by
+          rw [hpsource, (hGamma_spec k).2.1]
+          exact ha k
+        linarith
+      · intro hptarget
+        have hdist : dist p (0 : EuclideanSpace ℝ (Fin 2)) = 1 := by
+          rw [hptarget, (hGamma_spec k).2.2.1]
+          exact hb k
+        linarith
+    obtain ⟨C, _hfirst, _hsecond⟩ :=
+      OrdinaryCleanLocalCrossingOfOpenSegments Gamma i j p hij hpi hpj
+        hnoTriple hendpoint_free
+        (fun q hqi hqj => hsharedPointUnique hij hqi hqj hpi hpj)
+        mi mj hmi hmj hpmi hpmj hnonparallel
+    exact ⟨C⟩
+  refine ⟨Gamma, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i
     exact ⟨(hGamma_spec i).2.1,
       (hGamma_spec i).2.2.1,
@@ -4472,3 +4664,4 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
   · exact hnoTriple
   · exact hsharedPointTransverse
   · exact hsharedPointUnique
+  · exact hclean

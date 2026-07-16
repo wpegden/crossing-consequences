@@ -1,0 +1,43 @@
+\begin{lemma}[Affine transport of a clean local crossing]
+Let \(\Psi\) be an injective map of the plane with positive scale factor
+\(\rho\), and let \(\Gamma_i\) have the list obtained by applying \(\Psi\)
+to every listed vertex of \(\Gamma_i^0\).  Suppose that each carrier and
+relative interior is the direct image of its original, that every closed and
+open segment maps onto the corresponding segment between image endpoints,
+that \(d(\Psi x,\Psi y)=\rho d(x,y)\), and that a scalar-multiple equality
+between image direction vectors reflects to the same equality between the
+original direction vectors.  Then an
+ordinary clean local crossing of the family \(\{\Gamma_i^0\}\) at
+\((i,j,p)\) transports to an ordinary clean local crossing of
+\(\{\Gamma_i\}\) at \((i,j,\Psi(p))\), with the same elementary indices and
+with radius multiplied by \(\rho\).
+\end{lemma}
+\begin{proof}
+Mapping a vertex list does not change its length, so both stored segment
+indices remain valid.  The open-segment image equations send the two open
+membership facts to the corresponding image segments.  If \(\Psi(p)\) were
+a listed image vertex, injectivity would pull that equality back to a listed
+vertex equal to \(p\), contradicting the original nonlisted-point field.
+Likewise a scalar-multiple relation between the two image directions pulls
+back, by the assumed reflection law, to the forbidden relation between the
+original directions.
+
+For uniqueness, a common relative-interior point of the two image arcs has
+preimages on both original relative interiors.  Injectivity identifies the
+two preimages; original pair uniqueness makes that preimage equal to \(p\),
+so the image point is \(\Psi(p)\).
+
+Set \(\epsilon'=\rho\epsilon\), where \(\epsilon>0\) is the original clean
+radius.  Positivity of \(\rho\) and \(\epsilon\) gives
+\(\epsilon'>0\).  Take a point of the whole image-family carrier in
+\(B(\Psi(p),\epsilon')\).  Carrier transport supplies a preimage \(x\) on
+one original arc.  The distance identity
+\(d(\Psi(x),\Psi(p))=\rho d(x,p)\) and \(\rho>0\) put \(x\) in
+\(B(p,\epsilon)\).  The original exact-neighborhood equation therefore puts
+\(x\) on one of the two selected original segments, and segment transport
+puts its image on the corresponding selected image segment.  Conversely,
+each selected image segment is an elementary segment of its image arc and
+hence belongs to the whole image-family carrier.  This proves the exact
+two-branch equation at radius \(\epsilon'\) and completes every field of the
+transported clean datum.
+\end{proof}

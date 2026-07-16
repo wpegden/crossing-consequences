@@ -1,0 +1,30 @@
+\begin{lemma}[Clean endpoint-fixed polygonal filling of a disk]
+Let \(I\) be finite, let \(\overline B(c,\rho)\) be a planar disk with
+\(\rho>0\), and prescribe pairwise distinct labelled boundary points
+\(a_i,b_i\).  There are endpoint-fixed polygonal arcs \(\Gamma_i\) whose
+carriers lie in the closed disk and whose relative interiors lie in the open
+disk.  Distinct arcs share no nondegenerate elementary subarc; three distinct
+arcs have no common relative-interior point; every pairwise meeting is
+transverse; and each pair has at most one relative-interior meeting.
+Moreover, every such meeting \(p\in\Gamma_i^\circ\cap\Gamma_j^\circ\) carries
+an ordinary clean local crossing in the sense of
+\(\noderef{OrdinaryCleanLocalCrossing}\): in particular it lies in open
+elementary segments of both arcs, is not listed on either vertex list, and a
+positive disk about it meets the whole finite family in exactly those two
+straight nonparallel segments.
+\end{lemma}
+\begin{proof}
+Apply \(\noderef{EndpointUnitDiskWireConstruction}\) to the normalized boundary
+points on the unit circle.  Its strengthened output supplies the endpoint and
+containment laws, no shared segment, no triple point, transverse and unique
+pairwise intersections, and an ordinary clean local crossing at every actual
+pairwise meeting.  Apply \(\noderef{EndpointDiskAffineReduction}\) to the
+positive affine similarity \(x\mapsto c+\rho x\).  That lemma transports the
+arcs and every ordinary incidence law.  For the clean datum it preserves the
+elementary indices, open-segment membership, nonlisted-point facts,
+nonparallel directions, and pair uniqueness, and invokes
+\(\noderef{OrdinaryCleanLocalCrossingAffineTransport}\) to transport the exact
+whole-family carrier equation with radius multiplied by \(\rho\).  Since
+\(\rho>0\), that radius remains positive.  The resulting image arcs satisfy
+all asserted conclusions in \(\overline B(c,\rho)\).
+\end{proof}

@@ -10,13 +10,18 @@ also that for every \(z\in T\) the incident chord branches have local
 replacement arcs inside \(\overline B(z,r_z)\), with the same boundary
 endpoints on the corresponding chords, no shared nondegenerate segment, no
 triple relative-interior point, transverse pairwise intersections, and at
-most one relative-interior intersection for each incident pair.
+most one relative-interior intersection for each incident pair.  Assume also
+that every meeting of two distinct local replacement arcs carries an
+\(\noderef{OrdinaryCleanLocalCrossing}\) datum for that local family.
 
 Then there are polygonal arcs \(\Gamma_i\) from \(a_i\) to \(b_i\), with
 carrier in \(\overline B(0,1)\) and relative interior in \(B(0,1)\), such
 that distinct arcs share no nondegenerate polygonal segment, no three
 relative interiors meet, every pairwise relative-interior intersection is
 transverse, and each pair of relative interiors has at most one common point.
+Every such common point also carries an
+\(\noderef{OrdinaryCleanLocalCrossing}\) datum for the assembled family
+\((\Gamma_i)_{i\in I}\).
 \end{helper}
 \begin{proof}
 For each \(i\), start with the chord \(C_i=[a_i,b_i]\).  A chord whose
@@ -135,4 +140,24 @@ the local classification puts it in one.  If all three occurrences are local,
 \(\noderef{EndpointUnitDiskLocalPiecesSameCenter}\) first puts the relevant
 local pieces in one disk, and the local no-triple hypothesis at that center
 applies.  Hence no three final relative interiors meet.
+
+Finally fix a common relative-interior point \(p\) of distinct assembled arcs
+\(\Gamma_i,\Gamma_j\).  The preceding classification excludes splice
+endpoints and mixed outside/local meetings.  At an outside/outside meeting,
+the point lies in open elementary chord-gap segments of both assembled arcs:
+it cannot be a listed splice vertex, since every such vertex lies on the
+sphere of a selected disk whereas an outside point lies outside every selected
+closed disk.  At a local/local meeting, the two local pieces lie in the same
+selected disk.  The local clean datum supplies open elementary segments in
+the local arcs, and the segment-lift part of the assembly construction places
+those segments as elementary segments of the assembled arcs.  In either case,
+\(p\) is not a listed vertex of either assembled arc, the two selected
+directions are nonparallel, the pair meets nowhere else, and no third assembled
+relative interior contains \(p\).  As above,
+\(\noderef{PolygonalArcOpenSegmentIndexUnique}\) makes the selected indices
+unique among closed elementary-segment witnesses.  Applying
+\(\noderef{OrdinaryCleanLocalCrossingOfOpenSegments}\) to the finite assembled
+family yields a positive disk in which its entire carrier is exactly the
+union of the two selected straight segments.  This is the asserted
+\(\noderef{OrdinaryCleanLocalCrossing}\) datum at \(p\).
 \end{proof}

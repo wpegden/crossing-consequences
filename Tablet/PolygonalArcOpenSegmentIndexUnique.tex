@@ -1,0 +1,18 @@
+\begin{lemma}[Uniqueness of an elementary segment through an open point]
+Let \(Q\) be a simple polygonal arc.  If a point \(q\) lies in the open
+elementary segment with index \(s\) and in the closed elementary segment with
+index \(t\), then \(s=t\).
+\end{lemma}
+\begin{proof}
+First, \(q\) is not a listed vertex.  It differs from the two endpoints of
+segment \(s\), since those endpoints are distinct and \(q\) lies in the open
+segment.  Every other listed vertex is excluded from that open segment by the
+nonincident-vertex condition in \(\noderef{PolygonalArc}\).
+
+Suppose \(s\ne t\), and order the two indices.  The elementary-segment
+intersection law in \(\noderef{PolygonalArc}\) says that nonadjacent segments
+are disjoint, while adjacent segments meet only in their shared listed
+vertex.  The first alternative contradicts that \(q\) lies in both segments,
+and the second contradicts that \(q\) is not a listed vertex.  Therefore the
+indices are equal.
+\end{proof}

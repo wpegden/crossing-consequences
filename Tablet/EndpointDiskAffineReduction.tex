@@ -2,8 +2,10 @@
 Let \(I\) be finite, let \(\overline B(c,\rho)\subset\mathbb R^2\) with
 \(\rho>0\), and let \(a_i,b_i\in\partial B(c,\rho)\) be distinct endpoint
 labels.  Suppose that the endpoint-fixed polygonal filling conclusion is
-available for every finite endpoint family on the unit circle.  Then the same
-endpoint-fixed polygonal filling conclusion holds for the disk
+available for every finite endpoint family on the unit circle, including an
+\(\noderef{OrdinaryCleanLocalCrossing}\) datum at every meeting of two
+distinct arcs.  Then the same endpoint-fixed polygonal filling conclusion,
+with such a datum at every meeting, holds for the disk
 \(\overline B(c,\rho)\) and the endpoint pairs \(a_i,b_i\).
 \end{lemma}
 \begin{proof}
@@ -116,6 +118,22 @@ were two common points of the same two image relative interiors, then
 \(\Phi(p)\) and \(\Phi(q)\) would be two common points of the corresponding
 normalized relative interiors; the normalized at-most-one-intersection
 property gives \(\Phi(p)=\Phi(q)\), and injectivity of \(\Phi\) gives
-\(p=q\).  Consequently the arcs \(\Gamma_i\) satisfy exactly the
+\(p=q\).
+
+For the clean local certificate at such a point \(p\), take the normalized
+certificate at \(\Phi(p)\).  The similarity sends its two valid elementary
+segment indices to the same indices in the image vertex lists, sends open
+segments onto open segments, and hence preserves the assertions that the
+center is not a listed vertex.  It multiplies both direction vectors by the
+same nonzero scalar \(\rho\), so it preserves nonparallelity, and bijectivity
+preserves the at-most-one contact assertion.  If the normalized certificate
+uses radius \(s>0\), then the image certificate uses radius \(\rho s>0\).
+The distance-scaling identity identifies that image ball with the ball of
+radius \(\rho s\) about \(p\), while the carrier and segment image equations
+transport the exact equality between the whole family carrier in the ball
+and the union of the two selected segments.  This is precisely the affine
+transport supplied by
+\(\noderef{OrdinaryCleanLocalCrossingAffineTransport}\).  Consequently the
+arcs \(\Gamma_i\) satisfy exactly the
 endpoint-fixed disk filling conclusion in \(\overline B(c,\rho)\).
 \end{proof}

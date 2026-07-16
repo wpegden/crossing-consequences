@@ -1,4 +1,5 @@
 import Tablet.EndpointUnitDiskLocalTransportArc
+import Tablet.OrdinaryCleanLocalCrossingAffineTransport
 
 open Classical
 noncomputable section
@@ -60,7 +61,12 @@ lemma EndpointDiskAffineReduction {ι : Type*} [Fintype ι]
                       p ∈ (Γ j).relativeInterior →
                         q ∈ (Γ i).relativeInterior →
                           q ∈ (Γ j).relativeInterior →
-                            p = q)) :
+                            p = q) ∧
+                (∀ ⦃i j : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+                  i ≠ j →
+                    p ∈ (Γ i).relativeInterior →
+                      p ∈ (Γ j).relativeInterior →
+                        Nonempty (OrdinaryCleanLocalCrossing Γ i j p))) :
     ∃ Γ : ι → PolygonalArc,
       (∀ i,
         (Γ i).source = a i ∧
@@ -100,7 +106,12 @@ lemma EndpointDiskAffineReduction {ι : Type*} [Fintype ι]
             p ∈ (Γ j).relativeInterior →
               q ∈ (Γ i).relativeInterior →
                 q ∈ (Γ j).relativeInterior →
-                  p = q) := by
+                  p = q) ∧
+      (∀ ⦃i j : ι⦄ ⦃p : EuclideanSpace ℝ (Fin 2)⦄,
+        i ≠ j →
+          p ∈ (Γ i).relativeInterior →
+            p ∈ (Γ j).relativeInterior →
+              Nonempty (OrdinaryCleanLocalCrossing Γ i j p)) := by
 -- BODY
   let Φ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) :=
     fun x => (1 / ρ) • (x - c)
@@ -139,7 +150,7 @@ lemma EndpointDiskAffineReduction {ι : Type*} [Fintype ι]
     cases x <;> cases y <;> simp at hxy ⊢
     all_goals exact hΦ_inj hxy
   obtain ⟨Γ0, hΓ0_basic, hΓ0_noShared, hΓ0_noTriple, hΓ0_transverse,
-      hΓ0_unique⟩ :=
+      hΓ0_unique, hΓ0_clean⟩ :=
     hUnit (fun i => Φ (a i)) (fun i => Φ (b i))
       (fun i => hΦ_dist (a i) (ha i))
       (fun i => hΦ_dist (b i) (hb i))
@@ -149,6 +160,18 @@ lemma EndpointDiskAffineReduction {ι : Type*} [Fintype ι]
         dist (Ψ y) c = ρ * dist y (0 : EuclideanSpace ℝ (Fin 2)) := by
     intro y
     simp [Ψ, dist_eq_norm, norm_smul, Real.norm_eq_abs, abs_of_pos hρ]
+  have hΨ_dist_pair :
+      ∀ x y : EuclideanSpace ℝ (Fin 2), dist (Ψ x) (Ψ y) = ρ * dist x y := by
+    intro x y
+    calc
+      dist (Ψ x) (Ψ y) = ‖ρ • (x - y)‖ := by
+        rw [dist_eq_norm]
+        congr 1
+        simp [Ψ]
+        module
+      _ = ρ * ‖x - y‖ := by
+        rw [norm_smul, Real.norm_eq_abs, abs_of_pos hρ]
+      _ = ρ * dist x y := by rw [dist_eq_norm]
   have hΨ_inj : Function.Injective Ψ := by
     intro x y hxy
     have := congrArg Φ hxy
@@ -251,6 +274,9 @@ lemma EndpointDiskAffineReduction {ι : Type*} [Fintype ι]
   have hΓ_relative :
       ∀ i : ι, (Γ i).relativeInterior = Ψ '' (Γ0 i).relativeInterior :=
     fun i => (hΓ i).2.2.2.2.1
+  have hΓ_carrier :
+      ∀ i : ι, (Γ i).carrier = Ψ '' (Γ0 i).carrier :=
+    fun i => (hΓ i).2.2.2.1
   have hΓ_basic :
       ∀ i,
         (Γ i).source = a i ∧
@@ -260,7 +286,7 @@ lemma EndpointDiskAffineReduction {ι : Type*} [Fintype ι]
     intro i
     exact ⟨(hΓ i).2.1, (hΓ i).2.2.1,
       (hΓ i).2.2.2.2.2.1, (hΓ i).2.2.2.2.2.2⟩
-  refine ⟨Γ, hΓ_basic, ?_, ?_, ?_, ?_⟩
+  refine ⟨Γ, hΓ_basic, ?_, ?_, ?_, ?_, ?_⟩
   · intro i j hij hbad
     rcases hbad with ⟨m, n, hmΓ, hnΓ, p, q, hpq_ne, hsubset⟩
     have hmΓ0 : m + 1 < (Γ0 i).vertices.length := by
@@ -385,3 +411,19 @@ lemma EndpointDiskAffineReduction {ι : Type*} [Fintype ι]
       p = Ψ p₀ := hp₀_eq.symm
       _ = Ψ q₀ := by rw [hpq₀]
       _ = q := hq₀_eq
+  · intro i j p hij hp_i hp_j
+    have hp_i_image : p ∈ Ψ '' (Γ0 i).relativeInterior := by
+      simpa [hΓ_relative i] using hp_i
+    have hp_j_image : p ∈ Ψ '' (Γ0 j).relativeInterior := by
+      simpa [hΓ_relative j] using hp_j
+    rcases hp_i_image with ⟨p₀, hp₀_i, hp₀_eq⟩
+    rcases hp_j_image with ⟨p₁, hp₁_j, hp₁_eq⟩
+    have hp₁_eq_p₀ : p₁ = p₀ := hΨ_inj (by rw [hp₁_eq, hp₀_eq])
+    have hp₀_j : p₀ ∈ (Γ0 j).relativeInterior := by
+      simpa [hp₁_eq_p₀] using hp₁_j
+    let C : OrdinaryCleanLocalCrossing Γ0 i j p₀ :=
+      Classical.choice (hΓ0_clean hij hp₀_i hp₀_j)
+    have htransported := OrdinaryCleanLocalCrossingAffineTransport
+      Γ0 Γ Ψ ρ hρ hΨ_inj hΓ_vertices hΓ_carrier hΓ_relative
+      hΨ_segment hΨ_openSegment hΨ_dist_pair hΨ_reflect C
+    simpa [hp₀_eq] using htransported
