@@ -113,7 +113,7 @@
 | EndpointUnitDiskAlternatingVertexListEdgeEndpointRoles | helper | proof | closed | - | Endpoint roles in the alternating vertex list | EndpointUnitDiskAlternatingVertexList |
 | EndpointUnitDiskAlternatingVertexListEdgeRoles | helper | proof | closed | - | Edge roles in an alternating vertex list | EndpointUnitDiskAlternatingVertexList |
 | EndpointUnitDiskAlternatingVertexListNodup | helper | proof | closed | - | No repeated vertices in an alternating block list | EndpointUnitDiskAlternatingVertexList |
-| EndpointUnitDiskAssemblyFromLocalReplacements | helper | proof | closed | - | Finite assembly from local multiple-point replacements | EndpointUnitChordMultiplePointControl, EndpointUnitDiskAlternatingVertexListArc, EndpointUnitDiskAlternatingVertexListEdgeEndpointRoles, EndpointUnitDiskAlternatingVertexListEdgeRoles, EndpointUnitDiskAlternatingVertexListNodup, EndpointUnitDiskChordCenterParameterList, EndpointUnitDiskChordEndpointParameters, EndpointUnitDiskChordGapCutDiskIntersections, EndpointUnitDiskChordSubsegmentUnitContainment, EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord, EndpointUnitDiskLocalPiecesSameCenter, EndpointUnitDiskOrderedCutSeparation, EndpointUnitDiskOrderedGapDiskIntersections, EndpointUnitDiskTriplePointInChosenDisk, EndpointUnitMultiplePointDisks, OrdinaryCleanLocalCrossingOfOpenSegments, PolygonalArcOpenSegmentIndexUnique, PolygonalArcVertexMemCarrier |
+| EndpointUnitDiskAssemblyFromLocalReplacements | helper | proof | closed | - | Finite assembly from local multiple-point replacements | EndpointUnitChordMultiplePointControl, EndpointUnitDiskAlternatingVertexListArc, EndpointUnitDiskAlternatingVertexListEdgeEndpointRoles, EndpointUnitDiskAlternatingVertexListEdgeRoles, EndpointUnitDiskAlternatingVertexListNodup, EndpointUnitDiskChordCenterParameterList, EndpointUnitDiskChordEndpointParameters, EndpointUnitDiskChordGapCutDiskIntersections, EndpointUnitDiskChordSubsegmentUnitContainment, EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord, EndpointUnitDiskLocalPiecesSameCenter, EndpointUnitDiskOrderedCutSeparation, EndpointUnitDiskOrderedGapDiskIntersections, EndpointUnitDiskTriplePointInChosenDisk, EndpointUnitMultiplePointDisks, OrdinaryCleanLocalCrossingOfOpenSegments, PolygonalArcVertexMemCarrier |
 | EndpointUnitDiskChordCenterParameterList | helper | proof | closed | - | Ordered parameters for disk centers on a chord | Preamble |
 | EndpointUnitDiskChordEndpointParameters | helper | proof | closed | - | Chord parameters for local disk endpoints | Preamble |
 | EndpointUnitDiskChordGapCutDiskIntersections | lemma | proof | closed | - | A chord gap meets a cut disk only at the permitted endpoint | Preamble |
@@ -123,7 +123,7 @@
 | EndpointUnitDiskLocalFivePointVerticesAvoid | helper | proof | closed | - | Five monotone splice vertices avoid nonincident interiors | Preamble |
 | EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord | helper | proof | closed | - | A local replacement piece meets only incident chords | PolygonalArc |
 | EndpointUnitDiskLocalPiecesSameCenter | helper | proof | closed | - | Intersecting local pieces come from the same disk | PolygonalArc |
-| EndpointUnitDiskLocalReplacement | helper | proof | closed | - | Local replacement inside one multiple-point disk | EndpointRectangularWireCrossingsOpen, EndpointRectangularWireReplacement, EndpointUnitChordMultiplePointControl, EndpointUnitDiskLocalChordFrame, EndpointUnitDiskLocalConnectorSeparation, EndpointUnitDiskLocalFivePointVerticesAvoid, EndpointUnitDiskLocalSpliceCrossingsOpen, EndpointUnitDiskLocalSpliceNoShared, EndpointUnitDiskLocalSpliceNoTripleUnique, EndpointUnitDiskLocalSpliceTransverse, EndpointUnitDiskLocalTransportWireFamily, OrdinaryCleanLocalCrossingOfOpenSegments, PolygonalArcOpenSegmentIndexUnique |
+| EndpointUnitDiskLocalReplacement | helper | proof | closed | - | Local replacement inside one multiple-point disk | EndpointRectangularWireCrossingsOpen, EndpointRectangularWireReplacement, EndpointUnitChordMultiplePointControl, EndpointUnitDiskLocalChordFrame, EndpointUnitDiskLocalConnectorSeparation, EndpointUnitDiskLocalFivePointVerticesAvoid, EndpointUnitDiskLocalSpliceCrossingsOpen, EndpointUnitDiskLocalSpliceNoShared, EndpointUnitDiskLocalSpliceNoTripleUnique, EndpointUnitDiskLocalSpliceTransverse, EndpointUnitDiskLocalTransportWireFamily, OrdinaryCleanLocalCrossingOfOpenSegments |
 | EndpointUnitDiskLocalSpliceCrossingsOpen | lemma | proof | closed | - | Open-segment ownership through a local disk splice | PolygonalArc |
 | EndpointUnitDiskLocalSpliceNoShared | helper | proof | closed | - | No shared segment after adjoining separated connectors | PolygonalArc |
 | EndpointUnitDiskLocalSpliceNoTripleUnique | helper | proof | closed | - | No triple points and unique pair intersections after adjoining separated connectors | PolygonalArc |
@@ -389,7 +389,6 @@
 | PolygonalArcMiddleTubeBasicTopology | helper | proof | closed | - | - | PolygonalArcCollarOrientedSeparatedTubeData |
 | PolygonalArcMiddleTubeWithoutRelativeInterior | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData, PolygonalArcOpenSegmentSubsetRelativeInterior |
 | PolygonalArcNoSharedSubarcTransverse | lemma | proof | closed | - | No shared subarc forces polygonal transversality | PolygonalArcInteriorRayPairExists, SegmentSameRayInitialSubsegment |
-| PolygonalArcOpenSegmentIndexUnique | lemma | proof | closed | - | Uniqueness of an elementary segment through an open point | PolygonalArc |
 | PolygonalArcOpenSegmentSubsetRelativeInterior | helper | proof | closed | - | - | PolygonalArc |
 | PolygonalArcOrderedBallCutData | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcOrderedBallCutDataExists | helper | proof | closed | - | First and last ball traversal cuts of a polygonal arc | PolygonalArcFirstBallCutDataExists, PolygonalArcOrderedBallCutData, PolygonalArcVertexMemCarrier |
@@ -575,4 +574,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 571 nodes | **Closed:** 558 | **Open:** 13
+**Total:** 570 nodes | **Closed:** 557 | **Open:** 13

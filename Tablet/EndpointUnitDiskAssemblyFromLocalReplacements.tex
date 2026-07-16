@@ -153,9 +153,13 @@ the local arcs, and the segment-lift part of the assembly construction places
 those segments as elementary segments of the assembled arcs.  In either case,
 \(p\) is not a listed vertex of either assembled arc, the two selected
 directions are nonparallel, the pair meets nowhere else, and no third assembled
-relative interior contains \(p\).  As above,
-\(\noderef{PolygonalArcOpenSegmentIndexUnique}\) makes the selected indices
-unique among closed elementary-segment witnesses.  Applying
+relative interior contains \(p\).  Each selected open-segment index is unique
+among closed elementary-segment witnesses: open membership excludes its two
+endpoints, the nonincident-vertex condition in \(\noderef{PolygonalArc}\)
+excludes every other listed vertex, and the elementary-segment intersection
+law makes two distinct elementary segments either disjoint or incident only at
+a shared listed vertex.  Thus no distinct closed-segment index can contain
+\(p\).  Applying
 \(\noderef{OrdinaryCleanLocalCrossingOfOpenSegments}\) to the finite assembled
 family yields a positive disk in which its entire carrier is exactly the
 union of the two selected straight segments.  This is the asserted

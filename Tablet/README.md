@@ -391,7 +391,6 @@
 | PolygonalArcMiddleTubeBasicTopology | proof | - | closed |
 | PolygonalArcMiddleTubeWithoutRelativeInterior | proof | - | closed |
 | PolygonalArcNoSharedSubarcTransverse | proof | No shared subarc forces polygonal transversality | closed |
-| PolygonalArcOpenSegmentIndexUnique | proof | Uniqueness of an elementary segment through an open point | closed |
 | PolygonalArcOpenSegmentSubsetRelativeInterior | proof | - | closed |
 | PolygonalArcOrderedBallCutData | definition | - | closed |
 | PolygonalArcOrderedBallCutDataExists | proof | First and last ball traversal cuts of a polygonal arc | closed |
@@ -576,4 +575,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 558/571 closed
+**Summary:** 557/570 closed

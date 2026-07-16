@@ -152,9 +152,14 @@ of the middle wire.  Thus \(p\) lies in open elementary segments of
 arc.  The transversality just proved supplies nonparallel directions for
 these segments.  The at-most-one conclusion supplies pairwise uniqueness,
 and the no-triple conclusion says that no third member of the family contains
-\(p\) in its relative interior.  If a closed elementary segment witness uses
-a different index, \(\noderef{PolygonalArcOpenSegmentIndexUnique}\) identifies
-it with the open-segment index.  Therefore
+\(p\) in its relative interior.  The selected open-segment index is unique
+among closed elementary-segment witnesses.  Indeed, open-segment membership
+excludes the two endpoints, while the nonincident-vertex condition in
+\(\noderef{PolygonalArc}\) excludes every other listed vertex.  If another
+closed elementary segment had a different index, the elementary-segment
+intersection law would make the two segments either disjoint or incident only
+at their shared listed vertex.  Both alternatives contradict the membership
+of \(p\) and the fact that \(p\) is not listed.  Therefore
 \(\noderef{OrdinaryCleanLocalCrossingOfOpenSegments}\) gives a positive
 radius on which the carrier of the whole finite family is exactly the union
 of those two selected straight segments.  These fields are precisely the
