@@ -1,5 +1,5 @@
 \begin{helper}[Half-open terminal triangle between two straight branches]
-Let \(x,d_A,d_B\in\mathbb R^2\), let \(t>0\), let \(k\geq0\), and suppose
+Let \(x,d_A,d_B\in\mathbb R^2\), let \(t>0\), let \(k>0\), and suppose
 that \((d_A,d_B)\) is a linearly independent ordered pair.  Put
 \(y=x+t d_B\).  There is a set \(Q\subseteq\mathbb R^2\) such that
 \[
@@ -7,10 +7,15 @@ that \((d_A,d_B)\) is a linearly independent ordered pair.  Put
  \overline Q\text{ is compact},\qquad
  x\in\overline Q,\qquad y\in Q,\qquad x\notin Q,
 \]
-and \(Q\) contains a point different from \(y\).  Every point of
-\(Q\setminus\{y\}\) has an expression \(x+s d_A+r d_B\) satisfying
+and \(Q\) contains a point different from \(y\).  More precisely, it contains
+a point \(q=x+s_qd_A+r_qd_B\ne y\) on the sloping boundary, with
 \[
- 0<s,\qquad ks<r,\qquad s+r<t.
+ 0<s_q,\qquad 0<r_q,\qquad r_q=ks_q,\qquad s_q+r_q<t.
+\]
+Every point of \(Q\setminus\{y\}\) has an expression
+\(x+s d_A+r d_B\) satisfying
+\[
+ 0<s,\qquad 0<r,\qquad ks\leq r,\qquad s+r<t.
 \]
 Moreover, if
 \[
@@ -31,21 +36,23 @@ Linear independence makes \(\Phi\) injective: equality of two values of
 \(\Phi\) gives a linear relation between \(d_A\) and \(d_B\), so both
 coefficient differences vanish.  Define
 \[
- T^\circ=\{(s,r):0<s,\ 0<r,\ ks<r,\ s+r<t\},\qquad
+ T^\circ=\{(s,r):0<s,\ 0<r,\ ks\leq r,\ s+r<t\},\qquad
  T=T^\circ\cup\{(0,t)\},
 \]
 and take \(Q=\Phi(T)\).
 
 We first check convexity at the exceptional vertex.  A convex combination
 of two points of \(T^\circ\) again has positive coordinates, satisfies
-\(ks<r\), and has coordinate sum strictly less than \(t\).  For a convex
+\(ks\leq r\), and has coordinate sum strictly less than \(t\).  For a convex
 combination of \(z\in T^\circ\) and \((0,t)\), if the coefficient of \(z\)
 is zero the result is \((0,t)\).  If it is positive, the first and second
 coordinates are positive.  Multiplying the strict inequality for \(z\) by
-that positive coefficient, and using \(k\geq0\) on the zero first
-coordinate of \((0,t)\), gives the required strict angular inequality.
-The coordinate sum is strictly below the same convex combination of
-\(t\) and \(t\), namely \(t\).  The reversed case is identical, and a
+that positive coefficient, and using \(k>0\) on the zero first
+coordinate of \((0,t)\), gives the required angular inequality.
+Because the coefficient of the point of \(T^\circ\) is positive, its
+strict coordinate-sum inequality makes the resulting sum strictly less
+than the same convex combination of \(t\) and \(t\).  The reversed case
+is identical, and a
 combination of \((0,t)\) with itself is that same point.  Thus \(T\) is
 convex.  Since \(\Phi\) is affine, \(Q\) is convex.
 
@@ -69,7 +76,7 @@ and choose
  \min\left\{\frac {t}{2K},\frac{\varepsilon}{2M}\right\}.
 \]
 The coefficient pair \((\delta,(k+1)\delta)\) belongs to \(T^\circ\):
-the angular inequality is strict because \(\delta>0\), and its coordinate
+the angular inequality holds because \(\delta>0\), and its coordinate
 sum is at most \(t/2<t\).  Moreover,
 \[
  \|\Phi(\delta,(k+1)\delta)-x\|
@@ -81,7 +88,15 @@ Hence points of \(Q\) approach \(x\).  By construction
 image of a point of \(T^\circ\) or of \((0,t)\), since those coefficient
 pairs are nonzero.  Thus \(x\notin Q\).  If
 \(s=t/(2(k+2))\), then \((s,(k+1)s)\in T^\circ\), and injectivity
-distinguishes its image from \(y\); this proves nontriviality.
+distinguishes its image from \(y\); this proves nontriviality.  For the
+distinguished boundary point, put
+\[
+ s_q=\frac{t}{2(k+1)},\qquad r_q=ks_q.
+\]
+Then \(s_q>0\), \(r_q>0\), \(r_q=ks_q\), and
+\(s_q+r_q=t/2<t\).  Thus
+\(q=\Phi(s_q,r_q)\) belongs to \(Q\), and injectivity distinguishes it from
+\(y=\Phi(0,t)\).
 
 The definition of \(T^\circ\) immediately supplies the asserted
 coefficient inequalities for every point other than \(y\).  Finally, a
@@ -92,4 +107,3 @@ coordinates strictly positive.  It therefore lies neither on
 \(\Phi(0,t)=y\) lies on \(L_B\) and is the only remaining point of \(Q\).
 Consequently \(Q\cap(L_A\cup L_B)=\{y\}\).
 \end{proof}
-

@@ -1,0 +1,110 @@
+\begin{helper}[Two-cell terminal chain tangent to a half-open quadrant]
+Let \(x,d_A,d_B\in\mathbb R^2\), let \(t>0\) and \(k>0\), and suppose
+that \((d_A,d_B)\) is linearly independent.  Put \(y=x+t d_B\).  There
+are sets \(Q,S,T\subseteq\mathbb R^2\) and points
+\(g,h,q\in\mathbb R^2\) with the following properties.  The set \(Q\)
+is convex, its closure is compact, and
+\[
+ x\in\overline Q,\qquad x\notin Q,\qquad y\in Q,\qquad
+ q\in Q,\qquad q\ne y,\qquad [q,y]\subseteq Q.
+\]
+The sets \(S\) and \(T\) are open and convex and have compact closures.
+Their three successive gates satisfy
+\[
+ \begin{aligned}
+ &g,h\in\overline S, &&g,h\notin S,\\
+ &h,q\in\overline T, &&h,q\notin T,\\
+ &g\ne h, &&h\ne q,
+ \end{aligned}
+\]
+and the two links obey
+\[
+ [g,h]\subseteq S\cup\{g,h\},\quad (g,h)\subseteq S,
+ \qquad
+ [h,q]\subseteq T\cup\{h,q\},\quad (h,q)\subseteq T.
+\]
+Finally,
+\[
+ \begin{aligned}
+ [h,q]\cap Q&=\{q\},&
+ \overline S\cap\overline T&=\{h\},\\
+ \overline S\cap\overline Q&=\varnothing,&
+ \overline T\cap\overline Q&=\{q\}.
+ \end{aligned}
+\]
+Here \(S\) is the terminal-side cell, \(T\) is the bridge cell, and
+\(g,h,q\) are respectively the terminal gate, side source, and quadrant
+gate.
+Moreover, the construction retains positive coefficients \(s,r,\delta\)
+with
+\[
+ r=ks,\qquad s+r<t,\qquad \delta=r/100,
+\]
+for which
+\[
+ \begin{aligned}
+ q&=x+s d_A+r d_B,\\
+ h&=x+(s+2\delta)d_A+(r-2\delta)d_B,\\
+ g&=x+(s+4\delta)d_A+(r-4\delta)d_B.
+ \end{aligned}
+\]
+\end{helper}
+\begin{proof}
+Use \noderef{PlanarNonparallelHalfOpenTerminalTriangle}.  Besides its
+half-open convex terminal region \(Q\), that result supplies a point
+\[
+ q=x+s d_A+r d_B\in Q,\qquad
+ 0<s,\quad 0<r,\quad r=ks,\quad s+r<t,\quad q\ne y.
+\]
+Linear independence makes
+\[
+ \Phi(a,b)=x+a d_A+b d_B
+\]
+an affine homeomorphism from the coefficient plane to the original plane.
+In the coefficient plane put \(q_0=(s,r)\), \(\delta=r/100>0\), and
+\(v=(1,-1)\).  With balls taken in the coordinate supremum norm, define
+\[
+ T=\Phi\bigl(B(q_0+\delta v,\delta)\bigr),\qquad
+ S=\Phi\bigl(B(q_0+3\delta v,\delta)\bigr),
+\]
+and define the gates
+\[
+ q=\Phi(q_0),\qquad
+ h=\Phi(q_0+2\delta v),\qquad
+ g=\Phi(q_0+4\delta v).
+\]
+Open norm balls are open and convex.  Their closed balls are compact in
+the finite-dimensional coefficient plane, and a homeomorphism carries
+their closures to the closures of their images.  Consequently \(S,T\)
+are open and convex and \(\overline S,\overline T\) are compact.
+
+The closed coefficient ball for \(T\) has coordinate intervals
+\([s,s+2\delta]\) and \([r-2\delta,r]\), while the closed coefficient
+ball for \(S\) has intervals \([s+2\delta,s+4\delta]\) and
+\([r-4\delta,r-2\delta]\).  Thus their intersection consists exactly of
+\(q_0+2\delta v\).  Their indicated diagonal endpoints lie on the
+boundaries and not in the corresponding open balls.  Every proper convex
+combination of the endpoints lies at supremum-norm distance strictly less
+than \(\delta\) from the relevant centre.  Applying \(\Phi\) proves all
+gate membership and nonmembership assertions, both closed-link
+inclusions, both open-link inclusions, the two gate inequalities, and
+\(\overline S\cap\overline T=\{h\}\).
+
+It remains to compare the cells with \(Q\).  The terminal-triangle
+construction places \(Q\) in the coefficient half-space \(ka\leq b\);
+since that half-space is closed, it also contains \(\overline Q\).  Every
+point of the closed coefficient ball for \(S\) has first coordinate at
+least \(s+2\delta\) and second coordinate at most
+\(r-2\delta=ks-2\delta\).  Since \(k,\delta>0\), such a point satisfies
+\(b<ka\).  Hence \(\overline S\cap\overline Q=\varnothing\).
+Every point of the closed coefficient ball for \(T\) has first coordinate
+at least \(s\) and second coordinate at most \(r=ks\).  If it also
+satisfies \(ka\leq b\), then
+\(ks\leq ka\leq b\leq ks\); positivity of \(k\) forces both coordinate
+inequalities to be equalities.  Therefore its only possible point in
+\(\overline Q\) is \(q_0\), and \(q\in Q\) shows that
+\(\overline T\cap\overline Q=\{q\}\).  Since \([h,q]\) lies in
+\(\overline T\), this also gives \([h,q]\cap Q=\{q\}\).  Finally,
+\(q,y\in Q\), so convexity of \(Q\) gives \([q,y]\subseteq Q\),
+completing every asserted property.
+\end{proof}

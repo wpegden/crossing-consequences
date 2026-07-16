@@ -8,18 +8,21 @@ noncomputable section
 lemma PlanarNonparallelHalfOpenTerminalTriangle
     (x dA dB : EuclideanSpace ℝ (Fin 2)) (t k : ℝ)
     (ht : 0 < t)
-    (hk : 0 ≤ k)
+    (hk : 0 < k)
     (hli : LinearIndependent ℝ ![dA, dB]) :
     ∃ Q : Set (EuclideanSpace ℝ (Fin 2)),
       Convex ℝ Q ∧
       IsCompact (closure Q) ∧
       x ∈ closure Q ∧
-      (x + t • dB) ∈ Q ∧
-      x ∉ Q ∧
-      (∃ q ∈ Q, q ≠ x + t • dB) ∧
-      Q \ ({x + t • dB} : Set (EuclideanSpace ℝ (Fin 2))) ⊆
-        {q | ∃ s r : ℝ, 0 < s ∧ k * s < r ∧ s + r < t ∧
-          q = x + s • dA + r • dB} ∧
+     (x + t • dB) ∈ Q ∧
+     x ∉ Q ∧
+     (∃ q ∈ Q, q ≠ x + t • dB) ∧
+      (∃ q ∈ Q, q ≠ x + t • dB ∧
+        ∃ s r : ℝ, 0 < s ∧ 0 < r ∧ r = k * s ∧ s + r < t ∧
+          q = x + s • dA + r • dB) ∧
+     Q \ ({x + t • dB} : Set (EuclideanSpace ℝ (Fin 2))) ⊆
+        {q | ∃ s r : ℝ, 0 < s ∧ 0 < r ∧ k * s ≤ r ∧ s + r < t ∧
+         q = x + s • dA + r • dB} ∧
       Q ∩
           ({q | ∃ s : ℝ, q = x + s • dA} ∪
             {q | ∃ r : ℝ, q = x + r • dB}) =
@@ -32,7 +35,7 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
   let chart : C → E := fun z => x + L z
   let y0 : C := ![0, t]
   let O : Set C :=
-    {z | 0 < z 0 ∧ 0 < z 1 ∧ k * z 0 < z 1 ∧ z 0 + z 1 < t}
+    {z | 0 < z 0 ∧ 0 < z 1 ∧ k * z 0 ≤ z 1 ∧ z 0 + z 1 < t}
   let T : Set C := O ∪ {y0}
   let Q : Set E := chart '' T
   have hL_apply (z : C) : L z = z 0 • dA + z 1 • dB := by
@@ -72,10 +75,10 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
             mul_lt_mul_of_pos_left hzsum haPos
           have hwb : b * (w 0 + w 1) ≤ b * t :=
             mul_le_mul_of_nonneg_left (le_of_lt hwsum) hb
-          have hzaK : a * (k * z 0) < a * z 1 :=
-            mul_lt_mul_of_pos_left hzK haPos
+          have hzaK : a * (k * z 0) ≤ a * z 1 :=
+            mul_le_mul_of_nonneg_left hzK (le_of_lt haPos)
           have hwbK : b * (k * w 0) ≤ b * w 1 :=
-            mul_le_mul_of_nonneg_left (le_of_lt hwK) hb
+            mul_le_mul_of_nonneg_left hwK hb
           constructor
           · change 0 < a * z 0 + b * w 0
             exact add_pos_of_pos_of_nonneg haz0 hbw0
@@ -83,7 +86,7 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
           · change 0 < a * z 1 + b * w 1
             exact add_pos_of_pos_of_nonneg haz1 hbw1
           constructor
-          · change k * (a * z 0 + b * w 0) < a * z 1 + b * w 1
+          · change k * (a * z 0 + b * w 0) ≤ a * z 1 + b * w 1
             nlinarith
           · change (a * z 0 + b * w 0) + (a * z 1 + b * w 1) < t
             nlinarith
@@ -99,8 +102,8 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
           have haPos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
           rcases hz with ⟨hz0, hz1, hzK, hzsum⟩
           dsimp [O] at hz0 hz1 hzK hzsum ⊢
-          have hzaK : a * (k * z 0) < a * z 1 :=
-            mul_lt_mul_of_pos_left hzK haPos
+          have hzaK : a * (k * z 0) ≤ a * z 1 :=
+            mul_le_mul_of_nonneg_left hzK (le_of_lt haPos)
           have hza : a * (z 0 + z 1) < a * t :=
             mul_lt_mul_of_pos_left hzsum haPos
           have hbt : 0 ≤ b * t := mul_nonneg hb (le_of_lt ht)
@@ -111,7 +114,7 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
           · change 0 < a * z 1 + b * t
             nlinarith
           constructor
-          · change k * (a * z 0 + b * 0) < a * z 1 + b * t
+          · change k * (a * z 0 + b * 0) ≤ a * z 1 + b * t
             nlinarith
           · change (a * z 0 + b * 0) + (a * z 1 + b * t) < t
             nlinarith
@@ -128,8 +131,8 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
           have hbPos : 0 < b := lt_of_le_of_ne hb (Ne.symm hb0)
           rcases hw with ⟨hw0, hw1, hwK, hwsum⟩
           dsimp [O] at hw0 hw1 hwK hwsum ⊢
-          have hwbK : b * (k * w 0) < b * w 1 :=
-            mul_lt_mul_of_pos_left hwK hbPos
+          have hwbK : b * (k * w 0) ≤ b * w 1 :=
+            mul_le_mul_of_nonneg_left hwK (le_of_lt hbPos)
           have hwb : b * (w 0 + w 1) < b * t :=
             mul_lt_mul_of_pos_left hwsum hbPos
           have hat : 0 ≤ a * t := mul_nonneg ha (le_of_lt ht)
@@ -140,7 +143,7 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
           · change 0 < a * t + b * w 1
             nlinarith
           constructor
-          · change k * (a * 0 + b * w 0) < a * t + b * w 1
+          · change k * (a * 0 + b * w 0) ≤ a * t + b * w 1
             nlinarith
           · change (a * 0 + b * w 0) + (a * t + b * w 1) < t
             nlinarith
@@ -176,7 +179,7 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
           rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
             abs_of_pos hz0, abs_of_pos hz1]
         _ ≤ t * ‖dA‖ + t * ‖dB‖ := by
-          exact add_le_add
+         exact add_le_add
             (mul_le_mul_of_nonneg_right (le_of_lt hz0t) (norm_nonneg dA))
             (mul_le_mul_of_nonneg_right (le_of_lt hz1t) (norm_nonneg dB))
         _ = t * (‖dA‖ + ‖dB‖) := by ring
@@ -302,14 +305,41 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
       have hz0 := congrFun hzEq 0
       dsimp [z, y0] at hz0
       linarith
+  have hboundary : ∃ q ∈ Q, q ≠ x + t • dB ∧
+      ∃ s r : ℝ, 0 < s ∧ 0 < r ∧ r = k * s ∧ s + r < t ∧
+        q = x + s • dA + r • dB := by
+    let K : ℝ := k + 1
+    have hK : 0 < K := by dsimp [K]; linarith
+    let s : ℝ := t / (2 * K)
+    let r : ℝ := k * s
+    have hs : 0 < s := div_pos ht (by positivity)
+    have hr : 0 < r := by dsimp [r]; positivity
+    have hsum : s + r < t := by
+      have hKs : K * s = t / 2 := by
+        dsimp [s]
+        field_simp
+      dsimp [K, r] at hKs ⊢
+      nlinarith
+    let z : C := ![s, r]
+    refine ⟨chart z, ?_, ?_, s, r, hs, hr, by simp [r], hsum, ?_⟩
+    · refine ⟨z, ?_, rfl⟩
+      left
+      exact ⟨by simpa [z] using hs, by simpa [z] using hr,
+        by simp [z, r], by simpa [z] using hsum⟩
+    · intro heq
+      have hzEq : z = y0 := hchart_inj (heq.trans hychart.symm)
+      have hz0 := congrFun hzEq 0
+      dsimp [z, y0] at hz0
+      linarith
+    · simp [chart, z, hL_apply, add_assoc]
   have hsector :
       Q \ ({x + t • dB} : Set E) ⊆
-        {q | ∃ s r : ℝ, 0 < s ∧ k * s < r ∧ s + r < t ∧
+       {q | ∃ s r : ℝ, 0 < s ∧ 0 < r ∧ k * s ≤ r ∧ s + r < t ∧
           q = x + s • dA + r • dB} := by
     rintro q ⟨⟨z, hz, hzq⟩, hqne⟩
     rcases hz with hz | hz
-    · rcases hz with ⟨hz0, _hz1, hzK, hzsum⟩
-      refine ⟨z 0, z 1, hz0, hzK, hzsum, ?_⟩
+    · rcases hz with ⟨hz0, hz1, hzK, hzsum⟩
+      refine ⟨z 0, z 1, hz0, hz1, hzK, hzsum, ?_⟩
       rw [← hzq]
       simp [chart, hL_apply, add_assoc]
     · have hzy : z = y0 := by simpa using hz
@@ -348,5 +378,4 @@ lemma PlanarNonparallelHalfOpenTerminalTriangle
       right
       exact ⟨t, rfl⟩
   exact ⟨Q, hQconvex, hQcompact, hxclosure, hyQ, hxnotQ,
-    hnontrivial, hsector, hbranch⟩
-
+    hnontrivial, hboundary, hsector, hbranch⟩
