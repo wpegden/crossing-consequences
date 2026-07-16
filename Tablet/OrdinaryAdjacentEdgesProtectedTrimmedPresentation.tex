@@ -1,0 +1,257 @@
+\begin{lemma}[Protected trimmed presentation of the favorable bigon data]
+Let \(D\) be an ordinary polygonal drawing of a finite simple graph \(G\).
+Let distinct edges \(\alpha,\beta\) contain a common vertex \(u\), and suppose
+their relative interiors have a common crossing.  Assume the following
+all-pairs clean-segment condition: whenever distinct stored edges \(e,f\)
+have a common relative-interior point \(p\), there are listed elementary
+segments of the two stored arcs which contain \(p\) in their open segments,
+and the direction of the \(f\)-segment is not a scalar multiple of the
+direction of the \(e\)-segment.
+
+Then the terminal refinement of the favorable candidate may be chosen with
+ordered distinct edges \(e_A,e_B\), equal to \((\alpha,\beta)\) or
+\((\beta,\alpha)\), an orientation \(P_A\) of the stored \(e_A\)-arc from
+\(D(u)\), a crossing \(x\), an outgoing point \(y'\), and a cut \(C_A\) of
+\(P_A\) at \(x\).  Put \(A=|C_A.\operatorname{prefix}|\).  There are sets
+\(B,B^+,R_\beta,H\), labeled terminal-disk data \(\Delta_x\), ordered-tail
+data \(T\), and finite exact contact sets \(X_A,X_B\), with the following
+properties.
+
+The prefix starts at \(D(u)\), ends at \(x\), and \(x\) belongs to the
+crossing set and to both selected edge interiors.  Moreover
+\[
+ B^+=[x,y'],\qquad
+ R_\beta=|\gamma_D(e_B)|\setminus
+   ((B\cup B^+)\setminus\{y'\}),
+\]
+and
+\[
+ H=\left(\bigcup_e H_e\right)\cup\{D(v):v\ne u\},
+\]
+where
+\[
+ H_e=
+ \begin{cases}
+ |\gamma_D(e)|\setminus(A\setminus\{D(u),x\}),&e=e_A,\\
+ |\gamma_D(e)|\setminus\bigl((B\setminus\{D(u),x\})
+    \cup(B^+\setminus\{x,y'\})\bigr),&e=e_B,\\
+ |\gamma_D(e)|,&e\notin\{e_A,e_B\}.
+ \end{cases}
+\]
+The two labels of \(\Delta_x\) are \(e_A,e_B\), in either order;
+\([x,y']\) lies in its open ball; and \(x\) lies in open listed segments
+of the two stored arcs whose directions are nonparallel.  The tail satisfies
+\(|T.\operatorname{tailArc}|=R_\beta\), and \(A\) is disjoint from that
+tail.  Finally
+\[
+ p\in X_A\iff p\in A\setminus\{D(u),x\}\text{ and }p\in H,
+\quad
+ p\in X_B\iff p\in B\setminus\{D(u),x\}\text{ and }p\in H,
+\quad |X_A|\le |X_B|.
+\]
+
+Define a retained arc \(Q_e\) for every edge by
+\[
+ Q_{e_A}=C_A.\operatorname{suffix},\qquad
+ Q_{e_B}=T.\operatorname{tailArc},\qquad
+ Q_e=\gamma_D(e)\quad(e\notin\{e_A,e_B\}).
+\]
+There is a finite polygonal set \(K_{\rm clean}\) with carrier exactly
+\(H\).  Its listed segments are exactly the consecutive-vertex segments of
+the arcs \(Q_e\).  Its listed points are exactly:
+\begin{enumerate}
+\item the listed vertices of all \(Q_e\);
+\item all graph-vertex images \(D(v)\);
+\item the point \(x\); and
+\item those points of the old crossing set which lie on two distinct listed
+retained segments.
+\end{enumerate}
+In particular every \(D(v)\), hence every \(D(v)\) with \(v\ne u\), is
+listed.
+
+For every \(p\in X_A\), the point \(p\) is not listed in
+\(K_{\rm clean}\).  It lies in an open listed segment of the actual arc
+\(C_A.\operatorname{prefix}\), and it lies in a unique open listed segment
+\(s=[s_0,s_1]\) of \(K_{\rm clean}\).  The directions of those two segments
+are nonparallel.  Furthermore, for every \(\varepsilon>0\), there is
+\(0<r<\varepsilon\) such that
+\[
+ B(p,r)\cap H=B(p,r)\cap[s_0,s_1],
+ \qquad B(p,r)\cap R_\beta=\varnothing.
+\]
+\end{lemma}
+\begin{proof}
+Apply
+\noderef{OrdinaryAdjacentEdgesFavorableTailFreeTerminalRefinement}.  Its
+hypothesis concerning \(\alpha,\beta\) follows by specializing the assumed
+all-pairs condition and forgetting the nonparallel conclusion.  Retain all
+of the resulting data.  This gives the displayed formulas for
+\(A,B^+,R_\beta,H\), the labeled terminal disk, the ordered tail, the
+disjointness \(A\cap|T.\operatorname{tailArc}|=\varnothing\), and the exact
+contact-set specifications and cardinality inequality.  It also gives the
+stated carrier, source, target, open-segment, and terminal-ball facts.  The
+selected edges are distinct because they are \(\alpha,\beta\) in one of the
+two possible orders.
+
+We first verify that the retained arcs really present the displayed set
+\(H\).  For the first selected edge, the carrier decomposition in
+\noderef{PolygonalArcPointCutData} gives
+\[
+ |P_A|=|C_A.\operatorname{prefix}|
+       \cup|C_A.\operatorname{suffix}|,
+\quad
+ |C_A.\operatorname{prefix}|\cap|C_A.\operatorname{suffix}|=\{x\}.
+\]
+Consequently
+\[
+ |\gamma_D(e_A)|\setminus(A\setminus\{D(u),x\})
+ =|C_A.\operatorname{suffix}|\cup\{D(u)\}.                 \tag{1}
+\]
+Indeed, a surviving point in the prefix is forced to be \(D(u)\) or \(x\),
+and \(x\) already belongs to the suffix.  Conversely a suffix point which
+also belongs to the prefix is \(x\), so it is not deleted; the source
+\(D(u)\) is retained explicitly.
+
+For the second selected edge, compare its clause in the formula for \(H\)
+with the exact formula for \(R_\beta\).  If a point in that clause is not in
+\(R_\beta\), then it lies in \(B\cup B^+\) and is not \(y'\).  The two
+deletion clauses force a point in \(B\) to be \(D(u)\) or \(x\), and force
+a point in \(B^+\) to be \(x\) or \(y'\).  The last possibility actually
+belongs to \(R_\beta\), by its defining set difference, and is therefore
+impossible in the case under consideration.  Hence
+\[
+ H_{e_B}=R_\beta\cup\{D(u),x\}.                            \tag{2}
+\]
+The carrier field of
+\noderef{BigonRerouteOrderedBetaTailData} identifies \(R_\beta\) with the
+carrier of the retained tail.
+
+All other edge clauses are the entire stored edge carriers.  Equations
+(1) and (2), together with the non-\(u\) vertex clause, therefore show that
+\(H\) is the union of the carriers of the retained arcs, all graph-vertex
+images, and \(x\).  Notice that this statement includes \(D(u)\): it is
+retained by the first-edge clause.  It also shows conversely that every
+retained-arc carrier, every graph-vertex image, and \(x\) lies in \(H\).
+
+For an arc \(Q\), let its canonical segment finset consist of the ordered
+pairs \((Q_i,Q_{i+1})\) for all consecutive indices.  Let \(\mathcal S\)
+be the union of these finsets over the retained arcs.  Let
+\(\mathcal P_0\) be the union of all retained-arc vertex lists, all
+graph-vertex images, and \(\{x\}\).  Finally let \(\mathcal P_1\) be the
+subset of the old crossing finset consisting precisely of points lying on
+two distinct members of \(\mathcal S\), and put
+\(\mathcal P=\mathcal P_0\cup\mathcal P_1\).  These are finite by
+construction.
+
+We check the structure laws in \noderef{FinitePolygonalSet}.  Consecutive
+vertices of a retained polygonal arc are distinct, by the no-duplicate
+vertex field of \noderef{PolygonalArc}, so every member of \(\mathcal S\)
+is nondegenerate.  Both endpoints are retained-arc vertices and hence lie
+in \(\mathcal P\).
+
+Consider two distinct listed segments meeting at a point \(q\).  If they
+come from the same retained arc, the segment-intersection field of
+\noderef{PolygonalArc} says that distinct nonadjacent segments are disjoint
+and adjacent ones meet only at their common listed vertex.  Thus \(q\) is
+in \(\mathcal P_0\).  Suppose they come from different retained arcs.  If
+\(q\) is an endpoint of either segment it is again in \(\mathcal P_0\).
+Otherwise it lies in both open segments.  An open retained segment lies in
+the relative interior of its old owner edge: for an untouched edge this is
+immediate; for the beta tail it is a field of
+\noderef{BigonRerouteOrderedBetaTailData}; and for the first-edge suffix it
+follows from the cut carrier inclusion and the fact that an open suffix
+point is neither old endpoint.  Hence the two old owner edges have a common
+relative-interior point.  By the crossing-set specification in
+\noderef{OrdinaryPolygonalDrawing}, \(q\) lies in the old crossing set, and
+by its two retained segment witnesses it lies in \(\mathcal P_1\).
+Thus every intersection of distinct listed segments is listed.
+
+Define \(K_{\rm clean}\) to have carrier \(H\), point finset
+\(\mathcal P\), and segment finset \(\mathcal S\).  The preceding paragraph
+proves all local structure laws.  The carrier equation follows from the
+retained-carrier decomposition already proved: every point of \(H\) is a
+listed isolated point or lies on a retained arc, hence on one of its listed
+segments; conversely every point in \(\mathcal P\) and every listed segment
+lies in \(H\).  This proves that \(K_{\rm clean}\) is a
+\noderef{FinitePolygonalSet}, proves its exact segment and point formulas,
+and proves the graph-vertex assertion.
+
+Fix \(p\in X_A\).  The exact contact formula gives
+\[
+ p\in A\setminus\{D(u),x\},\qquad p\in H.                 \tag{3}
+\]
+Since \(A\) is the prefix carrier and its endpoints are \(D(u),x\), the
+first part of (3) places \(p\) in the relative interior of the old
+\(e_A\)-arc.  In particular the vertex-avoidance field of
+\noderef{OrdinaryPolygonalDrawing} shows that \(p\) is not any graph-vertex
+image.
+
+Expand the exact formula for \(H\) at \(p\).  The first-edge clause is
+impossible because (3) is precisely in the part deleted from that clause.
+The second-edge clause is, by (2), the tail together with \(D(u),x\), all
+of which are excluded by (3) and the disjointness of \(A\) from the tail.
+The isolated-vertex clause is also impossible.  Thus there is an edge
+\(e\notin\{e_A,e_B\}\) such that \(p\) lies in the carrier of its untouched
+retained arc.  It cannot be an endpoint of that arc, since all old edge
+endpoints are graph-vertex images.  Therefore
+\[
+ p\in\gamma_D(e_A)^\circ\cap\gamma_D(e)^\circ.            \tag{4}
+\]
+
+Apply the all-pairs clean-segment hypothesis to (4).  It supplies open
+listed old segments through \(p\) on \(e_A\) and \(e\), with nonparallel
+directions.  The stored-to-prefix segment conclusion of
+\noderef{OrdinaryAdjacentEdgesFavorableTailFreeTerminalRefinement} transfers
+the first of these to an open listed segment of the actual prefix arc; its
+direction is a nonzero scalar multiple of the old direction.  The
+\(e\)-segment itself is a member
+\(s\in\mathcal S\).  Multiplication by the nonzero transfer scalar preserves
+the asserted nonparallelity, proving the two direction claims.
+
+We now prove that \(p\notin\mathcal P\).  It is not a retained vertex.  For
+the first suffix this follows from its exact intersection with the prefix;
+for the beta tail it follows from tail-prefix disjointness.  For any other
+retained edge \(f\), a retained vertex at \(p\) would still be an old
+relative-interior point, because \(p\) is not a graph vertex.  If \(f=e\),
+this contradicts the open \(e\)-segment through \(p\).  If \(f\ne e\), the
+old interiors of \(e_A,e,f\) would all meet at \(p\), contradicting the
+no-three-edge law in \noderef{OrdinaryPolygonalDrawing}.  Thus \(p\) is not
+in the retained-vertex part of \(\mathcal P_0\); (3) and vertex avoidance
+exclude its other parts.
+
+If \(p\in\mathcal P_1\), choose two distinct retained listed segments
+through it.  Since \(p\) is not a retained vertex, it lies in both open
+segments.  If their owner is the same retained arc, the segment-intersection
+law for \noderef{PolygonalArc} makes their intersection a retained vertex,
+a contradiction.  If the owners differ, neither can be the first suffix or
+the beta tail by the two disjointness arguments above.  Their old relative
+interiors, together with the \(e_A\)-interior in (4), would violate the
+no-three-edge law.  Hence \(p\notin\mathcal P_1\), and altogether
+\(p\notin K_{\rm clean}.\operatorname{points}\).
+
+To prove uniqueness of \(s\), let another retained listed segment \(t\)
+contain \(p\) openly, and let \(f\) be its owner.  The first-suffix and
+beta-tail cases are again excluded.  If \(f\ne e\), the interiors of
+\(e_A,e,f\) meet at \(p\), contradicting no-triples.  Hence \(f=e\).
+Two open elementary segments of the simple polygonal arc \(\gamma_D(e)\)
+cannot share a point unless their indices agree: nonadjacent segments are
+disjoint and adjacent segments meet only at their endpoint.  Therefore
+\(t=s\).
+
+Apply \noderef{BigonRerouteFinitePresentationLocalBranch} to
+\(K_{\rm clean}\), its unique segment \(s\), and the just-proved fact that
+\(p\) is not listed.  It gives \(r_0>0\) such that
+\[
+ B(p,r_0)\cap H=B(p,r_0)\cap s.                            \tag{5}
+\]
+The retained tail is compact by \noderef{PolygonalArcCarrierCompact}, hence
+closed.  Its disjointness from \(A\) and (3) put \(p\) in the open
+complement, so some \(r_1>0\) has
+\(B(p,r_1)\cap R_\beta=\varnothing\).  Given \(\varepsilon>0\), take
+\[
+ r=\min\{r_0/2,r_1/2,\varepsilon/2\}.
+\]
+Then \(0<r<\varepsilon\).  Restricting (5) to the smaller ball gives the
+first required equality, and the inclusion in \(B(p,r_1)\) gives the second.
+All assertions follow.
+\end{proof}

@@ -132,14 +132,55 @@ sets (X_A,X_B) satisfy
  p\in X_B\iff p\in B\setminus\{D(u),x\}\text{ and }p\in H,
  \qquad |X_A|\le |X_B|.
 \]
+
+The chosen first-edge cut also retains the following segmentwise orientation
+control.  If (p) lies in the open stored elementary segment
+((\gamma_D(e_A)_i,\gamma_D(e_A)_{i+1})), lies in
+(|C_A.\operatorname{prefix}|), and is distinct from (x), then there are
+an index (k) of (C_A.\operatorname{prefix}) and a nonzero real number
+(\lambda) such that
+\[
+ p\in
+ (C_A.\operatorname{prefix}_k,C_A.\operatorname{prefix}_{k+1})
+\]
+and
+\[
+ C_A.\operatorname{prefix}_{k+1}-C_A.\operatorname{prefix}_k
+ =\lambda\bigl(\gamma_D(e_A)_{i+1}-\gamma_D(e_A)_i\bigr).
+\]
 \end{lemma}
 \begin{proof}
-Apply \noderef{OrdinaryAdjacentEdgesFavorableTailFreeCandidate} to the
-given drawing, edges, common vertex, common crossing, and open-listed-segment
-hypothesis.  Retain all of its output, with the notation in the statement.
-In particular, (e_A\ne e_B), the old tail has carrier
-(R^{\rm old}_\beta), the displayed old set formulas hold, and the old
-exact contact sets satisfy (|X_A|\le |X_B|).
+Begin with the construction used for
+\noderef{OrdinaryAdjacentEdgesFavorableTailFreeCandidate}, retaining its
+orientation choice rather than only the carrier equalities in its conclusion.
+For either input edge (e), take (P_e=\gamma_D(e)) if the stored source is
+(D(u)), and otherwise take
+(P_e=\noderef{PolygonalArcReverse}(\gamma_D(e))).  The endpoint condition
+for the drawing shows that (P_e) starts at (D(u)); reversal preserves its
+carrier and relative interior.  Run the two first-crossing constructions and
+the favorable contact-count comparison from the cited candidate proof with
+these explicit (P_\alpha,P_\beta).  This produces exactly the ordered
+objects denoted by (e_A,e_B,P_A,P_B,x,y,C_A,C_B,C_+), the old tail, and
+the old exact contact finsets in the statement.  In particular
+(e_A\ne e_B), the old tail has carrier (R^{\rm old}_\beta), the displayed
+old set formulas hold, and (|X_A|\le |X_B|).
+
+We record the promised segmentwise control before refining the terminal
+point.  If (P_A=\gamma_D(e_A)), its (i)-th elementary segment is the same
+ordered segment and its direction scale is (1).  If
+(P_A=\noderef{PolygonalArcReverse}(\gamma_D(e_A))), put
+\[
+ i'=|\gamma_D(e_A).\operatorname{vertices}|-2-i.
+\]
+The (i')-th reversed segment has the old endpoints in opposite order.  It
+has the same open segment, and its direction is (-1) times the stored
+direction.  Thus in either orientation (p) lies in an open elementary
+segment of (P_A), with a nonzero direction scale.  Since (p) lies in the
+prefix carrier and (p\ne x), the prefix-segment-transfer field of
+\noderef{PolygonalArcPointCutData} supplies an open elementary segment of
+(C_A.\operatorname{prefix}) through (p), whose direction is a nonzero
+multiple of the (P_A)-segment direction.  Multiplying the two nonzero
+scales proves the displayed stored-to-prefix direction formula.
 
 Apply \noderef{OrdinaryLabeledCrossingDiskDataExistsBelow} at the selected
 crossing (x), with any positive upper bound.  This gives labeled disk data

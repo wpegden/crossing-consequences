@@ -239,6 +239,7 @@
 | OpenConnectedComponentPolygonallyConnected | proof | - | closed |
 | OrdinaryAdjacentEdgesFavorableTailFreeCandidate | proof | A favorable tail-free adjacent-edge candidate | closed |
 | OrdinaryAdjacentEdgesFavorableTailFreeTerminalRefinement | proof | Terminal refinement of a favorable tail-free candidate | closed |
+| OrdinaryAdjacentEdgesProtectedTrimmedPresentation | proof | Protected trimmed presentation of the favorable bigon data | closed |
 | OrdinaryCleanLocalCrossing | definition | - | closed |
 | OrdinaryCleanLocalCrossingAffineTransport | proof | Affine transport of a clean local crossing | closed |
 | OrdinaryCleanLocalCrossingOfOpenSegments | proof | Finite-family separation at two open elementary segments | closed |
@@ -598,4 +599,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 580/593 closed
+**Summary:** 581/594 closed
