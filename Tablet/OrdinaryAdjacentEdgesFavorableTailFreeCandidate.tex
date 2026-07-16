@@ -1,0 +1,290 @@
+\begin{lemma}[A favorable tail-free adjacent-edge candidate]
+Let (D) be an ordinary polygonal drawing of a finite simple graph (G),
+let distinct edges (alpha,beta) contain a common vertex (u), and suppose
+that their relative interiors have a point in the crossing set of (D).
+Assume in addition that every point (p) of the crossing set lying in both
+relative interiors lies in an open listed segment of the stored
+(alpha)-arc and in an open listed segment of the stored (beta)-arc.
+
+Then there is an ordered pair ((e_A,e_B)), equal either to
+((alpha,beta)) or to ((beta,alpha)), and orientations (P_A,P_B) of
+the corresponding stored arcs, both starting at (D(u)).  Thus
+
+\[
+ |P_A|=|\gamma_D(e_A)|,\quad P_A^\circ=\gamma_D(e_A)^\circ,
+ \qquad
+ |P_B|=|\gamma_D(e_B)|,\quad P_B^\circ=\gamma_D(e_B)^\circ.
+\]
+
+There are points (x,y), point-cut records (C_A) for (P_A) at (x),
+(C_B) for (P_B) at (x), and (C_+) for the suffix of (C_B) at
+(y), with the following properties.  The point (x) is an old crossing
+in both relevant relative interiors, (y\in\gamma_D(e_B)^\circ), and
+(y\ne x).  If
+
+\[
+ A=|C_A.\operatorname{prefix}|,\qquad
+ B=|C_B.\operatorname{prefix}|,\qquad
+ B^+=|C_+.\operatorname{prefix}|,
+\]
+
+then
+
+\[
+ A\cap B=\{D(u),x\},\qquad B\cap B^+=\{x\},\qquad
+ A\cap |C_+.\operatorname{suffix}|=\varnothing.
+\]
+
+The outgoing piece is a genuine short segment: (B^+=[x,y]).  Its only
+old crossing is (x), and it contains no vertex image.  Define
+
+\[
+ R_B=|\gamma_D(e_B)|\setminus((B\cup B^+)\setminus\{y\})
+\]
+
+and
+
+\[
+ H=\left(\bigcup_e H_e\right)\cup
+   \{D(v):v\ne u\},
+\]
+
+where
+
+\[
+ H_e=\begin{cases}
+ |\gamma_D(e)|\setminus(A\setminus\{D(u),x\}),&e=e_A,\\
+ |\gamma_D(e)|\setminus\bigl((B\setminus\{D(u),x\})
+       \cup(B^+\setminus\{x,y\})\bigr),&e=e_B,\\
+ |\gamma_D(e)|,&e\notin\{e_A,e_B\}.
+ \end{cases}
+\]
+
+The suffix of (C_+) supplies
+\(\noderef{BigonRerouteOrderedBetaTailData}\) for
+((D,e_B,u,y,B,B^+,R_B,H)).
+
+Moreover there are finite third-edge contact sets (T_A,T_B) satisfying
+
+\[
+ p\in T_A\iff p\in A\setminus\{D(u),x\}
+   \text{ and }p\in\gamma_D(e)^\circ
+   \text{ for some }e\notin\{e_A,e_B\},
+\]
+\[
+ p\in T_B\iff p\in B\setminus\{D(u),x\}
+   \text{ and }p\in\gamma_D(e)^\circ
+   \text{ for some }e\notin\{e_A,e_B\},
+\]
+
+with \(|T_A|\le |T_B|).  Finally there are the exact Bigon contact sets
+(X_A,X_B) such that (X_A=T_A), (T_B\subseteq X_B),
+
+\[
+ p\in X_A\iff p\in A\setminus\{D(u),x\}\text{ and }p\in H,
+\qquad
+ p\in X_B\iff p\in B\setminus\{D(u),x\}\text{ and }p\in H,
+\]
+
+and \(|X_A|\le |X_B|).
+\end{lemma}
+\begin{proof}
+For an edge (e) containing (u), the endpoint clause of
+\(\noderef{OrdinaryPolygonalDrawing}\) says that one endpoint of the stored
+arc is (D(u)).  Let (P_e) be the stored arc if its source is (D(u)),
+and otherwise let (P_e) be its reversal.  The construction
+\(\noderef{PolygonalArcReverse}\) preserves the carrier and relative
+interior and exchanges source and target, so (P_e) has source (D(u))
+and has the asserted carrier and relative interior.
+
+Let (X) be the finite subset of the old crossing set consisting of points
+in both the (alpha)- and (beta)-relative interiors.  It is nonempty by
+hypothesis.  The open-listed-segment assumption implies that no point of
+(X) is a listed vertex of either stored arc: the two endpoints of the
+containing segment are excluded by openness, while every other listed
+vertex is excluded by the nonincident-vertex axiom for a polygonal arc.
+The same statement holds after reversal because reversal merely reverses
+the vertex list.
+
+Apply \(\noderef{PolygonalArcFiniteInteriorFirstPoint}\) to (P_alpha)
+and (X).  It gives a point (x_alpha\in X), a segment index (j_alpha),
+and the assertion that an (X)-point in the union of all earlier segments
+and the segment from the (j_alpha)-th vertex to (x_alpha) equals
+(x_alpha).  Because (x_alpha) is not a listed vertex, it lies in the
+open (j_alpha)-th segment.  Hence
+\(\noderef{PolygonalArcInteriorPointCutDataExists}\) gives an actual cut
+record (C_alpha) at (x_alpha).
+
+The cut index of (C_alpha) is exactly (j_alpha).  Indeed, if an open
+point of one listed segment also lies in another closed listed segment,
+the polygonal-arc intersection axioms force the two indices to agree:
+nonadjacent segments are disjoint, and adjacent segments meet only at their
+common endpoint, which the open point is not.  These are precisely the
+simplicity fields of \noderef{PolygonalArc}.  The exact prefix-carrier
+formula in \(\noderef{PolygonalArcPointCutData}\) therefore shows that
+every (X)-point on the prefix of (C_alpha) equals (x_alpha).
+
+We also record the following monotonicity.  For any (z\in X), let (C_z)
+be a cut of (P_alpha) at (z), supplied by
+\(\noderef{PolygonalArcPointCutDataExists}\).  The cut index for (z)
+cannot precede (j_alpha), since then (z) would be in the earlier-prefix
+region and firstness would give (z=x_alpha), contradicting uniqueness of
+the open segment index.  If its index is later, the exact prefix formulas
+immediately give
+
+\[
+ |C_alpha.\operatorname{prefix}|
+   \subseteq |C_z.\operatorname{prefix}|.
+\]
+
+If the two indices coincide, both (x_alpha) and (z) lie on the same
+closed segment.  Points of a segment are linearly ordered from its first
+endpoint: either (x_alpha\in[q,z]) or (z\in[q,x_alpha]).  The second
+alternative and firstness give (z=x_alpha); in either case
+([q,x_alpha]\subseteq[q,z]).  This again proves prefix containment.
+
+Repeat the construction on (P_beta), obtaining its first point
+(x_beta), cut (C_beta), and the analogous minimality and prefix
+containment.  Also cut (P_alpha) at (x_beta) and (P_beta) at
+(x_alpha).  These are the four actual prefixes required for the two
+candidates.  The preceding monotonicity gives
+
+\[
+ |C_alpha.\operatorname{prefix}|
+   \subseteq |P_alpha[ D(u),x_beta]|,
+\qquad
+ |C_beta.\operatorname{prefix}|
+   \subseteq |P_beta[ D(u),x_alpha]|.
+\]
+
+We next verify the two simple-bigon intersections.  Consider the
+(alpha)-first candidate.  A point of the (C_alpha)-prefix that is also
+on (P_beta), other than (D(u)), is in the relative interior of
+(P_alpha): the far endpoint lies on the complementary cut suffix and
+the two cut pieces meet only at (x_alpha).  It is also in the relative
+interior of (P_beta).  If it were an endpoint of (P_beta), it would be
+a vertex image in the relative interior of the other edge, contrary to
+\(\noderef{OrdinaryPolygonalDrawing}\).  Thus it belongs to (X), and
+firstness makes it (x_alpha).  Both (D(u)) and (x_alpha) lie on the
+two prefixes, so their intersection is exactly
+({D(u),x_alpha}).  The same argument with the edges exchanged proves
+the corresponding assertion for the (beta)-first candidate.
+
+For either candidate, take the suffix of the second-edge cut at (x).  Its
+first listed segment starts at (x).  From the old crossing finset with
+(x) erased, select a closest point on this first segment if one exists,
+and take (y) to be the midpoint from (x) to that point.  If none exists,
+take the midpoint of the whole first segment.  In the first case, every
+point of ([x,y]) is strictly closer to (x) than the chosen closest old
+crossing; in the second case there is no old crossing on the segment after
+(x).  Hence in both cases
+
+\[
+ [x,y]\cap D.\operatorname{crossingSet}=\{x\}.
+\]
+
+The midpoint lies in the open first segment.  Cutting there by
+\(\noderef{PolygonalArcInteriorPointCutDataExists}\) gives (C_+), and
+the exact cut formula gives
+(|C_+.\operatorname{prefix}|=[x,y]).  The open-segment-to-interior fact
+\(\noderef{PolygonalArcOpenSegmentSubsetRelativeInterior}\), followed by
+the two nested carrier inclusions, puts (y) in the old second-edge
+relative interior.  The cut-intersection formulas give
+(B\cap B^+=\{x\}).  They also show that the suffix after (y) contains
+neither (x) nor (D(u)).  Combining this with the already proved
+(A\cap|P_B|=\{D(u),x\}) proves
+(A\cap|C_+.\operatorname{suffix}|=\varnothing).
+
+For a polygonal prefix (P), let (T(P)) be the old crossing points on
+its carrier which also lie in the relative interior of an edge other than
+(alpha,beta).  This is a finset obtained by filtering the old crossing
+finset.  Prefix containment yields
+
+\[
+ |T(C_alpha)|\le |T(P_alpha[D(u),x_beta])|,
+\qquad
+ |T(C_beta)|\le |T(P_beta[D(u),x_alpha])|.
+\]
+
+Suppose neither direction were favorable.  Then
+
+\[
+ |T(P_beta[D(u),x_alpha])|<|T(C_alpha)|,
+\qquad
+ |T(P_alpha[D(u),x_beta])|<|T(C_beta)|.
+\]
+
+Together with the preceding two weak inequalities this is a strict cycle
+of natural numbers, an impossibility.  Select the (alpha)-first direction
+when it is favorable and otherwise the (beta)-first direction.  This
+gives the ordered pair ((e_A,e_B)), the four chosen cut records, and
+third-edge finsets (T_A,T_B) with (|T_A|\le |T_B|).  The stated
+membership equivalences follow because a nonendpoint point of a prefix is
+in the relative interior of its original edge.  The no-three-edge clause
+excludes the terminal crossing from either third-edge finset.
+
+It remains to verify the exact retained sets.  The two nested cut
+decompositions are
+
+\[
+ |P_B|=B\cup |C_B.\operatorname{suffix}|,
+\qquad
+ |C_B.\operatorname{suffix}|=B^+\cup
+   |C_+.\operatorname{suffix}|,
+\]
+
+with respective intersections ({x}) and ({y}).  Since (x\ne y),
+elementary set subtraction gives
+
+\[
+ |C_+.\operatorname{suffix}|=
+ |\gamma_D(e_B)|\setminus((B\cup B^+)\setminus\{y\})=R_B.
+\]
+
+The same intersection identities give
+
+\[
+ |C_+.\operatorname{suffix}|\cap(B\cup B^+)=\{y\}.
+\]
+
+The tail starts at (y), ends at the other endpoint of (e_B), is
+contained in the old second-edge carrier, and its relative interior is
+contained in the old second-edge relative interior.  Its carrier is in the
+(e_B)-part of (H), since it meets (B) nowhere and meets (B^+) only
+at the retained endpoint (y).  If the stored second-edge arc starts at
+(D(u)), its terminal endpoint is unchanged; if the stored arc ends at
+(D(u)), reversal makes the old source the terminal endpoint.  These are
+exactly all fields of
+\(\noderef{BigonRerouteOrderedBetaTailData}\).
+
+Every point of (B^+) that is an old crossing is (x) by the choice of
+(y).  A vertex image on (B^+) would lie in the old second-edge relative
+interior: neither endpoint can occur on this proper nested prefix, by the
+two singleton cut intersections.  This contradicts the vertex-avoidance
+field of \(\noderef{OrdinaryPolygonalDrawing}\), so (B^+) contains no
+vertex image.
+
+Finally consider a point of (A\setminus\{D(u),x\}).  It is in the
+relative interior of (e_A) and hence is not a vertex image.  Inspecting
+the edge-by-edge definition of (H), its own (e_A)-portion is excluded,
+and the (e_B)-portion cannot meet it because
+(A\cap|P_B|=\{D(u),x\}).  Therefore it lies in (H) exactly when it
+lies in the relative interior of a third edge.  Thus the exact set (X_A)
+equals (T_A).
+
+For a point of (B\setminus\{D(u),x\}), membership in (H) cannot come
+from the removed (e_B)-portion or from a vertex image.  It must come from
+the carrier of another edge, and vertex avoidance converts that carrier
+membership into relative-interior membership.  Hence every such contact is
+an old crossing.  Filtering the old crossing finset therefore gives the
+exact finite set (X_B).  Every third-edge contact counted by (T_B) lies
+in the unchanged third-edge part of (H), so (T_B\subseteq X_B).
+Consequently
+
+\[
+ |X_A|=|T_A|\le |T_B|\le |X_B|,
+\]
+
+which proves the final favorable contact inequality and completes every
+asserted part of the package.
+\end{proof}

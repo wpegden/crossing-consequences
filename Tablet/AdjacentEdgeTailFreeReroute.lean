@@ -14,6 +14,7 @@ import Tablet.OrdinaryCrossingLocalBranchDataThreePieceSuffixLift
 import Tablet.OrdinaryLabeledCrossingDiskFiniteEdgeSubstitution
 import Tablet.OrdinaryLabeledCrossingDiskWholeEdgeAssignmentLocalization
 import Tablet.OrdinaryLabeledCrossingDiskCleanification
+import Tablet.OrdinaryAdjacentEdgesFavorableTailFreeCandidate
 
 open Classical
 noncomputable section

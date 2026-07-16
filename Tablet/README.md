@@ -237,6 +237,7 @@
 | OneEdgeOldComponentBookkeeping | proof | - | closed |
 | OneEdgeRawLocalFiniteCover | proof | - | closed |
 | OpenConnectedComponentPolygonallyConnected | proof | - | closed |
+| OrdinaryAdjacentEdgesFavorableTailFreeCandidate | proof | A favorable tail-free adjacent-edge candidate | closed |
 | OrdinaryCleanLocalCrossing | definition | - | closed |
 | OrdinaryCleanLocalCrossingAffineTransport | proof | Affine transport of a clean local crossing | closed |
 | OrdinaryCleanLocalCrossingOfOpenSegments | proof | Finite-family separation at two open elementary segments | closed |
@@ -596,4 +597,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 578/591 closed
+**Summary:** 579/592 closed
