@@ -1,0 +1,69 @@
+\begin{lemma}[Labeled fillings in all crossing disks]
+Let \(D\) be an ordinary polygonal drawing of a finite simple graph and let
+\(F\) be a labeled crossing-disk family for \(D\).  Then there exists a
+labeled crossing-disk filling family subordinate to \(F\).
+\end{lemma}
+\begin{proof}
+By \noderef{OrdinaryLabeledCrossingDiskFamily}, the family \(F\) assigns a
+labeled disk datum to every old crossing center.  Fix such a center \(x\),
+abbreviate its datum by \(F_x\), and define two functions on \(\{0,1\}\) by
+taking
+\[
+ a_0=F_x.\mathsf{firstBranch.beforeGate},\qquad
+ a_1=F_x.\mathsf{secondBranch.beforeGate},
+\]
+and
+\[
+ b_0=F_x.\mathsf{firstBranch.afterGate},\qquad
+ b_1=F_x.\mathsf{secondBranch.afterGate}.
+\]
+Both local branches have the common positive radius stored in \(F_x\), and
+their gate-on-sphere fields say
+\(\operatorname{dist}(a_i,x)=\operatorname{dist}(b_i,x)=F_x.\mathsf{radius}\)
+for \(i=0,1\).
+
+We check the boundary-point injectivity required by
+\noderef{EndpointFixedPolygonalDiskFillingClean}.  Within the first label,
+\(a_0\ne b_0\), and within the second label, \(a_1\ne b_1\), by the
+within-branch gate inequalities in
+\noderef{OrdinaryCrossingLocalBranchData}.  The four cross-label inequalities
+stored by the disk datum \noderef{OrdinaryLabeledCrossingDiskData} give
+\[
+ a_0\ne a_1,\quad a_0\ne b_1,\quad
+ b_0\ne a_1,\quad b_0\ne b_1.
+\]
+These six inequalities cover every unordered pair among
+\(a_0,a_1,b_0,b_1\).  Hence the function from the disjoint union of the two
+copies of \(\{0,1\}\), equal to \(a\) on the first copy and \(b\) on the
+second, is injective.  This is exactly the finite case analysis used by the
+Lean proof.
+
+Apply \noderef{EndpointFixedPolygonalDiskFillingClean} with center \(x\),
+radius \(F_x.\mathsf{radius}\), index type \(\{0,1\}\), and boundary functions
+\(a,b\).  It returns two polygonal arcs \(\Gamma_{x,0},\Gamma_{x,1}\) with
+the prescribed sources and targets.  Their carriers lie in the old closed
+ball and their relative interiors lie in its open ball.  Specializing its
+no-shared-subarc and pairwise-uniqueness conclusions to the distinct indices
+\(0,1\) shows, respectively, that these two arcs share no nondegenerate
+elementary subarc and that their relative interiors meet at most once.
+
+Suppose \(p\) is an actual common relative-interior point.  The same endpoint
+filling lemma supplies a nonempty
+\noderef{OrdinaryCleanLocalCrossing} certificate \(C\) for the two arcs at
+\(p\).  Take \(m=C.\mathsf{firstIndex}\) and
+\(n=C.\mathsf{secondIndex}\).  The validity fields of \(C\) give the required
+index bounds; its two open-segment fields put \(p\) in the corresponding open
+elementary segments; and its direction field says that the second directed
+segment vector is not a real scalar multiple of the first.  Retain both this
+explicit open-segment witness and the full nonempty clean certificate.
+
+Make this choice independently for every \(x\) in the finite crossing set,
+using finite classical choice.  Set the owner assignment at side \(0\) to the
+first stored edge and at side \(1\) to the second stored edge.  The preceding
+endpoint, containment, no-sharing, uniqueness, open-transversality, and clean
+crossing conclusions hold pointwise in \(x\), so they assemble into exactly
+the structure defined in
+\noderef{OrdinaryLabeledCrossingDiskFillingFamily}.  The construction nowhere
+asserts the existence of a common point, and therefore includes both the
+one-crossing and zero-crossing outcomes.
+\end{proof}

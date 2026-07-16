@@ -1,0 +1,40 @@
+\begin{definition}
+Let \(D\) be an ordinary polygonal drawing of a finite simple graph, let
+\(F\) be a labeled crossing-disk family in the sense of
+\noderef{OrdinaryLabeledCrossingDiskFamily}, and write \(F_x\) for its disk
+datum at an old crossing center \(x\).  A \emph{labeled crossing-disk filling
+family subordinate to \(F\)} assigns to every \(x\) and every side
+\(i\in\{0,1\}\) an owner edge \(e_{x,i}\) and a polygonal filling arc
+\(\Gamma_{x,i}\).  The assignments identify side \(0\) with the first label
+of \(F_x\) and side \(1\) with its second label:
+
+\[
+ e_{x,0}=F_x.\mathsf{firstEdge},\qquad
+ e_{x,1}=F_x.\mathsf{secondEdge}.
+\]
+
+They also preserve the orientations recorded by the two local branches.
+Thus \(\Gamma_{x,0}\) runs from the first branch's before-gate to its
+after-gate, and \(\Gamma_{x,1}\) runs from the second branch's before-gate to
+its after-gate.  For each \(i\), the carrier of \(\Gamma_{x,i}\) is contained
+in the closed ball \(\overline B(x,F_x.\mathsf{radius})\), while its relative
+interior is contained in the corresponding open ball.
+
+For every \(x\), the two fillings share no nondegenerate elementary subarc:
+there do not exist elementary-segment indices \(m,n\) and distinct points
+\(p,q\) for which \([p,q]\) is contained in the intersection of the \(m\)-th
+elementary segment of \(\Gamma_{x,0}\) and the \(n\)-th elementary segment of
+\(\Gamma_{x,1}\).  Their relative interiors meet in at most one point.
+Moreover, at every actual common relative-interior point \(p\), there are
+valid elementary-segment indices \(m,n\) such that \(p\) lies in the open
+elementary segments
+\((\Gamma_{x,0}[m],\Gamma_{x,0}[m+1])\) and
+\((\Gamma_{x,1}[n],\Gamma_{x,1}[n+1])\), and the directed vector of the
+second segment is not a real scalar multiple of the directed vector of the
+first.  Finally, every such \(p\) carries an
+\noderef{OrdinaryCleanLocalCrossing} certificate for the two-member family
+\(i\mapsto\Gamma_{x,i}\).
+
+No common point is required to exist: the two fillings at a center may meet
+once transversely or may be disjoint.
+\end{definition}

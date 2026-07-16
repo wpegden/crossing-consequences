@@ -2,7 +2,7 @@
 
 | Name | Env | Kind | Status | Labels | Title | Imports |
 |------|-----|------|--------|--------|-------|---------|
-| AdjacentEdgeTailFreeReroute | lemma | proof | open | - | The tail-free strict-reduction primitive | ArcCrossingOldPrefixDisjointTail, BigonReroute, OrdinaryLabeledCrossingDiskFamilyExists, OrdinaryPolygonalDrawing, PolygonalArcCollar, PolygonalArcFiniteInteriorFirstPoint, PolygonalArcReverse |
+| AdjacentEdgeTailFreeReroute | lemma | proof | open | - | The tail-free strict-reduction primitive | ArcCrossingOldPrefixDisjointTail, BigonReroute, OrdinaryLabeledCrossingDiskFamilyExists, OrdinaryLabeledCrossingDiskFillingFamilyExists, OrdinaryPolygonalDrawing, PolygonalArcCollar, PolygonalArcFiniteInteriorFirstPoint, PolygonalArcReverse |
 | AffineInterpolationInteriorZeroParity | helper | proof | closed | - | - | Preamble |
 | ArcCrossingAttachmentClearance | helper | proof | closed | - | Attachment clearance for finitely many pendant-arc crossings | PolygonalArcCarrierCompact, PolygonalPath |
 | ArcCrossingBypassRegionData | helper | proof | closed | - | Connected bypass region and occurrence cuts for a pendant arc | ArcCrossingAttachmentClearance, ArcCrossingCollarBridgeData, ArcCrossingFirstSegmentIndex, ArcCrossingFirstSegmentPrefixPoint, ArcCrossingOrderedTailArc, ArcCrossingOrientedCrossingData, ArcCrossingTailSourcePrefixData, ArcCrossingTerminalSlitDiskData, ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PlanarSlitDiskEndpointConesAvoidRay, PolygonalArc, PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow, PolygonalArcCollarControlRadiiExistsBelow, PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCollarOrientedSeparatedTubeData, PolygonalArcCollarSeparatedTubeData, PolygonalArcCollarVertexLocalPieceData, PolygonalArcEndpointIsolation, PolygonalArcEndpointIsolationExists, PolygonalArcInitialEndpointCone, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcSideStripAssembly, PolygonalArcTerminalEndpointLeftCone, PolygonalPathFiniteOccurrenceLocalCuts, PolygonalPathInGeneralPosition, PolygonalSideStrips, PolygonallyPathConnected, PositiveSeparation |
@@ -259,6 +259,8 @@
 | OrdinaryLabeledCrossingDiskDataExistsBelow | lemma | proof | closed | - | A labeled crossing disk below any prescribed radius | OrdinaryCrossingLocalBranchDataExistsBelow, OrdinaryLabeledCrossingDiskData |
 | OrdinaryLabeledCrossingDiskFamily | definition | definition | closed | - | - | OrdinaryLabeledCrossingDiskData |
 | OrdinaryLabeledCrossingDiskFamilyExists | lemma | proof | closed | - | Labeled disks around all old crossings | OrdinaryCrossingLocalBranchDataExistsBelow, OrdinaryLabeledCrossingDiskDataExistsBelow, OrdinaryLabeledCrossingDiskFamily |
+| OrdinaryLabeledCrossingDiskFillingFamily | definition | definition | closed | - | - | OrdinaryCleanLocalCrossing, OrdinaryLabeledCrossingDiskFamily |
+| OrdinaryLabeledCrossingDiskFillingFamilyExists | lemma | proof | closed | - | Labeled fillings in all crossing disks | EndpointFixedPolygonalDiskFillingClean, OrdinaryLabeledCrossingDiskFillingFamily |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
 | OrdinaryPolygonalDrawingNonempty | lemma | proof | closed | - | Existence of ordinary polygonal drawings | OrdinaryDrawingEmptyPartialData, OrdinaryDrawingFiniteEdgeOrder, OrdinaryDrawingPartialDataComplete, OrdinaryDrawingPartialDataOneEdgeExtension, OrdinaryPolygonalDrawing, TwoSegmentPolygonalArc |
 | PendantArcComplementConnected | lemma | proof | closed | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSetWithVertices, PolygonallyPathConnected |
@@ -580,4 +582,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 576 nodes | **Closed:** 563 | **Open:** 13
+**Total:** 578 nodes | **Closed:** 565 | **Open:** 13
