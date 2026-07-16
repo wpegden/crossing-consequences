@@ -241,6 +241,7 @@
 | OrdinaryCleanLocalCrossingAffineTransport | proof | Affine transport of a clean local crossing | closed |
 | OrdinaryCleanLocalCrossingOfOpenSegments | proof | Finite-family separation at two open elementary segments | closed |
 | OrdinaryCrossingLocalBranchData | definition | - | closed |
+| OrdinaryCrossingLocalBranchDataExistsBelow | proof | Uniform local branch data below a positive radius | closed |
 | OrdinaryDrawingAuxiliaryBendPointAvoidance | proof | Auxiliary bend point avoiding finite forbidden lines | closed |
 | OrdinaryDrawingEmptyPartialData | proof | Empty partial ordinary drawing | closed |
 | OrdinaryDrawingFiniteEdgeOrder | proof | Finite edge order | closed |
@@ -579,4 +580,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 560/574 closed
+**Summary:** 561/575 closed

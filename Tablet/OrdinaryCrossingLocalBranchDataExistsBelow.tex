@@ -1,0 +1,104 @@
+\begin{lemma}[Uniform local branch data below a positive radius]
+Let \(\gamma\) be a polygonal arc and let
+\(p\in\gamma^{\circ}\).  There is a real number \(\epsilon>0\) such that,
+for every \(0<r<\epsilon\), there are local branch data
+\[
+  \operatorname{OrdinaryCrossingLocalBranchData}(\gamma,p,r)
+\]
+in the sense of \noderef{OrdinaryCrossingLocalBranchData}.
+\end{lemma}
+\begin{proof}
+By \noderef{PolygonalArc}, write the finite vertex list of \(\gamma\) as
+\(v_0,\ldots,v_n\), and use its carrier and elementary-segment intersection
+fields below.  We first record a finite-separation observation used in both
+cases.  Suppose that indices
+\(i_-\) and \(i_+\) have been chosen so that every elementary segment not
+having one of these indices misses \(p\).  Let
+\[
+ F=\bigcup_{j\ne i_-,i_+}[v_j,v_{j+1}].
+\]
+This is a finite union of closed segments and hence is closed.  The assumed
+local classification says \(p\notin F\), so there is \(\delta>0\) with
+\(B(p,\delta)\cap F=\varnothing\).  Consequently, for every
+\(0<r<\delta\),
+\[
+ \overline B(p,r)\cap |\gamma|
+ =\overline B(p,r)\cap
+   \bigl([v_{i_-},v_{i_-+1}]\cup[v_{i_+},v_{i_++1}]\bigr).                 \tag{1}
+\]
+Indeed, the inclusion from right to left follows from the carrier formula
+for a polygonal arc.  For the converse, a point of the left side lies on
+some elementary segment.  If its index is not \(i_-\) or \(i_+\), the point
+belongs to \(F\), while its distance from \(p\) is at most \(r<\delta\), a
+contradiction.
+
+We now distinguish whether \(p\) is listed.  First suppose that
+\(p=v_k\).  Because \(p\in\gamma^\circ\), it is neither the source nor the
+target, so \(0<k<n\).  Put
+\[
+ i_-=k-1,\qquad i_+=k.
+\]
+These indices are valid.  Every other elementary segment misses \(p\): if
+\(p\in[v_j,v_{j+1}]\) for \(j\ne k-1,k\), then
+\noderef{PolygonalArcVertexAvoidsNonincidentSegment}, applied to the listed
+vertex \(v_k\), gives a contradiction.  Thus (1) holds for these two
+incident segments.
+
+The two far endpoints \(v_{k-1}\) and \(v_{k+1}\) differ from \(p\), by
+nodup of the vertex list.  Shrink \(\delta\), if necessary, to a positive
+number \(\epsilon\) smaller than both corresponding distances.  Fix
+\(0<r<\epsilon\).  Apply
+\noderef{StraightSegmentEndpointSphereBranch} first to the segment
+\([p,v_{k-1}]\) and then to \([p,v_{k+1}]\).  It gives unique points
+\(g_-\) and \(g_+\), respectively, on the sphere \(S(p,r)\).  Positivity of
+\(r\) excludes \(p\), and the strict distance bounds exclude the far
+endpoints.  Hence
+\[
+  g_-\in(v_{k-1},p),\qquad g_+\in(p,v_{k+1}).
+\]
+The adjacent elementary segments meet exactly at \(p\), whereas both gates
+have positive distance \(r\) from \(p\); therefore \(g_-\ne g_+\).
+Equation (1) is the required closed-ball carrier equation.  On the sphere,
+each of its two segments contributes exactly its unique gate by
+\noderef{StraightSegmentEndpointSphereBranch}, so
+\[
+ S(p,r)\cap|\gamma|=\{g_-,g_+\}.
+\]
+Together with \(i_+=i_-+1\) and \(p=v_{i_+}\), these facts give every field
+of \noderef{OrdinaryCrossingLocalBranchData} in the listed-bend case.
+
+Suppose instead that \(p\) is not a listed vertex.  The carrier equation
+places \(p\) on some elementary segment \([v_i,v_{i+1}]\).  Since neither
+endpoint equals \(p\), in fact \(p\in(v_i,v_{i+1})\).  This elementary
+segment is unique.  To see this, if another segment also contained \(p\),
+the segment-intersection field of a polygonal arc would make the two
+segments disjoint, except possibly for a common listed endpoint of adjacent
+segments.  The former alternative is impossible, and the latter would make
+\(p\) listed.  Thus the finite-separation observation applies with
+\(i_-=i_+=i\), and (1) reduces to the single segment
+\([v_i,v_{i+1}]\).
+
+Again shrink the positive separation radius below both
+\(\operatorname{dist}(p,v_i)\) and
+\(\operatorname{dist}(p,v_{i+1})\), and fix a smaller positive \(r\).
+The two applications of
+\noderef{StraightSegmentEndpointSphereBranch} to \([p,v_i]\) and
+\([p,v_{i+1}]\) give gates
+\[
+ g_-\in(v_i,p),\qquad g_+\in(p,v_{i+1})
+\]
+on \(S(p,r)\).  They are distinct: by
+\noderef{StraightSegmentInteriorSphereBranch}, the sphere meets the whole
+segment \([v_i,v_{i+1}]\) in two distinct points, while every point of this
+segment lies in \([v_i,p]\) or in \([p,v_{i+1}]\); uniqueness on the two
+half-segments identifies those two sphere points with \(g_-\) and \(g_+\).
+The same half-segment decomposition and endpoint uniqueness show that every
+point of \(S(p,r)\cap[v_i,v_{i+1}]\) is one of these two gates.  Combining
+this with (1) gives the required sphere-carrier equation.  With both stored
+indices equal to \(i\) and \(p\in(v_i,v_{i+1})\), all remaining fields of
+\noderef{OrdinaryCrossingLocalBranchData} follow.
+
+Taking the positive shrunken separation radius in the appropriate one of
+the two exhaustive cases proves the claimed uniform assertion for every
+\(0<r<\epsilon\).
+\end{proof}

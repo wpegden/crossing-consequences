@@ -239,6 +239,7 @@
 | OrdinaryCleanLocalCrossingAffineTransport | lemma | proof | closed | - | Affine transport of a clean local crossing | OrdinaryCleanLocalCrossing |
 | OrdinaryCleanLocalCrossingOfOpenSegments | lemma | proof | closed | - | Finite-family separation at two open elementary segments | OrdinaryCleanLocalCrossing |
 | OrdinaryCrossingLocalBranchData | definition | definition | closed | - | - | PolygonalArc |
+| OrdinaryCrossingLocalBranchDataExistsBelow | lemma | proof | closed | - | Uniform local branch data below a positive radius | OrdinaryCrossingLocalBranchData, PolygonalArcVertexAvoidsNonincidentSegment, StraightSegmentEndpointSphereBranch, StraightSegmentInteriorSphereBranch |
 | OrdinaryDrawingAuxiliaryBendPointAvoidance | helper | proof | closed | - | Auxiliary bend point avoiding finite forbidden lines | FinitePointLineAvoidance |
 | OrdinaryDrawingEmptyPartialData | lemma | proof | closed | - | Empty partial ordinary drawing | OrdinaryDrawingPartialData, OrdinaryDrawingVertexPlacementExists |
 | OrdinaryDrawingFiniteEdgeOrder | lemma | proof | closed | - | Finite edge order | Preamble |
@@ -256,7 +257,7 @@
 | OrdinaryDrawingVertexPlacementExists | lemma | proof | closed | - | Injective finite vertex placements | Preamble |
 | OrdinaryLabeledCrossingDiskData | definition | definition | closed | - | - | OrdinaryCrossingLocalBranchData, OrdinaryPolygonalDrawing |
 | OrdinaryLabeledCrossingDiskFamily | definition | definition | closed | - | - | OrdinaryLabeledCrossingDiskData |
-| OrdinaryLabeledCrossingDiskFamilyExists | lemma | proof | open | - | Labeled disks around all old crossings | OrdinaryLabeledCrossingDiskFamily |
+| OrdinaryLabeledCrossingDiskFamilyExists | lemma | proof | open | - | Labeled disks around all old crossings | OrdinaryCrossingLocalBranchDataExistsBelow, OrdinaryLabeledCrossingDiskFamily |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
 | OrdinaryPolygonalDrawingNonempty | lemma | proof | closed | - | Existence of ordinary polygonal drawings | OrdinaryDrawingEmptyPartialData, OrdinaryDrawingFiniteEdgeOrder, OrdinaryDrawingPartialDataComplete, OrdinaryDrawingPartialDataOneEdgeExtension, OrdinaryPolygonalDrawing, TwoSegmentPolygonalArc |
 | PendantArcComplementConnected | lemma | proof | closed | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSetWithVertices, PolygonallyPathConnected |
@@ -578,4 +579,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 574 nodes | **Closed:** 560 | **Open:** 14
+**Total:** 575 nodes | **Closed:** 561 | **Open:** 14
