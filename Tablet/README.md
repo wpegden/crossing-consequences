@@ -264,6 +264,7 @@
 | OrdinaryDrawingPartialDataOneEdgeExtension | proof | Extending an ordinary partial drawing by one edge | closed |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | proof | - | closed |
 | OrdinaryDrawingVertexPlacementExists | proof | Injective finite vertex placements | closed |
+| OrdinaryLabeledCrossingDiskCleanification | proof | Cleanification with one-way crossing provenance | closed |
 | OrdinaryLabeledCrossingDiskData | definition | - | closed |
 | OrdinaryLabeledCrossingDiskDataExistsBelow | proof | A labeled crossing disk below any prescribed radius | closed |
 | OrdinaryLabeledCrossingDiskFamily | definition | - | closed |
@@ -595,4 +596,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 577/590 closed
+**Summary:** 578/591 closed

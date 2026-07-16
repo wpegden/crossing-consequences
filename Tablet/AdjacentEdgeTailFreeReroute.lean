@@ -13,6 +13,7 @@ import Tablet.OrdinaryCrossingLocalBranchDataThreePiecePrefixLift
 import Tablet.OrdinaryCrossingLocalBranchDataThreePieceSuffixLift
 import Tablet.OrdinaryLabeledCrossingDiskFiniteEdgeSubstitution
 import Tablet.OrdinaryLabeledCrossingDiskWholeEdgeAssignmentLocalization
+import Tablet.OrdinaryLabeledCrossingDiskCleanification
 
 open Classical
 noncomputable section

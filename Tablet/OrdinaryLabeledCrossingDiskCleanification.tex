@@ -1,0 +1,161 @@
+\begin{lemma}[Cleanification with one-way crossing provenance]
+Let \(D\) be an ordinary polygonal drawing of a finite simple graph, let
+\(F\) be a labeled family of pairwise disjoint old crossing disks, and let
+\(L\) be a subordinate filling family.  There is an ordinary polygonal
+drawing \(D_{\mathrm{cl}}\) with the same vertex placement as \(D\) and
+\[
+ |D_{\mathrm{cl}}.\mathsf{crossingSet}|
+ \leq |D.\mathsf{crossingSet}|.
+\]
+Moreover, there is an injective provenance map from the crossings of
+\(D_{\mathrm{cl}}\) to the crossings of \(D\).  If a new crossing \(p\)
+has provenance \(x\), then \(p\) lies in the open disk at \(x\), that disk
+is the unique old open crossing disk containing \(p\), and \(p\) lies in
+the relative interiors of both filling arcs at \(x\) and of the two final
+edge arcs labeled by \(F_x.\mathsf{firstEdge}\) and
+\(F_x.\mathsf{secondEdge}\).  On each of those two final arcs there is an
+open elementary segment containing \(p\), and the directions of the two
+segments are not scalar multiples.
+
+If equality holds in the displayed cardinal inequality, then every old
+crossing \(x\) is the provenance of a new crossing \(p\), and this \(p\)
+has all the disk, filling, owner-edge, and final open-segment properties
+just listed.
+\end{lemma}
+\begin{proof}
+Apply
+\noderef{OrdinaryLabeledCrossingDiskWholeEdgeAssignmentLocalization} and
+write \(Q_e\) for its assigned arc for the edge \(e\).  Thus the endpoints
+of \(Q_e\) are the endpoints of the old edge arc, its carrier agrees with
+the old carrier outside the union of all old crossing balls, and every
+meeting of two distinct assigned relative interiors has the localization
+and owner-label properties stated in that result.
+
+For each old crossing \(x\), define one ambient candidate point \(c_x\).
+If the relative interiors of the two filling arcs at \(x\) meet, choose
+\(c_x\) in their intersection; otherwise put \(c_x=x\).  This choice does
+not assert that \(c_x\) is a crossing of the final assignment.  The
+\texttt{pair\_meets\_at\_most\_once} field of
+\noderef{OrdinaryLabeledCrossingDiskFillingFamily} shows that whenever a
+point \(p\) belongs to both filling relative interiors at \(x\), one has
+\(p=c_x\).  Let
+\[
+ C=\{c_x:x\in D.\mathsf{crossingSet}\}.
+\]
+This is a finite set because it is the image of the finite old crossing
+set.
+
+We verify the localization hypothesis of
+\noderef{FiniteLocalizedPolygonalEdgeAssignmentCertification}.  Suppose
+\(e_1\ne e_2\) and
+\[
+ p\in\operatorname{relint}(Q_{e_1})\cap
+       \operatorname{relint}(Q_{e_2}).
+\]
+The whole-edge localization theorem gives an old crossing \(x\) such that
+\(p\) belongs to both filling relative interiors at \(x\).  The preceding
+uniqueness observation gives \(p=c_x\), hence \(p\in C\).  The
+certification theorem therefore supplies a finite set
+\(C_{\mathrm{cl}}\subseteq C\) whose members are exactly the common
+relative-interior points of two distinct assigned arcs.  It also supplies
+closed-elementary-segment transversality at every such point and the
+absence of a shared nondegenerate elementary subarc between distinct
+assigned edges.
+
+We now construct \(D_{\mathrm{cl}}\).  Use
+\(D.\mathsf{vertexPlacement}\) as its vertex placement, \(Q_e\) as its
+edge arc, and \(C_{\mathrm{cl}}\) as its crossing set.  Injectivity of the
+vertex placement is inherited from \(D\).  The endpoint field follows by
+combining the endpoint field of \(D\) with the source and target
+equalities for \(Q_e\).
+
+The vertex-avoidance field requires a separate argument.  Suppose that a
+vertex placement \(D(v)\) belonged to
+\(\operatorname{relint}(Q_e)\).  If it lay in one of the old open crossing
+balls, then it would lie in the corresponding closed ball, contradicting
+the \texttt{no\_vertex\_in\_closedBall} field of
+\noderef{OrdinaryLabeledCrossingDiskData}.  Otherwise it lies outside the
+union of all old open crossing balls.  Exact carrier agreement outside
+that union places it on the old carrier of \(e\).  By
+\noderef{PolygonalArc}, relative-interior membership on \(Q_e\) means that
+the point is on its carrier and is neither its source nor its target.
+The endpoint equalities therefore say that it is neither endpoint of the
+old edge arc.  It consequently lies in the old relative interior,
+contrary to the vertex-avoidance field of
+\noderef{OrdinaryPolygonalDrawing}.
+
+The no-three-edge field is also proved independently of the certification
+theorem.  Suppose three pairwise distinct assigned edge interiors
+\(Q_{e_1},Q_{e_2},Q_{e_3}\) met at \(p\).  Localizing the meeting of
+\(e_1,e_2\) gives a disk \(x\), and localizing the meeting of \(e_1,e_3\)
+gives a disk \(y\).  The first localization says that \(x\) is the unique
+old open ball containing \(p\), so \(y=x\).  At this common disk, each
+localized pair must be precisely the pair consisting of the stored first
+and second owner labels, in one of the two possible orders.  Those two
+labels are distinct by
+\noderef{OrdinaryLabeledCrossingDiskData}.  Comparing the two ordered
+alternatives either identifies \(e_2=e_3\) or identifies the first and
+second stored labels.  Both conclusions are impossible.  Hence no three
+pairwise distinct final edge interiors meet.
+
+Use the transversality and no-shared-subarc conclusions of
+\noderef{FiniteLocalizedPolygonalEdgeAssignmentCertification} for the
+corresponding two drawing fields, and use its crossing-set specification
+for the crossing-set field.  Finally, define the adjacent-edge crossing
+count to be the cardinality of the required filter of
+\(C_{\mathrm{cl}}\).  Its defining equality then holds by construction.
+This completes the construction of an ordinary polygonal drawing
+\(D_{\mathrm{cl}}\) with the asserted vertex placement.
+
+We next record all local data at an actual crossing \(p\) of
+\(D_{\mathrm{cl}}\).  The crossing-set specification gives distinct
+edges \(e_1,e_2\) whose assigned relative interiors contain \(p\).
+Whole-edge localization gives an old crossing \(x\), proves that \(p\)
+lies in its open ball, and proves that this is the unique old open crossing
+ball containing \(p\).  Its two label alternatives show, independently
+of their order, that \(p\) belongs to both filling relative interiors.
+They also show that \(p\) lies in the final relative interiors of the
+edges labeled \(F_x.\mathsf{firstEdge}\) and
+\(F_x.\mathsf{secondEdge}\).
+
+Apply the \texttt{crossing\_open\_segments} field of
+\noderef{OrdinaryLabeledCrossingDiskFillingFamily} at this filling
+meeting.  It gives open elementary filling segments containing \(p\),
+with direction vectors \(v_0,v_1\), such that \(v_1\) is not a scalar
+multiple of \(v_0\).  Apply the filling-segment transfer clause of
+\noderef{OrdinaryLabeledCrossingDiskWholeEdgeAssignmentLocalization} to
+the two segments.  The owner identities for sides \(0\) and \(1\)
+identify their final edges with the stored first and second labels.  We
+obtain open final elementary segments containing \(p\), with direction
+vectors
+\[
+ w_0=a v_0,\qquad w_1=b v_1,
+\]
+where \(a\ne0\) and \(b\ne0\).  These final directions are not scalar
+multiples.  Indeed, if \(w_1=t w_0\), then
+\[
+ v_1=b^{-1}w_1=b^{-1}t w_0=(b^{-1}ta)v_0,
+\]
+contradicting the choice of \(v_0,v_1\).  This proves every clause of the
+local witness asserted in the statement.
+
+For each \(p\in C_{\mathrm{cl}}\), choose the old crossing \(x\) supplied
+by this local construction and call it \(\pi(p)\).  Suppose
+\(\pi(p)=\pi(q)=x\).  The local-witness clauses put both \(p\) and \(q\)
+in the relative interiors of both filling arcs at \(x\).  The
+\texttt{pair\_meets\_at\_most\_once} field then gives \(p=q\).  Thus
+\(\pi:C_{\mathrm{cl}}\to D.\mathsf{crossingSet}\) is injective, and
+finiteness gives
+\[
+ |C_{\mathrm{cl}}|\le |D.\mathsf{crossingSet}|.
+\]
+
+Finally suppose equality holds.  An injection between finite sets of
+equal cardinality is bijective, so \(\pi\) is surjective.  For every old
+crossing \(x\), choose \(p\in C_{\mathrm{cl}}\) with \(\pi(p)=x\).
+Substituting this equality into the already proved local-witness statement
+for \(p\) supplies its membership in the disk and filling interiors, its
+membership in the two stored final owner edges, and its two open
+nonparallel final elementary segments.  This is precisely the claimed
+equality-only survivor assertion.
+\end{proof}
