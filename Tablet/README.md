@@ -271,6 +271,7 @@
 | OrdinaryLabeledCrossingDiskFillingFamily | definition | - | closed |
 | OrdinaryLabeledCrossingDiskFillingFamilyExists | proof | Labeled fillings in all crossing disks | closed |
 | OrdinaryLabeledCrossingDiskFiniteEdgeSubstitution | proof | Finite substitution along one edge | closed |
+| OrdinaryLabeledCrossingDiskWholeEdgeAssignmentLocalization | proof | Localized whole-edge assignment | closed |
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | OrdinaryPolygonalDrawingNonempty | proof | Existence of ordinary polygonal drawings | closed |
 | PendantArcComplementConnected | proof | - | closed |
@@ -594,4 +595,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 576/589 closed
+**Summary:** 577/590 closed

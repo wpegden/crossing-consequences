@@ -1,0 +1,144 @@
+\begin{lemma}[Localized whole-edge assignment]
+Let (D) be an ordinary polygonal drawing of a finite simple graph, let
+(F) be a labeled crossing-disk family for (D), and let (L) be a
+labeled filling family subordinate to (F).  Put
+\[
+  U=\bigcup_{x\in D.\mathsf{crossingSet}}
+       B\bigl(x,F_x.\mathsf{radius}\bigr),
+  \qquad F_x=F.\mathsf{disk}(x),
+\]
+and, for a crossing center (x) and an edge (e), put
+\[
+  \sigma_x(e)=
+  \begin{cases}
+    0,&F_x.\mathsf{firstEdge}=e,\\
+    1,&F_x.\mathsf{firstEdge}\ne e.
+  \end{cases}
+\]
+There is an assignment (e\mapsto Q_e) of a polygonal arc to every edge
+with the following properties.
+\begin{enumerate}
+\item The source and target of (Q_e) equal those of
+(D.\mathsf{edgeArc}(e)).
+\item Outside all old crossing balls,
+\[
+  \operatorname{carr}(Q_e)\setminus U
+   =\operatorname{carr}(D.\mathsf{edgeArc}(e))\setminus U.
+\]
+\item If (e) is one of the two owner labels of (F_x), then
+\[
+  \overline B(x,F_x.\mathsf{radius})\cap\operatorname{carr}(Q_e)
+   =\operatorname{carr}(L.\mathsf{fillingArc}(x,\sigma_x(e))).
+\]
+If (e) is neither owner label, this intersection is empty.
+\item If (z) lies in the open (m)-th elementary segment of
+(L.\mathsf{fillingArc}(x,i)), where (i\in\{0,1\}), then (z) lies
+in an open elementary segment of (Q_{L.\mathsf{ownerEdge}(x,i)}), and
+the directed vector of that segment is a nonzero real scalar multiple of
+the directed vector of the filling segment.
+\item Suppose (e_1\ne e_2) and
+\[
+ p\in\operatorname{relint}(Q_{e_1})\cap
+       \operatorname{relint}(Q_{e_2}).
+\]
+Then there is a crossing center (x) such that (p) lies in the open
+ball of (F_x), and this (x) is the unique old crossing center whose
+open ball contains (p).  Moreover, exactly one of the following two
+labelled alternatives holds:
+\[
+\begin{aligned}
+ &F_x.\mathsf{firstEdge}=e_1,\quad
+   F_x.\mathsf{secondEdge}=e_2,\quad
+   p\in\operatorname{relint}(L.\mathsf{fillingArc}(x,0))\cap
+        \operatorname{relint}(L.\mathsf{fillingArc}(x,1));\\
+ &F_x.\mathsf{secondEdge}=e_1,\quad
+   F_x.\mathsf{firstEdge}=e_2,\quad
+   p\in\operatorname{relint}(L.\mathsf{fillingArc}(x,1))\cap
+        \operatorname{relint}(L.\mathsf{fillingArc}(x,0)).
+\end{aligned}
+\]
+Finally, (p) is the unique point common to the relative interiors of
+the two filling arcs at (x).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For each edge (e), apply
+\noderef{OrdinaryLabeledCrossingDiskFiniteEdgeSubstitution} and choose one
+of the resulting arcs; call it (Q_e).  That theorem immediately gives
+the endpoint equalities, the exact carrier equality outside the union of
+balls owned by (e), the exact carrier formula in every owned closed
+ball, and the required nonzero-direction lift for each filling segment.
+For side (0), the filling-family owner identity says that its owner is
+the first label, so the side selected by the fixed-edge theorem is (0).
+For side (1), its owner is the second label; the two labels are distinct,
+so the selected side is (1).  This proves the segment-lift assertion for
+both values of (i).
+
+We first record two consequences needed to pass from per-edge substitution
+to a whole assignment.  If a point of an old edge carrier lies in the
+closed ball at (x), then it lies in the relative interior of that old
+edge.  Indeed, the endpoints of every old edge arc are vertex placements
+by \noderef{OrdinaryPolygonalDrawing}, while the disk datum excludes every
+vertex placement from its closed ball.  Thus the point is in the carrier
+but is neither endpoint, which is precisely relative-interior membership
+by \noderef{PolygonalArc}.
+
+Next let (e) be a nonowner of (F_x).  We claim that the closed ball at
+(x) is disjoint from (Q_e).  A point (z) in that intersection cannot
+lie in any ball owned by (e): every such ball is disjoint from the ball
+at (x), by the pairwise-disjointness field of
+\noderef{OrdinaryLabeledCrossingDiskFamily}.  The outside identity from
+\noderef{OrdinaryLabeledCrossingDiskFiniteEdgeSubstitution} therefore puts
+(z) on the old edge (e).  The exact local drawing-carrier formula in
+\noderef{OrdinaryLabeledCrossingDiskData} then puts (z) on at least one
+of the two old owner edges at (x).  By the preceding paragraph, all of
+these carrier memberships are relative-interior memberships.  Hence (z)
+is an old crossing of (e) with that owner edge.  The disk contains no old
+crossing center other than (x), so (z=x).  But at (x) both stored
+owner edges already have relative-interior membership.  Since (e) is
+distinct from both owner labels and those labels are distinct, this gives
+three distinct old edge interiors through (x), contrary to the
+no-three-edge field of \noderef{OrdinaryPolygonalDrawing}.  This proves the
+nonowner intersection is empty.
+
+The fixed-edge outside identity now strengthens to the asserted identity
+outside (U).  Indeed, a point outside all old crossing balls is in
+particular outside every ball owned by (e), so either direction of the
+fixed-edge equality transfers its carrier membership, while its
+outside-(U) membership is unchanged.  The owned closed-ball equality is
+already the fixed-edge conclusion, and the preceding paragraph supplies
+the nonowner equality.  Thus assertions 1--4 hold.
+
+It remains to prove localization.  Let (p) lie in the relative interiors
+of (Q_{e_1}) and (Q_{e_2}), with (e_1\ne e_2).  Suppose first that
+(p\notin U).  The outside-(U) equalities put (p) on both old carriers.
+The endpoint equalities for (Q_{e_1}) and (Q_{e_2}), together with the
+fact that (p) is in their relative interiors, show that (p) is not an
+endpoint of either corresponding old arc.  Thus (p) belongs to both old
+relative interiors, and the crossing-set specification in
+\noderef{OrdinaryPolygonalDrawing} makes (p) an old crossing center.
+The radius of its labeled disk is positive, because it is the radius of
+the stored first local branch.  Hence that center lies in its own open
+ball, contradicting (p\notin U).  Therefore (p) lies in the open ball
+of some old crossing center (x).  If it also lay in the open ball of a
+different center (y), then it would lie in both corresponding closed
+balls, contradicting their pairwise disjointness.  Thus (x) is unique.
+
+Since (p) lies in the carrier of (Q_{e_1}) inside the closed ball at
+(x), the nonowner equality shows that (e_1) is one of the two stored
+owners.  The same holds for (e_2).  The edges are distinct and the owner
+labels are distinct, so either (e_1) is the first label and (e_2) the
+second, or the reverse.  In the first case the two owned closed-ball
+equalities put (p) in the carriers of filling sides (0) and (1); in
+the second case they put it in sides (1) and (0), respectively.  The
+endpoints of each filling arc are the corresponding before- and
+after-gates, and those gates lie on the boundary sphere by
+\noderef{OrdinaryLabeledCrossingDiskFillingFamily} and
+\noderef{OrdinaryLabeledCrossingDiskData}.  Since (p) lies in the open
+ball, it is not a filling endpoint.  Its two filling-carrier memberships
+are therefore relative-interior memberships, giving the stated labelled
+alternative.  Finally, the `pair_meets_at_most_once` field of
+\noderef{OrdinaryLabeledCrossingDiskFillingFamily}, applied to this meeting
+and to any other common filling-relative-interior point, proves that the
+other point equals (p).
+\end{proof}
