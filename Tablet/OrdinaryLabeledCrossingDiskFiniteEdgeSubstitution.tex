@@ -1,0 +1,176 @@
+\begin{lemma}[Finite substitution along one edge]
+Let \(D\) be an ordinary polygonal drawing of a finite simple graph, let
+\(F\) be a finite labeled crossing-disk family for \(D\), let \(L\) be a
+labeled crossing-disk filling family subordinate to \(F\), and fix an edge
+\(e\).  Write \(X\) for the finite subtype of crossing centers of \(D\), put
+\(F_x=F.\mathsf{disk}(x)\), and
+define
+\[
+  \Omega_e=\{x\in X:F_x.\mathsf{firstEdge}=e
+                    \text{ or }F_x.\mathsf{secondEdge}=e\}.
+\]
+For \(x\in X\), put
+\[
+  \sigma_e(x)=
+  \begin{cases}
+    0,&F_x.\mathsf{firstEdge}=e,\\
+    1,&F_x.\mathsf{firstEdge}\ne e.
+  \end{cases}
+\]
+For a finite set \(S\subseteq X\), set
+\[
+ U^\circ(S)=\bigcup_{x\in S}B(x,F_x.\mathsf{radius}),\qquad
+ \overline U(S)=\bigcup_{x\in S}\overline B(x,F_x.\mathsf{radius}),
+\]
+and
+\[
+ \Phi_e(S)=\bigcup_{x\in S}
+   \operatorname{carr}(L.\mathsf{fillingArc}(x,\sigma_e(x))).
+\]
+Then there is a polygonal arc \(Q\) with the following properties.
+Its source and target equal those of \(D.\mathsf{edgeArc}(e)\), and
+\[
+ \operatorname{carr}(Q)=
+ \bigl(\operatorname{carr}(D.\mathsf{edgeArc}(e))
+          \setminus U^\circ(\Omega_e)\bigr)\cup\Phi_e(\Omega_e).
+\]
+Moreover,
+\[
+ \operatorname{carr}(Q)\setminus U^\circ(\Omega_e)=
+ \operatorname{carr}(D.\mathsf{edgeArc}(e))
+          \setminus U^\circ(\Omega_e),
+\]
+and, for every \(x\in\Omega_e\),
+\[
+ \overline B(x,F_x.\mathsf{radius})\cap\operatorname{carr}(Q)=
+ \operatorname{carr}(L.\mathsf{fillingArc}(x,\sigma_e(x))).
+\]
+
+The construction retains elementary open segments with their directions.
+Precisely, if \(z\) lies in the open \(i\)-th elementary segment of
+\(D.\mathsf{edgeArc}(e)\) and \(z\notin\overline U(\Omega_e)\), then \(z\)
+lies in an open elementary segment of \(Q\) whose directed vector is a
+nonzero real scalar multiple of the directed vector of that original
+segment.  Likewise, for every \(x\in\Omega_e\), every point in every open
+elementary segment of \(L.\mathsf{fillingArc}(x,\sigma_e(x))\) lies in an
+open elementary segment of \(Q\) whose directed vector is a nonzero real
+scalar multiple of the directed vector of the filling segment.
+\end{lemma}
+\begin{proof}
+The crossing centers form a finite type, so \(\Omega_e\) is a finite set.
+The owner labels in
+\noderef{OrdinaryLabeledCrossingDiskFillingFamily} identify side \(0\) with
+the first edge and side \(1\) with the second edge.  Consequently, every
+\(x\in\Omega_e\) has an initial local branch of
+\(D.\mathsf{edgeArc}(e)\) whose before- and after-gates are respectively
+the source and target of
+\(L.\mathsf{fillingArc}(x,\sigma_e(x))\).  Indeed, if the first label is
+\(e\), use the stored first branch and side \(0\); the inequality of the
+two labels in \noderef{OrdinaryLabeledCrossingDiskData} rules out the
+second label also being \(e\).  If the first label is not \(e\), membership
+in \(\Omega_e\) says that the second label is \(e\), so use the stored
+second branch and side \(1\).
+
+We prove a stronger assertion by induction on a finite processed set
+\(S\subseteq\Omega_e\).  The induction state consists of a polygonal arc
+\(Q_S\) satisfying all of the following conditions:
+\begin{enumerate}
+\item its source and target are those of \(D.\mathsf{edgeArc}(e)\);
+\item its carrier is
+\[
+ (\operatorname{carr}(D.\mathsf{edgeArc}(e))\setminus U^\circ(S))
+   \cup\Phi_e(S);
+\]
+\item outside \(U^\circ(S)\), its carrier equals the original carrier;
+\item in the closed ball at each \(y\in S\), its carrier is exactly the
+carrier of \(L.\mathsf{fillingArc}(y,\sigma_e(y))\);
+\item every point of an original open elementary segment which is outside
+\(\overline U(S)\) has a lift to an open elementary segment of \(Q_S\),
+with the new direction a nonzero scalar multiple of the original one;
+\item every point of an open elementary segment of every processed filling
+has such a direction-preserving lift to \(Q_S\); and
+\item for every \(y\in\Omega_e\setminus S\), \(Q_S\) has a fresh
+\noderef{OrdinaryCrossingLocalBranchData} at \(y\), with the original
+radius and with gates equal to the source and target of the assigned
+filling.
+\end{enumerate}
+For \(S=\varnothing\), take \(Q_S=D.\mathsf{edgeArc}(e)\).  The carrier
+identities reduce to identities with empty unions, the processed-disk and
+processed-filling clauses are vacuous, an original segment lifts to itself
+with scalar \(1\), and the last clause is the initial-branch observation
+above.
+
+Suppose the state has been constructed for \(S\), and take
+\(x\in\Omega_e\setminus S\).  The endpoints of \(Q_S\) are the original
+edge endpoints.  By the endpoint clause in
+\noderef{OrdinaryPolygonalDrawing}, they are vertex placements; the disk
+datum's vertex-exclusion field therefore puts both endpoints outside the
+closed ball at \(x\).  Use the branch supplied by the last induction
+clause at \(x\), and use
+\(L.\mathsf{fillingArc}(x,\sigma_e(x))\) as the bridge.  Its endpoints are
+the named gates, its carrier lies in the closed ball, and its relative
+interior lies in the open ball, by
+\noderef{OrdinaryLabeledCrossingDiskFillingFamily}.
+
+Index the unprocessed centers after this step by
+\(\Omega_e\setminus(S\cup\{x\})\), using their fresh branches from the
+induction state.  The closed-ball disjointness field of
+\noderef{OrdinaryLabeledCrossingDiskFamily} verifies that every one of
+these disks is disjoint from the disk at \(x\).  We may therefore apply
+\noderef{OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability}.
+It gives a new arc \(Q_{S\cup\{x\}}\), preserves the endpoints, replaces
+the carrier inside the open ball at \(x\) by the selected filling, transfers
+both filling segments and retained old segments with nonzero direction
+scalars, and reconstructs named-gate branch data at every still
+unprocessed center.
+
+We will also use \noderef{PolygonalArc}: its carrier is the union of its
+closed elementary segments, with its source and target as the first and
+last listed vertices.  Hence both endpoints, and every point of an open
+elementary segment, belong to the carrier.
+
+We verify each remaining induction clause.  All earlier fillings lie in
+their assigned closed balls.  Those closed balls are disjoint from the
+closed ball at \(x\), hence the earlier filling carriers are unchanged when
+the new open ball is removed.  Substituting the old carrier formula into
+the one-step carrier formula and distributing set difference therefore
+gives
+\[
+ \operatorname{carr}(Q_{S\cup\{x\}})=
+ (\operatorname{carr}(D.\mathsf{edgeArc}(e))
+      \setminus U^\circ(S\cup\{x\}))
+   \cup\Phi_e(S\cup\{x\}).
+\]
+The one-step equality outside the ball at \(x\), followed by the induction
+equality outside \(U^\circ(S)\), gives the corresponding equality outside
+\(U^\circ(S\cup\{x\})\).
+
+Inside the new closed ball, the one-step formula contains the filling and
+the portion of the old carrier outside the open ball.  Any point of the
+latter portion which is still in the closed ball lies on its sphere.  The
+sphere-carrier field of the local branch says that such a point is one of
+the two gates, and those gates are the source and target of the filling.
+Thus the intersection with the new closed ball is exactly the filling
+carrier.  For an earlier processed center \(y\), pairwise disjointness says
+that the new filling contributes nothing in the closed ball at \(y\), and
+that removing the new open ball removes nothing there.  Hence its previous
+closed-ball equality is preserved.
+
+For an original segment point outside
+\(\overline U(S\cup\{x\})\), first apply the induction lift to obtain a
+segment of \(Q_S\), then apply the retained-segment transfer supplied by
+the one-step theorem.  If the two nonzero scalars are \(c_1,c_2\), the
+final directed vector is \((c_2c_1)\) times the original vector, and
+\(c_2c_1\ne0\).  The same argument applies to a segment of an earlier
+filling: its point lies in an earlier closed ball and hence outside the
+new closed ball.  For the new filling itself, use the one-step filling
+transfer directly.  Finally, the fresh branches for the remaining centers
+are exactly those returned by the stability theorem, and their gate
+equalities follow by transitivity from the preserved old gates.  This
+establishes every induction clause.
+
+Apply the induction with \(S=\Omega_e\).  The branch clause is then
+irrelevant, while the other clauses are precisely the endpoint, carrier,
+closed-ball, original-segment, and filling-segment conclusions stated
+above.
+\end{proof}
