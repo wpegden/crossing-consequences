@@ -7,6 +7,8 @@ import Tablet.PolygonalArcCollar
 import Tablet.OrdinaryLabeledCrossingDiskFamilyExists
 import Tablet.OrdinaryLabeledCrossingDiskFillingFamilyExists
 import Tablet.OrdinaryCrossingLocalBranchSubstitution
+import Tablet.PolygonalArcRetainedOpenSubsegmentSingleLift
+import Tablet.OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability
 
 open Classical
 noncomputable section

@@ -1,0 +1,74 @@
+\begin{helper}[A retained open subsegment has one elementary lift]
+Let \(Q\) and \(R\) be simple polygonal arcs, let \(i\) be an elementary
+segment index of \(Q\), and let \(a,b\) be points. Suppose that every point
+\(z\in(a,b)\) lies in an open elementary segment of \(R\) whose directed
+segment vector is a nonzero real multiple of
+\[
+ Q_{i+1}-Q_i.
+\]
+Assume also that \(b-a\) is a nonzero real multiple of
+\(Q_{i+1}-Q_i\).
+
+Then there is one elementary segment of \(R\) which contains all of
+\((a,b)\). Its directed segment vector is a nonzero real multiple of
+\(Q_{i+1}-Q_i\).
+\end{helper}
+\begin{proof}
+We first prove that no point of \((a,b)\) is a listed vertex of \(R\).
+Suppose that \(z=R_k\) were such a vertex. By hypothesis, \(z\) belongs to
+an open elementary segment \((R_j,R_{j+1})\). If \(k=j\) or \(k=j+1\),
+this contradicts the fact that the endpoints of a nondegenerate elementary
+segment are not in its open segment. The segment is nondegenerate because
+the vertex list of a polygonal arc has no repetitions. If \(k\) is neither
+endpoint index, the nonincident-vertex avoidance field of
+\noderef{PolygonalArc} gives the same contradiction. Thus
+\[
+ (a,b)\cap R.\mathrm{vertices}=\varnothing.                 \tag{1}
+\]
+
+Put \(z_0=(a+b)/2\), written as the affine line-map value with parameter
+\(1/2\). Then \(z_0\in(a,b)\). Choose from the pointwise-transfer
+hypothesis an index \(j\) and a nonzero scalar \(c\) such that
+\[
+ z_0\in(R_j,R_{j+1}),\qquad
+ R_{j+1}-R_j=c(Q_{i+1}-Q_i).                                \tag{2}
+\]
+By (1), neither \(R_j\) nor \(R_{j+1}\) is in \((a,b)\).
+The additional direction hypothesis says
+\(b-a=d(Q_{i+1}-Q_i)\) for some \(d\ne0\). Put \(\lambda=c/d\).
+Consequently (2) also says that \(R_{j+1}-R_j=\lambda(b-a)\), with
+\(\lambda\ne0\), so the two displayed segments lie on the same affine line.
+
+It remains to check that the segment in (2) contains the whole open interval.
+Write
+\[
+ z_0=(1-u_0)a+u_0b=(1-t_0)R_j+t_0R_{j+1}
+\]
+with \(0<u_0,t_0<1\), and set \(s=u_0-t_0\lambda\). Substituting the direction
+identity in (2) gives
+\[
+ R_j=(1-s)a+sb,\qquad
+ R_{j+1}=(1-s-\lambda)a+(s+\lambda)b.                       \tag{3}
+\]
+Since neither endpoint in (3) belongs to \((a,b)\), neither \(s\) nor
+\(s+\lambda\) lies in \((0,1)\). On the other hand
+\(u_0=s+t_0\lambda\) lies strictly between \(s\) and \(s+\lambda\).
+If \(\lambda>0\), it follows that
+\[
+ s\le 0<1\le s+\lambda;
+\]
+if \(\lambda<0\), it follows that
+\[
+ s+\lambda\le0<1\le s.
+\]
+
+Now take \(z=(1-u)a+ub\in(a,b)\), so \(0<u<1\), and put
+\(t=(u-s)/\lambda\). The preceding inequalities give \(0<t<1\) in either sign
+case. Applying the affine line map to (3) and simplifying yields
+\[
+ (1-t)R_j+tR_{j+1}=(1-u)a+ub=z.
+\]
+Therefore every \(z\in(a,b)\) lies in the single open elementary segment
+\((R_j,R_{j+1})\). Its direction identity is the one already chosen in
+(2), including \(c\ne0\), which proves the claim.
+\end{proof}

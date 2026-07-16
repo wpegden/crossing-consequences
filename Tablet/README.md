@@ -243,6 +243,7 @@
 | OrdinaryCrossingLocalBranchData | definition | - | closed |
 | OrdinaryCrossingLocalBranchDataExistsBelow | proof | Uniform local branch data below a positive radius | closed |
 | OrdinaryCrossingLocalBranchSubstitution | proof | Aligned substitution in one ordinary crossing disk | closed |
+| OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability | proof | One substitution preserves the geometry in every disjoint branch disk | closed |
 | OrdinaryDrawingAuxiliaryBendPointAvoidance | proof | Auxiliary bend point avoiding finite forbidden lines | closed |
 | OrdinaryDrawingEmptyPartialData | proof | Empty partial ordinary drawing | closed |
 | OrdinaryDrawingFiniteEdgeOrder | proof | Finite edge order | closed |
@@ -406,6 +407,7 @@
 | PolygonalArcOrderedThreePieceSplice | proof | Exact ordered splice of retained polygonal subarcs | closed |
 | PolygonalArcPointCutData | definition | Exact one-point cut data for a polygonal arc | closed |
 | PolygonalArcPointCutDataExists | proof | Exact ordered cut of a polygonal arc at an interior point | closed |
+| PolygonalArcRetainedOpenSubsegmentSingleLift | proof | A retained open subsegment has one elementary lift | closed |
 | PolygonalArcReverse | definition | - | closed |
 | PolygonalArcSideStripAssembly | proof | - | closed |
 | PolygonalArcSideStripRelativeInteriorCoverage | proof | - | closed |
@@ -584,4 +586,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 566/579 closed
+**Summary:** 568/581 closed

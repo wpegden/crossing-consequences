@@ -2,7 +2,7 @@
 
 | Name | Env | Kind | Status | Labels | Title | Imports |
 |------|-----|------|--------|--------|-------|---------|
-| AdjacentEdgeTailFreeReroute | lemma | proof | open | - | The tail-free strict-reduction primitive | ArcCrossingOldPrefixDisjointTail, BigonReroute, OrdinaryCrossingLocalBranchSubstitution, OrdinaryLabeledCrossingDiskFamilyExists, OrdinaryLabeledCrossingDiskFillingFamilyExists, OrdinaryPolygonalDrawing, PolygonalArcCollar, PolygonalArcFiniteInteriorFirstPoint, PolygonalArcReverse |
+| AdjacentEdgeTailFreeReroute | lemma | proof | open | - | The tail-free strict-reduction primitive | ArcCrossingOldPrefixDisjointTail, BigonReroute, OrdinaryCrossingLocalBranchSubstitution, OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability, OrdinaryLabeledCrossingDiskFamilyExists, OrdinaryLabeledCrossingDiskFillingFamilyExists, OrdinaryPolygonalDrawing, PolygonalArcCollar, PolygonalArcFiniteInteriorFirstPoint, PolygonalArcRetainedOpenSubsegmentSingleLift, PolygonalArcReverse |
 | AffineInterpolationInteriorZeroParity | helper | proof | closed | - | - | Preamble |
 | ArcCrossingAttachmentClearance | helper | proof | closed | - | Attachment clearance for finitely many pendant-arc crossings | PolygonalArcCarrierCompact, PolygonalPath |
 | ArcCrossingBypassRegionData | helper | proof | closed | - | Connected bypass region and occurrence cuts for a pendant arc | ArcCrossingAttachmentClearance, ArcCrossingCollarBridgeData, ArcCrossingFirstSegmentIndex, ArcCrossingFirstSegmentPrefixPoint, ArcCrossingOrderedTailArc, ArcCrossingOrientedCrossingData, ArcCrossingTailSourcePrefixData, ArcCrossingTerminalSlitDiskData, ComplementComponent, FinitePolygonalSet, OpenConnectedComponentPolygonallyConnected, PlanarSlitDiskEndpointConesAvoidRay, PolygonalArc, PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow, PolygonalArcCollarControlRadiiExistsBelow, PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCollarOrientedSeparatedTubeData, PolygonalArcCollarSeparatedTubeData, PolygonalArcCollarVertexLocalPieceData, PolygonalArcEndpointIsolation, PolygonalArcEndpointIsolationExists, PolygonalArcInitialEndpointCone, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcSideStripAssembly, PolygonalArcTerminalEndpointLeftCone, PolygonalPathFiniteOccurrenceLocalCuts, PolygonalPathInGeneralPosition, PolygonalSideStrips, PolygonallyPathConnected, PositiveSeparation |
@@ -241,6 +241,7 @@
 | OrdinaryCrossingLocalBranchData | definition | definition | closed | - | - | PolygonalArc |
 | OrdinaryCrossingLocalBranchDataExistsBelow | lemma | proof | closed | - | Uniform local branch data below a positive radius | OrdinaryCrossingLocalBranchData, PolygonalArcVertexAvoidsNonincidentSegment, StraightSegmentEndpointSphereBranch, StraightSegmentInteriorSphereBranch |
 | OrdinaryCrossingLocalBranchSubstitution | lemma | proof | closed | - | Aligned substitution in one ordinary crossing disk | OrdinaryCrossingLocalBranchData, PolygonalArcFirstBallCutDataExists, PolygonalArcInteriorPointCutDataExists, PolygonalArcOrderedThreePieceSplice |
+| OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability | helper | proof | closed | - | One substitution preserves the geometry in every disjoint branch disk | OrdinaryCrossingLocalBranchSubstitution, PolygonalArcRetainedOpenSubsegmentSingleLift |
 | OrdinaryDrawingAuxiliaryBendPointAvoidance | helper | proof | closed | - | Auxiliary bend point avoiding finite forbidden lines | FinitePointLineAvoidance |
 | OrdinaryDrawingEmptyPartialData | lemma | proof | closed | - | Empty partial ordinary drawing | OrdinaryDrawingPartialData, OrdinaryDrawingVertexPlacementExists |
 | OrdinaryDrawingFiniteEdgeOrder | lemma | proof | closed | - | Finite edge order | Preamble |
@@ -404,6 +405,7 @@
 | PolygonalArcOrderedThreePieceSplice | helper | proof | closed | - | Exact ordered splice of retained polygonal subarcs | PolygonalArcEndpointGluedSegmentCertificates, PolygonalArcFromEndpointGluedPieces, PolygonalArcOrderedBallCutData |
 | PolygonalArcPointCutData | definition | definition | closed | - | Exact one-point cut data for a polygonal arc | PolygonalArc |
 | PolygonalArcPointCutDataExists | lemma | proof | closed | - | Exact ordered cut of a polygonal arc at an interior point | PolygonalArcInteriorPointCutDataExists, PolygonalArcVertexPointCutDataExists |
+| PolygonalArcRetainedOpenSubsegmentSingleLift | helper | proof | closed | - | A retained open subsegment has one elementary lift | PolygonalArc |
 | PolygonalArcReverse | definition | definition | closed | - | - | PolygonalArc |
 | PolygonalArcSideStripAssembly | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData, PolygonalArcMiddleTubeBasicTopology, PolygonalArcMiddleTubeWithoutRelativeInterior, PolygonalArcSideStripRelativeInteriorCoverage, PolygonalArcSideStripSetAlgebra, PolygonalSideStrips |
 | PolygonalArcSideStripRelativeInteriorCoverage | helper | proof | closed | - | - | PolygonalArcCollarLocalSideData |
@@ -583,4 +585,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 579 nodes | **Closed:** 566 | **Open:** 13
+**Total:** 581 nodes | **Closed:** 568 | **Open:** 13

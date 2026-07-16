@@ -1,0 +1,127 @@
+\begin{helper}[One substitution preserves the geometry in every disjoint branch disk]
+Let \(Q\) and \(F\) be polygonal arcs. Let \(p\) be a point, let \(r\) be
+a radius, and let \(L\) be ordinary local branch data for \(Q\) at
+\((p,r)\). Suppose that the endpoints of \(Q\) are outside
+\(\overline B(p,r)\), the source and target of \(F\) are respectively the
+before and after gates of \(L\), and
+\[
+ |F|\subseteq\overline B(p,r),\qquad
+ F^\circ\subseteq B(p,r).
+\]
+
+Let \(I\) be any index type. For each \(a\in I\), let \(p_a\) be a point,
+let \(r_a\) be a radius, and let \(L_a\) be ordinary local branch data for
+\(Q\) at \((p_a,r_a)\). Assume
+\[
+ \overline B(p,r)\cap\overline B(p_a,r_a)=\varnothing
+ \quad\hbox{for every }a.
+\]
+Then there is a polygonal arc \(Q'\) with the following properties.
+
+Its endpoints are those of \(Q\), and
+\[
+ |Q'|=(|Q|\setminus B(p,r))\cup |F|,
+\]
+with the two exact restrictions
+\[
+ |Q'|\setminus B(p,r)=|Q|\setminus B(p,r),\qquad
+ |Q'|\cap B(p,r)=|F|\cap B(p,r).
+\]
+The relative interior of \(F\) is contained in that of \(Q'\). Every open
+elementary-segment point of \(F\) lifts to an open elementary segment of
+\(Q'\) whose directed vector is a nonzero scalar multiple of the directed
+vector of the original segment of \(F\). Likewise, every open
+elementary-segment point of \(Q\) outside \(\overline B(p,r)\) lifts to an
+open elementary segment of \(Q'\) whose directed vector is a nonzero scalar
+multiple of the corresponding directed vector of \(Q\).
+
+Moreover, for every \(a\in I\),
+\[
+ \overline B(p_a,r_a)\cap |Q'|
+   =\overline B(p_a,r_a)\cap |Q|,
+ \qquad
+ S(p_a,r_a)\cap |Q'|=S(p_a,r_a)\cap |Q|.                  \tag{1}
+\]
+There is one elementary segment of \(Q'\) containing the whole open
+subsegment from the before gate of \(L_a\) to \(p_a\), and its directed
+vector is a nonzero multiple of the directed vector of the before-index
+segment of \(Q\). There is also one elementary segment of \(Q'\) containing
+the whole open subsegment from \(p_a\) to the after gate of \(L_a\), and its
+directed vector is a nonzero multiple of the directed vector of the
+after-index segment of \(Q\).
+\end{helper}
+\begin{proof}
+Apply \noderef{OrdinaryCrossingLocalBranchSubstitution} to \(Q,F,p,r,L\)
+and the stated endpoint, gate, closed-ball, and open-ball assumptions. This
+gives an arc \(Q'\) with unchanged endpoints, the displayed global carrier
+formula, both exact inside/outside formulas, inclusion of \(F^\circ\), and
+the two asserted pointwise elementary-segment transfers. It remains to
+prove all conclusions concerning the family of disjoint disks.
+
+Fix \(a\in I\). We use the radius-positivity, center-case, open-gate, and
+sphere-gate fields of \(L_a\) exactly as specified by
+\noderef{OrdinaryCrossingLocalBranchData}. Every point of
+\(\overline B(p_a,r_a)\) is outside
+\(B(p,r)\), because the two closed balls are disjoint. The exact outside
+formula for the one-disk substitution therefore gives, point by point,
+\[
+ \overline B(p_a,r_a)\cap |Q'|
+   =\overline B(p_a,r_a)\cap |Q|.
+\]
+Since the sphere \(S(p_a,r_a)\) is contained in its closed ball,
+intersecting this equality with the sphere gives the second equality in
+(1).
+
+We next treat the before-gate half of the old local branch. Write its old
+before segment as \([v_i,v_{i+1}]\), its before gate as \(g_-\), and its
+center as \(p_a\). The center case in the local branch data has two forms.
+If \(p_a\in(v_i,v_{i+1})\), transitivity of affine open subsegments gives
+\[
+ (g_-,p_a)\subseteq(v_i,v_{i+1}).                         \tag{2}
+\]
+If instead \(p_a\) is the next listed vertex, the same inclusion follows
+directly from the before-gate field. In both cases, writing the two relevant
+open-segment parameters explicitly gives
+\[
+ p_a-g_-=d_-(v_{i+1}-v_i)                                 \tag{3}
+\]
+with \(d_-\ne0\). In the interior-center case the scalar is the product of
+the positive center parameter and one minus the positive gate parameter;
+in the listed-center case it is just one minus the gate parameter.
+
+Both endpoints of \([g_-,p_a]\) lie in
+\(\overline B(p_a,r_a)\): the gate lies on its sphere and the center lies in
+the closed ball because \(r_a>0\). Convexity of the closed ball therefore
+places the whole segment in it. Its disjointness from
+\(\overline B(p,r)\) shows that every point in (2) satisfies the outside
+hypothesis of the old-segment transfer supplied by the one-disk theorem.
+Consequently every point of \((g_-,p_a)\) has an open elementary lift to
+\(Q'\), with a nonzero scalar multiple of \(v_{i+1}-v_i\) as its directed
+vector. Apply
+\noderef{PolygonalArcRetainedOpenSubsegmentSingleLift} using (3). It yields
+one elementary segment of \(Q'\) containing all of \((g_-,p_a)\) and having
+the required direction relation.
+
+The after-gate half is symmetric, but we record the parameter calculation
+to fix its orientation. Write the old after segment as
+\([v_k,v_{k+1}]\) and the after gate as \(g_+\). The local center case and
+the after-gate field give
+\[
+ (p_a,g_+)\subseteq(v_k,v_{k+1}),
+ \qquad g_+-p_a=d_+(v_{k+1}-v_k),                          \tag{4}
+\]
+where \(d_+\ne0\). If the center is interior to one old segment, then after
+identifying \(k=i\), the scalar is the positive gate parameter times one
+minus the center parameter. If the center is listed, it is simply the
+positive gate parameter. As above, convexity and closed-ball disjointness
+put every point of \((p_a,g_+)\) outside the processed closed ball. The
+old-segment transfer, followed by
+\noderef{PolygonalArcRetainedOpenSubsegmentSingleLift} and (4), produces one
+elementary segment of \(Q'\) containing the whole after half with the stated
+nonzero direction multiple.
+
+The argument was uniform in \(a\), while the single application of the
+one-disk substitution fixed the same arc \(Q'\) for all indices. Hence all
+equalities and both coherent segment lifts hold simultaneously for every
+unprocessed branch disk, completing the proof.
+\end{proof}
