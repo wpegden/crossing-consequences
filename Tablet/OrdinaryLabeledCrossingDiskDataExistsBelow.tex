@@ -1,0 +1,148 @@
+\begin{lemma}[A labeled crossing disk below any prescribed radius]
+Let (D) be an ordinary polygonal drawing of a finite simple graph, let
+(x\in\operatorname{Cross}(D)), and let (U>0).  There is an object
+
+\[
+  L\in\operatorname{OrdinaryLabeledCrossingDiskData}(D,x)
+\]
+
+in the sense of \noderef{OrdinaryLabeledCrossingDiskData} whose radius
+(r_L) satisfies (r_L<U).
+\end{lemma}
+\begin{proof}
+By the crossing-set equivalence in \noderef{OrdinaryPolygonalDrawing},
+choose distinct edges (e_1,e_2) such that
+
+\[
+ x\in \operatorname{relint}|D(e_1)|
+   \cap \operatorname{relint}|D(e_2)|.                     \tag{1}
+\]
+
+These are the only edge interiors containing (x).  Indeed, if an edge
+(e) different from both (e_1) and (e_2) also contained (x) in its
+relative interior, then the three pairwise distinct edge interiors would
+meet at (x), contrary to the no-three-edge axiom of
+\noderef{OrdinaryPolygonalDrawing}.  Thus (e_1,e_2) satisfy the owner
+field required by \noderef{OrdinaryLabeledCrossingDiskData}.
+
+No vertex image equals (x), since (1) and the vertex-avoidance axiom of
+\noderef{OrdinaryPolygonalDrawing} already exclude (x) from the image of
+every vertex.  We claim also that (x) is not in the carrier of any
+nonowner edge (e).  If it were, the endpoint description of (D(e))
+would show that it is not an endpoint, because both endpoints are vertex
+images.  The relative-interior formula in \noderef{PolygonalArc} would
+then put (x) in the relative interior of (D(e)), contradicting owner
+uniqueness.
+
+Form a set (F) as the union of the following finite collections:
+
+\[
+ \begin{split}
+ &\text{every elementary segment of every edge other than }e_1,e_2,\\
+ &\{D(v):v\in V\},\\
+ &\operatorname{Cross}(D)\setminus\{x\}.
+ \end{split}                                                \tag{2}
+\]
+
+Each elementary segment and each singleton in (2) is closed.  All three
+indexing collections are finite, so (F) is closed.  The preceding
+paragraph proves (x\notin F): it excludes the nonowner segments and the
+vertex images, while membership of two distinct elements in the stored
+crossing finset excludes equality with any other crossing center.  Hence
+the open set (F^c) contains (x).  Choose (delta>0) such that
+
+\[
+                 B(x,\delta)\subseteq F^c.                 \tag{3}
+\]
+
+Apply \noderef{OrdinaryCrossingLocalBranchDataExistsBelow} to the two
+memberships in (1).  We obtain (epsilon_1,epsilon_2>0) such that every
+positive radius below (epsilon_i) supports local branch data for
+(D(e_i)) at (x).  Put
+
+\[
+ c=\min\{U,\delta,\epsilon_1,\epsilon_2\},\qquad r=c/2.
+\]
+
+All four entries in the minimum are positive, and consequently
+
+\[
+ 0<r<U,\qquad r<\delta,\qquad r<\epsilon_1,\qquad
+ r<\epsilon_2.                                               \tag{4}
+\]
+
+The two applications of the cited branch theorem at radius (r) give
+branch records (B_1,B_2) with the same center and radius.
+
+We next verify the global avoidance fields.  If
+(q\in\overline B(x,r)), then
+(operatorname{dist}(q,x)\le r<\delta), so (3) gives (q\notin F).
+In particular, the closed ball contains no vertex image and no crossing
+center different from (x).  If such a (q) lies on any drawn edge, then
+either the edge is (e_1) or (e_2), or an elementary segment of a
+nonowner edge containing (q) occurs in (2), which is impossible.  The
+reverse inclusion is immediate because both owner carriers are among all
+drawn edge carriers.  Therefore
+
+\[
+ \overline B(x,r)\cap\bigcup_e |D(e)|
+ =\overline B(x,r)\cap\bigl(|D(e_1)|\cup|D(e_2)|\bigr),       \tag{5}
+\]
+
+which is the exact whole-drawing carrier field.
+
+Suppose now that (q\in\overline B(x,r)) lies in the relative interiors
+of both owner arcs.  The crossing-set equivalence in
+\noderef{OrdinaryPolygonalDrawing} places (q) in
+(operatorname{Cross}(D)).  The crossing-center exclusion just proved
+then forces (q=x).  This gives the pair-meets-only-at-center field.
+
+The transversality axiom of \noderef{OrdinaryPolygonalDrawing}, applied to
+(1), supplies elementary-segment indices (i_1,i_2) through (x) whose
+direction vectors are not scalar multiples.  We show that each (i_k) is
+one of the two indices stored in (B_k).  This is a direct consequence of
+the two cases in the branch record, but we give the index argument.  In the
+nonlisted case, the stored before and after indices are equal and (x)
+lies in the open part of that segment.  If another elementary segment
+contained (x), the segment-intersection law in
+\noderef{PolygonalArc} would make the two segments disjoint, except when
+they are consecutive and meet at a common listed endpoint.  The first
+alternative contradicts their common point (x), and the second
+contradicts open-segment membership in the stored segment.  Hence the
+index is the stored index.  In the listed-bend case, the two stored indices
+are consecutive and (x) is their common listed vertex.  Any other
+elementary segment containing that vertex contradicts
+\noderef{PolygonalArcVertexAvoidsNonincidentSegment}.  Thus (i_k) is
+again one of the two stored indices.  Taking (i_1,i_2) as the transverse
+indices proves both local-index fields and the required nonparallel-germ
+field.
+
+The no-shared-nondegenerate-subarc axiom of
+\noderef{OrdinaryPolygonalDrawing} forbids such a subarc for every pair of
+elementary segments of the distinct edges (e_1,e_2).  Restricting its
+quantifiers to the two indices recorded in (B_1) and (B_2) proves the
+local no-sharing field.
+
+It remains to prove the four cross-label gate inequalities.  First observe
+that every gate of (B_k) belongs to the carrier of (D(e_k)): its
+sphere-carrier equation says that the intersection with the sphere is
+exactly the two stored gates.  A gate is on (S(x,r)), hence in the closed
+ball, and the already proved vertex exclusion shows that it is not either
+endpoint of (D(e_k)), because those endpoints are vertex images.  The
+relative-interior formula of \noderef{PolygonalArc} therefore places every
+gate in the relative interior of its owner arc.
+
+If a gate of (B_1) equaled a gate of (B_2), the common point would lie
+in the closed ball and in both owner relative interiors.  The
+pair-meets-only-at-center property would make it equal to (x).  On the
+other hand it lies on (S(x,r)), so its distance from (x) is the
+positive number (r), a contradiction.  Applying this argument to the
+four choices of before or after gate proves all four cross-label
+inequalities.
+
+We have now supplied the two owner labels, the common-radius branch data,
+all avoidance and carrier identities, the transverse local indices, the
+no-sharing assertion, and the gate inequalities required by
+\noderef{OrdinaryLabeledCrossingDiskData}.  Their assembly is the desired
+object (L), and (4) gives (r_L=r<U).
+\end{proof}

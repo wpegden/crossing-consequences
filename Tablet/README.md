@@ -258,6 +258,7 @@
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | proof | - | closed |
 | OrdinaryDrawingVertexPlacementExists | proof | Injective finite vertex placements | closed |
 | OrdinaryLabeledCrossingDiskData | definition | - | closed |
+| OrdinaryLabeledCrossingDiskDataExistsBelow | proof | A labeled crossing disk below any prescribed radius | closed |
 | OrdinaryLabeledCrossingDiskFamily | definition | - | closed |
 | OrdinaryLabeledCrossingDiskFamilyExists | proof | Labeled disks around all old crossings | open |
 | OrdinaryPolygonalDrawing | definition | - | closed |
@@ -580,4 +581,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 561/575 closed
+**Summary:** 562/576 closed
