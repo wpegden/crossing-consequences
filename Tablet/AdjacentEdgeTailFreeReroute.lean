@@ -4,6 +4,7 @@ import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArcReverse
 import Tablet.PolygonalArcFiniteInteriorFirstPoint
 import Tablet.PolygonalArcCollar
+import Tablet.OrdinaryLabeledCrossingDiskFamilyExists
 
 open Classical
 noncomputable section

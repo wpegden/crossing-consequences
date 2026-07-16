@@ -1,0 +1,37 @@
+\begin{definition}
+Let \(\gamma\) be a polygonal arc, let \(p\in\mathbb R^2\), and let
+\(r\in\mathbb R\).  An \emph{oriented local two-germ branch datum for
+\(\gamma\) at \(p\) of radius \(r\)} consists of the following data.
+
+First, \(r>0\), and there are valid elementary-segment indices
+\(i_-\) and \(i_+\).  Exactly one of the following two displayed
+descriptions is recorded:
+\[
+ i_+=i_-\quad\hbox{and}\quad
+ p\in(\gamma_{i_-},\gamma_{i_-+1}),
+ \qquad\text{or}\qquad
+ i_+=i_-+1\quad\hbox{and}\quad p=\gamma_{i_+}.
+\]
+Thus the first case is an interior point of one listed segment, whereas the
+second is a listed bend with its incoming and outgoing segments retained.
+
+Second, there are ordered gates \(g_-\ne g_+\) such that
+\[
+ g_-\in(\gamma_{i_-},p),\qquad
+ g_+\in(p,\gamma_{i_++1}),
+ \qquad
+ g_-,g_+\in \partial\overline B(p,r).
+\]
+Finally, the closed disk sees exactly the indicated one or two elementary
+segments of \(\gamma\), and its boundary sees exactly the two gates:
+\[
+ \overline B(p,r)\cap |\gamma|
+ =\overline B(p,r)\cap
+   \bigl([\gamma_{i_-},\gamma_{i_-+1}]
+      \cup[\gamma_{i_+},\gamma_{i_++1}]\bigr),
+ \qquad
+ \partial\overline B(p,r)\cap|\gamma|=\{g_-,g_+\}.
+\]
+Here ``valid'' means that both displayed elementary segments occur in the
+vertex list of \(\gamma\).
+\end{definition}

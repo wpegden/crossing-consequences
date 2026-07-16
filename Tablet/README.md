@@ -240,6 +240,7 @@
 | OrdinaryCleanLocalCrossing | definition | - | closed |
 | OrdinaryCleanLocalCrossingAffineTransport | proof | Affine transport of a clean local crossing | closed |
 | OrdinaryCleanLocalCrossingOfOpenSegments | proof | Finite-family separation at two open elementary segments | closed |
+| OrdinaryCrossingLocalBranchData | definition | - | closed |
 | OrdinaryDrawingAuxiliaryBendPointAvoidance | proof | Auxiliary bend point avoiding finite forbidden lines | closed |
 | OrdinaryDrawingEmptyPartialData | proof | Empty partial ordinary drawing | closed |
 | OrdinaryDrawingFiniteEdgeOrder | proof | Finite edge order | closed |
@@ -255,6 +256,9 @@
 | OrdinaryDrawingPartialDataOneEdgeExtension | proof | Extending an ordinary partial drawing by one edge | closed |
 | OrdinaryDrawingSegmentDirectionsNotSamePositiveRay | proof | - | closed |
 | OrdinaryDrawingVertexPlacementExists | proof | Injective finite vertex placements | closed |
+| OrdinaryLabeledCrossingDiskData | definition | - | closed |
+| OrdinaryLabeledCrossingDiskFamily | definition | - | closed |
+| OrdinaryLabeledCrossingDiskFamilyExists | proof | Labeled disks around all old crossings | open |
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | OrdinaryPolygonalDrawingNonempty | proof | Existence of ordinary polygonal drawings | closed |
 | PendantArcComplementConnected | proof | - | closed |
@@ -575,4 +579,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 557/570 closed
+**Summary:** 560/574 closed

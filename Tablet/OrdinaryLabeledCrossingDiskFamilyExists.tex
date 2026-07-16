@@ -1,0 +1,166 @@
+\begin{lemma}[Labeled disks around all old crossings]
+Every ordinary polygonal drawing \(D\) of a finite simple graph admits a
+finite labeled crossing-disk family.
+\end{lemma}
+\begin{proof}
+Write \(X=\operatorname{Cross}(D)\).  We construct all the data required by
+\noderef{OrdinaryLabeledCrossingDiskFamily}; the finiteness used below is the
+finiteness of the vertex type, the edge type, every polygonal vertex list,
+and the stored finset \(X\).
+
+Fix \(x\in X\).  By the crossing-set equivalence in
+\noderef{OrdinaryPolygonalDrawing}, choose distinct edges \(e_x^-\) and
+\(e_x^+\) whose relative interiors contain \(x\).  These are the only two
+such edges.  Indeed, if a third edge \(f\) contains \(x\) in its relative
+interior and differs from both selected edges, then the three pairwise
+distinct edge interiors meet at \(x\), contrary to the no-three-edge field
+of \noderef{OrdinaryPolygonalDrawing}.  Thus the two chosen labels have the
+required ownership property.
+
+We next record the two local germs of an arbitrary one of these owner arcs;
+call the arc \(\gamma\).  Since \(x\) is in its relative interior, the
+carrier formula in \noderef{PolygonalArc} gives a valid elementary segment
+\([\gamma_i,\gamma_{i+1}]\) containing \(x\), and \(x\) is neither endpoint
+of the whole arc.  There are two cases.
+
+Suppose first that \(x\) is not a member of the vertex list of \(\gamma\).
+Then \(x\ne\gamma_i,\gamma_{i+1}\), so membership in the closed segment
+improves to
+\(x\in(\gamma_i,\gamma_{i+1})\).  Moreover this is the unique elementary
+segment containing \(x\).  For if a segment with another index contained
+\(x\), the segment-intersection field of \noderef{PolygonalArc} says that
+the two segments are disjoint unless consecutive and, when consecutive,
+that their intersection is their common listed vertex.  Both alternatives
+contradict the assumption that \(x\) is not listed.  In this case set
+\(i_-=i_+=i\).
+
+Suppose instead that \(x=\gamma_k\) is listed.  The nodup field in
+\noderef{PolygonalArc} makes \(k\) unique.  It is not zero: the head formula
+would then identify \(x\) with the source.  It is not the last index: the
+last-vertex formula would identify \(x\) with the target.  Hence the two
+indices \(i_-=k-1\) and \(i_+=k\) are valid.  No other elementary segment
+contains \(x\).  If \(x\) were an endpoint of another segment, nodup would
+identify that endpoint index with \(k\); if it were in the open part of a
+nonincident segment, this would contradict the nonincident-vertex-avoidance
+field of \noderef{PolygonalArc}.  Thus the local carrier of \(\gamma\) is
+formed by precisely its incoming segment
+\([\gamma_{k-1},x]\) and outgoing segment
+\([x,\gamma_{k+1}]\).  Notice that we have not inferred open-segment
+membership at a bend: this second case deliberately retains both incident
+straight germs.
+
+Perform this classification for both owner arcs.  It gives four recorded
+germs, with repetitions only when the two germs of one owner are the two
+sides of a single elementary segment.  Let \(K_x\) be the finite union of
+all elementary segments of all edge arcs except these recorded germs.  Then
+\(x\notin K_x\).  For the two owner arcs this follows from the preceding
+segment classification.  For any other edge, membership in one of its
+segments would put \(x\) in its carrier.  The point \(x\) is not a graph
+vertex: it lies in the relative interior of \(e_x^-\), while the ordinary
+drawing forbids every vertex image from every edge relative interior.
+Consequently carrier membership on the other edge would also be
+relative-interior membership, contradicting the uniqueness of the two
+owner labels.
+
+The set \(K_x\) is closed, because it is a finite union of closed straight
+segments.  It does not contain \(x\), so its open complement contains an
+open ball \(B(x,\epsilon_x)\) for some \(\epsilon_x>0\).  Shrinking once,
+we may and do require
+\(\overline B(x,\epsilon_x/2)\cap K_x=\varnothing\).
+The same finite-separation argument, applied to the finite set of all graph
+vertex images and to \(X\setminus\{x\}\), supplies positive bounds
+\(v_x\) and \(c_x\) such that the corresponding closed balls contain no
+graph vertex and no other crossing center.  Concretely one may take less
+than half the minimum of the finitely many positive distances from \(x\);
+positivity follows from vertex avoidance above and from distinctness in the
+finset \(X\).  If either forbidden finite set is empty, the corresponding
+bound is set equal to \(1\), and its avoidance assertion is vacuous.
+
+Each of the four oriented germs has a nonzero far endpoint.  This follows
+from nodup of the arc vertex list; in the nonlisted case it also follows
+from \(x\) lying in the open segment.  Let \(s_x>0\) be smaller than the
+four distances from \(x\) to those far endpoints.  Finally, if
+\(X\setminus\{x\}\) is nonempty, let \(d_x>0\) be less than one third of
+every distance from \(x\) to another center; if it is empty, put
+\(d_x=1\).  All these choices are from finite nonempty collections of
+positive real bounds.
+
+Choose
+\[
+ 0<r_x<\min\{\epsilon_x/2,v_x,c_x,s_x,d_x\}.
+\]
+For a germ from a point \(a\ne x\) into \(x\), its before-gate is
+\[
+ g_- = x+\frac{r_x}{\|a-x\|}(a-x),
+\]
+and for a germ from \(x\) to \(b\ne x\), its after-gate is
+\[
+ g_+ = x+\frac{r_x}{\|b-x\|}(b-x).
+\]
+Because \(0<r_x<\|a-x\|,\|b-x\|\), the affine coefficients lie strictly
+between zero and one.  Hence the gates lie in the required open segments,
+in traversal order.  Homogeneity of the Euclidean norm gives
+\(\operatorname{dist}(x,g_-)=\operatorname{dist}(x,g_+)=r_x\), so both
+lie on the boundary circle.
+
+We verify that these are exactly the boundary gates.  On a straight segment
+having \(x\) as an endpoint, every point has the form
+\(x+t(a-x)\) with \(0\le t\le1\), and its distance from \(x\) is
+\(t\|a-x\|\).  Thus exactly one point of that segment has distance
+\(r_x\).  In the nonlisted case, the elementary segment is divided by the
+interior point \(x\) into its two opposite subsegments, and the same
+calculation gives one boundary point on each side.  In the listed-bend case,
+the incoming and outgoing elementary segments intersect only in their
+common vertex \(x\), by the segment-intersection field of
+\noderef{PolygonalArc}; since \(r_x>0\), their gates are distinct.  The
+avoidance of \(K_x\) shows at the same time that the closed disk meets each
+owner arc in exactly its recorded one or two segments.  We have therefore
+constructed, for each owner arc, all fields of
+\noderef{OrdinaryCrossingLocalBranchData} with the common radius \(r_x\).
+
+The same avoidance gives the exact carrier statement for the whole drawing:
+inside \(\overline B(x,r_x)\), every elementary segment not among the four
+recorded germs is absent, and every point of a recorded germ is of course on
+the corresponding old edge arc.  The bounds \(v_x\) and \(c_x\) give,
+respectively, exclusion of all graph vertices and of all old crossing
+centers other than \(x\).
+
+If a point \(q\) in this disk lies in the relative interiors of both labeled
+owner arcs, the crossing-set equivalence of
+\noderef{OrdinaryPolygonalDrawing} puts \(q\) in \(X\).  The crossing-center
+exclusion forces \(q=x\).  The ordinary transversality field supplies
+elementary segments of the two owners through \(x\) with nonparallel
+directions; the local segment classification proved above shows that their
+indices are among the recorded before/after indices.  The ordinary
+no-shared-nondegenerate-subarc field applies to every pair of recorded
+segments and supplies the corresponding local no-sharing assertion.
+
+It remains to check that the four gates belonging to different labels are
+distinct.  The no-sharing assertion first rules out the possibility that
+two labeled germs coincide on a nondegenerate interval.  If a first-label
+gate nevertheless equaled a second-label gate, the common point would lie
+on both old carriers and in the closed disk.  It is not a graph vertex by
+the \(v_x\)-avoidance, so the endpoint descriptions of the edge arcs in
+\noderef{OrdinaryPolygonalDrawing} put it in both relative interiors.  It
+would therefore equal \(x\) by the preceding paragraph.  But it lies on the
+circle of positive radius \(r_x\), a contradiction.  Together with the
+within-arc gate distinctness already proved, all four gates are distinct.
+The no-three-edge field was essential above to make the two labels unique;
+the no-shared-subarc field rules out coincident local branches; and the
+exclusion of every other crossing center rules out each remaining isolated
+gate collision.  Thus all fields of
+\noderef{OrdinaryLabeledCrossingDiskData} have been verified.
+
+Make the radius choice for every \(x\in X\).  If \(x\ne y\), the definition
+of \(d_x\) and \(d_y\) gives
+\[
+ r_x+r_y < \tfrac13\operatorname{dist}(x,y)
+            +\tfrac13\operatorname{dist}(x,y)
+          < \operatorname{dist}(x,y).
+\]
+The triangle inequality then shows that
+\(\overline B(x,r_x)\) and \(\overline B(y,r_y)\) are disjoint: a point in
+both would make \(\operatorname{dist}(x,y)\le r_x+r_y\).  Hence the labeled
+disk data form a pairwise-disjoint family, which is precisely an instance of
+\noderef{OrdinaryLabeledCrossingDiskFamily}.
+\end{proof}
