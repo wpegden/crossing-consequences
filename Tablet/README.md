@@ -260,7 +260,7 @@
 | OrdinaryLabeledCrossingDiskData | definition | - | closed |
 | OrdinaryLabeledCrossingDiskDataExistsBelow | proof | A labeled crossing disk below any prescribed radius | closed |
 | OrdinaryLabeledCrossingDiskFamily | definition | - | closed |
-| OrdinaryLabeledCrossingDiskFamilyExists | proof | Labeled disks around all old crossings | open |
+| OrdinaryLabeledCrossingDiskFamilyExists | proof | Labeled disks around all old crossings | closed |
 | OrdinaryPolygonalDrawing | definition | - | closed |
 | OrdinaryPolygonalDrawingNonempty | proof | Existence of ordinary polygonal drawings | closed |
 | PendantArcComplementConnected | proof | - | closed |
@@ -581,4 +581,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 562/576 closed
+**Summary:** 563/576 closed

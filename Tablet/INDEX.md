@@ -258,7 +258,7 @@
 | OrdinaryLabeledCrossingDiskData | definition | definition | closed | - | - | OrdinaryCrossingLocalBranchData, OrdinaryPolygonalDrawing |
 | OrdinaryLabeledCrossingDiskDataExistsBelow | lemma | proof | closed | - | A labeled crossing disk below any prescribed radius | OrdinaryCrossingLocalBranchDataExistsBelow, OrdinaryLabeledCrossingDiskData |
 | OrdinaryLabeledCrossingDiskFamily | definition | definition | closed | - | - | OrdinaryLabeledCrossingDiskData |
-| OrdinaryLabeledCrossingDiskFamilyExists | lemma | proof | open | - | Labeled disks around all old crossings | OrdinaryCrossingLocalBranchDataExistsBelow, OrdinaryLabeledCrossingDiskDataExistsBelow, OrdinaryLabeledCrossingDiskFamily |
+| OrdinaryLabeledCrossingDiskFamilyExists | lemma | proof | closed | - | Labeled disks around all old crossings | OrdinaryCrossingLocalBranchDataExistsBelow, OrdinaryLabeledCrossingDiskDataExistsBelow, OrdinaryLabeledCrossingDiskFamily |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
 | OrdinaryPolygonalDrawingNonempty | lemma | proof | closed | - | Existence of ordinary polygonal drawings | OrdinaryDrawingEmptyPartialData, OrdinaryDrawingFiniteEdgeOrder, OrdinaryDrawingPartialDataComplete, OrdinaryDrawingPartialDataOneEdgeExtension, OrdinaryPolygonalDrawing, TwoSegmentPolygonalArc |
 | PendantArcComplementConnected | lemma | proof | closed | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSetWithVertices, PolygonallyPathConnected |
@@ -580,4 +580,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 576 nodes | **Closed:** 562 | **Open:** 14
+**Total:** 576 nodes | **Closed:** 563 | **Open:** 13
