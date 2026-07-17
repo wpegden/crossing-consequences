@@ -44,9 +44,13 @@ lemma PlanarNonparallelTerminalCellChain
         segment ℝ quadrantGate (x + t • dB) ⊆ Q ∧
         (∀ z ∈ closure Side, ∃ a b : ℝ,
           0 < a ∧ 0 < b ∧ a + b < t ∧ b < k * a ∧
+            s + 2 * (r / 100) ≤ a ∧ a ≤ s + 4 * (r / 100) ∧
+            r - 4 * (r / 100) ≤ b ∧ b ≤ r - 2 * (r / 100) ∧
             z = x + a • dA + b • dB) ∧
         (∀ z ∈ closure Bridge, ∃ a b : ℝ,
           0 < a ∧ 0 < b ∧ a + b < t ∧ b ≤ k * a ∧
+            s ≤ a ∧ a ≤ s + 2 * (r / 100) ∧
+            r - 2 * (r / 100) ≤ b ∧ b ≤ r ∧
             z = x + a • dA + b • dB) ∧
         ∃ delta : ℝ, 0 < delta ∧ delta = r / 100 ∧
           sideSource = x + (s + 2 * delta) • dA +
@@ -541,6 +545,8 @@ lemma PlanarNonparallelTerminalCellChain
   have hSideCoefficients :
       ∀ z ∈ closure Side, ∃ a b : ℝ,
         0 < a ∧ 0 < b ∧ a + b < t ∧ b < k * a ∧
+          s + 2 * (r / 100) ≤ a ∧ a ≤ s + 4 * (r / 100) ∧
+          r - 4 * (r / 100) ≤ b ∧ b ≤ r - 2 * (r / 100) ∧
           z = x + a • dA + b • dB := by
     intro z hz
     rw [hclosureSide] at hz
@@ -553,17 +559,27 @@ lemma PlanarNonparallelTerminalCellChain
     have hkdelta : 0 < k * delta := mul_pos hk hdelta
     have hka : k * (s + 3 * delta - delta) ≤ k * zS 0 :=
       mul_le_mul_of_nonneg_left hS0.1 (le_of_lt hk)
-    refine ⟨zS 0, zS 1, ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨zS 0, zS 1, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · nlinarith
     · nlinarith
     · nlinarith
     · rw [hkr] at hS1
       nlinarith
+    · rw [← hdelta_eq]
+      linarith
+    · rw [← hdelta_eq]
+      linarith
+    · rw [← hdelta_eq]
+      linarith
+    · rw [← hdelta_eq]
+      linarith
     · rw [hchart_apply, hL_apply]
       simp only [add_assoc]
   have hBridgeCoefficients :
       ∀ z ∈ closure Bridge, ∃ a b : ℝ,
         0 < a ∧ 0 < b ∧ a + b < t ∧ b ≤ k * a ∧
+          s ≤ a ∧ a ≤ s + 2 * (r / 100) ∧
+          r - 2 * (r / 100) ≤ b ∧ b ≤ r ∧
           z = x + a • dA + b • dB := by
     intro z hz
     rw [hclosureBridge] at hz
@@ -573,7 +589,7 @@ lemma PlanarNonparallelTerminalCellChain
     rw [hcB0] at hB0
     rw [hcB1] at hB1
     have hdelta_eq : delta = r / 100 := rfl
-    refine ⟨zB 0, zB 1, ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨zB 0, zB 1, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · nlinarith
     · nlinarith
     · nlinarith
@@ -582,6 +598,12 @@ lemma PlanarNonparallelTerminalCellChain
         _ = k * s := hkr
         _ ≤ k * zB 0 :=
           mul_le_mul_of_nonneg_left (by linarith) (le_of_lt hk)
+    · linarith
+    · rw [← hdelta_eq]
+      linarith
+    · rw [← hdelta_eq]
+      linarith
+    · linarith
     · rw [hchart_apply, hL_apply]
       simp only [add_assoc]
   rw [← hquadrant_formula]

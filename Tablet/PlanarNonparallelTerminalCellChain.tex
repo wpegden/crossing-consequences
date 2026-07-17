@@ -38,14 +38,22 @@ exactly
  \end{aligned}
  \qquad [q,y]\subseteq Q.
 \]
-Every \(z\in\overline S\) has coefficients \(a,b\) with
+Put \(\delta=r/100\).  Every \(z\in\overline S\) has coefficients \(a,b\)
+with
 \[
  0<a,\qquad 0<b,\qquad a+b<t,\qquad b<ka,
+ \qquad s+2\delta\le a\le s+4\delta,
+ \qquad r-4\delta\le b\le r-2\delta,
  \qquad z=x+a d_A+b d_B,
 \]
-and every \(z\in\overline T\) has such coefficients with \(b\le ka\)
-in place of \(b<ka\).  Finally, for
-\(\delta=r/100>0\), the two new gates are
+and every \(z\in\overline T\) has coefficients \(a,b\) with
+\[
+ 0<a,\qquad 0<b,\qquad a+b<t,\qquad b\le ka,
+ \qquad s\le a\le s+2\delta,
+ \qquad r-2\delta\le b\le r,
+ \qquad z=x+a d_A+b d_B.
+\]
+Moreover \(\delta>0\), and the two new gates are
 \[
  h=x+(s+2\delta)d_A+(r-2\delta)d_B,
  \qquad
