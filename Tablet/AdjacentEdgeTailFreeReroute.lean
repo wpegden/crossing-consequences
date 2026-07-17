@@ -21,6 +21,7 @@ import Tablet.OrdinaryAdjacentEdgesConcreteCollarGeometry
 import Tablet.PlaneDrawingSelectedEdgeSourceCappedSectors
 import Tablet.PlanarNonparallelHalfOpenTerminalTriangle
 import Tablet.PlanarNonparallelTerminalCellChain
+import Tablet.OrdinaryAdjacentEdgesTerminalCollarCompatibility
 
 open Classical
 noncomputable section

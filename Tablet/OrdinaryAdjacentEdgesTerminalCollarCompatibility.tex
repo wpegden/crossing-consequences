@@ -1,0 +1,296 @@
+\begin{helper}[Terminal collar compatibility in a clean crossing chart]
+Put \(E=\mathbb R^2\).  Let \(x,y,d,n\in E\), let
+\(\lambda,\mu,\nu,\kappa,c,\rho\in\mathbb R\), let
+\(\Sigma,V,O\subseteq E\), and let \(F\subseteq E\) be finite.  Assume
+\[
+ 0<\lambda<1,\quad 0<\nu,\quad 0<\kappa,\quad 0<c,\quad 0<\rho,
+ \qquad \kappa(|\mu|+1)<\nu/4,
+\]
+that \(d\ne0\), and that
+\[
+ \langle d,n\rangle=\langle n,d\rangle=0,qquad
+ \langle d,d\rangle=\lVert d\rVert^2,qquad
+ \langle n,n\rangle=\lVert d\rVert^2.
+\]
+Suppose moreover that
+\[
+ y-x=\mu d+\nu n
+ \quad\hbox{and}\quad
+ (d,y-x)\ \hbox{is linearly independent}.
+\]
+The selected terminal collar piece is assumed to have the exact chart form
+\[
+ V=
+ \left\{x+z_0d+z_1n:
+   0<z_0, z_0^2+z_1^2<c^2, 0<z_1<\kappa z_0\right\}.
+\]
+Assume that \(V\) is open, \(V\subseteq\Sigma\), and that for some
+\(\varepsilon>0\),
+\[
+ \Sigma\cap B(x,\varepsilon)\subseteq V.
+\]
+Assume also
+\[
+ y\in B(x,\rho),qquad
+ 4\lambda(1+|\mu|+\nu)<c,qquad
+ 2c\lVert d\rVert<\rho,qquad
+ \lambda(\lVert d\rVert+\lVert y-x\rVert)<\rho.
+\]
+Finally suppose that the old set and finite bad set satisfy the clean-disk
+conditions
+\[
+ \overline B(x,\rho)\cap O
+ \subseteq (x+\mathbb R d)\cup(x+\mathbb R(y-x)),qquad y\in O,
+\]
+and
+\[
+ \overline B(x,\rho)\cap F\subseteq\{x,y\}.
+\]
+
+Then there is \(k>0\), a terminal region \(Q\), open convex cells
+\(S_{\rm term}\) and \(W_{\rm term}\), gates
+\(g,z,\omega\), a point \(h\), polygonal arcs
+\(P_{\rm prev},P_{\rm in}\), and a last gate \(\ell\), with all of the
+following properties.
+
+The set \(Q\) is convex, \(\overline Q\) is compact,
+\(x\in\overline Q\setminus Q\), and \(y\in Q\).  The closures of both
+cells are compact.  The consecutive cell and region incidences are
+\[
+\begin{aligned}
+ &g,z\in\overline{S_{\rm term}}\setminus S_{\rm term},
+ &&z,\omega\in\overline{W_{\rm term}}\setminus W_{\rm term},\\
+ &[g,z]\subseteq S_{\rm term}\cup\{g,z\},
+ &&(g,z)\subseteq S_{\rm term},\\
+ &[z,\omega]\subseteq W_{\rm term}\cup\{z,\omega\},
+ &&(z,\omega)\subseteq W_{\rm term},
+\end{aligned}
+\]
+where \(g\ne z\), \(z\ne\omega\), \(\omega\in Q\), and
+\(\omega\ne y\).  Their exact closure contacts are
+\[
+ [z,\omega]\cap Q=\{\omega\},\quad
+ \overline{S_{\rm term}}\cap\overline{W_{\rm term}}=\{z\},\quad
+ \overline{S_{\rm term}}\cap\overline Q=\varnothing,\quad
+ \overline{W_{\rm term}}\cap\overline Q=\{\omega\},
+\]
+and \([\omega,y]\subseteq Q\).
+
+The whole closed terminal region lies in the closed clean disk,
+\(\overline Q\subseteq\overline B(x,\rho)\), while both cell closures lie
+in its open disk.  Moreover
+\[
+ Q\cap O=\{y\},qquad (Q\setminus\{y\})\cap F=\varnothing,
+\]
+and
+\[
+ (\overline{S_{\rm term}}\cup\overline{W_{\rm term}})
+   \cap(O\cup F)=\varnothing.
+\]
+
+The collar piece \(V\) is convex.  It contains \(h\), is contained in
+\(\Sigma\cap B(x,\rho)\), has \(x\) in its closure, and retains the stated
+near-\(x\) coverage of \(\Sigma\).  It satisfies
+\[
+ V\cap Q=\varnothing,qquad V\cap(O\cup F)=\varnothing,
+\]
+and its terminal contacts are
+\[
+ g\in\overline V\setminus V,qquad
+ [h,g]\subseteq V\cup\{g\},qquad (h,g)\subseteq V,
+\]
+\[
+ \overline V\cap\overline{S_{\rm term}}=\{g\},qquad
+ \overline V\cap\overline{W_{\rm term}}=\varnothing,qquad
+ V\cap S_{\rm term}=\varnothing.
+\]
+The predecessor and approach arcs obey
+\[
+ |P_{\rm prev}|,|P_{\rm in}|\subseteq\Sigma\cap V,\quad
+ P_{\rm prev}(1)=\ell=P_{\rm in}(0),\quad
+ |P_{\rm prev}|\cap|P_{\rm in}|=\{\ell\},\quad P_{\rm in}(1)=h,
+\]
+\[
+ |P_{\rm in}|\cap[h,g]=\{h\},qquad
+ |P_{\rm prev}|\cap[h,g]=\varnothing.
+\]
+Finally there are \(a_g,b_g>0\) such that
+\[
+ b_g=\kappa a_g,qquad g=x+a_gd+b_gn;
+\]
+thus the first cell gate is exactly on the boundary ray of the actual
+selected collar half-sector.
+\end{helper}
+\begin{proof}
+Write \(d_A=\lambda d\), \(d_B=y-x\), and
+\[
+ D_0=24(\nu-\kappa\mu)-\kappa\lambda,qquad
+ k=\frac{25\kappa\lambda}{D_0}.
+\]
+The slope-cap inequality gives
+\(\kappa|\mu|<\nu/4\), \(\kappa<\nu/4\), and
+\(\kappa\lambda<\nu/4\).  Hence
+\(\nu-\kappa\mu>3\nu/4\), so \(D_0>0\).  Therefore \(k>0\).
+Furthermore \(D_0>25\nu/4\); comparing
+\(kD_0=25\kappa\lambda\) with these inequalities gives \(k<\lambda\).
+Scaling the first member of the independent pair \((d,d_B)\) by the
+nonzero scalar \(\lambda\) shows that \((d_A,d_B)\) is linearly independent.
+Also \(n\ne0\), since \(\lVert n\rVert^2=\lVert d\rVert^2>0\), and the
+orthogonality of the two nonzero vectors makes \((d,n)\) linearly
+independent.  Thus the chart coordinates used below are unique.
+
+Apply \(\noderef{PlanarNonparallelHalfOpenTerminalTriangle}\) with
+\(t=1\), directions \((d_A,d_B)\), and this \(k\).  It gives \(Q\), containing
+\(x+d_B=y\), and a boundary point
+\[
+ \omega=x+s d_A+r d_B,qquad r=ks,qquad s+r=1/2,qquad s,r>0.
+\]
+Apply \(\noderef{PlanarNonparallelTerminalCellChain}\) to this \(Q\) and
+boundary point.  Denote its two cells by \(S_{\rm term},W_{\rm term}\),
+its first gate by \(g\), and its intermediate gate by \(z\).  This supplies
+all the asserted cell incidences, segment containments, compactness facts,
+and exact consecutive closure intersections.  If
+\(\delta=r/100\), its explicit first-gate formula is
+\[
+ g=x+(s+4\delta)d_A+(r-4\delta)d_B.
+\]
+
+Put \(A_g=s+4r/100\) and \(B_g=r-4r/100\).  Both are positive.  Expanding
+the definition of \(k\), using \(r=ks\), and cancelling the positive \(s\)
+gives the exact identity
+\[
+ B_g\nu=\kappa(A_g\lambda+B_g\mu).
+\]
+Consequently
+\[
+ g=x+(A_g\lambda+B_g\mu)d+(B_g\nu)n.
+\]
+The two displayed coefficients are positive, and the second is
+\(\kappa\) times the first.  This proves the claimed boundary alignment.
+
+For later separation define the continuous affine functional
+\[
+ \Phi(p)=\kappa\langle p-x,d\rangle-\langle p-x,n\rangle.
+\]
+Orthogonality and the equal-norm assumptions give, for all \(a,b\),
+\[
+ \Phi(x+a d_A+b d_B)
+ =\lVert d\rVert^2
+   \bigl(\kappa(a\lambda+b\mu)-b\nu\bigr).
+\]
+The gate identity implies
+\[
+ A_g\bigl(\kappa(a\lambda+b\mu)-b\nu\bigr)
+ =(\nu-\kappa\mu)(B_ga-A_gb).                 \tag{1}
+\]
+Every point of \(V\) has positive \(\Phi\), because its chart coordinates
+satisfy \(z_1<\kappa z_0\); by continuity every point of
+\(\overline V\) has nonnegative \(\Phi\).
+
+The sharp coefficient boxes in
+\(\noderef{PlanarNonparallelTerminalCellChain}\) say that a point of
+\(\overline{S_{\rm term}}\) has coefficients satisfying
+\[
+ a\le A_g,qquad B_g\le b,
+\]
+and a point of \(\overline{W_{\rm term}}\) satisfies the strictly separated
+upper-(a), lower-(b) bounds
+\[
+ a\le s+2r/100,qquad r-2r/100\le b.
+\]
+Thus \(B_ga\le A_gb\) on the first closure, with equality only when
+\((a,b)=(A_g,B_g)\), while \(B_ga<A_gb\) on the second.  Equation (1)
+therefore gives
+\[
+ \Phi\le0\text{ on }\overline{S_{\rm term}},qquad
+ \Phi<0\text{ on }\overline{W_{\rm term}}.
+\]
+It follows that
+\(\overline V\cap\overline{W_{\rm term}}=\varnothing\) and
+\(V\cap S_{\rm term}=\varnothing\).  If a point lies in both
+\(\overline V\) and \(\overline{S_{\rm term}}\), its \(\Phi\)-value is
+both nonnegative and nonpositive.  Thus equality holds in (1), so
+\(B_ga=A_gb\).  The sharp box has \(a\le A_g\) and \(B_g\le b\);
+substitution into this equality, using \(A_g,B_g>0\), forces
+\(a=A_g\) and \(b=B_g\), and linear independence identifies the point as
+\(g\).  Conversely \(g\in\overline V\): the bound
+\(4\lambda(1+|\mu|+\nu)<c\), together with \(A_g<1\) and
+\(B_g<\lambda\), gives
+\[
+ |A_g\lambda+B_g\mu|+B_g\nu<c/4.
+\]
+It follows that the squared radial expression at \(g\) is strictly below
+\(c^2\).  Moving a sufficiently small positive distance from \(g\) in the
+\(d_A\) direction preserves this radial inequality and changes the boundary
+equality into \(z_1<\kappa z_0\); the resulting points lie in \(V\) and
+approach \(g\).
+This proves the exact one-point closure intersection and also shows
+\(g\notin V\).
+
+The coordinate set defining \(V\) is the intersection of an open Euclidean
+disk with three linear strict half-spaces.  It is convex, and its affine image
+is therefore convex.  The same radial estimate, together with
+\(2c\lVert d\rVert<\rho\), puts \(V\) in \(B(x,\rho)\).  Scaling any one
+of its coordinate points toward the origin proves \(x\in\overline V\).
+
+For a nonterminal point of \(Q\), the triangle theorem gives coefficients
+\(a,b>0\) with \(ka\le b\) and \(a+b<1\).  The defining equation for \(k\)
+implies
+\[
+ \kappa\lambda<k(\nu-\kappa\mu),
+\]
+so the displayed formula for \(\Phi\) makes \(\Phi<0\) throughout \(Q\),
+including at \(y\).  Hence \(V\cap Q=\varnothing\).
+
+The inequalities \(a+b<1\), \(\lVert d_A\rVert<\rho\), and
+\(\lVert d_B\rVert<\rho\) put \(Q\) in \(B(x,\rho)\), and closedness puts
+\(\overline Q\) in \(\overline B(x,\rho)\).  The cell coefficient boxes,
+the bounds \(a<1\), \(b<k<\lambda\), and the last smallness inequality put
+both cell closures in \(B(x,\rho)\).  Inside this disk the old set lies on
+the two complete branch lines.  Linear independence and the positive cell
+coefficients exclude both lines from either cell closure.  The triangle's
+exact branch-line intersection says that \(Q\) meets their union only at
+\(y\).  This proves \(Q\cap O=\{y\}\) and cell avoidance of \(O\).
+The bad-set hypothesis reduces every possible bad point in these sets to
+(x) or (y); the positive independent coordinates exclude both from the
+cells, while \(x\notin Q\).  This proves all asserted \(F\)-avoidance.
+For completeness, the chart coordinates exclude both old branch lines from
+\(V\).  A point on \(x+\mathbb R d\) has second coordinate zero, contrary
+to the defining strict positivity.  If a point \(x+t(y-x)\) were in \(V\),
+uniqueness of the \((d,n)\)-coordinates would give \((t\mu,t\nu)\).
+For \(t\le0\) the second coordinate is not positive; for \(t>0\), the
+sector inequality would give \(\nu<\kappa\mu\), contradicting
+\(\nu-\kappa\mu>0\).  The same positive-coordinate argument excludes
+\(x\) and \(y\).  Thus \(V\cap(O\cup F)=\varnothing\).
+
+Choose \(h=g+q d_A\) for sufficiently small \(q>0\).  The strict radial
+slack just proved at \(g\) keeps \(h\) in \(V\), and every point of
+\((h,g)\) has the same positive \(n\)-coordinate as \(g\) and a strictly
+larger \(d\)-coordinate than the boundary value.  Hence
+\([h,g]\subseteq V\cup\{g\}\) and \((h,g)\subseteq V\).
+
+Because \(V\) is open, choose a ball \(B(h,e)\subseteq V\).  For a sufficiently
+small \(\tau>0\), put
+\[
+ \ell=h-\tau d_B,qquad p_0=h-2\tau d_B.
+\]
+Both segments \([p_0,\ell]\) and \([\ell,h]\) lie in that ball.  Apply
+\(\noderef{StraightSegmentPolygonalArc}\) to them to obtain
+\(P_{\rm prev}\) and \(P_{\rm in}\).  Their carriers lie in
+\(V\subseteq\Sigma\).  The three collinear parameters \(0,1/2,1\), via
+\(\noderef{CollinearAdjacentSubsegmentsMeetAtEndpoint}\), give
+\(|P_{\rm prev}|\cap|P_{\rm in}|=\{\ell\}\).
+Here \(d_B\ne0\) follows from linear independence of \((d,d_B)\), and
+\(\tau>0\); hence \(p_0\ne\ell\ne h\), as required by the two straight
+segment arc constructions.
+Finally, write a common point of \([\ell,h]\) and \([h,g]\) in the two
+segment parameters.  Subtracting \(h\), its first representation is a
+nonpositive multiple of \(d_B\), while its second is a nonpositive multiple
+of \(d_A\).  Linear independence of \((d_A,d_B)\) forces both coefficients
+to vanish, so the common point is \(h\).  The identical coefficient
+comparison for a point of \([p_0,\ell]\cap[h,g]\) would force the
+\(d_B\)-coefficient to vanish, but that coefficient lies in the strictly
+negative interval corresponding to \([p_0,\ell]\).  Hence the earlier
+segment is disjoint from \([h,g]\).  These are exactly the remaining
+predecessor and approach assertions.
+\end{proof}
