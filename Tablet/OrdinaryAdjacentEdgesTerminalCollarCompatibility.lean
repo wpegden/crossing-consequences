@@ -95,6 +95,8 @@ lemma OrdinaryAdjacentEdgesTerminalCollarCompatibility
               approach.target = h ∧
               approach.carrier ∩ segment ℝ h terminalGate = ({h} : Set _) ∧
               Disjoint predecessor.carrier (segment ℝ h terminalGate) ∧
+              (∀ z ∈ closure Side ∪ closure Bridge ∪ closure Q,
+                kappa * inner ℝ (z - x) d - inner ℝ (z - x) n ≤ 0) ∧
               ∃ gateA gateB : ℝ, 0 < gateA ∧ 0 < gateB ∧
                 gateB = kappa * gateA ∧
                 terminalGate = x + gateA • d + gateB • n := by
@@ -966,6 +968,20 @@ lemma OrdinaryAdjacentEdgesTerminalCollarCompatibility
           kappa * lambda * a - (nu - kappa * mu) * b by ring]
         exact sub_neg.mpr hmain
       exact mul_neg_of_pos_of_neg hnormsq_pos hexpr
+  have hQClosurePhi : ∀ p ∈ closure Q, phi p ≤ 0 := by
+    have hsub : Q ⊆ {p | phi p ≤ 0} := fun p hp => (hQPhi p hp).le
+    have hclosed : IsClosed {p | phi p ≤ 0} :=
+      isClosed_le hphi_cont continuous_const
+    exact closure_minimal hsub hclosed
+  have hTerminalClosuresPhi :
+      ∀ p ∈ closure Side ∪ closure Bridge ∪ closure Q,
+        kappa * inner ℝ (p - x) d - inner ℝ (p - x) n ≤ 0 := by
+    intro p hp
+    change phi p ≤ 0
+    rcases hp with (hpSide | hpBridge) | hpQ
+    · exact hSidePhi p hpSide
+    · exact (hBridgePhi p hpBridge).le
+    · exact hQClosurePhi p hpQ
   have hVinQ : Vin ∩ Q = ∅ := by
     apply Set.eq_empty_iff_forall_notMem.mpr
     intro p hp
@@ -1248,7 +1264,7 @@ lemma OrdinaryAdjacentEdgesTerminalCollarCompatibility
     hopenTerminal, hClosureVinSide, hClosureVinBridge, hVinSide,
     hpredSubset, happSubset, hpredTarget, happSource,
     hPredApproach, happTarget, hApproachTerminal,
-    hPredTerminalDisjoint, z0, z1, hz0pos, hz1pos,
+    hPredTerminalDisjoint, hTerminalClosuresPhi, z0, z1, hz0pos, hz1pos,
     hz1boundary, ?_⟩
   · simpa [dB] using hyQ
   · simpa [dB] using hquadrantNe

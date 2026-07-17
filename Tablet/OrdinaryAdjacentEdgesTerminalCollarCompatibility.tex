@@ -75,6 +75,16 @@ where \(g\ne z\), \(z\ne\omega\), \(\omega\in Q\), and
  \overline{W_{\rm term}}\cap\overline Q=\{\omega\},
 \]
 and \([\omega,y]\subseteq Q\).
+For the affine functional
+\[
+ \Phi(p)=\kappa\langle p-x,d\rangle-\langle p-x,n\rangle,
+\]
+all three terminal closures lie in its nonpositive supporting half-space:
+\[
+ \Phi(p)\le 0\qquad
+ \text{for every }p\in
+ \overline{S_{\rm term}}\cup\overline{W_{\rm term}}\cup\overline Q.
+\]
 
 The whole closed terminal region lies in the closed clean disk,
 \(\overline Q\subseteq\overline B(x,\rho)\), while both cell closures lie
@@ -241,6 +251,12 @@ implies
 \]
 so the displayed formula for \(\Phi\) makes \(\Phi<0\) throughout \(Q\),
 including at \(y\).  Hence \(V\cap Q=\varnothing\).
+Since \(\Phi\) is continuous, the set \(\{p:\Phi(p)\le0\}\) is closed.
+It contains \(Q\), so it contains \(\overline Q\).  Together with the
+nonpositive bound on \(\overline{S_{\rm term}}\) and the stronger negative
+bound on \(\overline{W_{\rm term}}\) proved above, this establishes the
+asserted nonpositive supporting-half-space inclusion for the union of all
+three terminal closures.
 
 The inequalities \(a+b<1\), \(\lVert d_A\rVert<\rho\), and
 \(\lVert d_B\rVert<\rho\) put \(Q\) in \(B(x,\rho)\), and closedness puts
