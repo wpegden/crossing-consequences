@@ -1,6 +1,8 @@
 import Tablet.IsAffineLine
 import Tablet.LineIncidences
 import Tablet.GeometricArcDrawing
+import Tablet.PointLineConsecutivePairGraphDataExists
+import Tablet.PointLineConsecutivePairStraightDrawing
 
 open Classical
 noncomputable section
@@ -15,4 +17,7 @@ lemma PointLineConsecutivePairDrawing
           LineIncidences P L = G.edgeFinset.card + ell ∧
             D.localPairCount ≤ ell ^ 2 := by
 -- BODY
-  sorry
+  obtain ⟨A⟩ := PointLineConsecutivePairGraphDataExists P L
+  obtain ⟨D, hD⟩ := PointLineConsecutivePairStraightDrawing A
+  exact ⟨A.graph, inferInstance, D, A.retainedLines.card,
+    Finset.card_le_card A.retainedLines_subset, A.incidence_eq, hD⟩

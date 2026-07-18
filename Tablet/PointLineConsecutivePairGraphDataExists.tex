@@ -1,0 +1,69 @@
+\begin{helper}
+For every finite point set (P\subseteq\mathbb R^2) and every finite set
+(L_0) of affine lines, there exists a consecutive-pair graph package for
+((P,L_0)) in the sense of
+\noderef{PointLineConsecutivePairGraphData}.
+\end{helper}
+\begin{proof}
+Let
+[
+  L=\{\lambda\in L_0:P\cap\lambda\ne\varnothing\}.
+]
+Then (L\subseteq L_0), and every retained line contains a point of (P), as
+required.  Lines omitted from (L_0) contribute no element to the filtered
+product defining \(operatorname{LineIncidences}\) in
+\noderef{LineIncidences}.  Hence
+(operatorname{LineIncidences}(P,L_0)=operatorname{LineIncidences}(P,L)).
+
+Fix (lambda\in L).  By \noderef{IsAffineLine}, choose a point
+(a_lambda\in\lambda); the direction space (V_lambda) of (lambda) has
+real dimension one.  Choose a nonzero (v_lambda\in V_lambda).  Since a
+nonzero element of a one-dimensional real vector space is a basis, each
+(p\in\lambda) has a unique expression
+[
+  p=a_lambda+t_lambda(p)v_lambda.
+]
+In particular, (t_lambda) is injective on (P\cap\lambda).  Order the
+finite set (P\cap\lambda) by increasing (t_lambda), and associate an
+unordered edge to every consecutive pair in this order.
+
+We first verify that an unordered pair of distinct points cannot arise from
+two different retained lines.  Suppose (p\ne q) lie on both (lambda) and
+(mu).  Then (q-p\ne0) lies in both direction spaces.  Each direction
+space is one-dimensional, so each equals (mathbb R(q-p)).  Because both
+affine subspaces contain (p), both equal
+(p+mathbb R(q-p)), and therefore (lambda=mu).  Thus each constructed
+edge has a unique owner.  Declare two vertices adjacent exactly when their
+unordered pair occurs in this construction.  The pairs have distinct
+endpoints, so this symmetric relation is irreflexive and defines a simple
+graph (G).  Orient each edge from the earlier to the later endpoint in its
+owner's order; these choices give the owner and endpoint fields of the
+package.
+
+There is no point of (P) in the open segment between consecutive endpoints.
+Indeed, the segment is contained in its owner line, and affine interpolation
+shows that a point in its open segment has coordinate strictly between the
+two endpoint coordinates, contradicting consecutiveness.  For two distinct
+edges with the same owner, the corresponding consecutive closed coordinate
+intervals have disjoint interiors and intersect in at most a common endpoint.
+Injectivity of (t_lambda) transfers these two assertions back to the open
+and closed planar segments.  This proves both same-owner separation fields.
+
+It remains to prove the counting identity.  Put
+(r_lambda=|P\cap\lambda|).  Since (lambda\in L), one has
+(r_lambda\ge1).  A strictly ordered list of (r_lambda) elements has
+exactly (r_lambda-1) consecutive pairs.  The uniqueness-of-owner argument
+shows that the edge sets contributed by distinct lines are disjoint, whence
+[
+  |E(G)|=\sum_{lambda\in L}(r_lambda-1).
+]
+Expanding the filtered product in \noderef{LineIncidences} by its line
+coordinate and using that every (r_lambda) is positive gives
+[
+ \operatorname{LineIncidences}(P,L_0)
+ =\sum_{lambda\in L}r_lambda
+ =\sum_{lambda\in L}(r_lambda-1)+|L|
+ =|E(G)|+|L|.
+]
+All fields of the consecutive-pair graph package have now been supplied.
+\end{proof}

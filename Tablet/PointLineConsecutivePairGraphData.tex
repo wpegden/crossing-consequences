@@ -1,0 +1,21 @@
+\begin{definition}
+For a finite point set (P\subseteq\mathbb R^2) and a finite set (L_0) of
+affine lines, a \emph{consecutive-pair graph package} consists of the
+following data.
+
+First, it has a subset (L\subseteq L_0), every member of which contains a
+point of (P), and a simple graph (G) on vertex set (P).  Every edge (e)
+of (G) has a specified owner (lambda_e\in L) and specified distinct
+endpoints (s_e,t_e\in P\cap\lambda_e), with the underlying unordered pair of
+(e) equal to ({s_e,t_e}).  No point of (P) lies in the open segment
+((s_e,t_e)).
+
+If distinct edges (e,f) have the same owner, their open segments are
+disjoint and the intersection of their closed segments contains at most one
+point.  Finally, the package satisfies the exact counting identity
+[
+  \operatorname{LineIncidences}(P,L_0)=|E(G)|+|L|,
+]
+where the incidence count is the one in \noderef{LineIncidences}, and all
+lines are understood in the sense of \noderef{IsAffineLine}.
+\end{definition}

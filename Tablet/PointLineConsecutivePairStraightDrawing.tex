@@ -1,0 +1,61 @@
+\begin{helper}
+Let (A) be a consecutive-pair graph package for a finite point set (P)
+and finite affine-line set (L_0), as in
+\noderef{PointLineConsecutivePairGraphData}.  Its graph has a geometric-arc
+drawing (D) in the sense of \noderef{GeometricArcDrawing} such that
+[
+  D.\operatorname{localPairCount}\le |A.\operatorname{retainedLines}|^2.
+]
+\end{helper}
+\begin{proof}
+Write (G=A.\operatorname{graph}) and (L=A.\operatorname{retainedLines}).
+Place each vertex (p\in P) at the planar point (p) itself.  For every edge
+(e), use its specified source (s_e) and target (t_e), take
+([s_e,t_e]) as its carrier, and take ((s_e,t_e)) as its relative interior.
+The vertex placement is injective because (P) is a subtype of the plane.
+The package says that the underlying unordered endpoints of (e) are
+({s_e,t_e}) and that they are adjacent in (G).  Adjacency in a simple
+graph implies (s_e\ne t_e), so these data satisfy the straight-segment
+alternative of the edge-arc field in \noderef{GeometricArcDrawing}.
+The package also states directly that no vertex lies in any edge relative
+interior.
+
+We next show that two distinct carriers share no nondegenerate subarc.  If
+their owners agree, the package says that the intersection of their closed
+segments contains at most one point.  If their owners are distinct, that
+intersection again contains at most one point: if it contained distinct
+points (x,y), both affine lines would contain (x,y); their direction
+spaces are one-dimensional by \noderef{IsAffineLine}, so the nonzero vector
+(y-x) spans both, and the two lines through (x) would be equal.  In either
+case a common injective arc with distinct endpoints would put its two distinct
+endpoint images in a subsingleton intersection, a contradiction.
+
+Let (S) be the set of planar points which lie in the relative interiors of
+two distinct edges.  This set is finite.  Indeed, there are finitely many
+unordered edge pairs.  For a pair with the same owner the two open segments
+are disjoint by the package, and for a pair with different owners their
+intersection is a subsingleton by the preceding affine-line argument.  Thus
+(S) is contained in a finite union of finite sets.  Take the drawing's
+intersection-point finset to be the finset associated with (S); by its
+definition it satisfies the exact membership equivalence required by
+\noderef{GeometricArcDrawing}.
+
+Define the local-pair count by the sum prescribed in
+\noderef{GeometricArcDrawing}: at each (x\in S), if (k_x) edge interiors
+contain (x), contribute (inom{k_x}{2}).  Its required equality field is
+then immediate.  To bound this sum, regard it as the cardinality of triples
+((x,\{e,f\})), where (e\ne f) and (x) lies in both edge interiors.  Send
+such a triple to the unordered pair of owner lines
+({\lambda_e,\lambda_f}\subseteq L).  The owners are distinct, since two
+different edges with one owner have disjoint open segments.
+
+This map is injective.  Given two distinct owner lines, their intersection
+contains at most one point by the argument above, so the image owner pair
+determines (x).  At that point at most one edge of each owner can occur,
+again because the package makes distinct same-owner open segments disjoint.
+Thus the owner pair also determines (e) and (f).  Consequently the number
+of local pairs is at most the number of unordered pairs of distinct members
+of (L), namely (inom{|L|}{2}).  Finally
+(inom{|L|}{2}\le |L|^2), proving the asserted bound and completing the
+geometric-arc drawing.
+\end{proof}
