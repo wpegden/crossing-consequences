@@ -219,7 +219,7 @@
 | JordanRayComponentClassification | lemma | proof | open | - | - | ComplementComponent, JordanExteriorLocalSideUnbounded, JordanGenericRayReachesLocalSide, JordanLocalSideData, JordanLocalSideDistinctComponents, JordanUnboundedComplementComponentUnique |
 | JordanUnboundedComplementComponentUnique | lemma | proof | open | - | - | ComplementComponent, FinitePolygonalSet, SimpleClosedCurveAsFinitePolygonalSet |
 | LineIncidences | definition | definition | closed | - | - | IsAffineLine |
-| LinearCrossingInequality | lemma | proof | open | - | - | CrossingNumber, NoAdjacentMinimalDrawing, PlanarEdgeBound |
+| LinearCrossingInequality | lemma | proof | closed | - | - | CrossingNumber, NoAdjacentMinimalDrawing, OrdinaryPolygonalDrawingDeleteEdges, PlanarEdgeBound |
 | LocalSubdivisionWindowControl | helper | proof | closed | - | - | PolygonalPath |
 | NatSInfRangeAttained | helper | proof | closed | - | Attainment of the infimum of a nonempty natural range | Preamble |
 | NoAdjacentMinimalDrawing | lemma | proof | closed | - | - | AdjacentEdgeTailFreeReroute, CrossingNumber, CrossingNumberAttained |
@@ -280,6 +280,7 @@
 | OrdinaryLabeledCrossingDiskFiniteEdgeSubstitution | lemma | proof | closed | - | Finite substitution along one edge | OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability, OrdinaryLabeledCrossingDiskFillingFamily |
 | OrdinaryLabeledCrossingDiskWholeEdgeAssignmentLocalization | lemma | proof | closed | - | Localized whole-edge assignment | OrdinaryLabeledCrossingDiskFiniteEdgeSubstitution |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
+| OrdinaryPolygonalDrawingDeleteEdges | helper | proof | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryPolygonalDrawingNonempty | lemma | proof | closed | - | Existence of ordinary polygonal drawings | OrdinaryDrawingEmptyPartialData, OrdinaryDrawingFiniteEdgeOrder, OrdinaryDrawingPartialDataComplete, OrdinaryDrawingPartialDataOneEdgeExtension, OrdinaryPolygonalDrawing, TwoSegmentPolygonalArc |
 | PendantArcComplementConnected | lemma | proof | closed | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSetWithVertices, PolygonallyPathConnected |
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarClockwiseTwoRayEndpointConesInSector, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
@@ -607,4 +608,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 603 nodes | **Closed:** 591 | **Open:** 12
+**Total:** 604 nodes | **Closed:** 593 | **Open:** 11

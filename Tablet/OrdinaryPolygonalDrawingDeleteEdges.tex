@@ -1,0 +1,58 @@
+\begin{helper}
+Let \(G\) be a finite simple graph, let \(D\) be an ordinary polygonal
+drawing of \(G\), and let \(S\) be a finite set of unordered vertex pairs.
+There is an inherited ordinary polygonal drawing \(D'\) of
+\(G\setminus S\) such that
+\[
+ \operatorname{Cross}(D')
+ =
+ \left\{p\in\operatorname{Cross}(D):
+ \begin{array}{l}
+ \text{there are distinct }e_1,e_2\in E(G)\text{ with }e_1,e_2\notin S,\\
+ p\in\operatorname{relint}D(e_1)\cap\operatorname{relint}D(e_2)
+ \end{array}\right\},
+\]
+and
+\[
+ |E(G\setminus S)|=|E(G)|-|S\cap E(G)|.
+\]
+Here \(G\setminus S\) means the graph obtained by deleting from \(G\) all
+pairs in \(S\), whether or not every pair in \(S\) was originally an edge.
+\end{helper}
+\begin{proof}
+For each edge of \(G\setminus S\), retain its polygonal arc from \(D\), and
+retain the same placement of every vertex.  An edge of \(G\setminus S\) is
+literally an edge of \(G\) whose unordered endpoint pair is not in \(S\).
+Thus the endpoint condition for every retained arc follows from the
+corresponding endpoint condition in \(D\), and injectivity of the vertex
+placement is unchanged.
+
+Define the crossing set of the inherited drawing to be the displayed
+filtered subset of \(\operatorname{Cross}(D)\).  We verify the crossing-set
+axiom in both directions.  If a point lies in this filtered set, its two
+witnessing undeleted edges define two distinct edges of \(G\setminus S\);
+their retained arcs have the point in both relative interiors.  Conversely,
+if two distinct edges of \(G\setminus S\) meet in their relative interiors,
+their underlying edges of \(G\) are distinct and undeleted.  The
+crossing-set axiom for \(D\) puts the point in
+\(\operatorname{Cross}(D)\), and the same two edges establish the filtering
+condition.
+
+All remaining ordinary-drawing axioms are inherited verbatim.  A forbidden
+vertex in a retained edge interior would be one in \(D\).  Three distinct
+retained edges map injectively to three distinct old edges, so a triple
+intersection would contradict the corresponding axiom of \(D\).
+Transversality and absence of a shared nondegenerate subarc similarly follow
+by applying the old axioms to the same retained arcs.  Finally, define the
+adjacent-edge crossing counter by filtering the new crossing set according
+to the required incidence predicate; this makes its defining equality
+immediate.
+
+The edge finset of \(G\setminus S\) is \(E(G)\setminus S\).  The elementary
+finite-set identity
+\[
+ |E(G)\setminus S|=|E(G)|-|S\cap E(G)|
+\]
+gives the asserted cardinality formula.
+\end{proof}
+

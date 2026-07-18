@@ -221,7 +221,7 @@
 | JordanRayComponentClassification | proof | - | open |
 | JordanUnboundedComplementComponentUnique | proof | - | open |
 | LineIncidences | definition | - | closed |
-| LinearCrossingInequality | proof | - | open |
+| LinearCrossingInequality | proof | - | closed |
 | LocalSubdivisionWindowControl | proof | - | closed |
 | NatSInfRangeAttained | proof | Attainment of the infimum of a nonempty natural range | closed |
 | NoAdjacentMinimalDrawing | proof | - | closed |
@@ -282,6 +282,7 @@
 | OrdinaryLabeledCrossingDiskFiniteEdgeSubstitution | proof | Finite substitution along one edge | closed |
 | OrdinaryLabeledCrossingDiskWholeEdgeAssignmentLocalization | proof | Localized whole-edge assignment | closed |
 | OrdinaryPolygonalDrawing | definition | - | closed |
+| OrdinaryPolygonalDrawingDeleteEdges | proof | - | closed |
 | OrdinaryPolygonalDrawingNonempty | proof | Existence of ordinary polygonal drawings | closed |
 | PendantArcComplementConnected | proof | - | closed |
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | proof | - | closed |
@@ -608,4 +609,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 591/603 closed
+**Summary:** 593/604 closed
