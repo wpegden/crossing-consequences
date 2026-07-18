@@ -8,7 +8,9 @@ drawing (D) in the sense of \noderef{GeometricArcDrawing} such that
 ]
 \end{helper}
 \begin{proof}
-Write (G=A.\operatorname{graph}) and (L=A.\operatorname{retainedLines}).
+Using the package fields recorded in
+\noderef{PointLineConsecutivePairGraphData}, write
+(G=A.\operatorname{graph}) and (L=A.\operatorname{retainedLines}).
 Place each vertex (p\in P) at the planar point (p) itself.  For every edge
 (e), use its specified source (s_e) and target (t_e), take
 ([s_e,t_e]) as its carrier, and take ((s_e,t_e)) as its relative interior.
@@ -42,7 +44,7 @@ definition it satisfies the exact membership equivalence required by
 
 Define the local-pair count by the sum prescribed in
 \noderef{GeometricArcDrawing}: at each (x\in S), if (k_x) edge interiors
-contain (x), contribute (inom{k_x}{2}).  Its required equality field is
+contain (x), contribute (\binom{k_x}{2}).  Its required equality field is
 then immediate.  To bound this sum, regard it as the cardinality of triples
 ((x,\{e,f\})), where (e\ne f) and (x) lies in both edge interiors.  Send
 such a triple to the unordered pair of owner lines
@@ -55,7 +57,7 @@ determines (x).  At that point at most one edge of each owner can occur,
 again because the package makes distinct same-owner open segments disjoint.
 Thus the owner pair also determines (e) and (f).  Consequently the number
 of local pairs is at most the number of unordered pairs of distinct members
-of (L), namely (inom{|L|}{2}).  Finally
-(inom{|L|}{2}\le |L|^2), proving the asserted bound and completing the
+of (L), namely (\binom{|L|}{2}).  Finally
+(\binom{|L|}{2}\le |L|^2), proving the asserted bound and completing the
 geometric-arc drawing.
 \end{proof}
