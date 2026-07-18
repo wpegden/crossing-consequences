@@ -112,9 +112,7 @@ lemma OrdinaryAdjacentEdgesSimultaneousBigonGeometryExists
       (D.edgeArc secondEdge).vertices[j + 1] -
           (D.edgeArc secondEdge).vertices[j] =
         c • ((D.edgeArc firstEdge).vertices[i + 1] -
-          (D.edgeArc firstEdge).vertices[i]))
-    (hyOpen : y ∈ openSegment ℝ x
-      (D.edgeArc secondEdge).vertices[j + 1]) :
+          (D.edgeArc firstEdge).vertices[i])) :
     Nonempty (OrdinaryAdjacentEdgesSimultaneousBigonGeometryData
       G D u firstEdge secondEdge x y A B Bplus Rbeta H
       (FirstCut.prefixArc) XA hx Disk) := by
@@ -159,6 +157,76 @@ lemma OrdinaryAdjacentEdgesSimultaneousBigonGeometryExists
           omega
         exact hne ((right_mem_openSegment_iff (𝕜 := ℝ)).1 (hmp ▸ hp))
       · exact Q.vertices_avoid_nonincident_interiors hk hm hmk hmks (hmp ▸ hp)
+  have open_index_unique (Q : PolygonalArc) :
+      ∀ z a b (ha : a + 1 < Q.vertices.length)
+        (hb : b + 1 < Q.vertices.length),
+        z ∈ openSegment ℝ Q.vertices[a] Q.vertices[a + 1] →
+        z ∈ openSegment ℝ Q.vertices[b] Q.vertices[b + 1] → a = b := by
+    intro z a b ha hb hza hzb
+    rcases lt_trichotomy a b with hab' | rfl | hba
+    · have hzInter : z ∈ segment ℝ Q.vertices[a] Q.vertices[a + 1] ∩
+          segment ℝ Q.vertices[b] Q.vertices[b + 1] :=
+        ⟨openSegment_subset_segment ℝ _ _ hza,
+          openSegment_subset_segment ℝ _ _ hzb⟩
+      rw [Q.segment_intersections ha hb hab'] at hzInter
+      by_cases hadj : b = a + 1
+      · have hzbLeft : z ≠ Q.vertices[b] := by
+          intro h
+          have hne : Q.vertices[b] ≠ Q.vertices[b + 1] := by
+            intro heq
+            have := (Q.simple_vertices.getElem_inj_iff
+              (i := b) (j := b + 1) (hi := by omega) (hj := hb)).1 heq
+            omega
+          exact hne ((left_mem_openSegment_iff (𝕜 := ℝ)).1 (h ▸ hzb))
+        exact False.elim (hzbLeft (by simpa [hadj] using hzInter))
+      · simpa [hadj] using hzInter
+    · rfl
+    · have hzInter : z ∈ segment ℝ Q.vertices[b] Q.vertices[b + 1] ∩
+          segment ℝ Q.vertices[a] Q.vertices[a + 1] :=
+        ⟨openSegment_subset_segment ℝ _ _ hzb,
+          openSegment_subset_segment ℝ _ _ hza⟩
+      rw [Q.segment_intersections hb ha hba] at hzInter
+      by_cases hadj : a = b + 1
+      · have hzaLeft : z ≠ Q.vertices[a] := by
+          intro h
+          have hne : Q.vertices[a] ≠ Q.vertices[a + 1] := by
+            intro heq
+            have := (Q.simple_vertices.getElem_inj_iff
+              (i := a) (j := a + 1) (hi := by omega) (hj := ha)).1 heq
+            omega
+          exact hne ((left_mem_openSegment_iff (𝕜 := ℝ)).1 (h ▸ hza))
+        exact False.elim (hzaLeft (by simpa [hadj] using hzInter))
+      · simpa [hadj] using hzInter
+  have second_branch_local (Br : OrdinaryCrossingLocalBranchData
+      (D.edgeArc secondEdge) x Disk.radius) :
+      Metric.closedBall x Disk.radius ∩ (D.edgeArc secondEdge).carrier =
+        Metric.closedBall x Disk.radius ∩
+          segment ℝ (D.edgeArc secondEdge).vertices[j]
+            (D.edgeArc secondEdge).vertices[j + 1] := by
+    rcases Br.center_case with hsame | hvert
+    · rcases hsame with ⟨hafter, hxOpenBranch⟩
+      have hbefore : Br.beforeIndex = j :=
+        open_index_unique (D.edgeArc secondEdge) x Br.beforeIndex j
+          Br.beforeIndex_valid hj hxOpenBranch hxOpenSecond
+      rw [Br.closedBall_carrier_eq]
+      simp only [hafter, hbefore, Set.union_self]
+    · rcases hvert with ⟨hafter, hxVertex⟩
+      exfalso
+      have hafterValid : Br.afterIndex < (D.edgeArc secondEdge).vertices.length := by
+        rw [hafter]
+        exact Br.beforeIndex_valid
+      exact (open_not_vertices (D.edgeArc secondEdge) x j hj hxOpenSecond)
+        (by rw [hxVertex]; exact List.getElem_mem hafterValid)
+  have second_disk_local :
+      Metric.closedBall x Disk.radius ∩ (D.edgeArc secondEdge).carrier =
+        Metric.closedBall x Disk.radius ∩
+          segment ℝ (D.edgeArc secondEdge).vertices[j]
+            (D.edgeArc secondEdge).vertices[j + 1] := by
+    rcases hDiskEdges with hlabels | hlabels
+    · have hlocal := second_branch_local (hlabels.2 ▸ Disk.secondBranch)
+      simpa [hlabels.2] using hlocal
+    · have hlocal := second_branch_local (hlabels.1 ▸ Disk.firstBranch)
+      simpa [hlabels.1] using hlocal
   have event_data : ∀ p, p ∈ XA →
       p ∉ (Kclean.points : Set (EuclideanSpace ℝ (Fin 2))) ∧
       ∃ j : ℕ, ∃ hj : j + 1 < Aarc.vertices.length,
@@ -303,21 +371,29 @@ lemma OrdinaryAdjacentEdgesSimultaneousBigonGeometryExists
     have hpAB : p ∈ A ∩ B := ⟨(event_mem_A p hp).1, hpB⟩
     have hpEnds : p ∈ ({D.vertexPlacement u, x} : Set _) := hAB ▸ hpAB
     exact (event_mem_A p hp).2 hpEnds
-  have hBplusSecondCarrier : Bplus ⊆ (D.edgeArc secondEdge).carrier := by
+  have hBplusSecondSegment : Bplus ⊆
+      segment ℝ (D.edgeArc secondEdge).vertices[j]
+        (D.edgeArc secondEdge).vertices[j + 1] := by
     rw [hBplus]
-    intro z hz
     have hxSeg : x ∈ segment ℝ (D.edgeArc secondEdge).vertices[j]
         (D.edgeArc secondEdge).vertices[j + 1] :=
       openSegment_subset_segment ℝ _ _ hxOpenSecond
     have hySeg : y ∈ segment ℝ (D.edgeArc secondEdge).vertices[j]
         (D.edgeArc secondEdge).vertices[j + 1] := by
-      have hySub : segment ℝ x (D.edgeArc secondEdge).vertices[j + 1] ⊆
-          segment ℝ (D.edgeArc secondEdge).vertices[j]
-            (D.edgeArc secondEdge).vertices[j + 1] :=
-        (convex_segment _ _).segment_subset hxSeg (right_mem_segment ℝ _ _)
-      exact hySub (openSegment_subset_segment ℝ _ _ hyOpen)
+      have hyBall : y ∈ Metric.closedBall x Disk.radius :=
+        Metric.ball_subset_closedBall
+          (hBplusBall (by simpa [hBplus] using right_mem_segment ℝ x y))
+      have hyCarrier : y ∈ (D.edgeArc secondEdge).carrier :=
+        ((D.edgeArc secondEdge).relativeInterior_eq ▸ hySecond).1
+      have hyLocal : y ∈ Metric.closedBall x Disk.radius ∩
+          (D.edgeArc secondEdge).carrier := ⟨hyBall, hyCarrier⟩
+      rw [second_disk_local] at hyLocal
+      exact hyLocal.2
+    exact (convex_segment _ _).segment_subset hxSeg hySeg
+  have hBplusSecondCarrier : Bplus ⊆ (D.edgeArc secondEdge).carrier := by
+    intro z hz
     rw [(D.edgeArc secondEdge).carrier_eq]
-    exact ⟨j, hj, (convex_segment _ _).segment_subset hxSeg hySeg hz⟩
+    exact ⟨j, hj, hBplusSecondSegment hz⟩
   have event_not_Bplus (p) (hp : p ∈ XA) : p ∉ Bplus := by
     intro hpBplus
     have hpFirst := event_mem_first_relative p hp
@@ -479,46 +555,6 @@ lemma OrdinaryAdjacentEdgesSimultaneousBigonGeometryExists
         (Or.inr (by simpa using hz)))))
     exact Set.disjoint_left.mp (event_closedBall_avoids_forbidden p hp)
       hzBall hzForbidden
-  have open_index_unique (Q : PolygonalArc) :
-      ∀ z a b (ha : a + 1 < Q.vertices.length)
-        (hb : b + 1 < Q.vertices.length),
-        z ∈ openSegment ℝ Q.vertices[a] Q.vertices[a + 1] →
-        z ∈ openSegment ℝ Q.vertices[b] Q.vertices[b + 1] → a = b := by
-    intro z a b ha hb hza hzb
-    rcases lt_trichotomy a b with hab' | rfl | hba
-    · have hzInter : z ∈ segment ℝ Q.vertices[a] Q.vertices[a + 1] ∩
-          segment ℝ Q.vertices[b] Q.vertices[b + 1] :=
-        ⟨openSegment_subset_segment ℝ _ _ hza,
-          openSegment_subset_segment ℝ _ _ hzb⟩
-      rw [Q.segment_intersections ha hb hab'] at hzInter
-      by_cases hadj : b = a + 1
-      · have hzbLeft : z ≠ Q.vertices[b] := by
-          intro h
-          have hne : Q.vertices[b] ≠ Q.vertices[b + 1] := by
-            intro heq
-            have := (Q.simple_vertices.getElem_inj_iff
-              (i := b) (j := b + 1) (hi := by omega) (hj := hb)).1 heq
-            omega
-          exact hne ((left_mem_openSegment_iff (𝕜 := ℝ)).1 (h ▸ hzb))
-        exact False.elim (hzbLeft (by simpa [hadj] using hzInter))
-      · simpa [hadj] using hzInter
-    · rfl
-    · have hzInter : z ∈ segment ℝ Q.vertices[b] Q.vertices[b + 1] ∩
-          segment ℝ Q.vertices[a] Q.vertices[a + 1] :=
-        ⟨openSegment_subset_segment ℝ _ _ hzb,
-          openSegment_subset_segment ℝ _ _ hza⟩
-      rw [Q.segment_intersections hb ha hba] at hzInter
-      by_cases hadj : a = b + 1
-      · have hzaLeft : z ≠ Q.vertices[a] := by
-          intro h
-          have hne : Q.vertices[a] ≠ Q.vertices[a + 1] := by
-            intro heq
-            have := (Q.simple_vertices.getElem_inj_iff
-              (i := a) (j := a + 1) (hi := by omega) (hj := ha)).1 heq
-            omega
-          exact hne ((left_mem_openSegment_iff (𝕜 := ℝ)).1 (h ▸ hza))
-        exact False.elim (hzaLeft (by simpa [hadj] using hzInter))
-      · simpa [hadj] using hzInter
   have branch_local (Br : OrdinaryCrossingLocalBranchData
       (D.edgeArc firstEdge) x Disk.radius) :
       Metric.closedBall x Disk.radius ∩ (D.edgeArc firstEdge).carrier =
@@ -617,21 +653,6 @@ lemma OrdinaryAdjacentEdgesSimultaneousBigonGeometryExists
     dsimp [d]
     rw [htargetVertex] at hdir
     simpa using congrArg Neg.neg hdir
-  have hBplusSecondSegment : Bplus ⊆
-      segment ℝ (D.edgeArc secondEdge).vertices[j]
-        (D.edgeArc secondEdge).vertices[j + 1] := by
-    rw [hBplus]
-    have hxSeg : x ∈ segment ℝ (D.edgeArc secondEdge).vertices[j]
-        (D.edgeArc secondEdge).vertices[j + 1] :=
-      openSegment_subset_segment ℝ _ _ hxOpenSecond
-    have hySeg : y ∈ segment ℝ (D.edgeArc secondEdge).vertices[j]
-        (D.edgeArc secondEdge).vertices[j + 1] := by
-      have hySub : segment ℝ x (D.edgeArc secondEdge).vertices[j + 1] ⊆
-          segment ℝ (D.edgeArc secondEdge).vertices[j]
-            (D.edgeArc secondEdge).vertices[j + 1] :=
-        (convex_segment _ _).segment_subset hxSeg (right_mem_segment ℝ _ _)
-      exact hySub (openSegment_subset_segment ℝ _ _ hyOpen)
-    exact (convex_segment _ _).segment_subset hxSeg hySeg
   have hsecondScale : ∃ scaleB : ℝ, scaleB ≠ 0 ∧
       y - x = scaleB • ((D.edgeArc secondEdge).vertices[j + 1] -
         (D.edgeArc secondEdge).vertices[j]) := by
@@ -1354,36 +1375,6 @@ lemma OrdinaryAdjacentEdgesSimultaneousBigonGeometryExists
       field_simp [hnormSumPos.ne']
     rw [hcalc] at hmul
     linarith
-  have second_branch_local (Br : OrdinaryCrossingLocalBranchData
-      (D.edgeArc secondEdge) x Disk.radius) :
-      Metric.closedBall x Disk.radius ∩ (D.edgeArc secondEdge).carrier =
-        Metric.closedBall x Disk.radius ∩
-          segment ℝ (D.edgeArc secondEdge).vertices[j]
-            (D.edgeArc secondEdge).vertices[j + 1] := by
-    rcases Br.center_case with hsame | hvert
-    · rcases hsame with ⟨hafter, hxOpenBranch⟩
-      have hbefore : Br.beforeIndex = j :=
-        open_index_unique (D.edgeArc secondEdge) x Br.beforeIndex j
-          Br.beforeIndex_valid hj hxOpenBranch hxOpenSecond
-      rw [Br.closedBall_carrier_eq]
-      simp only [hafter, hbefore, Set.union_self]
-    · rcases hvert with ⟨hafter, hxVertex⟩
-      exfalso
-      have hafterValid : Br.afterIndex < (D.edgeArc secondEdge).vertices.length := by
-        rw [hafter]
-        exact Br.beforeIndex_valid
-      exact (open_not_vertices (D.edgeArc secondEdge) x j hj hxOpenSecond)
-        (by rw [hxVertex]; exact List.getElem_mem hafterValid)
-  have second_disk_local :
-      Metric.closedBall x Disk.radius ∩ (D.edgeArc secondEdge).carrier =
-        Metric.closedBall x Disk.radius ∩
-          segment ℝ (D.edgeArc secondEdge).vertices[j]
-            (D.edgeArc secondEdge).vertices[j + 1] := by
-    rcases hDiskEdges with hlabels | hlabels
-    · have hlocal := second_branch_local (hlabels.2 ▸ Disk.secondBranch)
-      simpa [hlabels.2] using hlocal
-    · have hlocal := second_branch_local (hlabels.1 ▸ Disk.firstBranch)
-      simpa [hlabels.1] using hlocal
   have segment_point_on_scaled_line
       (a b base z v : EuclideanSpace ℝ (Fin 2)) (scale : ℝ)
       (hbase : base ∈ segment ℝ a b) (hz : z ∈ segment ℝ a b)

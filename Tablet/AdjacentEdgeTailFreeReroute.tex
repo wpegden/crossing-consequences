@@ -5,241 +5,110 @@ suppose that their relative interiors meet.  Then there is an ordinary
 polygonal drawing \(D'\) of \(G\) with strictly fewer crossings than \(D\).
 \end{lemma}
 \begin{proof}
-SKETCH:
-First clean the finitely many old crossing points that occur at a listed bend
-of one of their two edge arcs.  Choose pairwise disjoint closed disks around
-those points, containing no graph vertex, no other old crossing, and no edge
-portion except the two local branches involved.  On the boundary of one such
-disk, each branch has two entry points.  If the two pairs of entry points do
-not alternate, join each pair by a polygonal chord in disjoint thin boundary
-corridors; this removes the old meeting.  If they alternate, join one pair by
-a chord and join the other pair by a two-segment polygonal arc transverse to
-that chord at one interior point; the two new local branches then meet exactly
-once, in the open elementary segments containing that point.  In both cases
-the replacement pieces meet the old portions only at their four prescribed
-boundary gates.  Choosing their internal bend points off the finite family of
-old supporting lines also preserves transversality, prevents triple meetings,
-and prevents a shared nondegenerate subarc.  Because the disks are disjoint,
-these replacements can be made simultaneously and change no edge portion or
-crossing outside them.  They create at most one crossing for each old crossing
-disk, so they produce an ordinary drawing \(D_0\) with no more crossings than
-\(D\), and every retained crossing lies in open elementary segments of its
-two participating arcs.  If the inequality is strict, \(D_0\) already proves
-the lemma.  Otherwise no old crossing was removed; in particular the chosen
-adjacent pair still crosses.  In this equality case replace \(D\) by \(D_0\)
-for the remainder of the proof.  At the end, a strict decrease from this
-cleaned drawing is also a strict decrease from the original drawing.
-
-Orient both edge arcs from \(D(u)\), using
-\(\noderef{PolygonalArcReverse}\) when the stored orientation points toward
-\(u\).  Reversal preserves the carrier and relative interior and reverses the
-elementary-segment order.  Let \(X\) be the set of common relative-interior
-points of the two oriented arcs.  By the hypothesis and the crossing-set
-specification in \(\noderef{OrdinaryPolygonalDrawing}\), \(X\) is nonempty;
-it is finite because it is contained in the finite crossing set of \(D\).
-
-Choose \(x_\alpha\in X\) first in the vertex-and-affine order along
-\(\alpha\), and choose \(x_\beta\in X\) first in the corresponding order
-along \(\beta\).  These points and their exact prefix-exclusion properties
-are supplied by \(\noderef{PolygonalArcFiniteInteriorFirstPoint}\), applied
-to the finite set \(X\) on each oriented arc.  Thus no earlier elementary
-segment or earlier part of the selected segment contains a point of \(X\).
-Thus the initial subarc \(A_\alpha\) of \(\alpha\) ending at
-\(x_\alpha\) meets the whole \(\beta\)-arc only at \(D(u)\) and
-\(x_\alpha\).  Symmetrically, the initial subarc \(B_\beta\) of \(\beta\)
-ending at \(x_\beta\) meets the whole \(\alpha\)-arc only at \(D(u)\) and
-\(x_\beta\).
-
-For the candidate \(x_\alpha\), let \(B_\alpha\) be the \(\beta\)-prefix
-ending at \(x_\alpha\), and let \(R_{\beta,\alpha}\) be the retained
-\(\beta\)-tail after a short outgoing piece beyond \(x_\alpha\).  The
-preceding firstness statement gives
-\[
-  |A_\alpha|\cap R_{\beta,\alpha}=\varnothing.
-\]
-This is also the ordered-prefix/tail separation expressed segmentwise by
-\(\noderef{ArcCrossingOldPrefixDisjointTail}\): the earlier-segment union
-and the final affine prefix are disjoint from the ordered tail beginning
-beyond the cut.  The symmetric candidate satisfies
-\[
-  |B_\beta|\cap R_{\alpha,\beta}=\varnothing.
-\]
-Hence both candidates satisfy the new tail-free hypothesis of
-\(\noderef{BigonReroute}\); no transverse branch of a retained tail is ever
-bypassed locally.
-
-Remove the two selected adjacent edges from the contact bookkeeping and let
-\(H_0\) be the union of all remaining edge portions and all non-\(u\) vertex
-images.  Define
-\[
- a_\alpha=|A_\alpha^\circ\cap H_0|,\quad
- a_\beta=|A_\beta^\circ\cap H_0|,
-\]
-where \(A_\beta\) is the \(\alpha\)-prefix ending at \(x_\beta\), and define
-similarly
-\[
- b_\alpha=|B_\alpha^\circ\cap H_0|,\quad
- b_\beta=|B_\beta^\circ\cap H_0|.
-\]
-All four sets are finite subsets of the old crossing set.  Since
-\(x_\alpha\) is first along \(\alpha\), it occurs no later on \(\alpha\)
-than the common point \(x_\beta\); hence
-\(A_\alpha\subseteq A_\beta\).  Likewise firstness of \(x_\beta\) along
-\(\beta\) gives \(B_\beta\subseteq B_\alpha\).  Intersecting with the same
-set \(H_0\), deleting the two possible terminal crossing points, and using
-that neither terminal point is a contact with a third edge (ordinary drawings
-have no triple edge-interior meeting), gives injections
-\[
- A_\alpha^\circ\cap H_0\hookrightarrow A_\beta^\circ\cap H_0,
- \qquad
- B_\beta^\circ\cap H_0\hookrightarrow B_\alpha^\circ\cap H_0.
-\]
-Consequently
-\[
-  a_\alpha\le a_\beta,qquad b_\beta\le b_\alpha.
-\]
-
-At least one tail-free direction is favorable.  Indeed, if both failed, then
-\(b_\alpha<a_\alpha\) and \(a_\beta<b_\beta\), and the two displayed
-monotonicity inequalities would give the impossible strict cycle
-\[
-  a_\alpha>b_\alpha\ge b_\beta>a_\beta\ge a_\alpha.
-\]
-Thus either \(a_\alpha\le b_\alpha\) or
-\(b_\beta\le a_\beta\).
-
-In the first case, use the candidate at \(x_\alpha\).  Choose the short
-outgoing subarc beyond \(x_\alpha\) and a clean closed disk
-\(\Delta_{x_\alpha}\) in which the two participating elementary segments are
-straight transverse diameters and no other old edge portion appears.  The
-firstness argument supplies copied-prefix/retained-tail disjointness.  The
-preliminary disk replacements put every remaining contact in open elementary
-segments; shrinking pairwise disjoint control disks around those contacts
-supplies the non-tail clean disk models.  Choose the source sector, the
-terminal control cells described below, and these finitely many disks as one
-family of compactly separated pieces.  Every event center is an interior
-contact of the copied prefix, hence differs from the source and terminal
-crossing.  After reserving the source and terminal neighborhoods, shrink each
-control disk once more so that its closed ball avoids both closures and its
-intersection with the chosen strip is the convex side rectangle cut out by
-the local straight branch.  Finiteness and the stated distinctness give
-positive radii satisfying all these inequalities simultaneously.  The closed
-disks remain pairwise disjoint.
-
-Construct the collar with its source sector as one coherent object.  List the
-segments and bends of the copied prefix.  Choose disjoint vertex disks and
-thin middle rectangles by finite compact separation, and in each disk join
-the same signed half-rectangles by the corresponding bend sector.  At
-\(D(u)\), the finitely many incident straight germs have distinct directions;
-choose the taper for the selected sign inside the empty angular sector
-adjacent to the copied germ.  A smaller open convex triangle \(U_0\) in that
-taper has \(D(u)\) as an omitted closure point and avoids the remaining
-drawing and the finite bad set.  The union of the signed half-rectangles,
-bend sectors, and this endpoint taper is open, connected, disjoint from the
-copied arc, and is one component of the collar with the open arc removed.
-The opposite signed union is the other component.  Thus these unions satisfy
-the fields of the side-strip data constructed in
-\(\noderef{PolygonalArcCollar}\), and, crucially,
-\[
-  U_0\subseteq\Sigma.
-\]
-This supplies the initial-sector compatibility required by
-\(\noderef{BigonReroute}\), rather than choosing an unrelated sector with the
-same boundary point.
-
-Choose all middle rectangles and bend sectors thin enough, after deleting the
-pairwise disjoint event disks, to avoid the compact old portions disjoint from
-the copied prefix, the retained tail, and the finite bad set, outside a small
-terminal taper reserved at \(x_\alpha\).  Positive separation applies to these
-finitely many compact pieces.
-Inside an event disk the only remaining old portion is its unique transverse
-segment, while outside the event disks the selected strip is disjoint from
-the remaining drawing.  Consequently the constructed strip satisfies the
-global avoidance and event-ball coverage hypotheses of
-\(\noderef{BigonReroute}\), including convexity of every event-ball slice.
-The simultaneous shrinking also makes every closed event ball disjoint from
-\(\overline{U_0}\) and from the closure of the reserved terminal incoming
-cell \(V_{\rm in}\).
-
-It remains to construct, rather than assume, the fixed terminal geometry
-required by \(\noderef{BigonReroute}\).  In affine coordinates on
-\(\Delta_{x_\alpha}\), take the copied \(A_\alpha\)-branch as the horizontal
-diameter and the outgoing \(\beta\)-branch as the positive vertical diameter.
-Choose the collar side that enters one of the two intervening open quadrants.
-Inside that quadrant choose, in order, three sufficiently small polygonal
-cells: an incoming open triangle \(V_{\rm in}\) contained in the terminal
-taper of \(\Sigma\), an open terminal-side
-triangle \(U_{\rm term}\), and an open bridge triangle \(W_{\rm term}\).
-Choose \(V_{\rm in}\) so that \(x_\alpha\) lies in its closure and, for some
-small \(\varepsilon>0\), every point of \(\Sigma\) within \(\varepsilon\) of
-\(x_\alpha\) belongs to \(V_{\rm in}\).  Choose the cells with pairwise
-disjoint interiors, with consecutive closures
-meeting respectively in single gates \(g\) and \(z\).  Choose the last bridge
-gate \(\omega\) on the boundary of a bounded convex triangular carrier
-\(Q_x\), with compact closure and the crossing vertex omitted, running to the
-selected point \(y\) on the outgoing
-\(\beta\)-diameter.  Because the open quadrant contains no old branch, the
-cells may be shrunk so their closures avoid the entire old set and the finite
-bad set, except that \(Q_x\) ends at \(y\).  Straight segments through the
-successive gates then satisfy
-\[
- [h,g]\subseteq V_{\rm in}\cup\{g\},\quad
- [g,z]\subseteq U_{\rm term}\cup\{g,z\},\quad
- [z,\omega]\subseteq W_{\rm term}\cup\{z,\omega\},\quad
- [\omega,y]\subseteq Q_x,
-\]
-with each open segment in its named free cell and with exactly the one-point
-closure intersections stated in \(\noderef{BigonReroute}\).
-
-Make the terminal taper of \(\Sigma\) narrow enough that it is contained in
-\(V_{\rm in}\) near \(x_\alpha\), while the closures of
-\(U_{\rm term},W_{\rm term},Q_x\) lie on the other side of its final boundary
-gates.  Compact separation from the already fixed middle collar then gives
-\[
- \Sigma\cap
-  (\overline{U_{\rm term}}\cup\overline{W_{\rm term}}\cup
-    \overline{Q_x})=\emptyset.
-\]
-Together with the event-disk construction above, this verifies all three
-global selected-strip hypotheses before the application of
-\(\noderef{BigonReroute}\).
-
-The selected collar strip itself supplies the preceding collar arc and its
-short approach to \(h\): stop the ordered side copy before
-\(\Delta_{x_\alpha}\), take its last collar piece as \(C_{\rm prev}\), and
-take a short continuation inside the same selected strip as
-\(P_{\rm in}\).  Shrinking \(V_{\rm in}\) about those final two pieces gives
-their one-point contact at the last preterminal gate and separates both from
-\([h,g]\) except at \(h\).  Thus all terminal data passed to
-\(\noderef{BigonReroute}\) come from this one clean two-diameter disk; no
-universal terminal-access or arbitrary-compact avoidance package is used.
-For this candidate the copied-side set \(X_A\) in
-\(\noderef{BigonReroute}\) has exactly \(a_\alpha\) points: the
-\(\alpha\)-prefix has no self-contact, no contact with the retained
-\(\beta\)-tail by firstness, and no non-\(u\) vertex in its relative
-interior.  Let \(\widehat b_\alpha\) be the theorem's full replaced-side
-count.  It contains every third-edge contact counted by \(b_\alpha\), and may
-also contain further contacts of the removed \(\beta\)-prefix with the
-retained \(\alpha\)-tail.  Hence
-\[
-  b_\alpha\le\widehat b_\alpha.
-\]
-The theorem yields an ordinary drawing \(D'\)
+Choose a crossing \(x_{\rm old}\) of the two given edges.  Apply
+\noderef{OrdinaryAdjacentEdgesCleanificationConsequences} to this crossing.
+It gives an ordinary drawing \(D_{\rm cl}\) with the same vertex placement,
 with
 \[
- |D'.\operatorname{crossingSet}|+\widehat b_\alpha+1
-   \le |D.\operatorname{crossingSet}|+a_\alpha.
+ |\operatorname{Cross}(D_{\rm cl})|
+ \le |\operatorname{Cross}(D)|,
 \]
-Since \(a_\alpha\le b_\alpha\le\widehat b_\alpha\), cancellation in the
-natural numbers gives
-\(|D'.\operatorname{crossingSet}|<|D.\operatorname{crossingSet}|\).
-In the second case interchange \(\alpha\) and \(\beta\), use the candidate
-at \(x_\beta\), and let \(\widehat a_\beta\) be the full replaced-side
-count, so \(a_\beta\le\widehat a_\beta\).  The symmetric reroute gives
+and with every meeting of two distinct edge interiors witnessed by
+nonparallel open elementary segments.  If this inequality is strict, take
+\(D'=D_{\rm cl}\).  We may therefore assume it is not strict; the displayed
+inequality then gives equality.  The equality-survival clause of the same
+node supplies a crossing \(x_{\rm cl}\) still lying in the relative interiors
+of the two selected adjacent edges.
+
+For any crossing of those two edge interiors, forget the nonparallel part of
+the clean segment witness just obtained and retain its two open elementary
+segments.  These universal open-segment witnesses, the distinctness and
+common-incidence hypotheses, and the surviving crossing satisfy
+\noderef{OrdinaryAdjacentEdgesFavorableTailFreeTerminalRefinement}.  Apply
+that node.  It chooses an order \((e_A,e_B)\) of the two original edges,
+orients their arcs from \(D_{\rm cl}(u)\), and returns cuts at a selected
+crossing \(x\), an old outgoing point \(y_{\rm old}\), and a refined point
+\(y\in(x,y_{\rm old})\).  Write \(A,B,B^+,R_\beta,H\), \(X_A,X_B\), \(T\),
+and \({\cal D}_x\) for its refined prefix, short outgoing segment, retained
+tail, old-set, contact sets, ordered-tail datum, and labelled clean disk.
+The same node states
 \[
- |D'.\operatorname{crossingSet}|+\widehat a_\beta+1
-   \le |D.\operatorname{crossingSet}|+b_\beta;
+ A\cap B=\{D_{\rm cl}(u),x\},\qquad
+ B\cap B^+=\{x\},\qquad
+ A\cap |T.\operatorname{tailArc}|=\varnothing,
 \]
-the inequalities \(b_\beta\le a_\beta\le\widehat a_\beta\) give the same
-strict decrease.
+\[
+ B^+=[x,y]\subset B(x,r_{{\cal D}_x}),\qquad
+ |X_A|\le |X_B|,
+\]
+together with the required definitions of \(R_\beta,H,X_A,X_B\), the
+crossing and no-vertex properties of \(B^+\), the labelled nonparallel
+segments through \(x\), and the first-prefix segment-transfer property.
+
+The selected edges are distinct and the first selected edge contains \(u\),
+because the selected order is either \((\alpha,\beta)\) or
+\((\beta,\alpha)\).  Also \(y\ne x\): otherwise
+\(y\in(x,y_{\rm old})\) would say that \(x\) lies in this open segment,
+contradicting \(y_{\rm old}\ne x\).  Convexity and
+\(y\in(x,y_{\rm old})\) give
+\([x,y]\subseteq[x,y_{\rm old}]\).  The cut inclusions therefore put
+\(B^+\) in the carrier of the stored \(e_B\)-arc.  Since the refinement also
+says that \(B^+\) contains no vertex image, the edge-endpoint description
+puts all of \(B^+\) in the relative interior of that arc; in particular
+\(y\) is in that relative interior and
+\(B^+\setminus\{x\}\) is contained there.  The two exact intersection
+identities above follow directly from the returned cut intersections and
+this containment of the refined segment in the old outgoing prefix.
+
+Now apply
+\noderef{OrdinaryAdjacentEdgesSimultaneousBigonGeometryExists}.  All of its
+hypotheses have just been listed: the clean open-segment/nonparallel
+certificate comes from cleanification, while the oriented cuts, retained
+tail, finite contact set, labelled disk, local segments, refined short
+segment, and transfer property come from terminal refinement.  Notice that
+the producer is orientation-invariant: from \(y\in B^+\), the clean-ball
+containment, and \(y\) in the stored \(e_B\)-carrier, clean-disk locality
+places \(y\) in the same stored elementary segment as \(x\); convexity then
+places all of \(B^+=[x,y]\) in that segment.  Thus no direction for the
+stored orientation of \(e_B\) is required.  Let \({\cal G}\) be the returned
+simultaneous geometry datum.
+
+We verify the remaining inputs of \noderef{BigonReroute} explicitly.  The
+two cut-prefix carrier inclusions give \(A\subseteq|D_{\rm cl}(e_A)|\) and
+\(B\subseteq|D_{\rm cl}(e_B)|\), and the preceding paragraph gives the
+corresponding inclusion for \(B^+\).  The first prefix arc has carrier \(A\),
+source \(D_{\rm cl}(u)\), and target \(x\).  The second prefix arc supplies
+an arc with carrier \(B\); \noderef{StraightSegmentPolygonalArc}, applied
+using \(x\ne y\), supplies an arc from \(x\) to \(y\) with carrier \(B^+\).
+Their endpoints give membership of
+\(D_{\rm cl}(u),x,y\) in the required carriers.  The ordered-tail carrier
+field converts the refinement's tail-free disjointness into
+\(A\cap R_\beta=\varnothing\).
+
+All geometric and finite-presentation inputs are fields of \({\cal G}\).
+Its start sector is open and convex, lies in the chosen side, has
+\(D_{\rm cl}(u)\) as an omitted closure point, avoids the old set and bad
+set, and has closure disjoint from every closed event ball.  Its protected
+finite polygonal presentation has carrier \(H\), contains every non-\(u\)
+vertex among its listed points, gives the unique transverse local segment at
+each point of \(X_A\), and supplies the exact event-ball models.  Its selected
+side, terminal disk, three terminal cells and gates, and actual predecessor
+and approach arcs satisfy the global avoidance, incidence, compactness,
+convexity, and terminal-approach clauses in
+\noderef{BigonReroute}.  The defining equivalences for \(X_A\) and \(X_B\)
+are those returned by terminal refinement.  Hence that node yields an
+ordinary drawing \(D'\) satisfying
+\[
+ |\operatorname{Cross}(D')|+|X_B|+1
+ \le |\operatorname{Cross}(D_{\rm cl})|+|X_A|.
+\]
+Since \(|X_A|\le|X_B|\), cancellation in the natural numbers gives
+\[
+ |\operatorname{Cross}(D')|
+ <|\operatorname{Cross}(D_{\rm cl})|.
+\]
+Finally
+\(|\operatorname{Cross}(D_{\rm cl})|=|\operatorname{Cross}(D)|\) in the
+non-strict branch, so \(D'\) has strictly fewer crossings than \(D\), as
+required.
 \end{proof}

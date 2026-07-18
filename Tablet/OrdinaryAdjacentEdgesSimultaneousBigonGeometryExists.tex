@@ -5,8 +5,7 @@ Let \(D\) be an ordinary polygonal drawing of a finite simple graph, and let
 relative interiors as the stored edge arcs, and let \(x\) be a common
 relative-interior point.  Let \(A_{\rm arc}\) be the prefix of \(\alpha\)
 ending at \(x\), and let \(B\) be the analogous prefix of \(\beta\).  Choose
-\(y\ne x\) on the outgoing part of a chosen open elementary segment of the
-stored \(e_B\)-arc, put
+\(y\ne x\) in the relative interior of the stored \(e_B\)-arc, and put
 \(A=|A_{\rm arc}|\) and \(B^+=[x,y]\), and let \(r_x>0\) be the radius
 specified by the clean disk below.  Suppose
 
@@ -49,8 +48,7 @@ Finally, let \({\cal D}_x\), with closed carrier
 \(\overline\Delta_x=\overline B(x,r_x)\), be a labelled clean crossing
 disk for \(e_A,e_B\).  Assume its labels are \(e_A,e_B\) in either order.
 Fix open elementary segments of the two stored arcs through \(x\), with
-nonparallel directions, and assume \(y\) lies in the open subsegment from
-\(x\) toward the chosen outgoing endpoint of the \(e_B\)-segment.
+nonparallel directions.
 
 Then there exists an
 ordinary adjacent-edges simultaneous bigon geometry datum for
@@ -136,9 +134,12 @@ compact.  Its difference by the displayed open union is therefore compact.
 
 This compact remainder is disjoint from \(A_{\rm arc}\).  Indeed,
 \(A\cap B=\{D(u),x\}\), and the source and terminal balls remove those two
-points.  Also \(B^+\) lies in the clean disk on the \(e_B\)-branch, whereas
-inside that disk \(A\) lies on the \(e_A\)-branch; the exact two-branch and
-one-point-intersection fields of
+points.  Also \(y\in B^+\subset B(x,r_x)\) and \(y\) lies on the stored
+\(e_B\)-carrier.  Clean-disk locality therefore puts \(y\) in the same
+stored elementary segment through \(x\); convexity puts all of
+\(B^+=[x,y]\) in that segment.  Hence \(B^+\) lies in the clean disk on the
+\(e_B\)-branch, whereas inside that disk \(A\) lies on the \(e_A\)-branch;
+the exact two-branch and one-point-intersection fields of
 \noderef{OrdinaryLabeledCrossingDiskData} therefore give
 \(A\cap B^+\subseteq\{x\}\).  The carrier field of
 \noderef{BigonRerouteOrderedBetaTailData}, together with the assumed

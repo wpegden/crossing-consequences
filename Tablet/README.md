@@ -4,7 +4,7 @@
 
 | Name | Kind | Title | Status |
 |------|------|-------|--------|
-| AdjacentEdgeTailFreeReroute | proof | The tail-free strict-reduction primitive | open |
+| AdjacentEdgeTailFreeReroute | proof | The tail-free strict-reduction primitive | closed |
 | AffineInterpolationInteriorZeroParity | proof | - | closed |
 | ArcCrossingAttachmentClearance | proof | Attachment clearance for finitely many pendant-arc crossings | closed |
 | ArcCrossingBypassRegionData | proof | Connected bypass region and occurrence cuts for a pendant arc | closed |
@@ -608,4 +608,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 590/603 closed
+**Summary:** 591/603 closed
