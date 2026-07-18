@@ -1,4 +1,6 @@
 import Tablet.PointLineConsecutivePairGraphData
+import Tablet.PointLineConsecutivePairGlobalAssembly
+import Tablet.PointLineConsecutivePairLineFamilyDataExists
 
 open Classical
 noncomputable section
@@ -10,4 +12,5 @@ lemma PointLineConsecutivePairGraphDataExists
       IsAffineLine ell}) :
     Nonempty (PointLineConsecutivePairGraphData P L) := by
 -- BODY
-  sorry
+  obtain ⟨A⟩ := PointLineConsecutivePairLineFamilyDataExists P L
+  exact PointLineConsecutivePairGlobalAssembly A

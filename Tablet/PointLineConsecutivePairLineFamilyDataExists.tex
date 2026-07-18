@@ -1,0 +1,54 @@
+\begin{helper}
+Every finite point set (P\subseteq\mathbb R^2) and finite set (L_0) of
+affine lines admit line-local consecutive-pair family data in the sense of
+\noderef{PointLineConsecutivePairLineFamilyData}.
+\end{helper}
+\begin{proof}
+Retain exactly the lines \(\lambda\in L_0\) which contain a point of \(P\).
+Fix one such \(\lambda\).  By \noderef{IsAffineLine}, choose
+\(a\in\lambda\); its direction space \(V\) has real dimension one.  Choose
+a nonzero \(v\in V\).  Every \(x\in\lambda\) has a unique expression
+\(x=a+t(x)v\): existence follows because \(v\) spans the one-dimensional
+space \(V\), and uniqueness follows from \(v\ne0\).  Extend \(t\)
+arbitrarily off \(\lambda\).  On \(\lambda\), the map \(t\) is injective.
+Moreover, if \(x,y\in\lambda\), then direct substitution into their unique
+expressions gives
+\[
+ t((1-s)x+sy)=(1-s)t(x)+s t(y)
+\]
+for every real \(s\).  Thus this is the required affine coordinate.
+
+Order the finite nonempty set \(P\cap\lambda\) by increasing coordinate.
+Let \(E_\lambda\) consist of the ordered pairs \((p,q)\) which are adjacent
+in this order, oriented so that \(t(p)<t(q)\).  Equivalently, its members
+are exactly the pairs on \(\lambda\) with increasing coordinates and with
+no coordinate of a point of \(P\cap\lambda\) strictly between them.  This
+proves the asserted membership characterization.
+
+Suppose a point \(r\in P\) lay in the open segment from a consecutive
+\(p\) to \(q\).  Then \(r=(1-s)p+sq\) for some \(0<s<1\).  The affine
+coordinate identity gives
+\(t(r)=(1-s)t(p)+s t(q)\), which lies strictly between \(t(p)\) and
+\(t(q)\), contradicting consecutiveness.  Hence every local open segment
+avoids \(P\).
+
+Consider two distinct consecutive pairs in the same finite strict order.
+Their open coordinate intervals are disjoint: otherwise any common
+coordinate would force the two adjacent intervals to overlap, and one of
+the four endpoints would lie strictly between the endpoints of the other
+pair.  Their closed coordinate intervals consequently meet in either the
+empty set or the singleton coordinate of their common endpoint.  Every
+point of the corresponding planar segments lies on \(\lambda\), and the
+affine coordinate identity maps the open and closed planar segments into
+the corresponding coordinate intervals.  Injectivity of the coordinate
+on \(\lambda\) therefore proves respectively disjointness of the two open
+segments and subsingletonness of the intersection of the two closed
+segments.
+
+Finally, a nonempty finite strict order with \(r\) elements has exactly
+\(r-1\) adjacent pairs: enumerate it increasingly as
+\(x_0<\cdots<x_{r-1}\); the adjacent pairs are precisely
+\((x_i,x_{i+1})\) for \(0\le i+1<r\).  Thus
+\(|E_\lambda|+1=|P\cap\lambda|\).  Performing these finite choices for
+every retained line supplies all fields of the stated family data.
+\end{proof}

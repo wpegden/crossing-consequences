@@ -350,8 +350,11 @@
 | PlaneTreeNoEdgeComplementConnected | helper | proof | closed | - | No-edge tree drawing complement | FinitePointLineAvoidance, OrdinaryDrawingImage, PolygonalPathConstant, PolygonalPathExtendSegment, PolygonalPathSegment, PolygonallyPathConnected |
 | PlaneTreeOneFace | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PendantArcComplementConnected, PlaneFaceData, PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement, PlaneTreeDrawingComplementConnected, PlaneTreeLeafDeletionDrawingData, PlaneTreeLeafDeletionGraphData, PlaneTreeLeafPendantAttachment, PlaneTreeNoEdgeComplementConnected, PolygonalArc, PolygonallyPathConnected |
 | PointLineConsecutivePairDrawing | helper | proof | closed | - | - | GeometricArcDrawing, IsAffineLine, LineIncidences, PointLineConsecutivePairGraphDataExists, PointLineConsecutivePairStraightDrawing |
+| PointLineConsecutivePairGlobalAssembly | helper | proof | open | - | - | LineIncidences, PointLineConsecutivePairGraphData, PointLineConsecutivePairLineFamilyData |
 | PointLineConsecutivePairGraphData | definition | definition | closed | - | - | IsAffineLine, LineIncidences |
-| PointLineConsecutivePairGraphDataExists | helper | proof | open | - | - | PointLineConsecutivePairGraphData |
+| PointLineConsecutivePairGraphDataExists | helper | proof | closed | - | - | PointLineConsecutivePairGlobalAssembly, PointLineConsecutivePairGraphData, PointLineConsecutivePairLineFamilyDataExists |
+| PointLineConsecutivePairLineFamilyData | definition | definition | closed | - | - | IsAffineLine |
+| PointLineConsecutivePairLineFamilyDataExists | helper | proof | open | - | - | PointLineConsecutivePairLineFamilyData |
 | PointLineConsecutivePairStraightDrawing | helper | proof | closed | - | - | GeometricArcDrawing, PointLineConsecutivePairGraphData |
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
 | PolygonalArcAdjacentOutwardDirectionsNotSameRay | helper | proof | closed | - | Adjacent outward directions are not the same positive ray | PolygonalArc |
@@ -613,4 +616,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 609 nodes | **Closed:** 599 | **Open:** 10
+**Total:** 612 nodes | **Closed:** 601 | **Open:** 11

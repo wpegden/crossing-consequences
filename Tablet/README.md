@@ -352,8 +352,11 @@
 | PlaneTreeNoEdgeComplementConnected | proof | No-edge tree drawing complement | closed |
 | PlaneTreeOneFace | proof | - | closed |
 | PointLineConsecutivePairDrawing | proof | - | closed |
+| PointLineConsecutivePairGlobalAssembly | proof | - | open |
 | PointLineConsecutivePairGraphData | definition | - | closed |
-| PointLineConsecutivePairGraphDataExists | proof | - | open |
+| PointLineConsecutivePairGraphDataExists | proof | - | closed |
+| PointLineConsecutivePairLineFamilyData | definition | - | closed |
+| PointLineConsecutivePairLineFamilyDataExists | proof | - | open |
 | PointLineConsecutivePairStraightDrawing | proof | - | closed |
 | PolygonalArc | definition | - | closed |
 | PolygonalArcAdjacentOutwardDirectionsNotSameRay | proof | Adjacent outward directions are not the same positive ray | closed |
@@ -614,4 +617,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 599/609 closed
+**Summary:** 601/612 closed
