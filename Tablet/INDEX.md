@@ -352,7 +352,7 @@
 | PointLineConsecutivePairDrawing | helper | proof | closed | - | - | GeometricArcDrawing, IsAffineLine, LineIncidences, PointLineConsecutivePairGraphDataExists, PointLineConsecutivePairStraightDrawing |
 | PointLineConsecutivePairGraphData | definition | definition | closed | - | - | IsAffineLine, LineIncidences |
 | PointLineConsecutivePairGraphDataExists | helper | proof | open | - | - | PointLineConsecutivePairGraphData |
-| PointLineConsecutivePairStraightDrawing | helper | proof | open | - | - | GeometricArcDrawing, PointLineConsecutivePairGraphData |
+| PointLineConsecutivePairStraightDrawing | helper | proof | closed | - | - | GeometricArcDrawing, PointLineConsecutivePairGraphData |
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
 | PolygonalArcAdjacentOutwardDirectionsNotSameRay | helper | proof | closed | - | Adjacent outward directions are not the same positive ray | PolygonalArc |
 | PolygonalArcCappedCollarAssemblyExists | helper | proof | closed | - | - | PlanarRot90ConeAvoidsRay, PlanarRot90SameSideConesDisjoint, PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow, PolygonalArcCollarControlRadii, PolygonalArcCollarControlRadiiExistsBelow, PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalSideDataExists, PolygonalArcCollarLocalSideDataExistsWithEndpointCaps, PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentData, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCollarVertexLocalPieceDataExists, PolygonalArcEndpointDiskCappedTaperChartTransport, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointCone, PolygonalArcInitialEndpointDiskCappedTaperSideLabelling, PolygonalArcInitialEndpointSegmentLength, PolygonalArcSideStripAssembly, PolygonalArcTerminalEndpointCone, PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling, PolygonalArcTerminalEndpointSegmentLength, PolygonalArcVertexNonincidentSegmentSeparation, PolygonalSideStrips, PositiveSeparation |
@@ -613,4 +613,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 609 nodes | **Closed:** 598 | **Open:** 11
+**Total:** 609 nodes | **Closed:** 599 | **Open:** 10

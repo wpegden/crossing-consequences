@@ -354,7 +354,7 @@
 | PointLineConsecutivePairDrawing | proof | - | closed |
 | PointLineConsecutivePairGraphData | definition | - | closed |
 | PointLineConsecutivePairGraphDataExists | proof | - | open |
-| PointLineConsecutivePairStraightDrawing | proof | - | open |
+| PointLineConsecutivePairStraightDrawing | proof | - | closed |
 | PolygonalArc | definition | - | closed |
 | PolygonalArcAdjacentOutwardDirectionsNotSameRay | proof | Adjacent outward directions are not the same positive ray | closed |
 | PolygonalArcCappedCollarAssemblyExists | proof | - | closed |
@@ -614,4 +614,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 598/609 closed
+**Summary:** 599/609 closed
