@@ -351,6 +351,7 @@
 | PlaneTreeLeafPendantAttachment | proof | - | closed |
 | PlaneTreeNoEdgeComplementConnected | proof | No-edge tree drawing complement | closed |
 | PlaneTreeOneFace | proof | - | closed |
+| PointLineConsecutivePairDrawing | proof | - | open |
 | PolygonalArc | definition | - | closed |
 | PolygonalArcAdjacentOutwardDirectionsNotSameRay | proof | Adjacent outward directions are not the same positive ray | closed |
 | PolygonalArcCappedCollarAssemblyExists | proof | - | closed |
@@ -570,7 +571,7 @@
 | StraightSegmentPolygonalArc | proof | A nondegenerate segment is a polygonal arc | closed |
 | StraightSegmentRetainedOrder | proof | Affine order retained by a one-sided cut | closed |
 | SumFaceDegrees | proof | - | closed |
-| SzemerediTrotter | proof | - | open |
+| SzemerediTrotter | proof | - | closed |
 | ThreeCoordinateInsideToOutsideSideCountOdd | proof | - | closed |
 | ThreeCoordinateOutsideToOutsideSideCountEven | proof | - | closed |
 | ThreeCoordinateSideEventNonconstantOfFinite | proof | - | closed |
@@ -610,4 +611,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 595/605 closed
+**Summary:** 596/606 closed

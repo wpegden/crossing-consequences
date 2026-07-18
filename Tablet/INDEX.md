@@ -349,6 +349,7 @@
 | PlaneTreeLeafPendantAttachment | helper | proof | closed | - | - | CrossingFreeEdgeInteriorDisjoint, OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArcVertexMemCarrier |
 | PlaneTreeNoEdgeComplementConnected | helper | proof | closed | - | No-edge tree drawing complement | FinitePointLineAvoidance, OrdinaryDrawingImage, PolygonalPathConstant, PolygonalPathExtendSegment, PolygonalPathSegment, PolygonallyPathConnected |
 | PlaneTreeOneFace | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PendantArcComplementConnected, PlaneFaceData, PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement, PlaneTreeDrawingComplementConnected, PlaneTreeLeafDeletionDrawingData, PlaneTreeLeafDeletionGraphData, PlaneTreeLeafPendantAttachment, PlaneTreeNoEdgeComplementConnected, PolygonalArc, PolygonallyPathConnected |
+| PointLineConsecutivePairDrawing | helper | proof | open | - | - | GeometricArcDrawing, IsAffineLine, LineIncidences |
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
 | PolygonalArcAdjacentOutwardDirectionsNotSameRay | helper | proof | closed | - | Adjacent outward directions are not the same positive ray | PolygonalArc |
 | PolygonalArcCappedCollarAssemblyExists | helper | proof | closed | - | - | PlanarRot90ConeAvoidsRay, PlanarRot90SameSideConesDisjoint, PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow, PolygonalArcCollarControlRadii, PolygonalArcCollarControlRadiiExistsBelow, PolygonalArcCollarLocalSideData, PolygonalArcCollarLocalSideDataExists, PolygonalArcCollarLocalSideDataExistsWithEndpointCaps, PolygonalArcCollarLocalTopologyDataExists, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentData, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcCollarVertexLocalPieceDataExists, PolygonalArcEndpointDiskCappedTaperChartTransport, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointCone, PolygonalArcInitialEndpointDiskCappedTaperSideLabelling, PolygonalArcInitialEndpointSegmentLength, PolygonalArcSideStripAssembly, PolygonalArcTerminalEndpointCone, PolygonalArcTerminalEndpointDiskCappedTaperSideLabelling, PolygonalArcTerminalEndpointSegmentLength, PolygonalArcVertexNonincidentSegmentSeparation, PolygonalSideStrips, PositiveSeparation |
@@ -569,7 +570,7 @@
 | StraightSegmentPolygonalArc | lemma | proof | closed | - | A nondegenerate segment is a polygonal arc | PolygonalArc |
 | StraightSegmentRetainedOrder | lemma | proof | closed | - | Affine order retained by a one-sided cut | Preamble |
 | SumFaceDegrees | lemma | proof | closed | - | - | PlaneFaceData |
-| SzemerediTrotter | theorem | proof | open | - | - | CrossingLemma, IsAffineLine, LineIncidences, PolygonalReplacementForGeometricArcs |
+| SzemerediTrotter | theorem | proof | closed | - | - | CrossingLemma, IsAffineLine, LineIncidences, PointLineConsecutivePairDrawing, PolygonalReplacementForGeometricArcs |
 | ThreeCoordinateInsideToOutsideSideCountOdd | helper | proof | closed | - | - | Preamble |
 | ThreeCoordinateOutsideToOutsideSideCountEven | helper | proof | closed | - | - | Preamble |
 | ThreeCoordinateSideEventNonconstantOfFinite | helper | proof | closed | - | - | Preamble |
@@ -609,4 +610,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 605 nodes | **Closed:** 595 | **Open:** 10
+**Total:** 606 nodes | **Closed:** 596 | **Open:** 10

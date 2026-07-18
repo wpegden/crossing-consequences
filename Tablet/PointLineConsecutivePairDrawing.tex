@@ -1,0 +1,94 @@
+\begin{helper}
+Let (P\) be a finite set of points in \(\mathbb R^2\), and let \(L_0\) be a
+finite set of affine lines in the sense of \noderef{IsAffineLine}.  There are
+a simple graph \(G\) whose vertex set is \(P\), a finite edge set for \(G\), a
+geometric-arc drawing \(D\) of \(G\) in the sense of
+\noderef{GeometricArcDrawing}, and a natural number \(\ell\) such that
+\[
+  \ell\le |L_0|,\qquad
+  \operatorname{LineIncidences}(P,L_0)=|E(G)|+\ell,
+  \qquad D.\operatorname{localPairCount}\le \ell^2.
+\]
+Here the incidence count is the one defined in \noderef{LineIncidences}.
+\end{helper}
+\begin{proof}
+Remove from \(L_0\) every line which contains no point of \(P\), and call the
+remaining set \(L\).  Put \(\ell=|L|\).  Plainly \(\ell\le |L_0|\), and the
+removed lines contribute no pair to the filtered product defining
+\(\operatorname{LineIncidences}\), so
+\[
+  \operatorname{LineIncidences}(P,L_0)
+   =\operatorname{LineIncidences}(P,L).
+\]
+
+Fix \(\lambda\in L\).  Choose \(a_\lambda\in\lambda\).  Its direction space
+has real dimension one by \noderef{IsAffineLine}, so choose a nonzero vector
+\(v_\lambda\) spanning it.  Every point \(p\in\lambda\) then has a unique
+expression
+\[
+  p=a_\lambda+t_\lambda(p)v_\lambda,
+\]
+because existence follows from membership in the affine subspace and
+uniqueness follows from \(v_\lambda\ne0\).  Thus \(t_\lambda\) is injective on
+\(P\cap\lambda\).  Sort this finite set by its real parameters and join each
+two consecutive points by an unordered edge.  Let \(G\) be the union of these
+edges over all \(\lambda\in L\), with vertex set \(P\).
+
+No listed edge is a loop, since consecutive entries are distinct.  Moreover,
+two different lines cannot supply the same edge.  Indeed, if distinct points
+\(p,q\) lie on affine lines \(\lambda\) and \(\mu\), then \(q-p\ne0\) belongs
+to both one-dimensional direction spaces.  Each direction space is therefore
+the span of \(q-p\), and, since both lines contain \(p\), both equal
+\(p+\mathbb R(q-p)\).  Hence \(\lambda=\mu\).  The resulting relation is
+therefore a simple graph.
+
+Write \(r_\lambda=|P\cap\lambda|\).  Every retained line has
+\(r_\lambda\ge1\).  A line whose ordered list has \(r_\lambda\) entries has
+exactly \(r_\lambda-1\) consecutive pairs.  Consecutive pairs on one list are
+distinct, and the preceding uniqueness argument makes the contributions of
+distinct lines disjoint.  Consequently
+\[
+  |E(G)|=\sum_{\lambda\in L}(r_\lambda-1).
+\]
+On the other hand, expanding the filtered product in
+\noderef{LineIncidences} by its line coordinate gives
+\[
+  \operatorname{LineIncidences}(P,L)
+    =\sum_{\lambda\in L}r_\lambda
+    =|E(G)|+|L|=|E(G)|+\ell.
+\]
+
+Draw every edge supplied by \(\lambda\) as the closed straight segment
+between its endpoints, and use its open segment as relative interior.  The
+vertex placement is the inclusion of the subtype \(P\) into \(\mathbb R^2\),
+so it is injective.  The segment is nondegenerate and has the required
+endpoints.  No vertex lies in an edge relative interior: such a vertex would
+belong to \(P\cap\lambda\) and have parameter strictly between the parameters
+of two consecutive entries.
+
+Two distinct edge carriers share no nondegenerate subarc.  If their supporting
+lines differ, two distinct common points would force the lines to coincide by
+the uniqueness argument above.  If their supporting line is the same, their
+closed parameter intervals come from distinct consecutive pairs in one
+strictly ordered list; their interiors are disjoint and they meet, at most, at
+a common endpoint.  There are finitely many pairs of edges, and two edges on
+distinct supporting lines meet in at most one point, so the set of points
+lying in two edge relative interiors is finite.  Record exactly that finite
+set as the intersection-point finset.  These data satisfy every field of
+\noderef{GeometricArcDrawing} and hence define \(D\).
+
+It remains to bound the local pair count.  A local pair consists of a point
+\(x\) and two distinct edge relative interiors containing \(x\).  Their
+supporting lines are distinct, since consecutive open segments on one line
+are disjoint.  Send the local pair to the unordered pair of its supporting
+lines.  This map is injective.  An unordered pair of distinct affine lines has
+at most one common point; at that point, each ordered list has at most one
+consecutive open segment containing the point.  Thus the two lines determine
+the point and both edges.  Hence
+\[
+  D.\operatorname{localPairCount}
+    \le {\ell\choose2}\le\ell^2.
+\]
+Together with the incidence identity and \(\ell\le|L_0|\), this proves all
+asserted properties.
+\end{proof}
