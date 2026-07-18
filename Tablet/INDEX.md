@@ -198,8 +198,7 @@
 | FinitePolygonalSetOpenIntersectionPartition | helper | proof | closed | - | - | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces |
 | FinitePolygonalSetSegmentIntersectionOfEndpointOffLines | helper | proof | closed | - | A segment with a generic endpoint meets a polygonal set finitely | FinitePolygonalSet |
 | FinitePolygonalSetUnionOfFiniteIntersection | helper | proof | closed | - | Finite-intersection union of polygonal sets | FinitePolygonalSet |
-| FinitePowersetBernoulliFamilyMoment | lemma | proof | closed | - | - | FinitePowersetBernoulliSupersetWeight |
-| FinitePowersetBernoulliSupersetWeight | lemma | proof | closed | - | - | Preamble |
+| FinitePowersetBernoulliFamilyMoment | lemma | proof | closed | - | - | Preamble |
 | FiniteSortedRealCutListCoversUnitInterval | helper | proof | closed | - | - | FiniteSortedRealCutListEndpointEntries |
 | FiniteSortedRealCutListEndpointEntries | helper | proof | closed | - | Endpoint entries of a sorted cut list | Preamble |
 | FiniteStraightLineComplexCarrierCompact | lemma | proof | closed | - | - | Preamble |
@@ -610,4 +609,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 606 nodes | **Closed:** 596 | **Open:** 10
+**Total:** 605 nodes | **Closed:** 595 | **Open:** 10
