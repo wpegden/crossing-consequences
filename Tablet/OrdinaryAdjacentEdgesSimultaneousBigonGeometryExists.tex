@@ -1,0 +1,258 @@
+\begin{helper}[Simultaneous bigon geometry]
+Let \(D\) be an ordinary polygonal drawing of a finite simple graph, and let
+\(e_A\ne e_B\) be two edges incident with \(u\).  Orient polygonal arcs
+\(\alpha,\beta\) for these edges from \(D(u)\), with the same carriers and
+relative interiors as the stored edge arcs, and let \(x\) be a common
+relative-interior point.  Let \(A_{\rm arc}\) be the prefix of \(\alpha\)
+ending at \(x\), and let \(B\) be the analogous prefix of \(\beta\).  Choose
+\(y\ne x\) on the outgoing part of a chosen open elementary segment of the
+stored \(e_B\)-arc, put
+\(A=|A_{\rm arc}|\) and \(B^+=[x,y]\), and let \(r_x>0\) be the radius
+specified by the clean disk below.  Suppose
+
+\[
+ A\cap B=\{D(u),x\},\qquad B\cap B^+=\{x\},
+ \qquad B^+\subset B(x,r_x).
+\]
+
+Let \(R_\beta\) be the ordered retained \(\beta\)-tail beginning at \(y\),
+with its certified edge incidence and terminal segment, and require
+\[
+ R_\beta=|D(e_B)|\setminus((B\cup B^+)\setminus\{y\}).
+\]
+Define
+
+\[
+ H=\left(\bigcup_e H_e\right)\cup\{D(v):v\ne u\},
+\]
+
+where \(H_{e_A}=|D(e_A)|\setminus(A\setminus\{D(u),x\})\),
+\(H_{e_B}=|D(e_B)|\setminus((B\setminus\{D(u),x\})\cup
+(B^+\setminus\{x,y\}))\), and \(H_e=|D(e)|\) otherwise.  Assume that
+\(A\) is disjoint from the retained tail, and that the retained-arc family is
+the suffix of \(\alpha\) on \(e_A\), the ordered tail on \(e_B\), and the old
+arc on every other edge.
+
+Let \(X_A\) be a finite set satisfying, for every point \(p\),
+\[
+ p\in X_A\quad\Longleftrightarrow\quad
+ p\in A\setminus\{D(u),x\}\text{ and }p\in H.
+\]
+Assume every meeting of two distinct old edge interiors is witnessed by
+nonparallel open elementary segments, and assume the following exact transfer
+property: if \(p\ne x\) lies both in an open elementary segment of the stored
+\(e_A\)-arc and in \(A\), then \(p\) lies in an open elementary segment of
+\(A_{\rm arc}\), whose direction is a nonzero scalar multiple of the stored
+segment direction.
+
+Finally, let \({\cal D}_x\), with closed carrier
+\(\overline\Delta_x=\overline B(x,r_x)\), be a labelled clean crossing
+disk for \(e_A,e_B\).  Assume its labels are \(e_A,e_B\) in either order.
+Fix open elementary segments of the two stored arcs through \(x\), with
+nonparallel directions, and assume \(y\) lies in the open subsegment from
+\(x\) toward the chosen outgoing endpoint of the \(e_B\)-segment.
+
+Then there exists an
+ordinary adjacent-edges simultaneous bigon geometry datum for
+
+\[
+ (D,u,e_A,e_B,x,y,A,B,B^+,R_\beta,H,A_{\rm arc},X_A,{\cal D}_x),
+\]
+whose open terminal-neighborhood field is
+\(\Delta_x=B(x,r_x)\), the interior of the labelled closed disk.
+In particular, all the collar, source-sector, event-ball, terminal-cell, and
+terminal-approach objects and all the certified relations listed in
+\noderef{OrdinaryAdjacentEdgesSimultaneousBigonGeometryData} can be chosen
+simultaneously.
+\end{helper}
+\begin{proof}
+Apply \noderef{OrdinaryAdjacentEdgesProtectedTrimmedPresentation} to the
+retained-arc family.  It gives a finite polygonal set \(K_{\rm clean}\) with
+carrier exactly \(H\), with every non-\(u\) vertex among its listed points,
+and with the following event information.  Each \(p\in X_A\) is not a listed
+point, lies in a unique listed segment of \(K_{\rm clean}\), and lies in an
+open elementary segment of \(A_{\rm arc}\) transverse to that listed
+segment.  By
+\noderef{PolygonalArcOpenSegmentSubsetRelativeInterior}, this open segment
+lies in the relative interior, as needed when the old clean-intersection
+hypothesis is applied.  Moreover its control radius can be chosen below any prescribed
+positive upper bound so that the ball meets \(H\) in exactly that listed
+segment and misses \(R_\beta\).  Set
+\(\mathrm{Bad}=K_{\rm clean}.\mathrm{points}\).  The defining endpoint and
+carrier fields of \noderef{FinitePolygonalSet} imply in particular that
+every listed point belongs to \(|K_{\rm clean}|=H\).
+
+For every event \(p\), first remove from consideration all other events, all
+vertices of \(A_{\rm arc}\), \(B\), \(B^+\), \(\mathrm{Bad}\), and every
+nonowner elementary segment of \(A_{\rm arc}\).  This is a compact set not
+containing \(p\).  Choose the event radius below one quarter of the resulting
+clearance and below the local radius supplied by the protected presentation.
+The closed event balls are then pairwise disjoint and contain no vertex of
+\(A_{\rm arc}\) or nonowner segment.  Their intersections with \(H\) and
+\(R_\beta\) are exactly the required local models.  The finite union of these
+closed balls is compact, and both endpoints of \(A_{\rm arc}\) lie in its
+open complement because they are listed vertices of the arc.  Thus each
+endpoint has a positive-radius ball disjoint from every closed event ball.
+
+Use \noderef{PolygonalArcEndpointIsolationExists} at the two endpoints of
+\(A_{\rm arc}\), shrinking its two radii below the endpoint clearances just
+obtained.  The resulting closed endpoint control balls are disjoint from
+every closed event ball.  At the source, apply
+\noderef{PlaneDrawingEndpointLocalGermCover}: in a sufficiently small ball,
+the drawing without \(e_A\) is contained in finitely many positive radial
+rays, while the \(e_A\)-arc itself is contained in its initial ray.  Applying
+\noderef{PlanarFiniteRayCappedSideSectors} gives two explicit capped convex
+sectors on the two sides of that initial ray, disjoint from all other source
+germs.
+
+Let \(d\) point from \(x\) toward the preceding vertex of \(A_{\rm arc}\).
+The exact prefix vertex-list fields of
+\noderef{PolygonalArcPointCutData} show that \(d\ne0\).  The exact local
+carrier and branch fields of \noderef{OrdinaryLabeledCrossingDiskData}
+identify the last prefix segment with the selected stored
+\(e_A\)-segment; the local
+direction lemma \noderef{BigonRerouteLocalSegmentDirection} therefore writes
+its direction as a nonzero scalar multiple of the stored direction.  The
+chosen \(e_B\)-segment similarly gives a nonzero scalar multiple for
+\(y-x\).  Nonparallelness implies that \(d,y-x\) are linearly independent.
+By \noderef{PlanarRot90Decomposition}, write
+\[
+ y-x=\mu d+\nu_0\operatorname{rot}_{90}(d).
+\]
+The coefficient uniqueness in
+\noderef{PlanarRot90CoefficientUniqueness} gives \(\nu_0\ne0\).  Choose
+the collar sign according to the sign of \(\nu_0\), put
+\(n=\operatorname{sgn}(\nu_0)\operatorname{rot}_{90}(d)\), and put
+\(\nu=|\nu_0|>0\).  Thus \(y-x=\mu d+\nu n\).
+
+Remove an open source ball, an open terminal ball whose closure lies in
+\(\Delta_x\), and all open event balls from
+\(B\cup B^+\cup R_\beta\cup H\).  The sets \(B\) and \(R_\beta\) are
+polygonal-arc carriers, the latter by the carrier field of
+\noderef{BigonRerouteOrderedBetaTailData}; \(B^+\) is a closed segment, and
+\(H=|K_{\rm clean}|\).  Thus \noderef{PolygonalArcCarrierCompact} and the
+finite presentation \noderef{FinitePolygonalSet} show that the old union is
+compact.  Its difference by the displayed open union is therefore compact.
+
+This compact remainder is disjoint from \(A_{\rm arc}\).  Indeed,
+\(A\cap B=\{D(u),x\}\), and the source and terminal balls remove those two
+points.  Also \(B^+\) lies in the clean disk on the \(e_B\)-branch, whereas
+inside that disk \(A\) lies on the \(e_A\)-branch; the exact two-branch and
+one-point-intersection fields of
+\noderef{OrdinaryLabeledCrossingDiskData} therefore give
+\(A\cap B^+\subseteq\{x\}\).  The carrier field of
+\noderef{BigonRerouteOrderedBetaTailData}, together with the assumed
+prefix--tail disjointness, excludes \(R_\beta\).  Finally the defining
+equivalence for \(X_A\) says that the remaining contacts with \(H\) are
+exactly the event points, which the event balls remove.  Hence
+\noderef{PolygonalArcCompactAvoidanceScale} supplies a positive collar scale
+which avoids this compact remainder.  Decrease it further below every event
+radius, below the source clearance, and below the distance between the
+terminal ball and the boundary of the clean disk.
+
+Apply \noderef{OrdinaryAdjacentEdgesConcreteCollarGeometry} at that scale,
+with source and terminal cone caps chosen below the preceding angular bounds.
+It returns the control disks, signed middle half-tubes, bend pieces, endpoint
+pieces, and assembled side strips as one coherent object.  Choose the side
+whose terminal sign faces \(n\).  Its source endpoint piece is literally the
+corresponding empty capped sector, so it supplies the required open convex
+start sector.  The event clearances exclude every vertex piece and every
+nonowner half-tube from an event ball.  Thus the chosen-side slice in that
+ball is exactly one signed half-tube intersected with a Euclidean ball.  Its
+explicit affine product-of-intervals description is convex.  This proves all
+event-local fields and the pairwise and endpoint closure separations.
+
+Normalize the selected terminal endpoint piece in the \((d,n)\)-chart.  It is
+exactly
+\[
+ V_{\rm in}=\{x+a d+b n:0<a, a^2+b^2<c^2, 0<b<\kappa a\},
+\]
+where \(c>0\) is the actual endpoint cap and \(\kappa>0\) is the actual
+terminal cone slope.  Choose a positive scale \(\lambda\) small enough for
+both this cap and the clean terminal ball.  The exact local drawing carrier
+field of \noderef{OrdinaryLabeledCrossingDiskData} says that the old set in
+that ball lies on the two complete lines \(x+\mathbb R d\) and
+\(x+\mathbb R(y-x)\).  The listed bad points in the ball lie in the same old
+set because \noderef{FinitePolygonalSet} puts every listed point in its
+carrier \(H\).
+
+Now apply \noderef{OrdinaryAdjacentEdgesTerminalCollarCompatibility}.  It
+chooses the terminal parameter after the actual slope \(\kappa\) is known,
+constructs \(Q\), the terminal side cell, the bridge cell and their gates,
+and constructs the predecessor and approach arcs inside \(V_{\rm in}\).
+It gives every stated convexity, compact-closure, singleton-contact,
+old-set-avoidance, and segment-containment property.  It also gives the
+supporting inequality
+\[
+ \kappa\langle z-x,d\rangle-\langle z-x,n\rangle\le0
+\]
+on the union of the three terminal closures.
+
+We verify that the whole chosen side, rather than only \(V_{\rm in}\), lies
+strictly on the other side of this supporting line inside the terminal ball.
+First, no nonterminal listed vertex of \(A_{\rm arc}\) lies in the clean
+disk.  Indeed, the exact branch fields of
+\noderef{OrdinaryLabeledCrossingDiskData} put such a vertex on the clean
+stored \(e_A\)-segment.  The
+endpoints of that stored segment are outside the disk, so the vertex is in
+its open segment.  The assumed pointwise transfer would then place this
+listed vertex in an open elementary segment of \(A_{\rm arc}\).  This is
+impossible by the defining fields of \noderef{PolygonalArc}: if the vertex
+is an endpoint of that elementary segment, open-segment membership excludes
+it; if it is a different listed vertex, nonincident-vertex avoidance excludes
+it.  Nodup of the vertex list exhausts these cases.
+
+The collar width was chosen smaller than the positive gap from the smaller
+terminal control ball to the complement of the labelled clean disk.  Hence a
+vertex piece meeting that control ball has its center vertex in the clean
+disk, so the preceding paragraph says it is the terminal endpoint piece.
+For the same reason, if a signed half-tube of another segment met the control
+ball, a center-line point of that segment would lie in the clean disk and
+therefore in the clean stored segment.
+The transfer property makes the two directions collinear.  Both endpoints
+of the nonfinal prefix segment are outside the disk, while an interior point
+is inside; in the one-dimensional coordinate on the clean line the endpoint
+coefficients therefore have opposite signs.  The segment would contain
+\(x\) in its relative interior, contradicting that \(x\) is the terminal
+listed vertex.  Thus only the final signed half-tube occurs.
+
+The endpoint piece and final half-tube exhaust the selected side in the
+terminal control ball by the preceding exclusions.  Their exact formulas show
+that every chosen-side point there has a unique expression
+\[
+ z=x+a d+b n,\qquad 0<a,\quad 0<b<\kappa a.
+\]
+Using \noderef{PlanarRot90Orthogonal} and
+\noderef{PlanarRot90Norm},
+\[
+ \kappa\langle z-x,d\rangle-\langle z-x,n\rangle
+   =(\kappa a-b)\lVert d\rVert^2>0.
+\]
+Combining this strict inequality with the nonpositive inequality from the
+terminal compatibility theorem proves that the selected side misses the
+closures of \(Q\) and both terminal cells.
+
+The same terminal-cone description misses both complete old branch lines:
+on the \(d\)-line its \(n\)-coefficient would be zero, and on the
+\(y-x=\mu d+\nu n\) line the inequality \(b<\kappa a\), together with the
+chosen bound \(\kappa(|\mu|+1)<\nu/4\), is impossible.  At the source, the
+source clearance forces every collar piece meeting the smaller source ball to
+be either the source endpoint piece or the initial signed half-tube.  The
+concrete collar theorem identifies the former exactly with the chosen capped
+sector, while the initial-tube slope cap puts the latter in the wider capped
+sector from \noderef{PlanarFiniteRayCappedSideSectors}.  Both sectors avoid
+all other source germs, and their strict signed coordinate also avoids the
+source branch of \(A\).  Thus the selected side misses the old set in both
+endpoint neighborhoods.
+
+Outside the endpoint and event balls it misses the compact remainder by the
+choice of collar scale.  Inside an event ball it misses \(B,B^+,R_\beta\)
+and \(\mathrm{Bad}\) by the event clearances and local model.  Therefore it
+misses \(B\cup B^+\cup R_\beta\cup\mathrm{Bad}\) globally, and it can meet
+\(H\) only in the event balls.  Finally, since
+\noderef{FinitePolygonalSet} gives
+\(\mathrm{Bad}\subseteq|K_{\rm clean}|=H\), the old-set avoidance conclusions returned for
+the terminal cells and \(V_{\rm in}\) also imply avoidance of the actual bad
+set.  Collecting these objects and identities gives every field of
+\noderef{OrdinaryAdjacentEdgesSimultaneousBigonGeometryData}.
+\end{proof}

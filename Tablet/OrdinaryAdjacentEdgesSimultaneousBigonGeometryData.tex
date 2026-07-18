@@ -1,0 +1,116 @@
+\begin{definition}
+Fix an ordinary polygonal drawing \(D\), a vertex \(u\), two distinguished
+edges \(e_A,e_B\), points \(x,y\), sets
+\(A,B,B^+,R_\beta,H\), a polygonal arc \(A_{\rm arc}\), a finite
+event set \(X_A\), a proof that \(x\) is a crossing, and a labelled clean
+crossing-disk datum \({\cal D}_x\) at \(x\), whose radius is denoted \(r_x\).
+An \emph{ordinary adjacent-edges simultaneous bigon geometry datum} consists
+of the following objects and certificates.
+
+First, it contains a finite polygonal set \(K_{\rm clean}\), a bad set
+\({\rm Bad}\), an open terminal neighborhood \(\Delta_x\), event radii
+\(\rho(p)\), polygonal side strips \(S\) of \(A_{\rm arc}\), a selected side
+\(S_*\), and a source sector \(U_0\), satisfying
+\[
+ |K_{\rm clean}|=H,\qquad
+ {\rm Bad}=K_{\rm clean}.{\rm points},\qquad
+ \Delta_x=B(x,r_x),\qquad S_*=S^{\rm left}\text{ or }S^{\rm right}.
+\]
+Every vertex \(D(v)\) with \(v\ne u\) is a listed point of
+\(K_{\rm clean}\).  For each \(p\in X_A\), the point \(p\) is not listed and
+lies in an open elementary segment of \(A_{\rm arc}\).  For that elementary
+segment there is exactly one listed segment of \(K_{\rm clean}\) such that
+\(p\) lies in its open segment and the two segment directions are
+nonparallel.  Moreover \(\rho(p)>0\),
+\[
+ S_*\cap B(p,\rho(p))\text{ is convex},\qquad
+ B(p,\rho(p))\cap H=B(p,\rho(p))\cap[s_p^-,s_p^+],\qquad
+ B(p,\rho(p))\cap R_\beta=\varnothing,
+\]
+for a listed segment \([s_p^-,s_p^+]\) containing \(p\) in its open
+segment.  The closed event balls are pairwise disjoint.  The source sector
+\(U_0\) is open and convex, lies in \(S_*\), has
+\(D(u)\in\overline{U_0}\setminus U_0\), and is disjoint from
+\((A\cup B\cup B^+\cup R_\beta\cup H)\cup{\rm Bad}\); also
+\(D(u)\in\overline{S_*}\), and every closed event ball is disjoint from
+\(\overline{U_0}\).
+
+The datum next contains a terminal region \(Q_x\), open convex terminal side
+and bridge cells \(C_s,C_b\), and gates \(g_t,g_s,g_q\).  They satisfy
+\[
+ x,y\in\Delta_x,\quad B^+\subseteq\Delta_x,\quad Q_x\subseteq\Delta_x,
+ \quad x\in\overline{Q_x}\setminus Q_x,\quad y\in Q_x,
+\]
+\(Q_x\) is convex with compact closure, contains a point different from
+\(y\), and
+\[
+ Q_x\cap(A\cup B\cup B^+\cup R_\beta\cup H)=\{y\}.
+\]
+Each of \(C_s,C_b\) lies in \(\Delta_x\), is open and convex, and has
+compact closure.  The sets \(C_s\cup\{g_t,g_s\}\) and
+\(C_b\cup\{g_s,g_q\}\) avoid
+\((A\cup B\cup B^+\cup R_\beta\cup H)\cup{\rm Bad}\).  The points
+\(g_t,g_s\) lie in \(\Delta_x\), with
+\[
+ g_t,g_s\in\overline{C_s}\setminus C_s,\quad g_t\notin Q_x,\quad
+ g_t\ne g_s,\quad (g_t,g_s)\subset C_s,\quad [g_t,g_s]\subset
+ C_s\cup\{g_t,g_s\}.
+\]
+Likewise
+\[
+ g_s,g_q\in\overline{C_b}\setminus C_b,\quad g_s\ne g_q,\quad
+ (g_s,g_q)\subset C_b,\quad [g_s,g_q]\subset C_b\cup\{g_s,g_q\},
+\]
+and \(g_q\in Q_x\), \(g_q\ne y\),
+\([g_s,g_q]\cap Q_x=\{g_q\}\), and \([g_q,y]\subset Q_x\).  The open
+segment \((g_q,y)\) avoids
+\((A\cup B\cup B^+\cup R_\beta\cup H)\cup{\rm Bad}\), while the exact
+closure contacts are
+\[
+ \overline{C_s}\cap\overline{C_b}=\{g_s\},\qquad
+ \overline{C_s}\cap\overline{Q_x}=\varnothing,\qquad
+ \overline{C_b}\cap\overline{Q_x}=\{g_q\}.
+\]
+
+Finally, the datum contains a point \(h\), an open convex incoming region
+\(V_{\rm in}\), predecessor and approach polygonal arcs \(P,E\), and a last
+gate \(\ell\).  Their exact arc conditions are
+\[
+ |P|,|E|\subseteq S_*\cap V_{\rm in},\quad
+ P(1)=\ell=E(0),\quad |P|\cap|E|=\{\ell\},\quad E(1)=h,
+\]
+\[
+ |E|\cap[h,g_t]=\{h\},\qquad |P|\cap[h,g_t]=\varnothing.
+\]
+Furthermore \(h\in V_{\rm in}\), \(h\ne g_t\), and \(h\) avoids
+\(A\cup B\cup B^+\cup R_\beta\cup H\cup{\rm Bad}\).  One has
+\[
+ V_{\rm in}\subseteq S_*\cap\Delta_x,\quad
+ x\in\overline{V_{\rm in}},\quad
+ g_t\in\overline{V_{\rm in}}\setminus V_{\rm in},\quad
+ V_{\rm in}\cap Q_x=\varnothing,
+\]
+\[
+ V_{\rm in}\cap((A\cup B\cup B^+\cup R_\beta\cup H)\cup{\rm Bad})
+   =\varnothing,\qquad
+ \exists\epsilon>0,\ S_*\cap B(x,\epsilon)\subseteq V_{\rm in}.
+\]
+The segment from \(h\) to \(g_t\) has open part in \(V_{\rm in}\), lies in
+\(V_{\rm in}\cup\{g_t\}\), and meets \(C_s\cup\{g_t\}\) exactly at
+\(g_t\).  The remaining exact separation conditions are
+\[
+ \overline{V_{\rm in}}\cap\overline{C_s}=\{g_t\},\qquad
+ \overline{V_{\rm in}}\cap\overline{C_b}=\varnothing,\qquad
+ V_{\rm in}\cap C_s=\varnothing.
+\]
+Every closed event ball is disjoint from \(\overline{V_{\rm in}}\), and
+globally
+\[
+ S_*\cap(B\cup B^+\cup R_\beta\cup{\rm Bad})=\varnothing,\qquad
+ S_*\cap H\subseteq\bigcup_{p\in X_A}B(p,\rho(p)),
+\]
+\[
+ S_*\cap(\overline{C_s}\cup\overline{C_b}\cup\overline{Q_x})
+  =\varnothing.
+\]
+\end{definition}

@@ -241,6 +241,8 @@
 | OrdinaryAdjacentEdgesFavorableTailFreeCandidate | proof | A favorable tail-free adjacent-edge candidate | closed |
 | OrdinaryAdjacentEdgesFavorableTailFreeTerminalRefinement | proof | Terminal refinement of a favorable tail-free candidate | closed |
 | OrdinaryAdjacentEdgesProtectedTrimmedPresentation | proof | Protected trimmed presentation of the favorable bigon data | closed |
+| OrdinaryAdjacentEdgesSimultaneousBigonGeometryData | definition | - | closed |
+| OrdinaryAdjacentEdgesSimultaneousBigonGeometryExists | proof | Simultaneous bigon geometry | closed |
 | OrdinaryAdjacentEdgesTerminalCollarCompatibility | proof | Terminal collar compatibility in a clean crossing chart | closed |
 | OrdinaryCleanLocalCrossing | definition | - | closed |
 | OrdinaryCleanLocalCrossingAffineTransport | proof | Affine transport of a clean local crossing | closed |
@@ -605,4 +607,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 587/600 closed
+**Summary:** 589/602 closed
