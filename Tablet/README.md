@@ -58,7 +58,7 @@
 | ConnectedSubsetContainedInUniqueComplementComponent | proof | - | closed |
 | CrossingFreeEdgeInteriorDisjoint | proof | - | closed |
 | CrossingInjectionIntoBranchPairs | proof | Counting crossings by injected branch pairs | closed |
-| CrossingLemma | proof | - | open |
+| CrossingLemma | proof | - | closed |
 | CrossingNumber | definition | - | closed |
 | CrossingNumberAttained | proof | Attainment of the ordinary crossing number | closed |
 | CurveLocalSideSeparation | definition | - | closed |
@@ -200,6 +200,8 @@
 | FinitePolygonalSetOpenIntersectionPartition | proof | - | closed |
 | FinitePolygonalSetSegmentIntersectionOfEndpointOffLines | proof | A segment with a generic endpoint meets a polygonal set finitely | closed |
 | FinitePolygonalSetUnionOfFiniteIntersection | proof | Finite-intersection union of polygonal sets | closed |
+| FinitePowersetBernoulliFamilyMoment | proof | - | closed |
+| FinitePowersetBernoulliSupersetWeight | proof | - | closed |
 | FiniteSortedRealCutListCoversUnitInterval | proof | - | closed |
 | FiniteSortedRealCutListEndpointEntries | proof | Endpoint entries of a sorted cut list | closed |
 | FiniteStraightLineComplexCarrierCompact | proof | - | closed |
@@ -609,4 +611,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 593/604 closed
+**Summary:** 596/606 closed

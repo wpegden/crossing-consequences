@@ -56,7 +56,7 @@
 | ConnectedSubsetContainedInUniqueComplementComponent | lemma | proof | closed | - | - | ComplementComponent |
 | CrossingFreeEdgeInteriorDisjoint | lemma | proof | closed | - | - | OrdinaryPolygonalDrawing |
 | CrossingInjectionIntoBranchPairs | helper | proof | closed | - | Counting crossings by injected branch pairs | GeometricArcDrawing |
-| CrossingLemma | theorem | proof | open | - | - | CrossingNumberAttained, InducedSubdrawingBridge, LinearCrossingInequality, NoAdjacentMinimalDrawing |
+| CrossingLemma | theorem | proof | closed | - | - | CrossingNumberAttained, FinitePowersetBernoulliFamilyMoment, InducedSubdrawingBridge, LinearCrossingInequality, NoAdjacentMinimalDrawing |
 | CrossingNumber | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | CrossingNumberAttained | lemma | proof | closed | - | Attainment of the ordinary crossing number | CrossingNumber, NatSInfRangeAttained, OrdinaryPolygonalDrawing, OrdinaryPolygonalDrawingNonempty |
 | CurveLocalSideSeparation | definition | definition | closed | - | - | PolygonalSideStrips, SimpleClosedPolygonalCurve |
@@ -198,6 +198,8 @@
 | FinitePolygonalSetOpenIntersectionPartition | helper | proof | closed | - | - | FinitePolygonalSetListedSegmentsCoveredByCyclicPieces |
 | FinitePolygonalSetSegmentIntersectionOfEndpointOffLines | helper | proof | closed | - | A segment with a generic endpoint meets a polygonal set finitely | FinitePolygonalSet |
 | FinitePolygonalSetUnionOfFiniteIntersection | helper | proof | closed | - | Finite-intersection union of polygonal sets | FinitePolygonalSet |
+| FinitePowersetBernoulliFamilyMoment | lemma | proof | closed | - | - | FinitePowersetBernoulliSupersetWeight |
+| FinitePowersetBernoulliSupersetWeight | lemma | proof | closed | - | - | Preamble |
 | FiniteSortedRealCutListCoversUnitInterval | helper | proof | closed | - | - | FiniteSortedRealCutListEndpointEntries |
 | FiniteSortedRealCutListEndpointEntries | helper | proof | closed | - | Endpoint entries of a sorted cut list | Preamble |
 | FiniteStraightLineComplexCarrierCompact | lemma | proof | closed | - | - | Preamble |
@@ -608,4 +610,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 604 nodes | **Closed:** 593 | **Open:** 11
+**Total:** 606 nodes | **Closed:** 596 | **Open:** 10

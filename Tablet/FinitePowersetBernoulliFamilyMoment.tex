@@ -1,0 +1,29 @@
+\begin{lemma}
+Let (S) and (I) be finite sets.  For every (i\in I), let
+(A_i\subseteq S) be a prescribed finite support.  Give each subset
+(X\subseteq S) the Bernoulli weight
+\[
+  w_p(X)=p^{|X|}(1-p)^{|S\setminus X|}.
+\]
+Then the weighted sum of the number of members of (I) whose supports are
+contained in (X) is
+\[
+  \sum_{X\subseteq S}w_p(X)
+    \bigl|\{i\in I:A_i\subseteq X\}\bigr|
+  =\sum_{i\in I}p^{|A_i|}.
+\]
+\end{lemma}
+\begin{proof}
+For fixed (X\subseteq S), write the cardinality in the summand as the sum
+of the indicators of the events (A_i\subseteq X), one for each (i\in I).
+Distribute (w_p(X)) over this finite sum and interchange the two finite
+sums.  The left-hand side becomes
+\[
+  \sum_{i\in I}
+    \sum_{\substack{X\subseteq S\\A_i\subseteq X}}w_p(X).
+\]
+For each fixed (i\in I), its prescribed support satisfies (A_i\subseteq
+S), so \noderef{FinitePowersetBernoulliSupersetWeight} identifies the inner
+sum with (p^{|A_i|}).  Summing these identities over (i\in I) gives the
+claimed formula.
+\end{proof}

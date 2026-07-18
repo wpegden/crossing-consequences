@@ -1,0 +1,40 @@
+\begin{lemma}
+Let (S) be a finite set, let (A\subseteq S), and let (p\in\mathbb R).
+Give a subset (X\subseteq S) the Bernoulli weight
+\[
+  w_p(X)=p^{|X|}(1-p)^{|S\setminus X|}.
+\]
+Then the total weight of the subsets containing (A) is
+\[
+  \sum_{\substack{X\subseteq S\\A\subseteq X}}w_p(X)=p^{|A|}.
+\]
+\end{lemma}
+\begin{proof}
+Expand the finite product
+\[
+  \prod_{s\in S}\bigl(f(s)+g(s)\bigr),
+  \qquad
+  f(s)=p,
+  \quad
+  g(s)=
+  \begin{cases}
+    0,&s\in A,\\
+    1-p,&s\notin A.
+  \end{cases}
+\]
+by distributivity, choosing at each (s\) either the (f(s))-term or the
+(g(s))-term.  Index a choice by the set (X\subseteq S) of indices at
+which the (f)-term was chosen.  If (A\nsubseteq X), some (a\in A) uses
+the factor (g(a)=0), so this summand vanishes.  If (A\subseteq X), every
+index in (S\setminus X) lies outside (A), and the summand is exactly
+\[
+  \prod_{s\in X}p\prod_{s\in S\setminus X}(1-p)
+  =p^{|X|}(1-p)^{|S\setminus X|}=w_p(X).
+\]
+Thus the product expansion is precisely the sum in the statement.
+
+On the other hand, for (a\in A) the corresponding factor in the original
+product is (p+0=p), while for (s\in S\setminus A) it is
+(p+(1-p)=1).  Since (A\subseteq S), the product is therefore
+(p^{|A|}1^{|S\setminus A|}=p^{|A|}), proving the identity.
+\end{proof}
