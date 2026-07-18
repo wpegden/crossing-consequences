@@ -23,7 +23,7 @@ import Tablet.PlanarNonparallelHalfOpenTerminalTriangle
 import Tablet.PlanarNonparallelTerminalCellChain
 import Tablet.OrdinaryAdjacentEdgesTerminalCollarCompatibility
 import Tablet.OrdinaryAdjacentEdgesSimultaneousBigonGeometryExists
-import Tablet.OrdinaryAdjacentEdgesSimultaneousBigonReroute
+import Tablet.OrdinaryAdjacentEdgesCleanificationConsequences
 
 open Classical
 noncomputable section

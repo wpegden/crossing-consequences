@@ -237,13 +237,13 @@
 | OneEdgeOldComponentBookkeeping | proof | - | closed |
 | OneEdgeRawLocalFiniteCover | proof | - | closed |
 | OpenConnectedComponentPolygonallyConnected | proof | - | closed |
+| OrdinaryAdjacentEdgesCleanificationConsequences | proof | Cleanification consequences for a selected adjacent pair | closed |
 | OrdinaryAdjacentEdgesConcreteCollarGeometry | proof | Concrete signed collar data for the copied side | closed |
 | OrdinaryAdjacentEdgesFavorableTailFreeCandidate | proof | A favorable tail-free adjacent-edge candidate | closed |
 | OrdinaryAdjacentEdgesFavorableTailFreeTerminalRefinement | proof | Terminal refinement of a favorable tail-free candidate | closed |
 | OrdinaryAdjacentEdgesProtectedTrimmedPresentation | proof | Protected trimmed presentation of the favorable bigon data | closed |
 | OrdinaryAdjacentEdgesSimultaneousBigonGeometryData | definition | - | closed |
 | OrdinaryAdjacentEdgesSimultaneousBigonGeometryExists | proof | Simultaneous bigon geometry | closed |
-| OrdinaryAdjacentEdgesSimultaneousBigonReroute | proof | Consuming simultaneous bigon geometry | closed |
 | OrdinaryAdjacentEdgesTerminalCollarCompatibility | proof | Terminal collar compatibility in a clean crossing chart | closed |
 | OrdinaryCleanLocalCrossing | definition | - | closed |
 | OrdinaryCleanLocalCrossingAffineTransport | proof | Affine transport of a clean local crossing | closed |

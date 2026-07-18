@@ -1,0 +1,74 @@
+\begin{lemma}[Cleanification consequences for a selected adjacent pair]
+Let \(D\) be an ordinary polygonal drawing of a finite simple graph \(G\).
+Let \(\alpha\ne\beta\) be edges, and let \(x\) be a crossing of \(D\) that
+lies in the relative interiors of both \(\alpha\) and \(\beta\).  There is an
+ordinary polygonal drawing \(D_{\mathrm{cl}}\) with the following properties.
+Its vertex placement equals that of \(D\), and
+\[
+ |D_{\mathrm{cl}}.\mathsf{crossingSet}|
+ \le |D.\mathsf{crossingSet}|.
+\]
+For any distinct edges \(e,f\) and any point \(p\) in both of their relative
+interiors in \(D_{\mathrm{cl}}\), there are valid elementary-segment indices
+\(i,j\) such that \(p\) lies in the open elementary segment \(i\) of \(e\)
+and in the open elementary segment \(j\) of \(f\), and the directed vector of
+the \(f\)-segment is not a real scalar multiple of the directed vector of the
+\(e\)-segment.  Finally, if equality holds in the displayed cardinal
+inequality, then some crossing \(p\) of \(D_{\mathrm{cl}}\) lies in the
+relative interiors of both \(\alpha\) and \(\beta\).
+\end{lemma}
+\begin{proof}
+Choose a labeled family \(F\) of pairwise disjoint crossing disks for \(D\)
+by \noderef{OrdinaryLabeledCrossingDiskFamilyExists}.  Choose a subordinate
+filling family \(L\) by
+\noderef{OrdinaryLabeledCrossingDiskFillingFamilyExists}.  Apply
+\noderef{OrdinaryLabeledCrossingDiskCleanification} once to \(D,F,L\), and
+denote its resulting drawing by \(D_{\mathrm{cl}}\).  That result states
+directly that \(D_{\mathrm{cl}}\) has the same vertex placement as \(D\),
+that its crossing-set cardinality is at most that of \(D\), and that each
+crossing of \(D_{\mathrm{cl}}\) has an old crossing as provenance.  For a
+crossing with provenance \(z\), its local witness places it in the relative
+interiors of the two final edges stored as the first and second owners of
+\(F_z\), and in open elementary segments of those two final arcs whose
+directed vectors are nonparallel in the stored order.
+
+We first convert this owner-ordered local statement into the asserted
+statement for arbitrary ordered edges \(e,f\).  Suppose that \(e\ne f\) and
+\(p\) lies in both final relative interiors.  The crossing-set equivalence in
+\noderef{OrdinaryPolygonalDrawing} makes \(p\) a crossing of
+\(D_{\mathrm{cl}}\), so let \(z\) be its provenance and write \(a,b\) for
+the distinct first and second owner labels of \(F_z\).  The local witness
+places \(p\) in the relative interiors of \(a\) and \(b\).
+
+Each of \(e\) and \(f\) equals either \(a\) or \(b\).  Indeed, if, for
+example, \(e\) differed from both \(a\) and \(b\), then the three pairwise
+distinct final edge interiors \(e,a,b\) would meet at \(p\), contrary to the
+no-three-edge-interiors field of
+\noderef{OrdinaryPolygonalDrawing}; the same argument applies to \(f\).
+Since \(e\ne f\) and \(a\ne b\), the ordered pair \((e,f)\) is therefore
+either \((a,b)\) or \((b,a)\).
+
+In the first case, take the two indices and the open-segment memberships
+from the local witness.  In the second case, exchange its two indices and
+memberships.  It remains only to check nonparallelity after this exchange.
+Let \(v\) be the directed vector of the first-owner segment and \(w\) that
+of the second-owner segment.  The vertices of a polygonal arc are pairwise
+distinct by \noderef{PolygonalArc}; since the first-owner index and its
+successor are valid and different, \(v\ne0\).  The local witness says that
+\(w\) is not a scalar multiple of \(v\).  If \(v=cw\), then \(c\ne0\), for
+otherwise \(v=0\); multiplying by \(c^{-1}\) would give
+\(w=c^{-1}v\), a contradiction.  Thus \(v\) is not a scalar multiple of
+\(w\), which is exactly the required assertion in the reversed order.
+
+Finally suppose the two crossing-set cardinalities are equal.  Regard the
+supplied point \(x\) as an old crossing.  The equality-survival clause of
+\noderef{OrdinaryLabeledCrossingDiskCleanification} supplies a crossing
+\(p\) of \(D_{\mathrm{cl}}\), with provenance \(x\), that lies in the final
+relative interiors of both owner edges stored in \(F_x\).  The owner-label
+field of \noderef{OrdinaryLabeledCrossingDiskData}, applied to the old
+memberships of \(x\), says separately that each of \(\alpha\) and \(\beta\)
+is one of those two owners.  They cannot select the same owner because
+\(\alpha\ne\beta\).  Hence they select the two owners in one of the two
+orders, and the local witness places \(p\) in both of their final relative
+interiors.  This is the required surviving \(\alpha\)-\(\beta\) crossing.
+\end{proof}
