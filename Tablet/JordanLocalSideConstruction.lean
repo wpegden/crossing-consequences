@@ -13,4 +13,194 @@ noncomputable section
 lemma JordanLocalSideConstruction (J : SimpleClosedPolygonalCurve) :
     Nonempty (JordanLocalSideData J) := by
 -- BODY
-  sorry
+  classical
+  let Edge := {gamma : PolygonalArc // gamma ∈ J.edgeArcs}
+  have edge_nonempty : Nonempty Edge := by
+    rcases J.edgeArcs_nonempty with ⟨gamma, hgamma⟩
+    exact ⟨⟨gamma, hgamma⟩⟩
+  letI : Nonempty Edge := edge_nonempty
+  let A : JordanCurveSimultaneousCollarData J :=
+    Classical.choice (JordanCurveSimultaneousCollarDataExists J)
+  let leftBlock : Edge → Set (EuclideanSpace ℝ (Fin 2)) := fun gamma =>
+    (A.sideStrips gamma).leftStrip ∪ A.leftVertexSector gamma
+  let rightBlock : Edge → Set (EuclideanSpace ℝ (Fin 2)) := fun gamma =>
+    (A.sideStrips gamma).rightStrip ∪ A.rightVertexSector gamma
+  let leftRegion : Set (EuclideanSpace ℝ (Fin 2)) := ⋃ gamma, leftBlock gamma
+  let rightRegion : Set (EuclideanSpace ℝ (Fin 2)) := ⋃ gamma, rightBlock gamma
+  have leftBlock_nonempty (gamma : Edge) : (leftBlock gamma).Nonempty := by
+    exact (A.sideStrips gamma).left_connected.nonempty.mono (Set.subset_union_left)
+  have rightBlock_nonempty (gamma : Edge) : (rightBlock gamma).Nonempty := by
+    exact (A.sideStrips gamma).right_connected.nonempty.mono (Set.subset_union_left)
+  have leftBlock_open (gamma : Edge) : IsOpen (leftBlock gamma) := by
+    exact (A.sideStrips gamma).left_open.union (A.leftVertexSector_open gamma)
+  have rightBlock_open (gamma : Edge) : IsOpen (rightBlock gamma) := by
+    exact (A.sideStrips gamma).right_open.union (A.rightVertexSector_open gamma)
+  have leftBlock_connected (gamma : Edge) : IsConnected (leftBlock gamma) := by
+    apply IsConnected.union
+      (s := (A.sideStrips gamma).leftStrip)
+      (t := A.leftVertexSector gamma)
+    · simpa [Set.inter_comm] using A.leftSector_meets_terminalStrip gamma
+    · exact (A.sideStrips gamma).left_connected
+    · exact A.leftVertexSector_connected gamma
+  have rightBlock_connected (gamma : Edge) : IsConnected (rightBlock gamma) := by
+    apply IsConnected.union
+      (s := (A.sideStrips gamma).rightStrip)
+      (t := A.rightVertexSector gamma)
+    · simpa [Set.inter_comm] using A.rightSector_meets_terminalStrip gamma
+    · exact (A.sideStrips gamma).right_connected
+    · exact A.rightVertexSector_connected gamma
+  have leftBlock_subset_complement (gamma : Edge) :
+      leftBlock gamma ⊆ J.carrierᶜ := by
+    rintro z (hz | hz)
+    · exact A.leftStrip_subset_curve_complement gamma hz
+    · exact A.leftVertexSector_subset_complement gamma hz
+  have rightBlock_subset_complement (gamma : Edge) :
+      rightBlock gamma ⊆ J.carrierᶜ := by
+    rintro z (hz | hz)
+    · exact A.rightStrip_subset_curve_complement gamma hz
+    · exact A.rightVertexSector_subset_complement gamma hz
+  have leftBlock_successor (gamma : Edge) :
+      (leftBlock gamma ∩ leftBlock (J.successor gamma)).Nonempty := by
+    rcases A.leftSector_meets_successorInitialStrip gamma with ⟨z, hzSector, hzStrip⟩
+    exact ⟨z, Or.inr hzSector, Or.inl hzStrip⟩
+  have rightBlock_successor (gamma : Edge) :
+      (rightBlock gamma ∩ rightBlock (J.successor gamma)).Nonempty := by
+    rcases A.rightSector_meets_successorInitialStrip gamma with ⟨z, hzSector, hzStrip⟩
+    exact ⟨z, Or.inr hzSector, Or.inl hzStrip⟩
+  have leftBlock_reachable (gamma : Edge) : ∀ n : ℕ,
+      Relation.ReflTransGen
+        (fun gamma delta : Edge => (leftBlock gamma ∩ leftBlock delta).Nonempty)
+        gamma ((J.successor^[n]) gamma) := by
+    intro n
+    induction n with
+    | zero => exact Relation.ReflTransGen.refl
+    | succ n ih =>
+        rw [Function.iterate_succ_apply']
+        exact Relation.ReflTransGen.tail ih
+          (leftBlock_successor ((J.successor^[n]) gamma))
+  have rightBlock_reachable (gamma : Edge) : ∀ n : ℕ,
+      Relation.ReflTransGen
+        (fun gamma delta : Edge => (rightBlock gamma ∩ rightBlock delta).Nonempty)
+        gamma ((J.successor^[n]) gamma) := by
+    intro n
+    induction n with
+    | zero => exact Relation.ReflTransGen.refl
+    | succ n ih =>
+        rw [Function.iterate_succ_apply']
+        exact Relation.ReflTransGen.tail ih
+          (rightBlock_successor ((J.successor^[n]) gamma))
+  have left_connected : IsConnected leftRegion := by
+    apply IsConnected.iUnion_of_reflTransGen leftBlock_connected
+    intro gamma delta
+    obtain ⟨n, hn⟩ := J.successor_single_cycle gamma delta
+    rw [← hn]
+    exact leftBlock_reachable gamma n
+  have right_connected : IsConnected rightRegion := by
+    apply IsConnected.iUnion_of_reflTransGen rightBlock_connected
+    intro gamma delta
+    obtain ⟨n, hn⟩ := J.successor_single_cycle gamma delta
+    rw [← hn]
+    exact rightBlock_reachable gamma n
+  have leftStrip_subset (gamma : Edge) :
+      (A.sideStrips gamma).leftStrip ⊆ leftRegion := by
+    intro z hz
+    exact Set.mem_iUnion.mpr ⟨gamma, Or.inl hz⟩
+  have rightStrip_subset (gamma : Edge) :
+      (A.sideStrips gamma).rightStrip ⊆ rightRegion := by
+    intro z hz
+    exact Set.mem_iUnion.mpr ⟨gamma, Or.inl hz⟩
+  have leftSector_subset (gamma : Edge) :
+      A.leftVertexSector gamma ⊆ leftRegion := by
+    intro z hz
+    exact Set.mem_iUnion.mpr ⟨gamma, Or.inr hz⟩
+  have rightSector_subset (gamma : Edge) :
+      A.rightVertexSector gamma ⊆ rightRegion := by
+    intro z hz
+    exact Set.mem_iUnion.mpr ⟨gamma, Or.inr hz⟩
+  have carrier_subset_left_closure : J.carrier ⊆ closure leftRegion := by
+    rw [J.carrier_eq]
+    intro z hz
+    rcases Set.mem_iUnion.mp hz with ⟨gamma, hzCarrier⟩
+    by_cases hzInterior : z ∈ gamma.1.relativeInterior
+    · exact closure_mono (leftStrip_subset gamma)
+        ((A.sideStrips gamma).relativeInterior_subset_closure_left hzInterior)
+    · have hzEnd : z ∈ ({gamma.1.source, gamma.1.target} : Set _) := by
+        rw [gamma.1.relativeInterior_eq] at hzInterior
+        by_contra hzNotEnd
+        exact hzInterior ⟨hzCarrier, hzNotEnd⟩
+      rcases hzEnd with hzSource | hzTarget
+      · let predecessor : Edge := J.successor.symm gamma
+        have predecessor_target : predecessor.1.target = gamma.1.source := by
+          dsimp [predecessor]
+          simpa using J.adjacent_endpoint (J.successor.symm gamma)
+        rw [hzSource, ← predecessor_target]
+        exact closure_mono (leftSector_subset predecessor)
+          (A.vertex_mem_leftSector_closure predecessor)
+      · rw [hzTarget]
+        exact closure_mono (leftSector_subset gamma)
+          (A.vertex_mem_leftSector_closure gamma)
+  have carrier_subset_right_closure : J.carrier ⊆ closure rightRegion := by
+    rw [J.carrier_eq]
+    intro z hz
+    rcases Set.mem_iUnion.mp hz with ⟨gamma, hzCarrier⟩
+    by_cases hzInterior : z ∈ gamma.1.relativeInterior
+    · exact closure_mono (rightStrip_subset gamma)
+        ((A.sideStrips gamma).relativeInterior_subset_closure_right hzInterior)
+    · have hzEnd : z ∈ ({gamma.1.source, gamma.1.target} : Set _) := by
+        rw [gamma.1.relativeInterior_eq] at hzInterior
+        by_contra hzNotEnd
+        exact hzInterior ⟨hzCarrier, hzNotEnd⟩
+      rcases hzEnd with hzSource | hzTarget
+      · let predecessor : Edge := J.successor.symm gamma
+        have predecessor_target : predecessor.1.target = gamma.1.source := by
+          dsimp [predecessor]
+          simpa using J.adjacent_endpoint (J.successor.symm gamma)
+        rw [hzSource, ← predecessor_target]
+        exact closure_mono (rightSector_subset predecessor)
+          (A.vertex_mem_rightSector_closure predecessor)
+      · rw [hzTarget]
+        exact closure_mono (rightSector_subset gamma)
+          (A.vertex_mem_rightSector_closure gamma)
+  let edgeStrips :
+      ∀ gamma : Edge,
+        {S : PolygonalSideStrips gamma.1 //
+          S.leftStrip ⊆ leftRegion ∧ S.rightStrip ⊆ rightRegion} := fun gamma =>
+    ⟨A.sideStrips gamma, leftStrip_subset gamma, rightStrip_subset gamma⟩
+  refine ⟨
+    { leftRegion := leftRegion
+      rightRegion := rightRegion
+      left_nonempty := left_connected.nonempty
+      right_nonempty := right_connected.nonempty
+      left_open := isOpen_iUnion leftBlock_open
+      right_open := isOpen_iUnion rightBlock_open
+      left_connected := left_connected
+      right_connected := right_connected
+      left_subset_complement := Set.iUnion_subset leftBlock_subset_complement
+      right_subset_complement := Set.iUnion_subset rightBlock_subset_complement
+      carrier_subset_left_closure := carrier_subset_left_closure
+      carrier_subset_right_closure := carrier_subset_right_closure
+      edge_strips := edgeStrips
+      left_vertex_sector := ?_
+      right_vertex_sector := ?_
+      transverse_segment := by sorry
+      exterior_ray_access := by sorry }⟩
+  · intro gamma
+    refine ⟨A.leftVertexSector gamma,
+      A.leftVertexSector_nonempty gamma,
+      A.leftVertexSector_open gamma,
+      A.leftVertexSector_connected gamma,
+      A.leftVertexSector_subset_complement gamma,
+      leftSector_subset gamma, ?_, ?_,
+      A.vertex_mem_leftSector_closure gamma⟩
+    · simpa [edgeStrips] using A.leftSector_meets_terminalStrip gamma
+    · simpa [edgeStrips] using A.leftSector_meets_successorInitialStrip gamma
+  · intro gamma
+    refine ⟨A.rightVertexSector gamma,
+      A.rightVertexSector_nonempty gamma,
+      A.rightVertexSector_open gamma,
+      A.rightVertexSector_connected gamma,
+      A.rightVertexSector_subset_complement gamma,
+      rightSector_subset gamma, ?_, ?_,
+      A.vertex_mem_rightSector_closure gamma⟩
+    · simpa [edgeStrips] using A.rightSector_meets_terminalStrip gamma
+    · simpa [edgeStrips] using A.rightSector_meets_successorInitialStrip gamma
