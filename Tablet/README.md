@@ -214,7 +214,7 @@
 | GeometricArcDrawingEdgeParametrization | proof | Uniform edge parametrization | closed |
 | InducedSubdrawingBridge | proof | Induced vertex subdrawings | closed |
 | IsAffineLine | definition | - | closed |
-| JordanComponentFrontiers | proof | - | open |
+| JordanComponentFrontiers | proof | - | closed |
 | JordanExteriorLocalSideUnbounded | proof | - | closed |
 | JordanGenericRayReachesLocalSide | proof | - | open |
 | JordanLocalSideConstruction | proof | - | open |
@@ -617,4 +617,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 604/612 closed
+**Summary:** 605/612 closed
