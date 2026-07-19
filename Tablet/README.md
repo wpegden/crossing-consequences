@@ -354,7 +354,7 @@
 | PlaneTreeOneFace | proof | - | closed |
 | PointLineConsecutivePairDrawing | proof | - | closed |
 | PointLineConsecutivePairGraphData | definition | - | closed |
-| PointLineConsecutivePairGraphDataExists | proof | - | open |
+| PointLineConsecutivePairGraphDataExists | proof | - | closed |
 | PointLineConsecutivePairLineFamilyData | definition | - | closed |
 | PointLineConsecutivePairLineFamilyDataExists | proof | - | closed |
 | PointLineConsecutivePairStraightDrawing | proof | - | closed |
@@ -617,4 +617,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 602/612 closed
+**Summary:** 603/612 closed

@@ -352,7 +352,7 @@
 | PlaneTreeOneFace | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PendantArcComplementConnected, PlaneFaceData, PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement, PlaneTreeDrawingComplementConnected, PlaneTreeLeafDeletionDrawingData, PlaneTreeLeafDeletionGraphData, PlaneTreeLeafPendantAttachment, PlaneTreeNoEdgeComplementConnected, PolygonalArc, PolygonallyPathConnected |
 | PointLineConsecutivePairDrawing | helper | proof | closed | - | - | GeometricArcDrawing, IsAffineLine, LineIncidences, PointLineConsecutivePairGraphDataExists, PointLineConsecutivePairStraightDrawing |
 | PointLineConsecutivePairGraphData | definition | definition | closed | - | - | IsAffineLine, LineIncidences |
-| PointLineConsecutivePairGraphDataExists | helper | proof | open | - | - | PointLineConsecutivePairGraphData, PointLineConsecutivePairLineFamilyDataExists |
+| PointLineConsecutivePairGraphDataExists | helper | proof | closed | - | - | PointLineConsecutivePairGraphData, PointLineConsecutivePairLineFamilyDataExists |
 | PointLineConsecutivePairLineFamilyData | definition | definition | closed | - | - | IsAffineLine |
 | PointLineConsecutivePairLineFamilyDataExists | helper | proof | closed | - | - | FiniteRealAdjacentPairsExists, PointLineConsecutivePairLineFamilyData |
 | PointLineConsecutivePairStraightDrawing | helper | proof | closed | - | - | GeometricArcDrawing, PointLineConsecutivePairGraphData |
@@ -616,4 +616,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 612 nodes | **Closed:** 602 | **Open:** 10
+**Total:** 612 nodes | **Closed:** 603 | **Open:** 9
