@@ -5,7 +5,7 @@ import Tablet.PolygonalArc
 import Tablet.SimpleClosedCurveAsFinitePolygonalSet
 import Tablet.FinitePolygonalSet
 import Tablet.JordanExteriorLocalSideUnbounded
-import Tablet.FinitePlanarDirectionAvoidance
+import Tablet.FinitePointLineAvoidance
 import Tablet.FiniteStraightLineComplexCarrierCompact
 import Tablet.EuclideanPlaneClosedBallExteriorConnected
 
@@ -51,7 +51,55 @@ lemma JordanGenericRayReachesLocalSide
     let k : Fin (γ.1.vertices.length - 1) := ⟨i, by omega⟩
     refine Finset.mem_image.mpr ⟨k, by simp, ?_⟩
     simp [k]
-  obtain ⟨u, hu0, huV, huE⟩ := FinitePlanarDirectionAvoidance p V E
+  let badVectors : Finset (EuclideanSpace ℝ (Fin 2)) :=
+    V.image (fun v => v - p) ∪ E.image (fun e => e.2 - e.1)
+  let nonzeroBadVectors : Finset (EuclideanSpace ℝ (Fin 2)) :=
+    badVectors.filter (fun w => w ≠ 0)
+  let badLines : Finset (AffineSubspace ℝ (EuclideanSpace ℝ (Fin 2))) :=
+    nonzeroBadVectors.image (fun w => (ℝ ∙ w).toAffineSubspace)
+  have badLine_data : ∀ ℓ ∈ badLines,
+      (ℓ : Set (EuclideanSpace ℝ (Fin 2))).Nonempty ∧
+        Module.finrank ℝ ℓ.direction = 1 := by
+    intro ℓ hℓ
+    rcases Finset.mem_image.mp hℓ with ⟨w, hw, rfl⟩
+    have hw0 : w ≠ 0 := (Finset.mem_filter.mp hw).2
+    constructor
+    · exact ⟨0, by simp⟩
+    · rw [Submodule.toAffineSubspace_direction]
+      exact finrank_span_singleton hw0
+  obtain ⟨u, _huUniv, huPoint, huLine⟩ :=
+    FinitePointLineAvoidance Set.univ {0} badLines isOpen_univ Set.univ_nonempty
+      badLine_data
+  have hu0 : u ≠ 0 := by
+    intro hu
+    apply huPoint
+    simp [hu]
+  have huV : ∀ v ∈ V, u ∉ ℝ ∙ (v - p) := by
+    intro v hv huv
+    by_cases hvp : v - p = 0
+    · apply hu0
+      simpa [hvp] using huv
+    · apply huLine ((ℝ ∙ (v - p)).toAffineSubspace)
+      · apply Finset.mem_image.mpr
+        refine ⟨v - p, ?_, rfl⟩
+        apply Finset.mem_filter.mpr
+        refine ⟨?_, hvp⟩
+        apply Finset.mem_union_left
+        exact Finset.mem_image.mpr ⟨v, hv, rfl⟩
+      · simpa only [Submodule.mem_toAffineSubspace] using huv
+  have huE : ∀ e ∈ E, u ∉ ℝ ∙ (e.2 - e.1) := by
+    intro e he hue
+    by_cases he12 : e.2 - e.1 = 0
+    · apply hu0
+      simpa [he12] using hue
+    · apply huLine ((ℝ ∙ (e.2 - e.1)).toAffineSubspace)
+      · apply Finset.mem_image.mpr
+        refine ⟨e.2 - e.1, ?_, rfl⟩
+        apply Finset.mem_filter.mpr
+        refine ⟨?_, he12⟩
+        apply Finset.mem_union_right
+        exact Finset.mem_image.mpr ⟨e, he, rfl⟩
+      · simpa only [Submodule.mem_toAffineSubspace] using hue
   let ρ : ℝ → EuclideanSpace ℝ (Fin 2) := fun t => p + t • u
   have hρcontinuous : Continuous ρ :=
     continuous_const.add (continuous_id.smul continuous_const)

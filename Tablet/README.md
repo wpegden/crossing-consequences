@@ -148,7 +148,6 @@
 | FiniteElementarySegmentCutParameterList | proof | Finite cut parameters on one elementary segment | closed |
 | FiniteLocalizedPolygonalEdgeAssignmentCertification | proof | Certification from a finite localized crossing set | closed |
 | FinitePlanarClockwiseSuccessorSectors | proof | - | closed |
-| FinitePlanarDirectionAvoidance | proof | - | closed |
 | FinitePointComplementBaseCase | proof | Finite point complement base case | closed |
 | FinitePointLineAvoidance | proof | Finite point-line avoidance in an open set | closed |
 | FinitePolygonalPerturbation | proof | - | closed |
@@ -619,4 +618,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 610/614 closed
+**Summary:** 609/613 closed
