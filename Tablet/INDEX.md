@@ -150,7 +150,6 @@
 | FinitePointLineAvoidance | helper | proof | closed | - | Finite point-line avoidance in an open set | Preamble |
 | FinitePolygonalPerturbation | lemma | proof | closed | - | - | FinalVertexPolygonalScreening, FiniteAnchorListPolygonalScreening, FinitePointLineAvoidance, FinitePolygonalSet, LocalSubdivisionWindowControl, PolygonalPath, PolygonalPathInGeneralPosition, ScreenedVertexListPolygonalPath, SingleVertexPolygonalScreening, SingletonPathInGeneralPosition |
 | FinitePolygonalSet | definition | definition | closed | - | - | Preamble |
-| FinitePolygonalSetCarrierBounded | helper | proof | closed | - | - | FinitePolygonalSet |
 | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo | helper | proof | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | FinitePolygonalSetComplementComponents | lemma | proof | closed | - | - | ComplementComponent, ComplementComponentAbsorbsConnectedSubset, ComplementComponentDisjointUnionRight, ComplementComponentsFiniteHitFamily, ConnectedSubsetContainedInUniqueComplementComponent, FinitePointComplementBaseCase, FinitePolygonalSet, FinitePolygonalSetElementaryComplexExists, FiniteStraightLineComplexComplementComponents, FiniteStraightLineComplexOneEdgeComplementComponents, OpenConnectedComponentPolygonallyConnected, PositiveSeparation |
 | FinitePolygonalSetCyclicActualArcPieceOrderFacts | helper | proof | closed | - | - | FinitePolygonalSetCyclicActualNormalizedSourceCycle, FinitePolygonalSetCyclicActualStreamIntervalBlocks, FinitePolygonalSetCyclicGlobalElementaryPieceSkeleton |
@@ -221,7 +220,7 @@
 | JordanLocalSideData | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | JordanLocalSideDistinctComponents | lemma | proof | open | - | - | ClosedPolygonalPathEvenIntersections, ComplementComponent, FinitePolygonalPerturbation, FinitePolygonalSet, JordanLocalSideData, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity, PolygonalSideStrips, PolygonallyPathConnected, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
 | JordanRayComponentClassification | lemma | proof | open | - | - | ComplementComponent, JordanExteriorLocalSideUnbounded, JordanGenericRayReachesLocalSide, JordanLocalSideData, JordanLocalSideDistinctComponents, JordanUnboundedComplementComponentUnique |
-| JordanUnboundedComplementComponentUnique | lemma | proof | closed | - | - | ComplementComponent, EuclideanPlaneClosedBallExteriorConnected, FinitePolygonalSetCarrierBounded, SimpleClosedCurveAsFinitePolygonalSet |
+| JordanUnboundedComplementComponentUnique | lemma | proof | closed | - | - | ComplementComponent, EuclideanPlaneClosedBallExteriorConnected, FiniteStraightLineComplexCarrierCompact, SimpleClosedCurveAsFinitePolygonalSet |
 | LineIncidences | definition | definition | closed | - | - | IsAffineLine |
 | LinearCrossingInequality | lemma | proof | closed | - | - | CrossingNumber, NoAdjacentMinimalDrawing, OrdinaryPolygonalDrawingDeleteEdges, PlanarEdgeBound |
 | LocalSubdivisionWindowControl | helper | proof | closed | - | - | PolygonalPath |
@@ -618,4 +617,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 614 nodes | **Closed:** 608 | **Open:** 6
+**Total:** 613 nodes | **Closed:** 607 | **Open:** 6

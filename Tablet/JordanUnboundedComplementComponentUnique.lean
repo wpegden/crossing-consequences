@@ -1,6 +1,6 @@
 import Tablet.ComplementComponent
 import Tablet.SimpleClosedCurveAsFinitePolygonalSet
-import Tablet.FinitePolygonalSetCarrierBounded
+import Tablet.FiniteStraightLineComplexCarrierCompact
 import Tablet.EuclideanPlaneClosedBallExteriorConnected
 
 open Classical
@@ -21,7 +21,9 @@ lemma JordanUnboundedComplementComponentUnique
   obtain ⟨K, hK⟩ := SimpleClosedCurveAsFinitePolygonalSet J
   have hJbounded : Bornology.IsBounded J.carrier := by
     rw [← hK]
-    exact FinitePolygonalSetCarrierBounded K
+    exact
+      (FiniteStraightLineComplexCarrierCompact
+        K.carrier K.points K.segments K.carrier_eq).isBounded
   obtain ⟨R, hRpos, hJR⟩ := hJbounded.subset_closedBall_lt 0 0
   let E : Set (EuclideanSpace ℝ (Fin 2)) :=
     (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) R)ᶜ

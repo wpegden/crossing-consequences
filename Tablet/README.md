@@ -152,7 +152,6 @@
 | FinitePointLineAvoidance | proof | Finite point-line avoidance in an open set | closed |
 | FinitePolygonalPerturbation | proof | - | closed |
 | FinitePolygonalSet | definition | - | closed |
-| FinitePolygonalSetCarrierBounded | proof | - | closed |
 | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo | proof | - | closed |
 | FinitePolygonalSetComplementComponents | proof | - | closed |
 | FinitePolygonalSetCyclicActualArcPieceOrderFacts | proof | - | closed |
@@ -619,4 +618,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 608/614 closed
+**Summary:** 607/613 closed
