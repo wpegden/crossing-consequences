@@ -219,7 +219,7 @@
 | JordanLocalSideConstruction | lemma | proof | open | - | - | FinitePolygonalSet, JordanLocalSideData, PolygonalArc, PolygonalSideStrips, PositiveSeparation, SimpleClosedPolygonalCurve |
 | JordanLocalSideData | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | JordanLocalSideDistinctComponents | lemma | proof | closed | - | - | ClosedPolygonalPathEvenIntersections, ComplementComponent, ConnectedSubsetContainedInUniqueComplementComponent, FinitePolygonalPerturbation, FinitePolygonalSet, JordanLocalSideData, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity, PolygonalSideStrips, PolygonallyPathConnected, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
-| JordanRayComponentClassification | lemma | proof | open | - | - | ComplementComponent, JordanExteriorLocalSideUnbounded, JordanGenericRayReachesLocalSide, JordanLocalSideData, JordanLocalSideDistinctComponents, JordanUnboundedComplementComponentUnique |
+| JordanRayComponentClassification | lemma | proof | closed | - | - | ComplementComponent, JordanExteriorLocalSideUnbounded, JordanGenericRayReachesLocalSide, JordanLocalSideData, JordanLocalSideDistinctComponents, JordanUnboundedComplementComponentUnique |
 | JordanUnboundedComplementComponentUnique | lemma | proof | closed | - | - | ComplementComponent, EuclideanPlaneClosedBallExteriorConnected, FiniteStraightLineComplexCarrierCompact, SimpleClosedCurveAsFinitePolygonalSet |
 | LineIncidences | definition | definition | closed | - | - | IsAffineLine |
 | LinearCrossingInequality | lemma | proof | closed | - | - | CrossingNumber, NoAdjacentMinimalDrawing, OrdinaryPolygonalDrawingDeleteEdges, PlanarEdgeBound |
@@ -617,4 +617,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 613 nodes | **Closed:** 609 | **Open:** 4
+**Total:** 613 nodes | **Closed:** 610 | **Open:** 3

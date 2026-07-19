@@ -221,7 +221,7 @@
 | JordanLocalSideConstruction | proof | - | open |
 | JordanLocalSideData | definition | - | closed |
 | JordanLocalSideDistinctComponents | proof | - | closed |
-| JordanRayComponentClassification | proof | - | open |
+| JordanRayComponentClassification | proof | - | closed |
 | JordanUnboundedComplementComponentUnique | proof | - | closed |
 | LineIncidences | definition | - | closed |
 | LinearCrossingInequality | proof | - | closed |
@@ -618,4 +618,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 609/613 closed
+**Summary:** 610/613 closed
