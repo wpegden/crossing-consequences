@@ -146,6 +146,7 @@
 | FiniteElementarySegmentCutParameterList | helper | proof | closed | - | Finite cut parameters on one elementary segment | Preamble |
 | FiniteLocalizedPolygonalEdgeAssignmentCertification | lemma | proof | closed | - | Certification from a finite localized crossing set | OrdinaryPolygonalDrawing, PolygonalArcNoSharedSubarcTransverse |
 | FinitePlanarClockwiseSuccessorSectors | helper | proof | closed | - | - | FiniteCyclicAngleSuccessor, PlanarClockwiseSweptTwoRayEndpointConesInSector, PlanarNormalizedAngleRepresentation, PlanarRot90ClockwiseWedgeRayPartition, PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90Norm, PlanarRot90Orthogonal, PlanarSlitDiskEndpointConesAvoidRay |
+| FinitePlanarDirectionAvoidance | helper | proof | closed | - | - | Preamble |
 | FinitePointComplementBaseCase | helper | proof | closed | - | Finite point complement base case | ComplementComponent, FinitePointLineAvoidance, PolygonalPathCarrierConnected, PolygonalPathConstant, PolygonalPathExtendSegment, PolygonalPathSegment, PolygonallyPathConnected |
 | FinitePointLineAvoidance | helper | proof | closed | - | Finite point-line avoidance in an open set | Preamble |
 | FinitePolygonalPerturbation | lemma | proof | closed | - | - | FinalVertexPolygonalScreening, FiniteAnchorListPolygonalScreening, FinitePointLineAvoidance, FinitePolygonalSet, LocalSubdivisionWindowControl, PolygonalPath, PolygonalPathInGeneralPosition, ScreenedVertexListPolygonalPath, SingleVertexPolygonalScreening, SingletonPathInGeneralPosition |
@@ -215,7 +216,7 @@
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
 | JordanComponentFrontiers | lemma | proof | closed | - | - | ComplementComponent, JordanLocalSideData, SimpleClosedPolygonalCurveComplementOpen |
 | JordanExteriorLocalSideUnbounded | lemma | proof | closed | - | - | JordanLocalSideData |
-| JordanGenericRayReachesLocalSide | lemma | proof | open | - | - | FinitePolygonalSet, JordanExteriorLocalSideUnbounded, JordanLocalSideData, PolygonalArc, PolygonalSideStrips, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
+| JordanGenericRayReachesLocalSide | lemma | proof | closed | - | - | EuclideanPlaneClosedBallExteriorConnected, FinitePlanarDirectionAvoidance, FinitePolygonalSet, FiniteStraightLineComplexCarrierCompact, JordanExteriorLocalSideUnbounded, JordanLocalSideData, PolygonalArc, PolygonalSideStrips, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
 | JordanLocalSideConstruction | lemma | proof | open | - | - | FinitePolygonalSet, JordanLocalSideData, PolygonalArc, PolygonalSideStrips, PositiveSeparation, SimpleClosedPolygonalCurve |
 | JordanLocalSideData | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | JordanLocalSideDistinctComponents | lemma | proof | closed | - | - | ClosedPolygonalPathEvenIntersections, ComplementComponent, ConnectedSubsetContainedInUniqueComplementComponent, FinitePolygonalPerturbation, FinitePolygonalSet, JordanLocalSideData, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity, PolygonalSideStrips, PolygonallyPathConnected, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
@@ -617,4 +618,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 613 nodes | **Closed:** 608 | **Open:** 5
+**Total:** 614 nodes | **Closed:** 610 | **Open:** 4

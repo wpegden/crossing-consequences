@@ -148,6 +148,7 @@
 | FiniteElementarySegmentCutParameterList | proof | Finite cut parameters on one elementary segment | closed |
 | FiniteLocalizedPolygonalEdgeAssignmentCertification | proof | Certification from a finite localized crossing set | closed |
 | FinitePlanarClockwiseSuccessorSectors | proof | - | closed |
+| FinitePlanarDirectionAvoidance | proof | - | closed |
 | FinitePointComplementBaseCase | proof | Finite point complement base case | closed |
 | FinitePointLineAvoidance | proof | Finite point-line avoidance in an open set | closed |
 | FinitePolygonalPerturbation | proof | - | closed |
@@ -217,7 +218,7 @@
 | IsAffineLine | definition | - | closed |
 | JordanComponentFrontiers | proof | - | closed |
 | JordanExteriorLocalSideUnbounded | proof | - | closed |
-| JordanGenericRayReachesLocalSide | proof | - | open |
+| JordanGenericRayReachesLocalSide | proof | - | closed |
 | JordanLocalSideConstruction | proof | - | open |
 | JordanLocalSideData | definition | - | closed |
 | JordanLocalSideDistinctComponents | proof | - | closed |
@@ -618,4 +619,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 608/613 closed
+**Summary:** 610/614 closed
