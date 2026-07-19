@@ -220,7 +220,7 @@
 | JordanGenericRayReachesLocalSide | proof | - | open |
 | JordanLocalSideConstruction | proof | - | open |
 | JordanLocalSideData | definition | - | closed |
-| JordanLocalSideDistinctComponents | proof | - | open |
+| JordanLocalSideDistinctComponents | proof | - | closed |
 | JordanRayComponentClassification | proof | - | open |
 | JordanUnboundedComplementComponentUnique | proof | - | closed |
 | LineIncidences | definition | - | closed |
@@ -618,4 +618,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 607/613 closed
+**Summary:** 608/613 closed
