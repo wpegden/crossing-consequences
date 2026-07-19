@@ -1,0 +1,238 @@
+\begin{helper}
+Every simple closed polygonal curve admits simultaneous collar data: its
+cyclic edge arcs have collars chosen with shared endpoint radii and compatible
+left/right vertex sectors, with all the quantitative separation, endpoint
+cone, local-piece, whole-curve avoidance, and nonempty overlap properties in
+\(\noderef{JordanCurveSimultaneousCollarData}\).
+\end{helper}
+\begin{proof}
+Write \(E\) for the finite nonempty set of oriented edge arcs of \(J\), and
+write \(\sigma\) for its cyclic successor.  The identities
+\[
+  \gamma.target=\sigma(\gamma).source,
+  \qquad
+  \gamma.carrier\cap\sigma(\gamma).carrier=\{\gamma.target\}
+\]
+and the disjointness of nonadjacent edge arcs are fields of
+\(\noderef{SimpleClosedPolygonalCurve}\).  We first make all vertex choices,
+then all collar choices, so every later width is constrained by the already
+fixed common geometry.
+
+The points \(p_\gamma=\gamma.target\), \(\gamma\in E\), are pairwise
+distinct.  Indeed, suppose \(p_\gamma=p_\delta\).  If
+\(\delta=\sigma(\gamma)\), then \(\delta.source=p_\gamma=p_\delta\), contrary
+to the nodup vertex list and distinct endpoints in
+\(\noderef{PolygonalArc}\).  The case \(\gamma=\sigma(\delta)\) is the same.
+In every remaining unequal case, the nonadjacent-disjoint field of
+\(\noderef{SimpleClosedPolygonalCurve}\) applies to \(\gamma,\delta\), while
+both \(p_\gamma\) and \(p_\delta\) belong to the corresponding carriers by
+the segment-union description in \(\noderef{PolygonalArc}\).  Their assumed
+equality would contradict disjointness.
+
+For each \(\gamma\), choose endpoint-isolating radii for \(\gamma\) by
+\(\noderef{PolygonalArcEndpointIsolationExists}\).  We shall only shrink
+these radii.  Every defining endpoint-isolation condition is preserved by
+such shrinking: positivity is retained by choosing a positive smaller
+number, the two length inequalities remain true, the smaller closed endpoint
+balls remain disjoint, and their carrier intersections remain subsets of the
+same initial and terminal segments.
+
+We next record the additional finite upper bounds needed at \(p_\gamma\).
+For any \(\delta\notin\{\gamma,\sigma(\gamma)\}\), the point \(p_\gamma\)
+does not lie on \(\delta.carrier\).  If \(\delta\) is nonadjacent to
+\(\gamma\), this follows immediately from the nonadjacent-disjoint field.  If
+\(\sigma(\delta)=\gamma\), then
+\(\delta.carrier\cap\gamma.carrier=\{\delta.target\}
+=\{\gamma.source\}\), whereas \(p_\gamma=\gamma.target\ne\gamma.source\).
+The carrier of a polygonal arc is compact by
+\(\noderef{PolygonalArcCarrierCompact}\).  Thus
+\(\noderef{PositiveSeparation}\), applied to \(\{p_\gamma\}\) and
+\(\delta.carrier\), gives a positive distance bound.  Apply the same lemma
+to each pair of distinct one-point sets \(\{p_\gamma\},\{p_\delta\}\).
+There are only finitely many such conditions.  Taking a positive number below
+all of them, below the terminal isolation radius of \(\gamma\), and below the
+source isolation radius of \(\sigma(\gamma)\), gives a preliminary radius
+\(R_\gamma>0\).  Choose it small enough that
+\[
+  R_\gamma+R_\delta<\operatorname{dist}(p_\gamma,p_\delta)
+  \quad(\gamma\ne\delta).
+\]
+The closed \(R_\gamma\)-disks are then pairwise disjoint by the triangle
+inequality, and their intersections with \(J\) involve only the two incident
+edge arcs.
+
+Fix \(\gamma\).  Let \(u_\gamma\) point from \(p_\gamma\) toward the preceding
+listed vertex of \(\gamma\), and let \(v_\gamma\) point from \(p_\gamma\)
+toward the second listed vertex of \(\sigma(\gamma)\).  Both vectors are
+nonzero by the positive adjacent-segment lengths in
+\(\noderef{PolygonalArc}\).  Moreover \(v_\gamma\) is not a positive scalar
+multiple of \(u_\gamma\).  Otherwise sufficiently short positive portions of
+the two incident straight segments would coincide in more than the common
+endpoint, contradicting
+\(\gamma.carrier\cap\sigma(\gamma).carrier=\{p_\gamma\}\).
+
+Apply \(\noderef{PolygonalArcInteriorTwoRaySectorChartTransport}\) in the
+disk \(B(p_\gamma,R_\gamma)\) to these two directions.  It gives two open,
+connected, disjoint angular sectors, disjoint from both radial germs and the
+center, whose union is exactly the disk after those germs and the center are
+deleted.  Endpoint isolation identifies the two radial germs inside the disk
+with the terminal part of \(\gamma\) and the initial part of
+\(\sigma(\gamma)\).  The exclusion of every other edge arc established above
+therefore converts the transported partition into
+\[
+ B(p_\gamma,R_\gamma)\setminus J
+   =V^0_\gamma\cup V^1_\gamma.
+\]
+Both sectors are nonempty: in the explicit transported coordinates, a small
+vector strictly between the two boundary rays belongs to one sector, and its
+negative lies strictly between them in the other sector.  Taking such vectors
+with norm tending to zero also places \(p_\gamma\) in the closure of both.
+
+We now label these sectors, rather than making an arbitrary label choice.
+The positive quarter-turn normal used by the oriented-tube construction in
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\) determines the
+left of each directed segment.  Label by \(V^L_\gamma\) the sector entered by
+the terminal positive half-tube of \(\gamma\), equivalently by the initial
+positive half-tube of \(\sigma(\gamma)\), and label the other sector
+\(V^R_\gamma\).  The equivalence follows directly in the transported
+two-ray chart: the terminal direction of \(\gamma\) points toward the center,
+whereas the initial direction of \(\sigma(\gamma)\) points away from it, and
+positive quarter-turn normals on these two consistently oriented boundary
+rays point into the same component.  The negative normals point into the
+other component.
+
+The endpoint-cone conclusion of
+\(\noderef{PlanarClockwiseSweptTwoRayEndpointConesInSector}\), applied once
+to each of the two complementary angular sweeps, supplies positive radii and
+positive apertures for narrow cones along both boundary rays.  Shrink
+\(R_\gamma\) below all four radii supplied at \(p_\gamma\), and restrict the
+two sectors to the smaller disk.  The explicit strict linear inequalities in
+that cited node show that these restrictions remain open, connected and
+nonempty, retain the exact punctured-disk partition, and retain the vertex in
+their closures.  Because the set \(E\) is finite, these shrinkings can again
+be made simultaneously while preserving pairwise closed-disk disjointness
+and all earlier isolation bounds.  Call the resulting radius \(r_\gamma\).
+
+Choose positive numbers \(k^1_\gamma\) and
+\(k^0_{\sigma(\gamma)}\) below the corresponding terminal and initial cone
+apertures.  Expanding the definitions in
+\(\noderef{PolygonalArcTerminalEndpointLeftCone}\) and
+\(\noderef{PolygonalArcInitialEndpointLeftCone}\) identifies those cones
+with the two positive-normal boundary cones of the transported chart.  Hence
+\[
+ PolygonalArcTerminalEndpointLeftCone
+   (\gamma,r_\gamma,k^1_\gamma)\subseteq V^L_\gamma,
+\]
+\[
+ PolygonalArcInitialEndpointLeftCone
+   (\sigma(\gamma),r_\gamma,k^0_{\sigma(\gamma)})
+   \subseteq V^L_\gamma.
+\]
+Reversing an arc negates its directed tangent and exchanges its left and
+right sides.  The definition in \(\noderef{PolygonalArcReverse}\), together
+with the same two endpoint-cone formulae, therefore gives
+\[
+ PolygonalArcInitialEndpointLeftCone
+   (\gamma^{rev},r_\gamma,k^1_\gamma)\subseteq V^R_\gamma
+\]
+and
+\[
+ PolygonalArcTerminalEndpointLeftCone
+   (\sigma(\gamma)^{rev},r_\gamma,k^0_{\sigma(\gamma)})
+   \subseteq V^R_\gamma.
+\]
+This completes the simultaneous vertex-sector layer.
+
+We next choose the collars.  For a fixed \(\gamma\), remove the two smaller
+open endpoint disks from \(\gamma.carrier\).  The remaining middle core is a
+compact set: it is a closed subset of the compact carrier from
+\(\noderef{PolygonalArcCarrierCompact}\).  It is disjoint from every other
+edge-arc carrier.  For nonadjacent arcs this is immediate; for the predecessor
+and successor it follows from the singleton adjacent-intersection statements,
+because the only common endpoint has been removed.  Applying
+\(\noderef{PositiveSeparation}\) to every nonempty middle-core/other-carrier
+pair gives finitely many positive separation margins.  Choose
+\(\eta_\gamma>0\) below these margins, below both endpoint radii, and below
+half the distance from each truncated middle piece to the boundary of its
+endpoint disk.  Empty middle cores contribute no constraint.  All these
+choices are finite, so they can be made simultaneously for every \(\gamma\).
+
+Apply \(\noderef{PolygonalArcCollarControlRadiiExistsBelow}\) to \(\gamma\)
+at scale \(\eta_\gamma\), with endpoint radii
+\(r_{\sigma^{-1}(\gamma)}\) and \(r_\gamma\).  It produces control radii with
+the required endpoint inequalities and with every nonendpoint control ball
+disjoint from the corresponding endpoint ball.  Then apply
+\(\noderef{PolygonalArcCollarMiddleSegmentDataExists}\) and
+\(\noderef{PolygonalArcCollarMiddleForbiddenMarginsExists}\) to obtain the
+middle cores and their positive forbidden margins.
+
+Use
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\) with
+the two fixed endpoint radii and the apertures \(k^0_\gamma,k^1_\gamma\).
+It gives positively quarter-turned separated tubes whose initial and terminal
+cone bounds are smaller than those apertures.  Its endpoint-ball clauses keep
+every nonfirst tube away from the source disk and every nonlast tube away from
+the target disk.  The companion endpoint calculation
+\(\noderef{PolygonalArcEndpointLeftHalfTubeSubsetLeftCones}\) puts the first
+and last positive half-tubes, inside the endpoint disks, in the corresponding
+left endpoint cones, and puts the negative half-tubes in the reverse-
+orientation endpoint cones.
+
+With these fixed inputs, apply
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\).
+It supplies vertex-local pieces and local-side data.  Its four endpoint
+conclusions put the source and target left pieces in the initial and terminal
+left cones, and the source and target right pieces in the corresponding
+reverse-orientation cones.  Combining these inclusions with the already fixed
+sector cone inclusions puts the two adjacent left endpoint pieces in
+\(V^L_\gamma\) and the two adjacent right endpoint pieces in
+\(V^R_\gamma\).
+
+Finally apply \(\noderef{PolygonalArcSideStripAssembly}\).  Denote the
+result by \(S_\gamma\).  Its exact union formula says that every local left
+piece lies in \(S_\gamma.leftStrip\), every local right piece lies in
+\(S_\gamma.rightStrip\), and every collar point is within
+\(\eta_\gamma\) of \(\gamma.carrier\).
+
+We verify whole-curve avoidance, which is why the construction was made
+simultaneously.  Let \(z\in S_\gamma.collar\) and let
+\(\delta\ne\gamma\).  Use the exact collar union from
+\(\noderef{PolygonalArcSideStripAssembly}\).  If \(z\) belongs to a source or
+target vertex piece, then after removing the centerline it lies in one of the
+four endpoint side pieces by the partition field of
+\(\noderef{PolygonalArcCollarLocalSideData}\); the cone inclusions put it in
+one of the two vertex sectors, which is disjoint from all of \(J\).  A
+centerline point is in \(\gamma.relativeInterior\), which is disjoint from
+every other edge arc by the adjacent-singleton and nonadjacent-disjoint
+clauses.  The same argument handles the portions of the first and last tubes
+inside endpoint disks, using
+\(\noderef{PolygonalArcEndpointLeftHalfTubeSubsetLeftCones}\).  Every
+remaining tube or internal vertex piece lies over the compact middle core and
+within the preselected \(\eta_\gamma\)-margin; it is therefore disjoint from
+\(\delta.carrier\) by the choice of \(\eta_\gamma\).  Thus
+\[
+  S_\gamma.collar\cap\delta.carrier=\varnothing.
+\]
+Since \(\noderef{PolygonalSideStrips}\) already makes the left and right
+strips subsets of the collar and disjoint from \(\gamma.carrier\), the carrier
+union formula in \(\noderef{SimpleClosedPolygonalCurve}\) now gives
+\[
+ S_\gamma.leftStrip\cup S_\gamma.rightStrip\subseteq J^c.
+\]
+
+It remains to record the four nonempty overlaps.  The incoming left and right
+attachments at the last listed segment of \(\gamma\) are nonempty by
+\(\noderef{PolygonalArcCollarVertexLocalPieceData}\), and they are contained
+in the target left and right local pieces.  Those pieces are contained both
+in \(S_\gamma\)'s corresponding strip and, by the cone inclusions, in
+\(V^L_\gamma\) or \(V^R_\gamma\).  Hence the terminal two sector--strip
+intersections are nonempty.  The outgoing attachments at the first listed
+segment of \(\sigma(\gamma)\) give, by the identical argument, nonempty
+intersections of both sectors with the successor's corresponding strips.
+
+Take \(K\) from \(\noderef{SimpleClosedCurveAsFinitePolygonalSet}\).  The
+chosen \(K\), shared radii, sectors, apertures, collar scales, control data,
+tubes, local pieces, side strips, avoidance facts, and four overlap witnesses
+fill every field of \(\noderef{JordanCurveSimultaneousCollarData}\), proving
+the required nonemptiness.
+\end{proof}

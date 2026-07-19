@@ -214,9 +214,11 @@
 | InducedSubdrawingBridge | lemma | proof | closed | - | Induced vertex subdrawings | OrdinaryPolygonalDrawing |
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
 | JordanComponentFrontiers | lemma | proof | closed | - | - | ComplementComponent, JordanLocalSideData, SimpleClosedPolygonalCurveComplementOpen |
+| JordanCurveSimultaneousCollarData | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarLocalSideData, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcTerminalEndpointLeftCone, PolygonalSideStrips, SimpleClosedPolygonalCurve |
+| JordanCurveSimultaneousCollarDataExists | helper | proof | open | - | - | JordanCurveSimultaneousCollarData, PlanarClockwiseSweptTwoRayEndpointConesInSector, PolygonalArcCarrierCompact, PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow, PolygonalArcCollarControlRadiiExistsBelow, PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcEndpointIsolationExists, PolygonalArcEndpointLeftHalfTubeSubsetLeftCones, PolygonalArcInteriorTwoRaySectorChartTransport, PolygonalArcSideStripAssembly, PositiveSeparation, SimpleClosedCurveAsFinitePolygonalSet |
 | JordanExteriorLocalSideUnbounded | lemma | proof | closed | - | - | JordanLocalSideData |
 | JordanGenericRayReachesLocalSide | lemma | proof | closed | - | - | EuclideanPlaneClosedBallExteriorConnected, FinitePointLineAvoidance, FinitePolygonalSet, FiniteStraightLineComplexCarrierCompact, JordanExteriorLocalSideUnbounded, JordanLocalSideData, PolygonalArc, PolygonalSideStrips, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
-| JordanLocalSideConstruction | lemma | proof | open | - | - | FinitePolygonalSet, JordanLocalSideData, PolygonalArc, PolygonalSideStrips, PositiveSeparation, SimpleClosedPolygonalCurve |
+| JordanLocalSideConstruction | lemma | proof | open | - | - | FinitePolygonalSet, JordanCurveSimultaneousCollarDataExists, JordanLocalSideData, PolygonalArc, PolygonalSideStrips, PositiveSeparation, SimpleClosedPolygonalCurve |
 | JordanLocalSideData | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | JordanLocalSideDistinctComponents | lemma | proof | closed | - | - | ClosedPolygonalPathEvenIntersections, ComplementComponent, ConnectedSubsetContainedInUniqueComplementComponent, FinitePolygonalPerturbation, FinitePolygonalSet, JordanLocalSideData, OpenConnectedComponentPolygonallyConnected, PolygonalArc, PolygonalPath, PolygonalPathInGeneralPosition, PolygonalPathIntersectionMultiplicity, PolygonalSideStrips, PolygonallyPathConnected, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
 | JordanRayComponentClassification | lemma | proof | closed | - | - | ComplementComponent, JordanExteriorLocalSideUnbounded, JordanGenericRayReachesLocalSide, JordanLocalSideData, JordanLocalSideDistinctComponents, JordanUnboundedComplementComponentUnique |
@@ -617,4 +619,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 613 nodes | **Closed:** 610 | **Open:** 3
+**Total:** 615 nodes | **Closed:** 611 | **Open:** 4

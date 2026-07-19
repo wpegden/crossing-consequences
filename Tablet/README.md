@@ -216,6 +216,8 @@
 | InducedSubdrawingBridge | proof | Induced vertex subdrawings | closed |
 | IsAffineLine | definition | - | closed |
 | JordanComponentFrontiers | proof | - | closed |
+| JordanCurveSimultaneousCollarData | definition | - | closed |
+| JordanCurveSimultaneousCollarDataExists | proof | - | open |
 | JordanExteriorLocalSideUnbounded | proof | - | closed |
 | JordanGenericRayReachesLocalSide | proof | - | closed |
 | JordanLocalSideConstruction | proof | - | open |
@@ -618,4 +620,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 610/613 closed
+**Summary:** 611/615 closed

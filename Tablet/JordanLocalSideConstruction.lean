@@ -4,6 +4,7 @@ import Tablet.PolygonalArc
 import Tablet.PolygonalSideStrips
 import Tablet.FinitePolygonalSet
 import Tablet.PositiveSeparation
+import Tablet.JordanCurveSimultaneousCollarDataExists
 
 open Classical
 noncomputable section

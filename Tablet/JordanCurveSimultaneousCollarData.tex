@@ -1,0 +1,74 @@
+\begin{definition}
+For a simple closed polygonal curve (J), simultaneous collar data consists
+of the following finite quantitative construction.
+
+First, it contains a finite polygonal presentation (K) whose carrier is
+exactly (J).  For every oriented edge arc (gamma) it assigns a positive
+radius (r_\gamma) to the common vertex
+(\gamma.target=\sigma(\gamma).source).  The closed disks
+(\overline B(\gamma.target,r_\gamma)) are pairwise disjoint.  For each
+(gamma), the pair
+((r_{\sigma^{-1}(\gamma)},r_\gamma)) is endpoint-isolating for (gamma),
+and
+\[
+ B(\gamma.target,r_\gamma)\cap J
+ =B(\gamma.target,r_\gamma)\cap
+   (\gamma.carrier\cup\sigma(\gamma).carrier).
+\]
+
+The data assigns two sets (V^L_\gamma,V^R_\gamma) to this vertex.  They are
+nonempty open connected subsets of (B(\gamma.target,r_\gamma)\setminus J),
+they are disjoint, and they give the exact partition
+\[
+ B(\gamma.target,r_\gamma)\setminus J
+   =V^L_\gamma\cup V^R_\gamma.
+\]
+The common vertex belongs to the closure of each sector.
+
+For every edge arc (gamma), the data includes positive source and target
+apertures (k^0_\gamma,k^1_\gamma).  The terminal left cone of (gamma)
+with parameters ((r_\gamma,k^1_\gamma)), and the initial left cone of
+(sigma(\gamma)) with parameters
+((r_\gamma,k^0_{\sigma(\gamma)})), are contained in (V^L_\gamma).  The
+terminal right cone is represented by the initial left cone of the reversed
+(gamma), and the successor's initial right cone by the terminal left cone
+of the reversed (sigma(\gamma)); with the same respective radius and
+aperture parameters, these two reverse-orientation cones are contained in
+(V^R_\gamma).
+
+For every (gamma), the data next contains a positive collar scale
+(eta_\gamma), smaller than both endpoint radii, and the complete collar
+construction at this scale: control radii, middle segments, forbidden
+margins, compatible positively oriented tubes, vertex-local pieces, and
+local-side data.  The source and target control radii are smaller than
+(r_{\sigma^{-1}(\gamma)}) and (r_\gamma), respectively.  Every
+non-source control ball is disjoint from the source endpoint ball, and every
+non-target control ball is disjoint from the target endpoint ball.  The
+initial and terminal cone bounds of the compatible tubes are smaller than
+(k^0_\gamma) and (k^1_\gamma).
+
+The source and target left local side pieces lie in the corresponding
+initial and terminal left cones.  The source and target right local side
+pieces lie in the corresponding terminal and initial left cones of the
+reversed arc.  The data also includes an assembled
+(PolygonalSideStrips) object (S_\gamma).  Every local left piece is
+contained in (S_\gamma.leftStrip), every local right piece is contained in
+(S_\gamma.rightStrip), and every point of (S_\gamma.collar) is within
+distance (<\eta_\gamma) of (gamma.carrier).  If (delta\ne\gamma),
+then (S_\gamma.collar) is disjoint from (delta.carrier); consequently
+both side strips are contained in the complement of the whole curve (J).
+
+Finally, the four overlaps needed for cyclic connectivity are explicitly
+nonempty:
+\[
+ V^L_\gamma\cap S_\gamma.leftStrip,\qquad
+ V^L_\gamma\cap S_{\sigma(\gamma)}.leftStrip,
+\]
+\[
+ V^R_\gamma\cap S_\gamma.rightStrip,\qquad
+ V^R_\gamma\cap S_{\sigma(\gamma)}.rightStrip.
+\]
+Thus this datum retains the common quantitative vertex geometry and the
+actual attachment facts which are forgotten after the global left and right
+local sides are assembled.
+\end{definition}

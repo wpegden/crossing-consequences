@@ -1,0 +1,24 @@
+import Tablet.JordanCurveSimultaneousCollarData
+import Tablet.SimpleClosedCurveAsFinitePolygonalSet
+import Tablet.PlanarClockwiseSweptTwoRayEndpointConesInSector
+import Tablet.PolygonalArcCarrierCompact
+import Tablet.PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow
+import Tablet.PolygonalArcCollarControlRadiiExistsBelow
+import Tablet.PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones
+import Tablet.PolygonalArcCollarMiddleForbiddenMarginsExists
+import Tablet.PolygonalArcCollarMiddleSegmentDataExists
+import Tablet.PolygonalArcEndpointIsolationExists
+import Tablet.PolygonalArcEndpointLeftHalfTubeSubsetLeftCones
+import Tablet.PolygonalArcInteriorTwoRaySectorChartTransport
+import Tablet.PolygonalArcSideStripAssembly
+import Tablet.PositiveSeparation
+
+open Classical
+noncomputable section
+
+-- [TABLET NODE: JordanCurveSimultaneousCollarDataExists]
+lemma JordanCurveSimultaneousCollarDataExists
+    (J : SimpleClosedPolygonalCurve) :
+    Nonempty (JordanCurveSimultaneousCollarData J) := by
+-- BODY
+  sorry
