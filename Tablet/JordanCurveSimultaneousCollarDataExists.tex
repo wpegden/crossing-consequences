@@ -143,19 +143,48 @@ and
 \]
 This completes the simultaneous vertex-sector layer.
 
-We next choose the collars.  For a fixed \(\gamma\), remove the two smaller
-open endpoint disks from \(\gamma.carrier\).  The remaining middle core is a
-compact set: it is a closed subset of the compact carrier from
+We next choose the collars.  Fix \(\gamma\), and abbreviate its full source
+and target vertex radii by
+\[
+  r_s=r_{\sigma^{-1}(\gamma)},\qquad r_t=r_\gamma.
+\]
+Define the buffered middle core
+\[
+ Q_\gamma=\gamma.carrier\setminus
+   \bigl(B(\gamma.source,r_s/2)\cup B(\gamma.target,r_t/2)\bigr).
+\]
+This set is compact: the complement of the displayed union of open balls is
+closed, so \(Q_\gamma\) is a closed subset of the compact carrier supplied by
 \(\noderef{PolygonalArcCarrierCompact}\).  It is disjoint from every other
-edge-arc carrier.  For nonadjacent arcs this is immediate; for the predecessor
-and successor it follows from the singleton adjacent-intersection statements,
-because the only common endpoint has been removed.  Applying
-\(\noderef{PositiveSeparation}\) to every nonempty middle-core/other-carrier
-pair gives finitely many positive separation margins.  Choose
-\(\eta_\gamma>0\) below these margins, below both endpoint radii, and below
-half the distance from each truncated middle piece to the boundary of its
-endpoint disk.  Empty middle cores contribute no constraint.  All these
-choices are finite, so they can be made simultaneously for every \(\gamma\).
+edge-arc carrier.  Indeed, a nonadjacent carrier is already disjoint from
+\(\gamma.carrier\).  The predecessor meets \(\gamma.carrier\) only at
+\(\gamma.source\), which lies in \(B(\gamma.source,r_s/2)\), and the
+successor meets it only at \(\gamma.target\), which lies in
+\(B(\gamma.target,r_t/2)\), by the adjacent-intersection clauses of
+\(\noderef{SimpleClosedPolygonalCurve}\).  Thus both shared endpoints have
+been removed from \(Q_\gamma\).
+
+For every \(\delta\ne\gamma\) for which \(Q_\gamma\) is nonempty, apply
+\(\noderef{PositiveSeparation}\) to the disjoint nonempty compact sets
+\(Q_\gamma\) and \(\delta.carrier\).  The latter is nonempty because it
+contains \(\delta.source\), by the carrier description in
+\(\noderef{PolygonalArc}\), and is compact by
+\(\noderef{PolygonalArcCarrierCompact}\).  This gives a number
+\(d_{\gamma,\delta}>0\) such that
+\[
+ d_{\gamma,\delta}\le \operatorname{dist}(p,z)
+ \quad\text{for all }p\in Q_\gamma, z\in\delta.carrier.
+\]
+There are only finitely many other edge arcs.  Choose \(\eta_\gamma>0\) so
+that
+\[
+ \eta_\gamma<r_s/2,\qquad \eta_\gamma<r_t/2,
+ \qquad \eta_\gamma<d_{\gamma,\delta}
+\]
+for every separation margin just obtained.  If \(Q_\gamma\) is empty, only
+the first two inequalities are imposed.  Finiteness of the edge set permits
+these choices simultaneously for all \(\gamma\).  No separation from an
+endpoint-disk boundary is asserted or needed.
 
 Apply \(\noderef{PolygonalArcCollarControlRadiiExistsBelow}\) to \(\gamma\)
 at scale \(\eta_\gamma\), with endpoint radii
@@ -196,20 +225,72 @@ piece lies in \(S_\gamma.leftStrip\), every local right piece lies in
 
 We verify whole-curve avoidance, which is why the construction was made
 simultaneously.  Let \(z\in S_\gamma.collar\) and let
-\(\delta\ne\gamma\).  Use the exact collar union from
-\(\noderef{PolygonalArcSideStripAssembly}\).  If \(z\) belongs to a source or
-target vertex piece, then after removing the centerline it lies in one of the
-four endpoint side pieces by the partition field of
-\(\noderef{PolygonalArcCollarLocalSideData}\); the cone inclusions put it in
-one of the two vertex sectors, which is disjoint from all of \(J\).  A
-centerline point is in \(\gamma.relativeInterior\), which is disjoint from
-every other edge arc by the adjacent-singleton and nonadjacent-disjoint
-clauses.  The same argument handles the portions of the first and last tubes
-inside endpoint disks, using
-\(\noderef{PolygonalArcEndpointLeftHalfTubeSubsetLeftCones}\).  Every
-remaining tube or internal vertex piece lies over the compact middle core and
-within the preselected \(\eta_\gamma\)-margin; it is therefore disjoint from
-\(\delta.carrier\) by the choice of \(\eta_\gamma\).  Thus
+\(\delta\ne\gamma\).  Continue to write
+\(r_s=r_{\sigma^{-1}(\gamma)}\) and \(r_t=r_\gamma\).
+
+First suppose that \(z\) lies in one of the two full-radius endpoint balls
+\(B(\gamma.source,r_s)\) or \(B(\gamma.target,r_t)\).  The exact collar union
+from \(\noderef{PolygonalArcSideStripAssembly}\), together with the
+endpoint-ball disjointness clauses of
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow}\) and
+\(\noderef{PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones}\),
+reduces the source-ball case to the source vertex piece and first tube, and
+the target-ball case to the target vertex piece and last tube.  If
+\(z\in\gamma.relativeInterior\), then \(z\) is not a shared endpoint, so the
+adjacent-singleton and nonadjacent-disjoint clauses of
+\(\noderef{SimpleClosedPolygonalCurve}\) show that
+\(z\notin\delta.carrier\).
+
+Suppose instead that \(z\notin\gamma.relativeInterior\).  For a vertex-piece
+point, the partition field of
+\(\noderef{PolygonalArcCollarLocalSideData}\) puts \(z\) in its left or
+right endpoint side piece.  For a first- or last-tube point, the explicit
+product-rectangle description inherited by
+\(\noderef{PolygonalArcCollarCompatibleOrientedTubeData}\) says that its
+normal coordinate lies between the negative and positive half-widths.  A
+zero normal coordinate would be a point of the open centerline segment and
+hence of \(\gamma.relativeInterior\), by \(\noderef{PolygonalArc}\).
+Therefore the normal coordinate is nonzero and \(z\) lies in the positive or
+negative half-tube.  Now
+\(\noderef{PolygonalArcEndpointLeftHalfTubeSubsetLeftCones}\) puts that
+half-tube point in the corresponding left or reverse-orientation left
+endpoint cone.  The cone inclusions already proved above put every source
+endpoint case in
+\(V^L_{\sigma^{-1}(\gamma)}\) or
+\(V^R_{\sigma^{-1}(\gamma)}\), and every target endpoint case in
+\(V^L_\gamma\) or \(V^R_\gamma\).  Each of these sectors is contained in its
+vertex disk minus the whole curve \(J\), so again
+\(z\notin\delta.carrier\).
+
+It remains to suppose that \(z\) is outside both full-radius endpoint balls.
+The last conclusion of \(\noderef{PolygonalArcSideStripAssembly}\) supplies
+\(p\in\gamma.carrier\) with
+\[
+  \operatorname{dist}(z,p)<\eta_\gamma.
+\]
+Because \(z\notin B(\gamma.source,r_s)\), the reverse triangle inequality
+and \(\eta_\gamma<r_s/2\) give
+\[
+ \operatorname{dist}(\gamma.source,p)
+ \ge \operatorname{dist}(\gamma.source,z)-\operatorname{dist}(z,p)
+ > r_s-r_s/2=r_s/2.
+\]
+Likewise, using \(z\notin B(\gamma.target,r_t)\) and
+\(\eta_\gamma<r_t/2\),
+\[
+ \operatorname{dist}(\gamma.target,p)
+ \ge \operatorname{dist}(\gamma.target,z)-\operatorname{dist}(z,p)
+ > r_t-r_t/2=r_t/2.
+\]
+Consequently \(p\in Q_\gamma\); in particular, this remaining case cannot
+occur when \(Q_\gamma\) is empty.  If \(z\) also lay in
+\(\delta.carrier\), then the chosen separation margin would give
+\[
+ d_{\gamma,\delta}\le\operatorname{dist}(p,z)
+ <\eta_\gamma<d_{\gamma,\delta},
+\]
+a contradiction.  Hence \(z\notin\delta.carrier\) in this case as well.
+Thus
 \[
   S_\gamma.collar\cap\delta.carrier=\varnothing.
 \]
