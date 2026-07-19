@@ -188,7 +188,7 @@ lemma PlanarRot90ClockwiseWedgeRayPartition {ι : Type*} [Fintype ι] [Nonempty 
   have hnot_posray (i : ι) (hnext : clockwiseNext i ≠ i) :
       sCoeff i ≠ 0 ∨ cCoeff i < 0 := by
     by_contra hbad
-    push_neg at hbad
+    push Not at hbad
     rcases hbad with ⟨hs_zero, hc_nonneg⟩
     have hother_eq := hdecomp_coeff i
     have hc_ne : cCoeff i ≠ 0 := by
