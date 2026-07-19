@@ -1683,7 +1683,7 @@ lemma OrdinaryAdjacentEdgesFavorableTailFreeTerminalRefinement
           (contacts BetaCut.prefixArc).card ≤
             (contacts AlphaAtBeta.prefixArc).card := by
         by_contra hnot
-        push_neg at hFavorableAlpha hnot
+        push Not at hFavorableAlpha hnot
         omega
       refine ⟨beta, alpha, Or.inr ⟨rfl, rfl⟩, orient beta, orient alpha,
         orient_carrier beta, orient_relative beta, orient_source beta huBeta,
