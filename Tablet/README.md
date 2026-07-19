@@ -457,7 +457,7 @@
 | PolygonalArcVertexMemCarrier | proof | Vertices lie in the carrier of a polygonal arc | closed |
 | PolygonalArcVertexNonincidentSegmentSeparation | proof | - | closed |
 | PolygonalArcVertexPointCutDataExists | proof | Cutting a polygonal arc at an interior listed vertex | closed |
-| PolygonalJordanSeparation | proof | - | open |
+| PolygonalJordanSeparation | proof | - | closed |
 | PolygonalPath | definition | - | closed |
 | PolygonalPathCarrierConnected | proof | - | closed |
 | PolygonalPathConcat | proof | Concatenating safe polygonal paths | closed |
@@ -620,4 +620,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 613/615 closed
+**Summary:** 614/615 closed

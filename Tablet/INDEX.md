@@ -455,7 +455,7 @@
 | PolygonalArcVertexMemCarrier | lemma | proof | closed | - | Vertices lie in the carrier of a polygonal arc | PolygonalArc |
 | PolygonalArcVertexNonincidentSegmentSeparation | helper | proof | closed | - | - | PolygonalArcVertexAvoidsNonincidentSegment, PositiveSeparation |
 | PolygonalArcVertexPointCutDataExists | helper | proof | closed | - | Cutting a polygonal arc at an interior listed vertex | PolygonalArcContiguousVertexSubarc, PolygonalArcPointCutData |
-| PolygonalJordanSeparation | lemma | proof | open | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
+| PolygonalJordanSeparation | lemma | proof | closed | - | - | ComplementComponent, CurveLocalSideSeparation, JordanComponentFrontiers, JordanLocalSideConstruction, JordanLocalSideData, JordanRayComponentClassification, OpenConnectedComponentPolygonallyConnected, PolygonallyPathConnected, SimpleClosedPolygonalCurve, SimpleClosedPolygonalCurveComplementOpen |
 | PolygonalPath | definition | definition | closed | - | - | Preamble |
 | PolygonalPathCarrierConnected | helper | proof | closed | - | - | PolygonalPath |
 | PolygonalPathConcat | lemma | proof | closed | - | Concatenating safe polygonal paths | PolygonalPath |
@@ -619,4 +619,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 615 nodes | **Closed:** 613 | **Open:** 2
+**Total:** 615 nodes | **Closed:** 614 | **Open:** 1
