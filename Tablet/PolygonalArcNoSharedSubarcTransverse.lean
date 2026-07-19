@@ -69,7 +69,7 @@ lemma PolygonalArcNoSharedSubarcTransverse
   · exact ⟨qRays.firstIndex, rRays.secondIndex,
       qRays.firstIndex_valid, rRays.secondIndex_valid,
       hpQseg, hpRsecond, hsecond⟩
-  push_neg at hfirst hsecond
+  push Not at hfirst hsecond
   rcases hfirst with ⟨c1, hc1⟩
   rcases hsecond with ⟨c2, hc2⟩
   have hqdir :
