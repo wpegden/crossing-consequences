@@ -1,0 +1,33 @@
+\begin{helper}
+For every \(R\geq 0\), the exterior
+\(\mathbb R^2\setminus \overline B(0,R)\) of the closed disk of radius
+\(R\) is connected.
+\end{helper}
+\begin{proof}
+Put \(r=R+1\), and let \(S_r\) be the circle of radius \(r\) centered at
+the origin.  The circle \(S_r\) is nonempty and path connected.  Indeed,
+the unit circle is the continuous image of the real interval
+\([0,2\pi]\) under \(t\mapsto(\cos t,\sin t)\), with its two endpoints
+identified, and multiplication by the positive scalar \(r\) carries it
+onto \(S_r\).
+
+Let \(x\) lie outside \(\overline B(0,R)\), so \(\lVert x\rVert>R\) and
+in particular \(x\neq0\).  Define
+\(\widehat x=(r/\lVert x\rVert)x\).  Then
+\(\lVert\widehat x\rVert=r\), so \(\widehat x\in S_r\).  For
+\(0\leq t\leq1\), the point at parameter \(t\) on the straight segment
+from \(x\) to \(\widehat x\) is
+\[
+ ((1-t)+t r/\lVert x\rVert)x.
+\]
+The scalar displayed here is positive, and consequently the norm of this
+point is
+\((1-t)\lVert x\rVert+tr>R\).  Thus the entire radial segment from \(x\)
+to \(\widehat x\) stays outside the closed disk.
+
+Given two exterior points \(x,y\), concatenate the radial segment from
+\(x\) to \(\widehat x\), a path in \(S_r\) from \(\widehat x\) to
+\(\widehat y\), and the reverse of the radial segment from \(y\) to
+\(\widehat y\).  This is a path in the exterior from \(x\) to \(y\).
+The exterior is therefore path connected, and hence connected.
+\end{proof}

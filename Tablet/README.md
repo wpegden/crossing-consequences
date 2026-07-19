@@ -137,6 +137,7 @@
 | EndpointUnitDiskTriplePointInChosenDisk | proof | Triple chord points lie in their selected disk | closed |
 | EndpointUnitDiskWireConstruction | proof | Endpoint-fixed polygonal filling of the unit disk | closed |
 | EndpointUnitMultiplePointDisks | proof | Isolating the multiple chord-intersection points | closed |
+| EuclideanPlaneClosedBallExteriorConnected | proof | - | closed |
 | EveryFaceIncidentDart | proof | - | closed |
 | FaceDegreeLowerBound | proof | - | closed |
 | FinalVertexPolygonalScreening | proof | Final moving-vertex screening | closed |
@@ -151,6 +152,7 @@
 | FinitePointLineAvoidance | proof | Finite point-line avoidance in an open set | closed |
 | FinitePolygonalPerturbation | proof | - | closed |
 | FinitePolygonalSet | definition | - | closed |
+| FinitePolygonalSetCarrierBounded | proof | - | closed |
 | FinitePolygonalSetCarrierEqSimpleClosedCurvePointsTwo | proof | - | closed |
 | FinitePolygonalSetComplementComponents | proof | - | closed |
 | FinitePolygonalSetCyclicActualArcPieceOrderFacts | proof | - | closed |
@@ -221,7 +223,7 @@
 | JordanLocalSideData | definition | - | closed |
 | JordanLocalSideDistinctComponents | proof | - | open |
 | JordanRayComponentClassification | proof | - | open |
-| JordanUnboundedComplementComponentUnique | proof | - | open |
+| JordanUnboundedComplementComponentUnique | proof | - | closed |
 | LineIncidences | definition | - | closed |
 | LinearCrossingInequality | proof | - | closed |
 | LocalSubdivisionWindowControl | proof | - | closed |
@@ -617,4 +619,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 605/612 closed
+**Summary:** 608/614 closed
