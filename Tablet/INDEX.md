@@ -215,7 +215,7 @@
 | IsAffineLine | definition | definition | closed | - | - | Preamble |
 | JordanComponentFrontiers | lemma | proof | closed | - | - | ComplementComponent, JordanLocalSideData, SimpleClosedPolygonalCurveComplementOpen |
 | JordanCurveSimultaneousCollarData | definition | definition | closed | - | - | FinitePolygonalSet, PolygonalArcCollarCompatibleOrientedTubeData, PolygonalArcCollarLocalSideData, PolygonalArcEndpointIsolation, PolygonalArcInitialEndpointLeftCone, PolygonalArcReverse, PolygonalArcTerminalEndpointLeftCone, PolygonalSideStrips, SimpleClosedPolygonalCurve |
-| JordanCurveSimultaneousCollarDataExists | helper | proof | open | - | - | JordanCurveSimultaneousCollarData, PlanarClockwiseSweptTwoRayEndpointConesInSector, PolygonalArcCarrierCompact, PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow, PolygonalArcCollarControlRadiiExistsBelow, PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcEndpointIsolationExists, PolygonalArcEndpointLeftHalfTubeSubsetLeftCones, PolygonalArcInteriorTwoRaySectorChartTransport, PolygonalArcSideStripAssembly, PositiveSeparation, SimpleClosedCurveAsFinitePolygonalSet |
+| JordanCurveSimultaneousCollarDataExists | helper | proof | closed | - | - | JordanCurveSimultaneousCollarData, PlanarClockwiseSweptTwoRayEndpointConesInSector, PolygonalArcCarrierCompact, PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow, PolygonalArcCollarControlRadiiExistsBelow, PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones, PolygonalArcCollarMiddleForbiddenMarginsExists, PolygonalArcCollarMiddleSegmentDataExists, PolygonalArcEndpointIsolationExists, PolygonalArcEndpointLeftHalfTubeSubsetLeftCones, PolygonalArcInteriorTwoRaySectorChartTransport, PolygonalArcSideStripAssembly, PositiveSeparation, SimpleClosedCurveAsFinitePolygonalSet |
 | JordanExteriorLocalSideUnbounded | lemma | proof | closed | - | - | JordanLocalSideData |
 | JordanGenericRayReachesLocalSide | lemma | proof | closed | - | - | EuclideanPlaneClosedBallExteriorConnected, FinitePointLineAvoidance, FinitePolygonalSet, FiniteStraightLineComplexCarrierCompact, JordanExteriorLocalSideUnbounded, JordanLocalSideData, PolygonalArc, PolygonalSideStrips, SimpleClosedCurveAsFinitePolygonalSet, SimpleClosedPolygonalCurve |
 | JordanLocalSideConstruction | lemma | proof | open | - | - | FinitePolygonalSet, JordanCurveSimultaneousCollarDataExists, JordanLocalSideData, PolygonalArc, PolygonalSideStrips, PositiveSeparation, SimpleClosedPolygonalCurve |
@@ -619,4 +619,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 615 nodes | **Closed:** 611 | **Open:** 4
+**Total:** 615 nodes | **Closed:** 612 | **Open:** 3

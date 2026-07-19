@@ -217,7 +217,7 @@
 | IsAffineLine | definition | - | closed |
 | JordanComponentFrontiers | proof | - | closed |
 | JordanCurveSimultaneousCollarData | definition | - | closed |
-| JordanCurveSimultaneousCollarDataExists | proof | - | open |
+| JordanCurveSimultaneousCollarDataExists | proof | - | closed |
 | JordanExteriorLocalSideUnbounded | proof | - | closed |
 | JordanGenericRayReachesLocalSide | proof | - | closed |
 | JordanLocalSideConstruction | proof | - | open |
@@ -620,4 +620,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 611/615 closed
+**Summary:** 612/615 closed

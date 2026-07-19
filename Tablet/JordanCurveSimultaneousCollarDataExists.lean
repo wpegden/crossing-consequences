@@ -1385,6 +1385,609 @@ lemma JordanCurveSimultaneousCollarDataExists
   let targetAperture : Edge → ℝ := vertexAperture
   let sourceAperture : Edge → ℝ := fun gamma =>
     vertexAperture (J.successor.symm gamma)
+  have sourceAperture_pos (gamma : Edge) : 0 < sourceAperture gamma := by
+    exact hAperturePos (J.successor.symm gamma)
+  have targetAperture_pos (gamma : Edge) : 0 < targetAperture gamma := by
+    exact hAperturePos gamma
+  let bufferedCore : Edge → Set (EuclideanSpace ℝ (Fin 2)) := fun gamma =>
+    gamma.1.carrier \
+      (Metric.ball gamma.1.source
+          (vertexRadius (J.successor.symm gamma) / 2) ∪
+        Metric.ball gamma.1.target (vertexRadius gamma / 2))
+  have bufferedCore_compact (gamma : Edge) : IsCompact (bufferedCore gamma) := by
+    dsimp [bufferedCore]
+    exact (PolygonalArcCarrierCompact gamma.1).diff
+      (Metric.isOpen_ball.union Metric.isOpen_ball)
+  have bufferedCore_disjoint_other (gamma delta : Edge) (hne : delta ≠ gamma) :
+      Disjoint (bufferedCore gamma) delta.1.carrier := by
+    rw [Set.disjoint_left]
+    intro x hxcore hxdelta
+    have hxgamma : x ∈ gamma.1.carrier := hxcore.1
+    by_cases hsucc : delta = J.successor gamma
+    · have hxinter : x ∈ gamma.1.carrier ∩ (J.successor gamma).1.carrier := by
+        exact ⟨hxgamma, by simpa [hsucc] using hxdelta⟩
+      rw [J.adjacent_intersection gamma] at hxinter
+      have hxtarget : x = gamma.1.target := by simpa using hxinter
+      apply hxcore.2
+      right
+      rw [hxtarget, Metric.mem_ball]
+      simpa [vertexRadius] using half_pos vertexR_pos
+    · by_cases hpred : J.successor delta = gamma
+      · have hxinter : x ∈ delta.1.carrier ∩ (J.successor delta).1.carrier := by
+          exact ⟨hxdelta, by simpa [hpred] using hxgamma⟩
+        rw [J.adjacent_intersection delta] at hxinter
+        have hxdeltaTarget : x = delta.1.target := by simpa using hxinter
+        have hxsource : x = gamma.1.source := by
+          calc
+            x = delta.1.target := hxdeltaTarget
+            _ = (J.successor delta).1.source := J.adjacent_endpoint delta
+            _ = gamma.1.source := by rw [hpred]
+        apply hxcore.2
+        left
+        rw [hxsource, Metric.mem_ball]
+        simpa [vertexRadius] using half_pos vertexR_pos
+      · exact Set.disjoint_left.mp
+          (J.nonadjacent_disjoint gamma delta hne hsucc hpred) hxgamma hxdelta
+  have edge_carrier_nonempty (gamma : Edge) : gamma.1.carrier.Nonempty := by
+    exact ⟨gamma.1.source, arc_source_mem gamma.1⟩
+  let coreSeparation : Edge → Edge → ℝ := fun gamma delta =>
+    if h : (bufferedCore gamma).Nonempty ∧ delta ≠ gamma then
+      Classical.choose
+        (PositiveSeparation h.1 (edge_carrier_nonempty delta)
+          (bufferedCore_compact gamma) (PolygonalArcCarrierCompact delta.1)
+          (bufferedCore_disjoint_other gamma delta h.2))
+    else
+      1
+  have coreSeparation_pos (gamma delta : Edge) :
+      0 < coreSeparation gamma delta := by
+    by_cases h : (bufferedCore gamma).Nonempty ∧ delta ≠ gamma
+    · dsimp [coreSeparation]
+      rw [dif_pos h]
+      exact (Classical.choose_spec
+        (PositiveSeparation h.1 (edge_carrier_nonempty delta)
+          (bufferedCore_compact gamma) (PolygonalArcCarrierCompact delta.1)
+          (bufferedCore_disjoint_other gamma delta h.2))).1
+    · simp [coreSeparation, h]
+  have coreSeparation_le_dist (gamma delta : Edge)
+      (hcore : (bufferedCore gamma).Nonempty) (hne : delta ≠ gamma) :
+      ∀ p, p ∈ bufferedCore gamma → ∀ z, z ∈ delta.1.carrier →
+        coreSeparation gamma delta ≤ dist p z := by
+    dsimp [coreSeparation]
+    rw [dif_pos ⟨hcore, hne⟩]
+    exact (Classical.choose_spec
+      (PositiveSeparation hcore (edge_carrier_nonempty delta)
+        (bufferedCore_compact gamma) (PolygonalArcCarrierCompact delta.1)
+        (bufferedCore_disjoint_other gamma delta hne))).2
+  let coreSeparationBound : Edge → ℝ := fun gamma =>
+    (Finset.univ : Finset Edge).inf' Finset.univ_nonempty
+      (coreSeparation gamma)
+  have coreSeparationBound_pos (gamma : Edge) :
+      0 < coreSeparationBound gamma := by
+    dsimp [coreSeparationBound]
+    exact (Finset.lt_inf'_iff _).2 (by
+      intro delta _hdelta
+      exact coreSeparation_pos gamma delta)
+  have coreSeparationBound_le (gamma delta : Edge) :
+      coreSeparationBound gamma ≤ coreSeparation gamma delta := by
+    dsimp [coreSeparationBound]
+    exact Finset.inf'_le (coreSeparation gamma) (Finset.mem_univ delta)
+  let eta : Edge → ℝ := fun gamma =>
+    min (vertexRadius (J.successor.symm gamma) / 4)
+      (min (vertexRadius gamma / 4) (coreSeparationBound gamma / 2))
+  have eta_pos (gamma : Edge) : 0 < eta gamma := by
+    dsimp [eta]
+    exact lt_min (by positivity)
+      (lt_min (by positivity) (half_pos (coreSeparationBound_pos gamma)))
+  have eta_lt_source_half (gamma : Edge) :
+      eta gamma < vertexRadius (J.successor.symm gamma) / 2 := by
+    have hle : eta gamma ≤ vertexRadius (J.successor.symm gamma) / 4 := by
+      dsimp [eta]
+      exact min_le_left _ _
+    have hpos : 0 < vertexRadius (J.successor.symm gamma) := by
+      simpa [vertexRadius] using vertexR_pos
+    linarith
+  have eta_lt_target_half (gamma : Edge) :
+      eta gamma < vertexRadius gamma / 2 := by
+    have hle : eta gamma ≤ vertexRadius gamma / 4 := by
+      dsimp [eta]
+      exact le_trans (min_le_right _ _) (min_le_left _ _)
+    have hpos : 0 < vertexRadius gamma := by
+      simpa [vertexRadius] using vertexR_pos
+    linarith
+  have eta_lt_coreSeparation (gamma delta : Edge)
+      (hcore : (bufferedCore gamma).Nonempty) (hne : delta ≠ gamma) :
+      eta gamma < coreSeparation gamma delta := by
+    have heta_le : eta gamma ≤ coreSeparationBound gamma / 2 := by
+      dsimp [eta]
+      exact le_trans (min_le_right _ _) (min_le_right _ _)
+    have hbound := coreSeparationBound_le gamma delta
+    have hsep := coreSeparation_pos gamma delta
+    linarith
+  let controlExists := fun gamma : Edge =>
+    PolygonalArcCollarControlRadiiExistsBelow gamma.1 (eta gamma)
+      (vertexRadius (J.successor.symm gamma)) (vertexRadius gamma)
+      (eta_pos gamma) (by simpa [vertexRadius] using vertexR_pos)
+      (by simpa [vertexRadius] using vertexR_pos) (endpointIsolation gamma)
+  let controlRadii :
+      ∀ gamma : Edge, PolygonalArcCollarControlRadii gamma.1 (eta gamma) :=
+    fun gamma => Classical.choose (controlExists gamma)
+  have controlSpec (gamma : Edge) :
+      let hsource : 0 < gamma.1.vertices.length := by
+        have hlen := gamma.1.length_ge_two
+        omega
+      let htarget : gamma.1.vertices.length - 1 < gamma.1.vertices.length := by
+        have hlen := gamma.1.length_ge_two
+        omega
+      (controlRadii gamma).radius ⟨0, hsource⟩ <
+          vertexRadius (J.successor.symm gamma) ∧
+        (controlRadii gamma).radius
+            ⟨gamma.1.vertices.length - 1, htarget⟩ < vertexRadius gamma ∧
+          (∀ i : Fin gamma.1.vertices.length, i.1 ≠ 0 →
+            Disjoint
+              (Metric.ball gamma.1.vertices[i.1] ((controlRadii gamma).radius i))
+              (Metric.ball gamma.1.source
+                (vertexRadius (J.successor.symm gamma)))) ∧
+            (∀ i : Fin gamma.1.vertices.length,
+              i.1 + 1 ≠ gamma.1.vertices.length →
+                Disjoint
+                  (Metric.ball gamma.1.vertices[i.1]
+                    ((controlRadii gamma).radius i))
+                  (Metric.ball gamma.1.target (vertexRadius gamma))) := by
+    dsimp [controlRadii, controlExists]
+    exact Classical.choose_spec
+      (PolygonalArcCollarControlRadiiExistsBelow gamma.1 (eta gamma)
+        (vertexRadius (J.successor.symm gamma)) (vertexRadius gamma)
+        (eta_pos gamma) (by simpa [vertexRadius] using vertexR_pos)
+        (by simpa [vertexRadius] using vertexR_pos) (endpointIsolation gamma))
+  let middleSegments :
+      ∀ gamma : Edge,
+        PolygonalArcCollarMiddleSegmentData gamma.1 (controlRadii gamma) :=
+    fun gamma => Classical.choice
+      (PolygonalArcCollarMiddleSegmentDataExists gamma.1 (controlRadii gamma))
+  let forbiddenMargins :
+      ∀ gamma : Edge,
+        PolygonalArcCollarMiddleForbiddenMargins gamma.1 (controlRadii gamma)
+          (middleSegments gamma) :=
+    fun gamma => Classical.choice
+      (PolygonalArcCollarMiddleForbiddenMarginsExists gamma.1
+        (controlRadii gamma) (middleSegments gamma))
+  let tubeExists := fun gamma : Edge =>
+    PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow gamma.1
+      (controlRadii gamma) (middleSegments gamma) (forbiddenMargins gamma)
+      (vertexRadius (J.successor.symm gamma)) (vertexRadius gamma)
+      (sourceAperture gamma) (targetAperture gamma) (endpointIsolation gamma)
+      (sourceAperture_pos gamma) (targetAperture_pos gamma)
+  let compatibleTubes :
+      ∀ gamma : Edge,
+        PolygonalArcCollarCompatibleOrientedTubeData gamma.1
+          (controlRadii gamma) (middleSegments gamma) (forbiddenMargins gamma) :=
+    fun gamma => Classical.choose (tubeExists gamma)
+  have tubeSpec (gamma : Edge) :
+      let hfirst : 0 + 1 < gamma.1.vertices.length := by
+        have hlen := gamma.1.length_ge_two
+        omega
+      let jlast : ℕ := gamma.1.vertices.length - 2
+      let hlast : jlast + 1 < gamma.1.vertices.length := by
+        have hlen := gamma.1.length_ge_two
+        dsimp [jlast]
+        omega
+      (compatibleTubes gamma).initialConeBound 0 hfirst < sourceAperture gamma ∧
+        (compatibleTubes gamma).terminalConeBound jlast hlast <
+            targetAperture gamma ∧
+          (∀ (j : ℕ) (hj : j + 1 < gamma.1.vertices.length), j ≠ 0 →
+            Disjoint
+              ((compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.tube
+                j hj)
+              (Metric.ball gamma.1.source
+                (vertexRadius (J.successor.symm gamma)))) ∧
+            (∀ (j : ℕ) (hj : j + 1 < gamma.1.vertices.length), j ≠ jlast →
+              Disjoint
+                ((compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.tube
+                  j hj)
+                (Metric.ball gamma.1.target (vertexRadius gamma))) := by
+    dsimp [compatibleTubes, tubeExists]
+    exact Classical.choose_spec
+      (PolygonalArcCollarCompatibleOrientedTubeDataExistsBelow gamma.1
+        (controlRadii gamma) (middleSegments gamma) (forbiddenMargins gamma)
+        (vertexRadius (J.successor.symm gamma)) (vertexRadius gamma)
+        (sourceAperture gamma) (targetAperture gamma) (endpointIsolation gamma)
+        (sourceAperture_pos gamma) (targetAperture_pos gamma))
+  let localExists := fun gamma : Edge =>
+    PolygonalArcCollarLocalSideDataExistsWithEndpointLeftCones gamma.1
+      (controlRadii gamma) (middleSegments gamma) (forbiddenMargins gamma)
+      (compatibleTubes gamma) (vertexRadius (J.successor.symm gamma))
+      (vertexRadius gamma) (sourceAperture gamma) (targetAperture gamma)
+      (by simpa [vertexRadius] using vertexR_pos)
+      (by simpa [vertexRadius] using vertexR_pos)
+      (sourceAperture_pos gamma) (targetAperture_pos gamma)
+      (by simpa using (controlSpec gamma).1)
+      (by simpa using (controlSpec gamma).2.1)
+      (by simpa using (tubeSpec gamma).1)
+      (by simpa using (tubeSpec gamma).2.1)
+      (by simpa using (controlSpec gamma).2.2.1)
+      (by simpa using (controlSpec gamma).2.2.2)
+  let vertexLocalPieces :
+      ∀ gamma : Edge,
+        PolygonalArcCollarVertexLocalPieceData gamma.1 (controlRadii gamma)
+          (middleSegments gamma) (forbiddenMargins gamma)
+          (compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData :=
+    fun gamma => Classical.choose (localExists gamma)
+  let localSideData :
+      ∀ gamma : Edge,
+        PolygonalArcCollarLocalSideData gamma.1 (controlRadii gamma)
+          (middleSegments gamma) (forbiddenMargins gamma)
+          (compatibleTubes gamma).orientedTubes (vertexLocalPieces gamma) :=
+    fun gamma => Classical.choose (Classical.choose_spec (localExists gamma))
+  have localSpec (gamma : Edge) :
+      let hsource : 0 < gamma.1.vertices.length := by
+        have hlen := gamma.1.length_ge_two
+        omega
+      let itarget : ℕ := gamma.1.vertices.length - 1
+      let htarget : itarget < gamma.1.vertices.length := by
+        have hlen := gamma.1.length_ge_two
+        dsimp [itarget]
+        omega
+      gamma.1.source ∉ (localSideData gamma).vertexCollar ⟨0, hsource⟩ ∧
+        gamma.1.target ∉
+            (localSideData gamma).vertexCollar ⟨itarget, htarget⟩ ∧
+          ((localSideData gamma).vertexCollar ⟨0, hsource⟩ \
+              gamma.1.relativeInterior ⊆
+            PolygonalArcInitialEndpointCone gamma.1
+              (vertexRadius (J.successor.symm gamma)) (sourceAperture gamma)) ∧
+            ((localSideData gamma).vertexCollar ⟨itarget, htarget⟩ \
+                gamma.1.relativeInterior ⊆
+              PolygonalArcTerminalEndpointCone gamma.1 (vertexRadius gamma)
+                (targetAperture gamma)) ∧
+              (∀ i : Fin gamma.1.vertices.length, i.1 ≠ 0 →
+                Disjoint ((localSideData gamma).vertexCollar i)
+                  (Metric.ball gamma.1.source
+                    (vertexRadius (J.successor.symm gamma)))) ∧
+                (∀ i : Fin gamma.1.vertices.length,
+                  i.1 + 1 ≠ gamma.1.vertices.length →
+                    Disjoint ((localSideData gamma).vertexCollar i)
+                      (Metric.ball gamma.1.target (vertexRadius gamma))) ∧
+                  (localSideData gamma).leftSidePiece ⟨0, hsource⟩ ⊆
+                    PolygonalArcInitialEndpointLeftCone gamma.1
+                      (vertexRadius (J.successor.symm gamma))
+                      (sourceAperture gamma) ∧
+                    (localSideData gamma).leftSidePiece ⟨itarget, htarget⟩ ⊆
+                      PolygonalArcTerminalEndpointLeftCone gamma.1
+                        (vertexRadius gamma) (targetAperture gamma) ∧
+                      (localSideData gamma).rightSidePiece ⟨0, hsource⟩ ⊆
+                        PolygonalArcTerminalEndpointLeftCone
+                          (PolygonalArcReverse gamma.1)
+                          (vertexRadius (J.successor.symm gamma))
+                          (sourceAperture gamma) ∧
+                        (localSideData gamma).rightSidePiece
+                            ⟨itarget, htarget⟩ ⊆
+                          PolygonalArcInitialEndpointLeftCone
+                            (PolygonalArcReverse gamma.1) (vertexRadius gamma)
+                            (targetAperture gamma) := by
+    dsimp [localSideData, vertexLocalPieces, localExists]
+    exact Classical.choose_spec (Classical.choose_spec (localExists gamma))
+  let stripExists := fun gamma : Edge =>
+    PolygonalArcSideStripAssembly gamma.1 (controlRadii gamma)
+      (middleSegments gamma) (forbiddenMargins gamma)
+      (compatibleTubes gamma).orientedTubes (vertexLocalPieces gamma)
+      (localSideData gamma)
+  let sideStrips : ∀ gamma : Edge, PolygonalSideStrips gamma.1 :=
+    fun gamma => Classical.choose (stripExists gamma)
+  have stripSpec (gamma : Edge) :
+      (sideStrips gamma).collar =
+          ((⋃ (j : ℕ), ⋃ (hj : j + 1 < gamma.1.vertices.length),
+              (compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.tube
+                j hj) ∪
+            (⋃ i : Fin gamma.1.vertices.length,
+              (localSideData gamma).vertexCollar i)) ∧
+        (sideStrips gamma).leftStrip =
+          ((⋃ (j : ℕ), ⋃ (hj : j + 1 < gamma.1.vertices.length),
+              (compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.leftHalf
+                j hj) ∪
+            (⋃ i : Fin gamma.1.vertices.length,
+              (localSideData gamma).leftSidePiece i)) ∧
+        (sideStrips gamma).rightStrip =
+          ((⋃ (j : ℕ), ⋃ (hj : j + 1 < gamma.1.vertices.length),
+              (compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.rightHalf
+                j hj) ∪
+            (⋃ i : Fin gamma.1.vertices.length,
+              (localSideData gamma).rightSidePiece i)) ∧
+        ∀ z ∈ (sideStrips gamma).collar,
+          ∃ p ∈ gamma.1.carrier, dist z p < eta gamma := by
+    dsimp [sideStrips, stripExists]
+    exact Classical.choose_spec
+      (PolygonalArcSideStripAssembly gamma.1 (controlRadii gamma)
+        (middleSegments gamma) (forbiddenMargins gamma)
+        (compatibleTubes gamma).orientedTubes (vertexLocalPieces gamma)
+        (localSideData gamma))
+  have localLeftPiece_subset_leftStrip (gamma : Edge)
+      (i : Fin gamma.1.vertices.length) :
+      (localSideData gamma).leftSidePiece i ⊆ (sideStrips gamma).leftStrip := by
+    intro z hz
+    rw [(stripSpec gamma).2.1]
+    right
+    exact Set.mem_iUnion.2 ⟨i, hz⟩
+  have localRightPiece_subset_rightStrip (gamma : Edge)
+      (i : Fin gamma.1.vertices.length) :
+      (localSideData gamma).rightSidePiece i ⊆ (sideStrips gamma).rightStrip := by
+    intro z hz
+    rw [(stripSpec gamma).2.2.1]
+    right
+    exact Set.mem_iUnion.2 ⟨i, hz⟩
+  have relativeInterior_disjoint_other (gamma delta : Edge)
+      (hne : delta ≠ gamma) :
+      Disjoint gamma.1.relativeInterior delta.1.carrier := by
+    rw [Set.disjoint_left]
+    intro z hzrel hzdelta
+    rw [gamma.1.relativeInterior_eq] at hzrel
+    by_cases hsucc : delta = J.successor gamma
+    · have hzinter : z ∈ gamma.1.carrier ∩ (J.successor gamma).1.carrier := by
+        exact ⟨hzrel.1, by simpa [hsucc] using hzdelta⟩
+      rw [J.adjacent_intersection gamma] at hzinter
+      have hztarget : z = gamma.1.target := by simpa using hzinter
+      exact hzrel.2 (by simp [hztarget])
+    · by_cases hpred : J.successor delta = gamma
+      · have hzinter : z ∈ delta.1.carrier ∩ (J.successor delta).1.carrier := by
+          exact ⟨hzdelta, by simpa [hpred] using hzrel.1⟩
+        rw [J.adjacent_intersection delta] at hzinter
+        have hzdeltaTarget : z = delta.1.target := by simpa using hzinter
+        have hzsource : z = gamma.1.source := by
+          calc
+            z = delta.1.target := hzdeltaTarget
+            _ = (J.successor delta).1.source := J.adjacent_endpoint delta
+            _ = gamma.1.source := by rw [hpred]
+        exact hzrel.2 (by simp [hzsource])
+      · exact Set.disjoint_left.mp
+          (J.nonadjacent_disjoint gamma delta hne hsucc hpred) hzrel.1 hzdelta
+  have endpointHalfSpec (gamma : Edge)
+      (hfirst : 0 + 1 < gamma.1.vertices.length)
+      (hlast : (gamma.1.vertices.length - 2) + 1 < gamma.1.vertices.length) :
+      ((compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.leftHalf
+          0 hfirst ∩
+            Metric.ball gamma.1.source (vertexRadius (J.successor.symm gamma)) ⊆
+        PolygonalArcInitialEndpointLeftCone gamma.1
+          (vertexRadius (J.successor.symm gamma)) (sourceAperture gamma)) ∧
+        ((compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.leftHalf
+            (gamma.1.vertices.length - 2) hlast ∩
+              Metric.ball gamma.1.target (vertexRadius gamma) ⊆
+          PolygonalArcTerminalEndpointLeftCone gamma.1
+            (vertexRadius gamma) (targetAperture gamma)) ∧
+          ((compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.rightHalf
+              0 hfirst ∩
+                Metric.ball gamma.1.source
+                  (vertexRadius (J.successor.symm gamma)) ⊆
+            PolygonalArcTerminalEndpointLeftCone (PolygonalArcReverse gamma.1)
+              (vertexRadius (J.successor.symm gamma)) (sourceAperture gamma)) ∧
+            ((compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.rightHalf
+                (gamma.1.vertices.length - 2) hlast ∩
+                  Metric.ball gamma.1.target (vertexRadius gamma) ⊆
+              PolygonalArcInitialEndpointLeftCone (PolygonalArcReverse gamma.1)
+                (vertexRadius gamma) (targetAperture gamma)) := by
+    exact PolygonalArcEndpointLeftHalfTubeSubsetLeftCones gamma.1
+      (controlRadii gamma) (middleSegments gamma) (forbiddenMargins gamma)
+      (compatibleTubes gamma) (vertexRadius (J.successor.symm gamma))
+      (vertexRadius gamma) (sourceAperture gamma) (targetAperture gamma)
+      (endpointIsolation gamma) (sourceAperture_pos gamma)
+      (targetAperture_pos gamma) hfirst hlast
+      (by simpa using (tubeSpec gamma).1)
+      (by simpa using (tubeSpec gamma).2.1)
+  have collar_disjoint_other_edgeArcs (gamma delta : Edge)
+      (hne : delta ≠ gamma) :
+      Disjoint (sideStrips gamma).collar delta.1.carrier := by
+    rw [Set.disjoint_left]
+    intro z hzcollar hzdelta
+    have hzJ : z ∈ J.carrier := by
+      rw [J.carrier_eq]
+      exact Set.mem_iUnion.2 ⟨delta, hzdelta⟩
+    by_cases hzSource : z ∈ Metric.ball gamma.1.source
+        (vertexRadius (J.successor.symm gamma))
+    · let pred := J.successor.symm gamma
+      have hzUnion : z ∈
+          ((⋃ (j : ℕ), ⋃ (hj : j + 1 < gamma.1.vertices.length),
+              (compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.tube
+                j hj) ∪
+            (⋃ i : Fin gamma.1.vertices.length,
+              (localSideData gamma).vertexCollar i)) := by
+        rw [← (stripSpec gamma).1]
+        exact hzcollar
+      rcases hzUnion with hzTubes | hzVertices
+      · rcases Set.mem_iUnion.1 hzTubes with ⟨j, hzj⟩
+        rcases Set.mem_iUnion.1 hzj with ⟨hj, hzTube⟩
+        by_cases hj0 : j = 0
+        · subst j
+          by_cases hzRel : z ∈ gamma.1.relativeInterior
+          · exact Set.disjoint_left.mp
+              (relativeInterior_disjoint_other gamma delta hne) hzRel hzdelta
+          · have hhalf : z ∈
+                (compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.leftHalf
+                    0 hj ∪
+                  (compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.rightHalf
+                    0 hj := by
+              rw [← PolygonalArcMiddleTubeWithoutRelativeInterior gamma.1
+                (controlRadii gamma) (middleSegments gamma) (forbiddenMargins gamma)
+                (compatibleTubes gamma).orientedTubes (vertexLocalPieces gamma)
+                (localSideData gamma) 0 hj]
+              exact ⟨hzTube, hzRel⟩
+            have hlast : (gamma.1.vertices.length - 2) + 1 <
+                gamma.1.vertices.length := by
+              have hlen := gamma.1.length_ge_two
+              omega
+            rcases hhalf with hzLeft | hzRight
+            · have hzCone := (endpointHalfSpec gamma hj hlast).1 ⟨hzLeft, hzSource⟩
+              have hzSector : z ∈ leftVertexSector pred := by
+                apply hsuccessorLeft pred
+                simpa [pred, vertexRadius, sourceAperture] using hzCone
+              exact (hLcomp pred hzSector) hzJ
+            · have hzCone := (endpointHalfSpec gamma hj hlast).2.2.1
+                ⟨hzRight, hzSource⟩
+              have hzSector : z ∈ rightVertexSector pred := by
+                apply hsuccessorRight pred
+                simpa [pred, vertexRadius, sourceAperture] using hzCone
+              exact (hRcomp pred hzSector) hzJ
+        · exact (Set.disjoint_left.mp ((tubeSpec gamma).2.2.1 j hj hj0))
+            hzTube hzSource
+      · rcases Set.mem_iUnion.1 hzVertices with ⟨i, hzVertex⟩
+        by_cases hi0 : i.1 = 0
+        · have hsource : 0 < gamma.1.vertices.length := by
+            have hlen := gamma.1.length_ge_two
+            omega
+          have hi : i = ⟨0, hsource⟩ := Fin.ext hi0
+          subst i
+          by_cases hzRel : z ∈ gamma.1.relativeInterior
+          · exact Set.disjoint_left.mp
+              (relativeInterior_disjoint_other gamma delta hne) hzRel hzdelta
+          · have hzSides : z ∈
+                (localSideData gamma).leftSidePiece ⟨0, hsource⟩ ∪
+                  (localSideData gamma).rightSidePiece ⟨0, hsource⟩ := by
+              rw [← (localSideData gamma).vertexCollar_without_arc ⟨0, hsource⟩]
+              exact ⟨hzVertex, hzRel⟩
+            rcases hzSides with hzLeft | hzRight
+            · have hzCone := (localSpec gamma).2.2.2.2.2.2.1 hzLeft
+              have hzSector : z ∈ leftVertexSector pred := by
+                apply hsuccessorLeft pred
+                simpa [pred, vertexRadius, sourceAperture] using hzCone
+              exact (hLcomp pred hzSector) hzJ
+            · have hzCone := (localSpec gamma).2.2.2.2.2.2.2.2.1 hzRight
+              have hzSector : z ∈ rightVertexSector pred := by
+                apply hsuccessorRight pred
+                simpa [pred, vertexRadius, sourceAperture] using hzCone
+              exact (hRcomp pred hzSector) hzJ
+        · exact (Set.disjoint_left.mp ((localSpec gamma).2.2.2.2.1 i hi0))
+            hzVertex hzSource
+    · by_cases hzTarget : z ∈ Metric.ball gamma.1.target (vertexRadius gamma)
+      · have hzUnion : z ∈
+            ((⋃ (j : ℕ), ⋃ (hj : j + 1 < gamma.1.vertices.length),
+                (compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.tube
+                  j hj) ∪
+              (⋃ i : Fin gamma.1.vertices.length,
+                (localSideData gamma).vertexCollar i)) := by
+          rw [← (stripSpec gamma).1]
+          exact hzcollar
+        rcases hzUnion with hzTubes | hzVertices
+        · rcases Set.mem_iUnion.1 hzTubes with ⟨j, hzj⟩
+          rcases Set.mem_iUnion.1 hzj with ⟨hj, hzTube⟩
+          let jlast : ℕ := gamma.1.vertices.length - 2
+          have hlast : jlast + 1 < gamma.1.vertices.length := by
+            have hlen := gamma.1.length_ge_two
+            dsimp [jlast]
+            omega
+          by_cases hjlast : j = jlast
+          · subst j
+            by_cases hzRel : z ∈ gamma.1.relativeInterior
+            · exact Set.disjoint_left.mp
+                (relativeInterior_disjoint_other gamma delta hne) hzRel hzdelta
+            · have hhalf : z ∈
+                  (compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.leftHalf
+                      jlast hlast ∪
+                    (compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData.rightHalf
+                      jlast hlast := by
+                rw [← PolygonalArcMiddleTubeWithoutRelativeInterior gamma.1
+                  (controlRadii gamma) (middleSegments gamma)
+                  (forbiddenMargins gamma) (compatibleTubes gamma).orientedTubes
+                  (vertexLocalPieces gamma) (localSideData gamma) jlast hlast]
+                exact ⟨by simpa [jlast] using hzTube, hzRel⟩
+              rcases hhalf with hzLeft | hzRight
+              · have hzCone := (endpointHalfSpec gamma (by omega) (by omega)).2.1
+                    ⟨by simpa [jlast] using hzLeft, hzTarget⟩
+                have hzSector : z ∈ leftVertexSector gamma := by
+                  apply hterminalLeft gamma
+                  simpa [vertexRadius, targetAperture] using hzCone
+                exact (hLcomp gamma hzSector) hzJ
+              · have hzCone := (endpointHalfSpec gamma (by omega) (by omega)).2.2.2
+                    ⟨by simpa [jlast] using hzRight, hzTarget⟩
+                have hzSector : z ∈ rightVertexSector gamma := by
+                  apply hterminalRight gamma
+                  simpa [vertexRadius, targetAperture] using hzCone
+                exact (hRcomp gamma hzSector) hzJ
+          · exact (Set.disjoint_left.mp ((tubeSpec gamma).2.2.2 j hj
+                (by simpa [jlast] using hjlast))) hzTube hzTarget
+        · rcases Set.mem_iUnion.1 hzVertices with ⟨i, hzVertex⟩
+          by_cases hitarget : i.1 + 1 = gamma.1.vertices.length
+          · have htarget : gamma.1.vertices.length - 1 < gamma.1.vertices.length := by
+              have hlen := gamma.1.length_ge_two
+              omega
+            have hi : i = ⟨gamma.1.vertices.length - 1, htarget⟩ := by
+              apply Fin.ext
+              change i.1 = gamma.1.vertices.length - 1
+              omega
+            subst i
+            by_cases hzRel : z ∈ gamma.1.relativeInterior
+            · exact Set.disjoint_left.mp
+                (relativeInterior_disjoint_other gamma delta hne) hzRel hzdelta
+            · have hzSides : z ∈
+                  (localSideData gamma).leftSidePiece
+                      ⟨gamma.1.vertices.length - 1, htarget⟩ ∪
+                    (localSideData gamma).rightSidePiece
+                      ⟨gamma.1.vertices.length - 1, htarget⟩ := by
+                rw [← (localSideData gamma).vertexCollar_without_arc
+                  ⟨gamma.1.vertices.length - 1, htarget⟩]
+                exact ⟨hzVertex, hzRel⟩
+              rcases hzSides with hzLeft | hzRight
+              · have hzCone := (localSpec gamma).2.2.2.2.2.2.2.1 hzLeft
+                have hzSector : z ∈ leftVertexSector gamma := by
+                  apply hterminalLeft gamma
+                  simpa [vertexRadius, targetAperture] using hzCone
+                exact (hLcomp gamma hzSector) hzJ
+              · have hzCone := (localSpec gamma).2.2.2.2.2.2.2.2.2 hzRight
+                have hzSector : z ∈ rightVertexSector gamma := by
+                  apply hterminalRight gamma
+                  simpa [vertexRadius, targetAperture] using hzCone
+                exact (hRcomp gamma hzSector) hzJ
+          · exact (Set.disjoint_left.mp
+                ((localSpec gamma).2.2.2.2.2.1 i hitarget))
+              hzVertex hzTarget
+      · rcases (stripSpec gamma).2.2.2 z hzcollar with ⟨p, hpCarrier, hzp⟩
+        have hzSourceDist : vertexRadius (J.successor.symm gamma) ≤
+            dist z gamma.1.source := by
+          rw [Metric.mem_ball] at hzSource
+          exact le_of_not_gt hzSource
+        have hzTargetDist : vertexRadius gamma ≤ dist z gamma.1.target := by
+          rw [Metric.mem_ball] at hzTarget
+          exact le_of_not_gt hzTarget
+        have hpSourceDist : vertexRadius (J.successor.symm gamma) / 2 <
+            dist p gamma.1.source := by
+          have htri := dist_triangle z p gamma.1.source
+          have heta := eta_lt_source_half gamma
+          linarith [dist_comm z p]
+        have hpTargetDist : vertexRadius gamma / 2 < dist p gamma.1.target := by
+          have htri := dist_triangle z p gamma.1.target
+          have heta := eta_lt_target_half gamma
+          linarith [dist_comm z p]
+        have hpCore : p ∈ bufferedCore gamma := by
+          refine ⟨hpCarrier, ?_⟩
+          intro hpBalls
+          rcases hpBalls with hpSource | hpTarget
+          · rw [Metric.mem_ball] at hpSource
+            linarith [dist_comm p gamma.1.source]
+          · rw [Metric.mem_ball] at hpTarget
+            linarith [dist_comm p gamma.1.target]
+        have hsep := coreSeparation_le_dist gamma delta ⟨p, hpCore⟩ hne
+          p hpCore z hzdelta
+        have heta := eta_lt_coreSeparation gamma delta ⟨p, hpCore⟩ hne
+        linarith [dist_comm z p]
+  have leftStrip_subset_curve_complement (gamma : Edge) :
+      (sideStrips gamma).leftStrip ⊆ J.carrierᶜ := by
+    intro z hzLeft hzJ
+    rw [J.carrier_eq] at hzJ
+    rcases Set.mem_iUnion.1 hzJ with ⟨delta, hzdelta⟩
+    by_cases hdelta : delta = gamma
+    · subst delta
+      exact (Set.disjoint_left.mp (sideStrips gamma).left_disjoint_arc)
+        hzLeft hzdelta
+    · exact (Set.disjoint_left.mp
+        (collar_disjoint_other_edgeArcs gamma delta hdelta)
+          ((sideStrips gamma).left_subset_collar hzLeft)) hzdelta
+  have rightStrip_subset_curve_complement (gamma : Edge) :
+      (sideStrips gamma).rightStrip ⊆ J.carrierᶜ := by
+    intro z hzRight hzJ
+    rw [J.carrier_eq] at hzJ
+    rcases Set.mem_iUnion.1 hzJ with ⟨delta, hzdelta⟩
+    by_cases hdelta : delta = gamma
+    · subst delta
+      exact (Set.disjoint_left.mp (sideStrips gamma).right_disjoint_arc)
+        hzRight hzdelta
+    · exact (Set.disjoint_left.mp
+        (collar_disjoint_other_edgeArcs gamma delta hdelta)
+          ((sideStrips gamma).right_subset_collar hzRight)) hzdelta
   refine ⟨{
     presentation := presentation
     presentation_carrier_eq := presentation_carrier_eq
@@ -1417,10 +2020,8 @@ lemma JordanCurveSimultaneousCollarDataExists
     vertex_mem_rightSector_closure := hRclosure
     sourceAperture := sourceAperture
     targetAperture := targetAperture
-    sourceAperture_pos := by
-      intro gamma
-      exact hAperturePos (J.successor.symm gamma)
-    targetAperture_pos := hAperturePos
+    sourceAperture_pos := sourceAperture_pos
+    targetAperture_pos := targetAperture_pos
     terminalLeftCone_subset_leftSector := by
       intro gamma
       simpa [vertexRadius, targetAperture] using hterminalLeft gamma
@@ -1433,35 +2034,137 @@ lemma JordanCurveSimultaneousCollarDataExists
     successorInitialRightCone_subset_rightSector := by
       intro gamma
       simpa [vertexRadius, sourceAperture] using hsuccessorRight gamma
-    eta := by sorry
-    eta_pos := by sorry
-    eta_lt_sourceRadius := by sorry
-    eta_lt_targetRadius := by sorry
-    controlRadii := by sorry
-    source_controlRadius_lt := by sorry
-    target_controlRadius_lt := by sorry
-    source_controlBall_disjoint := by sorry
-    target_controlBall_disjoint := by sorry
-    middleSegments := by sorry
-    forbiddenMargins := by sorry
-    compatibleTubes := by sorry
-    initialConeBound_lt_sourceAperture := by sorry
-    terminalConeBound_lt_targetAperture := by sorry
-    vertexLocalPieces := by sorry
-    localSideData := by sorry
-    source_leftPiece_subset_initialCone := by sorry
-    target_leftPiece_subset_terminalCone := by sorry
-    source_rightPiece_subset_reverseCone := by sorry
-    target_rightPiece_subset_reverseCone := by sorry
-    sideStrips := by sorry
-    localLeftPiece_subset_leftStrip := by sorry
-    localRightPiece_subset_rightStrip := by sorry
-    collar_near_edgeArc := by sorry
-    collar_disjoint_other_edgeArcs := by sorry
-    leftStrip_subset_curve_complement := by sorry
-    rightStrip_subset_curve_complement := by sorry
-    leftSector_meets_terminalStrip := by sorry
-    leftSector_meets_successorInitialStrip := by sorry
-    rightSector_meets_terminalStrip := by sorry
-    rightSector_meets_successorInitialStrip := by sorry
+    eta := eta
+    eta_pos := eta_pos
+    eta_lt_sourceRadius := by
+      intro gamma
+      have hhalf := eta_lt_source_half gamma
+      have hpos : 0 < vertexRadius (J.successor.symm gamma) := by
+        simpa [vertexRadius] using vertexR_pos
+      linarith
+    eta_lt_targetRadius := by
+      intro gamma
+      have hhalf := eta_lt_target_half gamma
+      have hpos : 0 < vertexRadius gamma := by
+        simpa [vertexRadius] using vertexR_pos
+      linarith
+    controlRadii := controlRadii
+    source_controlRadius_lt := by
+      intro gamma hsource
+      simpa using (controlSpec gamma).1
+    target_controlRadius_lt := by
+      intro gamma htarget
+      simpa using (controlSpec gamma).2.1
+    source_controlBall_disjoint := by
+      intro gamma i hi
+      exact (controlSpec gamma).2.2.1 i hi
+    target_controlBall_disjoint := by
+      intro gamma i hi
+      exact (controlSpec gamma).2.2.2 i hi
+    middleSegments := middleSegments
+    forbiddenMargins := forbiddenMargins
+    compatibleTubes := compatibleTubes
+    initialConeBound_lt_sourceAperture := by
+      intro gamma hfirst
+      simpa using (tubeSpec gamma).1
+    terminalConeBound_lt_targetAperture := by
+      intro gamma hlast
+      simpa using (tubeSpec gamma).2.1
+    vertexLocalPieces := vertexLocalPieces
+    localSideData := localSideData
+    source_leftPiece_subset_initialCone := by
+      intro gamma hsource
+      simpa using (localSpec gamma).2.2.2.2.2.2.1
+    target_leftPiece_subset_terminalCone := by
+      intro gamma htarget
+      simpa using (localSpec gamma).2.2.2.2.2.2.2.1
+    source_rightPiece_subset_reverseCone := by
+      intro gamma hsource
+      simpa using (localSpec gamma).2.2.2.2.2.2.2.2.1
+    target_rightPiece_subset_reverseCone := by
+      intro gamma htarget
+      simpa using (localSpec gamma).2.2.2.2.2.2.2.2.2
+    sideStrips := sideStrips
+    localLeftPiece_subset_leftStrip := localLeftPiece_subset_leftStrip
+    localRightPiece_subset_rightStrip := localRightPiece_subset_rightStrip
+    collar_near_edgeArc := by
+      intro gamma z hz
+      exact (stripSpec gamma).2.2.2 z hz
+    collar_disjoint_other_edgeArcs := collar_disjoint_other_edgeArcs
+    leftStrip_subset_curve_complement := leftStrip_subset_curve_complement
+    rightStrip_subset_curve_complement := rightStrip_subset_curve_complement
+    leftSector_meets_terminalStrip := by
+      intro gamma
+      let jlast : ℕ := gamma.1.vertices.length - 2
+      have hlast : jlast + 1 < gamma.1.vertices.length := by
+        have hlen := gamma.1.length_ge_two
+        dsimp [jlast]
+        omega
+      rcases (vertexLocalPieces gamma).incomingLeftAttachment_nonempty jlast hlast with
+        ⟨z, hz⟩
+      have hzpiece0 :=
+        (localSideData gamma).incomingLeftAttachment_subset_leftSidePiece
+          jlast hlast hz
+      have hidx : jlast + 1 = gamma.1.vertices.length - 1 := by
+        dsimp [jlast]
+        omega
+      have hzpiece : z ∈ (localSideData gamma).leftSidePiece
+          ⟨gamma.1.vertices.length - 1, by omega⟩ := by
+        simpa [hidx] using hzpiece0
+      refine ⟨z, ?_, localLeftPiece_subset_leftStrip gamma _ hzpiece⟩
+      apply hterminalLeft gamma
+      have hzcone := (localSpec gamma).2.2.2.2.2.2.2.1 hzpiece
+      simpa [vertexRadius, targetAperture] using hzcone
+    leftSector_meets_successorInitialStrip := by
+      intro gamma
+      let delta := J.successor gamma
+      have hfirst : 0 + 1 < delta.1.vertices.length := by
+        have hlen := delta.1.length_ge_two
+        omega
+      rcases (vertexLocalPieces delta).outgoingLeftAttachment_nonempty 0 hfirst with
+        ⟨z, hz⟩
+      have hzpiece :=
+        (localSideData delta).outgoingLeftAttachment_subset_leftSidePiece
+          0 hfirst hz
+      refine ⟨z, ?_, localLeftPiece_subset_leftStrip delta _ hzpiece⟩
+      apply hsuccessorLeft gamma
+      have hzcone := (localSpec delta).2.2.2.2.2.2.1 hzpiece
+      simpa [delta, vertexRadius, sourceAperture] using hzcone
+    rightSector_meets_terminalStrip := by
+      intro gamma
+      let jlast : ℕ := gamma.1.vertices.length - 2
+      have hlast : jlast + 1 < gamma.1.vertices.length := by
+        have hlen := gamma.1.length_ge_two
+        dsimp [jlast]
+        omega
+      rcases (vertexLocalPieces gamma).incomingRightAttachment_nonempty jlast hlast with
+        ⟨z, hz⟩
+      have hzpiece0 :=
+        (localSideData gamma).incomingRightAttachment_subset_rightSidePiece
+          jlast hlast hz
+      have hidx : jlast + 1 = gamma.1.vertices.length - 1 := by
+        dsimp [jlast]
+        omega
+      have hzpiece : z ∈ (localSideData gamma).rightSidePiece
+          ⟨gamma.1.vertices.length - 1, by omega⟩ := by
+        simpa [hidx] using hzpiece0
+      refine ⟨z, ?_, localRightPiece_subset_rightStrip gamma _ hzpiece⟩
+      apply hterminalRight gamma
+      have hzcone := (localSpec gamma).2.2.2.2.2.2.2.2.2 hzpiece
+      simpa [vertexRadius, targetAperture] using hzcone
+    rightSector_meets_successorInitialStrip := by
+      intro gamma
+      let delta := J.successor gamma
+      have hfirst : 0 + 1 < delta.1.vertices.length := by
+        have hlen := delta.1.length_ge_two
+        omega
+      rcases (vertexLocalPieces delta).outgoingRightAttachment_nonempty 0 hfirst with
+        ⟨z, hz⟩
+      have hzpiece :=
+        (localSideData delta).outgoingRightAttachment_subset_rightSidePiece
+          0 hfirst hz
+      refine ⟨z, ?_, localRightPiece_subset_rightStrip delta _ hzpiece⟩
+      apply hsuccessorRight gamma
+      have hzcone := (localSpec delta).2.2.2.2.2.2.2.2.1 hzpiece
+      simpa [delta, vertexRadius, sourceAperture] using hzcone
   }⟩
