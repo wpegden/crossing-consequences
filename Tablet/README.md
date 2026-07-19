@@ -220,7 +220,7 @@
 | JordanCurveSimultaneousCollarDataExists | proof | - | closed |
 | JordanExteriorLocalSideUnbounded | proof | - | closed |
 | JordanGenericRayReachesLocalSide | proof | - | closed |
-| JordanLocalSideConstruction | proof | - | open |
+| JordanLocalSideConstruction | proof | - | closed |
 | JordanLocalSideData | definition | - | closed |
 | JordanLocalSideDistinctComponents | proof | - | closed |
 | JordanRayComponentClassification | proof | - | closed |
@@ -620,4 +620,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 612/615 closed
+**Summary:** 613/615 closed

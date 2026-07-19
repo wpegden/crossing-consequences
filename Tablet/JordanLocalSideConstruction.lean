@@ -366,7 +366,380 @@ lemma JordanLocalSideConstruction (J : SimpleClosedPolygonalCurve) :
       edge_strips := edgeStrips
       left_vertex_sector := ?_
       right_vertex_sector := ?_
-      transverse_segment := by sorry
+      transverse_segment := by
+        let gamma : Edge := Classical.choice edge_nonempty
+        have hfirst : 0 + 1 < gamma.1.vertices.length := by
+          have hlen := gamma.1.length_ge_two
+          omega
+        let sep :=
+          (A.compatibleTubes gamma).orientedTubes.toPolygonalArcCollarSeparatedTubeData
+        let d : ℝ := dist gamma.1.vertices[0] gamma.1.vertices[1]
+        have hvertices_ne : gamma.1.vertices[0] ≠ gamma.1.vertices[1] := by
+          intro h
+          have hidx := (gamma.1.simple_vertices.getElem_inj_iff).mp h
+          omega
+        have hd : 0 < d := by
+          exact dist_pos.mpr hvertices_ne
+        let beta : ℝ := (A.controlRadii gamma).radius ⟨0, by omega⟩ / d
+        have hbeta_pos : 0 < beta := by
+          simpa [beta, d] using
+            (A.middleSegments gamma).left_parameter_pos 0 hfirst
+        have hbeta_lt_one : beta < 1 := by
+          have hleft :=
+            (A.middleSegments gamma).left_parameter_lt_right_parameter 0 hfirst
+          have hright :=
+            (A.middleSegments gamma).right_parameter_lt_one 0 hfirst
+          simpa [beta, d] using hleft.trans hright
+        have hlower_beta : sep.lowerParam 0 hfirst < beta := by
+          simpa [sep, beta, d] using
+            sep.lowerParam_lt_left_parameter 0 hfirst
+        have hbeta_upper : beta < sep.upperParam 0 hfirst := by
+          have hleft :=
+            (A.middleSegments gamma).left_parameter_lt_right_parameter 0 hfirst
+          have hright := sep.right_parameter_lt_upperParam 0 hfirst
+          simpa [sep, beta, d] using hleft.trans hright
+        have hinfinite :
+            ((AffineMap.lineMap gamma.1.vertices[0] gamma.1.vertices[1]) ''
+              Set.Ioo (sep.lowerParam 0 hfirst) beta).Infinite := by
+          apply Set.Infinite.image
+            (AffineMap.lineMap_injective ℝ hvertices_ne).injOn
+          exact Set.Ioo_infinite hlower_beta
+        obtain ⟨x, ⟨t, ht, htx⟩, hxNotPoint⟩ :=
+          hinfinite.exists_notMem_finset A.presentation.points
+        have ht_pos : 0 < t := (sep.lowerParam_pos 0 hfirst).trans ht.1
+        have ht_one : t < 1 := ht.2.trans hbeta_lt_one
+        have ht_upper : t < sep.upperParam 0 hfirst := ht.2.trans hbeta_upper
+        have hxFirstOpen :
+            x ∈ openSegment ℝ gamma.1.vertices[0] gamma.1.vertices[1] := by
+          rw [← htx]
+          exact lineMap_mem_openSegment ℝ _ _ ⟨ht_pos, ht_one⟩
+        have hxInterior : x ∈ gamma.1.relativeInterior :=
+          PolygonalArcOpenSegmentSubsetRelativeInterior gamma.1 0 hfirst hxFirstOpen
+        let n := sep.normal 0 hfirst
+        have hn_norm : ‖n‖ = d := by
+          simpa [n, d] using sep.normal_norm_eq_segment_length 0 hfirst
+        have hn_ne : n ≠ 0 := by
+          exact norm_pos_iff.mp (hn_norm.trans_gt hd)
+        have htd_lt_radius :
+            t * d < (A.controlRadii gamma).radius ⟨0, by omega⟩ := by
+          exact (lt_div_iff₀ hd).mp (by simpa [beta] using ht.2)
+        let clearance : ℝ :=
+          ((A.controlRadii gamma).radius ⟨0, by omega⟩ - t * d) / d
+        have hclearance : 0 < clearance := by
+          exact div_pos (sub_pos.mpr htd_lt_radius) hd
+        let h : ℝ := min (sep.halfWidth 0 hfirst) clearance / 2
+        have hh_pos : 0 < h := by
+          exact half_pos (lt_min (sep.halfWidth_pos 0 hfirst) hclearance)
+        have hh_width : h < sep.halfWidth 0 hfirst := by
+          have hmin := min_le_left (sep.halfWidth 0 hfirst) clearance
+          dsimp [h]
+          linarith [sep.halfWidth_pos 0 hfirst]
+        have hh_clearance : h < clearance := by
+          have hmin := min_le_right (sep.halfWidth 0 hfirst) clearance
+          dsimp [h]
+          linarith [hclearance]
+        let a := x + h • n
+        let b := x - h • n
+        have offset_mem_ball (r : ℝ) (hr : |r| ≤ h) :
+            x + r • n ∈ Metric.ball gamma.1.vertices[0]
+              ((A.controlRadii gamma).radius ⟨0, by omega⟩) := by
+          rw [Metric.mem_ball]
+          calc
+            dist (x + r • n) gamma.1.vertices[0] ≤
+                dist (x + r • n) x + dist x gamma.1.vertices[0] :=
+              dist_triangle _ _ _
+            _ = |r| * d + t * d := by
+              have hoff : dist (x + r • n) x = |r| * d := by
+                rw [dist_eq_norm]
+                have : x + r • n - x = r • n := by module
+                rw [this, norm_smul, Real.norm_eq_abs, hn_norm]
+              have hxsource : dist x gamma.1.vertices[0] = t * d := by
+                rw [← htx, dist_eq_norm, AffineMap.lineMap_apply_module']
+                have hsub :
+                    t • (gamma.1.vertices[1] - gamma.1.vertices[0]) +
+                        gamma.1.vertices[0] - gamma.1.vertices[0] =
+                      t • (gamma.1.vertices[1] - gamma.1.vertices[0]) := by
+                  module
+                rw [hsub, norm_smul, Real.norm_eq_abs, abs_of_pos ht_pos]
+                simp [d, dist_eq_norm, norm_sub_rev]
+              rw [hoff, hxsource]
+            _ ≤ h * d + t * d := by gcongr
+            _ < (A.controlRadii gamma).radius ⟨0, by omega⟩ := by
+              have hmul : h * d < clearance * d :=
+                mul_lt_mul_of_pos_right hh_clearance hd
+              dsimp [clearance] at hmul
+              rw [div_mul_cancel₀ _ (ne_of_gt hd)] at hmul
+              linarith
+        have pos_offset_left (r : ℝ) (hr0 : 0 < r) (hrh : r ≤ h) :
+            x + r • n ∈ (A.sideStrips gamma).leftStrip := by
+          apply A.localLeftPiece_subset_leftStrip gamma ⟨0, by omega⟩
+          apply
+            (A.localSideData gamma).outgoingLeftAttachment_subset_leftSidePiece
+              0 hfirst
+          rw [(A.vertexLocalPieces gamma).outgoingLeftAttachment_eq 0 hfirst]
+          constructor
+          · rw [(A.vertexLocalPieces gamma).vertexDisk_eq]
+            exact offset_mem_ball r (by rw [abs_of_pos hr0]; exact hrh)
+          · rw [sep.leftHalf_eq 0 hfirst]
+            refine ⟨t, ⟨ht.1, ht_upper⟩, r,
+              ⟨hr0, hrh.trans_lt hh_width⟩, ?_⟩
+            simpa [n] using congrArg (fun z => z + r • n) htx.symm
+        have neg_offset_right (r : ℝ) (hrh : -h ≤ r) (hr0 : r < 0) :
+            x + r • n ∈ (A.sideStrips gamma).rightStrip := by
+          apply A.localRightPiece_subset_rightStrip gamma ⟨0, by omega⟩
+          apply
+            (A.localSideData gamma).outgoingRightAttachment_subset_rightSidePiece
+              0 hfirst
+          rw [(A.vertexLocalPieces gamma).outgoingRightAttachment_eq 0 hfirst]
+          constructor
+          · rw [(A.vertexLocalPieces gamma).vertexDisk_eq]
+            exact offset_mem_ball r (by rw [abs_of_neg hr0]; linarith)
+          · rw [sep.rightHalf_eq 0 hfirst]
+            refine ⟨t, ⟨ht.1, ht_upper⟩, r,
+              ⟨by linarith [hh_width], hr0⟩, ?_⟩
+            simpa [n] using congrArg (fun z => z + r • n) htx.symm
+        have haLeftStrip : a ∈ (A.sideStrips gamma).leftStrip := by
+          simpa [a] using pos_offset_left h hh_pos le_rfl
+        have hbRightStrip : b ∈ (A.sideStrips gamma).rightStrip := by
+          have hneg := neg_offset_right (-h) le_rfl (neg_neg_of_pos hh_pos)
+          simpa [b, sub_eq_add_neg] using hneg
+        have haLeft : a ∈ leftRegion := leftStrip_subset gamma haLeftStrip
+        have hbRight : b ∈ rightRegion := rightStrip_subset gamma hbRightStrip
+        have hab : a ≠ b := by
+          intro hab
+          have hsmul : h • n = (-h) • n := by
+            apply add_left_cancel (a := x)
+            simpa [a, b, sub_eq_add_neg] using hab
+          have hscalar : h = -h := smul_left_injective ℝ hn_ne hsmul
+          linarith
+        have chord_lineMap (q : ℝ) :
+            AffineMap.lineMap a b q = x + ((1 - 2 * q) * h) • n := by
+          simp only [AffineMap.lineMap_apply_module']
+          dsimp [a, b]
+          module
+        have hxOpenAB : x ∈ openSegment ℝ a b := by
+          have hhalf : (1 / 2 : ℝ) ∈ Set.Ioo 0 1 := by norm_num
+          have hxEq : AffineMap.lineMap a b (1 / 2 : ℝ) = x := by
+            rw [chord_lineMap]
+            norm_num
+          rw [← hxEq]
+          exact lineMap_mem_openSegment ℝ a b hhalf
+        have hxGamma : x ∈ gamma.1.carrier := by
+          rw [gamma.1.relativeInterior_eq] at hxInterior
+          exact hxInterior.1
+        have hxJ : x ∈ J.carrier := by
+          rw [J.carrier_eq]
+          exact Set.mem_iUnion.mpr ⟨gamma, hxGamma⟩
+        have chord_curve_unique (z : EuclideanSpace ℝ (Fin 2))
+            (hzChord : z ∈ segment ℝ a b) (hzJ : z ∈ J.carrier) : z = x := by
+          rw [segment_eq_image_lineMap] at hzChord
+          rcases hzChord with ⟨q, hq, rfl⟩
+          rw [chord_lineMap] at hzJ ⊢
+          let r : ℝ := (1 - 2 * q) * h
+          have hrabs : |r| ≤ h := by
+            have hfactor : |1 - 2 * q| ≤ 1 := by
+              rw [abs_le]
+              constructor <;> linarith [hq.1, hq.2]
+            dsimp [r]
+            rw [abs_mul, abs_of_pos hh_pos]
+            nlinarith
+          by_cases hrzero : r = 0
+          · simp [r, hrzero]
+          · rcases lt_or_gt_of_ne hrzero with hrneg | hrpos
+            · have hright := neg_offset_right r (abs_le.mp hrabs).1 hrneg
+              exfalso
+              exact (A.rightStrip_subset_curve_complement gamma hright) (by
+                simpa [r] using hzJ)
+            · have hleft := pos_offset_left r hrpos (abs_le.mp hrabs).2
+              exfalso
+              exact (A.leftStrip_subset_curve_complement gamma hleft) (by
+                simpa [r] using hzJ)
+        have chord_curve_eq : segment ℝ a b ∩ J.carrier = {x} := by
+          apply Set.Subset.antisymm
+          · intro z hz
+            simpa using chord_curve_unique z hz.1 hz.2
+          · intro z hz
+            have hzx : z = x := by simpa using hz
+            subst z
+            exact ⟨openSegment_subset_segment ℝ a b hxOpenAB, hxJ⟩
+        let K : FinitePolygonalSet := A.presentation
+        have hKcarrier : K.carrier = J.carrier := by
+          exact A.presentation_carrier_eq
+        have hxNotKPoint : x ∉ K.points := by
+          simpa [K] using hxNotPoint
+        have hxK : x ∈ K.carrier := by
+          rw [hKcarrier]
+          exact hxJ
+        rw [K.carrier_eq] at hxK
+        rcases hxK with hxListed | hxSegment
+        · exact False.elim (hxNotKPoint hxListed)
+        rcases Set.mem_iUnion.mp hxSegment with ⟨s, hxsClosed⟩
+        have hsMem : s.1 ∈ K.segments := s.2
+        have hsEnds := K.segment_endpoints_listed s.1 hsMem
+        have hsLeftNe : s.1.1 ≠ x := by
+          intro heq
+          apply hxNotKPoint
+          simpa [heq] using hsEnds.1
+        have hsRightNe : s.1.2 ≠ x := by
+          intro heq
+          apply hxNotKPoint
+          simpa [heq] using hsEnds.2
+        have hxOpenS : x ∈ openSegment ℝ s.1.1 s.1.2 :=
+          mem_openSegment_of_ne_left_right hsLeftNe hsRightNe hxsClosed
+        have listedSegment_subset_carrier
+            (u : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2))
+            (hu : u ∈ K.segments) : segment ℝ u.1 u.2 ⊆ K.carrier := by
+          rw [K.carrier_eq]
+          intro z hz
+          exact Or.inr (Set.mem_iUnion.mpr ⟨⟨u, hu⟩, hz⟩)
+        have point_avoidance :
+            ∀ p : EuclideanSpace ℝ (Fin 2),
+              p ∈ K.points → p ∉ segment ℝ a b := by
+          intro p hpPoint hpChord
+          have hpK : p ∈ K.carrier := by
+            rw [K.carrier_eq]
+            exact Or.inl hpPoint
+          have hpJ : p ∈ J.carrier := by rwa [← hKcarrier]
+          have hpx := chord_curve_unique p hpChord hpJ
+          subst p
+          exact hxNotKPoint hpPoint
+        have no_overlap :
+            ∀ u : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
+              u ∈ K.segments →
+                ¬ ∃ p q : EuclideanSpace ℝ (Fin 2), p ≠ q ∧
+                  segment ℝ p q ⊆ segment ℝ a b ∩ segment ℝ u.1 u.2 := by
+          intro u hu
+          rintro ⟨p, q, hpq, hpqSub⟩
+          have hpBoth := hpqSub (left_mem_segment ℝ p q)
+          have hqBoth := hpqSub (right_mem_segment ℝ p q)
+          have hpK := listedSegment_subset_carrier u hu hpBoth.2
+          have hqK := listedSegment_subset_carrier u hu hqBoth.2
+          have hpJ : p ∈ J.carrier := by rwa [← hKcarrier]
+          have hqJ : q ∈ J.carrier := by rwa [← hKcarrier]
+          exact hpq ((chord_curve_unique p hpBoth.1 hpJ).trans
+            (chord_curve_unique q hqBoth.1 hqJ).symm)
+        have parallel_open_overlap
+            (u v p : EuclideanSpace ℝ (Fin 2))
+            (huv : u ≠ v)
+            (hpab : p ∈ openSegment ℝ a b)
+            (hpuv : p ∈ openSegment ℝ u v)
+            (hparallel : ∃ c : ℝ, v - u = c • (b - a)) :
+            ∃ q : EuclideanSpace ℝ (Fin 2), p ≠ q ∧
+              segment ℝ p q ⊆ segment ℝ a b ∩ segment ℝ u v := by
+          rcases hparallel with ⟨c, hc⟩
+          have hpabClosed : p ∈ segment ℝ a b :=
+            openSegment_subset_segment ℝ a b hpab
+          have hpuvClosed : p ∈ segment ℝ u v :=
+            openSegment_subset_segment ℝ u v hpuv
+          rw [openSegment_eq_image_lineMap] at hpab hpuv
+          rcases hpab with ⟨r, hr, hrp⟩
+          rcases hpuv with ⟨w, hw, hwp⟩
+          let U : Set ℝ := Set.Ioo 0 1 ∩
+            (fun q : ℝ => r + c * (q - w)) ⁻¹' Set.Ioo 0 1
+          have hUopen : IsOpen U := by
+            apply isOpen_Ioo.inter
+            apply isOpen_Ioo.preimage
+            fun_prop
+          have hwU : w ∈ U := by
+            refine ⟨hw, ?_⟩
+            simpa using hr
+          rcases mem_nhds_iff_exists_Ioo_subset.mp (hUopen.mem_nhds hwU) with
+            ⟨l, z, hwz, hsub⟩
+          obtain ⟨w', hww', hw'z⟩ := exists_between hwz.2
+          have hw'U : w' ∈ U := hsub ⟨hwz.1.trans hww', hw'z⟩
+          let q : EuclideanSpace ℝ (Fin 2) := AffineMap.lineMap u v w'
+          have hq_uv : q ∈ openSegment ℝ u v :=
+            lineMap_mem_openSegment ℝ u v hw'U.1
+          have hq_ab : q ∈ openSegment ℝ a b := by
+            have hqeq : AffineMap.lineMap u v w' =
+                AffineMap.lineMap a b (r + c * (w' - w)) := by
+              have hbase :
+                  w • (c • (b - a)) + u = r • (b - a) + a := by
+                rw [← hc]
+                simpa only [AffineMap.lineMap_apply_module'] using
+                  hwp.trans hrp.symm
+              have huEq :
+                  u = r • (b - a) + a - w • (c • (b - a)) := by
+                calc
+                  u = (w • (c • (b - a)) + u) -
+                      w • (c • (b - a)) := by module
+                  _ = (r • (b - a) + a) - w • (c • (b - a)) := by
+                    rw [hbase]
+              rw [AffineMap.lineMap_apply_module',
+                AffineMap.lineMap_apply_module']
+              rw [hc, huEq]
+              module
+            rw [show q = AffineMap.lineMap a b (r + c * (w' - w)) by
+              simpa [q] using hqeq]
+            exact lineMap_mem_openSegment ℝ a b hw'U.2
+          have hpq : p ≠ q := by
+            intro hpq
+            apply ne_of_lt hww'
+            apply AffineMap.lineMap_injective ℝ huv
+            rw [hwp]
+            simpa [q] using hpq
+          exact ⟨q, hpq, fun y hy =>
+            ⟨(convex_segment a b).segment_subset hpabClosed
+                (openSegment_subset_segment ℝ a b hq_ab) hy,
+              (convex_segment u v).segment_subset hpuvClosed
+                (openSegment_subset_segment ℝ u v hq_uv) hy⟩⟩
+        have transversality :
+            ∀ u : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
+              u ∈ K.segments →
+                ∀ p : EuclideanSpace ℝ (Fin 2),
+                  p ∈ openSegment ℝ a b →
+                    p ∈ openSegment ℝ u.1 u.2 →
+                      ¬ ∃ c : ℝ, u.2 - u.1 = c • (b - a) := by
+          intro u hu p hpab hpu hparallel
+          rcases parallel_open_overlap u.1 u.2 p
+              (K.segment_nondegenerate u hu) hpab hpu hparallel with
+            ⟨q, hpq, hpqSub⟩
+          exact no_overlap u hu ⟨p, q, hpq, hpqSub⟩
+        have intersection_count :
+            ∀ u : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2),
+              u ∈ K.segments →
+                Set.ncard (openSegment ℝ a b ∩ openSegment ℝ u.1 u.2) =
+                  if u = s.1 then 1 else 0 := by
+          intro u hu
+          by_cases hus : u = s.1
+          · subst u
+            rw [if_pos rfl]
+            have hinter :
+                openSegment ℝ a b ∩ openSegment ℝ s.1.1 s.1.2 = {x} := by
+              apply Set.Subset.antisymm
+              · intro p hp
+                have hpK := listedSegment_subset_carrier s.1 hsMem
+                  (openSegment_subset_segment ℝ s.1.1 s.1.2 hp.2)
+                have hpJ : p ∈ J.carrier := by rwa [← hKcarrier]
+                simpa using chord_curve_unique p
+                  (openSegment_subset_segment ℝ a b hp.1) hpJ
+              · intro p hp
+                have hpx : p = x := by simpa using hp
+                subst p
+                exact ⟨hxOpenAB, hxOpenS⟩
+            rw [hinter]
+            exact Set.ncard_singleton x
+          · rw [if_neg hus]
+            have hinter : openSegment ℝ a b ∩ openSegment ℝ u.1 u.2 = ∅ := by
+              apply Set.eq_empty_iff_forall_notMem.mpr
+              intro p hp
+              have hpK := listedSegment_subset_carrier u hu
+                (openSegment_subset_segment ℝ u.1 u.2 hp.2)
+              have hpJ : p ∈ J.carrier := by rwa [← hKcarrier]
+              have hpx := chord_curve_unique p
+                (openSegment_subset_segment ℝ a b hp.1) hpJ
+              have hxU : x ∈ segment ℝ u.1 u.2 := by
+                rw [← hpx]
+                exact openSegment_subset_segment ℝ u.1 u.2 hp.2
+              exact hxNotKPoint
+                (K.segment_intersections_listed s.1 u hsMem hu
+                  (fun hsu => hus hsu.symm)
+                  x hxsClosed hxU)
+            rw [hinter]
+            exact Set.ncard_empty (EuclideanSpace ℝ (Fin 2))
+        exact ⟨gamma, K, hKcarrier, s.1, hsMem, a, b, x,
+          haLeft, hbRight, hab, hxInterior, hxOpenAB, hxOpenS, chord_curve_eq,
+          point_avoidance, no_overlap, transversality, intersection_count⟩
       exterior_ray_access := exterior_ray_access }⟩
   · intro gamma
     refine ⟨A.leftVertexSector gamma,
