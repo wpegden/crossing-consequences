@@ -1,0 +1,44 @@
+\begin{helper}
+Let \(X\) be a set, let \(S\subseteq X\) be nonempty and finite, and let
+\(t:X\to\mathbb R\) be injective.  There is a finite set
+\(E\subseteq S\times S\) whose members
+are exactly the increasingly oriented adjacent pairs:
+\[
+ (p,q)\in E \quad\Longleftrightarrow\quad
+ t(p)<t(q)\ \hbox{ and no }r\in S\hbox{ satisfies }t(p)<t(r)<t(q).
+\]
+For distinct \(e_1,e_2\in E\), their open coordinate intervals are
+disjoint and the intersection of their closed coordinate intervals is
+subsingleton.  Moreover, \(|E|+1=|S|\).
+\end{helper}
+\begin{proof}
+Order \(S\) by declaring \(p<q\) exactly when \(t(p)<t(q)\).  Injectivity
+of \(t\) makes this a strict linear order.  Sort the elements as
+\(s_0<s_1<\cdots<s_{n-1}\), where \(n=|S|>0\), and set
+\(E=\{(s_i,s_{i+1}):i+1<n\}\).
+
+Every displayed pair has increasing coordinates.  Strict increase of the
+sorted list shows that an element strictly between \(s_i\) and \(s_{i+1}\)
+would have an index strictly between \(i\) and \(i+1\), which is impossible.
+Conversely, suppose \(t(p)<t(q)\) and there is no element of \(S\) with
+coordinate strictly between them.  Write \(p=s_i\) and \(q=s_j\).  Strict
+increase gives \(i<j\).  If \(i+1<j\), then \(s_{i+1}\) has coordinate
+strictly between those of \(p\) and \(q\), a contradiction.  Hence
+\(j=i+1\), proving the asserted membership characterization.
+
+Consider distinct adjacent pairs \((p,q)\) and \((p',q')\).  If their open
+coordinate intervals met, compare \(t(p)\) and \(t(p')\).  If one is
+smaller, the larger lower endpoint lies strictly inside the other interval,
+contradicting adjacency.  If the lower endpoints agree, injectivity gives
+\(p=p'\); comparison of the upper endpoints then either puts the smaller
+upper endpoint strictly inside the other interval or, if they agree, makes
+the two pairs equal.  All cases contradict distinctness.  Thus the open
+intervals are disjoint.  Two nondegenerate closed intervals with disjoint
+interiors can overlap only where the smaller upper endpoint equals the
+larger lower endpoint, so their intersection has at most one point.
+
+Finally, the consecutive-pair list has one entry for each index
+\(i=0,\ldots,n-2\), hence has length \(n-1\).  Its first coordinates are
+distinct, so passage from the list to the finite set \(E\) does not change
+the cardinality.  Therefore \(|E|+1=(n-1)+1=n=|S|\).
+\end{proof}

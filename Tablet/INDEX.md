@@ -199,6 +199,7 @@
 | FinitePolygonalSetSegmentIntersectionOfEndpointOffLines | helper | proof | closed | - | A segment with a generic endpoint meets a polygonal set finitely | FinitePolygonalSet |
 | FinitePolygonalSetUnionOfFiniteIntersection | helper | proof | closed | - | Finite-intersection union of polygonal sets | FinitePolygonalSet |
 | FinitePowersetBernoulliFamilyMoment | lemma | proof | closed | - | - | Preamble |
+| FiniteRealAdjacentPairsExists | helper | proof | closed | - | - | Preamble |
 | FiniteSortedRealCutListCoversUnitInterval | helper | proof | closed | - | - | FiniteSortedRealCutListEndpointEntries |
 | FiniteSortedRealCutListEndpointEntries | helper | proof | closed | - | Endpoint entries of a sorted cut list | Preamble |
 | FiniteStraightLineComplexCarrierCompact | lemma | proof | closed | - | - | Preamble |
@@ -353,7 +354,7 @@
 | PointLineConsecutivePairGraphData | definition | definition | closed | - | - | IsAffineLine, LineIncidences |
 | PointLineConsecutivePairGraphDataExists | helper | proof | open | - | - | PointLineConsecutivePairGraphData, PointLineConsecutivePairLineFamilyDataExists |
 | PointLineConsecutivePairLineFamilyData | definition | definition | closed | - | - | IsAffineLine |
-| PointLineConsecutivePairLineFamilyDataExists | helper | proof | open | - | - | PointLineConsecutivePairLineFamilyData |
+| PointLineConsecutivePairLineFamilyDataExists | helper | proof | closed | - | - | FiniteRealAdjacentPairsExists, PointLineConsecutivePairLineFamilyData |
 | PointLineConsecutivePairStraightDrawing | helper | proof | closed | - | - | GeometricArcDrawing, PointLineConsecutivePairGraphData |
 | PolygonalArc | definition | definition | closed | - | - | Preamble |
 | PolygonalArcAdjacentOutwardDirectionsNotSameRay | helper | proof | closed | - | Adjacent outward directions are not the same positive ray | PolygonalArc |
@@ -615,4 +616,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 611 nodes | **Closed:** 600 | **Open:** 11
+**Total:** 612 nodes | **Closed:** 602 | **Open:** 10

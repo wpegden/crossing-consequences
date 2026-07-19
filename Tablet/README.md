@@ -201,6 +201,7 @@
 | FinitePolygonalSetSegmentIntersectionOfEndpointOffLines | proof | A segment with a generic endpoint meets a polygonal set finitely | closed |
 | FinitePolygonalSetUnionOfFiniteIntersection | proof | Finite-intersection union of polygonal sets | closed |
 | FinitePowersetBernoulliFamilyMoment | proof | - | closed |
+| FiniteRealAdjacentPairsExists | proof | - | closed |
 | FiniteSortedRealCutListCoversUnitInterval | proof | - | closed |
 | FiniteSortedRealCutListEndpointEntries | proof | Endpoint entries of a sorted cut list | closed |
 | FiniteStraightLineComplexCarrierCompact | proof | - | closed |
@@ -355,7 +356,7 @@
 | PointLineConsecutivePairGraphData | definition | - | closed |
 | PointLineConsecutivePairGraphDataExists | proof | - | open |
 | PointLineConsecutivePairLineFamilyData | definition | - | closed |
-| PointLineConsecutivePairLineFamilyDataExists | proof | - | open |
+| PointLineConsecutivePairLineFamilyDataExists | proof | - | closed |
 | PointLineConsecutivePairStraightDrawing | proof | - | closed |
 | PolygonalArc | definition | - | closed |
 | PolygonalArcAdjacentOutwardDirectionsNotSameRay | proof | Adjacent outward directions are not the same positive ray | closed |
@@ -616,4 +617,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 600/611 closed
+**Summary:** 602/612 closed
