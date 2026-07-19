@@ -350,9 +350,8 @@
 | PlaneTreeNoEdgeComplementConnected | helper | proof | closed | - | No-edge tree drawing complement | FinitePointLineAvoidance, OrdinaryDrawingImage, PolygonalPathConstant, PolygonalPathExtendSegment, PolygonalPathSegment, PolygonallyPathConnected |
 | PlaneTreeOneFace | lemma | proof | closed | - | - | ComplementComponent, DrawingFaceComponent, OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PendantArcComplementConnected, PlaneFaceData, PlaneFaceDataOneFaceOfPolygonallyPathConnectedComplement, PlaneTreeDrawingComplementConnected, PlaneTreeLeafDeletionDrawingData, PlaneTreeLeafDeletionGraphData, PlaneTreeLeafPendantAttachment, PlaneTreeNoEdgeComplementConnected, PolygonalArc, PolygonallyPathConnected |
 | PointLineConsecutivePairDrawing | helper | proof | closed | - | - | GeometricArcDrawing, IsAffineLine, LineIncidences, PointLineConsecutivePairGraphDataExists, PointLineConsecutivePairStraightDrawing |
-| PointLineConsecutivePairGlobalAssembly | helper | proof | open | - | - | LineIncidences, PointLineConsecutivePairGraphData, PointLineConsecutivePairLineFamilyData |
 | PointLineConsecutivePairGraphData | definition | definition | closed | - | - | IsAffineLine, LineIncidences |
-| PointLineConsecutivePairGraphDataExists | helper | proof | closed | - | - | PointLineConsecutivePairGlobalAssembly, PointLineConsecutivePairGraphData, PointLineConsecutivePairLineFamilyDataExists |
+| PointLineConsecutivePairGraphDataExists | helper | proof | open | - | - | PointLineConsecutivePairGraphData, PointLineConsecutivePairLineFamilyDataExists |
 | PointLineConsecutivePairLineFamilyData | definition | definition | closed | - | - | IsAffineLine |
 | PointLineConsecutivePairLineFamilyDataExists | helper | proof | open | - | - | PointLineConsecutivePairLineFamilyData |
 | PointLineConsecutivePairStraightDrawing | helper | proof | closed | - | - | GeometricArcDrawing, PointLineConsecutivePairGraphData |
@@ -616,4 +615,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 612 nodes | **Closed:** 601 | **Open:** 11
+**Total:** 611 nodes | **Closed:** 600 | **Open:** 11

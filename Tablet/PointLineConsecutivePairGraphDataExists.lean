@@ -1,5 +1,4 @@
 import Tablet.PointLineConsecutivePairGraphData
-import Tablet.PointLineConsecutivePairGlobalAssembly
 import Tablet.PointLineConsecutivePairLineFamilyDataExists
 
 open Classical
@@ -13,4 +12,4 @@ lemma PointLineConsecutivePairGraphDataExists
     Nonempty (PointLineConsecutivePairGraphData P L) := by
 -- BODY
   obtain ⟨A⟩ := PointLineConsecutivePairLineFamilyDataExists P L
-  exact PointLineConsecutivePairGlobalAssembly A
+  sorry

@@ -352,9 +352,8 @@
 | PlaneTreeNoEdgeComplementConnected | proof | No-edge tree drawing complement | closed |
 | PlaneTreeOneFace | proof | - | closed |
 | PointLineConsecutivePairDrawing | proof | - | closed |
-| PointLineConsecutivePairGlobalAssembly | proof | - | open |
 | PointLineConsecutivePairGraphData | definition | - | closed |
-| PointLineConsecutivePairGraphDataExists | proof | - | closed |
+| PointLineConsecutivePairGraphDataExists | proof | - | open |
 | PointLineConsecutivePairLineFamilyData | definition | - | closed |
 | PointLineConsecutivePairLineFamilyDataExists | proof | - | open |
 | PointLineConsecutivePairStraightDrawing | proof | - | closed |
@@ -617,4 +616,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 601/612 closed
+**Summary:** 600/611 closed
