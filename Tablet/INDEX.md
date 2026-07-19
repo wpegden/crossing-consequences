@@ -560,7 +560,7 @@
 | PositiveSeparation | lemma | proof | closed | - | - | Preamble |
 | Preamble | preamble | preamble | closed | - | - | - |
 | RealSegmentChainUnion | helper | proof | closed | - | - | Preamble |
-| RichLinesBound | theorem | proof | open | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
+| RichLinesBound | theorem | proof | closed | - | - | IsAffineLine, LineIncidences, SzemerediTrotter |
 | ScreenedVertexListPolygonalPath | helper | proof | closed | - | Screened vertex-list polygonal path | FinitePolygonalSet, PolygonalPath, PolygonalPathInGeneralPosition |
 | SegmentFiniteSetComplementDense | helper | proof | closed | - | - | Preamble |
 | SegmentSameRayInitialSubsegment | helper | proof | closed | - | - | Preamble |
@@ -619,4 +619,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 615 nodes | **Closed:** 614 | **Open:** 1
+**Total:** 615 nodes | **Closed:** 615 | **Open:** 0

@@ -561,7 +561,7 @@
 | PolygonallyPathConnected | definition | - | closed |
 | PositiveSeparation | proof | - | closed |
 | RealSegmentChainUnion | proof | - | closed |
-| RichLinesBound | proof | - | open |
+| RichLinesBound | proof | - | closed |
 | ScreenedVertexListPolygonalPath | proof | Screened vertex-list polygonal path | closed |
 | SegmentFiniteSetComplementDense | proof | - | closed |
 | SegmentSameRayInitialSubsegment | proof | - | closed |
@@ -620,4 +620,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 614/615 closed
+**Summary:** 615/615 closed
