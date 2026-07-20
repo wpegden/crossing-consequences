@@ -176,7 +176,6 @@
 | FinitePolygonalSetCyclicGlobalSourceSeparation | proof | - | closed |
 | FinitePolygonalSetCyclicListedPointOnElementarySegment | proof | - | closed |
 | FinitePolygonalSetCyclicNonadjacentActualPiecesDisjoint | proof | - | closed |
-| FinitePolygonalSetCyclicNonadjacentEdgeArcPiecesDisjoint | proof | - | closed |
 | FinitePolygonalSetCyclicNormalizedSourceSuccessorOrder | proof | - | closed |
 | FinitePolygonalSetCyclicOrderedPieceContainedInListedSegment | proof | - | closed |
 | FinitePolygonalSetCyclicOrderedPieceCoveredByListedSegments | proof | - | closed |
@@ -617,4 +616,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 612/612 closed
+**Summary:** 611/611 closed
