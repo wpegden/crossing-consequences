@@ -485,8 +485,7 @@ lemma EndpointSidePrefixCoreSimplePath
             (List.getElem_append_right
               (as := [Aarc.source] ++ middle.vertices)
               (bs := [predecessor.source])
-              (i := ([Aarc.source] ++ middle.vertices).length)
-              (by simp))
+              (i := ([Aarc.source] ++ middle.vertices).length))
         simpa [hleft, hright] using hp
   have hwholeCarrierParts :
       whole.carrier ⊆
@@ -612,8 +611,7 @@ lemma EndpointSidePrefixCoreSimplePath
           (List.getElem_append_right
             (as := [Aarc.source] ++ middle.vertices)
             (bs := [predecessor.source])
-            (i := ([Aarc.source] ++ middle.vertices).length)
-            (by simp))
+            (i := ([Aarc.source] ++ middle.vertices).length))
       simpa [hleft, hright] using hp
   have hSourceNeTarget : Aarc.source ≠ predecessor.source := by
     intro heq

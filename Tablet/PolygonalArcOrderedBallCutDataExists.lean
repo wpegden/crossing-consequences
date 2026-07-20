@@ -283,8 +283,7 @@ lemma PolygonalArcOrderedBallCutDataExists
         omega
       simpa [hidx] using
         (List.getElem_reverse (l := A.cut.suffixArc.vertices)
-          (i := A.cut.suffixArc.vertices.length - 2 - j)
-          (h := by simp; omega))
+          (i := A.cut.suffixArc.vertices.length - 2 - j))
     have hrjRight :
         (PolygonalArcReverse A.cut.suffixArc).vertices[rj + 1] =
           A.cut.suffixArc.vertices[j] := by
@@ -294,8 +293,7 @@ lemma PolygonalArcOrderedBallCutDataExists
         omega
       simpa [hidx] using
         (List.getElem_reverse (l := A.cut.suffixArc.vertices)
-          (i := A.cut.suffixArc.vertices.length - 2 - j + 1)
-          (h := by simp; omega))
+          (i := A.cut.suffixArc.vertices.length - 2 - j + 1))
     have hzROpen : z ∈ openSegment ℝ
         (PolygonalArcReverse A.cut.suffixArc).vertices[rj]
         (PolygonalArcReverse A.cut.suffixArc).vertices[rj + 1] := by
@@ -335,8 +333,7 @@ lemma PolygonalArcOrderedBallCutDataExists
         omega
       simpa [hidx] using
         (List.getElem_reverse (l := B.cut.prefixArc.vertices)
-          (i := B.cut.prefixArc.vertices.length - 2 - k)
-          (h := by simp; omega))
+          (i := B.cut.prefixArc.vertices.length - 2 - k))
     have hrkRight :
         (PolygonalArcReverse B.cut.prefixArc).vertices[rk + 1] =
           B.cut.prefixArc.vertices[k] := by
@@ -346,8 +343,7 @@ lemma PolygonalArcOrderedBallCutDataExists
         omega
       simpa [hidx] using
         (List.getElem_reverse (l := B.cut.prefixArc.vertices)
-          (i := B.cut.prefixArc.vertices.length - 2 - k + 1)
-          (h := by simp; omega))
+          (i := B.cut.prefixArc.vertices.length - 2 - k + 1))
     have hzFinalOpen : z ∈ openSegment ℝ
         (PolygonalArcReverse B.cut.prefixArc).vertices[rk]
         (PolygonalArcReverse B.cut.prefixArc).vertices[rk + 1] := by

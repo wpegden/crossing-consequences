@@ -212,11 +212,7 @@ lemma PlaneDrawingDartGeometricClockwiseSectors {V : Type*} [Fintype V]
               dsimp [k]
               omega
             simpa [PolygonalArcReverse, List.length_reverse, hrev_index] using
-              (List.getElem_reverse (l := Γ.vertices) (i := 1)
-                (h := by
-                  simpa [PolygonalArcReverse, List.length_reverse] using
-                    (Nat.lt_of_succ_le
-                      (PolygonalArcReverse Γ).length_ge_two)))
+              (List.getElem_reverse (l := Γ.vertices) (i := 1))
           refine ⟨k, hk, ?_⟩
           have hadd :
               D.vertexPlacement v + firstDirection d = Γ.vertices[k]'hk_lt := by
@@ -656,11 +652,7 @@ lemma PlaneDrawingDartGeometricClockwiseSectors {V : Type*} [Fintype V]
         have hlen := (A.dartArc d).length_ge_two
         omega
       simpa [PolygonalArcReverse, List.length_reverse, hidx] using
-        (List.getElem_reverse (l := (A.dartArc d).vertices) (i := 1)
-          (h := by
-            simpa [PolygonalArcReverse, List.length_reverse] using
-              (Nat.lt_of_succ_le
-                (PolygonalArcReverse (A.dartArc d)).length_ge_two)))
+        (List.getElem_reverse (l := (A.dartArc d).vertices) (i := 1))
     have hfirst_rev :
         (A.dartArc d.symm).vertices[1]'(Nat.lt_of_succ_le
             (A.dartArc d.symm).length_ge_two) - D.vertexPlacement d.toProd.2 =
@@ -865,7 +857,7 @@ lemma PlaneDrawingDartGeometricClockwiseSectors {V : Type*} [Fintype V]
         · rw [hzcoeff.1, h0coeff.1]
         · rw [hzcoeff.2, h0coeff.2]
       by_cases hspos : 0 < s
-      · simp [base, baseChart, hspos]
+      · simp [hspos]
         rintro z _hdisk hyneg _hlin hz_eq
         have hcoords := hcenter_coords z hz_eq
         linarith [hyneg, hcoords.2]
