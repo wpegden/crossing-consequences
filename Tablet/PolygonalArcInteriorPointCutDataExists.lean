@@ -41,7 +41,7 @@ lemma PolygonalArcInteriorPointCutDataExists
     | nil => exact False.elim (by simpa [hverts] using Q.length_ge_two)
     | cons x xs =>
         have hx : x = Q.source := by simpa [hverts] using Q.source_eq_head
-        simp [hverts, hx]
+        simp [hx]
   have hQsingleton :
       Q.carrier ∩ ({Q.source} : Set E) = {Q.source} := by
     ext z
@@ -250,7 +250,7 @@ lemma PolygonalArcInteriorPointCutDataExists
       _ = c := by
         simpa using List.getElem_append_right
           (as := Q.vertices.take (i + 1)) (bs := [c])
-          (i := i + 1) (by simp)
+          (i := i + 1)
   have hSregion : S.carrier =
       segment ℝ c Q.vertices[i + 1] ∪
         {z | ∃ m : ℕ, ∃ hm : m + 1 < Q.vertices.length,
