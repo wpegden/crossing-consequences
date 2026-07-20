@@ -1,0 +1,169 @@
+# formalization.yaml (v0.3): repo-root metadata for formalization projects.
+# https://github.com/mathlib-initiative/formalization.yaml
+
+version: "v0.3"
+
+project:
+  name: "Crossing lemma and the unit-distance bound (Trellis formalization)"
+  authors:
+    - "Trellis (autonomous formalization system)"
+    - "Wesley Pegden (operator)"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Self-contained Proofs of the Crossing Lemma and Three Discrete-geometric Applications"
+    authors:
+      - "Trellis (autonomous formalization system)"
+    id: ""
+    type: "note"
+    license: "Apache-2.0"
+    author_contacted: "n/a"
+    prior_work: >-
+      The unit-distance bound O(n^{4/3}) is due to Spencer, Szemerédi and
+      Trotter, "Unit distances in the Euclidean plane" (in Graph Theory and
+      Combinatorics, 1984). The proof route via the crossing lemma follows
+      L. Székely, "Crossing numbers and hard Erdős problems in discrete
+      geometry" (Combinatorics, Probability and Computing 6 (1997), 353–358).
+      The point-line incidence bound is the theorem of Szemerédi and Trotter,
+      "Extremal problems in discrete geometry" (Combinatorica 3 (1983),
+      381–392). The crossing lemma is due to Ajtai–Chvátal–Newborn–Szemerédi
+      and, independently, Leighton.
+
+# Build environment. Authoritative copies live in lean-toolchain and
+# lake-manifest.json; mirrored here for convenience.
+environment:
+  lean_toolchain: "leanprover/lean4:v4.30.0-rc2"
+  mathlib_rev: "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+
+status:
+  scope: >-
+    Lean statements and complete, sorry-free proofs of the crossing lemma and
+    three of its classical discrete-geometric consequences: the
+    Szemerédi–Trotter point-line incidence bound, its rich-line corollary, and
+    the Spencer–Szemerédi–Trotter unit-distance bound O(n^{4/3}), obtained via
+    Székely's crossing-number argument. The development includes the supporting
+    planar topology (polygonal paths, general position, the polygonal Jordan
+    curve theorem, edge sides and face degrees, Euler's formula, the planar edge
+    bound) and the reduction of circular-arc drawings to ordinary polygonal
+    drawings. One node per declaration; statements were fixed and human-approved
+    before proof work began.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  # Standard Lean/Mathlib axioms only. The project's axiom gate
+  # (APPROVED_AXIOMS.json) records no additional project-specific axioms.
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "CrossingLemma"
+      file: "Tablet/CrossingLemma.lean"
+      module: "Tablet.CrossingLemma"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      paper_label: "thm:crossing-lemma"
+      literature_dependencies: []
+    - declaration: "SzemerediTrotter"
+      file: "Tablet/SzemerediTrotter.lean"
+      module: "Tablet.SzemerediTrotter"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      paper_label: "thm:ST"
+      literature_dependencies: []
+    - declaration: "RichLinesBound"
+      file: "Tablet/RichLinesBound.lean"
+      module: "Tablet.RichLinesBound"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      paper_label: "thm:rich-lines"
+      literature_dependencies: []
+    - declaration: "unit_distance_upper_bound"
+      file: "Tablet/unit_distance_upper_bound.lean"
+      module: "Tablet.unit_distance_upper_bound"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      paper_label: "thm:unit-distances"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["gpt-5.5", "gpt-5.6"]
+      framework: "Trellis"
+      tool_setup: >-
+        Autonomous Trellis supervisor. A single model (OpenAI gpt-5.5, later
+        gpt-5.6, via the Codex CLI) drove every role: worker, reviewer, and the independent
+        verifier lanes (correspondence, soundness, paper-faithfulness,
+        substantiveness). Workers run in a bwrap sandbox against a pinned
+        Mathlib; only the Mathlib import prefix is allowed. Theorem statements
+        were gated for human approval after the theorem-stating phase, then
+        proofs were formalized autonomously.
+      cost:
+        wall_time: >-
+          Autonomous 3-week run, 2026-06-29 to 2026-07-20 (809 supervisor
+          cycles / 775 checkpoints), one commit per checkpoint. This curated
+          public mirror preserves 714 of those checkpoint commits.
+        spend_usd: "subscription-based usage (ChatGPT/Codex), not metered per-token"
+        hardware: "API/subscription-based; no local GPU"
+      prompting_notes: >-
+        Role prompts are Trellis's canonical fragments; no paper-specific or
+        proof-specific hints were supplied by hand.
+  spend_usd: "subscription-based usage (ChatGPT/Codex)"
+  notes: >-
+    A single end-to-end Trellis run. The only human gate was
+    review-and-approval of the theorem statements before proof work; no
+    mathematical content, proof steps, or formalization hints were supplied by
+    hand at any phase.
+
+fidelity:
+  divergences: >-
+    None claimed. Proofs follow the paper's path and are fully discharged
+    within Mathlib.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Trellis correspondence verifier (gpt-5.5 / 5.6)"
+    - "Trellis soundness verifier (gpt-5.5 / 5.6)"
+    - "Trellis paper-faithfulness verifier (gpt-5.5 / 5.6)"
+    - "Trellis substantiveness verifier (gpt-5.5 / 5.6)"
+  notes: >-
+    Every node passed Trellis's verifier lanes before acceptance:
+    correspondence (Lean statement matches the node's NL statement), soundness
+    (NL proof is line-by-line checkable from children), paper-faithfulness
+    (covering nodes express the paper target), and substantiveness (each node
+    states something the paper uses, non-trivially). Lean closure (sorry-free,
+    builds against pinned Mathlib) is enforced mechanically. Not independently
+    peer-reviewed by a human mathematician.
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Theorem thm:crossing-lemma (Crossing lemma)"
+      lean: "CrossingLemma"
+      module: "Tablet.CrossingLemma"
+      status: "proved"
+      note: "cr(G) >= e^3/(100 n^2) for a simple graph with n>=1 vertices, e>=4n edges."
+    - source: "Theorem thm:ST (Point-line incidences, Szemerédi–Trotter)"
+      lean: "SzemerediTrotter"
+      module: "Tablet.SzemerediTrotter"
+      status: "proved"
+      note: "I(P,L) <= C((|P||L|)^{2/3} + |P| + |L|)."
+    - source: "Theorem thm:rich-lines (Rich lines)"
+      lean: "RichLinesBound"
+      module: "Tablet.RichLinesBound"
+      status: "proved"
+      note: "For 2 <= k <= sqrt(|P|), at most C |P|^2/k^3 lines contain >= k points of P."
+    - source: "Theorem thm:unit-distances (Unit distances, Spencer–Szemerédi–Trotter)"
+      lean: "unit_distance_upper_bound"
+      module: "Tablet.unit_distance_upper_bound"
+      status: "proved"
+      note: "unitDist P <= C |P|^{4/3}."
+    - source: "Definition: number of unit distances unitDist(P)"
+      lean: "unitDist"
+      module: "Tablet.unitDist"
+      status: "proved"
+      note: "Semantic-closure definition: half the ordered off-diagonal pairs at distance 1."
+
+acknowledgements: >-
+  Built on Mathlib. Produced by the Trellis autoformalization system.
