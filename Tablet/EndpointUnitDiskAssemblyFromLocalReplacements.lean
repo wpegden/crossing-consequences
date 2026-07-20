@@ -6,7 +6,7 @@ import Tablet.EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord
 import Tablet.EndpointUnitDiskLocalPiecesSameCenter
 import Tablet.EndpointUnitDiskTriplePointInChosenDisk
 import Tablet.EndpointUnitMultiplePointDisks
-import Tablet.EndpointUnitDiskOrderedCutSeparation
+import Tablet.PolygonalReplacementStraightSegmentDisjointCutOrder
 import Tablet.EndpointUnitDiskChordSubsegmentUnitContainment
 import Tablet.PolygonalArcVertexMemCarrier
 import Tablet.EndpointUnitDiskAlternatingVertexListEdgeRoles
@@ -475,14 +475,14 @@ lemma EndpointUnitDiskAssemblyFromLocalReplacements {ι : Type*} [Fintype ι]
       hdisjoint (hcenterOfParam_T i t1) (hcenterOfParam_T i t2) hcenter_ne
     have hx1_lt_e2 :
         x1 < e2 :=
-      EndpointUnitDiskOrderedCutSeparation
+      PolygonalReplacementStraightSegmentDisjointCutOrder
         (A := a i) (B := b i)
         (z1 := centerOfParam i t1) (z2 := centerOfParam i t2)
         (u1 := entryPoint i t1) (v1 := exitPoint i t1)
         (u2 := entryPoint i t2) (v2 := exitPoint i t2)
         (rho1 := r (centerOfParam i t1)) (rho2 := r (centerOfParam i t2))
-        (t1 := t1.1) (t2 := t2.1)
-        (e1 := e1) (x1 := x1) (e2 := e2) (x2 := x2)
+        (center1 := t1.1) (center2 := t2.1)
+        (left1 := e1) (right1 := x1) (left2 := e2) (right2 := x2)
         hballs_disjoint
         (hentry_exit_local i t1).2.2.2.2
         (hentry_exit_local i t2).2.2.2.2

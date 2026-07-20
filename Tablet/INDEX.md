@@ -113,7 +113,7 @@
 | EndpointUnitDiskAlternatingVertexListEdgeEndpointRoles | helper | proof | closed | - | Endpoint roles in the alternating vertex list | EndpointUnitDiskAlternatingVertexList |
 | EndpointUnitDiskAlternatingVertexListEdgeRoles | helper | proof | closed | - | Edge roles in an alternating vertex list | EndpointUnitDiskAlternatingVertexList |
 | EndpointUnitDiskAlternatingVertexListNodup | helper | proof | closed | - | No repeated vertices in an alternating block list | EndpointUnitDiskAlternatingVertexList |
-| EndpointUnitDiskAssemblyFromLocalReplacements | helper | proof | closed | - | Finite assembly from local multiple-point replacements | EndpointUnitChordMultiplePointControl, EndpointUnitDiskAlternatingVertexListArc, EndpointUnitDiskAlternatingVertexListEdgeEndpointRoles, EndpointUnitDiskAlternatingVertexListEdgeRoles, EndpointUnitDiskAlternatingVertexListNodup, EndpointUnitDiskChordCenterParameterList, EndpointUnitDiskChordEndpointParameters, EndpointUnitDiskChordGapCutDiskIntersections, EndpointUnitDiskChordSubsegmentUnitContainment, EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord, EndpointUnitDiskLocalPiecesSameCenter, EndpointUnitDiskOrderedCutSeparation, EndpointUnitDiskOrderedGapDiskIntersections, EndpointUnitDiskTriplePointInChosenDisk, EndpointUnitMultiplePointDisks, OrdinaryCleanLocalCrossingOfOpenSegments, PolygonalArcVertexMemCarrier |
+| EndpointUnitDiskAssemblyFromLocalReplacements | helper | proof | closed | - | Finite assembly from local multiple-point replacements | EndpointUnitChordMultiplePointControl, EndpointUnitDiskAlternatingVertexListArc, EndpointUnitDiskAlternatingVertexListEdgeEndpointRoles, EndpointUnitDiskAlternatingVertexListEdgeRoles, EndpointUnitDiskAlternatingVertexListNodup, EndpointUnitDiskChordCenterParameterList, EndpointUnitDiskChordEndpointParameters, EndpointUnitDiskChordGapCutDiskIntersections, EndpointUnitDiskChordSubsegmentUnitContainment, EndpointUnitDiskLocalPieceMeetsOnlyIncidentChord, EndpointUnitDiskLocalPiecesSameCenter, EndpointUnitDiskOrderedGapDiskIntersections, EndpointUnitDiskTriplePointInChosenDisk, EndpointUnitMultiplePointDisks, OrdinaryCleanLocalCrossingOfOpenSegments, PolygonalArcVertexMemCarrier, PolygonalReplacementStraightSegmentDisjointCutOrder |
 | EndpointUnitDiskChordCenterParameterList | helper | proof | closed | - | Ordered parameters for disk centers on a chord | Preamble |
 | EndpointUnitDiskChordEndpointParameters | helper | proof | closed | - | Chord parameters for local disk endpoints | Preamble |
 | EndpointUnitDiskChordGapCutDiskIntersections | lemma | proof | closed | - | A chord gap meets a cut disk only at the permitted endpoint | Preamble |
@@ -130,7 +130,6 @@
 | EndpointUnitDiskLocalSpliceTransverse | helper | proof | closed | - | Transversality after adjoining separated connectors | PolygonalArc |
 | EndpointUnitDiskLocalTransportArc | helper | proof | closed | - | Transporting a polygonal arc through the local frame | PolygonalArc |
 | EndpointUnitDiskLocalTransportWireFamily | helper | proof | closed | - | Transporting the rectangular wire family | EndpointUnitDiskLocalTransportArc |
-| EndpointUnitDiskOrderedCutSeparation | helper | proof | closed | - | Ordered separation of two disk cuts on one chord | Preamble |
 | EndpointUnitDiskOrderedGapDiskIntersections | helper | proof | closed | - | Ordered outside gap meets neighboring disks only at splice endpoints | Preamble |
 | EndpointUnitDiskTriplePointInChosenDisk | helper | proof | closed | - | Triple chord points lie in their selected disk | Preamble |
 | EndpointUnitDiskWireConstruction | lemma | proof | closed | - | Endpoint-fixed polygonal filling of the unit disk | EndpointRectangularWireReplacement, EndpointUnitDiskAssemblyFromLocalReplacements, EndpointUnitDiskLocalReplacement, EndpointUnitMultiplePointDisks |
@@ -619,4 +618,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 615 nodes | **Closed:** 615 | **Open:** 0
+**Total:** 614 nodes | **Closed:** 614 | **Open:** 0
