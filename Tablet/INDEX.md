@@ -261,7 +261,6 @@
 | OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability | helper | proof | closed | - | One substitution preserves the geometry in every disjoint branch disk | OrdinaryCrossingLocalBranchDataPrefixTruncation, OrdinaryCrossingLocalBranchDataSuffixTruncation, OrdinaryCrossingLocalBranchDataThreePiecePrefixLift, OrdinaryCrossingLocalBranchDataThreePieceSuffixLift, OrdinaryCrossingLocalBranchGateCarrier, OrdinaryCrossingLocalBranchSubstitution, PolygonalArcCarrierCompact, PolygonalArcRetainedOpenSubsegmentSingleLift |
 | OrdinaryDrawingAuxiliaryBendPointAvoidance | helper | proof | closed | - | Auxiliary bend point avoiding finite forbidden lines | FinitePointLineAvoidance |
 | OrdinaryDrawingEmptyPartialData | lemma | proof | closed | - | Empty partial ordinary drawing | OrdinaryDrawingPartialData, OrdinaryDrawingVertexPlacementExists |
-| OrdinaryDrawingFiniteEdgeOrder | lemma | proof | closed | - | Finite edge order | Preamble |
 | OrdinaryDrawingImage | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
 | OrdinaryDrawingImageCompact | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryPolygonalDrawing, PolygonalArc |
 | OrdinaryDrawingImageComplementOpen | lemma | proof | closed | - | - | OrdinaryDrawingImage, OrdinaryDrawingImageCompact, OrdinaryPolygonalDrawing, PolygonalArc |
@@ -285,7 +284,7 @@
 | OrdinaryLabeledCrossingDiskWholeEdgeAssignmentLocalization | lemma | proof | closed | - | Localized whole-edge assignment | OrdinaryLabeledCrossingDiskFiniteEdgeSubstitution |
 | OrdinaryPolygonalDrawing | definition | definition | closed | - | - | PolygonalArc |
 | OrdinaryPolygonalDrawingDeleteEdges | helper | proof | closed | - | - | OrdinaryPolygonalDrawing |
-| OrdinaryPolygonalDrawingNonempty | lemma | proof | closed | - | Existence of ordinary polygonal drawings | OrdinaryDrawingEmptyPartialData, OrdinaryDrawingFiniteEdgeOrder, OrdinaryDrawingPartialDataComplete, OrdinaryDrawingPartialDataOneEdgeExtension, OrdinaryPolygonalDrawing, TwoSegmentPolygonalArc |
+| OrdinaryPolygonalDrawingNonempty | lemma | proof | closed | - | Existence of ordinary polygonal drawings | OrdinaryDrawingEmptyPartialData, OrdinaryDrawingPartialDataComplete, OrdinaryDrawingPartialDataOneEdgeExtension, OrdinaryPolygonalDrawing, TwoSegmentPolygonalArc |
 | PendantArcComplementConnected | lemma | proof | closed | - | - | ArcCrossingEliminationInCollar, FinitePolygonalPerturbation, FinitePolygonalSet, PolygonalArc, PolygonalArcFinitePolygonalSetWithVertices, PolygonallyPathConnected |
 | PlanarClockwiseSweptTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarClockwiseTwoRayEndpointConesInSector, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
 | PlanarClockwiseTwoRayEndpointConesInSector | helper | proof | closed | - | - | PlanarRot90CoefficientUniqueness, PlanarRot90Decomposition, PlanarRot90LinearCombination, PlanarRot90Norm, PlanarRot90Orthogonal |
@@ -618,4 +617,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 614 nodes | **Closed:** 614 | **Open:** 0
+**Total:** 613 nodes | **Closed:** 613 | **Open:** 0

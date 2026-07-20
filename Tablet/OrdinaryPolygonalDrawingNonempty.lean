@@ -1,6 +1,5 @@
 import Tablet.OrdinaryPolygonalDrawing
 import Tablet.OrdinaryDrawingEmptyPartialData
-import Tablet.OrdinaryDrawingFiniteEdgeOrder
 import Tablet.OrdinaryDrawingPartialDataComplete
 import Tablet.OrdinaryDrawingPartialDataOneEdgeExtension
 import Tablet.TwoSegmentPolygonalArc
@@ -15,7 +14,7 @@ lemma OrdinaryPolygonalDrawingNonempty {V : Type*} [Fintype V] (G : SimpleGraph 
 -- BODY
   classical
   obtain ⟨edgeOrder, hedgeOrder_nodup, hedgeOrder_cover⟩ :=
-    OrdinaryDrawingFiniteEdgeOrder G
+    Finite.exists_univ_list G.edgeFinset
   have partialAlong :
       ∀ l : List G.edgeFinset, l.Nodup →
         Nonempty (OrdinaryDrawingPartialData G l.toFinset) := by

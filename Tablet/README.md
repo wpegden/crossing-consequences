@@ -263,7 +263,6 @@
 | OrdinaryCrossingLocalBranchSubstitutionDisjointDiskStability | proof | One substitution preserves the geometry in every disjoint branch disk | closed |
 | OrdinaryDrawingAuxiliaryBendPointAvoidance | proof | Auxiliary bend point avoiding finite forbidden lines | closed |
 | OrdinaryDrawingEmptyPartialData | proof | Empty partial ordinary drawing | closed |
-| OrdinaryDrawingFiniteEdgeOrder | proof | Finite edge order | closed |
 | OrdinaryDrawingImage | definition | - | closed |
 | OrdinaryDrawingImageCompact | proof | - | closed |
 | OrdinaryDrawingImageComplementOpen | proof | - | closed |
@@ -619,4 +618,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 614/614 closed
+**Summary:** 613/613 closed
