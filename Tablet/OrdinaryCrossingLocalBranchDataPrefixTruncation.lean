@@ -65,7 +65,7 @@ lemma OrdinaryCrossingLocalBranchDataPrefixTruncation
       _ = c := by
         simpa [htakeLen] using List.getElem_append_right
           (as := Q.vertices.take (cutIndex + 1)) (bs := [c])
-          (i := cutIndex + 1) (by simp [htakeLen])
+          (i := cutIndex + 1)
   have open_right_trans :
       ∀ {a b d x : EuclideanSpace ℝ (Fin 2)},
         b ∈ openSegment ℝ a d → x ∈ openSegment ℝ b d →
@@ -77,7 +77,7 @@ lemma OrdinaryCrossingLocalBranchDataPrefixTruncation
     refine ⟨1 - (1 - s) * (1 - t), ⟨?_, ?_⟩, ?_⟩
     · have hpos : 0 < t + s * (1 - t) :=
         add_pos ht.1 (mul_pos hs.1 (sub_pos.mpr ht.2))
-      convert hpos using 1 <;> ring
+      convert hpos using 1 ; ring
     · nlinarith [mul_pos (sub_pos.mpr hs.2) (sub_pos.mpr ht.2)]
     · rw [← hxs, ← hbt]
       exact (AffineMap.lineMap_lineMap_left a d t s).symm
