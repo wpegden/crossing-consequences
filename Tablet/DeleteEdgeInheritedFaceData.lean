@@ -9,7 +9,7 @@ import Tablet.PolygonalArcCollar
 import Tablet.PolygonalSideStrips
 import Tablet.PlaneDrawingDartSectorCompatibility
 import Tablet.PlaneDrawingDartSectorData
-import Tablet.OrdinaryDrawingImageComplementOpen
+import Tablet.OrdinaryDrawingImageCompact
 import Tablet.OpenConnectedComponentPolygonallyConnected
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 

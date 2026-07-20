@@ -4,7 +4,7 @@ import Tablet.ComplementComponent
 import Tablet.FiniteAuxiliaryFaceQuotient
 import Tablet.OrdinaryDrawingImage
 import Tablet.DeletedEdgeDrawingImageComplementIdentity
-import Tablet.OrdinaryDrawingImageComplementOpen
+import Tablet.OrdinaryDrawingImageCompact
 import Tablet.OrdinaryPolygonalDrawing
 import Tablet.PolygonalArc
 import Tablet.PolygonalArcCollar

@@ -8,7 +8,7 @@ import Tablet.PolygonalArcCollar
 import Tablet.PolygonalJordanSeparation
 import Tablet.FinitePolygonalPerturbation
 import Tablet.OpenConnectedComponentPolygonallyConnected
-import Tablet.OrdinaryDrawingImageComplementOpen
+import Tablet.OrdinaryDrawingImageCompact
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 open Classical

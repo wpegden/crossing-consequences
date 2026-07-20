@@ -262,7 +262,6 @@
 | OrdinaryDrawingEmptyPartialData | proof | Empty partial ordinary drawing | closed |
 | OrdinaryDrawingImage | definition | - | closed |
 | OrdinaryDrawingImageCompact | proof | - | closed |
-| OrdinaryDrawingImageComplementOpen | proof | - | closed |
 | OrdinaryDrawingImageContactDichotomy | proof | - | closed |
 | OrdinaryDrawingImageFinitePolygonalSet | proof | - | closed |
 | OrdinaryDrawingImageWithoutEdge | definition | - | closed |
@@ -615,4 +614,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 610/610 closed
+**Summary:** 609/609 closed

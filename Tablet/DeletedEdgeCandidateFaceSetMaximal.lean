@@ -1,7 +1,7 @@
 import Tablet.DeletedEdgeCandidateFaceSetBasic
 import Tablet.DeletedEdgePathAtomClassification
 import Tablet.OpenConnectedComponentPolygonallyConnected
-import Tablet.OrdinaryDrawingImageComplementOpen
+import Tablet.OrdinaryDrawingImageCompact
 
 open Classical
 noncomputable section
@@ -77,7 +77,7 @@ lemma DeletedEdgeCandidateFaceSetMaximal {V : Type*} [Fintype V]
     exact (hOldComponent F).2.2.2
   have hUoldOpen : IsOpen Uold := by
     dsimp [Uold]
-    exact OrdinaryDrawingImageComplementOpen G D
+    exact (OrdinaryDrawingImageCompact G D).isClosed.isOpen_compl
   have hFaceOpen : ∀ F : A.Face, IsOpen (A.faceSet F) := by
     intro F
     rw [Metric.isOpen_iff]

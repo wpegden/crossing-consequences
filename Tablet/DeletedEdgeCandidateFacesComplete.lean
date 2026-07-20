@@ -3,7 +3,7 @@ import Tablet.DeletedEdgeCandidateFaceSetMaximal
 import Tablet.DeletedEdgeDrawingImageComplementIdentity
 import Tablet.DeletedEdgePathAtomClassification
 import Tablet.DrawingFaceComponent
-import Tablet.OrdinaryDrawingImageComplementOpen
+import Tablet.OrdinaryDrawingImageCompact
 import Tablet.OpenConnectedComponentPolygonallyConnected
 
 open Classical

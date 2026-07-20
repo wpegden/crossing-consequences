@@ -4,7 +4,7 @@ import Tablet.PlaneFaceData
 import Tablet.PolygonalSideStrips
 import Tablet.PolygonalJordanSeparation
 import Tablet.OpenConnectedComponentPolygonallyConnected
-import Tablet.OrdinaryDrawingImageComplementOpen
+import Tablet.OrdinaryDrawingImageCompact
 import Tablet.PlaneFaceDataJordanCurveSideStripsSeparated
 import Tablet.DeleteNonbridgeSimpleClosedCurveWitness
 import Tablet.ComplementComponentAbsorbsConnectedSubset
@@ -41,7 +41,7 @@ lemma DeleteNonbridgeSideFacesDistinct {V : Type*} [Fintype V] (G : SimpleGraph 
       ComplementComponent (OrdinaryDrawingImage G D) (A.faceSet (A.leftFace d)) := by
     simpa [DrawingFaceComponent] using A.face_component (A.leftFace d)
   have hImageComplOpen : IsOpen (OrdinaryDrawingImage G D)ᶜ :=
-    OrdinaryDrawingImageComplementOpen G D
+    (OrdinaryDrawingImageCompact G D).isClosed.isOpen_compl
   have hPathConn :
       PolygonallyPathConnected (A.faceSet (A.leftFace d)) := by
     exact OpenConnectedComponentPolygonallyConnected (OrdinaryDrawingImage G D)ᶜ

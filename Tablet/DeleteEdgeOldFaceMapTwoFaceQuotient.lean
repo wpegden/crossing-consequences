@@ -4,7 +4,7 @@ import Tablet.DeletedEdgeDrawingImageComplementIdentity
 import Tablet.DeletedEdgeLocalIncidentFaces
 import Tablet.FinitePolygonalPerturbation
 import Tablet.OpenConnectedComponentPolygonallyConnected
-import Tablet.OrdinaryDrawingImageComplementOpen
+import Tablet.OrdinaryDrawingImageCompact
 import Tablet.PlaneFaceData
 import Tablet.TwoPointFiberSurjectiveCard
 

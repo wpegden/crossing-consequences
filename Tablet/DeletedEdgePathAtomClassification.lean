@@ -5,7 +5,7 @@ import Tablet.PolygonalPath
 import Tablet.DeletedEdgeDrawingImageComplementIdentity
 import Tablet.DeletedEdgeLocalIncidentFaces
 import Tablet.FinitePolygonalPerturbation
-import Tablet.OrdinaryDrawingImageComplementOpen
+import Tablet.OrdinaryDrawingImageCompact
 import Tablet.PolygonalPathCarrierConnected
 
 open Classical
@@ -107,7 +107,7 @@ lemma DeletedEdgePathAtomClassification {V : Type*} [Fintype V]
     exact hne (hFaceUnique hpF hpF')
   have hUoldOpen : IsOpen Uold := by
     dsimp [Uold]
-    exact OrdinaryDrawingImageComplementOpen G D
+    exact (OrdinaryDrawingImageCompact G D).isClosed.isOpen_compl
   have hFaceOpen : ∀ F : A.Face, IsOpen (A.faceSet F) := by
     intro F
     rw [Metric.isOpen_iff]
@@ -147,7 +147,8 @@ lemma DeletedEdgePathAtomClassification {V : Type*} [Fintype V]
     exact hUnionSubsetFace (Or.inr (right_mem_segment ℝ p z))
   have hUdelOpen : IsOpen Udel := by
     dsimp [Udel]
-    exact OrdinaryDrawingImageComplementOpen (G.deleteEdges {e.1}) Ddel
+    exact
+      (OrdinaryDrawingImageCompact (G.deleteEdges {e.1}) Ddel).isClosed.isOpen_compl
   have hNonSideComplementOpen :
       ∀ F : A.Face, ¬ sideAtom (some F) → IsOpen (Udel \ A.faceSet F) := by
     intro F hFnonSide
