@@ -60,7 +60,6 @@
 | CrossingInjectionIntoBranchPairs | proof | Counting crossings by injected branch pairs | closed |
 | CrossingLemma | proof | - | closed |
 | CrossingNumber | definition | - | closed |
-| CrossingNumberAttained | proof | Attainment of the ordinary crossing number | closed |
 | CurveLocalSideSeparation | definition | - | closed |
 | CyclicCurvePresentation | definition | - | closed |
 | CyclicCurvePresentationIntersectionMultiplicity | definition | - | closed |
@@ -614,4 +613,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 609/609 closed
+**Summary:** 608/608 closed

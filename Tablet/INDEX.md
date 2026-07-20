@@ -56,9 +56,8 @@
 | ConnectedSubsetContainedInUniqueComplementComponent | lemma | proof | closed | - | - | ComplementComponent |
 | CrossingFreeEdgeInteriorDisjoint | lemma | proof | closed | - | - | OrdinaryPolygonalDrawing |
 | CrossingInjectionIntoBranchPairs | helper | proof | closed | - | Counting crossings by injected branch pairs | GeometricArcDrawing |
-| CrossingLemma | theorem | proof | closed | - | - | CrossingNumberAttained, FinitePowersetBernoulliFamilyMoment, InducedSubdrawingBridge, LinearCrossingInequality, NoAdjacentMinimalDrawing |
+| CrossingLemma | theorem | proof | closed | - | - | CrossingNumber, FinitePowersetBernoulliFamilyMoment, InducedSubdrawingBridge, LinearCrossingInequality, NatSInfRangeAttained, NoAdjacentMinimalDrawing, OrdinaryPolygonalDrawingNonempty |
 | CrossingNumber | definition | definition | closed | - | - | OrdinaryPolygonalDrawing |
-| CrossingNumberAttained | lemma | proof | closed | - | Attainment of the ordinary crossing number | CrossingNumber, NatSInfRangeAttained, OrdinaryPolygonalDrawing, OrdinaryPolygonalDrawingNonempty |
 | CurveLocalSideSeparation | definition | definition | closed | - | - | PolygonalSideStrips, SimpleClosedPolygonalCurve |
 | CyclicCurvePresentation | definition | definition | closed | - | - | FinitePolygonalSet, SimpleClosedPolygonalCurve |
 | CyclicCurvePresentationIntersectionMultiplicity | definition | definition | closed | - | - | CyclicCurvePresentation, PolygonalPath |
@@ -223,7 +222,7 @@
 | LinearCrossingInequality | lemma | proof | closed | - | - | CrossingNumber, NoAdjacentMinimalDrawing, OrdinaryPolygonalDrawingDeleteEdges, PlanarEdgeBound |
 | LocalSubdivisionWindowControl | helper | proof | closed | - | - | PolygonalPath |
 | NatSInfRangeAttained | helper | proof | closed | - | Attainment of the infimum of a nonempty natural range | Preamble |
-| NoAdjacentMinimalDrawing | lemma | proof | closed | - | - | AdjacentEdgeTailFreeReroute, CrossingNumber, CrossingNumberAttained |
+| NoAdjacentMinimalDrawing | lemma | proof | closed | - | - | AdjacentEdgeTailFreeReroute, CrossingNumber, NatSInfRangeAttained, OrdinaryPolygonalDrawingNonempty |
 | OneEdgeEndpointGermPositiveRayDistinct | helper | proof | closed | - | - | Preamble |
 | OneEdgeEndpointNonincidentFeatureSeparation | helper | proof | closed | - | - | PositiveSeparation |
 | OneEdgeEndpointRadiusRefinement | helper | proof | closed | - | - | Preamble |
@@ -613,4 +612,4 @@
 | unitDist | definition | definition | closed | - | - | Preamble |
 | unit_distance_upper_bound | theorem | proof | closed | - | - | CrossingLemma, UnitDistanceArcGraph |
 
-**Total:** 609 nodes | **Closed:** 609 | **Open:** 0
+**Total:** 608 nodes | **Closed:** 608 | **Open:** 0

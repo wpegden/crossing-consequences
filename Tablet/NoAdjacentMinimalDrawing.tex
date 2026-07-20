@@ -4,8 +4,12 @@ crossing count is \(\operatorname{cr}(G)\), as defined in
 \(\noderef{CrossingNumber}\), and in which no two adjacent edges cross.
 \end{lemma}
 \begin{proof}
-By \(\noderef{CrossingNumberAttained}\), choose an ordinary polygonal drawing
-\(D\) with
+By \(\noderef{OrdinaryPolygonalDrawingNonempty}\), the type of ordinary
+polygonal drawings of \(G\) is nonempty.  Apply
+\(\noderef{NatSInfRangeAttained}\) to that type and to the natural-valued
+function sending a drawing to the cardinality of its crossing set.  On
+unfolding \(\noderef{CrossingNumber}\), this gives an ordinary polygonal
+drawing \(D\) with
 \[
   |D.\operatorname{crossingSet}|=\operatorname{cr}(G)
 \]

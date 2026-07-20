@@ -1,5 +1,7 @@
 import Tablet.LinearCrossingInequality
-import Tablet.CrossingNumberAttained
+import Tablet.CrossingNumber
+import Tablet.NatSInfRangeAttained
+import Tablet.OrdinaryPolygonalDrawingNonempty
 import Tablet.InducedSubdrawingBridge
 import Tablet.NoAdjacentMinimalDrawing
 import Tablet.FinitePowersetBernoulliFamilyMoment
@@ -217,8 +219,21 @@ theorem CrossingLemma {V : Type*} [Fintype V] (G : SimpleGraph V)
       exact congrArg (fun t : retainedCrossings X => (t.1 : CrossingPoint).1) hz
 
     have hLinear := LinearCrossingInequality (G.induce (X : Set V))
-    obtain ⟨_Dmin, _hDminCross, hMinimum⟩ :=
-      CrossingNumberAttained (G.induce (X : Set V))
+    have hnonempty :
+        Nonempty (OrdinaryPolygonalDrawing (G.induce (X : Set V))) :=
+      OrdinaryPolygonalDrawingNonempty (G.induce (X : Set V))
+    have hattainment :
+        ∃ D : OrdinaryPolygonalDrawing (G.induce (X : Set V)),
+          D.crossingSet.card = CrossingNumber (G.induce (X : Set V)) ∧
+            ∀ D' : OrdinaryPolygonalDrawing (G.induce (X : Set V)),
+              CrossingNumber (G.induce (X : Set V)) ≤ D'.crossingSet.card := by
+      simpa [CrossingNumber] using
+        (NatSInfRangeAttained
+          (α := OrdinaryPolygonalDrawing (G.induce (X : Set V)))
+          (fun D : OrdinaryPolygonalDrawing (G.induce (X : Set V)) =>
+            D.crossingSet.card)
+          hnonempty)
+    rcases hattainment with ⟨_Dmin, ⟨_hDminCross, hMinimum⟩⟩
     have hCrossingNumberLe :
         CrossingNumber (G.induce (X : Set V)) ≤ DX.crossingSet.card :=
       hMinimum DX
