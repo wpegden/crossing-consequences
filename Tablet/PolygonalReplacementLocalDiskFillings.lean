@@ -1,5 +1,5 @@
 import Tablet.PolygonalReplacementLocalDiskFillingData
-import Tablet.EndpointFixedPolygonalDiskFilling
+import Tablet.EndpointFixedPolygonalDiskFillingClean
 import Tablet.PolygonalReplacementIntersectionDiskChains
 import Tablet.PolygonalReplacementVertexDiskSpokes
 

@@ -1,4 +1,4 @@
-import Tablet.EndpointFixedPolygonalDiskFilling
+import Tablet.EndpointFixedPolygonalDiskFillingClean
 import Tablet.PolygonalReplacementTubeChainData
 
 open Classical
@@ -248,11 +248,12 @@ lemma PolygonalReplacementIntersectionDiskChains {V : Type*} [Fintype V]
                     q ∈ (Γ j).relativeInterior →
                       p = q) := by
     intro x
-    exact
-      EndpointFixedPolygonalDiskFilling x.1
+    obtain ⟨Γ, hbasic, hnoShared, hnoTriple, htransverse, hunique, _hclean⟩ :=
+      EndpointFixedPolygonalDiskFillingClean x.1
         (controlDisks.intersectionRadius x) (endpointA x) (endpointB x)
         (controlDisks.intersectionRadius_pos x) (endpointA_dist x)
         (endpointB_dist x) (endpointInjective x)
+    exact ⟨Γ, hbasic, hnoShared, hnoTriple, htransverse, hunique⟩
   let intersectionChain :
       (x : {p // p ∈ D.intersectionPoints}) →
         {e : G.edgeFinset // x.1 ∈ D.edgeRelativeInterior e} →

@@ -118,7 +118,7 @@ two edge arcs.
 It remains to fill an intersection disk centered at a recorded point \(x\).
 The disk has \(2r_x\) distinct boundary points, paired by the \(r_x\) original
 branches passing through the disk.  Apply
-\(\noderef{EndpointFixedPolygonalDiskFilling}\) to this disk and to these
+\(\noderef{EndpointFixedPolygonalDiskFillingClean}\) to this disk and to these
 prescribed pairs.  Its hypotheses hold by the construction of the intersection
 disk: its radius is positive, all boundary hit points are distinct, and each
 branch supplies one ordered pair of boundary points.  We obtain endpoint-fixed
@@ -132,7 +132,7 @@ of the \(r_x\) branches: send a crossing to the unique unordered pair of
 branches whose relative interiors contain it.  The uniqueness follows from the
 no-triple property, and for a fixed unordered branch pair there is at most one
 crossing by the last conclusion of
-\(\noderef{EndpointFixedPolygonalDiskFilling}\).  Hence the disk centered at
+\(\noderef{EndpointFixedPolygonalDiskFillingClean}\).  Hence the disk centered at
 \(x\) contributes at most \(\binom{r_x}{2}\) crossings.
 
 For each edge \(e\), concatenate the pieces just constructed in the order in

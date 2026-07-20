@@ -92,7 +92,6 @@
 | DeletedEdgePathAtomClassification | proof | - | closed |
 | DrawingFaceComponent | definition | - | closed |
 | EndpointDiskAffineReduction | proof | Affine reduction from a disk to the unit disk | closed |
-| EndpointFixedPolygonalDiskFilling | proof | Endpoint-fixed polygonal filling of a disk | closed |
 | EndpointFixedPolygonalDiskFillingClean | proof | Clean endpoint-fixed polygonal filling of a disk | closed |
 | EndpointPairMultiplicitySimpleGraph | proof | - | closed |
 | EndpointRectangularGoodHeights | proof | Generic middle heights for rectangular wires | closed |
@@ -616,4 +615,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 611/611 closed
+**Summary:** 610/610 closed

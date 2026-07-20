@@ -1,7 +1,7 @@
 import Tablet.GeometricArcDrawing
 import Tablet.PolygonalReplacementControlDisks
 import Tablet.PolygonalReplacementTubeChains
-import Tablet.EndpointFixedPolygonalDiskFilling
+import Tablet.EndpointFixedPolygonalDiskFillingClean
 import Tablet.PolygonalReplacementLocalDiskFillings
 import Tablet.PolygonalReplacementEdgeAssemblies
 import Tablet.PolygonalReplacementOrdinaryDrawingFromAssemblies
