@@ -188,7 +188,7 @@ lemma UnitCircleRetainedArcEndpointQuotient
     intro i hi hdiag
     have hsub : arcStart i = arcEnd i := by
       simpa [endpoint] using
-        (Sym2.isDiag_iff_proj_eq (x := arcStart i) (y := arcEnd i)).mp hdiag
+        (Sym2.mk_isDiag_iff (x := arcStart i) (y := arcEnd i)).mp hdiag
     exact h_endpoints_distinct i hi (congrArg Subtype.val hsub)
   have h_endpoint_eq : ∀ i ∈ A, endpoint i = Sym2.mk (arcStart i) (arcEnd i) := by
     intro i hi
