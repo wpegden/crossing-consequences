@@ -185,7 +185,6 @@
 | FinitePolygonalSetCyclicPieceSourceNotSegmentTarget | proof | - | closed |
 | FinitePolygonalSetCyclicResidualEndpointTouch | proof | - | closed |
 | FinitePolygonalSetCyclicSameArcSeparatedActualPiecesDisjoint | proof | - | closed |
-| FinitePolygonalSetCyclicSameArcSeparatedSegmentPiecesDisjoint | proof | - | closed |
 | FinitePolygonalSetCyclicSameEdgeArcSourceSeparation | proof | - | closed |
 | FinitePolygonalSetCyclicSameElementarySegmentSourceSeparation | proof | - | closed |
 | FinitePolygonalSetCyclicSourceOccurrenceCollapse | proof | - | closed |
@@ -618,4 +617,4 @@
 | unitDist | definition | - | closed |
 | unit_distance_upper_bound | proof | - | closed |
 
-**Summary:** 613/613 closed
+**Summary:** 612/612 closed
